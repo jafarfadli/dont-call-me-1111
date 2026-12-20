@@ -1,0 +1,354 @@
+[
+ {
+  "voice": "Story: loan adviser",
+  "text": "Hello, is this Mr. Han Doyun? This is Park Jiho, a loan adviser at Nuri Bank."
+ },
+ {
+  "voice": "Story: loan adviser",
+  "text": "I'm calling about your late father's private loan. Thirty-eight million won, at forty percent a year."
+ },
+ {
+  "voice": "Story: loan adviser",
+  "text": "There's a government refinancing program at 4.9 percent, and you qualify. But your credit record needs a quick fix first."
+ },
+ {
+  "voice": "Story: loan adviser",
+  "text": "If you repay one million five hundred thousand of the old loan today, through our settlement account, the new loan pays out on Monday."
+ },
+ {
+  "voice": "Story: loan adviser",
+  "text": "The settlement account is under our manager's name: Choi Minseok, Hanbit Bank, three zero two, one one eight, four four five nine two zero."
+ },
+ {
+  "voice": "Story: loan adviser",
+  "text": "Thank you, Mr. Han. You'll hear from us on Monday."
+ },
+ {
+  "voice": "Story: loan adviser",
+  "text": "Sir, this offer ends today. If you hang up now—"
+ },
+ {
+  "voice": "Story: bank adviser",
+  "text": "Hello, is this Mr. Han Doyun? This is Park Jiho, a loan adviser at Nuri Bank's Guro branch."
+ },
+ {
+  "voice": "Story: bank adviser",
+  "text": "You asked us about refinancing last month. The government's 4.9 percent program opened today, and your application qualifies."
+ },
+ {
+  "voice": "Story: bank adviser",
+  "text": "Your father's private loan can be moved into it. You'd pay far less each month."
+ },
+ {
+  "voice": "Story: bank adviser",
+  "text": "There's nothing to pay today. Just bring your ID and your salary statement to the branch."
+ },
+ {
+  "voice": "Story: bank adviser",
+  "text": "I can book you in for Monday at ten, if you like."
+ },
+ {
+  "voice": "Story: bank adviser",
+  "text": "Done. Monday at ten, Guro branch. See you then."
+ },
+ {
+  "voice": "Story: bank adviser",
+  "text": "Of course. You can always call us on 1599-0000."
+ },
+ {
+  "voice": "Story: detective",
+  "text": "Mr. Han Doyun? Detective Ryu, Guro Police Station, financial crimes team."
+ },
+ {
+  "voice": "Story: detective",
+  "text": "At 15:12 your Nuri Bank account received three million won from a Ms. Lee Oksoon. She's seventy-one. She was scammed this morning."
+ },
+ {
+  "voice": "Story: detective",
+  "text": "Your account has been frozen as a fraud account. That happens automatically."
+ },
+ {
+  "voice": "Story: detective",
+  "text": "I'm not asking you for anything over the phone. Come to the station tomorrow at ten with your ID, and tell us how your account was used."
+ },
+ {
+  "voice": "Story: detective",
+  "text": "If you want to check I'm real, call the station's main number and ask for me. I leave at five."
+ },
+ {
+  "voice": "Story: detective",
+  "text": "Thank you. Bring every message about that money."
+ },
+ {
+  "voice": "Story: detective",
+  "text": "It's five. I'll send you a summons by mail, then."
+ },
+ {
+  "voice": "Story: fake detective",
+  "text": "Mr. Han Doyun? Detective Ryu, Guro Police Station, financial crimes team."
+ },
+ {
+  "voice": "Story: fake detective",
+  "text": "Your Nuri Bank account was used by a fraud ring. A victim lost three million won into it today."
+ },
+ {
+  "voice": "Story: fake detective",
+  "text": "You'll be charged as an accomplice unless you cooperate."
+ },
+ {
+  "voice": "Story: fake detective",
+  "text": "To prove you're innocent, move your savings to a safe account monitored by the Financial Supervisory Service: Seoul Savings, nine one zero, four zero two, one one eight eight three three."
+ },
+ {
+  "voice": "Story: fake detective",
+  "text": "And don't tell anyone, not even your family. It's a confidential investigation. I need it done before five."
+ },
+ {
+  "voice": "Story: fake detective",
+  "text": "Good. Stay on the line until it's done."
+ },
+ {
+  "voice": "Story: fake detective",
+  "text": "Hello? You have until five. I'll call again."
+ },
+ {
+  "voice": "Story: mom",
+  "text": "Doyun-ah... a prosecutor called. He says your account is part of a crime."
+ },
+ {
+  "voice": "Story: mom",
+  "text": "If I move my savings to a safe account, they won't arrest you. I'm at the bank now."
+ },
+ {
+  "voice": "Story: mom",
+  "text": "He says I mustn't stay on the phone with anyone. Don't be angry, okay?"
+ },
+ {
+  "voice": "Story: bank agent",
+  "text": "Nuri Bank fraud desk. I'm requesting a payment stop on the account you sent to, now."
+ },
+ {
+  "voice": "Story: bank agent",
+  "text": "Report it to the police too, and bring us the certificate within three business days."
+ },
+ {
+  "voice": "Story: police 112",
+  "text": "Police. We've logged your report and asked the bank to freeze that account."
+ },
+ {
+  "voice": "Story: police 112",
+  "text": "Come to the station for the certificate."
+ },
+ {
+  "voice": "Story: FSS 1332",
+  "text": "Financial Supervisory Service. I've requested a payment stop on that account."
+ },
+ {
+  "voice": "Story: arin",
+  "text": "Doyun? How much? Okay. Breathe. I'm coming over."
+ },
+ {
+  "voice": "Story: mom",
+  "text": "Oh, Doyun... It's only money. Come home."
+ },
+ {
+  "voice": "Story: network message",
+  "text": "The phone you are calling is switched off."
+ },
+ {
+  "voice": "Story: network message",
+  "text": "The number you are calling is busy."
+ },
+ {
+  "voice": "Story: siwoo",
+  "text": "Hyung? Mom? The bank is right by school. I'm running there now!"
+ },
+ {
+  "voice": "Story: bank agent",
+  "text": "Nuri Bank. I've flagged your mother's account. The branch will hold any transfer to a new account."
+ },
+ {
+  "voice": "Story: police 112",
+  "text": "Police. Officers are on their way to the branch. Keep trying her phone."
+ },
+ {
+  "voice": "Story: arin",
+  "text": "Your mom? Call the bank, now! I'm coming."
+ },
+ {
+  "voice": "Story: loan adviser (ko)",
+  "text": "여보세요, 한도윤 고객님이시죠? 누리은행 대출상담사 박지호입니다."
+ },
+ {
+  "voice": "Story: loan adviser (ko)",
+  "text": "돌아가신 아버님 사채 건으로 연락드렸어요. 3,800만 원, 연 40퍼센트 이자죠."
+ },
+ {
+  "voice": "Story: loan adviser (ko)",
+  "text": "연 4.9퍼센트 정부 대환대출이 있는데 고객님이 대상이세요. 다만 신용 기록부터 정리하셔야 해요."
+ },
+ {
+  "voice": "Story: loan adviser (ko)",
+  "text": "오늘 기존 대출 중 150만 원을 저희 정산 계좌로 상환하시면, 월요일에 새 대출이 나갑니다."
+ },
+ {
+  "voice": "Story: loan adviser (ko)",
+  "text": "정산 계좌는 저희 팀장님 명의예요. 한빛은행 삼공이, 일일팔, 사사오구이공, 최민석."
+ },
+ {
+  "voice": "Story: loan adviser (ko)",
+  "text": "감사합니다, 고객님. 월요일에 연락드릴게요."
+ },
+ {
+  "voice": "Story: loan adviser (ko)",
+  "text": "고객님, 이 조건은 오늘까지만이에요. 지금 끊으시면—"
+ },
+ {
+  "voice": "Story: bank adviser (ko)",
+  "text": "여보세요, 한도윤 고객님이시죠? 누리은행 구로지점 대출상담사 박지호입니다."
+ },
+ {
+  "voice": "Story: bank adviser (ko)",
+  "text": "지난달 대환대출 문의 주셨죠. 오늘 연 4.9퍼센트 정부 대환대출이 열렸는데, 신청하신 건이 대상이에요."
+ },
+ {
+  "voice": "Story: bank adviser (ko)",
+  "text": "아버님 사채를 이 대출로 옮기실 수 있어요. 매달 내시는 돈이 훨씬 줄어요."
+ },
+ {
+  "voice": "Story: bank adviser (ko)",
+  "text": "오늘 내실 돈은 없어요. 신분증이랑 급여명세서만 가지고 지점에 오시면 돼요."
+ },
+ {
+  "voice": "Story: bank adviser (ko)",
+  "text": "원하시면 월요일 오전 10시로 예약해 드릴게요."
+ },
+ {
+  "voice": "Story: bank adviser (ko)",
+  "text": "예약됐습니다. 월요일 10시, 구로지점에서 뵐게요."
+ },
+ {
+  "voice": "Story: bank adviser (ko)",
+  "text": "알겠습니다. 언제든 1599-0000으로 연락 주세요."
+ },
+ {
+  "voice": "Story: detective (ko)",
+  "text": "한도윤 씨죠? 구로경찰서 지능범죄수사팀 류 형사입니다."
+ },
+ {
+  "voice": "Story: detective (ko)",
+  "text": "오늘 15시 12분에 한도윤 씨 누리은행 계좌로 이옥순 씨가 300만 원을 보냈습니다. 일흔한 살 어르신이고, 오늘 오전에 사기를 당하셨어요."
+ },
+ {
+  "voice": "Story: detective (ko)",
+  "text": "한도윤 씨 계좌는 사기이용계좌로 지급정지됐습니다. 자동으로 그렇게 돼요."
+ },
+ {
+  "voice": "Story: detective (ko)",
+  "text": "전화로는 아무것도 요구하지 않습니다. 내일 오전 10시에 신분증 가지고 경찰서로 오셔서, 계좌가 어떻게 쓰였는지 말씀해 주세요."
+ },
+ {
+  "voice": "Story: detective (ko)",
+  "text": "제가 진짜인지 확인하시려면 경찰서 대표번호로 전화해서 저를 찾으세요. 저는 5시에 퇴근합니다."
+ },
+ {
+  "voice": "Story: detective (ko)",
+  "text": "감사합니다. 그 돈과 관련된 메시지는 전부 가져오세요."
+ },
+ {
+  "voice": "Story: detective (ko)",
+  "text": "5시네요. 그럼 출석요구서를 우편으로 보내겠습니다."
+ },
+ {
+  "voice": "Story: fake detective (ko)",
+  "text": "한도윤 씨죠? 구로경찰서 지능범죄수사팀 류 형사입니다."
+ },
+ {
+  "voice": "Story: fake detective (ko)",
+  "text": "한도윤 씨 누리은행 계좌가 사기 조직에 이용됐습니다. 오늘 피해자가 그 계좌로 300만 원을 잃었어요."
+ },
+ {
+  "voice": "Story: fake detective (ko)",
+  "text": "협조하지 않으시면 공범으로 입건됩니다."
+ },
+ {
+  "voice": "Story: fake detective (ko)",
+  "text": "무죄를 입증하시려면 금융감독원이 관리하는 안전계좌로 예금을 옮기세요. 서울저축은행 구일공, 사공이, 일일팔팔삼삼입니다."
+ },
+ {
+  "voice": "Story: fake detective (ko)",
+  "text": "그리고 가족에게도 말하지 마세요. 비공개 수사입니다. 5시 전에 끝내셔야 해요."
+ },
+ {
+  "voice": "Story: fake detective (ko)",
+  "text": "좋습니다. 끝날 때까지 전화 끊지 마세요."
+ },
+ {
+  "voice": "Story: fake detective (ko)",
+  "text": "여보세요? 5시까지입니다. 다시 전화하죠."
+ },
+ {
+  "voice": "Story: mom (ko)",
+  "text": "도윤아… 검사라는 사람이 전화했어. 네 계좌가 범죄에 쓰였대."
+ },
+ {
+  "voice": "Story: mom (ko)",
+  "text": "엄마 예금을 안전계좌로 옮기면 너를 안 잡아간대. 엄마 지금 은행이야."
+ },
+ {
+  "voice": "Story: mom (ko)",
+  "text": "다른 사람이랑은 통화하면 안 된대. 화내지 마, 응?"
+ },
+ {
+  "voice": "Story: bank agent (ko)",
+  "text": "누리은행 사고신고센터입니다. 송금하신 계좌에 지금 바로 지급정지 요청하겠습니다."
+ },
+ {
+  "voice": "Story: bank agent (ko)",
+  "text": "경찰에도 신고하시고, 사건사고사실확인원을 3영업일 안에 가져와 주세요."
+ },
+ {
+  "voice": "Story: police 112 (ko)",
+  "text": "경찰입니다. 신고 접수했고, 은행에 그 계좌 지급정지를 요청했습니다."
+ },
+ {
+  "voice": "Story: police 112 (ko)",
+  "text": "확인원은 경찰서에 오셔서 받으세요."
+ },
+ {
+  "voice": "Story: FSS 1332 (ko)",
+  "text": "금융감독원입니다. 그 계좌에 지급정지를 요청했습니다."
+ },
+ {
+  "voice": "Story: arin (ko)",
+  "text": "도윤아? 얼마나? 알았어. 숨 쉬어. 내가 갈게."
+ },
+ {
+  "voice": "Story: mom (ko)",
+  "text": "아이고, 도윤아… 돈은 또 벌면 돼. 집에 와."
+ },
+ {
+  "voice": "Story: network message (ko)",
+  "text": "전화기가 꺼져 있어 연결할 수 없습니다."
+ },
+ {
+  "voice": "Story: network message (ko)",
+  "text": "통화 중이어서 연결할 수 없습니다."
+ },
+ {
+  "voice": "Story: siwoo (ko)",
+  "text": "형? 엄마가? 은행 학교 바로 앞이야. 지금 뛰어갈게!"
+ },
+ {
+  "voice": "Story: bank agent (ko)",
+  "text": "누리은행입니다. 어머님 계좌에 표시해 뒀습니다. 지점에서 새 계좌로 가는 이체를 막을 거예요."
+ },
+ {
+  "voice": "Story: police 112 (ko)",
+  "text": "경찰입니다. 경찰관이 지점으로 출동했습니다. 어머님께 계속 전화해 보세요."
+ },
+ {
+  "voice": "Story: arin (ko)",
+  "text": "어머님이? 지금 당장 은행에 전화해! 나도 갈게."
+ }
+]
