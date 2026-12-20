@@ -1,0 +1,250 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
+  m_Name: Training_Parcel
+  m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
+  title: A parcel held at the depot
+  isScam: 1
+  revealAtEnd: 0
+  caller:
+    displayName: 
+    number: 1588-5502
+    inContacts: 0
+    portrait: pt_courier
+    voice: 'Training: parcel courier'
+  claims: []
+  nodes:
+  - id: talk
+    lines:
+    - speaker: 0
+      text: Hello, Hangang Express. We have a parcel for you, but the address on
+        it is incomplete.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: It's held at our depot. If it isn't fixed today, it goes back to the
+        sender.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: A deadline, to hurry you.
+      rule: 0
+    - speaker: 0
+      text: I'm texting you a link now. Open it and enter your address and your card
+        number for the redelivery fee.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: A link in a text that asks for your card number.
+      rule: 7
+    - speaker: 0
+      text: It's only three thousand won. Please do it now, the truck leaves at four.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: A small sum makes a card number feel safe to give.
+      rule: 7
+    hasDecision: 1
+    decision:
+      kind: 2
+      prompt: "Open the link and pay \u20A93,000?"
+      patienceSeconds: 6
+      a:
+        label: Open it
+        playerLine: Okay, I'm opening it.
+        next: went_along
+      b:
+        label: Refuse
+        playerLine: I'll check on your app myself.
+        next: refused
+      pressure: []
+    next: 
+    holds: 0
+  endings:
+  - id: went_along
+    verdict: 0
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Thank you. Now type in the code your bank just texted you.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: refused
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Then it goes back. Your choice.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: hung_up
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines: []
+    consequence: 
+  - id: too_slow
+    verdict: 1
+    timedOut: 1
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Hello? The link expires in five minutes.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  actions: []
+  hangUpEndingId: hung_up
+  timeoutEndingId: too_slow
+  caseInfo:
+    caseTitle: 
+    claimedIdentity: 
+    ask: 
+    deadline: 17:00
+    deadlineReason: 
+    objective: 
+  questions: []
+  beats: []
+  verdict:
+    goAlong: Send the money
+    goAlongDetail: 
+    goAlongEndingId: 
+    refuse: Hang up
+    refuseDetail: Say no and end the call
+    goAlongLine: Okay. I'm sending it now.
+    refuseLine: I'm not sending anything. Goodbye.
+  video:
+    face: 
+    faked: 0
+    faceNote: 
+    waveNote: 
+  training:
+    kind: Delivery scam
+    title: A parcel held at the depot
+    instead: 'Never open a link from a call or a text. The number that called, 1588-5502,
+      is one digit off Hangang Express''s real 1588-5520: check your parcel in the
+      courier''s own app.'
+    rules: 07000000
+    callbacks:
+    - label: The number that called you
+      number: 1588-5502
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 1588-5502
+        inContacts: 0
+        portrait: pt_courier
+        voice: 'Training: parcel courier'
+      lines:
+      - speaker: 0
+        text: Did you open the link? It expires soon.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    - label: Hangang Express, on its website
+      number: 1588-5520
+      official: 1
+      noAnswer: 0
+      answeredBy:
+        displayName: Hangang Express
+        number: 1588-5520
+        inContacts: 0
+        portrait: pt_courier
+        voice: 'Training: courier office'
+      lines:
+      - speaker: 0
+        text: Hangang Express customer centre. Nothing is held at a depot in your
+          name.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+      - speaker: 0
+        text: We never ask for card numbers by text. Please delete that link.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

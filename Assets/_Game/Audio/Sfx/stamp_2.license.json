@@ -1,0 +1,11 @@
+{
+ "text": "Rubber stamp foley: a hand presses an office rubber stamp down hard on paper lying on a wooden desk, one dull thud",
+ "duration_seconds": 0.7,
+ "prompt_influence": 0.7,
+ "source": "ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan",
+ "licence": "ElevenLabs Terms, paid plan: commercial use allowed",
+ "original": "stamp_c.mp3",
+ "trim": null,
+ "file": "stamp_2.wav",
+ "length_ms": 213
+}

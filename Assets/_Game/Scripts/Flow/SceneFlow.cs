@@ -44,6 +44,17 @@ namespace DontCallMe.Flow
         /// <summary>Set before loading the Home scene to open its day select at once (the week's summary asks for it).</summary>
         public static bool ShowDays { get; set; }
 
+        /// <summary>The Room scene runs a Training session instead of a day (cleared on the way back to the title).</summary>
+        public static bool Training { get; set; }
+
+        /// <summary>Opens the Room scene on a Training session: calls back to back at the desk (<see cref="TrainingDirector"/>).</summary>
+        public static void StartTraining()
+        {
+            Training = true;
+            GameRun.PendingDay = -1;
+            Load(Room);
+        }
+
         /// <summary>Opens the Room scene on the given day of the run.</summary>
         public static void PlayDay(int day)
         {
@@ -53,6 +64,8 @@ namespace DontCallMe.Flow
 
         public static void Load(string scene)
         {
+            if (scene == Home)
+                Training = false;
             Time.timeScale = 1f;
             AudioListener.pause = false;
             SceneManager.LoadScene(scene);

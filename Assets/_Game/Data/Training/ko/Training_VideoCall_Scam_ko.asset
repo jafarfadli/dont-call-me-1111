@@ -1,0 +1,272 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
+  m_Name: Training_VideoCall_Scam_ko
+  m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
+  title: "\uC77C\uBCF8\uC5D0\uC11C \uAC78\uB824 \uC628 \uCE5C\uAD6C\uC758 \uC601\uC0C1\uD1B5\uD654"
+  isScam: 1
+  revealAtEnd: 0
+  caller:
+    displayName: "\uC720\uB098"
+    number: +81 90-4417-2290
+    inContacts: 0
+    portrait: pt_unknown
+    voice: Flo (Korean (South Korea))
+  claims: []
+  nodes:
+  - id: talk
+    lines:
+    - speaker: 0
+      text: "\uC9C0\uC6B0\uC57C! \uB098 \uC720\uB098\uC57C. \uBCF4\uC5EC? \uD558\uCE74\uD0C0\uC5ED\uC5D0\uC11C
+        \uBAA8\uB974\uB294 \uC0AC\uB78C \uD3F0 \uBE4C\uB824\uC11C \uAC70\uB294 \uAC70\uC57C."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: "\uBAA8\uB974\uB294 \uC0AC\uB78C \uD3F0\uC73C\uB85C \uAC78\uB824 \uC628
+        \uCE5C\uAD6C\uAC00 \uACE7 \uB3C8\uC744 \uBD80\uD0C1\uD569\uB2C8\uB2E4. \uB298
+        \uC5F0\uB77D\uD558\uB358 \uBC29\uBC95\uC73C\uB85C \uD655\uC778\uD558\uC138\uC694."
+      rule: 3
+    - speaker: 0
+      text: "\uB204\uAC00 \uAC00\uBC29\uC744 \uB0A0\uCE58\uAE30\uD588\uC5B4. \uD3F0,
+        \uC9C0\uAC11, \uCE74\uB4DC \uB2E4."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: "\uCE74\uD1A1\uC740 \uBCF4\uB0B4\uC9C0 \uB9C8, \uD3F0\uC744 \uADF8 \uC0AC\uB78C\uB4E4\uC774
+        \uAC00\uC838\uAC14\uC5B4. \uC5EC\uAE30\uB85C\uB9CC \uC598\uAE30\uD574."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: "\uB298 \uC4F0\uB358 \uCC44\uD305\uBC29\uC73C\uB85C \uD655\uC778\uD558\uC9C0
+        \uBABB\uD558\uAC8C \uB9C9\uC2B5\uB2C8\uB2E4."
+      rule: 3
+    - speaker: 0
+      text: "\uBD10, \uB098 \uAD1C\uCC2E\uC544, \uC880 \uB180\uB790\uC744 \uBFD0\uC774\uC57C."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: wave
+      voice: 
+      redFlag: "\uC190\uC774 \uC9C0\uB098\uAC08 \uB54C \uC5BC\uAD74\uC774 \uC190
+        \uC704\uC5D0 \uADF8\uB300\uB85C \uB5A0 \uC788\uC5C8\uC2B5\uB2C8\uB2E4. \uC18C\uD504\uD2B8\uC6E8\uC5B4\uB85C
+        \uC50C\uC6B4 \uC5BC\uAD74\uC785\uB2C8\uB2E4."
+      rule: 3
+    - speaker: 0
+      text: "\uC774 \uACC4\uC88C\uB85C 65\uB9CC \uC6D0\uB9CC \uBCF4\uB0B4 \uC904\uB798?
+        \uC608\uAE08\uC8FC\uB294 \uC774\uD558\uB298\uC774\uC57C."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: "\uCE5C\uAD6C\uC5D0\uAC8C \uC904 \uB3C8\uC778\uB370 \uBAA8\uB974\uB294
+        \uC0AC\uB78C \uACC4\uC88C\uB85C \uBCF4\uB0B4\uB77C\uACE0 \uD569\uB2C8\uB2E4."
+      rule: 3
+    hasDecision: 1
+    decision:
+      kind: 2
+      prompt: "65\uB9CC \uC6D0\uC744 \uBCF4\uB0BC\uAE4C\uC694?"
+      patienceSeconds: 5
+      a:
+        label: "\uBCF4\uB0B4\uAE30"
+        playerLine: "\uC54C\uC558\uC5B4, \uC9C0\uAE08 \uBCF4\uB0BC\uAC8C."
+        next: went_along
+      b:
+        label: "\uBA3C\uC800 \uB2E4\uC2DC \uAC78\uAE30"
+        playerLine: "\uB0B4\uAC00 \uBA3C\uC800 \uB2E4\uC2DC \uAC78\uC5B4 \uBCFC\uAC8C."
+        next: refused
+      pressure: []
+    next: 
+    holds: 0
+  endings:
+  - id: went_along
+    verdict: 0
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: "\uACE0\uB9C8\uC6CC! \uAF2D \uAC1A\uC744\uAC8C."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: refused
+    verdict: 2
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: "\uB410\uC5B4. \uACE0\uB9D9\uB2E4 \uC815\uB9D0."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: hung_up
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines: []
+    consequence: 
+  - id: too_slow
+    verdict: 1
+    timedOut: 1
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: "\uC9C0\uC6B0\uC57C? \uB4E3\uACE0 \uC788\uC5B4?"
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  actions: []
+  hangUpEndingId: hung_up
+  timeoutEndingId: too_slow
+  caseInfo:
+    caseTitle: 
+    claimedIdentity: 
+    ask: 
+    deadline: 17:00
+    deadlineReason: 
+    objective: 
+  questions: []
+  beats: []
+  verdict:
+    goAlong: Send the money
+    goAlongDetail: 
+    goAlongEndingId: 
+    refuse: Hang up
+    refuseDetail: Say no and end the call
+    goAlongLine: Okay. I'm sending it now.
+    refuseLine: I'm not sending anything. Goodbye.
+  video:
+    face: vc_yuna
+    faked: 1
+    faceNote: 
+    waveNote: 
+  training:
+    kind: "\uAC00\uC871\xB7\uC9C0\uC778 \uC0AC\uCE6D"
+    title: "\uC77C\uBCF8\uC5D0\uC11C \uAC78\uB824 \uC628 \uCE5C\uAD6C\uC758 \uC601\uC0C1\uD1B5\uD654"
+    instead: "\uC804\uD654\uB97C \uB04A\uACE0 \uB298 \uC5F0\uB77D\uD558\uB358 \uBC29\uBC95\uC73C\uB85C
+      \uD655\uC778\uD558\uC138\uC694. \uBCF8\uC778 \uBC88\uD638\uB098 \uCC44\uD305\uBC29\uC73C\uB85C\uC694.
+      \uC5BC\uAD74\uC740 \uC50C\uC6B8 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uC190\uC774
+      \uC5BC\uAD74 \uC55E\uC744 \uC9C0\uB0A0 \uB54C \uC5B4\uB5BB\uAC8C \uB418\uB294\uC9C0
+      \uBCF4\uC138\uC694."
+    rules: 03000000
+    callbacks:
+    - label: "\uAC78\uB824 \uC628 \uBC88\uD638"
+      number: +81 90-4417-2290
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: "\uC720\uB098"
+        number: +81 90-4417-2290
+        inContacts: 0
+        portrait: pt_unknown
+        voice: Flo (Korean (South Korea))
+      lines:
+      - speaker: 0
+        text: "\uC65C \uB04A\uC5C8\uC5B4? \uC81C\uBC1C, \uB098 \uBB34\uC11C\uC6CC."
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    - label: "\uC5F0\uB77D\uCC98\uC5D0 \uC800\uC7A5\uB41C \uC720\uB098"
+      number: 010-7780-1123
+      official: 1
+      noAnswer: 0
+      answeredBy:
+        displayName: "\uC720\uB098"
+        number: 010-7780-1123
+        inContacts: 0
+        portrait: pt_yuna
+        voice: Flo (Korean (South Korea))
+      lines:
+      - speaker: 0
+        text: "\uC9C0\uC6B0\uC57C? \uB098 \uD558\uCE74\uD0C0\uC5D0\uC11C \uB77C\uBA58
+          \uC904 \uC11C \uC788\uB294\uB370? \uAC00\uBC29 \uC5EC\uAE30 \uC788\uC5B4,
+          \uC65C?"
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+      - speaker: 0
+        text: "\uB204\uAC00 \uB0B4 \uC5BC\uAD74\uC744 \uC37C\uB2E4\uACE0? \uC808\uB300
+          \uBCF4\uB0B4\uC9C0 \uB9C8!"
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

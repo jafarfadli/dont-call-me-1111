@@ -1,0 +1,329 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
+  m_Name: Training_NewCard
+  m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
+  title: A card you never applied for
+  isScam: 1
+  revealAtEnd: 0
+  caller:
+    displayName: 
+    number: 070-5132-8816
+    inContacts: 0
+    portrait: pt_unknown
+    voice: 'Training: card courier'
+  claims: []
+  nodes:
+  - id: talk
+    lines:
+    - speaker: 0
+      text: Hello, Nuri Bank card delivery. Your new credit card goes out this afternoon.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 'A card you never applied for: rule 9 says hang up here.'
+      rule: 9
+    - speaker: 0
+      text: You didn't apply for one? Then someone used your name. I can put you
+        through to the fraud desk right now.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: He offers to connect you. Call the card company yourself, on a number
+        you already have.
+      rule: 9
+    - speaker: 2
+      text: The call is passed to someone else.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.2
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: This is Investigator Kang Taeho, Financial Supervisory Service.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator'
+      redFlag: 'An investigator, on a call you did not make: hang up first.'
+      rule: 1
+    - speaker: 0
+      text: Your name was used to open accounts for a fraud ring. You may be treated
+        as a suspect.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator'
+      redFlag: Identity theft and an investigation, to frighten you.
+      rule: 1
+    - speaker: 0
+      text: Don't hang up, and don't tell your family. This investigation is confidential.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator'
+      redFlag: Keeping you on the line, and alone, is how scammers take control.
+      rule: 1
+    - speaker: 0
+      text: Install FSS Secure from the link I've just sent you, so we can protect
+        your accounts.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator'
+      redFlag: An app from a link, on a stranger's word.
+      rule: 6
+    hasDecision: 1
+    decision:
+      kind: 2
+      prompt: Install the app?
+      patienceSeconds: 6
+      a:
+        label: Install it
+        playerLine: Okay, it's installing.
+        next: went_along
+      b:
+        label: Refuse
+        playerLine: No. I'm not installing anything.
+        next: refused
+      pressure: []
+    next: 
+    holds: 0
+  endings:
+  - id: went_along
+    verdict: 0
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Good. Now open it and type in your bank PIN.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator'
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: refused
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Then you'll be treated as a suspect.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator'
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: hung_up
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines: []
+    consequence: 
+  - id: too_slow
+    verdict: 1
+    timedOut: 1
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Hello? I'm sending the link again. Install it now.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator'
+      redFlag: 
+      rule: 0
+    consequence: 
+  actions: []
+  hangUpEndingId: hung_up
+  timeoutEndingId: too_slow
+  caseInfo:
+    caseTitle: 
+    claimedIdentity: 
+    ask: 
+    deadline: 17:00
+    deadlineReason: 
+    objective: 
+  questions: []
+  beats: []
+  verdict:
+    goAlong: Send the money
+    goAlongDetail: 
+    goAlongEndingId: 
+    refuse: Hang up
+    refuseDetail: Say no and end the call
+    goAlongLine: Okay. I'm sending it now.
+    refuseLine: I'm not sending anything. Goodbye.
+  video:
+    face: 
+    faked: 0
+    faceNote: 
+    waveNote: 
+  training:
+    kind: Agency impersonation
+    title: A card you never applied for
+    instead: Hang up, then call the number on the back of your own card. No real
+      agency asks you to install an app.
+    rules: 090000000100000006000000
+    callbacks:
+    - label: The number that called you
+      number: 070-5132-8816
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 070-5132-8816
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 'Training: fake investigator'
+      lines:
+      - speaker: 0
+        text: Investigator Kang. You hung up? This is serious. Install the app now.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    - label: Nuri Bank, on the back of your card
+      number: 1599-0000
+      official: 1
+      noAnswer: 0
+      answeredBy:
+        displayName: Nuri Bank
+        number: 1599-0000
+        inContacts: 0
+        portrait: pt_branch
+        voice: 'Training: Nuri Bank agent'
+      lines:
+      - speaker: 0
+        text: Nuri Bank. There's no new card in your name, and nothing is on its
+          way.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+      - speaker: 0
+        text: Whoever called you was not us. Please don't install anything.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    - label: The Financial Supervisory Service
+      number: 1332
+      official: 1
+      noAnswer: 0
+      answeredBy:
+        displayName: FSS 1332
+        number: 1332
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 'Training: FSS 1332'
+      lines:
+      - speaker: 0
+        text: This is the FSS. We never ask anyone to install an app, and we don't
+          investigate over the phone.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+      - speaker: 0
+        text: That call was a scam.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    installsApp: 1
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 'Training: fake investigator'
+      lines:
+      - speaker: 0
+        text: Yes, hello. I can confirm the call you just had was genuine. Please
+          do exactly as you were told.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0

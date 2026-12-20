@@ -1,0 +1,353 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
+  m_Name: Training_NewCard_ko
+  m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
+  title: "\uC2E0\uCCAD\uD55C \uC801 \uC5C6\uB294 \uCE74\uB4DC"
+  isScam: 1
+  revealAtEnd: 0
+  caller:
+    displayName: 
+    number: 070-5132-8816
+    inContacts: 0
+    portrait: pt_unknown
+    voice: 'Training: card courier (ko)'
+  claims: []
+  nodes:
+  - id: talk
+    lines:
+    - speaker: 0
+      text: "\uC548\uB155\uD558\uC138\uC694, \uB204\uB9AC\uC740\uD589 \uCE74\uB4DC
+        \uBC30\uC1A1\uC785\uB2C8\uB2E4. \uC2E0\uCCAD\uD558\uC2E0 \uC2E0\uC6A9\uCE74\uB4DC\uAC00
+        \uC624\uB298 \uC624\uD6C4\uC5D0 \uBC30\uC1A1\uB429\uB2C8\uB2E4."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: "\uC2E0\uCCAD\uD55C \uC801 \uC5C6\uB294 \uCE74\uB4DC\uC785\uB2C8\uB2E4.
+        9\uACC4\uBA85\uB300\uB85C\uB77C\uBA74 \uC5EC\uAE30\uC11C \uB04A\uC5B4\uC57C
+        \uD569\uB2C8\uB2E4."
+      rule: 9
+    - speaker: 0
+      text: "\uC2E0\uCCAD \uC548 \uD558\uC168\uB2E4\uACE0\uC694? \uADF8\uB7FC \uBA85\uC758\uAC00
+        \uB3C4\uC6A9\uB41C \uAC70\uC608\uC694. \uC9C0\uAE08 \uBC14\uB85C \uC0AC\uACE0
+        \uC811\uC218 \uB2F4\uB2F9\uC790 \uC5F0\uACB0\uD574 \uB4DC\uB9B4\uAC8C\uC694."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: "\uC5F0\uACB0\uD574 \uC8FC\uACA0\uB2E4\uACE0 \uD569\uB2C8\uB2E4. \uCE74\uB4DC\uC0AC\uC5D0\uB294
+        \uC774\uBBF8 \uC54C\uACE0 \uC788\uB294 \uBC88\uD638\uB85C \uC9C1\uC811 \uAC70\uC138\uC694."
+      rule: 9
+    - speaker: 2
+      text: "\uB2E4\uB978 \uC0AC\uB78C\uC5D0\uAC8C \uC5F0\uACB0\uB418\uC5C8\uC2B5\uB2C8\uB2E4."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.2
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: "\uAE08\uC735\uAC10\uB3C5\uC6D0 \uAC15\uD0DC\uD638 \uC870\uC0AC\uAD00\uC785\uB2C8\uB2E4."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator (ko)'
+      redFlag: "\uB0B4\uAC00 \uAC78\uC9C0 \uC54A\uC740 \uC804\uD654\uC5D0 \uC870\uC0AC\uAD00\uC774
+        \uB4F1\uC7A5\uD569\uB2C8\uB2E4. \uC77C\uB2E8 \uB04A\uC73C\uC138\uC694."
+      rule: 1
+    - speaker: 0
+      text: "\uACE0\uAC1D\uB2D8 \uBA85\uC758\uB85C \uC0AC\uAE30 \uC870\uC9C1\uC758
+        \uD1B5\uC7A5\uC774 \uAC1C\uC124\uB410\uC2B5\uB2C8\uB2E4. \uD53C\uC758\uC790\uB85C
+        \uC870\uC0AC\uBC1B\uC73C\uC2E4 \uC218\uB3C4 \uC788\uC2B5\uB2C8\uB2E4."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator (ko)'
+      redFlag: "\uBA85\uC758\uB3C4\uC6A9\uACFC \uC218\uC0AC \uC774\uC57C\uAE30\uB85C
+        \uAC81\uC744 \uC90D\uB2C8\uB2E4."
+      rule: 1
+    - speaker: 0
+      text: "\uC804\uD654 \uB04A\uC9C0 \uB9C8\uC2DC\uACE0 \uAC00\uC871\uC5D0\uAC8C\uB3C4
+        \uB9D0\uD558\uC9C0 \uB9C8\uC138\uC694. \uBE44\uACF5\uAC1C \uC218\uC0AC\uC785\uB2C8\uB2E4."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator (ko)'
+      redFlag: "\uC804\uD654\uB97C \uBABB \uB04A\uAC8C \uD558\uACE0 \uD63C\uC790
+        \uC788\uAC8C \uB9CC\uB4DC\uB294 \uAC83\uC774 \uC0AC\uAE30\uBC94\uC774 \uD1B5\uC81C\uD558\uB294
+        \uBC29\uC2DD\uC785\uB2C8\uB2E4."
+      rule: 1
+    - speaker: 0
+      text: "\uBC29\uAE08 \uBCF4\uB0B4 \uB4DC\uB9B0 \uB9C1\uD06C\uB85C '\uAE08\uAC10\uC6D0
+        \uBCF4\uC548' \uC571\uC744 \uC124\uCE58\uD558\uC138\uC694. \uACC4\uC88C\uB97C
+        \uBCF4\uD638\uD574 \uB4DC\uB9AC\uACA0\uC2B5\uB2C8\uB2E4."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator (ko)'
+      redFlag: "\uBAA8\uB974\uB294 \uC0AC\uB78C \uB9D0\uB9CC \uB4E3\uACE0 \uB9C1\uD06C\uB85C
+        \uC571\uC744 \uC124\uCE58\uD558\uB77C\uACE0 \uD569\uB2C8\uB2E4."
+      rule: 6
+    hasDecision: 1
+    decision:
+      kind: 2
+      prompt: "\uC571\uC744 \uC124\uCE58\uD560\uAE4C\uC694?"
+      patienceSeconds: 6
+      a:
+        label: "\uC124\uCE58\uD558\uAE30"
+        playerLine: "\uB124, \uC124\uCE58\uD558\uACE0 \uC788\uC5B4\uC694."
+        next: went_along
+      b:
+        label: "\uAC70\uC808\uD558\uAE30"
+        playerLine: "\uC544\uB2C8\uC694. \uC544\uBB34\uAC83\uB3C4 \uC124\uCE58 \uC548
+          \uD574\uC694."
+        next: refused
+      pressure: []
+    next: 
+    holds: 0
+  endings:
+  - id: went_along
+    verdict: 0
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: "\uC88B\uC2B5\uB2C8\uB2E4. \uC774\uC81C \uC571\uC744 \uC5F4\uACE0 \uC740\uD589
+        \uBE44\uBC00\uBC88\uD638\uB97C \uC785\uB825\uD558\uC138\uC694."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator (ko)'
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: refused
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: "\uADF8\uB7FC \uD53C\uC758\uC790\uB85C \uCC98\uB9AC\uB429\uB2C8\uB2E4."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator (ko)'
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: hung_up
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines: []
+    consequence: 
+  - id: too_slow
+    verdict: 1
+    timedOut: 1
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: "\uC5EC\uBCF4\uC138\uC694? \uB9C1\uD06C \uB2E4\uC2DC \uBCF4\uB0C5\uB2C8\uB2E4.
+        \uC9C0\uAE08 \uC124\uCE58\uD558\uC138\uC694."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 'Training: fake investigator (ko)'
+      redFlag: 
+      rule: 0
+    consequence: 
+  actions: []
+  hangUpEndingId: hung_up
+  timeoutEndingId: too_slow
+  caseInfo:
+    caseTitle: 
+    claimedIdentity: 
+    ask: 
+    deadline: 17:00
+    deadlineReason: 
+    objective: 
+  questions: []
+  beats: []
+  verdict:
+    goAlong: Send the money
+    goAlongDetail: 
+    goAlongEndingId: 
+    refuse: Hang up
+    refuseDetail: Say no and end the call
+    goAlongLine: Okay. I'm sending it now.
+    refuseLine: I'm not sending anything. Goodbye.
+  video:
+    face: 
+    faked: 0
+    faceNote: 
+    waveNote: 
+  training:
+    kind: "\uAE30\uAD00 \uC0AC\uCE6D"
+    title: "\uC2E0\uCCAD\uD55C \uC801 \uC5C6\uB294 \uCE74\uB4DC"
+    instead: "\uC804\uD654\uB97C \uB04A\uACE0 \uB0B4 \uCE74\uB4DC \uB4B7\uBA74\uC758
+      \uBC88\uD638\uB85C \uC9C1\uC811 \uAC70\uC138\uC694. \uC9C4\uC9DC \uAE30\uAD00\uC740
+      \uC571 \uC124\uCE58\uB97C \uC694\uAD6C\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."
+    rules: 090000000100000006000000
+    callbacks:
+    - label: "\uAC78\uB824 \uC628 \uBC88\uD638"
+      number: 070-5132-8816
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 070-5132-8816
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 'Training: fake investigator (ko)'
+      lines:
+      - speaker: 0
+        text: "\uAC15\uD0DC\uD638 \uC870\uC0AC\uAD00\uC785\uB2C8\uB2E4. \uC804\uD654\uB97C
+          \uB04A\uC73C\uC168\uC5B4\uC694? \uC2EC\uAC01\uD55C \uC0C1\uD669\uC785\uB2C8\uB2E4.
+          \uC9C0\uAE08 \uBC14\uB85C \uC571\uC744 \uC124\uCE58\uD558\uC138\uC694."
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    - label: "\uCE74\uB4DC \uB4B7\uBA74\uC758 \uB204\uB9AC\uC740\uD589 \uBC88\uD638"
+      number: 1599-0000
+      official: 1
+      noAnswer: 0
+      answeredBy:
+        displayName: "\uB204\uB9AC\uC740\uD589"
+        number: 1599-0000
+        inContacts: 0
+        portrait: pt_branch
+        voice: 'Training: Nuri Bank agent (ko)'
+      lines:
+      - speaker: 0
+        text: "\uB204\uB9AC\uC740\uD589\uC785\uB2C8\uB2E4. \uACE0\uAC1D\uB2D8 \uBA85\uC758\uB85C
+          \uC2E0\uCCAD\uB41C \uC0C8 \uCE74\uB4DC\uB294 \uC5C6\uACE0, \uBC30\uC1A1
+          \uC911\uC778 \uCE74\uB4DC\uB3C4 \uC5C6\uC2B5\uB2C8\uB2E4."
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+      - speaker: 0
+        text: "\uC804\uD654\uD55C \uC0AC\uB78C\uC740 \uC800\uD76C \uC9C1\uC6D0\uC774
+          \uC544\uB2D9\uB2C8\uB2E4. \uC544\uBB34\uAC83\uB3C4 \uC124\uCE58\uD558\uC9C0
+          \uB9C8\uC138\uC694."
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    - label: "\uAE08\uC735\uAC10\uB3C5\uC6D0"
+      number: 1332
+      official: 1
+      noAnswer: 0
+      answeredBy:
+        displayName: "\uAE08\uC735\uAC10\uB3C5\uC6D0 1332"
+        number: 1332
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 'Training: FSS 1332 (ko)'
+      lines:
+      - speaker: 0
+        text: "\uAE08\uC735\uAC10\uB3C5\uC6D0\uC785\uB2C8\uB2E4. \uC800\uD76C\uB294
+          \uC571 \uC124\uCE58\uB97C \uC694\uAD6C\uD558\uC9C0 \uC54A\uACE0, \uC804\uD654\uB85C
+          \uC218\uC0AC\uD558\uC9C0\uB3C4 \uC54A\uC2B5\uB2C8\uB2E4."
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+      - speaker: 0
+        text: "\uADF8 \uC804\uD654\uB294 \uC0AC\uAE30\uC785\uB2C8\uB2E4."
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    installsApp: 1
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 'Training: fake investigator (ko)'
+      lines:
+      - speaker: 0
+        text: "\uB124, \uC5EC\uBCF4\uC138\uC694. \uBC29\uAE08 \uBC1B\uC73C\uC2E0
+          \uC804\uD654\uB294 \uC9C4\uC9DC\uAC00 \uB9DE\uC2B5\uB2C8\uB2E4. \uB4E4\uC73C\uC2E0
+          \uB300\uB85C \uADF8\uB300\uB85C \uD558\uC138\uC694."
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0

@@ -51,6 +51,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: clinic
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: I'm calling about your appointment today, at half past six.
       spoken: 
@@ -59,6 +62,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: appointment
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 1
     decision:
       kind: 0
@@ -88,6 +94,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -115,6 +124,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -146,6 +158,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: deposit
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: 'Please send it to our payment account: Nuri Bank 5620-71-336029.'
       spoken: Please send it to our payment account. Nuri Bank, five six two zero,
@@ -158,6 +173,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: At five we release every slot that isn't confirmed. I'll hold while you
         send it.
@@ -167,6 +185,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -204,6 +225,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: The caller gave up at five. Your real appointment, on the 22nd,
       was never in danger.
   - id: go_along
@@ -219,6 +243,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: "The \u20A930,000 went into a payment company's virtual account
       that had nothing to do with your dentist. You had moved the appointment to
       the 22nd that morning."
@@ -251,6 +278,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask what the appointment is for
     playerLine: What am I booked in for?
@@ -264,6 +294,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask whose name is on the account
     playerLine: Whose name is on that account?
@@ -277,6 +310,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Offer to pay at the desk tonight
     playerLine: Can't I just pay at the desk tonight?
@@ -290,6 +326,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   beats:
   - at: 16:36
@@ -302,6 +341,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:43
     line:
       speaker: 0
@@ -313,6 +355,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:50
     line:
       speaker: 0
@@ -323,6 +368,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:55
     line:
       speaker: 0
@@ -333,6 +381,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   verdict:
     goAlong: Pay the deposit
     goAlongDetail: 
@@ -346,3 +397,22 @@ MonoBehaviour:
     faked: 0
     faceNote: 
     waveNote: 
+  training:
+    kind: 
+    title: 
+    instead: 
+    rules: 
+    callbacks: []
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

@@ -42,6 +42,9 @@ namespace DontCallMe.Data
         [Tooltip("A video call: the caller's face on the phone (empty face: a voice call).")]
         public VideoCall video = new VideoCall();
 
+        [Tooltip("Training mode only: the debrief, the rules the call is about and the numbers that can be called back.")]
+        public TrainingInfo training = new TrainingInfo();
+
         public bool IsVideo => video != null && !string.IsNullOrEmpty(video.face);
 
         public ConvNode FindNode(string id) => nodes.Find(n => n.id == id);
@@ -85,6 +88,46 @@ namespace DontCallMe.Data
         [TextArea(1, 3)] public string faceNote;
         [Tooltip("What circling the wave files: what happened when the hand passed in front of the face.")]
         [TextArea(1, 3)] public string waveNote;
+    }
+
+    /// <summary>
+    /// What Training mode needs beyond the call: the kind of call (the results group mistakes by it), the
+    /// debrief's title and advice, the official rules the call is about, and the numbers the player can
+    /// hang up and call back: the caller's own and the official ones.
+    /// </summary>
+    [Serializable]
+    public class TrainingInfo
+    {
+        [Tooltip("The kind of call, as the results name a weak spot, e.g. \"Agency impersonation\".")]
+        public string kind;
+        [Tooltip("The debrief's title, e.g. \"A card you never applied for\".")]
+        public string title;
+        [Tooltip("What to do instead (a scam), or what made it safe (a real call), in a sentence or two.")]
+        [TextArea(1, 3)] public string instead;
+        [Tooltip("The official rules (1 to 10, TrainingRules) the call is about.")]
+        public List<int> rules = new List<int>();
+        [Tooltip("The numbers offered when the player calls back.")]
+        public List<CallbackOption> callbacks = new List<CallbackOption>();
+        [Tooltip("Going along installs the caller's app: for the rest of the session, a call back to an official number reaches the scammers instead (intercept).")]
+        public bool installsApp;
+        [Tooltip("Who answers a call back once the app is on the phone, and what they say.")]
+        public CallbackOption intercept = new CallbackOption();
+    }
+
+    /// <summary>A number the player can call back in Training, and who answers it.</summary>
+    [Serializable]
+    public class CallbackOption
+    {
+        [Tooltip("Where the number comes from, e.g. \"The number that called you\", \"On the back of your card\".")]
+        public string label;
+        public string number;
+        [Tooltip("It reaches the real organisation or person: calling it settles the truth.")]
+        public bool official;
+        [Tooltip("Nobody answers (a stolen or switched-off phone): the lines are the network's message, and nothing is settled.")]
+        public bool noAnswer;
+        [Tooltip("Who answers (name, portrait, voice).")]
+        public CallerInfo answeredBy = new CallerInfo();
+        public List<ConvLine> lines = new List<ConvLine>();
     }
 
     [Serializable]
@@ -179,8 +222,15 @@ namespace DontCallMe.Data
         public string claim;
         [Tooltip("Video calls: what the caller does on camera as the line is said, e.g. \"wave\" (a hand slowly in front of the face).")]
         public string act;
+        [Tooltip("Another voice says this line (the call was passed to someone else): its voice id. Empty: the caller's voice.")]
+        public string voice;
+        [Tooltip("Training: why this line is a red flag, as the debrief explains it. Empty: an ordinary line.")]
+        [TextArea(1, 3)] public string redFlag;
+        [Tooltip("Training: the official rule (1 to 10) the red flag goes against; 0 for none.")]
+        public int rule;
 
         public string Spoken => string.IsNullOrEmpty(spoken) ? text : spoken;
+        public bool IsRedFlag => !string.IsNullOrEmpty(redFlag);
 
         public static ConvLine Caller(string text, string spoken = null, float pauseAfter = 0.4f) =>
             new ConvLine { speaker = Speaker.Caller, text = text, spoken = spoken, pauseAfter = pauseAfter };

@@ -45,6 +45,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: buyer
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: 'I''m so sorry, I''ve done something stupid. I just paid you, and my
         finger slipped: one zero too many.'
@@ -54,6 +57,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: sent
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 1
     decision:
       kind: 0
@@ -83,6 +89,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -110,6 +119,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -140,6 +152,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: My account is Hanbit Bank 620-481-207356, in my name, Bae Sujin.
       spoken: My account is Hanbit Bank, six two zero, four eight one, two zero seven
@@ -152,6 +167,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: It's my rent money. My landlord wants it by five today, and my bank says
         a reversal takes two weeks.
@@ -161,6 +179,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: I'll stay on the line. I'm really sorry about this.
       spoken: 
@@ -169,6 +190,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -206,6 +230,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: "Five o'clock passed with her \u20A9540,000 still in your account."
   - id: go_along
     verdict: 0
@@ -220,6 +247,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: "Her extra \u20A9540,000 went back to the name it came from. The
       \u20A960,000 for the monitor stays with you."
   actions:
@@ -250,6 +280,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask why her bank can't take it back
     playerLine: Can't your bank just take it back?
@@ -263,6 +296,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask whose account the money goes back to
     playerLine: Whose account is that?
@@ -275,6 +311,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Offer to settle it on Saturday
     playerLine: Can't we sort it out when you come on Saturday?
@@ -288,6 +327,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   beats:
   - at: 16:33
@@ -300,6 +342,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:40
     line:
       speaker: 0
@@ -310,6 +355,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:47
     line:
       speaker: 0
@@ -320,6 +368,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:53
     line:
       speaker: 0
@@ -330,6 +381,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:57
     line:
       speaker: 0
@@ -340,6 +394,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   verdict:
     goAlong: Send it back
     goAlongDetail: 
@@ -353,3 +410,22 @@ MonoBehaviour:
     faked: 0
     faceNote: 
     waveNote: 
+  training:
+    kind: 
+    title: 
+    instead: 
+    rules: 
+    callbacks: []
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

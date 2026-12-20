@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using DontCallMe.Audio;
+using DontCallMe.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -79,6 +80,8 @@ namespace DontCallMe.Player
         float walkStuck;
         float bobPhase;
         float bobWeight;
+        /// <summary>Half bob cycles walked so far: each one is a footstep.</summary>
+        int steps;
         Vector3 pivotRest;
         bool inputLocked;
         bool seated;
@@ -197,6 +200,9 @@ namespace DontCallMe.Player
             standing = null;
             EndDrag();
             StopWalking();
+            // The chair creaks when Jiwoo sits back down, not when the scene starts seated.
+            if (!seated && Time.timeSinceLevelLoad > 1f)
+                Sfx.Play(Sfx.Chair, 0.5f);
             seated = true;
             body.enabled = false;
             horizontalVelocity = Vector3.zero;
@@ -214,6 +220,7 @@ namespace DontCallMe.Player
         {
             if (!seated || standing != null)
                 return;
+            Sfx.Play(Sfx.Chair, 0.45f);
             standing = StartCoroutine(Stand(feet, seconds));
         }
 
@@ -416,7 +423,16 @@ namespace DontCallMe.Player
             bool walking = body.enabled && body.isGrounded && speed > 0.1f;
             bobWeight = Mathf.MoveTowards(bobWeight, walking ? Mathf.Clamp01(speed / walkSpeed) : 0f, 4f * Time.deltaTime);
             if (walking)
+            {
                 bobPhase += speed / Mathf.Max(strideLength, 0.1f) * 2f * Mathf.PI * Time.deltaTime;
+                // A footstep each time the bob comes down (every half cycle), softer when slowing.
+                int step = Mathf.FloorToInt(bobPhase / Mathf.PI);
+                if (step != steps)
+                {
+                    steps = step;
+                    Sfx.Play(Sfx.Footstep, 0.35f + 0.45f * bobWeight);
+                }
+            }
             float lift = Mathf.Abs(Mathf.Sin(bobPhase)) * bobHeight * bobWeight;
             float sway = Mathf.Sin(bobPhase) * bobSway * bobWeight;
             cameraPivot.localPosition = pivotRest + new Vector3(sway, lift + heightOffset, 0f);

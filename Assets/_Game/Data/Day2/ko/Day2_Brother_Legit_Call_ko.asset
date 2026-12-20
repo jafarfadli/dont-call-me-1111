@@ -50,6 +50,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: minjun
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: "\uBC88\uD638 \uBCF4\uACE0 \uB180\uB77C\uC9C0 \uB9C8. \uC810\uC2EC \uBA39\uACE0
         \uACC4\uB2E8\uC5D0\uC11C \uD3F0 \uB5A8\uC5B4\uB728\uB824\uC11C \uC561\uC815\uC774
@@ -61,6 +64,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 1
     decision:
       kind: 0
@@ -90,6 +96,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -118,6 +127,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -151,6 +163,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: broken
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: "\uC740\uD589 \uC571\uC774 \uADF8 \uD3F0\uC5D0 \uC788\uC5B4\uC11C \uB0B4\uAC00
         \uACB0\uC81C\uB97C \uBABB \uD574. \uB3C4\uD604\uC774\uD55C\uD14C \uBCF4\uB0B4
@@ -162,6 +177,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: "\uD55C\uBE5B\uC740\uD589 620-204-771035, \uC774\uB3C4\uD604."
       spoken: "\uD55C\uBE5B\uC740\uD589 \uC721\uC774\uACF5, \uC774\uACF5\uC0AC, \uCE60\uCE60\uC77C\uACF5\uC0BC\uC624,
@@ -174,6 +192,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: "\uC811\uC218\uAC00 5\uC2DC\uC5D0 \uB05D\uB09C\uB300. 25\uC77C\uC5D0
         \uAF2D \uAC1A\uC744\uAC8C, \uC9C4\uC9DC\uC57C. \uB04A\uC9C0 \uC54A\uACE0
@@ -186,6 +207,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -227,6 +251,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: "5\uC2DC\uAC00 \uC9C0\uB0AC\uB2E4. \uBBFC\uC900\uC774\uC758 \uD3F0\uC740
       \uADF8\uB0A0 \uBC24\uC5D0\uB3C4 \uACE0\uC7A5 \uB09C \uCC44\uC600\uB2E4."
   - id: go_along
@@ -243,6 +270,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: "28\uB9CC \uC6D0\uC740 \uBBFC\uC900\uC774\uC758 \uB8F8\uBA54\uC774\uD2B8\uC5D0\uAC8C
       \uB4E4\uC5B4\uAC14\uACE0, \uD3F0\uC740 6\uC2DC \uC804\uC5D0 \uACE0\uCCD0\uC84C\uB2E4.
       \uBAA8\uB974\uB294 \uBC88\uD638\uB294 \uC5C4\uB9C8\uAC00 \uAC00\uC871 \uCC44\uD305\uBC29\uC5D0
@@ -281,6 +311,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: "\uC65C \uC5C4\uB9C8\uD55C\uD14C \uB9D0 \uC548 \uD558\uB294\uC9C0 \uBB3B\uAE30"
     playerLine: "\uC5C4\uB9C8\uD55C\uD14C \uB9D0\uD558\uC9C0 \uADF8\uB798?"
@@ -297,6 +330,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: "\uB3C4\uD604\uC774\uAC00 \uB204\uAD6C\uC778\uC9C0 \uBB3B\uAE30"
     playerLine: "\uB3C4\uD604\uC774\uAC00 \uB204\uAD70\uB370?"
@@ -310,6 +346,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: "\uAC00\uC871 \uCC44\uD305\uBC29\uBD80\uD130 \uD655\uC778\uD558\uACA0\uB2E4\uACE0
       \uD558\uAE30"
@@ -324,6 +363,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   beats:
   - at: 16:33
@@ -336,6 +378,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:40
     line:
       speaker: 0
@@ -347,6 +392,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:47
     line:
       speaker: 0
@@ -359,6 +407,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:53
     line:
       speaker: 0
@@ -369,6 +420,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:57
     line:
       speaker: 0
@@ -379,6 +433,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   verdict:
     goAlong: "\uB3C8 \uBCF4\uB0B4\uAE30"
     goAlongDetail: 
@@ -394,3 +451,22 @@ MonoBehaviour:
     faked: 0
     faceNote: 
     waveNote: 
+  training:
+    kind: 
+    title: 
+    instead: 
+    rules: 
+    callbacks: []
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

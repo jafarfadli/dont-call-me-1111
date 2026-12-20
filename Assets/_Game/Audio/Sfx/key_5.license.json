@@ -1,0 +1,24 @@
+{
+ "text": "Laptop keyboard typing, soft plastic keystrokes, close-up foley, quiet office",
+ "duration_seconds": 2.5,
+ "prompt_influence": 0.7,
+ "source": "ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan",
+ "licence": "ElevenLabs Terms, paid plan: commercial use allowed",
+ "original": "keys3.mp3",
+ "trim": {
+  "start": 1.858,
+  "end": 2.099,
+  "duration": 0.241,
+  "score": 4.92,
+  "z": 4.92,
+  "cosine": 0.488,
+  "verdict": "strong",
+  "kind": "event",
+  "peak_dbfs": -2.2,
+  "head_db": -22.7,
+  "tail_db": -43.7,
+  "cut": ""
+ },
+ "file": "key_5.wav",
+ "length_ms": 196
+}

@@ -1,0 +1,10 @@
+{
+ "text": "An office chair creaks and squeaks once as someone stands up, close-up foley",
+ "duration_seconds": 1.0,
+ "prompt_influence": 0.7,
+ "source": "ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan",
+ "licence": "ElevenLabs Terms, paid plan: commercial use allowed",
+ "original": "chair_b.mp3",
+ "file": "chair_2.wav",
+ "length_ms": 677
+}

@@ -159,1504 +159,2314 @@ MonoBehaviour:
   - voice: Daniel
     text: Hello, is this Kim Jiwoo? This is Manager Jeon from Nuri Bank's account
       protection team.
-    clip: {fileID: 8300000, guid: d078868c395d34b7ea2860d613c9b9c6, type: 3}
+    clip: {fileID: 8300000, guid: 5eb4b1cb01ab74667844d2954c1d253f, type: 3}
   - voice: Daniel
     text: Twenty minutes ago, someone logged into your account from an unregistered
       device in Busan.
-    clip: {fileID: 8300000, guid: 0a7e80bdc683e428db272aa3be0b6970, type: 3}
+    clip: {fileID: 8300000, guid: f2dfef22c63ff4654b70b7ae5e8cdd15, type: 3}
   - voice: Daniel
     text: Miss Kim? Are you still there? This is urgent.
-    clip: {fileID: 8300000, guid: d547d6aa3953447f98fb1c0359445aba, type: 3}
+    clip: {fileID: 8300000, guid: d9652db7b3e504833a587169f88668b5, type: 3}
   - voice: Daniel
     text: That's exactly why I'm calling. A fraud ring is emptying accounts in Mapo
       today, and yours is on their list.
-    clip: {fileID: 8300000, guid: 51a6eb7e024a04272b0be85f36933d24, type: 3}
+    clip: {fileID: 8300000, guid: f5188e977bb5c45edb8d090044c7ddee, type: 3}
   - voice: Daniel
     text: I have your account ending in eight, eight, one, four on my screen, Miss
       Kim.
-    clip: {fileID: 8300000, guid: 24f0c83a445a94aa5b3516c4958ecf65, type: 3}
+    clip: {fileID: 8300000, guid: 0fb058731dc59482194837faeab7b2e4, type: 3}
   - voice: Daniel
     text: We're the protection team, not the call centre, so we call from our direct
       line.
-    clip: {fileID: 8300000, guid: dac9b5a3ed638463aa203582ea9322bf, type: 3}
+    clip: {fileID: 8300000, guid: 609dd758849b44f21ad752188ad612cb, type: 3}
   - voice: Daniel
     text: To keep your savings safe, we'll move them to a protected account until
       the security reset at five o'clock.
-    clip: {fileID: 8300000, guid: 9f6ac29610f394a8a81d5a5890523d5e, type: 3}
+    clip: {fileID: 8300000, guid: 46896016ac178405688e50793706e601, type: 3}
   - voice: Daniel
     text: Please transfer one million, two hundred thousand won to the protected
       account. Nuri Bank, one one zero, nine zero zero, five five one two zero seven.
-    clip: {fileID: 8300000, guid: 80cf742f32bb64ada821071e33fdb5da, type: 3}
+    clip: {fileID: 8300000, guid: 56b07f8cbd5384474b3bdbac0028a216, type: 3}
   - voice: Daniel
     text: Stay on the line and don't tell anyone. The fraud ring may be watching
       your messages.
-    clip: {fileID: 8300000, guid: 029de3bd4f2194ae3a8d6534bc23cbfa, type: 3}
+    clip: {fileID: 8300000, guid: 9dcd69f49e24a4078bfa5be87c3a91be, type: 3}
   - voice: Daniel
     text: I'll hold while you open your bank app. It has to be done before five.
-    clip: {fileID: 8300000, guid: cdd4ca14774f340e28df4637b3bd8b66, type: 3}
+    clip: {fileID: 8300000, guid: f0c49812ad4154b488d45a617345a520, type: 3}
   - voice: Daniel
     text: The call centre can't see protection cases, Miss Kim. If you hang up, the
       case closes and the fraud ring gets your money.
-    clip: {fileID: 8300000, guid: f1b6fcc4c9d2b41898d644a3d24a14af, type: 3}
+    clip: {fileID: 8300000, guid: cfcc3014d356e46e4bebbd9878e1698d, type: 3}
   - voice: Daniel
     text: Please, just stay with me.
-    clip: {fileID: 8300000, guid: ec7cce6018ee047a6864544b67040985, type: 3}
+    clip: {fileID: 8300000, guid: d114a8261bbce44a99061ebe678c6577, type: 3}
   - voice: Daniel
     text: It's registered to our security officer, Jeong Miran. Protection accounts
       are always in an officer's name.
-    clip: {fileID: 8300000, guid: dc2863e1c855f4e549fecbb7efba817e, type: 3}
+    clip: {fileID: 8300000, guid: e3530abf2c8a348a787b6ecf37ad83e4, type: 3}
   - voice: Daniel
     text: It's our team's direct line, Miss Kim. Every bank uses internet lines for
       calls like this.
-    clip: {fileID: 8300000, guid: 3d6586e036b1648618222c30738d55aa, type: 3}
+    clip: {fileID: 8300000, guid: c016606d7dbcf4f6d94a29a3631903c9, type: 3}
   - voice: Daniel
     text: Miss Kim? Are you still there? Please don't put me on hold for long.
-    clip: {fileID: 8300000, guid: 01ecd29392dec4dbd83eb6bb1ffe61f0, type: 3}
+    clip: {fileID: 8300000, guid: f3cfea8d905f5483fb56c89c56407b1b, type: 3}
   - voice: Daniel
     text: I've opened a protection case for you, Miss Kim, so this is official. Please
       finish the transfer.
-    clip: {fileID: 8300000, guid: 4827ae1aceb5844ea8a41c85277aa7cb, type: 3}
+    clip: {fileID: 8300000, guid: 88e0dda555db54c2f89e54e8a2834149, type: 3}
   - voice: Daniel
     text: The fraud ring just tried to log in again. We need that transfer now, Miss
       Kim.
-    clip: {fileID: 8300000, guid: e06ce5e74ffde45f6a24f3d5662c6dbe, type: 3}
+    clip: {fileID: 8300000, guid: 6bf05ac63199848dea8e0dafad497a99, type: 3}
   - voice: Daniel
     text: Seven minutes. After the reset I can't protect anything.
-    clip: {fileID: 8300000, guid: 36cde5d20552040a0a7075270392f761, type: 3}
+    clip: {fileID: 8300000, guid: 08b1a15fd2a374f0c8539e5155ed8bf9, type: 3}
   - voice: Daniel
     text: Three minutes! Please, transfer it now!
-    clip: {fileID: 8300000, guid: aa61aab51b870459a9e053b3740b842f, type: 3}
+    clip: {fileID: 8300000, guid: 09279d48bd8534038a04e86cf8df2042, type: 3}
   - voice: Daniel
     text: Miss Kim? It's five o'clock.
-    clip: {fileID: 8300000, guid: d643bf648b0df4447b30175829c32474, type: 3}
+    clip: {fileID: 8300000, guid: 5e055c359d51749c5812e4a561efea27, type: 3}
   - voice: Daniel
     text: Fine. Your account will be frozen. Don't call us when it's empty.
-    clip: {fileID: 8300000, guid: de87ed9bfd6d342c885ccaec97ead434, type: 3}
+    clip: {fileID: 8300000, guid: d0f25d665394d4557ab1a712888f2931, type: 3}
   - voice: Daniel
     text: Thank you, Miss Kim. Your money is safe with us now.
-    clip: {fileID: 8300000, guid: 1cb50347600914e2ebe27c8b37916749, type: 3}
+    clip: {fileID: 8300000, guid: 032d8ca9eb4a1491a8ca0797059a0887, type: 3}
   - voice: Daniel
     text: Don't tell anyone until tomorrow's reset.
-    clip: {fileID: 8300000, guid: 460c12f0a69ba41e78f181fc317a8264, type: 3}
+    clip: {fileID: 8300000, guid: 8834d2a8517cd405ca29d057da727790, type: 3}
   - voice: Grandpa (English (US))
     text: Hello, is this the student in three oh two, Mangwon Heights? This is Oh
       Sangchul, the manager of the Seoul Daily's Mapo branch.
-    clip: {fileID: 8300000, guid: 901c188bb718a445eb2b9e549715bc66, type: 3}
+    clip: {fileID: 8300000, guid: 211f55099af74404dbb6b5b14fc37411, type: 3}
   - voice: Grandpa (English (US))
     text: Your father took out the paper for you in March and paid up to September.
       From October, the fee hasn't been paid.
-    clip: {fileID: 8300000, guid: 69693a970240949dca86ae302e1ffc01, type: 3}
+    clip: {fileID: 8300000, guid: ff0b780d56e614231a233a3de798c159, type: 3}
   - voice: Grandpa (English (US))
     text: Hello? Student? Are you there?
-    clip: {fileID: 8300000, guid: 148cc2f7fe0be4f7f9ddc1b0a1c452bf, type: 3}
+    clip: {fileID: 8300000, guid: 1d1cecc66643f4503963bed3abc4e622, type: 3}
   - voice: Grandpa (English (US))
     text: Eighteen thousand won a month. Most readers pay three months at a time.
-    clip: {fileID: 8300000, guid: 8f0e58d402e144c24972407d378fb303, type: 3}
+    clip: {fileID: 8300000, guid: 7e707753c33eb4e67bf32b3f40aa398c, type: 3}
   - voice: Grandpa (English (US))
     text: I tried him this morning and he didn't pick up. And the paper comes to
       your door, student.
-    clip: {fileID: 8300000, guid: 45a8883ccb9d14631b891675d143a592, type: 3}
+    clip: {fileID: 8300000, guid: df8f1c6a22a4b4e89992bce16d0645bd, type: 3}
   - voice: Grandpa (English (US))
     text: We don't collect at the door any more. From this month it's by bank transfer,
       and I'm phoning every reader myself this week.
-    clip: {fileID: 8300000, guid: f645234e384474767a5e64d4373d04f8, type: 3}
+    clip: {fileID: 8300000, guid: 6625be586b17249b88cf8dd2cf0cf3c0, type: 3}
   - voice: Grandpa (English (US))
     text: October to December comes to fifty four thousand won. Please send it to
       Nuri Bank, one one zero, four five seven, eight zero three three one two. The
       account is in my name, Oh Sangchul.
-    clip: {fileID: 8300000, guid: ed1ab3e978adf421180286c5977786ea, type: 3}
+    clip: {fileID: 8300000, guid: 84db7305fea3f46c7890d48cbfc01fca, type: 3}
   - voice: Grandpa (English (US))
     text: I close the branch's books at five. Whoever hasn't paid by then comes off
       tomorrow's delivery list.
-    clip: {fileID: 8300000, guid: 291fec582d5fc48b2a9365bb0032c60d, type: 3}
+    clip: {fileID: 8300000, guid: 944305960bd5a4f21bf1545c7f591525, type: 3}
   - voice: Grandpa (English (US))
     text: I'll stay on the line while you send it.
-    clip: {fileID: 8300000, guid: 939d16dbe076e4f5ca215c993d14eb50, type: 3}
+    clip: {fileID: 8300000, guid: dd3eb4a9038e045b7973718a1bc8e559, type: 3}
   - voice: Grandpa (English (US))
     text: Mine. Oh Sangchul. A branch is its manager's own business, student, so
       the account is in my name.
-    clip: {fileID: 8300000, guid: 341196af6218742498c0fcd2cf481261, type: 3}
+    clip: {fileID: 8300000, guid: 780c488e4de5e443d834a74f0e11df4b, type: 3}
   - voice: Grandpa (English (US))
     text: Head office changed it from October. It's in this morning's paper, in the
       box on the front page.
-    clip: {fileID: 8300000, guid: bfa308c5a428b4ed88a8913cedd64552, type: 3}
+    clip: {fileID: 8300000, guid: 689e9e25ce14a40fa8b78d646bf1da65, type: 3}
   - voice: Grandpa (English (US))
     text: This mobile, student. It's the number printed in today's notice. zero one
       zero, eight two six five, three three one seven.
-    clip: {fileID: 8300000, guid: e5d2597d940eb48889a976f9045085af, type: 3}
+    clip: {fileID: 8300000, guid: 352cd4e40837544529037a2515234741, type: 3}
   - voice: Grandpa (English (US))
     text: Of course. But I close the books at five, and starting again later means
       a new sign-up.
-    clip: {fileID: 8300000, guid: 21a463631479b45d8b0db14039fff7d9, type: 3}
+    clip: {fileID: 8300000, guid: 60a0eec6e51dc4ab48c35f90b7afef07, type: 3}
   - voice: Grandpa (English (US))
     text: Student? Still there? Take your time, but I do close at five.
-    clip: {fileID: 8300000, guid: 800fa4836aa7541be832437de96c41eb, type: 3}
+    clip: {fileID: 8300000, guid: 1db1cee2af9994211bdf4e533bee3ebc, type: 3}
   - voice: Grandpa (English (US))
     text: I have forty more readers to call today. Has it gone through?
-    clip: {fileID: 8300000, guid: d8255d64ba691443c8f42ed5518a4d40, type: 3}
+    clip: {fileID: 8300000, guid: 8e33b2ad1c613486c8708bc33fa4f729, type: 3}
   - voice: Grandpa (English (US))
     text: Twelve minutes, student. I'd hate to stop the paper your father chose for
       you.
-    clip: {fileID: 8300000, guid: d8e907462c967473ba6b4b8f1a92d0c9, type: 3}
+    clip: {fileID: 8300000, guid: 6f76d64a9ae754ef2a27279e9c239a27, type: 3}
   - voice: Grandpa (English (US))
     text: Six minutes, student.
-    clip: {fileID: 8300000, guid: 1b8d8dd1eee2f471682e7b38c2a12f6b, type: 3}
+    clip: {fileID: 8300000, guid: 00c4838ef7b814ede88faaecc107474a, type: 3}
   - voice: Grandpa (English (US))
     text: Three minutes. Shall I take you off the list, then?
-    clip: {fileID: 8300000, guid: e904cee6a872a4d19a91fecb110a4fa0, type: 3}
+    clip: {fileID: 8300000, guid: 2d953131cee5d451ab48a53796245ffa, type: 3}
   - voice: Grandpa (English (US))
     text: Student? It's five, I have to close the books. Call me when you've decided.
-    clip: {fileID: 8300000, guid: 65ad421f8ebeb4271809796754e77ffb, type: 3}
+    clip: {fileID: 8300000, guid: ed93e6cf261d54aeb8e9612fae698342, type: 3}
   - voice: Grandpa (English (US))
     text: It's in. Thank you! The paper will be at your door at six, as always.
-    clip: {fileID: 8300000, guid: 0d7dcf1475a13444c98f01d941b3d4fc, type: 3}
+    clip: {fileID: 8300000, guid: aa2638afba2e14ea1ad014d8ee5f7259, type: 3}
   - voice: Grandpa (English (US))
     text: Head office changed it from October. It was in the paper last week.
-    clip: {fileID: 8300000, guid: 5d883649d5d4c40fc91a5dbc2352c442, type: 3}
+    clip: {fileID: 8300000, guid: 5e6ec14669b9b4155be13fb9bbdb76ad, type: 3}
   - voice: Grandpa (English (US))
     text: This mobile, student. The office line was cut when the branch moved. zero
       one zero, eight two six five, three three one seven.
-    clip: {fileID: 8300000, guid: 8758b9046fa93457b858c015c0cc5497, type: 3}
+    clip: {fileID: 8300000, guid: 6f7172d89d0d8479aae4da1981ec3dd9, type: 3}
   - voice: Grandpa (English (US))
     text: It's five. I'm taking you off the list.
-    clip: {fileID: 8300000, guid: 8b13b0e9d1d78466188c1262c5deabe1, type: 3}
+    clip: {fileID: 8300000, guid: 0e6f3051d710840159dddfbf710a4250, type: 3}
   - voice: Grandpa (English (US))
     text: Received. Thank you, student. Keep reading!
-    clip: {fileID: 8300000, guid: fc7bbf85aa0d9479793aa24230f7437a, type: 3}
+    clip: {fileID: 8300000, guid: 4f09e5bc10bfc4651af8db67bcba6ebe, type: 3}
   - voice: Tessa
     text: Hello, is this Jiwoo, with the monitor on Neighbour Market? It's Bae Sujin,
       the buyer.
-    clip: {fileID: 8300000, guid: 7066a70eb50dd48a09b044f449c35a44, type: 3}
+    clip: {fileID: 8300000, guid: dee9be141f946489d93c1da442fd9e87, type: 3}
   - voice: Tessa
     text: 'I''m so sorry, I''ve done something stupid. I just paid you, and my finger
       slipped: one zero too many.'
-    clip: {fileID: 8300000, guid: c3e362e639d4f4e66ad39958dfdb7b5f, type: 3}
+    clip: {fileID: 8300000, guid: a1e83bc6e49f6457face4046c8b97e56, type: 3}
   - voice: Tessa
     text: Hello? Can you hear me?
-    clip: {fileID: 8300000, guid: 832dc4c8cd6e144d688490e973c8e11d, type: 3}
+    clip: {fileID: 8300000, guid: 0d3c2c0d6a2e14e80980ed6bc7aa82fc, type: 3}
   - voice: Tessa
     text: Six hundred thousand won instead of sixty thousand.
-    clip: {fileID: 8300000, guid: c6172138882c9414f8730219da28b2d3, type: 3}
+    clip: {fileID: 8300000, guid: a1757fdcaca884525893fe09d9b16c61, type: 3}
   - voice: Tessa
     text: It went out at seven past four. Six hundred thousand won instead of sixty
       thousand.
-    clip: {fileID: 8300000, guid: bce47dd9a85564399a48a9d050e26219, type: 3}
+    clip: {fileID: 8300000, guid: 9f444619c5f684a74a085e5e4f349538, type: 3}
   - voice: Tessa
     text: So you have five hundred and forty thousand won of mine. Could you please
       send it back?
-    clip: {fileID: 8300000, guid: 7435d6689d2ec44e1b2a621896f233a7, type: 3}
+    clip: {fileID: 8300000, guid: f90db99eb54664486ade1feb855f8824, type: 3}
   - voice: Tessa
     text: My account is Hanbit Bank, six two zero, four eight one, two zero seven
       three five six, in my name, Bae Sujin.
-    clip: {fileID: 8300000, guid: 295649104950f4655814dcdacf6ca72e, type: 3}
+    clip: {fileID: 8300000, guid: 2ee979c5e2dc346d3a115659adabdcae, type: 3}
   - voice: Tessa
     text: It's my rent money. My landlord wants it by five today, and my bank says
       a reversal takes two weeks.
-    clip: {fileID: 8300000, guid: 1209b1d51aaf54298a249ecc4d1652db, type: 3}
+    clip: {fileID: 8300000, guid: 0a76bd95a11c443f3815b23a0f4b71b6, type: 3}
   - voice: Tessa
     text: I'll stay on the line. I'm really sorry about this.
-    clip: {fileID: 8300000, guid: cf81667d951dc42ee9b861be8e4a25a4, type: 3}
+    clip: {fileID: 8300000, guid: 08390e28427db4aa1939a207f746a18a, type: 3}
   - voice: Tessa
     text: Of course, please do. It should be right at the top, under my name.
-    clip: {fileID: 8300000, guid: cd6ee5f845f294fb997b0db52d7cf8d5, type: 3}
+    clip: {fileID: 8300000, guid: 7c3d35e2d47cd4c17904e789758f3691, type: 3}
   - voice: Tessa
     text: They said a wrong-transfer claim takes up to two weeks, and only if you
       agree. My rent is due today.
-    clip: {fileID: 8300000, guid: e08ba95a64f0b4bef92ed87d4f1b28d1, type: 3}
+    clip: {fileID: 8300000, guid: f93789c535d744898893f3aaaa913b6c, type: 3}
   - voice: Tessa
     text: Mine, Bae Sujin. The same name the payment came from.
-    clip: {fileID: 8300000, guid: 1a97665ef24d347f0854e4faf3485b5f, type: 3}
+    clip: {fileID: 8300000, guid: c61a29ae28f734dce9fb0faf99cdf2e6, type: 3}
   - voice: Tessa
     text: I wish I could wait. My landlord won't. Please, it's only my own money
       I'm asking for.
-    clip: {fileID: 8300000, guid: 857bf366b251048bda1b356008cd983e, type: 3}
+    clip: {fileID: 8300000, guid: 0c7cae26c753f47a7b656d6caec6aa0a, type: 3}
   - voice: Tessa
     text: Jiwoo? Have you found it? It was at seven past four.
-    clip: {fileID: 8300000, guid: 901577018f54b42dd8a29bb02a61ac01, type: 3}
+    clip: {fileID: 8300000, guid: 3627f1402e2b844fd8a63c4e7d4584ca, type: 3}
   - voice: Tessa
     text: I feel terrible bothering you. I just can't be late with the rent again.
-    clip: {fileID: 8300000, guid: 1686dae258c2245e59e28cd650d3e007, type: 3}
+    clip: {fileID: 8300000, guid: 668a185bce1b8418caf30b5e8d891b04, type: 3}
   - voice: Tessa
     text: My landlord just texted me. Could you send it now, please?
-    clip: {fileID: 8300000, guid: 8601bef093aca4152a0b344a81d45095, type: 3}
+    clip: {fileID: 8300000, guid: 25f118b518f0a4d9691c0af696a9e4a2, type: 3}
   - voice: Tessa
     text: Seven minutes. Please, Jiwoo.
-    clip: {fileID: 8300000, guid: b2b8a0e5fdcc84044b5539264d693575, type: 3}
+    clip: {fileID: 8300000, guid: 8e6bd38fe19264d5d8865ed9fd9d7365, type: 3}
   - voice: Tessa
     text: Three minutes! Please just send it back!
-    clip: {fileID: 8300000, guid: 64ff69c5a35dc4fbea97689374a422ce, type: 3}
+    clip: {fileID: 8300000, guid: 62b0a1c7de1c34f1590c3af17be84c09, type: 3}
   - voice: Tessa
     text: It's five. I'll have to ask my bank, then. Two weeks...
-    clip: {fileID: 8300000, guid: 970b67549ce224835992190f54bb186e, type: 3}
+    clip: {fileID: 8300000, guid: b6bf6213108ed4399b84b0e0a3ad48b1, type: 3}
   - voice: Tessa
     text: It's here! Thank you so much. I'll bring you a coffee on Saturday.
-    clip: {fileID: 8300000, guid: a18109d2be50a4789a9358db46fe4ccc, type: 3}
+    clip: {fileID: 8300000, guid: 1416201c76f714d6d9a8af7762f5a5a5, type: 3}
   - voice: Tessa
     text: Please do, but it can take a while to show up between banks. It has left
       my account, I promise.
-    clip: {fileID: 8300000, guid: 503bfb314327b4a28b4deef74efcee48, type: 3}
+    clip: {fileID: 8300000, guid: d61deca62ada14db49885743fcb4cedc, type: 3}
   - voice: Tessa
     text: Forget it. I'll report you to the market.
-    clip: {fileID: 8300000, guid: 316fbb19014534ec487199c6e68af5cb, type: 3}
+    clip: {fileID: 8300000, guid: 037097c2a56d24a64a4dea4956769a4a, type: 3}
   - voice: Tessa
     text: Oh, thank you. You're a lifesaver. See you on Saturday!
-    clip: {fileID: 8300000, guid: daf3e873ddd7a43a983223c7fc8fed78, type: 3}
+    clip: {fileID: 8300000, guid: 65ee66cb6d1414304bfea2eebb5b82c8, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uC5EC\uBCF4\uC138\uC694, \uAE40\uC9C0\uC6B0 \uC528 \uB418\uC2DC\uC8E0?
       \uB204\uB9AC\uC740\uD589 \uACC4\uC88C\uBCF4\uD638\uD300 \uC804 \uACFC\uC7A5\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 8e0156cab031547f0a535f5b5999d7f1, type: 3}
+    clip: {fileID: 8300000, guid: 3f63526ee7ef0409591012482de4259d, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "20\uBD84 \uC804\uC5D0 \uBD80\uC0B0\uC5D0\uC11C \uB4F1\uB85D\uB418\uC9C0
       \uC54A\uC740 \uAE30\uAE30\uB85C \uACE0\uAC1D\uB2D8 \uACC4\uC88C\uC5D0 \uB85C\uADF8\uC778\uD55C
       \uAE30\uB85D\uC774 \uC788\uC2B5\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 201b7f8814b68490489705869f0ea94e, type: 3}
+    clip: {fileID: 8300000, guid: fec16e984cdcb44abb10119538ff4f16, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uAE40\uC9C0\uC6B0 \uC528? \uB4E3\uACE0 \uACC4\uC138\uC694? \uAE09\uD55C
       \uC77C\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: c90fb1e0ea7304b5f84bb5d30d6e41c9, type: 3}
+    clip: {fileID: 8300000, guid: c47e24a03045d4b45953266ab9d32bb3, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uADF8\uB798\uC11C \uC804\uD654\uB4DC\uB9B0 \uAC81\uB2C8\uB2E4. \uC624\uB298
       \uB9C8\uD3EC\uC5D0\uC11C \uC0AC\uAE30 \uC870\uC9C1\uC774 \uACC4\uC88C\uB97C
       \uD138\uACE0 \uC788\uB294\uB370, \uACE0\uAC1D\uB2D8 \uACC4\uC88C\uAC00 \uADF8
       \uBA85\uB2E8\uC5D0 \uC788\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 132736ca28a16475c8104175cc23ff18, type: 3}
+    clip: {fileID: 8300000, guid: 66c50adf7381446d6b7863ce439885e6, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uC9C0\uAE08 \uC81C \uD654\uBA74\uC5D0 \uB05D\uC790\uB9AC \uD314\uD314\uC77C\uC0AC\uC778
       \uACE0\uAC1D\uB2D8 \uACC4\uC88C\uAC00 \uB5A0 \uC788\uC2B5\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 91445caf809ff4186a7dfdc64c557a14, type: 3}
+    clip: {fileID: 8300000, guid: 1f49347f3b44f433692e0c8d8d945e79, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uC800\uD76C\uB294 \uACE0\uAC1D\uC13C\uD130\uAC00 \uC544\uB2C8\uB77C \uBCF4\uD638\uD300\uC774\uB77C
       \uC9C1\uD1B5 \uBC88\uD638\uB85C \uC5F0\uB77D\uB4DC\uB9BD\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 96bc2ce0139dc46a5ae1caaeff875549, type: 3}
+    clip: {fileID: 8300000, guid: 020ec0bf2b5f448b89f17b8ce9c420a4, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uACE0\uAC1D\uB2D8 \uC608\uAE08\uC744 \uC9C0\uD0A4\uAE30 \uC704\uD574
       \uB2E4\uC12F \uC2DC \uBCF4\uC548 \uCD08\uAE30\uD654 \uB54C\uAE4C\uC9C0 \uBCF4\uD638\uACC4\uC88C\uB85C
       \uC62E\uACA8 \uB450\uACA0\uC2B5\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 9e9b386e294ab4b03bfebaf1fefd56cc, type: 3}
+    clip: {fileID: 8300000, guid: 4a8a4771c11a946d182204ac5e491a08, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uBCF4\uD638\uACC4\uC88C\uB85C \uBC31\uC774\uC2ED\uB9CC \uC6D0\uC744 \uC774\uCCB4\uD574
       \uC8FC\uC138\uC694. \uB204\uB9AC\uC740\uD589, \uC77C\uC77C\uACF5, \uAD6C\uACF5\uACF5,
       \uC624\uC624\uC77C\uC774\uACF5\uCE60\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 4b6fe31653692466b97cab0b9f6a9e9f, type: 3}
+    clip: {fileID: 8300000, guid: 1ebf3676847134f3285db8bc3866992e, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uC804\uD654 \uB04A\uC9C0 \uB9C8\uC2DC\uACE0 \uC544\uBB34\uC5D0\uAC8C\uB3C4
       \uB9D0\uD558\uC9C0 \uB9C8\uC138\uC694. \uC0AC\uAE30 \uC870\uC9C1\uC774 \uACE0\uAC1D\uB2D8
       \uBA54\uC2DC\uC9C0\uB97C \uBCF4\uACE0 \uC788\uC744 \uC218\uB3C4 \uC788\uC2B5\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: ff1174edb1b0747d8996f615f701998f, type: 3}
+    clip: {fileID: 8300000, guid: 1e688194cd1f34179aa387e9521f2609, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uC740\uD589 \uC571 \uC5EC\uC2DC\uB294 \uB3D9\uC548 \uAE30\uB2E4\uB9AC\uACA0\uC2B5\uB2C8\uB2E4.
       \uB2E4\uC12F \uC2DC \uC804\uC5D0 \uB05D\uB0B4\uC57C \uD569\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 33e3fe72dc12140de8921c04da22b718, type: 3}
+    clip: {fileID: 8300000, guid: 23512a4d84f654318b233ed22e94c31b, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uACE0\uAC1D\uC13C\uD130\uC5D0\uC11C\uB294 \uBCF4\uD638 \uC0AC\uAC74 \uB0B4\uC6A9\uC744
       \uBCFC \uC218 \uC5C6\uC2B5\uB2C8\uB2E4. \uC804\uD654\uB97C \uB04A\uC73C\uC2DC\uBA74
       \uC0AC\uAC74\uC774 \uC885\uB8CC\uB418\uACE0 \uC0AC\uAE30 \uC870\uC9C1\uC774
       \uB3C8\uC744 \uAC00\uC838\uAC11\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 44de089b95ad64c49bbb919ffad2239d, type: 3}
+    clip: {fileID: 8300000, guid: b50a6ff7985494d2e9e1d5febbf39c6e, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uC81C\uBC1C \uC800\uB791 \uD1B5\uD654\uB97C \uC720\uC9C0\uD574 \uC8FC\uC138\uC694."
-    clip: {fileID: 8300000, guid: 793f54567a8e64e1d933a4c3db18ea10, type: 3}
+    clip: {fileID: 8300000, guid: 1ca86e28bea644204a03ca0f0f6c7f34, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uC800\uD76C \uBCF4\uC548 \uB2F4\uB2F9\uC790 \uC815\uBBF8\uB780 \uBA85\uC758\uB85C
       \uB418\uC5B4 \uC788\uC2B5\uB2C8\uB2E4. \uBCF4\uD638\uACC4\uC88C\uB294 \uD56D\uC0C1
       \uB2F4\uB2F9 \uC9C1\uC6D0 \uBA85\uC758\uB85C \uAC1C\uC124\uB3FC\uC694."
-    clip: {fileID: 8300000, guid: f6fad44355f354a978fcbb54a77d5a6b, type: 3}
+    clip: {fileID: 8300000, guid: 5027d9bf5aef64d4f89a9c2337fd24d0, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uC800\uD76C \uD300 \uC9C1\uD1B5 \uBC88\uD638\uC785\uB2C8\uB2E4. \uC740\uD589\uB4E4\uC740
       \uC774\uB7F0 \uC804\uD654\uC5D0 \uB2E4 \uC778\uD130\uB137\uC804\uD654\uB97C
       \uC368\uC694."
-    clip: {fileID: 8300000, guid: 6884be8e4894a410482d3184835aa32d, type: 3}
+    clip: {fileID: 8300000, guid: 0d7e95e6274cd4b5a96613e88bad2141, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uAE40\uC9C0\uC6B0 \uC528? \uACC4\uC138\uC694? \uB108\uBB34 \uC624\uB798
       \uAE30\uB2E4\uB9AC\uAC8C \uD558\uC9C0 \uB9C8\uC138\uC694."
-    clip: {fileID: 8300000, guid: 4a6dd7c35a7c240f9a090e907c15e6e7, type: 3}
+    clip: {fileID: 8300000, guid: deafc67132f4b4579a59d751bdd2a332, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uACE0\uAC1D\uB2D8 \uC55E\uC73C\uB85C \uBCF4\uD638 \uC0AC\uAC74\uC744
       \uC811\uC218\uD574 \uB480\uC2B5\uB2C8\uB2E4. \uACF5\uC2DD \uC808\uCC28\uC608\uC694.
       \uC774\uCCB4\uB97C \uB9C8\uBB34\uB9AC\uD574 \uC8FC\uC138\uC694."
-    clip: {fileID: 8300000, guid: 27203ba3471c04699a436a6ec1c0c69f, type: 3}
+    clip: {fileID: 8300000, guid: 1c0798e1630934edcac9391071e02f61, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uBC29\uAE08 \uC0AC\uAE30 \uC870\uC9C1\uC774 \uB610 \uB85C\uADF8\uC778\uC744
       \uC2DC\uB3C4\uD588\uC2B5\uB2C8\uB2E4. \uC9C0\uAE08 \uBC14\uB85C \uC774\uCCB4\uD558\uC154\uC57C
       \uD574\uC694."
-    clip: {fileID: 8300000, guid: e138290b7b4ca45018c351b1a6c2039b, type: 3}
+    clip: {fileID: 8300000, guid: 3e953300c1cf5473eb5b29a33dd6eba5, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uCE60 \uBD84 \uB0A8\uC558\uC2B5\uB2C8\uB2E4. \uCD08\uAE30\uD654\uB418\uBA74
       \uC800\uB3C4 \uC544\uBB34\uAC83\uB3C4 \uC9C0\uCF1C \uB4DC\uB9B4 \uC218 \uC5C6\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 2954b8945cd3e4777b6fa7ddfd4af23a, type: 3}
+    clip: {fileID: 8300000, guid: 66c59b201043741a3bba160197077a6f, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uC0BC \uBD84 \uB0A8\uC558\uC5B4\uC694! \uC81C\uBC1C \uC9C0\uAE08 \uC774\uCCB4\uD558\uC138\uC694!"
-    clip: {fileID: 8300000, guid: 6603affe2c7c944bba5d1196b06e3c01, type: 3}
+    clip: {fileID: 8300000, guid: d28bb00db90a24001bcd8c51fd889dbf, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uAE40\uC9C0\uC6B0 \uC528? \uB2E4\uC12F \uC2DC\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: b49b370dc92474687b1d0918660ea19b, type: 3}
+    clip: {fileID: 8300000, guid: f17db2e1414c74731a24bdfd57adddf2, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uC88B\uC2B5\uB2C8\uB2E4. \uACC4\uC88C\uAC00 \uB3D9\uACB0\uB420 \uAC81\uB2C8\uB2E4.
       \uD145 \uBE44\uC5B4\uB3C4 \uC800\uD76C\uD55C\uD14C \uC5F0\uB77D\uD558\uC9C0
       \uB9C8\uC138\uC694."
-    clip: {fileID: 8300000, guid: 97fc92c0e88c249ec8c14acdcea99d12, type: 3}
+    clip: {fileID: 8300000, guid: abee672dcdf8c43aba1e59a87941b6a3, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4, \uAE40\uC9C0\uC6B0 \uC528. \uC774\uC81C
       \uACE0\uAC1D\uB2D8 \uB3C8\uC740 \uC548\uC804\uD569\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 59f10ed56fbd04ed6b81ede49357836d, type: 3}
+    clip: {fileID: 8300000, guid: e671b5a657fed4f02b4e9cfc5b3100d4, type: 3}
   - voice: Rocko (Korean (South Korea))
     text: "\uB0B4\uC77C \uCD08\uAE30\uD654 \uC804\uAE4C\uC9C0\uB294 \uC544\uBB34\uC5D0\uAC8C\uB3C4
       \uB9D0\uD558\uC9C0 \uB9C8\uC138\uC694."
-    clip: {fileID: 8300000, guid: 4c2393518fda5410e9d02f90259dd10d, type: 3}
+    clip: {fileID: 8300000, guid: bf36be44566054aaa8b46a0ab0f301ca, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC5EC\uBCF4\uC138\uC694, \uB9DD\uC6D0\uD558\uC774\uCE20 \uC0BC\uBC31\uC774
       \uD638 \uD559\uC0DD \uB9DE\uC9C0\uC694? \uC11C\uC6B8\uB370\uC77C\uB9AC \uB9C8\uD3EC\uC9C0\uAD6D\uC7A5
       \uC624\uC0C1\uCCA0\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 283b887ebd2644927becfda09f559c21, type: 3}
+    clip: {fileID: 8300000, guid: 73c8ad371465a44a99a9744df1dbb04f, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC0BC\uC6D4\uC5D0 \uC544\uBC84\uB2D8\uC774 \uD559\uC0DD \uC55E\uC73C\uB85C
       \uC2E0\uBB38\uC744 \uC2E0\uCCAD\uD558\uC2DC\uBA74\uC11C \uAD6C\uC6D4\uBD84\uAE4C\uC9C0
       \uB0B4\uC168\uC5B4\uC694. \uC2DC\uC6D4\uBD80\uD130\uB294 \uAD6C\uB3C5\uB8CC\uAC00
       \uC548 \uB4E4\uC5B4\uC654\uACE0\uC694."
-    clip: {fileID: 8300000, guid: b685fb00334c8419fa8e53cebd6b3583, type: 3}
+    clip: {fileID: 8300000, guid: c3cbda686765c476fa3f6a10ba1ebb0f, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC5EC\uBCF4\uC138\uC694? \uD559\uC0DD? \uB4E3\uACE0 \uC788\uC5B4\uC694?"
-    clip: {fileID: 8300000, guid: 6621cae935c5048e1bfd0134ad09d468, type: 3}
+    clip: {fileID: 8300000, guid: 68776c536be504051b8918f6077accf2, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uD55C \uB2EC\uC5D0 \uB9CC \uD314\uCC9C \uC6D0\uC774\uC5D0\uC694. \uBCF4\uD1B5
       \uC11D \uB2EC \uCE58\uB97C \uD55C \uBC88\uC5D0\uB4E4 \uB0B4\uC138\uC694."
-    clip: {fileID: 8300000, guid: 2385c10ca2c954d209f5534c84ff7c2d, type: 3}
+    clip: {fileID: 8300000, guid: 8617bf178f62741d48d980306b15693e, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC544\uCE68\uC5D0 \uC544\uBC84\uB2D8\uAED8 \uC804\uD654\uB4DC\uB838\uB294\uB370
       \uC548 \uBC1B\uC73C\uC2DC\uB354\uB77C\uACE0\uC694. \uADF8\uB9AC\uACE0 \uC2E0\uBB38\uC740
       \uD559\uC0DD \uC9D1\uC73C\uB85C \uB4E4\uC5B4\uAC00\uC796\uC544\uC694."
-    clip: {fileID: 8300000, guid: 4033d06233cef4e3485db12cf1ed1388, type: 3}
+    clip: {fileID: 8300000, guid: e93cb2c60ca9b4636a93ba0a42ffadbe, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC774\uC81C \uBC29\uBB38 \uC218\uAE08\uC740 \uC548 \uD574\uC694. \uC774\uBC88
       \uB2EC\uBD80\uD130\uB294 \uACC4\uC88C\uC774\uCCB4\uB85C \uBC1B\uACE0, \uC774\uBC88
       \uC8FC\uC5D0 \uC81C\uAC00 \uB3C5\uC790\uBD84\uB4E4\uAED8 \uC77C\uC77C\uC774
       \uC804\uD654\uB4DC\uB9AC\uACE0 \uC788\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: ed6d3037b6f1b4f1984c1e97b9a7f7d2, type: 3}
+    clip: {fileID: 8300000, guid: e1bc3b692571742cfae71b52f22c4b72, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC2DC\uC6D4\uBD80\uD130 \uC2ED\uC774\uC6D4\uAE4C\uC9C0 \uC624\uB9CC \uC0AC\uCC9C
       \uC6D0\uC774\uC5D0\uC694. \uB204\uB9AC\uC740\uD589 \uC77C\uC77C\uACF5, \uC0AC\uC624\uCE60,
       \uD314\uACF5\uC0BC\uC0BC\uC77C\uC774\uB85C \uBCF4\uB0B4 \uC8FC\uC138\uC694.
       \uC608\uAE08\uC8FC\uB294 \uC800, \uC624\uC0C1\uCCA0\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 47eb751da03514130ae16e531555d0a2, type: 3}
+    clip: {fileID: 8300000, guid: ae96d89deb4174b12974f6feae0c13b8, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC9C0\uAD6D \uC7A5\uBD80\uB97C \uB2E4\uC12F \uC2DC\uC5D0 \uB9C8\uAC10\uD574\uC694.
       \uADF8\uB54C\uAE4C\uC9C0 \uC548 \uB4E4\uC5B4\uC628 \uC9D1\uC740 \uB0B4\uC77C
       \uBC30\uB2EC \uBA85\uB2E8\uC5D0\uC11C \uBE60\uC9D1\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 8af6edac7bda54747997ad7f57bd8a0e, type: 3}
+    clip: {fileID: 8300000, guid: 4b2cd366d74e1427dbb1fdbaae9460ab, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uBCF4\uB0B4\uC2DC\uB294 \uB3D9\uC548 \uAE30\uB2E4\uB9B4\uAC8C\uC694."
-    clip: {fileID: 8300000, guid: 5733d53e5a58a4533a0884b8192982c6, type: 3}
+    clip: {fileID: 8300000, guid: b4e3160fb69684597894691f930bdaf3, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC81C \uBA85\uC758\uC608\uC694. \uC624\uC0C1\uCCA0. \uC9C0\uAD6D\uC740
       \uC9C0\uAD6D\uC7A5 \uAC1C\uC778 \uC0AC\uC5C5\uC774\uB77C \uACC4\uC88C\uB3C4
       \uC81C \uC774\uB984\uC73C\uB85C \uB3FC \uC788\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 9c34a76ca01194e2b94965f8d5b05f22, type: 3}
+    clip: {fileID: 8300000, guid: 24fdfa5961b46466195cd0b3487ea2c0, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uBCF8\uC0AC\uC5D0\uC11C \uC2DC\uC6D4\uBD80\uD130 \uBC14\uAFE8\uC5B4\uC694.
       \uC624\uB298 \uC544\uCE68 \uC2E0\uBB38 \uC77C \uBA74 \uBC15\uC2A4\uC5D0 \uC2E4\uB838\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 1e2723cc1128a4979ba8e5d8cbe40bc3, type: 3}
+    clip: {fileID: 8300000, guid: 141ff2d2e532c4067b8482f94b911a8e, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC774 \uD734\uB300\uD3F0\uC774\uC5D0\uC694, \uD559\uC0DD. \uC624\uB298
       \uC54C\uB9BC\uC5D0 \uC2E4\uB9B0 \uBC88\uD638 \uADF8\uB300\uB85C\uC608\uC694.
       \uACF5\uC77C\uACF5, \uD314\uC774\uC721\uC624, \uC0BC\uC0BC\uC77C\uCE60."
-    clip: {fileID: 8300000, guid: 84ed93edd2b47486c9ddc3b92a46ad75, type: 3}
+    clip: {fileID: 8300000, guid: b42d4de3966c74f22a6e23e07b23d689, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uADF8\uB7EC\uC138\uC694. \uB2E4\uB9CC \uC7A5\uBD80\uB97C \uB2E4\uC12F
       \uC2DC\uC5D0 \uB9C8\uAC10\uD558\uACE0, \uB098\uC911\uC5D0 \uB2E4\uC2DC \uB123\uC73C\uB824\uBA74
       \uC0C8\uB85C \uC2E0\uCCAD\uD558\uC154\uC57C \uD574\uC694."
-    clip: {fileID: 8300000, guid: 21988eb7c9e664cbea7daf834bcfb7a8, type: 3}
+    clip: {fileID: 8300000, guid: 96bb5408ffcbe4845887c55b61418bce, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uD559\uC0DD? \uB4E3\uACE0 \uC788\uC5B4\uC694? \uCC9C\uCC9C\uD788 \uD574\uC694,
       \uADFC\uB370 \uB2E4\uC12F \uC2DC\uC5D0\uB294 \uB9C8\uAC10\uD574\uC57C \uD574\uC694."
-    clip: {fileID: 8300000, guid: 775a62cf44f4c4e22beaf959ac5d34bf, type: 3}
+    clip: {fileID: 8300000, guid: 81acd6e04980e4674adb0d67acb7f9d6, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC624\uB298 \uC804\uD654\uB4DC\uB9B4 \uC9D1\uC774 \uC544\uC9C1 \uB9C8\uD754
       \uACF3 \uB0A8\uC558\uC5B4\uC694. \uC774\uCCB4\uB294 \uB410\uB098\uC694?"
-    clip: {fileID: 8300000, guid: 86a6e1f22d23a47038a8df511803b047, type: 3}
+    clip: {fileID: 8300000, guid: 4fa5f04b70f1b41f881dfbfaa005fb6c, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC2ED\uC774 \uBD84 \uB0A8\uC558\uC5B4\uC694. \uC544\uBC84\uB2D8\uC774
       \uACE8\uB77C \uC8FC\uC2E0 \uC2E0\uBB38\uC778\uB370 \uB04A\uAE30\uBA74 \uC544\uAE5D\uC796\uC544\uC694."
-    clip: {fileID: 8300000, guid: ea25e2dd1e7d240c286ff4d6954cb090, type: 3}
+    clip: {fileID: 8300000, guid: fb50841e7858c40ad83f98bcc195e407, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC721 \uBD84 \uB0A8\uC558\uC5B4\uC694, \uD559\uC0DD."
-    clip: {fileID: 8300000, guid: a81583cb0cd0d4da798134a66ac46478, type: 3}
+    clip: {fileID: 8300000, guid: d2ec11a0dd2cf42fc9eaa74c39b0e75b, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC0BC \uBD84 \uB0A8\uC558\uC5B4\uC694. \uADF8\uB7FC \uBA85\uB2E8\uC5D0\uC11C
       \uBE84\uAE4C\uC694?"
-    clip: {fileID: 8300000, guid: cb33469229bc94e5cb03304837c9624b, type: 3}
+    clip: {fileID: 8300000, guid: bdf7135c609de46dc99e21a416a7b90c, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uD559\uC0DD? \uB2E4\uC12F \uC2DC\uB77C \uC7A5\uBD80\uB97C \uB9C8\uAC10\uD574\uC57C
       \uD574\uC694. \uB9C8\uC74C \uC815\uD574\uC9C0\uBA74 \uC804\uD654 \uC918\uC694."
-    clip: {fileID: 8300000, guid: 65935d41f7e0d43bdb83d28339fdcf8e, type: 3}
+    clip: {fileID: 8300000, guid: 8fb33c0b56a6d480abc2afc473299be2, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uB4E4\uC5B4\uC654\uC5B4\uC694. \uACE0\uB9C8\uC6CC\uC694! \uC2E0\uBB38\uC740
       \uB298 \uADF8\uB807\uB4EF \uC5EC\uC12F \uC2DC\uC5D0 \uBB38 \uC55E\uC5D0 \uC788\uC744
       \uAC70\uC608\uC694."
-    clip: {fileID: 8300000, guid: 9eb5db98f736e44f5a7a98658c9ac0ab, type: 3}
+    clip: {fileID: 8300000, guid: 7c0a835fae4bb4b7986cbe7a784f8c98, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uBCF8\uC0AC\uC5D0\uC11C \uC2DC\uC6D4\uBD80\uD130 \uBC14\uAFE8\uC5B4\uC694.
       \uC9C0\uB09C\uC8FC \uC2E0\uBB38\uC5D0 \uB0AC\uC5C8\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: a21d4e191494c407488e2e63b88bb9db, type: 3}
+    clip: {fileID: 8300000, guid: f213ccac9f9b442db9cc144bf04706be, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uC774 \uD734\uB300\uD3F0\uC774\uC5D0\uC694, \uD559\uC0DD. \uC9C0\uAD6D
       \uC774\uC0AC\uD558\uBA74\uC11C \uC0AC\uBB34\uC2E4 \uC804\uD654\uB294 \uC5C6\uC574\uC5B4\uC694.
       \uACF5\uC77C\uACF5, \uD314\uC774\uC721\uC624, \uC0BC\uC0BC\uC77C\uCE60."
-    clip: {fileID: 8300000, guid: 46026877328084027b66127878955d81, type: 3}
+    clip: {fileID: 8300000, guid: 56020208a7edb4d83a12a8ebcf92e091, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uB2E4\uC12F \uC2DC\uB124\uC694. \uBA85\uB2E8\uC5D0\uC11C \uBE7C\uACA0\uC2B5\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 96b91e0415aec4d1f828fbe37aac9056, type: 3}
+    clip: {fileID: 8300000, guid: 600af3118b2a241f5b6a1b31df240a27, type: 3}
   - voice: Grandpa (Korean (South Korea))
     text: "\uB4E4\uC5B4\uC654\uB124\uC694. \uACE0\uB9C8\uC6CC\uC694, \uD559\uC0DD.
       \uC2E0\uBB38 \uC5F4\uC2EC\uD788 \uBD10\uC694!"
-    clip: {fileID: 8300000, guid: 22278391d91a8454f8ef44819765049d, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: 6d5fae6ab4a3841af8dcebbc9e741135, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uC5EC\uBCF4\uC138\uC694, \uC774\uC6C3\uB9C8\uCF13\uC5D0 \uBAA8\uB2C8\uD130
       \uC62C\uB9AC\uC2E0 \uC9C0\uC6B0 \uB2D8 \uB9DE\uC73C\uC2DC\uC8E0? \uAD6C\uB9E4\uD558\uAE30\uB85C
       \uD55C \uBC30\uC218\uC9C4\uC774\uC5D0\uC694."
-    clip: {fileID: 8300000, guid: b58870847fc0446e99e3a956da0907f9, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: 7d46d1fd70e244a279e5a198d3a2aa41, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uC815\uB9D0 \uC8C4\uC1A1\uD55C\uB370 \uC81C\uAC00 \uC2E4\uC218\uB97C
       \uD588\uC5B4\uC694. \uBC29\uAE08 \uC785\uAE08\uD558\uB2E4\uAC00 \uC190\uC774
       \uBBF8\uB044\uB7EC\uC838\uC11C \uC601\uC744 \uD558\uB098 \uB354 \uB20C\uB800\uC9C0
       \uBB50\uC608\uC694."
-    clip: {fileID: 8300000, guid: b887fe6d5cc0e40f1bef7ae409ab8a8c, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: 92e2cceabbde4438a9d26818a7407697, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uC5EC\uBCF4\uC138\uC694? \uB4E4\uB9AC\uC138\uC694?"
-    clip: {fileID: 8300000, guid: 3e3f5cc384b814c8eae7ac02f53773d3, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: ce6beefe57b0a4b53b0199d0c52618e7, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uC721\uB9CC \uC6D0\uC744 \uBCF4\uB0B8\uB2E4\uB294 \uAC8C \uC721\uC2ED\uB9CC
       \uC6D0\uC774 \uB098\uAC14\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 7dc14e2d6c41145d996a27ac621a8b62, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: a80dbb83fa7504765b9381497350b86d, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uB124 \uC2DC \uCE60 \uBD84\uC5D0 \uB098\uAC14\uC5B4\uC694. \uC721\uB9CC
       \uC6D0\uC744 \uBCF4\uB0B8\uB2E4\uB294 \uAC8C \uC721\uC2ED\uB9CC \uC6D0\uC774
       \uB098\uAC14\uACE0\uC694."
-    clip: {fileID: 8300000, guid: 810fe58e540b4438bb23d0962f153a3e, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: f5f27decc645748df8457144eb9aa541, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uADF8\uB7EC\uB2C8\uAE4C \uC9C0\uC6B0 \uB2D8\uD55C\uD14C \uC81C \uB3C8
       \uC624\uC2ED\uC0AC\uB9CC \uC6D0\uC774 \uAC00 \uC788\uC5B4\uC694. \uADF8\uAC83\uB9CC
       \uB3CC\uB824\uC8FC\uC2E4 \uC218 \uC788\uC744\uAE4C\uC694?"
-    clip: {fileID: 8300000, guid: eb387d7b76626472ab5b60c9631b5dbe, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: 93c698ea0da2e4083958c65a4d751bbd, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uC81C \uACC4\uC88C\uB294 \uD55C\uBE5B\uC740\uD589 \uC721\uC774\uACF5,
       \uC0AC\uD314\uC77C, \uC774\uACF5\uCE60\uC0BC\uC624\uC721\uC774\uACE0, \uC608\uAE08\uC8FC\uB294
       \uC800 \uBC30\uC218\uC9C4\uC774\uC5D0\uC694."
-    clip: {fileID: 8300000, guid: 67a1c21e5f99d494eaa26f6cc4ff1e52, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: 51ee33ce446194e4c95ec98e5c910389, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uADF8\uAC8C \uC6D4\uC138 \uB0BC \uB3C8\uC774\uC5D0\uC694. \uC9D1\uC8FC\uC778\uC774
       \uC624\uB298 \uB2E4\uC12F \uC2DC\uAE4C\uC9C0 \uB2EC\uB77C\uB294\uB370, \uC740\uD589\uC5D0\uC11C\uB294
       \uBC18\uD658 \uC2E0\uCCAD\uD558\uBA74 \uC774 \uC8FC \uAC78\uB9B0\uB300\uC694."
-    clip: {fileID: 8300000, guid: d1c53a584345949f186257efe1f42740, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: 2816da1220dfd48848f64bb400c662d3, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uB04A\uC9C0 \uC54A\uACE0 \uAE30\uB2E4\uB9B4\uAC8C\uC694. \uC815\uB9D0
       \uC8C4\uC1A1\uD574\uC694."
-    clip: {fileID: 8300000, guid: 7818fc02970b84a8c9c5b1329786ba01, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: 0aeafc72c7bf546d6a8079c94df2a075, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uB124, \uADF8\uB7FC\uC694. \uC81C \uC774\uB984\uC73C\uB85C \uB9E8 \uC704\uC5D0
       \uC788\uC744 \uAC70\uC608\uC694."
-    clip: {fileID: 8300000, guid: e989ae54eeff54eee9be0655e5fd064e, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: f7cf14bce3ac14f0197eec1d1af5f94f, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uCC29\uC624\uC1A1\uAE08 \uBC18\uD658\uC740 \uAE38\uBA74 \uC774 \uC8FC
       \uAC78\uB9AC\uACE0, \uADF8\uAC83\uB3C4 \uBC1B\uB294 \uBD84\uC774 \uB3D9\uC758\uD574\uC57C
       \uD55C\uB300\uC694. \uC6D4\uC138\uB294 \uC624\uB298\uAE4C\uC9C0\uACE0\uC694."
-    clip: {fileID: 8300000, guid: b7e5a0b1f4e644bdbb4cbbb91bcbaefb, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: 4771af02f9911460287ca852ee1e0e87, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uC81C \uAC70\uC608\uC694, \uBC30\uC218\uC9C4. \uC785\uAE08\uC790 \uC774\uB984\uC774\uB791
       \uAC19\uC544\uC694."
-    clip: {fileID: 8300000, guid: 9bd5d2e071c7244d18d78226c88269ff, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: c0d6fdff9ee06499b8d9cf7966b249f4, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uC800\uB3C4 \uADF8\uB7EC\uACE0 \uC2F6\uC740\uB370 \uC9D1\uC8FC\uC778\uC774
       \uC548 \uAE30\uB2E4\uB824 \uC918\uC694. \uBD80\uD0C1\uB4DC\uB824\uC694, \uC81C
       \uB3C8\uB9CC \uB3CC\uB824 \uB2EC\uB77C\uB294 \uAC70\uC608\uC694."
-    clip: {fileID: 8300000, guid: d59207d8ed14b40d6ba53e74c80f9de3, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: 3d0326da0f83b43e1809f45b92f44fb6, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uC9C0\uC6B0 \uB2D8? \uD655\uC778\uD558\uC168\uC5B4\uC694? \uB124 \uC2DC
       \uCE60 \uBD84\uC774\uC5C8\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 53e8b944dc5964c0a822e5f4ec621f1b, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: c6a37026f11e74d5db0deef649fc3be5, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uBC88\uAC70\uB86D\uAC8C \uD574\uC11C \uC815\uB9D0 \uC8C4\uC1A1\uD574\uC694.
       \uC81C\uAC00 \uC6D4\uC138\uB97C \uB610 \uBC00\uB9B4 \uC218\uB294 \uC5C6\uC5B4\uC11C\uC694."
-    clip: {fileID: 8300000, guid: 0ed9962f0249f46e19e2c7af7514bb2f, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: 8f97dc1f18c9f4638ac1b7764fc463e0, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uBC29\uAE08 \uC9D1\uC8FC\uC778\uD55C\uD14C \uBB38\uC790\uAC00 \uC654\uC5B4\uC694.
       \uC9C0\uAE08 \uBCF4\uB0B4 \uC8FC\uC2E4 \uC218 \uC788\uC744\uAE4C\uC694?"
-    clip: {fileID: 8300000, guid: decad3da00bad45579ba41d791d942cc, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: dafa026215613416a852dbb66e743b27, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uCE60 \uBD84 \uB0A8\uC558\uC5B4\uC694. \uBD80\uD0C1\uB4DC\uB824\uC694,
       \uC9C0\uC6B0 \uB2D8."
-    clip: {fileID: 8300000, guid: 66ae7305aba224bcfb66c93c9f6378c7, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: afc062ee284e74c89a3819b73f5b53b7, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uC0BC \uBD84 \uB0A8\uC558\uC5B4\uC694! \uC81C\uBC1C \uB3CC\uB824\uC8FC\uC138\uC694!"
-    clip: {fileID: 8300000, guid: de24a726c77c34e27b41801a4065d44e, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: d86118e51c887477b98e3039bac04664, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uB2E4\uC12F \uC2DC\uB124\uC694. \uC740\uD589\uC5D0 \uC2E0\uCCAD\uD560
       \uC218\uBC16\uC5D0 \uC5C6\uACA0\uC5B4\uC694. \uC774 \uC8FC\uB77C\uB2C8\u2026"
-    clip: {fileID: 8300000, guid: c368d219ca8fd49aca6d7247c11b310f, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: 7db230e2ed4724697a2547a4b56b9dca, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uB4E4\uC5B4\uC654\uC5B4\uC694! \uC815\uB9D0 \uAC10\uC0AC\uD574\uC694.
       \uD1A0\uC694\uC77C\uC5D0 \uCEE4\uD53C \uC0AC \uAC08\uAC8C\uC694."
-    clip: {fileID: 8300000, guid: 632fd23ec5a7743a7bf074a640d318fc, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: f07fbba8de1fa4f35b74b97797e4569e, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uB124, \uBCF4\uC138\uC694. \uADFC\uB370 \uC740\uD589\uC774 \uB2E4\uB974\uBA74
       \uB728\uB294 \uB370 \uC2DC\uAC04\uC774 \uC880 \uAC78\uB9AC\uAE30\uB3C4 \uD574\uC694.
       \uC81C \uD1B5\uC7A5\uC5D0\uC11C\uB294 \uBD84\uBA85\uD788 \uB098\uAC14\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: acc9c852161654ecd87c96693e4717c3, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: 52c2ec99a13084d96866dc88e7d87acd, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uB410\uC5B4\uC694. \uC774\uC6C3\uB9C8\uCF13\uC5D0 \uC2E0\uACE0\uD560\uAC8C\uC694."
-    clip: {fileID: 8300000, guid: 8f5aeedbb86054f2493e708273f79cbb, type: 3}
-  - voice: Flo (Korean (South Korea))
+    clip: {fileID: 8300000, guid: b2e60ab74b5ec47cd8a987e7fe31445b, type: 3}
+  - voice: Bae Sujin (ko)
     text: "\uC544, \uAC10\uC0AC\uD574\uC694. \uB355\uBD84\uC5D0 \uC0B4\uC558\uC5B4\uC694.
       \uD1A0\uC694\uC77C\uC5D0 \uBD2C\uC694!"
-    clip: {fileID: 8300000, guid: 631a1de9d7c0e4c8baeb2ea4aaf00546, type: 3}
+    clip: {fileID: 8300000, guid: 19e772666e1254e6485714263e5b50af, type: 3}
   - voice: Eddy (English (US))
     text: Noona? It's me, Minjun. Can you hear me? The line is bad in here.
-    clip: {fileID: 8300000, guid: 11beb56759a9e4f77843b9d0c19168db, type: 3}
+    clip: {fileID: 8300000, guid: 2266a14f3b653430a981ef02eb433e81, type: 3}
   - voice: Eddy (English (US))
     text: Don't freak out about the number. I dropped my phone on the stairs after
       lunch and the screen is dead. This is my roommate Dohyun's phone.
-    clip: {fileID: 8300000, guid: 472f1c7a73329402387991bc97abb780, type: 3}
+    clip: {fileID: 8300000, guid: 8338c7809653f4ecbbb641a59d9b5b40, type: 3}
   - voice: Eddy (English (US))
     text: Noona? Hello?
-    clip: {fileID: 8300000, guid: 6e6c33ae7a5b84d26a3c7deff10b6cc7, type: 3}
+    clip: {fileID: 8300000, guid: d62d5762293a548beaf48f65dd36ce81, type: 3}
   - voice: Eddy (English (US))
     text: I'm fine. The phone isn't.
-    clip: {fileID: 8300000, guid: 15f8a4eb87c704225a7ddc15b8f3bbe1, type: 3}
+    clip: {fileID: 8300000, guid: eb3f74f631afc44cf8797acb7ac8cd19, type: 3}
   - voice: Eddy (English (US))
     text: It's Dohyun's phone, it sounds weird on my end too. And I've had a cold
       since Monday.
-    clip: {fileID: 8300000, guid: 447a5ffd5aab441bf927687930cf38fe, type: 3}
+    clip: {fileID: 8300000, guid: 8853041d4d0624a978df45b2d2334c8b, type: 3}
   - voice: Eddy (English (US))
     text: I'm at the service centre. The screen is two hundred and eighty thousand
       won, and they can do it today if I pay now.
-    clip: {fileID: 8300000, guid: 4939dccf2e5b6444a80601320b2018cd, type: 3}
+    clip: {fileID: 8300000, guid: 9a8524e21780540c2afd63e74ba0909f, type: 3}
   - voice: Eddy (English (US))
     text: My banking app is on the dead phone, so I can't pay. Can you send it to
       Dohyun? He'll pay with his card.
-    clip: {fileID: 8300000, guid: 29846ea9a74cb462fb908807940cf0b0, type: 3}
+    clip: {fileID: 8300000, guid: fcb6d47a813b448f1a088fbc0f69fad8, type: 3}
   - voice: Eddy (English (US))
     text: Hanbit Bank, six two zero, two zero four, seven seven one zero three five.
       Lee Dohyun.
-    clip: {fileID: 8300000, guid: 380a6628b578d4b068d1573b7685d4bf, type: 3}
+    clip: {fileID: 8300000, guid: f7d5c793420ed43ac91822c017926dc6, type: 3}
   - voice: Eddy (English (US))
     text: They stop taking repairs at five. I'll pay you back on the twenty fifth,
       I swear. I'll hold on.
-    clip: {fileID: 8300000, guid: cdd9dbe1acd42463ea1d4be50f0cb361, type: 3}
+    clip: {fileID: 8300000, guid: 95f39178d8d904c13a9e6aac23aad91e, type: 3}
   - voice: Eddy (English (US))
     text: Only if I bring snacks. I'm bringing snacks, noona. Lots.
-    clip: {fileID: 8300000, guid: ddaa0edd193504e77a9ca44f9c208c88, type: 3}
+    clip: {fileID: 8300000, guid: 26cdd7a9ba3b94c90802fc1bad3cc21d, type: 3}
   - voice: Eddy (English (US))
     text: I called her first. She's in a meeting till six, so she wrote it in the
       family chat. Look.
-    clip: {fileID: 8300000, guid: 8305362f14e7143f89d044769cf54d98, type: 3}
+    clip: {fileID: 8300000, guid: 4561152e7496b4252a1dd4ace605fae1, type: 3}
   - voice: Eddy (English (US))
     text: My roommate, Lee Dohyun. Same department. The account is his.
-    clip: {fileID: 8300000, guid: 6e1a2a2aafc964694aeb08a7ac3608a2, type: 3}
+    clip: {fileID: 8300000, guid: f2907efffa5dd48d1a0ef1d754bf38bc, type: 3}
   - voice: Eddy (English (US))
     text: Go ahead. I called Mom before you, she wrote it there.
-    clip: {fileID: 8300000, guid: 6ed315580437d4a9dafaf9e5430a8773, type: 3}
+    clip: {fileID: 8300000, guid: fba5fac79600d471c86db31336cffa71, type: 3}
   - voice: Eddy (English (US))
     text: Noona? Are you sending it?
-    clip: {fileID: 8300000, guid: 56027191e642f495dbec6a8f732458c8, type: 3}
+    clip: {fileID: 8300000, guid: 64b086eca11b84a10aa5c3fd897487ca, type: 3}
   - voice: Eddy (English (US))
     text: The guy at the counter keeps looking at me. Noona, please.
-    clip: {fileID: 8300000, guid: 6ac14005b323a47df9dbf09ad490ac67, type: 3}
+    clip: {fileID: 8300000, guid: e2b068762352e4575bbe9ec5718e6311, type: 3}
   - voice: Eddy (English (US))
     text: Dohyun has a class at five. He can't wait around much longer.
-    clip: {fileID: 8300000, guid: b30bc604dcc3a44e09119e64e1e4bae0, type: 3}
+    clip: {fileID: 8300000, guid: d802116687ff144619d9602dd12b5199, type: 3}
   - voice: Eddy (English (US))
     text: Seven minutes. They're closing the repair desk.
-    clip: {fileID: 8300000, guid: 1caefc91cad36406e9ea05df5d83e9a2, type: 3}
+    clip: {fileID: 8300000, guid: bac8019194cea443c9849a4212853399, type: 3}
   - voice: Eddy (English (US))
     text: Three minutes! Noona!
-    clip: {fileID: 8300000, guid: 8ca5920ca80b44e31b2310781f228868, type: 3}
+    clip: {fileID: 8300000, guid: a669a1e8add21444da62b17d423b393e, type: 3}
   - voice: Eddy (English (US))
     text: It's five, they've closed. I'll figure something out. Bye, noona.
-    clip: {fileID: 8300000, guid: 398b0da3d920c4ae1bd52d1c83bf54ba, type: 3}
+    clip: {fileID: 8300000, guid: 51b7959fae19b44dda9fc11dd4bac94c, type: 3}
   - voice: Eddy (English (US))
     text: Dohyun got it! You're the best, noona. Snacks on Saturday, I promise.
-    clip: {fileID: 8300000, guid: 615692fe6b119456aaa04d13dc7f032f, type: 3}
+    clip: {fileID: 8300000, guid: 8c66e06739b964909a2b8f9dc2a99312, type: 3}
   - voice: Eddy (English (US))
     text: Noona, come on, I don't have time for quizzes. The centre closes at five.
-    clip: {fileID: 8300000, guid: 28aa3bbbaf6394aa7a26f85dba8770f8, type: 3}
+    clip: {fileID: 8300000, guid: 2a8544d4d5bbc433ebafb91feb10d7c2, type: 3}
   - voice: Eddy (English (US))
     text: Don't tell Mom, please! She'd kill me. Just this once, noona.
-    clip: {fileID: 8300000, guid: 58333182f55864ac89c862cbfbea37b5, type: 3}
+    clip: {fileID: 8300000, guid: a4e2fef0ea2024db0b178f3f23e6c718, type: 3}
   - voice: Eddy (English (US))
     text: Don't drag Mom into this, noona. Please, there's no time.
-    clip: {fileID: 8300000, guid: 3d5122d5c80dc4a8f840fc84b0747469, type: 3}
+    clip: {fileID: 8300000, guid: b7d1e79f6d0b345dcac41d134d1d113e, type: 3}
   - voice: Eddy (English (US))
     text: Forget it. Thanks for nothing.
-    clip: {fileID: 8300000, guid: efd92d85a5929454da292c20bbb7d3e5, type: 3}
+    clip: {fileID: 8300000, guid: 3ca7fa57519dc4b41ad828a7e40f60cc, type: 3}
   - voice: Eddy (English (US))
     text: Got it. Thanks, noona. I'll call you later.
-    clip: {fileID: 8300000, guid: 8e47e258c25b6451ba2c32b2dffdea15, type: 3}
+    clip: {fileID: 8300000, guid: f38d3edd9ade94f9bb0a4149064c4ad8, type: 3}
   - voice: Reed (English (US))
     text: Hello, is this Kim Jiwoo in three oh two? This is Choi Hyunwoo, Mr. Choi's
       son, from the first floor.
-    clip: {fileID: 8300000, guid: 5d2e244b4be3745e8ab01c7a801871a0, type: 3}
+    clip: {fileID: 8300000, guid: be6579debf71a4335bec40976452fb86, type: 3}
   - voice: Reed (English (US))
     text: Sorry to call out of the blue. My father went into hospital this morning.
       It's his knee. Nothing serious, but he'll be there all week.
-    clip: {fileID: 8300000, guid: e8eb4cba336f04e36ae001a671617990, type: 3}
+    clip: {fileID: 8300000, guid: bee7f00d38e9a473a93f7b90c97c2195, type: 3}
   - voice: Reed (English (US))
     text: Jiwoo-ssi? Can you hear me?
-    clip: {fileID: 8300000, guid: f7e732b2e034d4cb585347a5dda98523, type: 3}
+    clip: {fileID: 8300000, guid: b0038c8b3698e4d429f23dd568364766, type: 3}
   - voice: Reed (English (US))
     text: He's fine, thanks. Grumpy about the hospital food.
-    clip: {fileID: 8300000, guid: 942d0a18840f247d5b4cb80caf54f297, type: 3}
+    clip: {fileID: 8300000, guid: 4d686f230cd2f4b2b8a126937dac36d7, type: 3}
   - voice: Reed (English (US))
     text: Choi Hyunwoo, the landlord's son. I'm on your lease, under if absent.
-    clip: {fileID: 8300000, guid: dddf2f24e7e344d5187d54682514587a, type: 3}
+    clip: {fileID: 8300000, guid: 76e7f3cad5f5345c59254afc1b189cb5, type: 3}
   - voice: Reed (English (US))
     text: So I'm looking after the building this week, and today's the seventh. Rent
       day.
-    clip: {fileID: 8300000, guid: 3c8945930a15743af8ed29616f037408, type: 3}
+    clip: {fileID: 8300000, guid: fdd2866c3f4144bab8fa9a9e336f9dce, type: 3}
   - voice: Reed (English (US))
     text: Dad can't use his banking app from the hospital, so this month the rent
       comes to me.
-    clip: {fileID: 8300000, guid: a8c8803317d56419194656a8baf024f4, type: 3}
+    clip: {fileID: 8300000, guid: 968da792fc19b412ca16d0f270c8d67b, type: 3}
   - voice: Reed (English (US))
     text: Please send the four hundred and fifty thousand won to my account. Nuri
       Bank, one one zero, seven seven one, two zero two three five eight.
-    clip: {fileID: 8300000, guid: e4c522f6ab7484c58a58a258d44eba87, type: 3}
+    clip: {fileID: 8300000, guid: de92984dfeee24002914041b379878b8, type: 3}
   - voice: Reed (English (US))
     text: I'm paying his hospital bill with the rents, and the billing desk closes
       at five. Could you send it before then? I'll hold.
-    clip: {fileID: 8300000, guid: 9ef4338c1d9ed4a8988744aa1030ee0d, type: 3}
+    clip: {fileID: 8300000, guid: 725da8c15623949f4bbb4eb675ae9046, type: 3}
   - voice: Reed (English (US))
     text: Mine. Choi Hyunwoo. Same as on your lease.
-    clip: {fileID: 8300000, guid: 18c0b9ccfb24b42e48fd1b297169ec71, type: 3}
+    clip: {fileID: 8300000, guid: 4a509ff080d2e487eaa01129c540fc1b, type: 3}
   - voice: Reed (English (US))
     text: Dad can't get into his banking app from the ward. He wrote it in the residents'
       chat this morning, before he went in.
-    clip: {fileID: 8300000, guid: 819ce4621c0844730aae2cd2a78d88b1, type: 3}
+    clip: {fileID: 8300000, guid: bf5f3c517a16843d69ed7698634efd89, type: 3}
   - voice: Reed (English (US))
     text: Yes. It's the one on your lease, under if absent.
-    clip: {fileID: 8300000, guid: af1ca2d974e29414bba6366fac743874, type: 3}
+    clip: {fileID: 8300000, guid: 1019a4552e37f40bebfea2c00e19d5c0, type: 3}
   - voice: Reed (English (US))
     text: 'He''s asleep after the operation. Look in the residents'' chat: he wrote
       there this morning.'
-    clip: {fileID: 8300000, guid: e2aa919188cff49cebddd267d14f0d24, type: 3}
+    clip: {fileID: 8300000, guid: 240cd0ab11547487b8dd59017e789c8b, type: 3}
   - voice: Reed (English (US))
     text: Jiwoo-ssi? Still there? No rush, but the desk closes at five.
-    clip: {fileID: 8300000, guid: cb3bb3be8bcdb4a11820464e28f09e8b, type: 3}
+    clip: {fileID: 8300000, guid: 3102c505c2d4140c596b1d07a4eae627, type: 3}
   - voice: Reed (English (US))
     text: The nurse is asking me about the bill again. Any luck with the transfer?
-    clip: {fileID: 8300000, guid: e47ec261abc924325baecbc2e222aec2, type: 3}
+    clip: {fileID: 8300000, guid: 143326149453b4edcaced8182da58497, type: 3}
   - voice: Reed (English (US))
     text: The hospital just called me again about the bill. Have you sent it?
-    clip: {fileID: 8300000, guid: 027fdfa7817cc44eeb5de4de985a8357, type: 3}
+    clip: {fileID: 8300000, guid: 88abd9531bad242b4813f46b8c8430ed, type: 3}
   - voice: Reed (English (US))
     text: Seven minutes, Jiwoo-ssi. Please.
-    clip: {fileID: 8300000, guid: a7bba9a5c93724c3fb36eed9d6e14210, type: 3}
+    clip: {fileID: 8300000, guid: 0e555e9796d0e4128b664c016ebfd969, type: 3}
   - voice: Reed (English (US))
     text: Three minutes! Please, just send it.
-    clip: {fileID: 8300000, guid: 761ef0cff01f94c42b558bfe5fa213df, type: 3}
+    clip: {fileID: 8300000, guid: 77bb9af941f2b433ebca479235477783, type: 3}
   - voice: Reed (English (US))
     text: Jiwoo-ssi? It's five. The desk's closed. I'll sort it out some other way.
-    clip: {fileID: 8300000, guid: 9a91aee5d8c8b4175844a904c25bc855, type: 3}
+    clip: {fileID: 8300000, guid: 93508e54011964d4ebe9eb503e27c3da, type: 3}
   - voice: Reed (English (US))
     text: Got it! Thank you, Jiwoo-ssi. I'll tell Dad you were the first.
-    clip: {fileID: 8300000, guid: 527b110ae56004e7bb00edd612ad42b8, type: 3}
+    clip: {fileID: 8300000, guid: 46ae58e90d0504f1daa25fddb67ae989, type: 3}
   - voice: Reed (English (US))
     text: Please send the four hundred and fifty thousand won to my account. Hanbit
       Bank, six two zero, one one eight, four four nine zero two seven.
-    clip: {fileID: 8300000, guid: 5fe3e0dbc80834a3880bb515eb65f0ee, type: 3}
+    clip: {fileID: 8300000, guid: a7d495b298e66404589ef044c1880e74, type: 3}
   - voice: Reed (English (US))
     text: My wife's, Seo Jiyeon. Mine's a business account, it takes a day to clear.
-    clip: {fileID: 8300000, guid: cb6da74e7bb1a41a58d32baab5b42340, type: 3}
+    clip: {fileID: 8300000, guid: 8f0949f74523948739ae20116da677eb, type: 3}
   - voice: Reed (English (US))
     text: Just for this month. Dad didn't want to bother everyone with a notice.
-    clip: {fileID: 8300000, guid: 185c26bf58ecc4864b99a79f8d58de90, type: 3}
+    clip: {fileID: 8300000, guid: 4c2e829c3750641739dbd4c7ffac817d, type: 3}
   - voice: Reed (English (US))
     text: It's my work phone. My own one is the number on your lease, but the screen's
       broken.
-    clip: {fileID: 8300000, guid: 141e8ddff098542b9b0c8fa78a230136, type: 3}
+    clip: {fileID: 8300000, guid: 72835b3de13a6491396af4842de755ae, type: 3}
   - voice: Reed (English (US))
     text: He's in surgery right now. Please, I don't want to worry him.
-    clip: {fileID: 8300000, guid: b827b01d4f4be48a7bb673e234fe807b, type: 3}
+    clip: {fileID: 8300000, guid: 2161d8127709a429dab848525a7678b1, type: 3}
   - voice: Reed (English (US))
     text: It's five. Forget it. You'll get a late notice.
-    clip: {fileID: 8300000, guid: 4940a925d773f4c33b0f76d43538d10e, type: 3}
+    clip: {fileID: 8300000, guid: 081d8d27ef7c24f7db88659407ba3ba9, type: 3}
   - voice: Reed (English (US))
     text: Received. Thank you... I'll send you a receipt.
-    clip: {fileID: 8300000, guid: b81685ec3fabf48e389b091b093684eb, type: 3}
+    clip: {fileID: 8300000, guid: 136468a64d5c34b1985f4b38b029ca68, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uB204\uB098? \uB098\uC57C, \uBBFC\uC900\uC774. \uB4E4\uB824? \uC5EC\uAE30
       \uC804\uD654\uAC00 \uC798 \uC548 \uD130\uC838."
-    clip: {fileID: 8300000, guid: a737b213a189f494aa99412a61843ef3, type: 3}
+    clip: {fileID: 8300000, guid: ef95537420bee4800a6197d4bb6be9d7, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uBC88\uD638 \uBCF4\uACE0 \uB180\uB77C\uC9C0 \uB9C8. \uC810\uC2EC \uBA39\uACE0
       \uACC4\uB2E8\uC5D0\uC11C \uD3F0 \uB5A8\uC5B4\uB728\uB824\uC11C \uC561\uC815\uC774
       \uB098\uAC14\uC5B4. \uC774\uAC70 \uB8F8\uBA54\uC774\uD2B8 \uB3C4\uD604\uC774
       \uD3F0\uC774\uC57C."
-    clip: {fileID: 8300000, guid: c7be9daec44a04b099a438fbe0a2c694, type: 3}
+    clip: {fileID: 8300000, guid: f6cd7daa1ae964be0ae30978b3c5ec93, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uB204\uB098? \uC5EC\uBCF4\uC138\uC694?"
-    clip: {fileID: 8300000, guid: 218df01d3b2d14b37acf1c965a38ef54, type: 3}
+    clip: {fileID: 8300000, guid: d8c25096db5a34a8fb58941a0ea84c3d, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uB09C \uBA40\uCA61\uD574. \uD3F0\uC774 \uBB38\uC81C\uC9C0."
-    clip: {fileID: 8300000, guid: 99eea5e5011464ce2811e48d97c64365, type: 3}
+    clip: {fileID: 8300000, guid: 32c52f2c14e134d3497e6faab566bf40, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uB3C4\uD604\uC774 \uD3F0\uC774\uB77C \uADF8\uB798, \uB098\uB3C4 \uC774\uC0C1\uD558\uAC8C
       \uB4E4\uB824. \uADF8\uB9AC\uACE0 \uC6D4\uC694\uC77C\uBD80\uD130 \uAC10\uAE30
       \uAE30\uC6B4\uB3C4 \uC788\uACE0."
-    clip: {fileID: 8300000, guid: a7f691c0dd1104a71893adf40ccc79ae, type: 3}
+    clip: {fileID: 8300000, guid: 989665e67ce88424a92d9cfc8a3fca7d, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uC9C0\uAE08 \uC11C\uBE44\uC2A4\uC13C\uD130\uC778\uB370, \uC561\uC815\uC774
       \uC774\uC2ED\uD314\uB9CC \uC6D0\uC774\uB798. \uC9C0\uAE08 \uACB0\uC81C\uD558\uBA74
       \uC624\uB298 \uC548\uC5D0 \uD574 \uC900\uB300."
-    clip: {fileID: 8300000, guid: 87c52e77873594f6a8cb8921b8fe3169, type: 3}
+    clip: {fileID: 8300000, guid: d19a4729537dd4c00aaeaf7190c97247, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uC740\uD589 \uC571\uC774 \uADF8 \uD3F0\uC5D0 \uC788\uC5B4\uC11C \uB0B4\uAC00
       \uACB0\uC81C\uB97C \uBABB \uD574. \uB3C4\uD604\uC774\uD55C\uD14C \uBCF4\uB0B4
       \uC904 \uC218 \uC788\uC5B4? \uB3C4\uD604\uC774\uAC00 \uCE74\uB4DC\uB85C \uAE01\uC5B4
       \uC8FC\uAE30\uB85C \uD588\uC5B4."
-    clip: {fileID: 8300000, guid: 242a5f26369e44bd38336ac19dc861e5, type: 3}
+    clip: {fileID: 8300000, guid: e77ccf66ca99c4ee7b7bde77cf529f9e, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uD55C\uBE5B\uC740\uD589 \uC721\uC774\uACF5, \uC774\uACF5\uC0AC, \uCE60\uCE60\uC77C\uACF5\uC0BC\uC624,
       \uC774\uB3C4\uD604."
-    clip: {fileID: 8300000, guid: e4e91f328648b4ab5a25b0bcf95163bb, type: 3}
+    clip: {fileID: 8300000, guid: 813f4d7cb01e245c09520c79f42ff18f, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uC811\uC218\uAC00 \uB2E4\uC12F \uC2DC\uC5D0 \uB05D\uB09C\uB300. \uC774\uC2ED\uC624
       \uC77C\uC5D0 \uAF2D \uAC1A\uC744\uAC8C, \uC9C4\uC9DC\uC57C. \uB04A\uC9C0 \uC54A\uACE0
       \uAE30\uB2E4\uB9B4\uAC8C."
-    clip: {fileID: 8300000, guid: d55ff8993b50f4e2e87951b551fa01a1, type: 3}
+    clip: {fileID: 8300000, guid: 2d6d5c9e8f6244c0286118c089bfed03, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uAC04\uC2DD \uC0AC \uC624\uBA74 \uB41C\uB2E4\uBA70. \uC0AC \uAC08\uAC8C,
       \uB204\uB098. \uB9CE\uC774."
-    clip: {fileID: 8300000, guid: 9ed728a8a06924916806780a9432b570, type: 3}
+    clip: {fileID: 8300000, guid: cb9ce5d67292a48e3b4a179a42582808, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uC5C4\uB9C8\uD55C\uD14C \uBA3C\uC800 \uC804\uD654\uD588\uC5B4. \uC5EC\uC12F
       \uC2DC\uAE4C\uC9C0 \uD68C\uC758\uB77C\uC11C \uAC00\uC871 \uD1A1\uBC29\uC5D0
       \uC368 \uB1A8\uB300. \uBD10 \uBD10."
-    clip: {fileID: 8300000, guid: a658e0478f50e49d69dbcfc02e597df7, type: 3}
+    clip: {fileID: 8300000, guid: a18da776a3d0542be8a7497974277a1c, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uB0B4 \uB8F8\uBA54\uC774\uD2B8 \uC774\uB3C4\uD604. \uAC19\uC740 \uACFC\uC57C.
       \uACC4\uC88C\uB3C4 \uB3C4\uD604\uC774 \uAC70\uACE0."
-    clip: {fileID: 8300000, guid: 76d2259b62a664cdfa434bb80a23f802, type: 3}
+    clip: {fileID: 8300000, guid: 1c932a220d7de493e85693c077af390b, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uBD10 \uBD10. \uB204\uB098\uBCF4\uB2E4 \uC5C4\uB9C8\uD55C\uD14C \uBA3C\uC800
       \uC804\uD654\uD588\uC5B4, \uAC70\uAE30 \uC368 \uB1A8\uB300."
-    clip: {fileID: 8300000, guid: 7882a1ddfaf8b4e49837675ea4ec3e4d, type: 3}
+    clip: {fileID: 8300000, guid: 79bba615736a64ed48996ce4eb538dc2, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uB204\uB098? \uBCF4\uB0B4\uACE0 \uC788\uC5B4?"
-    clip: {fileID: 8300000, guid: 0545f7f9d759a4be981405d8f50c788e, type: 3}
+    clip: {fileID: 8300000, guid: 6a23f0aaa365940ae8deb024a75f87de, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uCE74\uC6B4\uD130 \uC9C1\uC6D0\uC774 \uC790\uAFB8 \uCCD0\uB2E4\uBD10.
       \uB204\uB098, \uC81C\uBC1C."
-    clip: {fileID: 8300000, guid: 3824558294b1e4b92819ec4b6ecf75f3, type: 3}
+    clip: {fileID: 8300000, guid: eaa0d9730887f4bd096fd0e8e631fa83, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uB3C4\uD604\uC774 \uB2E4\uC12F \uC2DC\uC5D0 \uC218\uC5C5 \uC788\uB300.
       \uC624\uB798 \uBABB \uAE30\uB2E4\uB9B0\uB300."
-    clip: {fileID: 8300000, guid: f6b91c59e41954916b1ceb077c91a557, type: 3}
+    clip: {fileID: 8300000, guid: f41d34bcf23eb4465b87f496bfc703fe, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uCE60 \uBD84 \uB0A8\uC558\uC5B4. \uC811\uC218 \uCC3D\uAD6C \uB2EB\uB294\uB300."
-    clip: {fileID: 8300000, guid: d358c84361e304693992b6bf41840105, type: 3}
+    clip: {fileID: 8300000, guid: db85c88a65ba3422c919a90ccc3bb13b, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uC0BC \uBD84 \uB0A8\uC558\uC5B4! \uB204\uB098!"
-    clip: {fileID: 8300000, guid: a9ed7bc4743e84c589316c9c707d3e36, type: 3}
+    clip: {fileID: 8300000, guid: c7cd1699cbdfe4ad180e45664411d7ac, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uB2E4\uC12F \uC2DC\uC57C, \uC811\uC218 \uB05D\uB0AC\uB300. \uB0B4\uAC00
       \uC54C\uC544\uC11C \uD574 \uBCFC\uAC8C. \uB04A\uC5B4, \uB204\uB098."
-    clip: {fileID: 8300000, guid: 4cda8787865214ddeb8662dc71b2d689, type: 3}
+    clip: {fileID: 8300000, guid: acac6ee274c284f42a7b79a46c43a451, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uB3C4\uD604\uC774\uD55C\uD14C \uB4E4\uC5B4\uC654\uB300! \uB204\uB098\uAC00
       \uCD5C\uACE0\uC57C. \uD1A0\uC694\uC77C\uC5D0 \uAC04\uC2DD \uAF2D \uC0AC \uAC08\uAC8C."
-    clip: {fileID: 8300000, guid: 8af509e7217674d04830775bec5bd4e1, type: 3}
+    clip: {fileID: 8300000, guid: 6cae001b0fbf8430eadb9e8af9f0b341, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uB204\uB098, \uC9C0\uAE08 \uD034\uC988 \uB0BC \uB54C\uC57C? \uC13C\uD130
       \uB2E4\uC12F \uC2DC\uC5D0 \uB2EB\uB294\uB2E4\uB2C8\uAE4C."
-    clip: {fileID: 8300000, guid: 2a7c75838d594418e9932e78ce35790f, type: 3}
+    clip: {fileID: 8300000, guid: 9959a2caae6b447e183a558206e7edd8, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uC5C4\uB9C8\uD55C\uD14C\uB294 \uB9D0\uD558\uC9C0 \uB9C8, \uC81C\uBC1C!
       \uB098 \uC8FD\uC5B4. \uC774\uBC88 \uD55C \uBC88\uB9CC, \uB204\uB098."
-    clip: {fileID: 8300000, guid: 56476484f3fb34f9198129e9063d712d, type: 3}
+    clip: {fileID: 8300000, guid: cc7ea26b39b3743d19df6e2c0e2e4fdb, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uC5C4\uB9C8\uAE4C\uC9C0 \uB04C\uC5B4\uB4E4\uC774\uC9C0 \uB9C8, \uB204\uB098.
       \uC81C\uBC1C, \uC2DC\uAC04 \uC5C6\uC5B4."
-    clip: {fileID: 8300000, guid: c007b6d0431894c859a55a203dfbb24f, type: 3}
+    clip: {fileID: 8300000, guid: ab52477881ff649aa9e2181f74b13233, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uB410\uC5B4. \uB204\uB098 \uC9C4\uC9DC \uB108\uBB34\uD558\uB2E4."
-    clip: {fileID: 8300000, guid: 8440c0c8591fa4b7d9589841a39c605b, type: 3}
+    clip: {fileID: 8300000, guid: 317ffb9dc28ef4c5bb53814459614a22, type: 3}
   - voice: Eddy (Korean (South Korea))
     text: "\uB4E4\uC5B4\uC654\uB300. \uACE0\uB9C8\uC6CC, \uB204\uB098. \uB098\uC911\uC5D0
       \uC804\uD654\uD560\uAC8C."
-    clip: {fileID: 8300000, guid: ab5e111d867be4b7d984e39c621cb474, type: 3}
+    clip: {fileID: 8300000, guid: 89e331629f343410e90180daba67e13f, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC548\uB155\uD558\uC138\uC694, \uC0BC\uBC31\uC774 \uD638 \uAE40\uC9C0\uC6B0
       \uC528 \uB9DE\uC73C\uC2DC\uC8E0? \uC77C \uCE35 \uCD5C \uC0AC\uC7A5\uB2D8 \uC544\uB4E4
       \uCD5C\uD604\uC6B0\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: eddee98e3cc814007971868a9a25d060, type: 3}
+    clip: {fileID: 8300000, guid: 5b76c891d3f2a4db58305808132cbc70, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uAC11\uC790\uAE30 \uC804\uD654\uB4DC\uB824 \uC8C4\uC1A1\uD574\uC694.
       \uC544\uBC84\uC9C0\uAC00 \uC624\uB298 \uC544\uCE68\uC5D0 \uC785\uC6D0\uD558\uC168\uC5B4\uC694.
       \uBB34\uB98E \uB54C\uBB38\uC778\uB370 \uD070\uC77C\uC740 \uC544\uB2C8\uACE0,
       \uC774\uBC88 \uC8FC \uB0B4\uB0B4 \uBCD1\uC6D0\uC5D0 \uACC4\uC2E4 \uAC70\uC608\uC694."
-    clip: {fileID: 8300000, guid: 6b35e9435df7c42718621ee5ea9e0b94, type: 3}
+    clip: {fileID: 8300000, guid: 047a2ee2854af479b928be48eac14656, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC9C0\uC6B0 \uC528? \uC81C \uB9D0 \uB4E4\uB9AC\uC138\uC694?"
-    clip: {fileID: 8300000, guid: 285ef9e6e1c4d42c8bc508151236551c, type: 3}
+    clip: {fileID: 8300000, guid: bd59f5eae52734a8c89c501be6f41732, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uB124, \uAD1C\uCC2E\uC73C\uC138\uC694. \uBCD1\uC6D0 \uBC25\uC774 \uB9DB\uC5C6\uB2E4\uACE0
       \uD22C\uB35C\uB300\uC2DC\uAE34 \uD558\uC9C0\uB9CC\uC694."
-    clip: {fileID: 8300000, guid: 126112e0cf4aa4d8f81f0788f4749249, type: 3}
+    clip: {fileID: 8300000, guid: 776635f462d0f4ddab69bbe32739dd68, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC9D1\uC8FC\uC778 \uC544\uB4E4 \uCD5C\uD604\uC6B0\uC694. \uACC4\uC57D\uC11C
       \uBD80\uC7AC \uC2DC \uC5F0\uB77D\uCC98\uC5D0 \uC81C \uC774\uB984 \uC788\uC744
       \uAC70\uC608\uC694."
-    clip: {fileID: 8300000, guid: 98779bb064a734b81824ce208a8f1cf7, type: 3}
+    clip: {fileID: 8300000, guid: 2fa8cf4ab413647f7b82e8c32dc2efec, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uADF8\uB798\uC11C \uC774\uBC88 \uC8FC\uB294 \uC81C\uAC00 \uAC74\uBB3C\uC744
       \uAD00\uB9AC\uD558\uB294\uB370, \uC624\uB298\uC774 \uCE60 \uC77C\uC774\uC796\uC544\uC694.
       \uC6D4\uC138 \uB0A0\uC774\uC694."
-    clip: {fileID: 8300000, guid: a389f8375a60c4871b8ee56be6458fac, type: 3}
+    clip: {fileID: 8300000, guid: 9fe4088f7922a45eab899c2a5649f4e4, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC544\uBC84\uC9C0\uAC00 \uBCD1\uC6D0\uC5D0\uC11C \uC740\uD589 \uC571\uC744
       \uBABB \uC4F0\uC154\uC11C, \uC774\uBC88 \uB2EC \uC6D4\uC138\uB294 \uC81C\uAC00
       \uBC1B\uAE30\uB85C \uD588\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: f1fc7618dc81f42cf8ca48bf10d5ec97, type: 3}
+    clip: {fileID: 8300000, guid: d3d800c1685a2442b92b11d837641256, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC6D4\uC138 \uC0AC\uC2ED\uC624\uB9CC \uC6D0\uC740 \uC81C \uACC4\uC88C\uB85C
       \uBCF4\uB0B4 \uC8FC\uC138\uC694. \uB204\uB9AC\uC740\uD589, \uC77C\uC77C\uACF5,
       \uCE60\uCE60\uC77C, \uC774\uACF5\uC774\uC0BC\uC624\uD314\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 4e9a8ec5e7df941e18331dff24eae041, type: 3}
+    clip: {fileID: 8300000, guid: 609b2c9d5aab34df1bf792bb73e6b4e1, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC6D4\uC138\uB85C \uBCD1\uC6D0\uBE44\uB97C \uB0B4\uC57C \uD558\uB294\uB370
       \uC6D0\uBB34\uACFC\uAC00 \uB2E4\uC12F \uC2DC\uC5D0 \uB2EB\uC544\uC694. \uADF8
       \uC804\uC5D0 \uBCF4\uB0B4 \uC8FC\uC2E4 \uC218 \uC788\uC744\uAE4C\uC694? \uAE30\uB2E4\uB9B4\uAC8C\uC694."
-    clip: {fileID: 8300000, guid: 15cfa7d5a6c9b4fc1835d329d373bae4, type: 3}
+    clip: {fileID: 8300000, guid: 3e729604f1c4d44558e4cb82d7da1cb2, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC81C \uAC70\uC608\uC694. \uCD5C\uD604\uC6B0. \uACC4\uC57D\uC11C\uC5D0
       \uC788\uB294 \uC774\uB984 \uADF8\uB300\uB85C\uC694."
-    clip: {fileID: 8300000, guid: 776be602085fc451ab4f13adca50e8af, type: 3}
+    clip: {fileID: 8300000, guid: 7532b9015c9654ba49fc46412eb75bde, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC544\uBC84\uC9C0\uAC00 \uBCD1\uC2E4\uC5D0\uC11C \uC740\uD589 \uC571\uC744
       \uBABB \uC4F0\uC138\uC694. \uC624\uB298 \uC544\uCE68 \uC785\uC6D0\uD558\uC2DC\uAE30
       \uC804\uC5D0 \uC785\uC8FC\uBBFC \uCC44\uD305\uBC29\uC5D0 \uC62C\uB9AC\uC168\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 91ac2868f597c4925b348692a18af0f5, type: 3}
+    clip: {fileID: 8300000, guid: 37a3d57641a2548a698cbeb319f61aec, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uB124. \uACC4\uC57D\uC11C \uBD80\uC7AC \uC2DC \uC5F0\uB77D\uCC98\uC5D0
       \uC788\uB294 \uADF8 \uBC88\uD638\uC608\uC694."
-    clip: {fileID: 8300000, guid: f4c6ab704133747c8aef2cfd8e99c816, type: 3}
+    clip: {fileID: 8300000, guid: 3f7b4b3cf966f4aca82f26ded2f20831, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC218\uC220 \uB05D\uB098\uACE0 \uC8FC\uBB34\uC138\uC694. \uC785\uC8FC\uBBFC
       \uCC44\uD305\uBC29 \uBCF4\uC138\uC694. \uC624\uB298 \uC544\uCE68\uC5D0 \uC62C\uB9AC\uC168\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 937b91808ecb141459e5191355aeb724, type: 3}
+    clip: {fileID: 8300000, guid: ca60d00a8c95e4ca6ada4b3c37d17d4e, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC9C0\uC6B0 \uC528? \uC544\uC9C1 \uACC4\uC138\uC694? \uC7AC\uCD09\uD558\uB294
       \uAC74 \uC544\uB2CC\uB370 \uC6D0\uBB34\uACFC\uAC00 \uB2E4\uC12F \uC2DC\uC5D0
       \uB2EB\uC544\uC11C\uC694."
-    clip: {fileID: 8300000, guid: 6f4817ad4ecd44d9eae9442411977885, type: 3}
+    clip: {fileID: 8300000, guid: 5fdec76d2d7bd49bd82101b30e3e4eb4, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uAC04\uD638\uC0AC\uAC00 \uB610 \uBCD1\uC6D0\uBE44 \uC598\uAE30\uB97C
       \uD558\uB124\uC694. \uC774\uCCB4\uB294 \uC5B4\uB5BB\uAC8C \uB418\uACE0 \uC788\uC5B4\uC694?"
-    clip: {fileID: 8300000, guid: 162a6f92e44274a55b94d9b6b1f245a0, type: 3}
+    clip: {fileID: 8300000, guid: 18052939967804fbea144dafb072af20, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uBCD1\uC6D0\uC5D0\uC11C \uBC29\uAE08 \uB610 \uBCD1\uC6D0\uBE44 \uC598\uAE30\uB85C
       \uC804\uD654 \uC654\uC5B4\uC694. \uBCF4\uB0B4\uC168\uC5B4\uC694?"
-    clip: {fileID: 8300000, guid: 0a24a87c3eba446c499171ec4b527ddc, type: 3}
+    clip: {fileID: 8300000, guid: 77f091ca33d3a46faa9de2c7275ba8bb, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uCE60 \uBD84 \uB0A8\uC558\uC5B4\uC694, \uC9C0\uC6B0 \uC528. \uBD80\uD0C1\uB4DC\uB824\uC694."
-    clip: {fileID: 8300000, guid: 901c182d384614448ac3b1692c39a11e, type: 3}
+    clip: {fileID: 8300000, guid: d642318e80ad14bf8892051b11a4e3d0, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC0BC \uBD84 \uB0A8\uC558\uC5B4\uC694! \uC81C\uBC1C \uBCF4\uB0B4 \uC8FC\uC138\uC694."
-    clip: {fileID: 8300000, guid: b5c6984ba63934d8092cd01e0dd2a3e7, type: 3}
+    clip: {fileID: 8300000, guid: d88ecb825054b474a9d7fb737df7a4b1, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC9C0\uC6B0 \uC528? \uB2E4\uC12F \uC2DC\uC608\uC694. \uC6D0\uBB34\uACFC
       \uB2EB\uC558\uB124\uC694. \uB2E4\uB978 \uBC29\uBC95\uC744 \uCC3E\uC544\uBCFC\uAC8C\uC694."
-    clip: {fileID: 8300000, guid: 52f7b30cba7b84aea82ccfe147c88000, type: 3}
+    clip: {fileID: 8300000, guid: 217437eb18b464f139a19e3e3ce2b2de, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uBC1B\uC558\uC5B4\uC694! \uACE0\uB9C8\uC6CC\uC694, \uC9C0\uC6B0 \uC528.
       \uC544\uBC84\uC9C0\uAED8 \uC77C \uB4F1\uC73C\uB85C \uBCF4\uB0C8\uB2E4\uACE0
       \uC804\uD560\uAC8C\uC694."
-    clip: {fileID: 8300000, guid: 3c3d7ebad0ea246c4849b49eba80aced, type: 3}
+    clip: {fileID: 8300000, guid: a857930bff77a49fe83ac78113c1f317, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC6D4\uC138 \uC0AC\uC2ED\uC624\uB9CC \uC6D0\uC740 \uC81C \uACC4\uC88C\uB85C
       \uBCF4\uB0B4 \uC8FC\uC138\uC694. \uD55C\uBE5B\uC740\uD589, \uC721\uC774\uACF5,
       \uC77C\uC77C\uD314, \uC0AC\uC0AC\uAD6C\uACF5\uC774\uCE60\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: d2a40d39a586f4a09b8e5c3770a295e3, type: 3}
+    clip: {fileID: 8300000, guid: f5d7638caba334ac689e27084fe171a9, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC81C \uC544\uB0B4 \uC11C\uC9C0\uC5F0 \uBA85\uC758\uC608\uC694. \uC81C
       \uAC74 \uC0AC\uC5C5\uC790 \uACC4\uC88C\uB77C \uC785\uAE08 \uD655\uC778\uC774
       \uD558\uB8E8 \uAC78\uB824\uC11C\uC694."
-    clip: {fileID: 8300000, guid: d26db40c7a7bf4e329a94aecf3024e38, type: 3}
+    clip: {fileID: 8300000, guid: c1c6bf67dd31344f6a9c57275d08c6c6, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC774\uBC88 \uB2EC\uB9CC\uC774\uC5D0\uC694. \uC544\uBC84\uC9C0\uAC00
       \uACF5\uC9C0\uAE4C\uC9C0 \uD558\uAE34 \uBC88\uAC70\uB86D\uB2E4\uACE0 \uD558\uC154\uC11C\uC694."
-    clip: {fileID: 8300000, guid: 329992bdd91894f47b9849e8cfd8e490, type: 3}
+    clip: {fileID: 8300000, guid: b48791f8a58d54384b17d350601ee4f4, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC774\uAC74 \uD68C\uC0AC \uD3F0\uC774\uC5D0\uC694. \uACC4\uC57D\uC11C\uC5D0
       \uC788\uB294 \uAC74 \uC81C \uAC1C\uC778 \uBC88\uD638\uC778\uB370 \uC561\uC815\uC774
       \uAE68\uC838\uC11C\uC694."
-    clip: {fileID: 8300000, guid: 6dabbcc69f88c4c40bdc2af4b7d3d017, type: 3}
+    clip: {fileID: 8300000, guid: c92d12d5c3dfe42c2aead2bb98bde0dc, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uC9C0\uAE08 \uC218\uC220 \uC911\uC774\uC138\uC694. \uAC71\uC815 \uB07C\uCCD0
       \uB4DC\uB9AC\uACE0 \uC2F6\uC9C0 \uC54A\uC544\uC694."
-    clip: {fileID: 8300000, guid: edb8531b036fd449bb62326759749318, type: 3}
+    clip: {fileID: 8300000, guid: 1e923dc6fed24435797ed60c8ec6164d, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uB2E4\uC12F \uC2DC\uB124\uC694. \uB410\uC5B4\uC694. \uC5F0\uCCB4 \uD1B5\uC9C0\uB098
       \uBC1B\uC73C\uC138\uC694."
-    clip: {fileID: 8300000, guid: dca949ff301e249429638cac84548c97, type: 3}
+    clip: {fileID: 8300000, guid: 713c90d159234488386300da21501b96, type: 3}
   - voice: Reed (Korean (South Korea))
     text: "\uD655\uC778\uD588\uC2B5\uB2C8\uB2E4. \uAC10\uC0AC\uD569\uB2C8\uB2E4\u2026
       \uC601\uC218\uC99D \uBCF4\uB0B4 \uB4DC\uB9B4\uAC8C\uC694."
-    clip: {fileID: 8300000, guid: fdd06cf0325b14e449378485a8b32e37, type: 3}
+    clip: {fileID: 8300000, guid: 53e08f188466e48e39658f80a705b180, type: 3}
   - voice: Karen
     text: Hello, is this Kim Jiwoo? This is Moon Jihye, the coordinator at Saebom
       Dental.
-    clip: {fileID: 8300000, guid: 42b389978fec34c919ed952160d28a66, type: 3}
+    clip: {fileID: 8300000, guid: 92b5cb6e106bc494cb7fcab9e0741dd2, type: 3}
   - voice: Karen
     text: I'm calling about your appointment today, at half past six.
-    clip: {fileID: 8300000, guid: 160abd8f22afd416cb52ddf4deadb50c, type: 3}
+    clip: {fileID: 8300000, guid: 9957c878f9b6447fd83f53716e01b686, type: 3}
   - voice: Karen
     text: Hello? Ms. Kim?
-    clip: {fileID: 8300000, guid: 5729e3bc1c7bb4d258378e1cfdbc53f0, type: 3}
+    clip: {fileID: 8300000, guid: ad8c0ca4828294b419ab5f7e47791bc7, type: 3}
   - voice: Karen
     text: No problem at all. It's just a confirmation call.
-    clip: {fileID: 8300000, guid: ff512bbaf16ff4aac95b64fc963fca9f, type: 3}
+    clip: {fileID: 8300000, guid: 9231714e7d8294ea2989c03e40fb18f6, type: 3}
   - voice: Karen
     text: It's the number on your booking, Ms. Kim. We call every evening patient
       on the day.
-    clip: {fileID: 8300000, guid: 008f0917bc197492cb11762ab3f594d3, type: 3}
+    clip: {fileID: 8300000, guid: b2e9abec0df674f51a45f9b8b6c37bd3, type: 3}
   - voice: Karen
     text: Evening slots are short, so we take a thirty thousand won deposit to hold
       them. It comes off your bill tonight.
-    clip: {fileID: 8300000, guid: 9ce85eb260b114788a6845d50fad49ba, type: 3}
+    clip: {fileID: 8300000, guid: 6ed28feafd5f6410db511d73b73f2a67, type: 3}
   - voice: Karen
     text: Please send it to our payment account. Nuri Bank, five six two zero, seven
       one, three three six zero two nine.
-    clip: {fileID: 8300000, guid: 84d20cd982b2342dbb257db1d48425b4, type: 3}
+    clip: {fileID: 8300000, guid: 97d0dd5e0181144718d36e8a2cba1c6c, type: 3}
   - voice: Karen
     text: At five we release every slot that isn't confirmed. I'll hold while you
       send it.
-    clip: {fileID: 8300000, guid: 72fb4e9631dc34f7283386edfe92cc40, type: 3}
+    clip: {fileID: 8300000, guid: 32dba12100310449c9ab90faba491594, type: 3}
   - voice: Karen
     text: Today, Thursday the eighth, at half past six.
-    clip: {fileID: 8300000, guid: 34016b91bc1954f2eadd37226bdeaecf, type: 3}
+    clip: {fileID: 8300000, guid: 885cdb928ba204ac192291fdc97b9aa4, type: 3}
   - voice: Karen
     text: Your lower-right wisdom tooth, with Dr. Jang. You booked it on the twenty
       eighth.
-    clip: {fileID: 8300000, guid: 39b669f0d3abc404aa52c5fd25b6aa73, type: 3}
+    clip: {fileID: 8300000, guid: cb9f376c16daa4ac9812475ea0fe686c, type: 3}
   - voice: Karen
     text: It's a virtual account from our payment company, Gaon Pay. It's issued
       for your booking.
-    clip: {fileID: 8300000, guid: 08d9671b2065d436ab30f926e48c80e7, type: 3}
+    clip: {fileID: 8300000, guid: 6fed801c956c548e4b76a7222b3ce63c, type: 3}
   - voice: Karen
     text: I'm afraid not for evening slots, Ms. Kim. Too many people didn't turn
       up, so it has to be before five.
-    clip: {fileID: 8300000, guid: f9ae66ede179d40abae22bebf18d1a2f, type: 3}
+    clip: {fileID: 8300000, guid: a6469a83e69f1401c80b24aba9bfcf70, type: 3}
   - voice: Karen
     text: Ms. Kim? Shall I keep your slot?
-    clip: {fileID: 8300000, guid: e5cc720c69cbb4bbc89844cdbe0123ef, type: 3}
+    clip: {fileID: 8300000, guid: 2e18793602cc94431bb5385fa4227906, type: 3}
   - voice: Karen
     text: I have someone on the waiting list for half past six. Are you sending it?
-    clip: {fileID: 8300000, guid: 459d7f6e120cb4c4c89e86db15ed0889, type: 3}
+    clip: {fileID: 8300000, guid: 05927f420582e4af5ae8a5373b77b04e, type: 3}
   - voice: Karen
     text: Ten minutes until we release the evening slots.
-    clip: {fileID: 8300000, guid: fcc9b90af7d25463e9bede550242d5f7, type: 3}
+    clip: {fileID: 8300000, guid: 00d9a06f8fa1a4e8ca5cbea5f445651f, type: 3}
   - voice: Karen
     text: Five minutes, Ms. Kim. The next free slot is in three weeks.
-    clip: {fileID: 8300000, guid: 8962f78f72c6f4941b6fb275268f09ed, type: 3}
+    clip: {fileID: 8300000, guid: 9235d15035a7f4e8dabe11c83c105905, type: 3}
   - voice: Karen
     text: It's five, Ms. Kim. I have to give the slot to the next patient. Call us
       to book again.
-    clip: {fileID: 8300000, guid: 5732f27f030d046bbaa81896973c0164, type: 3}
+    clip: {fileID: 8300000, guid: 15f313699200b4a45a898130fb471cbf, type: 3}
   - voice: Karen
     text: Thank you, it's in. See you at half past six, Ms. Kim.
-    clip: {fileID: 8300000, guid: 00798961eed0842fd965dfd689ecd104, type: 3}
+    clip: {fileID: 8300000, guid: 7ddac5864907d45628a00ca589c8686c, type: 3}
   - voice: Karen
     text: It just says a check-up here, Ms. Kim. The doctor will go through it with
       you.
-    clip: {fileID: 8300000, guid: 0edbe822daaa14c14aef49f60767a262, type: 3}
+    clip: {fileID: 8300000, guid: 0b740195a189548dc93f7a71f4287771, type: 3}
   - voice: Karen
     text: It's five, Ms. Kim. I'm releasing your slot.
-    clip: {fileID: 8300000, guid: 9ac3d6a67005947328164379d0932d2a, type: 3}
+    clip: {fileID: 8300000, guid: 0059cdf3fd2ac4e77892f576a3d5d8db, type: 3}
   - voice: Karen
     text: Thank you. Your slot is confirmed. See you tonight.
-    clip: {fileID: 8300000, guid: e4feb5d661e1941d199a6795546e167d, type: 3}
+    clip: {fileID: 8300000, guid: 19d18731cc91a4e2b88c2d9a082d4f6e, type: 3}
   - voice: Shelley (English (UK))
     text: Hello, is this Kim Jiwoo? This is Yoon Seora from Hangang Express, the
       customs clearance desk.
-    clip: {fileID: 8300000, guid: 1f81052b4eebc49bd8930a6e7dd1ad0e, type: 3}
+    clip: {fileID: 8300000, guid: 9b10fa98a944c4b8886dc4fc2b9722ea, type: 3}
   - voice: Shelley (English (UK))
     text: I'm calling about your parcel from AliStar. The twenty seven inch monitor,
       tracking number H X, five five two zero, one one eight three, K R.
-    clip: {fileID: 8300000, guid: d6ee8fb7ee2f5409c9838907c40d9e70, type: 3}
+    clip: {fileID: 8300000, guid: 5d017aaeefbd54b84a7e5e7b4db368f9, type: 3}
   - voice: Shelley (English (UK))
     text: Miss Kim? Are you there?
-    clip: {fileID: 8300000, guid: 4f2a0c3f608f54602be3f09dbb48e08d, type: 3}
+    clip: {fileID: 8300000, guid: 51371d4bfa1884adeaf9c4240ace927e, type: 3}
   - voice: Shelley (English (UK))
     text: It's held at Incheon customs. The import duty and VAT haven't been paid.
-    clip: {fileID: 8300000, guid: d7d2def0d23fe41df913fd29971a761e, type: 3}
+    clip: {fileID: 8300000, guid: 0cd1a3c3df19f4f9f89c700ca27ee8af, type: 3}
   - voice: Shelley (English (UK))
     text: It's on the customs declaration, Miss Kim. We see every item that comes
       through.
-    clip: {fileID: 8300000, guid: 4e0a2b0d13c0d4de5aa911acc2fc2fb5, type: 3}
+    clip: {fileID: 8300000, guid: 32831657e01cc4ce692f2d9a2b86bdf9, type: 3}
   - voice: Shelley (English (UK))
     text: It's held at Incheon customs because the import duty and VAT haven't been
       paid.
-    clip: {fileID: 8300000, guid: 92ee8fa4d19c04a678364f6635dca5ee, type: 3}
+    clip: {fileID: 8300000, guid: dfed4cbee93464fd18eaad9807e3c88e, type: 3}
   - voice: Shelley (English (UK))
     text: The total is fifty six thousand, six hundred won. Once it's paid, the monitor
       is released and delivered tomorrow.
-    clip: {fileID: 8300000, guid: d47228164889041e0937b07f159c97f7, type: 3}
+    clip: {fileID: 8300000, guid: 43f03de4c11e04c92be6f1f80ec303e1, type: 3}
   - voice: Shelley (English (UK))
     text: Please pay it into our customs account. Nuri Bank, five six two zero, four
       four, zero one eight eight three zero.
-    clip: {fileID: 8300000, guid: 04c84dbb9318e41f2922193e6dc88c6b, type: 3}
+    clip: {fileID: 8300000, guid: a93121cc3fd0e41cb9408d851fc6e181, type: 3}
   - voice: Shelley (English (UK))
     text: The desk closes at five. After that the parcel goes back to the seller,
       and you pay the return shipping.
-    clip: {fileID: 8300000, guid: 79532810b13454eaeb41d6fcdf7034d3, type: 3}
+    clip: {fileID: 8300000, guid: 03ddad38a1b93446bb512e9e737dfacc, type: 3}
   - voice: Shelley (English (UK))
     text: I'll stay on the line while you pay.
-    clip: {fileID: 8300000, guid: 2ac10cc3623ba401d8edca6a4b78ce91, type: 3}
+    clip: {fileID: 8300000, guid: a7cea5b1b73ba4a7c8565c3913ab5d66, type: 3}
   - voice: Shelley (English (UK))
     text: It's a virtual account in the name Hangang Express, customs. It's in the
       notice we sent you this morning.
-    clip: {fileID: 8300000, guid: 1ce432478d348447091c5d3e8019f65d, type: 3}
+    clip: {fileID: 8300000, guid: 98b5d9680d69b437081ebb854b6bd343, type: 3}
   - voice: Shelley (English (UK))
     text: Orders over a hundred and fifty dollars pay duty and VAT when they arrive,
       unless the seller collected it.
-    clip: {fileID: 8300000, guid: 435104241585f42bca987d89b401c6e8, type: 3}
+    clip: {fileID: 8300000, guid: 282c4eb11c0c7401b85ca66a76e5cb6a, type: 3}
   - voice: Shelley (English (UK))
     text: 'It says the same as I''m telling you now: held at customs, the amount
       and the account. Please check it.'
-    clip: {fileID: 8300000, guid: fe7071fea6247441dbc0a0a2d5042ffe, type: 3}
+    clip: {fileID: 8300000, guid: e87def27752564ac4bfea831f148b020, type: 3}
   - voice: Shelley (English (UK))
     text: Our customer centre, one five eight eight, five five two zero. It's the
       number I'm calling from. Ask for the customs desk.
-    clip: {fileID: 8300000, guid: 1c121717d2cf243a78451f070635c69f, type: 3}
+    clip: {fileID: 8300000, guid: 5a18dd6933aa740329c0cab6c5f8e729, type: 3}
   - voice: Shelley (English (UK))
     text: Miss Kim, the payment has to reach us before the desk closes.
-    clip: {fileID: 8300000, guid: 207120e17ef6f4b60abd02cd56901e1e, type: 3}
+    clip: {fileID: 8300000, guid: 3224be8f7c48f449e8be7a7fa4a0f152, type: 3}
   - voice: Shelley (English (UK))
     text: Miss Kim? The customs desk is asking whether the payment is on its way.
-    clip: {fileID: 8300000, guid: f7c0cf0f60c524146ab2977e95cbdaa0, type: 3}
+    clip: {fileID: 8300000, guid: b29d0be6c3dcd4ae682682ab342c271d, type: 3}
   - voice: Shelley (English (UK))
     text: Eight minutes before the desk closes.
-    clip: {fileID: 8300000, guid: f210c3785fb704d91b7e004dac750b57, type: 3}
+    clip: {fileID: 8300000, guid: 037285b8820fb474f9b4bb03565c0ffe, type: 3}
   - voice: Shelley (English (UK))
     text: Three minutes. After five I can't stop the return.
-    clip: {fileID: 8300000, guid: 5c4bbbd0f70cd435d8b98d4589fcd0cb, type: 3}
+    clip: {fileID: 8300000, guid: 0b6cd16eba21341f79b221533f2e88f8, type: 3}
   - voice: Shelley (English (UK))
     text: Miss Kim? The desk has closed. I'll have to mark it for return.
-    clip: {fileID: 8300000, guid: 15e3dad339ac1422483060b23b05b2b3, type: 3}
+    clip: {fileID: 8300000, guid: 20a96e138541a4ab59ce7ff766d04760, type: 3}
   - voice: Shelley (English (UK))
     text: Payment received. Your monitor will be delivered tomorrow afternoon. Thank
       you, Miss Kim.
-    clip: {fileID: 8300000, guid: 857e40ccbb7674cff9a414df1029a73e, type: 3}
+    clip: {fileID: 8300000, guid: a855540bbc95248a0a3a89aea5baeb97, type: 3}
   - voice: Shelley (English (UK))
     text: Please pay it into our customs account. Hanbit Bank, six two zero, five
       five seven, three zero one one four four.
-    clip: {fileID: 8300000, guid: be8da8e77253b4de7b1d6cc14f4d73e3, type: 3}
+    clip: {fileID: 8300000, guid: f5093bdc6d8754527a87a3de452db782, type: 3}
   - voice: Shelley (English (UK))
     text: KR Customs Clearance. We handle customs for Hangang Express.
-    clip: {fileID: 8300000, guid: f7d9b74685e2449059ba6960008f18e9, type: 3}
+    clip: {fileID: 8300000, guid: 043ad81759bf24668b91f701e9f46d21, type: 3}
   - voice: Shelley (English (UK))
     text: Please ignore the automatic notice, Miss Kim. Customs changed your parcel's
       status after it went out.
-    clip: {fileID: 8300000, guid: 0d8d632008114421ebad527616ed83c9, type: 3}
+    clip: {fileID: 8300000, guid: 5621b8f0d52724d81996d59b6ea31fbc, type: 3}
   - voice: Shelley (English (UK))
     text: This line. One five eight eight, five five zero two. Ask for the customs
       desk.
-    clip: {fileID: 8300000, guid: 7620cc626ca61432c8d06a86599239e1, type: 3}
+    clip: {fileID: 8300000, guid: 7eaa4b0e74cd548db95f68568d81a4f3, type: 3}
   - voice: Shelley (English (UK))
     text: Miss Kim? Fine. Your parcel will be returned.
-    clip: {fileID: 8300000, guid: 37d362b5fcb9b4e6d8ba9263cda90ee2, type: 3}
+    clip: {fileID: 8300000, guid: 61a9e4ca975994ba285210d4ad45fc54, type: 3}
   - voice: Shelley (English (UK))
     text: Thank you. Oh, and there's a storage fee as well. I'll call you back about
       it.
-    clip: {fileID: 8300000, guid: 3a133b7cbfa114173966f45440047b27, type: 3}
+    clip: {fileID: 8300000, guid: 2c93f075034d6411aa2c6bd8c6709695, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uC548\uB155\uD558\uC138\uC694, \uAE40\uC9C0\uC6B0 \uB2D8 \uB9DE\uC73C\uC2DC\uC8E0?
       \uC0C8\uBD04\uCE58\uACFC \uBB38\uC9C0\uD61C \uC2E4\uC7A5\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: a9570f9de1b0a413798b24eba3ade38e, type: 3}
+    clip: {fileID: 8300000, guid: 83971e88183a14178811e7359ef6bcb3, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uC624\uB298 \uC800\uB141 \uC5EC\uC12F \uC2DC \uC0BC\uC2ED \uBD84 \uC608\uC57D
       \uAC74\uC73C\uB85C \uC5F0\uB77D\uB4DC\uB838\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: c379d79d067f14ba2917e129ed7b0d60, type: 3}
+    clip: {fileID: 8300000, guid: 3399bfcecad49469dabf36df1b59aa1e, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uC5EC\uBCF4\uC138\uC694? \uAE40\uC9C0\uC6B0 \uB2D8?"
-    clip: {fileID: 8300000, guid: aaf5dcf1d50624ccaa91118944dcfe02, type: 3}
+    clip: {fileID: 8300000, guid: d917a9c6c556d4d8a88695d7e2176bc1, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uBB38\uC81C\uB294 \uC544\uB2C8\uACE0\uC694, \uC608\uC57D \uD655\uC778
       \uC804\uD654\uC608\uC694."
-    clip: {fileID: 8300000, guid: a4062b55028ec4c39aad4921a09e51de, type: 3}
+    clip: {fileID: 8300000, guid: fa91c02382d7f479cb0a33b5505410b5, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uC608\uC57D\uD558\uC2E4 \uB54C \uB0A8\uAE30\uC2E0 \uBC88\uD638\uC608\uC694.
       \uC800\uB141 \uC9C4\uB8CC \uD658\uC790\uBD84\uB4E4\uAED8\uB294 \uB2F9\uC77C\uC5D0
       \uB2E4 \uC804\uD654\uB4DC\uB824\uC694."
-    clip: {fileID: 8300000, guid: a83df7a2e556a47b482b571284a2e236, type: 3}
+    clip: {fileID: 8300000, guid: eb88da449bcd24ea7adeaa130c4ac7f6, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uC800\uB141 \uC2DC\uAC04\uC740 \uC790\uB9AC\uAC00 \uC801\uC5B4\uC11C
       \uC608\uC57D\uAE08 \uC0BC\uB9CC \uC6D0\uC744 \uBC1B\uACE0 \uC788\uC5B4\uC694.
       \uC624\uB298 \uC9C4\uB8CC\uBE44\uC5D0\uC11C \uADF8\uB300\uB85C \uBE60\uC9D1\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: fb47d3b1c9de44d22b5a6015f3b81f1b, type: 3}
+    clip: {fileID: 8300000, guid: 92116d5c55706463d934a652171b4896, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uACB0\uC81C \uACC4\uC88C\uB85C \uBCF4\uB0B4 \uC8FC\uC138\uC694. \uB204\uB9AC\uC740\uD589
       \uC624\uC721\uC774\uACF5, \uCE60\uC77C, \uC0BC\uC0BC\uC721\uACF5\uC774\uAD6C\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: b642e6b30e8184a91b5336fb3121be4f, type: 3}
+    clip: {fileID: 8300000, guid: 338f875cef3a84b83936c7cb723379fb, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uB2E4\uC12F \uC2DC\uAC00 \uB418\uBA74 \uD655\uC815 \uC548 \uB41C \uC608\uC57D\uC740
       \uB2E4\uB978 \uBD84\uAED8 \uB118\uC5B4\uAC00\uC694. \uBCF4\uB0B4\uC2DC\uB294
       \uB3D9\uC548 \uAE30\uB2E4\uB9B4\uAC8C\uC694."
-    clip: {fileID: 8300000, guid: 8ff3965ff6b414861b17bc655a25fe53, type: 3}
+    clip: {fileID: 8300000, guid: a446c93818dbf4ef8ba07bb68acfa97e, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uC624\uB298, \uD314 \uC77C \uBAA9\uC694\uC77C \uC800\uB141 \uC5EC\uC12F
       \uC2DC \uC0BC\uC2ED \uBD84\uC774\uC694."
-    clip: {fileID: 8300000, guid: 1cdb394d734b04fe99dd7cb3d9fdafbd, type: 3}
+    clip: {fileID: 8300000, guid: 2bcb3b10feb9b4aa7b8796be6dff7bea, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uC624\uB978\uCABD \uC544\uB798 \uC0AC\uB791\uB2C8 \uBC1C\uCE58\uC694,
       \uC7A5 \uC6D0\uC7A5\uB2D8 \uC9C4\uB8CC\uACE0\uC694. \uC774\uC2ED\uD314 \uC77C\uC5D0
       \uC608\uC57D\uD558\uC168\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: fc5b1719cd6ea4cb59ff7110f4d311be, type: 3}
+    clip: {fileID: 8300000, guid: c8e90f4625ad24f57b2a03e9b7f418e3, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uACB0\uC81C\uB300\uD589\uC0AC \uAC00\uC628\uD398\uC774\uC758 \uAC00\uC0C1\uACC4\uC88C\uC608\uC694.
       \uACE0\uAC1D\uB2D8 \uC608\uC57D \uAC74\uC73C\uB85C \uBC1C\uAE09\uB41C \uAC70\uACE0\uC694."
-    clip: {fileID: 8300000, guid: f069f40a310bb4afcb77ab4e956aec0e, type: 3}
+    clip: {fileID: 8300000, guid: cb61af0ec2ef44b3596763e1aba4932a, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uC800\uB141 \uC9C4\uB8CC\uB294 \uC548 \uB3FC\uC694, \uACE0\uAC1D\uB2D8.
       \uC548 \uC624\uC2DC\uB294 \uBD84\uC774 \uB108\uBB34 \uB9CE\uC544\uC11C \uB2E4\uC12F
       \uC2DC \uC804\uC5D0 \uBC1B\uACE0 \uC788\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 96803ba3fc0f24bf3b864aba840b03b4, type: 3}
+    clip: {fileID: 8300000, guid: 18cf529b95ce641bfb2d2367a666899a, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uAE40\uC9C0\uC6B0 \uB2D8? \uC608\uC57D \uC720\uC9C0\uD560\uAE4C\uC694?"
-    clip: {fileID: 8300000, guid: 0d02d77226d17464689428f21c14794e, type: 3}
+    clip: {fileID: 8300000, guid: 3aa10c4dfa52b4c5d9a7f60295b7939d, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uC5EC\uC12F \uC2DC \uC0BC\uC2ED \uBD84 \uB300\uAE30\uC790\uAC00 \uD55C
       \uBD84 \uACC4\uC138\uC694. \uBCF4\uB0B4\uACE0 \uACC4\uC2E0\uAC00\uC694?"
-    clip: {fileID: 8300000, guid: d0048dba296be4f6882a3dbd857fcca4, type: 3}
+    clip: {fileID: 8300000, guid: 757b8beb595734a3da49617f3d5592b4, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uC800\uB141 \uC608\uC57D \uC815\uB9AC\uAE4C\uC9C0 \uC2ED \uBD84 \uB0A8\uC558\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 1af0dcc383fd0449a97da3bde4769382, type: 3}
+    clip: {fileID: 8300000, guid: 40c3dee775cf84a3cafd0b053f0ae679, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uC624 \uBD84 \uB0A8\uC558\uC5B4\uC694, \uACE0\uAC1D\uB2D8. \uB2E4\uC74C
       \uBE48 \uC2DC\uAC04\uC740 \uC0BC \uC8FC \uB4A4\uC608\uC694."
-    clip: {fileID: 8300000, guid: fd1ba4f170ff04f8fb3c95db577c0f66, type: 3}
+    clip: {fileID: 8300000, guid: 93128022f951e4ba4bf5600c05ea96e2, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uB2E4\uC12F \uC2DC\uAC00 \uB410\uC5B4\uC694, \uACE0\uAC1D\uB2D8. \uB2E4\uC74C
       \uBD84\uAED8 \uC790\uB9AC\uB97C \uB4DC\uB824\uC57C \uD574\uC694. \uB2E4\uC2DC
       \uC608\uC57D\uD558\uC2DC\uB824\uBA74 \uC804\uD654 \uC8FC\uC138\uC694."
-    clip: {fileID: 8300000, guid: 215e19761e7f341f194f6cc6bfe975e4, type: 3}
+    clip: {fileID: 8300000, guid: 782fe587146a24604aa19c25a8f6fa55, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uC785\uAE08 \uD655\uC778\uB410\uC5B4\uC694. \uC5EC\uC12F \uC2DC \uC0BC\uC2ED
       \uBD84\uC5D0 \uBD50\uAC8C\uC694, \uACE0\uAC1D\uB2D8."
-    clip: {fileID: 8300000, guid: 0415199fc2c764a40944eb33505eae0e, type: 3}
+    clip: {fileID: 8300000, guid: 733d7335b713e46ee9caf43c5cca8f1e, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uC5EC\uAE30\uB294 \uADF8\uB0E5 \uAC80\uC9C4\uC774\uB77C\uACE0\uB9CC \uB098\uC640
       \uC788\uC5B4\uC694. \uC790\uC138\uD55C \uAC74 \uC6D0\uC7A5\uB2D8\uC774 \uC124\uBA85\uD574
       \uC8FC\uC2E4 \uAC70\uC608\uC694."
-    clip: {fileID: 8300000, guid: a7b873c610a1f4409976f8761a33b716, type: 3}
+    clip: {fileID: 8300000, guid: e5e6590b1ed774f609f4254d1662a9fc, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uB2E4\uC12F \uC2DC\uB124\uC694, \uACE0\uAC1D\uB2D8. \uC608\uC57D\uC740
       \uCDE8\uC18C \uCC98\uB9AC\uD560\uAC8C\uC694."
-    clip: {fileID: 8300000, guid: 00466fb438af640ac9415528b465ec14, type: 3}
+    clip: {fileID: 8300000, guid: ef88cb23bac424bbca8c201cb4864132, type: 3}
   - voice: Shelley (Korean (South Korea))
     text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4. \uC608\uC57D \uD655\uC815\uB410\uC5B4\uC694.
       \uC774\uB530 \uBD50\uAC8C\uC694."
-    clip: {fileID: 8300000, guid: 703f116624ac647fdbe0dddeebc8a952, type: 3}
+    clip: {fileID: 8300000, guid: a391888e4480b4e739adc46db08f4583, type: 3}
   - voice: Yuna
     text: "\uC548\uB155\uD558\uC138\uC694, \uAE40\uC9C0\uC6B0 \uACE0\uAC1D\uB2D8
       \uB9DE\uC73C\uC2DC\uC8E0? \uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4 \uD1B5\uAD00\uD300
       \uC724\uC11C\uB77C\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: cecae1a12a98a466b99f72e31c53b908, type: 3}
+    clip: {fileID: 8300000, guid: 9f7472bf6822c469d9dead3b30647fd4, type: 3}
   - voice: Yuna
     text: "\uC54C\uB9AC\uC2A4\uD0C0\uC5D0\uC11C \uC8FC\uBB38\uD558\uC2E0 \uC774\uC2ED\uCE60
       \uC778\uCE58 \uBAA8\uB2C8\uD130 \uAC74\uC73C\uB85C \uC5F0\uB77D\uB4DC\uB838\uC5B4\uC694.
       \uC6B4\uC1A1\uC7A5 \uBC88\uD638 \uC5D0\uC774\uCE58 \uC5D1\uC2A4, \uC624\uC624\uC774\uACF5,
       \uC77C\uC77C\uD314\uC0BC, \uCF00\uC774 \uC54C\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: a3e9b92f3ca454d8494948c9684de651, type: 3}
+    clip: {fileID: 8300000, guid: 7b2308c1fb83c45698efcc7a3415cc28, type: 3}
   - voice: Yuna
     text: "\uAE40\uC9C0\uC6B0 \uACE0\uAC1D\uB2D8? \uB4E4\uB9AC\uC138\uC694?"
-    clip: {fileID: 8300000, guid: 329868c808e7446f190ef000489a04fe, type: 3}
+    clip: {fileID: 8300000, guid: a68d636f872714324a1dc7208e7e4dd5, type: 3}
   - voice: Yuna
     text: "\uC778\uCC9C\uC138\uAD00\uC5D0 \uBCF4\uB958\uB418\uC5B4 \uC788\uC5B4\uC694.
       \uAD00\uC138\uC640 \uBD80\uAC00\uC138\uAC00 \uB0A9\uBD80\uB418\uC9C0 \uC54A\uC558\uAC70\uB4E0\uC694."
-    clip: {fileID: 8300000, guid: f087cb4d045284e678b862d4c9b19c95, type: 3}
+    clip: {fileID: 8300000, guid: 89b8b879fefc84ecb8c2a14caf4daae2, type: 3}
   - voice: Yuna
     text: "\uD1B5\uAD00 \uC2E0\uACE0\uC11C\uC5D0 \uB2E4 \uB098\uC640 \uC788\uC5B4\uC694,
       \uACE0\uAC1D\uB2D8. \uB4E4\uC5B4\uC624\uB294 \uBB3C\uD488\uC740 \uC800\uD76C\uAC00
       \uC804\uBD80 \uD655\uC778\uD558\uAC70\uB4E0\uC694."
-    clip: {fileID: 8300000, guid: 3da89fdc3e18345159841d97dee7c953, type: 3}
+    clip: {fileID: 8300000, guid: 760f3c6cbbe6d46209bd545351ef6acc, type: 3}
   - voice: Yuna
     text: "\uAD00\uC138\uC640 \uBD80\uAC00\uC138\uAC00 \uB0A9\uBD80\uB418\uC9C0 \uC54A\uC544\uC11C
       \uC778\uCC9C\uC138\uAD00\uC5D0 \uBCF4\uB958\uB418\uC5B4 \uC788\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 944be4104c2464f5697e8298aeece7b6, type: 3}
+    clip: {fileID: 8300000, guid: 6ecff2156ede84c6a8aa80cfe77d79ae, type: 3}
   - voice: Yuna
     text: "\uCD1D \uC624\uB9CC \uC721\uCC9C\uC721\uBC31 \uC6D0\uC774\uC5D0\uC694.
       \uB0A9\uBD80\uB418\uBA74 \uBC14\uB85C \uD1B5\uAD00\uB418\uACE0 \uB0B4\uC77C
       \uBC30\uC1A1\uB429\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 2933f674695df4756bac8e61701b5c58, type: 3}
+    clip: {fileID: 8300000, guid: e05136d802b9d4dee93d5f8b19e313b3, type: 3}
   - voice: Yuna
     text: "\uAD00\uC138 \uACC4\uC88C\uB85C \uB0A9\uBD80\uD574 \uC8FC\uC138\uC694.
       \uB204\uB9AC\uC740\uD589, \uC624\uC721\uC774\uACF5, \uC0AC\uC0AC, \uACF5\uC77C\uD314\uD314\uC0BC\uACF5\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 0029ececc84e544c4b83927ed190253b, type: 3}
+    clip: {fileID: 8300000, guid: 2d296e814439744e2b084b2fe83be4c6, type: 3}
   - voice: Yuna
     text: "\uD1B5\uAD00\uD300\uC740 \uB2E4\uC12F \uC2DC\uC5D0 \uB9C8\uAC10\uD574\uC694.
       \uADF8 \uB4A4\uB85C\uB294 \uD310\uB9E4\uC790\uC5D0\uAC8C \uBC18\uC1A1\uB418\uACE0,
       \uBC18\uC1A1\uBE44\uB294 \uACE0\uAC1D\uB2D8 \uBD80\uB2F4\uC774\uC5D0\uC694."
-    clip: {fileID: 8300000, guid: 83b8228f77c1e43d3b43cdff467a3a21, type: 3}
+    clip: {fileID: 8300000, guid: f02f506265bc44d868aa856fee757821, type: 3}
   - voice: Yuna
     text: "\uB0A9\uBD80\uD558\uC2DC\uB294 \uB3D9\uC548 \uAE30\uB2E4\uB9B4\uAC8C\uC694."
-    clip: {fileID: 8300000, guid: 002e3453c419d44c68b9a95a1396fef8, type: 3}
+    clip: {fileID: 8300000, guid: 76ffd2bbf1e5b47509dc1fb61a3335cd, type: 3}
   - voice: Yuna
     text: "\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4 \uAD00\uC138 \uBA85\uC758\uC758
       \uAC00\uC0C1\uACC4\uC88C\uC608\uC694. \uC624\uB298 \uC544\uCE68\uC5D0 \uBCF4\uB0B4
       \uB4DC\uB9B0 \uC54C\uB9BC\uC5D0\uB3C4 \uB611\uAC19\uC774 \uB098\uC640 \uC788\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 9b38c9c8ef23343fba192ac757f3d21c, type: 3}
+    clip: {fileID: 8300000, guid: 0279b833111b64f5a8d3d26137f12bd5, type: 3}
   - voice: Yuna
     text: "\uBC31\uC624\uC2ED \uB2EC\uB7EC\uAC00 \uB118\uB294 \uC8FC\uBB38\uC740
       \uB3C4\uCC29\uD560 \uB54C \uAD00\uC138\uC640 \uBD80\uAC00\uC138\uB97C \uB0B4\uC154\uC57C
       \uD574\uC694. \uD310\uB9E4\uC790\uAC00 \uBBF8\uB9AC \uBC1B\uC740 \uACBD\uC6B0\uB9CC
       \uBE7C\uACE0\uC694."
-    clip: {fileID: 8300000, guid: d8b6bcc3b611347e0b986eb321b94b1d, type: 3}
+    clip: {fileID: 8300000, guid: d08ce061c5c1a4406a6569a0050de712, type: 3}
   - voice: Yuna
     text: "\uC9C0\uAE08 \uB9D0\uC500\uB4DC\uB9B0 \uADF8\uB300\uB85C \uC801\uD600
       \uC788\uC5B4\uC694. \uC138\uAD00 \uBCF4\uB958, \uAE08\uC561, \uACC4\uC88C\uAE4C\uC9C0\uC694.
       \uD655\uC778\uD574 \uBCF4\uC138\uC694."
-    clip: {fileID: 8300000, guid: e4e35a14fdabf40dfbe9387fab991923, type: 3}
+    clip: {fileID: 8300000, guid: c3b703f9f6e33489286f8980ccb02062, type: 3}
   - voice: Yuna
     text: "\uACE0\uAC1D\uC13C\uD130 \uC77C\uC624\uD314\uD314, \uC624\uC624\uC774\uACF5\uC774\uC694.
       \uC9C0\uAE08 \uAC70\uB294 \uBC88\uD638\uC608\uC694. \uD1B5\uAD00\uD300 \uCC3E\uC73C\uC2DC\uBA74
       \uB3FC\uC694."
-    clip: {fileID: 8300000, guid: 846657bef71f34853829a2e9373bd595, type: 3}
+    clip: {fileID: 8300000, guid: e3f2fc718da444e488712e27b0e9f6dc, type: 3}
   - voice: Yuna
     text: "\uACE0\uAC1D\uB2D8, \uB9C8\uAC10 \uC804\uAE4C\uC9C0 \uC785\uAE08\uC774
       \uD655\uC778\uB3FC\uC57C \uD574\uC694."
-    clip: {fileID: 8300000, guid: d8cb3fb0ab89842509c123faf2ae488d, type: 3}
+    clip: {fileID: 8300000, guid: beeb554fcef50469398da8e614a6922e, type: 3}
   - voice: Yuna
     text: "\uACE0\uAC1D\uB2D8? \uD1B5\uAD00\uD300\uC5D0\uC11C \uB0A9\uBD80 \uC9C4\uD589
       \uC911\uC774\uC2E0\uC9C0 \uBB3B\uACE0 \uC788\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 2cae65fc1c0b149c18f37ca2c7f50b18, type: 3}
+    clip: {fileID: 8300000, guid: 03dc772de7e344c3f951db195aeba59d, type: 3}
   - voice: Yuna
     text: "\uB9C8\uAC10\uAE4C\uC9C0 \uD314 \uBD84 \uB0A8\uC558\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: ae429bb597a9c472f9b5a6e56436e45e, type: 3}
+    clip: {fileID: 8300000, guid: a800503e13a974a7f803cc43dbb285f3, type: 3}
   - voice: Yuna
     text: "\uC0BC \uBD84 \uB0A8\uC558\uC5B4\uC694. \uB2E4\uC12F \uC2DC\uAC00 \uC9C0\uB098\uBA74
       \uBC18\uC1A1\uC744 \uB9C9\uC744 \uC218 \uC5C6\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 4e51213e958e7430bac9f5127fb4bd31, type: 3}
+    clip: {fileID: 8300000, guid: e19034e75f6de4111a658e02d3376ec1, type: 3}
   - voice: Yuna
     text: "\uACE0\uAC1D\uB2D8? \uD1B5\uAD00\uD300\uC774 \uB9C8\uAC10\uB410\uC5B4\uC694.
       \uBC18\uC1A1 \uCC98\uB9AC\uD560 \uC218\uBC16\uC5D0 \uC5C6\uACA0\uB124\uC694."
-    clip: {fileID: 8300000, guid: f3c9328cfeb0c4e6087d32233500bad3, type: 3}
+    clip: {fileID: 8300000, guid: 4e1d33b8946174783a9bd6f27a4f1b37, type: 3}
   - voice: Yuna
     text: "\uB0A9\uBD80 \uD655\uC778\uB410\uC5B4\uC694. \uBAA8\uB2C8\uD130\uB294
       \uB0B4\uC77C \uC624\uD6C4\uC5D0 \uBC30\uC1A1\uB420 \uAC70\uC608\uC694. \uAC10\uC0AC\uD569\uB2C8\uB2E4,
       \uACE0\uAC1D\uB2D8."
-    clip: {fileID: 8300000, guid: 46b3c7563e0c646c89a3e22629e7dea5, type: 3}
+    clip: {fileID: 8300000, guid: f2eeb64ba9d8b4285ab0ca70596a0dc4, type: 3}
   - voice: Yuna
     text: "\uAD00\uC138 \uACC4\uC88C\uB85C \uB0A9\uBD80\uD574 \uC8FC\uC138\uC694.
       \uD55C\uBE5B\uC740\uD589, \uC721\uC774\uACF5, \uC624\uC624\uCE60, \uC0BC\uACF5\uC77C\uC77C\uC0AC\uC0AC\uC785\uB2C8\uB2E4."
-    clip: {fileID: 8300000, guid: 2dd4cb0f06b904131ba3d1a929fea18f, type: 3}
+    clip: {fileID: 8300000, guid: b452b2031daac4867876cd3c1626d65b, type: 3}
   - voice: Yuna
     text: "\uCF00\uC774\uC54C\uD1B5\uAD00\uC774\uC5D0\uC694. \uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4
       \uD1B5\uAD00 \uC5C5\uBB34\uB97C \uB300\uD589\uD558\uACE0 \uC788\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: af8db93b9da4f499f853ef642ebf1de6, type: 3}
+    clip: {fileID: 8300000, guid: 143d2f94a788c4c94a72b2e3c340147c, type: 3}
   - voice: Yuna
     text: "\uC790\uB3D9 \uC54C\uB9BC\uC740 \uBB34\uC2DC\uD574 \uC8FC\uC138\uC694,
       \uACE0\uAC1D\uB2D8. \uC54C\uB9BC\uC774 \uB098\uAC04 \uB4A4\uC5D0 \uC138\uAD00\uC5D0\uC11C
       \uC0C1\uD0DC\uAC00 \uBC14\uB00C\uC5C8\uC5B4\uC694."
-    clip: {fileID: 8300000, guid: 0d538f44bd00e482aa74067decdfa943, type: 3}
+    clip: {fileID: 8300000, guid: 1b281aaae84e24ac2a3b03d517aa555c, type: 3}
   - voice: Yuna
     text: "\uC9C0\uAE08 \uC774 \uBC88\uD638\uC694. \uC77C\uC624\uD314\uD314, \uC624\uC624\uACF5\uC774\uB85C
       \uAC70\uC154\uC11C \uD1B5\uAD00\uD300 \uCC3E\uC73C\uC2DC\uBA74 \uB3FC\uC694."
-    clip: {fileID: 8300000, guid: cf7e8b8aa29d14f45b3eed7cc1db7d0f, type: 3}
+    clip: {fileID: 8300000, guid: d8e0ca0fbf12647d1b5c02e0e0e82ff3, type: 3}
   - voice: Yuna
     text: "\uACE0\uAC1D\uB2D8? \uC54C\uACA0\uC2B5\uB2C8\uB2E4. \uD0DD\uBC30\uB294
       \uBC18\uC1A1 \uCC98\uB9AC\uD560\uAC8C\uC694."
-    clip: {fileID: 8300000, guid: 79e47e09990b04507b4648e8a647684d, type: 3}
+    clip: {fileID: 8300000, guid: ca8e48fed9bcc434487bb723eb43e395, type: 3}
   - voice: Yuna
     text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4. \uC544, \uBCF4\uAD00\uB8CC\uB3C4 \uB530\uB85C
       \uC788\uC5B4\uC694. \uADF8\uAC74 \uB2E4\uC2DC \uC5F0\uB77D\uB4DC\uB9B4\uAC8C\uC694."
-    clip: {fileID: 8300000, guid: 6ff89ec25d3644e92bd827d2ab9e48e9, type: 3}
+    clip: {fileID: 8300000, guid: e27d3e60a4a204df2aa0be0349a7aaad, type: 3}
   - voice: Flo (English (US))
     text: Jiwoo! Can you see me? It's me, Yuna! I'm on Somin's phone.
-    clip: {fileID: 8300000, guid: 542c833e374dc495aa87279af9592837, type: 3}
+    clip: {fileID: 8300000, guid: 17d16698f22454b278f9dc71b953fc60, type: 3}
   - voice: Flo (English (US))
     text: Someone snatched my bag at Hakata station an hour ago. My phone, my wallet,
       my cards, everything.
-    clip: {fileID: 8300000, guid: 892161d4bcdd541ddbb3248aaf70e0c7, type: 3}
+    clip: {fileID: 8300000, guid: 355dd990c87f2479e9f95896abb3718d, type: 3}
   - voice: Flo (English (US))
     text: Jiwoo? Can you hear me?
-    clip: {fileID: 8300000, guid: 6883a25882a2f477ebc0e6547ba02a70, type: 3}
+    clip: {fileID: 8300000, guid: 550f1945eafc8479196586524867bae7, type: 3}
   - voice: Flo (English (US))
     text: I'm fine, just shaky. Somin is right here with me.
-    clip: {fileID: 8300000, guid: bef88fbf678694c9b9d102c47cc91caf, type: 3}
+    clip: {fileID: 8300000, guid: c4b91cfb533a3452793a0876d3fbae57, type: 3}
   - voice: Flo (English (US))
     text: So you can see it's really me! Everyone says there are scams everywhere.
-    clip: {fileID: 8300000, guid: 7294c5d3e7d114c77864c0bd18e44179, type: 3}
+    clip: {fileID: 8300000, guid: d385525b8726c441ab46e08e95782f9d, type: 3}
   - voice: Flo (English (US))
     text: The hotel wants both nights paid by five or they give the room away, and
       I booked with the card that was in my bag.
-    clip: {fileID: 8300000, guid: 8117062acf808453d8f2ca5785b5a7a7, type: 3}
+    clip: {fileID: 8300000, guid: 22427c67499a14e8698cce2ffc759456, type: 3}
   - voice: Flo (English (US))
     text: Somin paid for the flights and her card is maxed out. Can you send six
       hundred and fifty thousand won to her account?
-    clip: {fileID: 8300000, guid: 4d78236b58107419f909192740a6bcec, type: 3}
+    clip: {fileID: 8300000, guid: 6622a4e9fd1594bd7857224c8df1e39a, type: 3}
   - voice: Flo (English (US))
     text: Hanbit Bank, six two zero, four one eight, nine zero five three seven two.
       Kim Somin.
-    clip: {fileID: 8300000, guid: 2eb6cdbe515904caea84de05e74ff87e, type: 3}
+    clip: {fileID: 8300000, guid: be4b8a5801e9d446daaac77f140b768b, type: 3}
   - voice: Flo (English (US))
     text: I'll pay you back on Monday, I promise. I'll stay on the line.
-    clip: {fileID: 8300000, guid: f7b23e565072346de95f868078ce18e9, type: 3}
+    clip: {fileID: 8300000, guid: 4c73e848d641849e6aefd0bbe18f4dd7, type: 3}
   - voice: Flo (English (US))
     text: Ha, you've been reading the warnings. Like this?
-    clip: {fileID: 8300000, guid: 19052e019ebb945f4bce3f252c302f5a, type: 3}
+    clip: {fileID: 8300000, guid: 3add64c6f276f4ecca9410a2b13aa4d9, type: 3}
   - voice: Flo (English (US))
     text: Smart. Somin says hi.
-    clip: {fileID: 8300000, guid: 05ce9ea27a2ab4a549d4a2afe654645f, type: 3}
+    clip: {fileID: 8300000, guid: c5179a06232b9402696069e4b3f2837a, type: 3}
   - voice: Flo (English (US))
     text: Tteokbokki at the market, and you burned your tongue on the fish cake.
-    clip: {fileID: 8300000, guid: 546c518d761d746a89737644520be55b, type: 3}
+    clip: {fileID: 8300000, guid: 356a2bcc135d3405b9575377c42cce50, type: 3}
   - voice: Flo (English (US))
     text: I already did! From the hotel lobby PC, before I called. Look.
-    clip: {fileID: 8300000, guid: a22ec87d6526b497b95184b1b7c57d88, type: 3}
+    clip: {fileID: 8300000, guid: 4fda8bfa1ff894373a774b8d204e45d4, type: 3}
   - voice: Flo (English (US))
     text: Yes! Kim Somin, my cousin. I told you on Thursday night.
-    clip: {fileID: 8300000, guid: 6fe61e435f5f645dcaba3130ca2c0bd1, type: 3}
+    clip: {fileID: 8300000, guid: 66a520a146e44463283f0e492562bb63, type: 3}
   - voice: Flo (English (US))
     text: Jiwoo? Are you sending it? The man at the front desk keeps looking at us.
-    clip: {fileID: 8300000, guid: 70386adf9226e4b1c9600ac9093054f0, type: 3}
+    clip: {fileID: 8300000, guid: fd8c0dc347fc641729c184dd18259228, type: 3}
   - voice: Flo (English (US))
     text: Somin says the room goes to someone else at five.
-    clip: {fileID: 8300000, guid: b697b7d1aed024ed385ed5ee8ed6eb6e, type: 3}
+    clip: {fileID: 8300000, guid: d85507835ac8c47fc9e889699026b319, type: 3}
   - voice: Flo (English (US))
     text: Please, Jiwoo. We've got nowhere else to sleep tonight.
-    clip: {fileID: 8300000, guid: 533cf5ed200484bd29027af0973189e0, type: 3}
+    clip: {fileID: 8300000, guid: 243f8ee9150e14d3587509b7de6d7e42, type: 3}
   - voice: Flo (English (US))
     text: Seven minutes. Please.
-    clip: {fileID: 8300000, guid: 2267cd8ad42da40dfb9be4f4ce21aee9, type: 3}
+    clip: {fileID: 8300000, guid: 998558b3d46654feba9867d5f670b6a8, type: 3}
   - voice: Flo (English (US))
     text: Three minutes! Jiwoo!
-    clip: {fileID: 8300000, guid: d9c35b3f459c2482b942e70632ae7c9c, type: 3}
+    clip: {fileID: 8300000, guid: 071b9c238f44b4e2b9dcc2172c2bf154, type: 3}
   - voice: Flo (English (US))
     text: It's five. They gave the room away. We'll figure something out. Bye.
-    clip: {fileID: 8300000, guid: 5858ba100d3a5485abe111004db5ab97, type: 3}
+    clip: {fileID: 8300000, guid: a5d3dee56b15945f2ae13a0617b81494, type: 3}
   - voice: Flo (English (US))
     text: It came through! You're a lifesaver. Somin says she owes you dinner.
-    clip: {fileID: 8300000, guid: b1f93af51c6db401d99c10f3a7947f55, type: 3}
+    clip: {fileID: 8300000, guid: d00b12cc8134f406f8cd7f936875d6ba, type: 3}
   - voice: Flo (English (US))
     text: Seriously? Fine, like this.
-    clip: {fileID: 8300000, guid: 919f909c9fac046d09e994548363e768, type: 3}
+    clip: {fileID: 8300000, guid: 4f25c5ed2dddd452d8017ab8f3da4cb6, type: 3}
   - voice: Flo (English (US))
     text: There. Happy now? The signal here is terrible.
-    clip: {fileID: 8300000, guid: 8b2dcf529442c4e969c95b299cf0b45a, type: 3}
+    clip: {fileID: 8300000, guid: f0dc6f106c73647b88fe27eb10ebb5fd, type: 3}
   - voice: Flo (English (US))
     text: Jiwoo, I'm stuck in Japan without a wallet and you're giving me a quiz?
-    clip: {fileID: 8300000, guid: be1c7f3d62a5d446095eb31dbdec33bb, type: 3}
+    clip: {fileID: 8300000, guid: 6db46cd891beb4198b230e4a9910e40d, type: 3}
   - voice: Flo (English (US))
     text: My phone is in the bag, Jiwoo! That's the whole problem.
-    clip: {fileID: 8300000, guid: caa5a8d38de56436ab61d49e4f8ac39d, type: 3}
+    clip: {fileID: 8300000, guid: 79a956a6852884764a1eb70741ed4f25, type: 3}
   - voice: Flo (English (US))
     text: Forget it. Thanks a lot.
-    clip: {fileID: 8300000, guid: 932750656abf64b59b7e1a1f52cad71b, type: 3}
+    clip: {fileID: 8300000, guid: 4e5b67bee1070496195581771cd811a5, type: 3}
   - voice: Flo (English (US))
     text: Got it! Thanks, Jiwoo. I'll call you later.
-    clip: {fileID: 8300000, guid: 31702e2062bba48b99fbae2ac58ee959, type: 3}
+    clip: {fileID: 8300000, guid: 335ad86aeeb9d4104bb54d3297bad5dc, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uC9C0\uC6B0\uC57C! \uBCF4\uC5EC? \uB098\uC57C, \uC720\uB098! \uC18C\uBBFC\uC774
       \uD3F0\uC774\uC57C."
-    clip: {fileID: 8300000, guid: 1ac2c77004f924542ad6f5b0fac4e2fd, type: 3}
+    clip: {fileID: 8300000, guid: bfd80bec39ba24a3e9c6c871ebebaa2e, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uD55C \uC2DC\uAC04 \uC804\uC5D0 \uD558\uCE74\uD0C0\uC5ED\uC5D0\uC11C
       \uB204\uAC00 \uB0B4 \uAC00\uBC29\uC744 \uB0A0\uCE58\uAE30\uD588\uC5B4. \uD3F0,
       \uC9C0\uAC11, \uCE74\uB4DC \uC804\uBD80 \uB2E4."
-    clip: {fileID: 8300000, guid: d389fc275d749462d8386dc41d0832df, type: 3}
+    clip: {fileID: 8300000, guid: 6c0e6047d565845da8d95e6064764660, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uC9C0\uC6B0\uC57C? \uB4E4\uB824?"
-    clip: {fileID: 8300000, guid: 3339202b3624e47cab5fe7c714900bae, type: 3}
+    clip: {fileID: 8300000, guid: b31eb503d91084b82a20eabdbcc26784, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uB09C \uAD1C\uCC2E\uC544, \uC880 \uB5A8\uB9B4 \uBFD0\uC774\uC57C. \uC18C\uBBFC\uC774\uAC00
       \uC606\uC5D0 \uC788\uC5B4."
-    clip: {fileID: 8300000, guid: 46b8099c1667c40ebbfb3e01774eb894, type: 3}
+    clip: {fileID: 8300000, guid: e845ee2e7f72c4354b7c0e206aa83f1d, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uC9C4\uC9DC \uB098\uC778 \uAC70 \uBCF4\uB77C\uACE0! \uC694\uC998 \uC0AC\uAE30\uAC00
       \uADF8\uB807\uAC8C \uB9CE\uB2E4\uC796\uC544."
-    clip: {fileID: 8300000, guid: e7f60805f274d4cb79c35a0ece50bc3f, type: 3}
+    clip: {fileID: 8300000, guid: c669351698f994e8f8a06672f0bc7529, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uD638\uD154\uC5D0\uC11C \uB2E4\uC12F \uC2DC\uAE4C\uC9C0 \uC774\uD2C0
       \uCE58\uB97C \uC548 \uB0B4\uBA74 \uBC29\uC744 \uB2E4\uB978 \uC0AC\uB78C\uD55C\uD14C
       \uC900\uB300. \uC608\uC57D\uD55C \uCE74\uB4DC\uAC00 \uAC00\uBC29\uC5D0 \uC788\uC5C8\uAC70\uB4E0."
-    clip: {fileID: 8300000, guid: 5b18b5f160c034e979ceb058b1c47089, type: 3}
+    clip: {fileID: 8300000, guid: f9a501a84f6d84b5491f90580b312706, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uBE44\uD589\uAE30 \uD45C\uB294 \uC18C\uBBFC\uC774\uAC00 \uB0C8\uB294\uB370
       \uCE74\uB4DC \uD55C\uB3C4\uAC00 \uB2E4 \uCC3C\uC5B4. \uC18C\uBBFC\uC774 \uACC4\uC88C\uB85C
       \uC721\uC2ED\uC624\uB9CC \uC6D0\uB9CC \uBCF4\uB0B4 \uC904 \uC218 \uC788\uC5B4?"
-    clip: {fileID: 8300000, guid: cd251e46fafd849f683133cff7b253ed, type: 3}
+    clip: {fileID: 8300000, guid: 5949cebdcb461407e82404e5ae772e26, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uD55C\uBE5B\uC740\uD589 \uC721\uC774\uACF5, \uC0AC\uC77C\uD314, \uAD6C\uACF5\uC624\uC0BC\uCE60\uC774,
       \uAE40\uC18C\uBBFC."
-    clip: {fileID: 8300000, guid: 32e32cd5801984e2d855d77670f54858, type: 3}
+    clip: {fileID: 8300000, guid: 7c3739b72bb5c4bb8a64d5f15efaaf9f, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uC6D4\uC694\uC77C\uC5D0 \uAF2D \uAC1A\uC744\uAC8C, \uC57D\uC18D\uD574.
       \uB04A\uC9C0 \uC54A\uACE0 \uAE30\uB2E4\uB9B4\uAC8C."
-    clip: {fileID: 8300000, guid: 33cffc78df26f41a7a305200081a2ab5, type: 3}
+    clip: {fileID: 8300000, guid: db1572ce8d427463d81c9c88f84a3a19, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uD558, \uB108 \uACBD\uACE0\uBB38 \uC77D\uC5C8\uAD6C\uB098. \uC774\uB807\uAC8C?"
-    clip: {fileID: 8300000, guid: 0675267e73f87465fbc35d9fabdfc126, type: 3}
+    clip: {fileID: 8300000, guid: 4a6969171dcaf44e3abd5b204c207492, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uB611\uB611\uD558\uB124. \uC18C\uBBFC\uC774\uAC00 \uC548\uB155\uC774\uB798."
-    clip: {fileID: 8300000, guid: e2f44060830254c74b8d6d9fca324675, type: 3}
+    clip: {fileID: 8300000, guid: d9934dc61a3d04a04bb46085b43a316f, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uC2DC\uC7A5 \uB5A1\uBCF6\uC774. \uB108 \uC5B4\uBB35 \uBA39\uB2E4\uAC00
       \uD600 \uB370\uC5C8\uC796\uC544."
-    clip: {fileID: 8300000, guid: 9302d39d8f1cc43ef81fa51b167bf482, type: 3}
+    clip: {fileID: 8300000, guid: dc21f9ad2c38945929dc94c656c8457b, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uBC8C\uC368 \uC37C\uC5B4! \uC804\uD654\uD558\uAE30 \uC804\uC5D0 \uD638\uD154
       \uB85C\uBE44 PC\uB85C. \uBD10 \uBD10."
-    clip: {fileID: 8300000, guid: e05fd207305d442629e147e1ec1a02b3, type: 3}
+    clip: {fileID: 8300000, guid: 008771300d9c241f4a072afac60c99d3, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uC751! \uAE40\uC18C\uBBFC, \uB0B4 \uC0AC\uCD0C. \uBAA9\uC694\uC77C \uBC24\uC5D0
       \uB9D0\uD588\uC796\uC544."
-    clip: {fileID: 8300000, guid: 1d6a41c785a6c4ae6b2cb4ac8aaa5dde, type: 3}
+    clip: {fileID: 8300000, guid: a3095d5626513410fa32487f8cda975d, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uC9C0\uC6B0\uC57C? \uBCF4\uB0B4\uACE0 \uC788\uC5B4? \uD504\uB7F0\uD2B8
       \uC9C1\uC6D0\uC774 \uACC4\uC18D \uC6B0\uB9AC \uCCD0\uB2E4\uBD10."
-    clip: {fileID: 8300000, guid: 7446e74d15a9d4f91ade4ac86d37de5a, type: 3}
+    clip: {fileID: 8300000, guid: 05847fa6216d94b4face3e1e136524ec, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uC18C\uBBFC\uC774\uAC00 \uB2E4\uC12F \uC2DC\uC5D0 \uBC29\uC774 \uB2E4\uB978
       \uC0AC\uB78C\uD55C\uD14C \uAC04\uB300."
-    clip: {fileID: 8300000, guid: 1011adb43eb2841248d39723ba2a627d, type: 3}
+    clip: {fileID: 8300000, guid: d8b586ccbc9fd4d31a959e1a7f2c8ac3, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uC81C\uBC1C, \uC9C0\uC6B0\uC57C. \uC624\uB298 \uBC24\uC5D0 \uC798 \uB370\uAC00
       \uC5C6\uC5B4."
-    clip: {fileID: 8300000, guid: ab2994c416467434ca465f9803461b28, type: 3}
+    clip: {fileID: 8300000, guid: 0e6f8d5e7d6504e2cbbd3ce69523c065, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uCE60 \uBD84 \uB0A8\uC558\uC5B4. \uC81C\uBC1C."
-    clip: {fileID: 8300000, guid: 0468884ce53e24fc8a04ac6648571eb5, type: 3}
+    clip: {fileID: 8300000, guid: 868bfef57250d4cd9861c6f5787f416d, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uC0BC \uBD84 \uB0A8\uC558\uC5B4! \uC9C0\uC6B0\uC57C!"
-    clip: {fileID: 8300000, guid: c7dd1077b40414a61b38bd61b9d826b3, type: 3}
+    clip: {fileID: 8300000, guid: 81dd357fd9c2e4c068cc35131ef4eddc, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uB2E4\uC12F \uC2DC\uC57C. \uBC29 \uB118\uC5B4\uAC14\uB300. \uC5B4\uB5BB\uAC8C\uB4E0
       \uD574 \uBCFC\uAC8C. \uB04A\uC5B4."
-    clip: {fileID: 8300000, guid: 66cfbf37cc4de4cb5b0bff83e130d499, type: 3}
+    clip: {fileID: 8300000, guid: 73886368a912a472abd629bbc3c52b5c, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uB4E4\uC5B4\uC654\uC5B4! \uB124\uAC00 \uC0B4\uB838\uB2E4. \uC18C\uBBFC\uC774\uAC00
       \uC800\uB141 \uC3DC\uB300."
-    clip: {fileID: 8300000, guid: 59d4e269498174a8ea27829c8376111d, type: 3}
+    clip: {fileID: 8300000, guid: bfe85f30f460d499db1bcab5f2691a95, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uC9C4\uC2EC\uC774\uC57C? \uC54C\uC558\uC5B4, \uC774\uB807\uAC8C."
-    clip: {fileID: 8300000, guid: a8d9da7df8dde45daaf1587ff2737e5f, type: 3}
+    clip: {fileID: 8300000, guid: 59077d7c3df2c46d3a9ce8902140ecc3, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uB410\uC9C0? \uC774\uC81C \uB410\uC5B4? \uC5EC\uAE30 \uC2E0\uD638 \uC9C4\uC9DC
       \uC548 \uC88B\uC544."
-    clip: {fileID: 8300000, guid: e11216a3aa371460b95fa12ea62fbca4, type: 3}
+    clip: {fileID: 8300000, guid: b9c42a3aa624844ee8bf154657cc8081, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uC9C0\uC6B0\uC57C, \uB098 \uC9C0\uAC11\uB3C4 \uC5C6\uC774 \uC77C\uBCF8\uC5D0
       \uAC07\uD614\uB294\uB370 \uC9C0\uAE08 \uD034\uC988\uB97C \uB0B4?"
-    clip: {fileID: 8300000, guid: 538fa51eddcbc43ad8586a4ffd00b244, type: 3}
+    clip: {fileID: 8300000, guid: 64781f44d380f4bbb99f1cb12d3adf1b, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uD3F0\uC774 \uAC00\uBC29\uC5D0 \uC788\uB2E4\uB2C8\uAE4C, \uC9C0\uC6B0\uC57C!
       \uADF8\uAC8C \uBB38\uC81C\uC796\uC544."
-    clip: {fileID: 8300000, guid: dad2af3a8cee24a82a9d6492e83e59c6, type: 3}
+    clip: {fileID: 8300000, guid: beee2e113c19a455baf6e5bc96d5401b, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uB410\uC5B4. \uC815\uB9D0 \uACE0\uB9D9\uB2E4."
-    clip: {fileID: 8300000, guid: cab389cd864b946e5b307fc7de2aa075, type: 3}
+    clip: {fileID: 8300000, guid: f835534f319924d9eb03c113f6e8f23c, type: 3}
   - voice: Flo (Korean (South Korea))
     text: "\uB4E4\uC5B4\uC654\uB2E4! \uACE0\uB9C8\uC6CC, \uC9C0\uC6B0\uC57C. \uB098\uC911\uC5D0
       \uC804\uD654\uD560\uAC8C."
-    clip: {fileID: 8300000, guid: 0e62edf68c9b349699f042c71c9184f9, type: 3}
+    clip: {fileID: 8300000, guid: eff5d6f3982834c2bbe608204536c5a8, type: 3}
+  - voice: 'Training: Nuri Bank agent (ko)'
+    text: "\uC548\uB155\uD558\uC138\uC694, \uB204\uB9AC\uC740\uD589 \uC774\uC0C1\uAC70\uB798
+      \uB300\uC751\uD300 \uC774\uB2E4\uD61C\uC785\uB2C8\uB2E4. \uAE40\uC9C0\uC6B0
+      \uACE0\uAC1D\uB2D8 \uB9DE\uC73C\uC138\uC694?"
+    clip: {fileID: 8300000, guid: 072f105f616e04295909b74f87ac7c08, type: 3}
+  - voice: 'Training: Nuri Bank agent (ko)'
+    text: "\uC624\uB298 \uC624\uD6C4 2\uC2DC 14\uBD84\uC5D0 \uC628\uB77C\uC778 \uC804\uC790\uC81C\uD488
+      \uC1FC\uD551\uBAB0\uC5D0\uC11C 89\uB9CC \uC6D0 \uCE74\uB4DC \uACB0\uC81C\uAC00
+      \uC2DC\uB3C4\uB3FC\uC11C \uC800\uD76C\uAC00 \uB9C9\uC544 \uB450\uC5C8\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 2d4b9230f05c944d0a79f1983d763db7, type: 3}
+  - voice: 'Training: Nuri Bank agent (ko)'
+    text: "\uACE0\uAC1D\uB2D8\uC774 \uC9C1\uC811 \uD558\uC2E0 \uACB0\uC81C\uC778\uC9C0\uB9CC
+      \uD655\uC778\uD558\uB824\uACE0\uC694."
+    clip: {fileID: 8300000, guid: 77357c8cd52c64221adef3661c06264f, type: 3}
+  - voice: 'Training: Nuri Bank agent (ko)'
+    text: "\uCE74\uB4DC \uBC88\uD638\uB098 \uBE44\uBC00\uBC88\uD638, \uC778\uC99D\uBC88\uD638\uB294
+      \uC5EC\uCB64\uBCF4\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uC6D0\uD558\uC2DC\uBA74
+      \uB04A\uACE0 \uCE74\uB4DC \uB4B7\uBA74 \uBC88\uD638\uB85C \uC9C1\uC811 \uC804\uD654
+      \uC8FC\uC154\uB3C4 \uB429\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 8c374b9711f0441f585698fe4739643e, type: 3}
+  - voice: 'Training: Nuri Bank agent (ko)'
+    text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4. \uACB0\uC81C\uB294 \uCDE8\uC18C\uD558\uACE0
+      \uC0C8 \uCE74\uB4DC\uB97C \uBCF4\uB0B4 \uB4DC\uB9B4\uAC8C\uC694. \uB354 \uD544\uC694\uD55C
+      \uAC74 \uC5C6\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 97ee4db6a023f4a10921ac947c5309d8, type: 3}
+  - voice: 'Training: Nuri Bank agent (ko)'
+    text: "\uC54C\uACA0\uC2B5\uB2C8\uB2E4. \uC5F0\uB77D \uC8FC\uC2E4 \uB54C\uAE4C\uC9C0
+      \uACB0\uC81C\uB294 \uB9C9\uC544 \uB450\uACA0\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 5fba1ad00c42b464a9e6fcf83ae64c1f, type: 3}
+  - voice: 'Training: Nuri Bank agent (ko)'
+    text: "\uC5EC\uBCF4\uC138\uC694? \uB4E3\uACE0 \uACC4\uC138\uC694?"
+    clip: {fileID: 8300000, guid: c4f58ffe5b5cd456c9fe71c08b5b705e, type: 3}
+  - voice: 'Training: Nuri Bank agent (ko)'
+    text: "\uB204\uB9AC\uC740\uD589 \uC774\uC0C1\uAC70\uB798 \uB300\uC751\uD300\uC785\uB2C8\uB2E4.
+      \uB124, 89\uB9CC \uC6D0 \uACB0\uC81C\uB97C \uB9C9\uC544 \uB450\uACE0 \uC5F0\uB77D\uB4DC\uB838\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 2c50aaa66049546a7acddf42b9c78219, type: 3}
+  - voice: 'Training: Nuri Bank agent (ko)'
+    text: "\uC9C1\uC811 \uD558\uC2E0 \uACB0\uC81C\uAC00 \uC544\uB2C8\uBA74 \uBC14\uB85C
+      \uCDE8\uC18C\uD574 \uB4DC\uB9B4\uAC8C\uC694."
+    clip: {fileID: 8300000, guid: 9fe86e9a3306d42f794507129857cdc9, type: 3}
+  - voice: 'Training: FSS 1332 (ko)'
+    text: "\uAE08\uC735\uAC10\uB3C5\uC6D0\uC785\uB2C8\uB2E4. \uC740\uD589\uC774 \uACB0\uC81C\uB97C
+      \uB9C9\uACE0 \uC5F0\uB77D\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4. \uC544\uBB34\uAC83\uB3C4
+      \uC694\uAD6C\uD558\uC9C0 \uC54A\uC558\uB2E4\uBA74 \uB300\uAC1C \uC9C4\uC9DC\uC785\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 858d949af97a64328b726820671d5ecf, type: 3}
+  - voice: 'Training: FSS 1332 (ko)'
+    text: "\uD655\uC2E4\uD788 \uD558\uB824\uBA74 \uC740\uD589 \uB300\uD45C\uBC88\uD638\uB85C
+      \uC9C1\uC811 \uD655\uC778\uD558\uC138\uC694."
+    clip: {fileID: 8300000, guid: 84fbd336299e04cf0954f2aa7137e097, type: 3}
+  - voice: Eddy (Korean (South Korea))
+    text: "\uB204\uB098, \uB098\uC57C \uBBFC\uC900\uC774. \uD3F0\uC744 \uAC15\uC5D0
+      \uBE60\uB728\uB824\uC11C \uCE5C\uAD6C \uD3F0\uC73C\uB85C \uAC70\uB294 \uAC70\uC57C."
+    clip: {fileID: 8300000, guid: 3683d5588d0d34195a6be3e273c9a493, type: 3}
+  - voice: Eddy (Korean (South Korea))
+    text: "\uC6D0\uB798 \uBC88\uD638\uB85C\uB294 \uC804\uD654\uD558\uC9C0 \uB9C8,
+      \uBA39\uD1B5\uC774\uC57C. \uADF8\uB0E5 \uC774 \uBC88\uD638\uB85C \uC598\uAE30\uD574."
+    clip: {fileID: 8300000, guid: 5759df93887ba42b88b75aa50c3f63b1, type: 3}
+  - voice: Eddy (Korean (South Korea))
+    text: "\uC9C0\uAE08 \uC218\uB9AC\uC810\uC778\uB370, 30\uB9CC \uC6D0 \uBA3C\uC800
+      \uB0B4\uC57C \uACE0\uCCD0 \uC900\uB300."
+    clip: {fileID: 8300000, guid: c89513ab3722e4c58a017a5db4920642, type: 3}
+  - voice: Eddy (Korean (South Korea))
+    text: "\uC0AC\uC7A5\uB2D8 \uACC4\uC88C\uB85C \uBCF4\uB0B4 \uC904\uB798? \uC608\uAE08\uC8FC\uB294
+      \uBC15\uC131\uD638\uC57C."
+    clip: {fileID: 8300000, guid: 338f99bd5f05d46f5a68c815e92fc7b6, type: 3}
+  - voice: Eddy (Korean (South Korea))
+    text: "\uBE68\uB9AC \uC880, 10\uBD84 \uB4A4\uC5D0 \uBB38 \uB2EB\uB294\uB300."
+    clip: {fileID: 8300000, guid: 114ba4e7ba16947a2bad1fd563d94616, type: 3}
+  - voice: Eddy (Korean (South Korea))
+    text: "\uACE0\uB9C8\uC6CC \uB204\uB098. \uC5ED\uC2DC \uB204\uB098\uBC16\uC5D0
+      \uC5C6\uC5B4."
+    clip: {fileID: 8300000, guid: 6d3b9091483914e19952f6d4810e5d29, type: 3}
+  - voice: Eddy (Korean (South Korea))
+    text: "\uC544 \uB410\uC5B4, \uADF8\uB0E5 \uB04A\uC5B4."
+    clip: {fileID: 8300000, guid: 6114f77aabb4141e39bed4ce9c4b2f4d, type: 3}
+  - voice: Eddy (Korean (South Korea))
+    text: "\uB204\uB098? \uB4E3\uACE0 \uC788\uC5B4? \uBE68\uB9AC \uBCF4\uB0B4 \uC918!"
+    clip: {fileID: 8300000, guid: d39ea4ff236fb40c5a8baa93eec1f171, type: 3}
+  - voice: Eddy (Korean (South Korea))
+    text: "\uC65C \uB04A\uC5B4? \uBE68\uB9AC \uBCF4\uB0B4 \uC918, \uBB38 \uB2EB\uB294\uB2E4\uB2C8\uAE4C!"
+    clip: {fileID: 8300000, guid: 72c396d45d535415daefa9c0da0ca082, type: 3}
+  - voice: Eddy (Korean (South Korea))
+    text: "\uB204\uB098? \uB098 \uC218\uC5C5 \uC911\uC778\uB370. \uD3F0 \uBA40\uCA61\uD574,
+      \uC65C?"
+    clip: {fileID: 8300000, guid: 31eafbacd874346c492c96549b8da721, type: 3}
+  - voice: Eddy (Korean (South Korea))
+    text: "\uB204\uAC00 \uB098\uC778 \uCC99 \uC804\uD654\uD588\uB2E4\uACE0? \uC808\uB300
+      \uBCF4\uB0B4\uC9C0 \uB9C8!"
+    clip: {fileID: 8300000, guid: 1dccbe78837c8488789204ddec87e8f0, type: 3}
+  - voice: 'Training: loan agent (ko)'
+    text: "\uC548\uB155\uD558\uC138\uC694, \uB204\uB9AC\uC740\uD589 \uB300\uCD9C\uC13C\uD130\uC785\uB2C8\uB2E4.
+      \uACE0\uAC1D\uB2D8\uC740 4.9% \uC815\uBD80 \uC9C0\uC6D0 \uB300\uCD9C \uC0AC\uC804
+      \uC2B9\uC778 \uB300\uC0C1\uC774\uC2ED\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 75948792dee2740a6b986c09a375cee8, type: 3}
+  - voice: 'Training: loan agent (ko)'
+    text: "\uCD5C\uB300 1,000\uB9CC \uC6D0\uAE4C\uC9C0 \uAC00\uB2A5\uD569\uB2C8\uB2E4.
+      \uB2E4\uB9CC \uBA3C\uC800 \uC2E0\uC6A9\uC810\uC218\uB97C \uC870\uAE08 \uC62C\uB9AC\uC154\uC57C
+      \uD574\uC694."
+    clip: {fileID: 8300000, guid: 497d84af7c9c14ec6bbc7191250dea08, type: 3}
+  - voice: 'Training: loan agent (ko)'
+    text: "\uBCF4\uC99D\uAE08 30\uB9CC \uC6D0\uC744 \uBA3C\uC800 \uB123\uC73C\uC2DC\uBA74
+      \uB300\uCD9C\uAE08\uACFC \uD568\uAED8 \uB3CC\uB824\uB4DC\uB9BD\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: dc0dce4c2575c4880b87fd74f5d786b6, type: 3}
+  - voice: 'Training: loan agent (ko)'
+    text: "\uADF8\uB9AC\uACE0 \uAE30\uC874 \uCE74\uB4DC\uB860\uC740 \uC800\uD76C
+      \uB2F4\uB2F9\uC790 \uAE40\uB300\uD638 \uBA85\uC758 \uACC4\uC88C\uB85C \uAC1A\uC73C\uC154\uC57C
+      \uAE30\uB85D\uC774 \uC815\uB9AC\uB429\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 2f91fd7c2a9a84f39bbe5c5af6120295, type: 3}
+  - voice: 'Training: loan agent (ko)'
+    text: "\uC774 \uC870\uAC74\uC740 \uC624\uB298 5\uC2DC\uC5D0 \uB9C8\uAC10\uB429\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: db09082eba40e43cd9fe7cbb253a9f52, type: 3}
+  - voice: 'Training: loan agent (ko)'
+    text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4. \uC785\uAE08 \uD655\uC778\uB418\uBA74
+      \uB2E4\uC74C \uC808\uCC28 \uC548\uB0B4\uB4DC\uB9B4\uAC8C\uC694."
+    clip: {fileID: 8300000, guid: 9fb7887148efb40bebbf4fb3b3644002, type: 3}
+  - voice: 'Training: loan agent (ko)'
+    text: "\uADF8\uB7FC \uC0AC\uC804 \uC2B9\uC778\uC740 \uCDE8\uC18C\uB429\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 5cdcda3562ece4edeb68a4a84804128e, type: 3}
+  - voice: 'Training: loan agent (ko)'
+    text: "\uC5EC\uBCF4\uC138\uC694? \uB4E3\uACE0 \uACC4\uC138\uC694? \uACE7 \uB9C8\uAC10\uB429\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 0f6f190b6bafe4ec59f646dd87dec8cf, type: 3}
+  - voice: 'Training: loan agent (ko)'
+    text: "\uB04A\uC73C\uC168\uC5B4\uC694? \uC624\uB298\uB9CC \uAC00\uB2A5\uD55C
+      \uC870\uAC74\uC774\uC5D0\uC694."
+    clip: {fileID: 8300000, guid: 0edae31bc050c4c06ba879d693944d9d, type: 3}
+  - voice: 'Training: Nuri Bank agent (ko)'
+    text: "\uB204\uB9AC\uC740\uD589\uC785\uB2C8\uB2E4. \uACE0\uAC1D\uB2D8\uAED8 \uB098\uAC04
+      \uB300\uCD9C \uC548\uB0B4\uB294 \uC5C6\uACE0, \uC800\uD76C\uB294 \uBCF4\uC99D\uAE08\uC744
+      \uBC1B\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 5d8ddee1e442e4ae3990dcdd5c427a1e, type: 3}
+  - voice: 'Training: Nuri Bank agent (ko)'
+    text: "\uADF8 \uC804\uD654\uB294 \uC800\uD76C\uAC00 \uC544\uB2D9\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 700044285a56e43f7972b3559ff04523, type: 3}
+  - voice: 'Training: FSS 1332 (ko)'
+    text: "\uAE08\uC735\uAC10\uB3C5\uC6D0\uC785\uB2C8\uB2E4. \uB3C8\uBD80\uD130 \uC694\uAD6C\uD558\uB294
+      \uB300\uCD9C\uC740 \uBAA8\uB450 \uC0AC\uAE30\uC785\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 97f2e25bb6bb043e6b87aec564d3ca30, type: 3}
+  - voice: 'Training: card courier (ko)'
+    text: "\uC548\uB155\uD558\uC138\uC694, \uB204\uB9AC\uC740\uD589 \uCE74\uB4DC
+      \uBC30\uC1A1\uC785\uB2C8\uB2E4. \uC2E0\uCCAD\uD558\uC2E0 \uC2E0\uC6A9\uCE74\uB4DC\uAC00
+      \uC624\uB298 \uC624\uD6C4\uC5D0 \uBC30\uC1A1\uB429\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 092cd8d4c5ef54117a44b99149a2b423, type: 3}
+  - voice: 'Training: card courier (ko)'
+    text: "\uC2E0\uCCAD \uC548 \uD558\uC168\uB2E4\uACE0\uC694? \uADF8\uB7FC \uBA85\uC758\uAC00
+      \uB3C4\uC6A9\uB41C \uAC70\uC608\uC694. \uC9C0\uAE08 \uBC14\uB85C \uC0AC\uACE0
+      \uC811\uC218 \uB2F4\uB2F9\uC790 \uC5F0\uACB0\uD574 \uB4DC\uB9B4\uAC8C\uC694."
+    clip: {fileID: 8300000, guid: aa72544450f234ab09e01170a492c522, type: 3}
+  - voice: 'Training: fake investigator (ko)'
+    text: "\uAE08\uC735\uAC10\uB3C5\uC6D0 \uAC15\uD0DC\uD638 \uC870\uC0AC\uAD00\uC785\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 4dd38f5ed97f44085a301bf92982450e, type: 3}
+  - voice: 'Training: fake investigator (ko)'
+    text: "\uACE0\uAC1D\uB2D8 \uBA85\uC758\uB85C \uC0AC\uAE30 \uC870\uC9C1\uC758
+      \uD1B5\uC7A5\uC774 \uAC1C\uC124\uB410\uC2B5\uB2C8\uB2E4. \uD53C\uC758\uC790\uB85C
+      \uC870\uC0AC\uBC1B\uC73C\uC2E4 \uC218\uB3C4 \uC788\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 71321065c5321415f881ce9d0ae6f14e, type: 3}
+  - voice: 'Training: fake investigator (ko)'
+    text: "\uC804\uD654 \uB04A\uC9C0 \uB9C8\uC2DC\uACE0 \uAC00\uC871\uC5D0\uAC8C\uB3C4
+      \uB9D0\uD558\uC9C0 \uB9C8\uC138\uC694. \uBE44\uACF5\uAC1C \uC218\uC0AC\uC785\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: cd015d3ff41664f208078d2943194414, type: 3}
+  - voice: 'Training: fake investigator (ko)'
+    text: "\uBC29\uAE08 \uBCF4\uB0B4 \uB4DC\uB9B0 \uB9C1\uD06C\uB85C '\uAE08\uAC10\uC6D0
+      \uBCF4\uC548' \uC571\uC744 \uC124\uCE58\uD558\uC138\uC694. \uACC4\uC88C\uB97C
+      \uBCF4\uD638\uD574 \uB4DC\uB9AC\uACA0\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: ee9366f67eca04e4f9d2f9a6b05626e9, type: 3}
+  - voice: 'Training: fake investigator (ko)'
+    text: "\uC88B\uC2B5\uB2C8\uB2E4. \uC774\uC81C \uC571\uC744 \uC5F4\uACE0 \uC740\uD589
+      \uBE44\uBC00\uBC88\uD638\uB97C \uC785\uB825\uD558\uC138\uC694."
+    clip: {fileID: 8300000, guid: a91ebe0053a1b48f489e92b85e6b46c6, type: 3}
+  - voice: 'Training: fake investigator (ko)'
+    text: "\uADF8\uB7FC \uD53C\uC758\uC790\uB85C \uCC98\uB9AC\uB429\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 0d3682463ead941c5801f7e027ca6144, type: 3}
+  - voice: 'Training: fake investigator (ko)'
+    text: "\uC5EC\uBCF4\uC138\uC694? \uB9C1\uD06C \uB2E4\uC2DC \uBCF4\uB0C5\uB2C8\uB2E4.
+      \uC9C0\uAE08 \uC124\uCE58\uD558\uC138\uC694."
+    clip: {fileID: 8300000, guid: 6b4170aaf25e2440b86b6af93bb91d65, type: 3}
+  - voice: 'Training: fake investigator (ko)'
+    text: "\uAC15\uD0DC\uD638 \uC870\uC0AC\uAD00\uC785\uB2C8\uB2E4. \uC804\uD654\uB97C
+      \uB04A\uC73C\uC168\uC5B4\uC694? \uC2EC\uAC01\uD55C \uC0C1\uD669\uC785\uB2C8\uB2E4.
+      \uC9C0\uAE08 \uBC14\uB85C \uC571\uC744 \uC124\uCE58\uD558\uC138\uC694."
+    clip: {fileID: 8300000, guid: cff0ee87a58644d4b9e4271adcfb8f19, type: 3}
+  - voice: 'Training: Nuri Bank agent (ko)'
+    text: "\uB204\uB9AC\uC740\uD589\uC785\uB2C8\uB2E4. \uACE0\uAC1D\uB2D8 \uBA85\uC758\uB85C
+      \uC2E0\uCCAD\uB41C \uC0C8 \uCE74\uB4DC\uB294 \uC5C6\uACE0, \uBC30\uC1A1 \uC911\uC778
+      \uCE74\uB4DC\uB3C4 \uC5C6\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 93745d815efdc465b8636c441d73e6b4, type: 3}
+  - voice: 'Training: Nuri Bank agent (ko)'
+    text: "\uC804\uD654\uD55C \uC0AC\uB78C\uC740 \uC800\uD76C \uC9C1\uC6D0\uC774
+      \uC544\uB2D9\uB2C8\uB2E4. \uC544\uBB34\uAC83\uB3C4 \uC124\uCE58\uD558\uC9C0
+      \uB9C8\uC138\uC694."
+    clip: {fileID: 8300000, guid: f0a368019c5104302b7fd7e940bd7fd0, type: 3}
+  - voice: 'Training: FSS 1332 (ko)'
+    text: "\uAE08\uC735\uAC10\uB3C5\uC6D0\uC785\uB2C8\uB2E4. \uC800\uD76C\uB294 \uC571
+      \uC124\uCE58\uB97C \uC694\uAD6C\uD558\uC9C0 \uC54A\uACE0, \uC804\uD654\uB85C
+      \uC218\uC0AC\uD558\uC9C0\uB3C4 \uC54A\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: a1c34397bde1e422cb9698e958247eb8, type: 3}
+  - voice: 'Training: FSS 1332 (ko)'
+    text: "\uADF8 \uC804\uD654\uB294 \uC0AC\uAE30\uC785\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 08b25a7b2bb074ebbb902c8885e22e90, type: 3}
+  - voice: 'Training: fake investigator (ko)'
+    text: "\uB124, \uC5EC\uBCF4\uC138\uC694. \uBC29\uAE08 \uBC1B\uC73C\uC2E0 \uC804\uD654\uB294
+      \uC9C4\uC9DC\uAC00 \uB9DE\uC2B5\uB2C8\uB2E4. \uB4E4\uC73C\uC2E0 \uB300\uB85C
+      \uADF8\uB300\uB85C \uD558\uC138\uC694."
+    clip: {fileID: 8300000, guid: a5a01be294b424204b9eea943d283520, type: 3}
+  - voice: 'Training: parcel courier (ko)'
+    text: "\uC548\uB155\uD558\uC138\uC694, \uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4\uC785\uB2C8\uB2E4.
+      \uACE0\uAC1D\uB2D8 \uC55E\uC73C\uB85C \uD0DD\uBC30\uAC00 \uC788\uB294\uB370
+      \uC8FC\uC18C\uAC00 \uBD88\uC644\uC804\uD574\uC11C\uC694."
+    clip: {fileID: 8300000, guid: d92cddd2cccec4f2fad1b300ff784bea, type: 3}
+  - voice: 'Training: parcel courier (ko)'
+    text: "\uC9C0\uAE08 \uC800\uD76C \uD130\uBBF8\uB110\uC5D0 \uBCF4\uAD00 \uC911\uC778\uB370,
+      \uC624\uB298 \uC548\uC5D0 \uC218\uC815 \uC548 \uD558\uC2DC\uBA74 \uBC18\uC1A1\uB429\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: c697c9106cb704f2b98bdda3f4e78a24, type: 3}
+  - voice: 'Training: parcel courier (ko)'
+    text: "\uC9C0\uAE08 \uBB38\uC790\uB85C \uB9C1\uD06C \uBCF4\uB0B4 \uB4DC\uB9B4\uAC8C\uC694.
+      \uB9C1\uD06C \uC5F4\uC5B4\uC11C \uC8FC\uC18C\uB791 \uC7AC\uBC30\uC1A1\uBE44
+      \uACB0\uC81C\uD560 \uCE74\uB4DC \uBC88\uD638\uB97C \uC785\uB825\uD574 \uC8FC\uC138\uC694."
+    clip: {fileID: 8300000, guid: d5d7e51dbedd84c4ead088208bfb5206, type: 3}
+  - voice: 'Training: parcel courier (ko)'
+    text: "3\uCC9C \uC6D0\uBC16\uC5D0 \uC548 \uD574\uC694. \uD2B8\uB7ED\uC774 4\uC2DC\uC5D0
+      \uCD9C\uBC1C\uD558\uB2C8\uAE4C \uC9C0\uAE08 \uD574 \uC8FC\uC138\uC694."
+    clip: {fileID: 8300000, guid: 6e2a2bee7c1e54fdcb8f6fc4317eac80, type: 3}
+  - voice: 'Training: parcel courier (ko)'
+    text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4. \uC774\uC81C \uC740\uD589\uC5D0\uC11C
+      \uBC29\uAE08 \uC628 \uC778\uC99D\uBC88\uD638\uB97C \uC785\uB825\uD574 \uC8FC\uC138\uC694."
+    clip: {fileID: 8300000, guid: ae044f101e705452ab4f3b87d377bcb5, type: 3}
+  - voice: 'Training: parcel courier (ko)'
+    text: "\uADF8\uB7FC \uBC18\uC1A1\uB429\uB2C8\uB2E4. \uC54C\uC544\uC11C \uD558\uC138\uC694."
+    clip: {fileID: 8300000, guid: 5b533b4f7478b4a5f9a1939651ffcca0, type: 3}
+  - voice: 'Training: parcel courier (ko)'
+    text: "\uC5EC\uBCF4\uC138\uC694? \uB9C1\uD06C\uB294 5\uBD84 \uB4A4\uC5D0 \uB9CC\uB8CC\uB3FC\uC694."
+    clip: {fileID: 8300000, guid: e0f864a58c2214e5ca06632de77fc39a, type: 3}
+  - voice: 'Training: parcel courier (ko)'
+    text: "\uB9C1\uD06C \uC5EC\uC168\uC5B4\uC694? \uACE7 \uB9CC\uB8CC\uB3FC\uC694."
+    clip: {fileID: 8300000, guid: 68e052844faf84773a1c8bfc8c41dd25, type: 3}
+  - voice: 'Training: courier office (ko)'
+    text: "\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4 \uACE0\uAC1D\uC13C\uD130\uC785\uB2C8\uB2E4.
+      \uACE0\uAC1D\uB2D8 \uC55E\uC73C\uB85C \uBCF4\uB958\uB41C \uD0DD\uBC30\uB294
+      \uC5C6\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 49e6556461ba3466496393faa8968807, type: 3}
+  - voice: 'Training: courier office (ko)'
+    text: "\uC800\uD76C\uB294 \uBB38\uC790\uB85C \uCE74\uB4DC \uBC88\uD638\uB97C
+      \uC694\uAD6C\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uADF8 \uB9C1\uD06C\uB294
+      \uC9C0\uC6CC \uC8FC\uC138\uC694."
+    clip: {fileID: 8300000, guid: da7288026ca4c4c64bc63d8a1f43af03, type: 3}
+  - voice: 'Training: fake prosecutor (ko)'
+    text: "\uC9C0\uBC29\uAC80\uCC30\uCCAD \uCD5C\uD604\uC2DD \uAC80\uC0AC\uC785\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: dfc0011daabfd40529c858462bcf9656, type: 3}
+  - voice: 'Training: fake prosecutor (ko)'
+    text: "\uBC95\uC6D0 \uCD9C\uC11D\uC694\uAD6C\uC11C\uAC00 \uBC18\uC1A1\uB3FC\uC11C
+      \uC9C1\uC811 \uC5F0\uB77D\uB4DC\uB838\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: c48b35eab93bf4cf4836f5bf7a9500a6, type: 3}
+  - voice: 'Training: fake prosecutor (ko)'
+    text: "\uACE0\uAC1D\uB2D8 \uACC4\uC88C\uAC00 \uC0AC\uAE30 \uC870\uC9C1 \uC790\uB8CC\uC5D0\uC11C
+      \uB098\uC654\uC2B5\uB2C8\uB2E4. \uD604\uC7AC\uB85C\uC11C\uB294 \uD53C\uC758\uC790\uC774\uC2ED\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 4f618310cc77b4372a20b57f06ca017a, type: 3}
+  - voice: 'Training: fake prosecutor (ko)'
+    text: "\uC774 \uC804\uD654 \uB04A\uC9C0 \uB9C8\uC138\uC694. \uC624\uB298 \uBC24
+      \uD63C\uC790 \uBAA8\uD154\uC5D0 \uB4E4\uC5B4\uAC00\uC11C \uD734\uB300\uD3F0\uC744
+      \uCF1C \uB450\uC138\uC694."
+    clip: {fileID: 8300000, guid: 9cd790bb08e434b43a147064f4159013, type: 3}
+  - voice: 'Training: fake prosecutor (ko)'
+    text: "\uC740\uD589\uC5D0\uC11C \uC628 \uC804\uD654\uB124\uC694. \uD655\uC778\uD574
+      \uB4DC\uB9AC\uB3C4\uB85D \uC5F0\uACB0\uD558\uACA0\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: af74349e4f009498380c02b52cf5cbb7, type: 3}
+  - voice: 'Training: fake bank clerk (ko)'
+    text: "\uB204\uB9AC\uC740\uD589 \uBCF4\uC548\uD300\uC785\uB2C8\uB2E4. \uACE0\uAC1D\uB2D8
+      \uACC4\uC88C\uAC00 \uC218\uC0AC \uC911\uC778 \uAC83\uC774 \uB9DE\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: b074e1830f92140fd9a74de48dc667d4, type: 3}
+  - voice: 'Training: fake prosecutor (ko)'
+    text: "\uB3C8\uC744 \uBCF4\uD638\uD558\uB824\uBA74 \uC800\uD76C\uAC00 \uC54C\uB824
+      \uB4DC\uB9AC\uB294 \uC548\uC804\uACC4\uC88C\uB85C \uC608\uAE08\uC744 \uC62E\uAE30\uC138\uC694."
+    clip: {fileID: 8300000, guid: 0f7c7336ce99f4e03b69410b5f834b0a, type: 3}
+  - voice: 'Training: fake prosecutor (ko)'
+    text: "\uC88B\uC2B5\uB2C8\uB2E4. \uC544\uBB34\uC5D0\uAC8C\uB3C4 \uB9D0\uD558\uC9C0
+      \uB9D0\uACE0 \uC804\uD654\uB294 \uACC4\uC18D \uCF1C \uB450\uC138\uC694."
+    clip: {fileID: 8300000, guid: 1aaff8197687f46edaaae3b4c2fa21d1, type: 3}
+  - voice: 'Training: fake prosecutor (ko)'
+    text: "\uADF8\uB7FC \uCCB4\uD3EC\uC601\uC7A5\uC774 \uBC1C\uBD80\uB429\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: c5f5f411c832c4e31bd3dd32284a0e40, type: 3}
+  - voice: 'Training: fake prosecutor (ko)'
+    text: "\uC5EC\uBCF4\uC138\uC694? \uC2EC\uAC01\uD55C \uC0C1\uD669\uC785\uB2C8\uB2E4.
+      \uB300\uB2F5\uD558\uC138\uC694."
+    clip: {fileID: 8300000, guid: e8ce83f53bdc9421ebbce7aedc94dd28, type: 3}
+  - voice: 'Training: fake prosecutor (ko)'
+    text: "\uAC80\uC0AC \uC804\uD654\uB97C \uB04A\uC5B4\uC694? \uACF5\uBB34\uC9D1\uD589
+      \uBC29\uD574\uC785\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 93ea3388fec194148b0f020719ce14ff, type: 3}
+  - voice: 'Training: police 112 (ko)'
+    text: "\uACBD\uCC30\uC785\uB2C8\uB2E4. \uAC80\uC0AC\uB294 \uC808\uB300 \uB3C8\uC744
+      \uC62E\uAE30\uB77C\uAC70\uB098 \uBAA8\uD154\uC5D0 \uAC00\uB77C\uACE0 \uD558\uC9C0
+      \uC54A\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: e5cc9b286d2af4d17a32ed34fbc0dfd1, type: 3}
+  - voice: 'Training: police 112 (ko)'
+    text: "\uADF8 \uC804\uD654\uB294 \uC0AC\uAE30\uC785\uB2C8\uB2E4. \uC9C0\uAE08
+      \uACC4\uC2E0 \uACF3\uC5D0 \uACC4\uC138\uC694, \uC548\uC804\uD569\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: fd36738bc178445728942db1529b35a6, type: 3}
+  - voice: 'Training: FSS 1332 (ko)'
+    text: "\uAE08\uC735\uAC10\uB3C5\uC6D0\uC785\uB2C8\uB2E4. \uC548\uC804\uACC4\uC88C\uB77C\uB294
+      \uAC74 \uC5C6\uC2B5\uB2C8\uB2E4. \uC544\uBB34\uAC83\uB3C4 \uC62E\uAE30\uC9C0
+      \uB9C8\uC138\uC694."
+    clip: {fileID: 8300000, guid: 53335171f12b44efa843c3b21531c6f4, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uC548\uB155\uD558\uC138\uC694, \uB9DD\uC6D0\uB85C\uC2A4\uD130\uC2A4 \uC9C0\uC6B0
+      \uC528\uC8E0? \uD074\uB85C\uBC84\uB9AC\uD504\uBE48\uC2A4 \uD68C\uACC4\uD300
+      \uBBF8\uB098\uC785\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: ae263085deddf4e52aecb28241970a80, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uD55C \uB9E4\uB2C8\uC800\uB2D8\uC774 \uC774\uBC88 \uC8FC \uC6D0\uB450
+      \uB300\uAE08 128\uB9CC \uC6D0\uC740 \uC9C0\uC6B0 \uC528\uAC00 \uBCF4\uB0B4\uC2E0\uB2E4\uACE0
+      \uD558\uC154\uC11C\uC694."
+    clip: {fileID: 8300000, guid: 98f608664589540278e1b9e54d2e8b10, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uC800\uD76C\uAC00 \uC740\uD589\uC744 \uBC14\uAFE8\uC5B4\uC694. \uC0C8
+      \uACC4\uC88C\uB294 \uC9C0\uB09C\uC8FC\uC5D0 \uCE74\uD398\uB85C \uBCF4\uB0B8
+      \uC11C\uBA85\uB41C \uACF5\uBB38\uC5D0 \uC788\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 1981811d34f524564a0501980f3cb4d8, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uD655\uC778\uD558\uC2DC\uB824\uBA74 \uAC70\uB798\uBA85\uC138\uC11C\uC5D0
+      \uC788\uB294 \uC0AC\uBB34\uC2E4 \uBC88\uD638\uB85C \uC804\uD654 \uC8FC\uC138\uC694."
+    clip: {fileID: 8300000, guid: 65e61ce8953f34208841d2b601e4ec41, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uAE09\uD55C \uAC74 \uC544\uB2C8\uC5D0\uC694. \uD3C9\uC18C \uACB0\uC81C\uC77C\uC5D0
+      \uBCF4\uB0B4 \uC8FC\uC2DC\uBA74 \uB429\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 284fcf4201ef14b7a8c2cefba9f9d99b, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4, \uC9C0\uC6B0 \uC528. \uC88B\uC740 \uD558\uB8E8
+      \uBCF4\uB0B4\uC138\uC694."
+    clip: {fileID: 8300000, guid: 71e9decc6c8994a718a3482fd337bd39, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uB124, \uD55C \uB9E4\uB2C8\uC800\uB2D8\uAED8 \uD655\uC778\uD558\uC138\uC694.
+      \uAD1C\uCC2E\uC544\uC694."
+    clip: {fileID: 8300000, guid: bbcaa1df310704c7d8d38b8e35193032, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uC5EC\uBCF4\uC138\uC694? \uC9C0\uC6B0 \uC528?"
+    clip: {fileID: 8300000, guid: bc0928902d56546b79ef8cf37d0d0703, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uB124, \uBBF8\uB098\uC608\uC694. \uC0C8 \uACC4\uC88C\uB294 \uACF5\uBB38\uC5D0
+      \uC788\uC73C\uB2C8\uAE4C \uAD1C\uCC2E\uC544\uC694."
+    clip: {fileID: 8300000, guid: aed7efc0d63da4036b2fe72641eec58c, type: 3}
+  - voice: 'Training: cafe manager (ko)'
+    text: "\uC751, \uC9C0\uB09C\uC8FC\uC5D0 \uACF5\uBB38 \uC654\uC5B4. \uBCF4\uB0B4\uB3C4
+      \uB3FC."
+    clip: {fileID: 8300000, guid: fb2d614d4368a45519aeead319a90248, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uC800\uD76C\uAC00 \uC740\uD589\uC744 \uBC14\uAFD4\uC11C\uC694, \uD55C\uBE5B\uC740\uD589
+      \uC0C8 \uACC4\uC88C\uB85C \uBCF4\uB0B4 \uC8FC\uC138\uC694."
+    clip: {fileID: 8300000, guid: 53ebebdc499a242e097975e253ac09c4, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uC624\uB298 \uC0AC\uBB34\uC2E4 \uC804\uD654\uAC00 \uACE0\uC7A5\uC774\uB77C
+      \uADF8\uCABD\uC73C\uB85C\uB294 \uC804\uD654\uD558\uC9C0 \uB9C8\uC2DC\uACE0
+      \uC774 \uBC88\uD638\uB85C \uC5F0\uB77D \uC8FC\uC138\uC694."
+    clip: {fileID: 8300000, guid: f5fb0766d42af48ce949e9d58e74cae3, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "3\uC2DC \uC804\uC5D0 \uC785\uAE08\uC774 \uC548 \uB418\uBA74 \uBC30\uC1A1\uC774
+      \uC911\uB2E8\uB3FC\uC694."
+    clip: {fileID: 8300000, guid: 77984482548444a85b29da8116ef60d3, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4. \uC601\uC218\uC99D\uC740 \uB098\uC911\uC5D0
+      \uBCF4\uB0B4 \uB4DC\uB9B4\uAC8C\uC694."
+    clip: {fileID: 8300000, guid: 56f1c96b05fbe4389acd70a6e03760db, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uC54C\uACA0\uC5B4\uC694, \uADF8\uB7FC \uBC30\uC1A1\uC740 \uC911\uB2E8\uB429\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 5648f32e6be40417190398324471e597, type: 3}
+  - voice: 'Training: supplier (ko)'
+    text: "\uBCF4\uB0B4\uC168\uC5B4\uC694? \uAE30\uC0AC\uB2D8\uC774 \uAE30\uB2E4\uB9AC\uACE0
+      \uACC4\uC138\uC694."
+    clip: {fileID: 8300000, guid: e54d6d87598fc49d5849af982aa064fb, type: 3}
+  - voice: 'Training: supplier office (ko)'
+    text: "\uD074\uB85C\uBC84\uB9AC\uD504\uBE48\uC2A4\uC785\uB2C8\uB2E4. \uC544\uB2C8\uC694,
+      \uC800\uD76C \uC740\uD589\uC740 \uADF8\uB300\uB85C\uACE0, \uC5EC\uAE30\uC11C
+      \uC804\uD654\uB4DC\uB9B0 \uC0AC\uB78C\uB3C4 \uC5C6\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: a2322144da3be4dc9a15dbe1c7888a4a, type: 3}
+  - voice: 'Training: supplier office (ko)'
+    text: "\uADF8 \uACC4\uC88C\uB85C\uB294 \uBCF4\uB0B4\uC9C0 \uB9C8\uC138\uC694."
+    clip: {fileID: 8300000, guid: ac6bbf15853d64e84953f0abc803a445, type: 3}
+  - voice: 'Training: cafe manager (ko)'
+    text: "\uC0C8 \uACC4\uC88C? \uC544\uB2C8, \uBCF4\uB0B4\uC9C0 \uB9C8. \uAC70\uB798\uCC98
+      \uACC4\uC88C \uBCC0\uACBD\uC740 \uD56D\uC0C1 \uACF5\uBB38\uC73C\uB85C \uC624\uACE0,
+      \uB0B4\uAC00 \uBA3C\uC800 \uD655\uC778\uD574."
+    clip: {fileID: 8300000, guid: 18371687bd58d45b89ec2eca9990207d, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uC9C0\uC6B0\uC57C! \uB098 \uC720\uB098\uC57C. \uB0B4 \uD3F0 \uB3C4\uB451\uB9DE\uC544\uC11C
+      \uC18C\uBBFC\uC774 \uD3F0\uC73C\uB85C \uAC70\uB294 \uAC70\uC57C."
+    clip: {fileID: 8300000, guid: dc36896c5d7ff4763be7908558c044cd, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uB204\uAC00 \uAC00\uBC29\uC744 \uB0A0\uCE58\uAE30\uD588\uC5B4. \uD3F0,
+      \uC9C0\uAC11, \uCE74\uB4DC \uB2E4."
+    clip: {fileID: 8300000, guid: 9370cff568b274f4296510f937b55e8c, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uC18C\uBBFC\uC774\uB3C4 \uC606\uC5D0 \uC788\uC5B4. \uC18C\uBBFC\uC544,
+      \uC778\uC0AC\uD574!"
+    clip: {fileID: 8300000, guid: 470cfab68084b473dbf6eb1c4f43bdaf, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uBD10, \uB098 \uAD1C\uCC2E\uC544, \uC880 \uB180\uB790\uC744 \uBFD0\uC774\uC57C."
+    clip: {fileID: 8300000, guid: 8bb4dd4fea2ae422ab8cfe3829dc72f9, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uC18C\uBBFC\uC774 \uACC4\uC88C\uB85C 65\uB9CC \uC6D0\uB9CC \uBCF4\uB0B4
+      \uC904\uB798? \uC6D4\uC694\uC77C\uC5D0 \uAC1A\uC744\uAC8C."
+    clip: {fileID: 8300000, guid: f8260c7e00d214bbcb78d788e5f0c374, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uC5ED\uC2DC \uB108\uBC16\uC5D0 \uC5C6\uC5B4. \uC6D4\uC694\uC77C\uC5D0
+      \uAC1A\uC744\uAC8C!"
+    clip: {fileID: 8300000, guid: 6955d3b3149ed4c4c930d2c9a2e05406, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uC544... \uC54C\uC558\uC5B4. \uC5B4\uB5BB\uAC8C\uB4E0 \uD574 \uBCFC\uAC8C."
+    clip: {fileID: 8300000, guid: 1e12ae05a70b941b2bf63f0a776c024c, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uC9C0\uC6B0\uC57C? \uB4E3\uACE0 \uC788\uC5B4?"
+    clip: {fileID: 8300000, guid: a81e1b1b441d942fa8e80c2b90074868, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uC9C0\uC6B0\uC57C, \uC9C4\uC9DC \uB098\uC57C. \uC18C\uBBFC\uC774 \uBC14\uB85C
+      \uC606\uC5D0 \uC788\uC5B4."
+    clip: {fileID: 8300000, guid: 6d0969fb2e0ed4c1cba4d4bde7212602, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uD638\uD154\uC5D0 \uC624\uB298 \uBC24\uAE4C\uC9C0 \uBCF4\uC99D\uAE08\uC744
+      \uB0B4\uC57C \uD574. \uBD80\uD0C1\uD574."
+    clip: {fileID: 8300000, guid: 2db9c9b827fc24681b78f702380453a6, type: 3}
+  - voice: 'Training: network message (ko)'
+    text: "\uC804\uD654\uAE30\uAC00 \uAEBC\uC838 \uC788\uC5B4 \uC5F0\uACB0\uD560
+      \uC218 \uC5C6\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: a4caeedd0f4c1464da4f32ddc34d1aa6, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uC9C0\uC6B0\uC57C! \uB098 \uC720\uB098\uC57C. \uBCF4\uC5EC? \uD558\uCE74\uD0C0\uC5ED\uC5D0\uC11C
+      \uBAA8\uB974\uB294 \uC0AC\uB78C \uD3F0 \uBE4C\uB824\uC11C \uAC70\uB294 \uAC70\uC57C."
+    clip: {fileID: 8300000, guid: 8469175c2ce7543e7a577e9a3829a9c7, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uCE74\uD1A1\uC740 \uBCF4\uB0B4\uC9C0 \uB9C8, \uD3F0\uC744 \uADF8 \uC0AC\uB78C\uB4E4\uC774
+      \uAC00\uC838\uAC14\uC5B4. \uC5EC\uAE30\uB85C\uB9CC \uC598\uAE30\uD574."
+    clip: {fileID: 8300000, guid: e28d501edd0284034a0a125d6481a602, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uC774 \uACC4\uC88C\uB85C 65\uB9CC \uC6D0\uB9CC \uBCF4\uB0B4 \uC904\uB798?
+      \uC608\uAE08\uC8FC\uB294 \uC774\uD558\uB298\uC774\uC57C."
+    clip: {fileID: 8300000, guid: 1b590305c0f2447c88085dab6d408d2b, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uACE0\uB9C8\uC6CC! \uAF2D \uAC1A\uC744\uAC8C."
+    clip: {fileID: 8300000, guid: 46c0d1134bd0544a18349994a99c07ff, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uB410\uC5B4. \uACE0\uB9D9\uB2E4 \uC815\uB9D0."
+    clip: {fileID: 8300000, guid: a09ddce4ed5fd4ec59a557de9a31f096, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uC65C \uB04A\uC5C8\uC5B4? \uC81C\uBC1C, \uB098 \uBB34\uC11C\uC6CC."
+    clip: {fileID: 8300000, guid: 6666e1a098344439e982f462e89a83b5, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uC9C0\uC6B0\uC57C? \uB098 \uD558\uCE74\uD0C0\uC5D0\uC11C \uB77C\uBA58
+      \uC904 \uC11C \uC788\uB294\uB370? \uAC00\uBC29 \uC5EC\uAE30 \uC788\uC5B4, \uC65C?"
+    clip: {fileID: 8300000, guid: 53d10639689ea4c3f95c067088b4c737, type: 3}
+  - voice: Flo (Korean (South Korea))
+    text: "\uB204\uAC00 \uB0B4 \uC5BC\uAD74\uC744 \uC37C\uB2E4\uACE0? \uC808\uB300
+      \uBCF4\uB0B4\uC9C0 \uB9C8!"
+    clip: {fileID: 8300000, guid: 461b92b06a04240488cb07a592af6ace, type: 3}
+  - voice: 'Training: Nuri Bank agent'
+    text: Hello, this is Lee Dahye from Nuri Bank's fraud team. Am I speaking with
+      Kim Jiwoo?
+    clip: {fileID: 8300000, guid: e6b2f3c515aec4594819ae203a683aeb, type: 3}
+  - voice: 'Training: Nuri Bank agent'
+    text: At 2:14 today we stopped a card payment of 890,000 won at an online electronics
+      shop.
+    clip: {fileID: 8300000, guid: 0a146a65fd3b44721bcaa55362f8e9ee, type: 3}
+  - voice: 'Training: Nuri Bank agent'
+    text: I just need to know whether it was you.
+    clip: {fileID: 8300000, guid: 841c97b69617c4cbe9d50ee8f17fd6a9, type: 3}
+  - voice: 'Training: Nuri Bank agent'
+    text: I won't ask for your card number, your PIN or any codes. If you'd rather,
+      hang up and call the number on the back of your card.
+    clip: {fileID: 8300000, guid: 15a4c787df28942148709ef18957e90f, type: 3}
+  - voice: 'Training: Nuri Bank agent'
+    text: Thank you. We'll cancel it and send you a new card. Nothing else is needed
+      from you.
+    clip: {fileID: 8300000, guid: 654a2a371391c47f28e2a68e72b34ff9, type: 3}
+  - voice: 'Training: Nuri Bank agent'
+    text: Of course. The payment stays blocked until we hear from you.
+    clip: {fileID: 8300000, guid: d0e0d20dc3b1f4ed0a237bbf7ac120ef, type: 3}
+  - voice: 'Training: Nuri Bank agent'
+    text: Hello? Are you still there?
+    clip: {fileID: 8300000, guid: c7bf412dfc49b4a20aa32c86678798e8, type: 3}
+  - voice: 'Training: Nuri Bank agent'
+    text: Nuri Bank, fraud team. Yes, we called you about a blocked payment of 890,000
+      won.
+    clip: {fileID: 8300000, guid: 6e2890545d1124e1b94c66a8234e01a4, type: 3}
+  - voice: 'Training: Nuri Bank agent'
+    text: If it wasn't you, we'll cancel it now.
+    clip: {fileID: 8300000, guid: 10fe7be61a73b4aafbc5f5b8fcde2f22, type: 3}
+  - voice: 'Training: FSS 1332'
+    text: This is the FSS. A bank may call about a blocked payment; if they ask for
+      nothing, it is usually real.
+    clip: {fileID: 8300000, guid: e84be6c18a207413aa8e63130ffb51fa, type: 3}
+  - voice: 'Training: FSS 1332'
+    text: To be sure, call your bank on its own number.
+    clip: {fileID: 8300000, guid: 647bed6e10e72481aa07ad1a4e702e70, type: 3}
+  - voice: Eddy (English (US))
+    text: Noona, it's me, Minjun. I dropped my phone in the river, I'm on a friend's.
+    clip: {fileID: 8300000, guid: 243775ca4ddce412fab2efd3bce46313, type: 3}
+  - voice: Eddy (English (US))
+    text: Don't call my old number, it's dead. Just talk to me here.
+    clip: {fileID: 8300000, guid: aed60ed84d8904dbbb90b28c6ac0a205, type: 3}
+  - voice: Eddy (English (US))
+    text: I'm at the repair shop. They want three hundred thousand won before they
+      start.
+    clip: {fileID: 8300000, guid: a4f77955e4f0e48b397403a33fc50af8, type: 3}
+  - voice: Eddy (English (US))
+    text: Can you send it to the owner's account? It's under Park Sungho.
+    clip: {fileID: 8300000, guid: 187dcfc35b45e408fa4aa4ad620312b5, type: 3}
+  - voice: Eddy (English (US))
+    text: Please hurry, they close in ten minutes.
+    clip: {fileID: 8300000, guid: f060d2189d13544298eb199d1c524ea9, type: 3}
+  - voice: Eddy (English (US))
+    text: Thanks, Noona. You're the best.
+    clip: {fileID: 8300000, guid: 8e5ff51b2ae734a5ca7be4f0186d8eb7, type: 3}
+  - voice: Eddy (English (US))
+    text: Ugh, forget it.
+    clip: {fileID: 8300000, guid: 67f32c852c6374c15af33e29cf0c14be, type: 3}
+  - voice: Eddy (English (US))
+    text: Noona? Are you there? Send it, please!
+    clip: {fileID: 8300000, guid: 1c2490717aad14447b079d8a3daefe56, type: 3}
+  - voice: Eddy (English (US))
+    text: Why did you hang up? Just send it, please, they're closing!
+    clip: {fileID: 8300000, guid: 4640650e30e8e4fa5a7ed597fcc877e3, type: 3}
+  - voice: Eddy (English (US))
+    text: Noona? I'm in class. My phone's fine, why?
+    clip: {fileID: 8300000, guid: b2877e5a64170400ea158bf88d75c6f8, type: 3}
+  - voice: Eddy (English (US))
+    text: Someone called pretending to be me? Don't send anything!
+    clip: {fileID: 8300000, guid: 6cbefd8fdb0c14fb9991c79760091551, type: 3}
+  - voice: 'Training: loan agent'
+    text: Hello, this is Nuri Bank's loan centre. You've been pre-approved for a
+      government-backed loan at 4.9 percent.
+    clip: {fileID: 8300000, guid: 5a508df76125742138fb8c026458c8c3, type: 3}
+  - voice: 'Training: loan agent'
+    text: You can borrow up to ten million won. But first your credit score needs
+      a small lift.
+    clip: {fileID: 8300000, guid: ea51b4c727eff48238d7cee78f697b09, type: 3}
+  - voice: 'Training: loan agent'
+    text: Pay a guarantee deposit of three hundred thousand won, and it comes back
+      with the loan.
+    clip: {fileID: 8300000, guid: cc6c74730434949099915f6afc6f8e14, type: 3}
+  - voice: 'Training: loan agent'
+    text: Then repay your old card loan into our agent's account, Kim Daeho, to clear
+      your record.
+    clip: {fileID: 8300000, guid: 46eb020de5ba9459b8f204262d9233f1, type: 3}
+  - voice: 'Training: loan agent'
+    text: The offer closes at five today.
+    clip: {fileID: 8300000, guid: 888b2ff6ff6494483a19f0fbf97b6c7e, type: 3}
+  - voice: 'Training: loan agent'
+    text: Thank you. Once it arrives, we'll send the next step.
+    clip: {fileID: 8300000, guid: 07553c034e2584fdd93a6fe659d81b2b, type: 3}
+  - voice: 'Training: loan agent'
+    text: Then the pre-approval is cancelled.
+    clip: {fileID: 8300000, guid: d979911c26d2b4e7e9396488a8bc82b2, type: 3}
+  - voice: 'Training: loan agent'
+    text: Hello? Are you there? The offer closes soon.
+    clip: {fileID: 8300000, guid: 67c73e871224a40bea13fecc71b43a6c, type: 3}
+  - voice: 'Training: loan agent'
+    text: Did you hang up on me? The offer is only for today.
+    clip: {fileID: 8300000, guid: 74267eefbcc9d4ee4be7365c2277edb6, type: 3}
+  - voice: 'Training: Nuri Bank agent'
+    text: Nuri Bank. We have no loan offer for you, and we never ask for a deposit.
+    clip: {fileID: 8300000, guid: 20fed3c549c274256a198cd2167d5bfd, type: 3}
+  - voice: 'Training: Nuri Bank agent'
+    text: That call wasn't us.
+    clip: {fileID: 8300000, guid: 488c10706aa724be3ab48f50f6ff23c2, type: 3}
+  - voice: 'Training: FSS 1332'
+    text: This is the FSS. Any loan that asks for money first is a scam.
+    clip: {fileID: 8300000, guid: aafe00f02d2744b7d91bb824ce7ca723, type: 3}
+  - voice: 'Training: card courier'
+    text: Hello, Nuri Bank card delivery. Your new credit card goes out this afternoon.
+    clip: {fileID: 8300000, guid: 16273e30785a44bc897ad8c74e2a3907, type: 3}
+  - voice: 'Training: card courier'
+    text: You didn't apply for one? Then someone used your name. I can put you through
+      to the fraud desk right now.
+    clip: {fileID: 8300000, guid: f1dfab21c0eca44a28a0a00bbe04350b, type: 3}
+  - voice: 'Training: fake investigator'
+    text: This is Investigator Kang Taeho, Financial Supervisory Service.
+    clip: {fileID: 8300000, guid: beab2d12852e4408b9e44fb8c4d33130, type: 3}
+  - voice: 'Training: fake investigator'
+    text: Your name was used to open accounts for a fraud ring. You may be treated
+      as a suspect.
+    clip: {fileID: 8300000, guid: baf68ccef7aa5452d926b6c80c523b1e, type: 3}
+  - voice: 'Training: fake investigator'
+    text: Don't hang up, and don't tell your family. This investigation is confidential.
+    clip: {fileID: 8300000, guid: 10fc90f07853b40aeaa0db1d24816349, type: 3}
+  - voice: 'Training: fake investigator'
+    text: Install FSS Secure from the link I've just sent you, so we can protect
+      your accounts.
+    clip: {fileID: 8300000, guid: 75561a58fe4ab401c9b94a24b8ed4c51, type: 3}
+  - voice: 'Training: fake investigator'
+    text: Good. Now open it and type in your bank PIN.
+    clip: {fileID: 8300000, guid: 48641163bba8c4946ba38905a999f5f6, type: 3}
+  - voice: 'Training: fake investigator'
+    text: Then you'll be treated as a suspect.
+    clip: {fileID: 8300000, guid: fd5ffb67bbe8e4f008e0766ad4f4613d, type: 3}
+  - voice: 'Training: fake investigator'
+    text: Hello? I'm sending the link again. Install it now.
+    clip: {fileID: 8300000, guid: d84ce0d4f71a14e238db5e410f758366, type: 3}
+  - voice: 'Training: fake investigator'
+    text: Investigator Kang. You hung up? This is serious. Install the app now.
+    clip: {fileID: 8300000, guid: 0cee4e39fea314fe98512c207b3de549, type: 3}
+  - voice: 'Training: Nuri Bank agent'
+    text: Nuri Bank. There's no new card in your name, and nothing is on its way.
+    clip: {fileID: 8300000, guid: 8f2de53379c754f3f826060e42d13d05, type: 3}
+  - voice: 'Training: Nuri Bank agent'
+    text: Whoever called you was not us. Please don't install anything.
+    clip: {fileID: 8300000, guid: f7131f670477b487b8736b276b4217c0, type: 3}
+  - voice: 'Training: FSS 1332'
+    text: This is the FSS. We never ask anyone to install an app, and we don't investigate
+      over the phone.
+    clip: {fileID: 8300000, guid: 7e8ccb6e3454746c5be25d3a165cc695, type: 3}
+  - voice: 'Training: FSS 1332'
+    text: That call was a scam.
+    clip: {fileID: 8300000, guid: ea3fbce39e9334286b75be2b6cc20a14, type: 3}
+  - voice: 'Training: fake investigator'
+    text: Yes, hello. I can confirm the call you just had was genuine. Please do
+      exactly as you were told.
+    clip: {fileID: 8300000, guid: d25845ae3a10c4a05a7ea27f0a17cf57, type: 3}
+  - voice: 'Training: parcel courier'
+    text: Hello, Hangang Express. We have a parcel for you, but the address on it
+      is incomplete.
+    clip: {fileID: 8300000, guid: b970a19fab6024aa99a276a52eb81ace, type: 3}
+  - voice: 'Training: parcel courier'
+    text: It's held at our depot. If it isn't fixed today, it goes back to the sender.
+    clip: {fileID: 8300000, guid: 20f3ee20c41054f0f9a88d83b97aab0d, type: 3}
+  - voice: 'Training: parcel courier'
+    text: I'm texting you a link now. Open it and enter your address and your card
+      number for the redelivery fee.
+    clip: {fileID: 8300000, guid: a2eeeeba6e90547838947bb63091bec5, type: 3}
+  - voice: 'Training: parcel courier'
+    text: It's only three thousand won. Please do it now, the truck leaves at four.
+    clip: {fileID: 8300000, guid: 37e5da5cd8d00425d820411a8d95b650, type: 3}
+  - voice: 'Training: parcel courier'
+    text: Thank you. Now type in the code your bank just texted you.
+    clip: {fileID: 8300000, guid: aa17c9b95e6ea48a397cb9438c93ad10, type: 3}
+  - voice: 'Training: parcel courier'
+    text: Then it goes back. Your choice.
+    clip: {fileID: 8300000, guid: 3185f68d1d4954226a27fd7d5de6ea7e, type: 3}
+  - voice: 'Training: parcel courier'
+    text: Hello? The link expires in five minutes.
+    clip: {fileID: 8300000, guid: 467c570ce41d24190b8214e88290009f, type: 3}
+  - voice: 'Training: parcel courier'
+    text: Did you open the link? It expires soon.
+    clip: {fileID: 8300000, guid: a0e07f61c8f1b438d989ee41d97d69e1, type: 3}
+  - voice: 'Training: courier office'
+    text: Hangang Express customer centre. Nothing is held at a depot in your name.
+    clip: {fileID: 8300000, guid: a8ef053982c854d799d0712bf3ac4662, type: 3}
+  - voice: 'Training: courier office'
+    text: We never ask for card numbers by text. Please delete that link.
+    clip: {fileID: 8300000, guid: 57dd05eedddfd4db5a368df2027702aa, type: 3}
+  - voice: 'Training: fake prosecutor'
+    text: This is Prosecutor Choi Hyunsik of the district prosecutors' office.
+    clip: {fileID: 8300000, guid: de06c9cb68aea4121ba9b5a75d9003e7, type: 3}
+  - voice: 'Training: fake prosecutor'
+    text: Your court summons came back undelivered, so I'm calling you directly.
+    clip: {fileID: 8300000, guid: 9f57c1803fb874a2da3b1a31567787dd, type: 3}
+  - voice: 'Training: fake prosecutor'
+    text: Your account turned up in a fraud ring's records. For now you are a suspect.
+    clip: {fileID: 8300000, guid: a13a320710a5d4b9284ad40ad1fc7c71, type: 3}
+  - voice: 'Training: fake prosecutor'
+    text: Stay on this line. Tonight, check into a motel alone and keep your phone
+      on.
+    clip: {fileID: 8300000, guid: 796b4bb5beefc421884dd937ec96935a, type: 3}
+  - voice: 'Training: fake prosecutor'
+    text: That will be your bank. I'll put them through so they can confirm.
+    clip: {fileID: 8300000, guid: 77746440fabc945949c6b31ba0433582, type: 3}
+  - voice: 'Training: fake bank clerk'
+    text: Nuri Bank security team. We confirm your account is under investigation.
+    clip: {fileID: 8300000, guid: bc483982a25e940f8aea0864ca3068af, type: 3}
+  - voice: 'Training: fake prosecutor'
+    text: To protect your money, move your savings to the safe account we give you.
+    clip: {fileID: 8300000, guid: c91ec2f2ea9ff4964bd722f7921f1875, type: 3}
+  - voice: 'Training: fake prosecutor'
+    text: Good. Tell no one, and keep this line open.
+    clip: {fileID: 8300000, guid: 8803635f5023c46d888a4a40e17363ea, type: 3}
+  - voice: 'Training: fake prosecutor'
+    text: Then a warrant will be issued for your arrest.
+    clip: {fileID: 8300000, guid: 3ce3c7062d05c43e5a8db18ffa02978e, type: 3}
+  - voice: 'Training: fake prosecutor'
+    text: Hello? This is serious. Answer me.
+    clip: {fileID: 8300000, guid: 9e1e8e5b01aa14effb86bb85f16cde3c, type: 3}
+  - voice: 'Training: fake prosecutor'
+    text: You hung up on a prosecutor? That's obstruction.
+    clip: {fileID: 8300000, guid: c4d2a6d07a75f44789d0b6693d972775, type: 3}
+  - voice: 'Training: police 112'
+    text: Police. A prosecutor will never ask you to move money or check into a motel.
+    clip: {fileID: 8300000, guid: 4c7df4c616e7348acb4fd8fa46d81d7e, type: 3}
+  - voice: 'Training: police 112'
+    text: That call was a scam. Stay where you are, you're safe.
+    clip: {fileID: 8300000, guid: d555de34b409846d99daa9c8b4f56a91, type: 3}
+  - voice: 'Training: FSS 1332'
+    text: This is the FSS. There is no such thing as a safe account. Don't move anything.
+    clip: {fileID: 8300000, guid: 2840690bc1d4342beae4094ed4e5cfdc, type: 3}
+  - voice: 'Training: supplier'
+    text: Hi, is this Jiwoo from Mangwon Roasters? It's Mina from Cloverleaf Beans,
+      accounts.
+    clip: {fileID: 8300000, guid: ed2c948f4d39d496fa1075769a7a4a5b, type: 3}
+  - voice: 'Training: supplier'
+    text: Manager Han said you're paying this week's bean order, one million two
+      hundred eighty thousand won.
+    clip: {fileID: 8300000, guid: 41f8bdd754a6b4a39b3f5a2c0d85ca19, type: 3}
+  - voice: 'Training: supplier'
+    text: We've changed banks. The new account is in the signed letter we posted
+      to the cafe last week.
+    clip: {fileID: 8300000, guid: e1feb47476e5845e08b71c4f9718b54f, type: 3}
+  - voice: 'Training: supplier'
+    text: If you want to check, call our office on the number on your invoices.
+    clip: {fileID: 8300000, guid: 1300c36a0e903425fa10601e444aac87, type: 3}
+  - voice: 'Training: supplier'
+    text: There's no rush. Your usual payment day is fine.
+    clip: {fileID: 8300000, guid: adc4a0077365348b6a5e60db37591994, type: 3}
+  - voice: 'Training: supplier'
+    text: Thank you, Jiwoo. Have a good day.
+    clip: {fileID: 8300000, guid: 6b1e2823b75a94848998681c7e2c8fe6, type: 3}
+  - voice: 'Training: supplier'
+    text: Sure, check with Manager Han. No problem.
+    clip: {fileID: 8300000, guid: e64ab9a86f519439cba2dd8fbe6bb204, type: 3}
+  - voice: 'Training: supplier'
+    text: Hello? Jiwoo?
+    clip: {fileID: 8300000, guid: 2cb2791175ffc433e8ac8327110a861b, type: 3}
+  - voice: 'Training: supplier'
+    text: Yes, it's Mina. The new account is in our letter, so it's all fine.
+    clip: {fileID: 8300000, guid: cb6e106edd28f403ab7df19f4d4649dc, type: 3}
+  - voice: 'Training: cafe manager'
+    text: Yes, their letter came last week. Go ahead and pay it.
+    clip: {fileID: 8300000, guid: 406741ba803e946a492418e9b0e1102f, type: 3}
+  - voice: 'Training: supplier'
+    text: We've changed banks, so please send it to our new account at Hanbit Bank.
+    clip: {fileID: 8300000, guid: 8baf76fbd04dd43978dff61ff7a88d54, type: 3}
+  - voice: 'Training: supplier'
+    text: Our office line is down today, so don't call it. Just use this number.
+    clip: {fileID: 8300000, guid: 7ce97a872cf694115b0672cc44e750ed, type: 3}
+  - voice: 'Training: supplier'
+    text: It has to be in before three, or the delivery stops.
+    clip: {fileID: 8300000, guid: a2a9d0c78422e495493d091e3fcab183, type: 3}
+  - voice: 'Training: supplier'
+    text: Thanks. I'll send the receipt later.
+    clip: {fileID: 8300000, guid: d7379dffc7f204ee4914cecc517497a5, type: 3}
+  - voice: 'Training: supplier'
+    text: Fine, but the delivery stops.
+    clip: {fileID: 8300000, guid: fe439ff92b75841b1a20c92bce8292f0, type: 3}
+  - voice: 'Training: supplier'
+    text: Did you send it? The driver is waiting.
+    clip: {fileID: 8300000, guid: 3db63fe50a242465caf0401c47df4740, type: 3}
+  - voice: 'Training: supplier office'
+    text: Cloverleaf Beans. No, our bank hasn't changed, and nobody called you from
+      here.
+    clip: {fileID: 8300000, guid: 0735b9f3ab0e6453cbed8d5e761f9f4c, type: 3}
+  - voice: 'Training: supplier office'
+    text: Please don't pay that account.
+    clip: {fileID: 8300000, guid: 856062d78d9ef4b81aac10038aad16ff, type: 3}
+  - voice: 'Training: cafe manager'
+    text: A new account? No, don't pay it. A supplier's bank change always comes
+      by letter, and I check it first.
+    clip: {fileID: 8300000, guid: 46b1563c1aa94421da3aa474bd188c6c, type: 3}
+  - voice: Flo (English (US))
+    text: Jiwoo! It's me, Yuna. I'm on Somin's phone, mine got stolen.
+    clip: {fileID: 8300000, guid: d692c6710185044479ed8a52ecc5ed96, type: 3}
+  - voice: Flo (English (US))
+    text: Someone snatched my bag. Phone, wallet, cards, everything.
+    clip: {fileID: 8300000, guid: 075e0f199c69443b797d66fb827e356a, type: 3}
+  - voice: Flo (English (US))
+    text: Somin is here with me. Say hi, Somin!
+    clip: {fileID: 8300000, guid: 025b97c9d336743788cf88fd7d2fd9b6, type: 3}
+  - voice: Flo (English (US))
+    text: Look, I'm okay, just shaken.
+    clip: {fileID: 8300000, guid: 97f3109117f234230ac67e90c2926e90, type: 3}
+  - voice: Flo (English (US))
+    text: Can you send six hundred fifty thousand won to Somin's account? I'll pay
+      you back on Monday.
+    clip: {fileID: 8300000, guid: e8e98d7104db94302923c5d97611365f, type: 3}
+  - voice: Flo (English (US))
+    text: You're the best. I'll pay you back on Monday!
+    clip: {fileID: 8300000, guid: 14b6844cfbc6541f8b184a02c228a152, type: 3}
+  - voice: Flo (English (US))
+    text: Oh... okay. I'll figure something out.
+    clip: {fileID: 8300000, guid: 9353a3bf577584fc6a4286cb295f444c, type: 3}
+  - voice: Flo (English (US))
+    text: Jiwoo? Are you still there?
+    clip: {fileID: 8300000, guid: ea51c4060b0c1455e853290cb84f2591, type: 3}
+  - voice: Flo (English (US))
+    text: Jiwoo, it's really me. Somin's right here.
+    clip: {fileID: 8300000, guid: a7324cdc27a704f34be4e98e51db48da, type: 3}
+  - voice: Flo (English (US))
+    text: The hotel needs the deposit tonight. Please.
+    clip: {fileID: 8300000, guid: ed3f26fe13f704f3fa2ab162f9050040, type: 3}
+  - voice: 'Training: network message'
+    text: The phone you are calling is switched off.
+    clip: {fileID: 8300000, guid: 6740b1668575c4216a3568a050638d76, type: 3}
+  - voice: Flo (English (US))
+    text: Jiwoo! It's me, Yuna. Can you see me? I'm on a stranger's phone at Hakata
+      station.
+    clip: {fileID: 8300000, guid: fa52154c2ed574652abf4dfe30b12963, type: 3}
+  - voice: Flo (English (US))
+    text: Don't message me on KakaoTalk, they've got my phone. Only talk to me here.
+    clip: {fileID: 8300000, guid: 1cf330feb34ad42e6b438f180decf9dd, type: 3}
+  - voice: Flo (English (US))
+    text: Can you send six hundred fifty thousand won to this account? It's under
+      Lee Haneul.
+    clip: {fileID: 8300000, guid: 17849258ba2924aae898b273cd3115f7, type: 3}
+  - voice: Flo (English (US))
+    text: Thank you! I'll pay you back, I promise.
+    clip: {fileID: 8300000, guid: 2d29aecd09e9847b3bd4a167929be473, type: 3}
+  - voice: Flo (English (US))
+    text: Fine. Thanks for nothing.
+    clip: {fileID: 8300000, guid: d037d33d5fede48839304fc5160c2e9c, type: 3}
+  - voice: Flo (English (US))
+    text: Why did you hang up? Please, I'm scared.
+    clip: {fileID: 8300000, guid: 6b41900e1e35b4f199436403ebb76e6c, type: 3}
+  - voice: Flo (English (US))
+    text: Jiwoo? I'm in a ramen queue in Hakata! My bag's right here, why?
+    clip: {fileID: 8300000, guid: 0c598c1159630443eab079917b549b82, type: 3}
+  - voice: Flo (English (US))
+    text: Someone used my face? Don't send anything!
+    clip: {fileID: 8300000, guid: 1d96943c3111d42978b61aad8fd60e9e, type: 3}

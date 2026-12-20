@@ -236,6 +236,10 @@ namespace DontCallMe.UI
             {
                 notebook.SetStamp(claimId, stamp);
                 Sfx.Play(Sfx.Stamp, 0.7f);
+                // A short phrase after the thump when a stamp goes on (not when it comes off): up for TRUE,
+                // down for FALSE. It follows the player's choice and says nothing about the truth.
+                if (notebook.StampOf(claimId) == stamp)
+                    Sfx.Play(stamp == Stamp.True ? Sfx.StampTrue : Sfx.StampFalse, 0.8f);
             }) { focusable = false, text = Loc.T(stamp == Stamp.True ? "TRUE" : "FALSE") };
             b.AddToClassList("nb-stamp-btn");
             b.AddToClassList(stamp == Stamp.True ? "nb-stamp-btn--true" : "nb-stamp-btn--false");

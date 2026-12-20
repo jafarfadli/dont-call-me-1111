@@ -3,7 +3,9 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
+using DontCallMe.Audio;
 using DontCallMe.Data;
+using DontCallMe.UI;
 using UnityEditor;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
@@ -21,6 +23,8 @@ namespace DontCallMe.Editor.Audio
         const string ManifestPath = "Assets/_Game/Audio/Voices/manifest.json";
         const string VoicesDir = "Assets/_Game/Audio/Voices";
         const string MusicDir = "Assets/_Game/Audio/Music";
+        const string SfxDir = "Assets/_Game/Audio/Sfx";
+        const string SfxBankPath = "Assets/_Game/Resources/" + SfxBank.ResourceName + ".asset";
         public const string BankPath = "Assets/_Game/Data/VoiceBank.asset";
 
         [MenuItem("Tools/Don't Call Me/Audio/Run Voice Pipeline")]
@@ -70,12 +74,26 @@ namespace DontCallMe.Editor.Audio
             foreach (var ending in c.endings)
                 foreach (var line in ending.lines)
                     Add(lines, voice, line);
+            // Training: whoever answers when the player calls back.
+            if (c.training != null)
+            {
+                foreach (var callback in c.training.callbacks)
+                    foreach (var line in callback.lines)
+                        Add(lines, callback.answeredBy?.voice, line);
+                if (c.training.intercept != null)
+                    foreach (var line in c.training.intercept.lines)
+                        Add(lines, c.training.intercept.answeredBy?.voice, line);
+            }
         }
 
         static void Add(List<(string, string)> lines, string voice, ConvLine line)
         {
-            if (line != null && line.speaker == Speaker.Caller && !string.IsNullOrEmpty(voice))
-                lines.Add((voice, line.Spoken));
+            if (line == null || line.speaker != Speaker.Caller)
+                return;
+            // A line said by someone the call was passed to is in their voice.
+            string v = string.IsNullOrEmpty(line.voice) ? voice : line.voice;
+            if (!string.IsNullOrEmpty(v))
+                lines.Add((v, line.Spoken));
         }
 
         [MenuItem("Tools/Don't Call Me/Audio/2. Generate Voices (TTS)")]
@@ -135,10 +153,12 @@ namespace DontCallMe.Editor.Audio
             importer.SaveAndReimport();
         }
 
+        /// <summary>Cuts the music loops from the ElevenLabs Music tracks in Tools/Audio/MusicSource (music_loops.py)
+        /// and imports them. Tools/Audio/music.py, the older loops made note by note, is no longer run.</summary>
         [MenuItem("Tools/Don't Call Me/Audio/Generate Music")]
         public static void GenerateMusic()
         {
-            if (RunPython("Tools/Audio/music.py"))
+            if (RunPython("Tools/Audio/music_loops.py"))
                 ImportMusic();
         }
 
@@ -168,6 +188,121 @@ namespace DontCallMe.Editor.Audio
                 importer.SaveAndReimport();
             }
             Debug.Log("[AudioPipeline] Music imported from " + MusicDir);
+        }
+
+        // ---------------------------------------------------------------- sound effects
+
+        /// <summary>
+        /// Which recorded role (the file name before any "_n" take number, in Assets/_Game/Audio/Sfx) plays
+        /// as which of Sfx's names, how loud (only a fallback: the gains Tools/Audio/sfx_levels.py measured,
+        /// in the folder's levels.json, win) and how far each play's pitch may wander. A role may feed several names (a key press is also the
+        /// transcript's typing).
+        /// </summary>
+        static readonly (string role, string name, float gain, float jitter)[] SfxRoles =
+        {
+            ("paper", Sfx.Paper, 0.7f, 0.06f),
+            ("pen_circle", Sfx.Pen, 0.8f, 0.05f),
+            ("stamp", Sfx.Stamp, 0.9f, 0.04f),
+            ("drawer_open", Sfx.DrawerOpen, 0.8f, 0.03f),
+            ("drawer_close", Sfx.DrawerClose, 0.8f, 0.03f),
+            ("footstep", Sfx.Footstep, 0.45f, 0.08f),
+            ("key", Sfx.Key, 0.5f, 0.08f),
+            ("key", Sfx.Type, 0.35f, 0.1f),
+            ("mouse_click", Sfx.MouseClick, 0.5f, 0.05f),
+            ("phone_vibrate", Sfx.Buzz, 0.8f, 0.02f),
+            ("phone_handle", Sfx.Whoosh, 0.6f, 0.05f),
+            ("chair", Sfx.Chair, 0.6f, 0.04f),
+            ("clock_tick", Sfx.Tick, 0.7f, 0.03f),
+            ("ui_tap", Sfx.Click, 0.5f, 0.06f),
+            ("hover", Sfx.Hover, 0.3f, 0.06f),
+            ("room_tone", Sfx.RoomTone, 0.5f, 0f),
+            // The stingers (Tools/Audio/stingers.py) keep their pitch: they are in the music's key.
+            ("clue", Sfx.Clue, 0.7f, 0f),
+            ("stamp_true", Sfx.StampTrue, 1f, 0f),
+            ("stamp_false", Sfx.StampFalse, 1f, 0f),
+            ("call_in", Sfx.CallIn, 1f, 0f),
+        };
+
+        /// <summary>Tools/Audio/sfx_levels.py's gains (Assets/_Game/Audio/Sfx/levels.json), measured against the music and voices.</summary>
+        [System.Serializable]
+        class SfxLevels
+        {
+            [System.Serializable]
+            public class Sound
+            {
+                public string name;
+                public float gain;
+            }
+
+            public List<Sound> sounds = new List<Sound>();
+        }
+
+        /// <summary>
+        /// Builds Resources/SfxBank from the recordings in Assets/_Game/Audio/Sfx (licences beside them in
+        /// *.license.json, the list in Assets/_Game/Audio/Sfx/CREDITS.md): short sounds decoded when they load,
+        /// the room's tone compressed in memory.
+        /// </summary>
+        [MenuItem("Tools/Don't Call Me/Audio/Import Sound Effects")]
+        public static void ImportSfx()
+        {
+            AssetDatabase.Refresh();
+            var takes = new Dictionary<string, List<AudioClip>>();
+            foreach (string guid in AssetDatabase.FindAssets("t:AudioClip", new[] { SfxDir }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                string role = Path.GetFileNameWithoutExtension(path);
+                int us = role.LastIndexOf('_');
+                if (us > 0 && int.TryParse(role.Substring(us + 1), out _))
+                    role = role.Substring(0, us);
+                if (AssetImporter.GetAtPath(path) is AudioImporter importer)
+                {
+                    bool bed = role == "room_tone";
+                    var st = importer.defaultSampleSettings;
+                    st.loadType = bed ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
+                    st.compressionFormat = bed ? AudioCompressionFormat.Vorbis : AudioCompressionFormat.ADPCM;
+                    st.quality = 0.7f;
+                    st.preloadAudioData = true;
+                    importer.defaultSampleSettings = st;
+                    importer.forceToMono = !bed;
+                    importer.loadInBackground = false;
+                    importer.SaveAndReimport();
+                }
+                var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
+                if (clip == null)
+                    continue;
+                if (!takes.TryGetValue(role, out var list))
+                    takes[role] = list = new List<AudioClip>();
+                list.Add(clip);
+            }
+            // Measured gains win over the table's (run Tools/Audio/sfx_levels.py after adding or changing a recording).
+            var measured = new Dictionary<string, float>();
+            string levelsPath = Path.Combine(ProjectRoot, SfxDir, "levels.json");
+            if (File.Exists(levelsPath))
+                foreach (var s in JsonUtility.FromJson<SfxLevels>(File.ReadAllText(levelsPath)).sounds)
+                    measured[s.name] = s.gain;
+            var bank = ScriptableObject.CreateInstance<SfxBank>();
+            foreach (var (role, name, gain, jitter) in SfxRoles)
+                if (takes.TryGetValue(role, out var list))
+                    bank.entries.Add(new SfxBank.Entry
+                    {
+                        name = name, clips = list.OrderBy(c => c.name).ToArray(),
+                        gain = measured.TryGetValue(name, out float g) ? g : gain, pitchJitter = jitter,
+                    });
+            var existing = AssetDatabase.LoadAssetAtPath<SfxBank>(SfxBankPath);
+            if (existing != null)
+            {
+                EditorUtility.CopySerialized(bank, existing);
+                existing.name = SfxBank.ResourceName;
+                EditorUtility.SetDirty(existing);
+                Object.DestroyImmediate(bank);
+                bank = existing;
+            }
+            else
+                AssetDatabase.CreateAsset(bank, SfxBankPath);
+            AssetDatabase.SaveAssets();
+            var missing = SfxRoles.Select(r => r.role).Distinct().Where(r => !takes.ContainsKey(r)).ToList();
+            Debug.Log($"[AudioPipeline] SfxBank: {bank.entries.Count} sounds from {takes.Values.Sum(l => l.Count)} recordings" +
+                      (missing.Count > 0 ? $"; no recording yet for {string.Join(", ", missing)}" : ""));
         }
 
         public static AudioClip Music(string name) => AssetDatabase.LoadAssetAtPath<AudioClip>($"{MusicDir}/{name}.wav");

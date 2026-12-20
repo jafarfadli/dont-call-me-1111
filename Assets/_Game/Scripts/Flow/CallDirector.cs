@@ -21,6 +21,8 @@ namespace DontCallMe.Flow
         [SerializeField] UIManager ui;
         [Tooltip("Off during a day: the DayDirector shows the result the next morning instead.")]
         public bool showEndingCard = true;
+        [Tooltip("Training: the phone's red button hangs up at any moment, not only through the verdict.")]
+        public bool hangUpAnyTime;
 
         enum State { Idle, Ringing, Active, Ending }
 
@@ -50,6 +52,12 @@ namespace DontCallMe.Flow
 
         /// <summary>The conversation reached an ending (after its closing lines).</summary>
         public event Action<ConvEnding> ConversationEnded;
+
+        /// <summary>A line is on screen: its bubble (null for a system line) and how long its voice takes (0 without a clip).</summary>
+        public event Action<ConvLine, VisualElement, float> LineShown;
+
+        /// <summary>A line has been said (or skipped to its end).</summary>
+        public event Action<ConvLine> LineDone;
 
         /// <summary>The call has been answered and is on screen.</summary>
         public bool IsCallActive => state == State.Active || state == State.Ending;
@@ -96,6 +104,7 @@ namespace DontCallMe.Flow
             incoming = new IncomingCallView(Phone, caller, title, data.IsVideo ? Loc.T("INCOMING VIDEO CALL") : null);
             incoming.Slider.Answered += Answer;
             Phone.ShowOnly(incoming);
+            Sfx.Play(Sfx.CallIn, 0.9f);
             Sfx.Loop(Sfx.Ring, 0.9f);
         }
 
@@ -107,13 +116,48 @@ namespace DontCallMe.Flow
             Phone.Locked = false;
             Phone.RemoveScreen(incoming);
             incoming = null;
-            BeginCallScreen(caller, title, Loc.T(conv.IsVideo ? "VIDEO CALL" : "ON CALL"), allowHangUp: false, video: conv.IsVideo ? conv.video : null);
+            BeginCallScreen(caller, title, Loc.T(conv.IsVideo ? "VIDEO CALL" : "ON CALL"), allowHangUp: hangUpAnyTime, video: conv.IsVideo ? conv.video : null);
             state = State.Active;
             ui.Transcript.Open(caller, title);
             ui.Transcript.SkipClicked = SkipLine;
             ui.CallHud.Set(title, caller.number, caller.portrait);
             ui.Transcript.AddSystem(Loc.F("Call started · {0}", GameClock.Now));
             PlaytestLog.Answer();
+            Run(conv.nodes.Count > 0 ? conv.nodes[0] : null);
+        }
+
+        /// <summary>
+        /// An outgoing call (Training's call back): the number rings out for a moment, then whoever answers
+        /// says the conversation's lines. The phone's red button hangs up at any time.
+        /// </summary>
+        public void StartOutgoing(ConversationData data)
+        {
+            if (IsBusy || data == null || ui == null)
+                return;
+            conv = data;
+            caller = data.caller;
+            voice = data.caller.voice;
+            var contact = ui.Phone.FindContact(caller.number);
+            title = contact != null ? contact.name : !string.IsNullOrEmpty(caller.displayName) ? caller.displayName : caller.number;
+            OpenCase();
+            ui.ClosePanel();
+            Phone.Raise(true);
+            BeginCallScreen(caller, title, Loc.T("CALLING"));
+            state = State.Active;
+            ui.Transcript.Open(caller, title);
+            ui.Transcript.SkipClicked = SkipLine;
+            ui.Transcript.AddSystem(Loc.F("Calling {0}", caller.number));
+            running = StartCoroutine(RingOut());
+        }
+
+        IEnumerator RingOut()
+        {
+            Sfx.Loop(Sfx.Ring, 0.3f);
+            yield return new WaitForSeconds(1.8f);
+            Sfx.StopLoop();
+            Sfx.Play(Sfx.Answer, 0.6f);
+            inCall?.SetStatus(Loc.T("ON CALL"));
+            running = null;
             Run(conv.nodes.Count > 0 ? conv.nodes[0] : null);
         }
 
@@ -175,7 +219,8 @@ namespace DontCallMe.Flow
         IEnumerator PlayLine(ConvLine line, string portrait, string voiceId)
         {
             bool fromCaller = line.speaker == Speaker.Caller;
-            var clip = fromCaller ? VoiceBank.Lookup(voiceId, line.Spoken) : null;
+            // A passed-on call: someone else says this line in their own voice.
+            var clip = fromCaller ? VoiceBank.Lookup(string.IsNullOrEmpty(line.voice) ? voiceId : line.voice, line.Spoken) : null;
             SetSkippable(true);
             if (fromCaller && clip == null)
             {
@@ -187,6 +232,9 @@ namespace DontCallMe.Flow
             {
                 yield return Wait(fromCaller ? 0.2f : 0.25f);
             }
+            // A second call beeps in on the line (a system line acting "call waiting").
+            if (line.speaker == Speaker.System && line.act == "callwaiting")
+                Sfx.Play(Sfx.Buzz, 0.9f);
             float speaking = skip ? 0f : VoicePlayer.Play(clip);
             var face = fromCaller ? inCall?.Video : null;
             if (face != null)
@@ -196,7 +244,8 @@ namespace DontCallMe.Flow
                 if (!string.IsNullOrEmpty(line.act))
                     ShowFace(line.act);
             }
-            Show(line.speaker, line.text, line.facts, portrait, speaking, line.claim);
+            var bubble = Show(line.speaker, line.text, line.facts, portrait, speaking, line.claim);
+            LineShown?.Invoke(line, bubble, speaking);
             if (line.facts != null)
                 foreach (var f in line.facts)
                     ui.CurrentCase?.AddFact(f);
@@ -219,6 +268,7 @@ namespace DontCallMe.Flow
                 yield return new WaitForSeconds(0.12f);
             }
             SetSkippable(false);
+            LineDone?.Invoke(line);
         }
 
         /// <summary>Waits (game time), or less when the line is skipped.</summary>
@@ -257,12 +307,13 @@ namespace DontCallMe.Flow
         }
 
         /// <param name="claim">The claim the line makes, if any: on a Write day every caller line can be pinned to the notebook.</param>
-        void Show(Speaker speaker, string text, List<Fact> facts, string portrait, float reveal = 0f, string claim = null)
+        /// <returns>The line's bubble; null for a system line.</returns>
+        VisualElement Show(Speaker speaker, string text, List<Fact> facts, string portrait, float reveal = 0f, string claim = null)
         {
             if (speaker == Speaker.System)
             {
                 ui.Transcript.AddSystem(text);
-                return;
+                return null;
             }
             var bubble = ui.Transcript.AddLine(speaker, text, facts, portrait, reveal);
             if (reveal <= 0f)
@@ -282,6 +333,7 @@ namespace DontCallMe.Flow
                     Markable.Attach(bubble, ui, MarkPlace.Call, text, "\"" + text + "\"", Loc.T("The call"), handle);
                 }
             }
+            return bubble;
         }
 
         public void Deliver(List<Delivery> items)

@@ -1,0 +1,333 @@
+/* Training mode: the score sheet at the left edge, the flags on the caller's lines, and the cards
+   (start, call back, debrief, results). Same paper, ink and stamps as the rest of the game. */
+
+/* ---------------------------------------------------------------- the score sheet */
+
+.training-sheet {
+    position: absolute;
+    left: 34px;
+    top: 92px;
+    width: 410px;
+    padding: 26px 32px 36px 30px;
+}
+
+.training-sheet__call {
+    font-size: 32px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+    margin: 2px 0 6px 0;
+}
+
+.training-sheet__score-row {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.training-sheet__score {
+    font-size: 60px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.training-sheet__pops {
+    width: 120px;
+    height: 64px;
+    margin-left: 14px;
+}
+
+.training-pop {
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    font-size: 30px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+    white-space: nowrap;
+    opacity: 1;
+    translate: 0 0;
+    transition-property: translate, opacity;
+    transition-duration: 1.1s;
+    transition-timing-function: ease-out;
+}
+
+.training-pop--up { translate: 0 -46px; opacity: 0; }
+.training-pop--good { color: #3F7F3A; }
+.training-pop--bad { color: var(--red); }
+
+.training-sheet__flags {
+    font-size: 20px;
+    color: var(--muted);
+    margin: 2px 0 12px 0;
+}
+
+.training-keys { margin: 6px 0 10px 0; }
+
+.training-key {
+    flex-direction: row;
+    align-items: center;
+    margin: 4px 0;
+}
+
+.training-key__cap {
+    min-width: 58px;
+    padding: 3px 8px 2px 8px;
+    margin-right: 12px;
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 6px;
+    background-color: var(--paper-light);
+    font-size: 16px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.training-key__label {
+    font-size: 18px;
+    flex-shrink: 1;
+}
+
+.training-keys--card .training-key { margin: 7px 0; }
+.training-keys--card .training-key__label { font-size: 20px; }
+
+.training-sheet__buttons {
+    flex-direction: row;
+    margin: 6px -4px 0 -4px;
+}
+
+.btn.training-btn {
+    flex-grow: 1;
+    flex-basis: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    padding: 8px 10px 14px 10px;
+}
+
+.btn.training-btn:disabled { opacity: 0.45; }
+
+.training-btn__key {
+    font-size: 15px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+    border-width: 2px;
+    border-color: rgba(251, 244, 228, 0.85);
+    border-radius: 5px;
+    padding: 1px 6px 0 6px;
+    margin-right: 8px;
+}
+
+.training-btn__text { font-size: 20px; }
+
+/* ---------------------------------------------------------------- flags on the caller's lines */
+
+.flag-ring {
+    position: absolute;
+    left: -8px;
+    top: -6px;
+    right: -6px;
+    bottom: -6px;
+    border-width: 3px;
+    border-color: var(--red);
+    border-radius: 20px;
+}
+
+.flag-ring--wrong { border-color: #8A7F85; }
+
+.flag-tag {
+    align-self: flex-end;
+    margin-top: 6px;
+    padding: 2px 8px 1px 8px;
+    border-radius: 5px;
+    font-size: 15px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+    color: #FBF4E4;
+    white-space: nowrap;
+}
+
+.flag-tag--good { background-color: var(--red); }
+.flag-tag--bad { background-color: #8A7F85; }
+
+/* ---------------------------------------------------------------- the cards */
+
+.modal__box.training-card { width: 780px; }
+
+.training-card__title {
+    font-size: 38px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+    margin: 2px 0 10px 0;
+}
+
+.btn.training-number { margin: 6px 0; }
+
+.training-number__number {
+    font-size: 26px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.training-number__label {
+    font-size: 18px;
+    color: var(--muted);
+}
+
+/* the debrief */
+
+.modal__box.debrief { width: 900px; }
+
+.debrief__head {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.stamp.debrief__stamp {
+    margin: 0 22px 0 4px;
+    font-size: 32px;
+}
+
+.debrief__outcome {
+    font-size: 21px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.debrief__lines {
+    margin: 6px 0 8px 0;
+    max-height: 400px;
+    flex-shrink: 1;
+}
+
+.debrief__line {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 7px 0;
+    border-bottom-width: 1px;
+    border-color: rgba(26, 22, 32, 0.15);
+}
+
+.debrief__tag {
+    width: 128px;
+    flex-shrink: 0;
+    font-size: 16px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+    padding-top: 2px;
+}
+
+.debrief__line--caught .debrief__tag { color: #3F7F3A; }
+.debrief__line--missed .debrief__tag { color: var(--red); }
+.debrief__line--wrong .debrief__tag { color: var(--muted); }
+
+.debrief__quote { font-size: 18px; }
+
+.debrief__why {
+    font-size: 16px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.debrief__points {
+    min-width: 72px;
+    flex-shrink: 0;
+    margin-left: 10px;
+    font-size: 16px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+    -unity-text-align: upper-right;
+    padding-top: 2px;
+}
+
+.debrief__rule {
+    flex-direction: row;
+    align-items: flex-start;
+    border-left-width: 4px;
+    border-color: var(--red);
+    padding: 4px 0 4px 12px;
+    margin: 8px 0;
+}
+
+.debrief__rule-no {
+    width: 76px;
+    flex-shrink: 0;
+    font-size: 16px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+    color: var(--red);
+    padding-top: 2px;
+}
+
+.debrief__rule-text { font-size: 19px; }
+
+.debrief__rule-ko {
+    font-size: 16px;
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+.debrief__instead {
+    font-size: 19px;
+    margin: 6px 0 10px 0;
+}
+
+.debrief__note {
+    font-size: 19px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+    color: var(--red);
+    margin: 6px 0 2px 0;
+}
+
+.debrief__foot {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.debrief__next {
+    font-size: 16px;
+    color: var(--muted);
+}
+
+/* the results */
+
+.modal__box.results { width: 840px; }
+
+.results__top {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.results__score {
+    font-size: 64px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.results__grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 8px 0;
+}
+
+.results__cell {
+    width: 50%;
+    padding: 6px 12px 6px 0;
+    border-top-width: 1px;
+    border-color: rgba(26, 22, 32, 0.15);
+}
+
+.results__label {
+    font-size: 16px;
+    color: var(--muted);
+}
+
+.results__value {
+    font-size: 24px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.results__weak {
+    background-color: rgba(201, 72, 58, 0.16);
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin: 6px 0;
+    font-size: 19px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.results__note {
+    font-size: 17px;
+    color: var(--red);
+    margin: 4px 0;
+}

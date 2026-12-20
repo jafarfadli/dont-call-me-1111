@@ -5,7 +5,8 @@ namespace DontCallMe.Audio
     /// <summary>
     /// The scene's music: a main loop and an optional tension layer of the same length that
     /// fades in with <see cref="SetTension"/> (investigation pressure). Keeps playing, ducked,
-    /// while the game is paused. Follows the Music volume setting.
+    /// while the game is paused, and steps back while a caller speaks or the phone rings.
+    /// Follows the Music volume setting.
     /// </summary>
     public class MusicPlayer : MonoBehaviour
     {
@@ -24,6 +25,13 @@ namespace DontCallMe.Audio
         float tensionTarget;
         float duck = 1f;
         float duckTarget = 1f;
+        float talk = 1f;
+        float talkHold;
+
+        /// <summary>How far the music steps back while a caller speaks or the phone rings (about 4.5 dB).</summary>
+        const float TalkDuck = 0.6f;
+        /// <summary>How long it stays back after a line ends, so the short gaps between lines do not pump.</summary>
+        const float TalkHold = 0.6f;
 
         public static MusicPlayer Current { get; private set; }
 
@@ -111,7 +119,11 @@ namespace DontCallMe.Audio
             fade = Mathf.MoveTowards(fade, fadeTarget, fadeSpeed * dt);
             tensionLevel = Mathf.MoveTowards(tensionLevel, tensionTarget, 0.3f * dt);
             duck = Mathf.MoveTowards(duck, duckTarget, 2f * dt);
-            float master = GameSettings.Music * level * fade * duck;
+            // Under a caller's voice or the ringtone: down quickly, back up slowly.
+            talkHold = VoicePlayer.IsSpeaking || DontCallMe.UI.Sfx.Ringing ? TalkHold : talkHold - dt;
+            float talkTarget = talkHold > 0f ? TalkDuck : 1f;
+            talk = Mathf.MoveTowards(talk, talkTarget, (talkTarget < talk ? 3f : 0.7f) * dt);
+            float master = GameSettings.Music * level * fade * duck * talk;
             bool layered = tensionSource.clip != null;
             mainSource.volume = master * (layered ? Mathf.Lerp(1f, 0.6f, tensionLevel) : 1f);
             tensionSource.volume = master * tensionLevel;

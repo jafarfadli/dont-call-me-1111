@@ -72,6 +72,13 @@ namespace DontCallMe.UI
         public bool CaseCallActive => director != null && director.IsCaseCall;
         public RoomPanel OpenPanelView => openPanel;
         public Fader Fade { get; private set; }
+        /// <summary>A card of another mode is up (Training's start, debrief and results): it holds the keys and the room.</summary>
+        public bool CardOpen => card != null;
+
+        /// <summary>
+        /// What Space does on a call instead of cutting the line short (Training flags the line). Null: skip.
+        /// </summary>
+        public Action SpaceOnCall { get; set; }
 
         public event Action<PanelId> PanelOpened;
         public event Action<PanelId> PanelClosed;
@@ -266,7 +273,12 @@ namespace DontCallMe.UI
             if (kb == null || typing || modal != null || endingCard != null || card != null || Paused)
                 return;
             if (kb.spaceKey.wasPressedThisFrame && director != null && director.IsCallActive)
-                director.SkipLine();
+            {
+                if (SpaceOnCall != null)
+                    SpaceOnCall();
+                else
+                    director.SkipLine();
+            }
             if (kb.nKey.wasPressedThisFrame && NotebookView != null)
                 NotebookView.Toggle();
             if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame)
@@ -412,6 +424,36 @@ namespace DontCallMe.UI
             Tutorial.Root.BringToFront();
         }
 
+        /// <summary>
+        /// A card of another mode over everything (Training's start, debrief, call-back and results): while
+        /// it is up the room, the phone keys and the replies wait. It stays until <see cref="CloseCard"/>.
+        /// </summary>
+        public void ShowCard(VisualElement view)
+        {
+            if (!built || view == null)
+                return;
+            card?.RemoveFromHierarchy();
+            ClosePanel();
+            card = view;
+            overlayLayer.Add(view);
+        }
+
+        /// <summary>Takes the card down (only <paramref name="view"/>, when given).</summary>
+        public void CloseCard(VisualElement view = null)
+        {
+            if (card == null || (view != null && card != view))
+                return;
+            card.RemoveFromHierarchy();
+            card = null;
+        }
+
+        /// <summary>Something that stays on screen beside the call (Training's score sheet): under the cards and modals.</summary>
+        public void AddOverlay(VisualElement view)
+        {
+            if (built && view != null)
+                overlayLayer.Insert(0, view);
+        }
+
         public void TogglePhone()
         {
             if (PhoneView.Locked)
@@ -459,6 +501,7 @@ namespace DontCallMe.UI
                 return;
             var p = openPanel;
             openPanel = null;
+            p.OnClose();
             dim.RemoveFromClassList("dim--on");
             p.Root.RemoveFromClassList("room-panel--open");
             p.Root.schedule.Execute(() => p.Root.RemoveFromHierarchy()).ExecuteLater(220);

@@ -1,0 +1,282 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
+  m_Name: Training_Loan
+  m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
+  title: A 4.9% loan
+  isScam: 1
+  revealAtEnd: 0
+  caller:
+    displayName: 
+    number: 070-8213-4470
+    inContacts: 0
+    portrait: pt_unknown
+    voice: 'Training: loan agent'
+  claims: []
+  nodes:
+  - id: talk
+    lines:
+    - speaker: 0
+      text: Hello, this is Nuri Bank's loan centre. You've been pre-approved for
+        a government-backed loan at 4.9 percent.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: A loan you never asked for, from a number that isn't the bank's.
+      rule: 0
+    - speaker: 0
+      text: You can borrow up to ten million won. But first your credit score needs
+        a small lift.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: Pay a guarantee deposit of three hundred thousand won, and it comes back
+        with the loan.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 'A deposit to get a loan: ignore it.'
+      rule: 5
+    - speaker: 0
+      text: Then repay your old card loan into our agent's account, Kim Daeho, to
+        clear your record.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: Repaying a loan into a person's account is a scam.
+      rule: 4
+    - speaker: 0
+      text: The offer closes at five today.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: A deadline, so you don't call the bank.
+      rule: 0
+    hasDecision: 1
+    decision:
+      kind: 2
+      prompt: "Pay the \u20A9300,000 deposit?"
+      patienceSeconds: 5
+      a:
+        label: Pay it
+        playerLine: Okay, I'll send the deposit.
+        next: went_along
+      b:
+        label: Refuse
+        playerLine: No. A real loan doesn't need a deposit.
+        next: refused
+      pressure: []
+    next: 
+    holds: 0
+  endings:
+  - id: went_along
+    verdict: 0
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Thank you. Once it arrives, we'll send the next step.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: refused
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Then the pre-approval is cancelled.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: hung_up
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines: []
+    consequence: 
+  - id: too_slow
+    verdict: 1
+    timedOut: 1
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Hello? Are you there? The offer closes soon.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  actions: []
+  hangUpEndingId: hung_up
+  timeoutEndingId: too_slow
+  caseInfo:
+    caseTitle: 
+    claimedIdentity: 
+    ask: 
+    deadline: 17:00
+    deadlineReason: 
+    objective: 
+  questions: []
+  beats: []
+  verdict:
+    goAlong: Send the money
+    goAlongDetail: 
+    goAlongEndingId: 
+    refuse: Hang up
+    refuseDetail: Say no and end the call
+    goAlongLine: Okay. I'm sending it now.
+    refuseLine: I'm not sending anything. Goodbye.
+  video:
+    face: 
+    faked: 0
+    faceNote: 
+    waveNote: 
+  training:
+    kind: Loan scam
+    title: A 4.9% loan
+    instead: Hang up. A bank never asks for a deposit to lend you money, or for repayment
+      into a person's account. Ask your bank on its own number.
+    rules: 0500000004000000
+    callbacks:
+    - label: The number that called you
+      number: 070-8213-4470
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 070-8213-4470
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 'Training: loan agent'
+      lines:
+      - speaker: 0
+        text: Did you hang up on me? The offer is only for today.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    - label: Nuri Bank, saved in your contacts
+      number: 1599-0000
+      official: 1
+      noAnswer: 0
+      answeredBy:
+        displayName: Nuri Bank
+        number: 1599-0000
+        inContacts: 0
+        portrait: pt_branch
+        voice: 'Training: Nuri Bank agent'
+      lines:
+      - speaker: 0
+        text: Nuri Bank. We have no loan offer for you, and we never ask for a deposit.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+      - speaker: 0
+        text: That call wasn't us.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    - label: The Financial Supervisory Service
+      number: 1332
+      official: 1
+      noAnswer: 0
+      answeredBy:
+        displayName: FSS 1332
+        number: 1332
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 'Training: FSS 1332'
+      lines:
+      - speaker: 0
+        text: This is the FSS. Any loan that asks for money first is a scam.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

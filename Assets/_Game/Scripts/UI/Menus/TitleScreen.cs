@@ -127,6 +127,8 @@ namespace DontCallMe.UI
             // When every open day is done the green button itself opens the day select.
             if (first >= 0)
                 menu.Add(Row("mi_calendar", Loc.T("Choose a day"), OpenDays));
+            // Training: calls back to back, scored (the training prototype).
+            menu.Add(Row("mi_play", Loc.T("Training"), StartTraining));
             menu.Add(Row("mi_folder", Loc.T("Case Files"), OpenFiles));
             menu.Add(Row("mi_gear", Loc.T("Settings"), OpenSettings));
 #if !UNITY_WEBGL || UNITY_EDITOR
@@ -287,6 +289,16 @@ namespace DontCallMe.UI
         {
             confirm?.Root.RemoveFromHierarchy();
             confirm = null;
+        }
+
+        void StartTraining()
+        {
+            if (leaving || files != null || settings != null || days != null)
+                return;
+            leaving = true;
+            Sfx.Play(Sfx.Answer);
+            MusicPlayer.Current?.Stop(1.1f);
+            fade.FadeOut(1.1f, SceneFlow.StartTraining);
         }
 
         void StartGame(int day)

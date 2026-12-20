@@ -67,7 +67,7 @@ namespace DontCallMe.Editor.UI
         static string VoiceCustoms => L("Shelley (English (UK))", "Yuna");
 
         /// <summary>Bump when the built content changes, so open projects rebuild it (and its voices) by themselves.</summary>
-        public const int Version = 15;
+        public const int Version = 16;
 
         /// <summary>The language being built.</summary>
         static Lang lang = Lang.En;

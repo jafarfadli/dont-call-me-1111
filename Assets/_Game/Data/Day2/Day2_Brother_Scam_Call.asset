@@ -45,6 +45,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: minjun
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Don't freak out about the number. I dropped my phone on the stairs after
         lunch and the screen is dead. This is my roommate Dohyun's phone.
@@ -54,6 +57,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 1
     decision:
       kind: 0
@@ -83,6 +89,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -110,6 +119,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -141,6 +153,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: broken
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: My banking app is on the dead phone, so I can't pay. Can you send it
         to Dohyun? He'll pay with his card.
@@ -150,6 +165,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Hanbit Bank 620-204-771035, Lee Dohyun.
       spoken: Hanbit Bank, six two zero, two zero four, seven seven one zero three
@@ -162,6 +180,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: They stop taking repairs at five. I'll pay you back on the 25th, I swear.
         I'll hold on.
@@ -172,6 +193,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -209,6 +233,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: The caller gave up at five. The real Minjun was in the library the
       whole time.
   - id: go_along
@@ -224,6 +251,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: "The \u20A9280,000 went to an account in Lee Dohyun's name and was
       gone within minutes. The real Minjun was in the library, his phone on silent."
   actions:
@@ -254,6 +284,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask why he doesn't ask Mom
     playerLine: Why don't you ask Mom?
@@ -266,6 +299,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask who Dohyun is
     playerLine: Who is Dohyun?
@@ -278,6 +314,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Say you'll check the family chat first
     playerLine: I'll check the family chat first.
@@ -290,6 +329,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   beats:
   - at: 16:33
@@ -302,6 +344,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:40
     line:
       speaker: 0
@@ -312,6 +357,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:47
     line:
       speaker: 0
@@ -322,6 +370,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:53
     line:
       speaker: 0
@@ -332,6 +383,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:57
     line:
       speaker: 0
@@ -342,6 +396,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   verdict:
     goAlong: Send the money
     goAlongDetail: 
@@ -355,3 +412,22 @@ MonoBehaviour:
     faked: 0
     faceNote: 
     waveNote: 
+  training:
+    kind: 
+    title: 
+    instead: 
+    rules: 
+    callbacks: []
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

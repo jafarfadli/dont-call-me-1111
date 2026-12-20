@@ -75,6 +75,14 @@ namespace DontCallMe.Flow
 
         void Start()
         {
+            // The room's own quiet: the flat, the street beyond the window.
+            Sfx.Ambience(Sfx.RoomTone, 0.8f);
+            if (SceneFlow.Training)
+            {
+                // The room hosts a Training session instead of a day: same desk, same phone.
+                gameObject.AddComponent<TrainingDirector>().Begin(ui, director, player, music, calmLoop, tenseLoop, seat);
+                return;
+            }
             if (autoStart)
                 Begin();
         }
@@ -143,6 +151,8 @@ namespace DontCallMe.Flow
             PlaytestLog.BeginDay(today, Plan.variant);
             Subscribe();
             clues = new ClueTracker(Plan.variant.clues);
+            // A little glockenspiel figure in the investigation music's key each time a clue is found.
+            clues.Found += _ => Sfx.Play(Sfx.Clue, 0.8f);
             ShowPaperOnDesk(Plan.room.newspaper.print);
             GameClock.DayLabel = today.shortLabel;
             ui.Hud.SetDayLabel(today.shortLabel);

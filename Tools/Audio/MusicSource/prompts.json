@@ -1,0 +1,20 @@
+{
+ "title": {
+  "model_id": "music_v2_5",
+  "music_length_ms": 90000,
+  "force_instrumental": true,
+  "prompt": "Warm lo-fi city pop instrumental for the title screen of a cozy detective video game set in Seoul. 88 BPM, Fender Rhodes electric piano chords, round muted electric bass, brushed drums with a gentle swing, a vibraphone playing a short catchy melodic hook that comes back and develops, soft vinyl crackle. Evening in the city, playful and curious, warm, not sleepy. Steady energy from start to end with no fade out, so it can loop."
+ },
+ "investigate": {
+  "model_id": "music_v2_5",
+  "music_length_ms": 90000,
+  "force_instrumental": true,
+  "prompt": "Suspenseful but playful investigation music for a detective video game in which the player races a deadline while a scam caller waits on the line, instrumental. 104 BPM, minor key, staccato pizzicato strings playing a sneaky, catchy melodic hook, a ticking clock woodblock on every beat, a pulsing muted bass ostinato, tight brushed snare and shaker with forward drive, short stabs of muted Rhodes, a low tremolo string swell now and then. Tense, urgent and focused like a heist, but still fun and light, never horror. Steady energy from start to end, no intro and no ending, so it can loop."
+ },
+ "morning": {
+  "model_id": "music_v2_5",
+  "music_length_ms": 90000,
+  "force_instrumental": true,
+  "prompt": "Bright, cheerful morning music for a cozy detective video game, played while the next morning's newspaper reveals how the case turned out, instrumental. 92 BPM, major key, warm lo-fi city pop: Fender Rhodes electric piano chords, round electric bass, brushed drums with a light swing, a vibraphone and glockenspiel playing a sunny, catchy melodic hook, soft vinyl crackle. Fresh, relieved and hopeful like sunlight through a window in Seoul, upbeat but relaxed. Steady energy from start to end with no fade out, so it can loop."
+ }
+}

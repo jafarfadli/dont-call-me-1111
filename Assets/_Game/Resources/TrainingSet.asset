@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23dc46a9ec7fc494cb1a757ae3d58dec, type: 3}
+  m_Name: TrainingSet
+  m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.TrainingSet
+  slots:
+  - call: {fileID: 11400000, guid: 6188317156003429e9bf1db87e0c957d, type: 2}
+    twin: {fileID: 0}
+  - call: {fileID: 11400000, guid: 37a931f42390c48a8b1629b836c2412a, type: 2}
+    twin: {fileID: 0}
+  - call: {fileID: 11400000, guid: 49458c91960aa4b1ca6a97f5a370964a, type: 2}
+    twin: {fileID: 0}
+  - call: {fileID: 11400000, guid: bd6edf0bba2f049b6876ececd7be47bf, type: 2}
+    twin: {fileID: 0}
+  - call: {fileID: 11400000, guid: 6a4729e55e47b40b7b82c46ba25ccd28, type: 2}
+    twin: {fileID: 0}
+  - call: {fileID: 11400000, guid: d97d48c591cbb4769a938a2ed19ddfd1, type: 2}
+    twin: {fileID: 11400000, guid: f526f4848557a4bea9b9136ad3091194, type: 2}
+  - call: {fileID: 11400000, guid: 39766e641fe884d0eae121aaac64b240, type: 2}
+    twin: {fileID: 11400000, guid: c05a175175bcc41518126ccb07d68ef4, type: 2}
+  - call: {fileID: 11400000, guid: 74f23be38eddb4317b26e1485661d662, type: 2}
+    twin: {fileID: 0}

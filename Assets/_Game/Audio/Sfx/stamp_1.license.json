@@ -1,0 +1,11 @@
+{
+ "text": "Someone stamps a document with an ink rubber stamp, a single firm thump on paper over wood, close-up, no music",
+ "duration_seconds": 0.8,
+ "prompt_influence": 0.6,
+ "source": "ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan",
+ "licence": "ElevenLabs Terms, paid plan: commercial use allowed",
+ "original": "stamp_b.mp3",
+ "trim": null,
+ "file": "stamp_1.wav",
+ "length_ms": 184
+}

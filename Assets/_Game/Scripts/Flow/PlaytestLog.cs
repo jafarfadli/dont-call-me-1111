@@ -236,6 +236,30 @@ namespace DontCallMe.Flow
         static extern void DCM_DownloadText(string fileName, string text);
 #endif
 
+        /// <summary>
+        /// Saves a text file beside the log (Training's CSV for trainers) and hands it over: in a browser it
+        /// downloads; elsewhere it is written to the log's folder, which opens when <paramref name="open"/>.
+        /// </summary>
+        public static void SaveText(string fileName, string text, bool open)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (open)
+                DCM_DownloadText(fileName, text);
+#else
+            try
+            {
+                Directory.CreateDirectory(Folder);
+                File.WriteAllText(Path.Combine(Folder, fileName), text, new UTF8Encoding(true));
+                if (open)
+                    Application.OpenURL(new Uri(Folder).AbsoluteUri);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[PlaytestLog] Could not save " + fileName + ": " + e.Message);
+            }
+#endif
+        }
+
         /// <summary>Hands the log over: opens its folder, or in a browser downloads it.</summary>
         public static void Export()
         {

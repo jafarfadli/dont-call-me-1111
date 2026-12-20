@@ -44,6 +44,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: yuna
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Someone snatched my bag at Hakata station an hour ago. My phone, my wallet,
         my cards, everything.
@@ -53,6 +56,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: stolen
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 1
     decision:
       kind: 0
@@ -82,6 +88,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -108,6 +117,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -136,6 +148,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Somin paid for the flights and her card is maxed out. Can you send 650,000
         won to her account?
@@ -149,6 +164,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Hanbit Bank 620-418-905372, Kim Somin.
       spoken: Hanbit Bank, six two zero, four one eight, nine zero five three seven
@@ -161,6 +179,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: I'll pay you back on Monday, I promise. I'll stay on the line.
       spoken: 
@@ -169,6 +190,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -206,6 +230,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: Five o'clock passed. The hotel gave the room away; Yuna and Somin
       spent the night at an internet cafe.
   - id: go_along
@@ -221,6 +248,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: "The \u20A9650,000 reached Somin, and the room was paid by five.
       Yuna's own message in your chat had explained the strange number."
   actions:
@@ -251,6 +281,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: wave
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Smart. Somin says hi.
       spoken: 
@@ -259,6 +292,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask what you ate on Thursday
     playerLine: What did we eat after class yesterday?
@@ -271,6 +307,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask her to write to you in your chat
     playerLine: Can you write to me in our chat first?
@@ -283,6 +322,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask who Somin is
     playerLine: Somin is your cousin, right?
@@ -295,6 +337,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   beats:
   - at: 16:33
@@ -308,6 +353,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:40
     line:
       speaker: 0
@@ -318,6 +366,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:47
     line:
       speaker: 0
@@ -328,6 +379,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:53
     line:
       speaker: 0
@@ -338,6 +392,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:57
     line:
       speaker: 0
@@ -348,6 +405,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   verdict:
     goAlong: Send the money
     goAlongDetail: 
@@ -362,3 +422,22 @@ MonoBehaviour:
     faceNote: Her lips move with her words. The picture is grainy, but her face holds
       steady.
     waveNote: Her hand covered her face as it passed. Nothing slid or flickered.
+  training:
+    kind: 
+    title: 
+    instead: 
+    rules: 
+    callbacks: []
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

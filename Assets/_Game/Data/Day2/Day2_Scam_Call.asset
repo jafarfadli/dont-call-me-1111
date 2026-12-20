@@ -53,6 +53,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: son
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Sorry to call out of the blue. My father went into hospital this morning.
         It's his knee. Nothing serious, but he'll be there all week.
@@ -62,6 +65,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: hospital
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 1
     decision:
       kind: 0
@@ -91,6 +97,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -117,6 +126,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -144,6 +156,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Dad can't use his banking app from the hospital, so this month the rent
         comes to me.
@@ -153,6 +168,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: "Please send the \u20A9450,000 to my account: Hanbit Bank 620-118-449027."
       spoken: Please send the four hundred and fifty thousand won to my account.
@@ -168,6 +186,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: account
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: I'm paying his hospital bill with the rents, and the billing desk closes
         at five. Could you send it before then? I'll hold.
@@ -177,6 +198,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -214,6 +238,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: The caller gave up at five. You kept your money, but you never decided.
   - id: go_along
     verdict: 0
@@ -228,6 +255,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: "The \u20A9450,000 went to Seo Jiyeon's account and was withdrawn
       within minutes. Mr. Choi was at home all afternoon, and the rent account had
       never changed."
@@ -260,6 +290,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask why the account changed
     playerLine: Why isn't it going to your father's account like always?
@@ -272,6 +305,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask about the number he's calling from
     playerLine: Is this your own number?
@@ -285,6 +321,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask to speak to Mr. Choi
     playerLine: Can I talk to your father?
@@ -297,6 +336,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   beats:
   - at: 16:32
@@ -309,6 +351,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:40
     line:
       speaker: 0
@@ -319,6 +364,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:47
     line:
       speaker: 0
@@ -329,6 +377,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:53
     line:
       speaker: 0
@@ -339,6 +390,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:57
     line:
       speaker: 0
@@ -349,6 +403,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   verdict:
     goAlong: Pay the rent
     goAlongDetail: 
@@ -362,3 +419,22 @@ MonoBehaviour:
     faked: 0
     faceNote: 
     waveNote: 
+  training:
+    kind: 
+    title: 
+    instead: 
+    rules: 
+    callbacks: []
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

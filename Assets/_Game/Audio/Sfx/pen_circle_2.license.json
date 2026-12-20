@@ -1,0 +1,22 @@
+{
+ "role": "pen_circle",
+ "file": "pen_circle_2.wav",
+ "source_openverse_id": "4b430787-71b4-4e8a-9ad9-148e280cec4e",
+ "title": "Write - Carbon pencil",
+ "creator": "Vrymaa",
+ "license": "cc0",
+ "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "foreign_landing_url": "https://freesound.org/people/Vrymaa/sounds/753201",
+ "trim_start_s": 10.089,
+ "trim_end_s": 10.505,
+ "earshot": {
+  "query": "a ballpoint pen scribbling a quick circle on paper",
+  "find_z": 5.46,
+  "describe_summary": "0.42 s short transient (attack 2 ms, decays in 215 ms). Sounds most like: a record scratch (z +3.1), a single mechanical keyboard key press (z +3.0), a printer printing (z +2.6) [clear reading]. Other readings: scissors cutting (foley, z +2.5), digging in soil (nature, z +2.1). AudioSet tagger unsure (Zipper (clothing) 0.06, Scrape 0.05). peak -3.0 dBFS, -15.2 LUFS, brightness 5.1 kHz, bandwidth 16.3 kHz, mono.",
+  "describe_tags": null,
+  "realness_summary": "pen_circle_2.wav: real or pro-produced (p_real 0.99; clip thresholds lo 0.17 / hi 0.77): CLAP head score +3.7 (toward real).",
+  "peak_gain_db_applied": 20.0
+ },
+ "source": "Freesound via Openverse",
+ "length_ms": 404
+}

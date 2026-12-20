@@ -1,0 +1,84 @@
+{
+ "sounds": [
+  {
+   "name": "call_in",
+   "gain": 1.379
+  },
+  {
+   "name": "clue",
+   "gain": 1.32
+  },
+  {
+   "name": "buzz",
+   "gain": 0.426
+  },
+  {
+   "name": "stamp",
+   "gain": 2.314
+  },
+  {
+   "name": "stamp_true",
+   "gain": 1.098
+  },
+  {
+   "name": "stamp_false",
+   "gain": 0.99
+  },
+  {
+   "name": "pen",
+   "gain": 1.547
+  },
+  {
+   "name": "drawer_open",
+   "gain": 1.275
+  },
+  {
+   "name": "drawer_close",
+   "gain": 2.297
+  },
+  {
+   "name": "paper",
+   "gain": 2.695
+  },
+  {
+   "name": "footstep",
+   "gain": 1.031
+  },
+  {
+   "name": "chair",
+   "gain": 2.644
+  },
+  {
+   "name": "mouse_click",
+   "gain": 1.145
+  },
+  {
+   "name": "whoosh",
+   "gain": 1.487
+  },
+  {
+   "name": "tick",
+   "gain": 1.953
+  },
+  {
+   "name": "click",
+   "gain": 1.905
+  },
+  {
+   "name": "key",
+   "gain": 1.721
+  },
+  {
+   "name": "type",
+   "gain": 1.253
+  },
+  {
+   "name": "hover",
+   "gain": 1.415
+  },
+  {
+   "name": "room_tone",
+   "gain": 1.037
+  }
+ ]
+}

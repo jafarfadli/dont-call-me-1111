@@ -1,0 +1,24 @@
+{
+ "text": "Typing slowly on a laptop keyboard, plastic key clicks, close-up foley",
+ "duration_seconds": 2.5,
+ "prompt_influence": 0.7,
+ "source": "ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan",
+ "licence": "ElevenLabs Terms, paid plan: commercial use allowed",
+ "original": "keys2.mp3",
+ "trim": {
+  "start": 0.393,
+  "end": 0.65,
+  "duration": 0.257,
+  "score": 4.92,
+  "z": 4.92,
+  "cosine": 0.564,
+  "verdict": "strong",
+  "kind": "event",
+  "peak_dbfs": -9.2,
+  "head_db": -40.7,
+  "tail_db": -32.0,
+  "cut": ""
+ },
+ "file": "key_1.wav",
+ "length_ms": 244
+}

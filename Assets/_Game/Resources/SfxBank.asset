@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92b3f1c7b380d4012a16ad3015d8455c, type: 3}
+  m_Name: SfxBank
+  m_EditorClassIdentifier: DontCallMe::DontCallMe.Audio.SfxBank
+  entries:
+  - name: paper
+    clips:
+    - {fileID: 8300000, guid: 5be76c58ec40b43819993e94f5f010dc, type: 3}
+    - {fileID: 8300000, guid: e2ba49a28deed43f292d99e3dc23e15a, type: 3}
+    gain: 2.695
+    pitchJitter: 0.06
+  - name: pen
+    clips:
+    - {fileID: 8300000, guid: 3f084b9d476db471cbbca3cefa46d58c, type: 3}
+    - {fileID: 8300000, guid: c71baa3769906456280f58ff8c282e37, type: 3}
+    gain: 1.547
+    pitchJitter: 0.05
+  - name: stamp
+    clips:
+    - {fileID: 8300000, guid: af019b937e1ab4499a34525b0e8e3a0c, type: 3}
+    - {fileID: 8300000, guid: c6d9d8790888847e8bd21331b2eac96e, type: 3}
+    gain: 2.314
+    pitchJitter: 0.04
+  - name: drawer_open
+    clips:
+    - {fileID: 8300000, guid: 713df6985ef364fe49c7087a3fcd7c82, type: 3}
+    - {fileID: 8300000, guid: a688ce33413b3405b9669ba0e12b17af, type: 3}
+    gain: 1.275
+    pitchJitter: 0.03
+  - name: drawer_close
+    clips:
+    - {fileID: 8300000, guid: df022aa130d2243e2b7f94baf0910191, type: 3}
+    - {fileID: 8300000, guid: 9a83e982c141c46da9015e3d15db5455, type: 3}
+    gain: 2.297
+    pitchJitter: 0.03
+  - name: footstep
+    clips:
+    - {fileID: 8300000, guid: 6d2eaedf448994d61b3c1b12d19235e3, type: 3}
+    - {fileID: 8300000, guid: 6e306c9e15c0248729dcf531076fa4e2, type: 3}
+    - {fileID: 8300000, guid: aa560d942e7204e85b8395f5c308a3c9, type: 3}
+    - {fileID: 8300000, guid: 1905ff3af5cab48f08973561a45e3acd, type: 3}
+    - {fileID: 8300000, guid: 29ae93d6dce0b474689e02fad3372ef5, type: 3}
+    - {fileID: 8300000, guid: e322169e933c44b9da12e876b5d6e1a1, type: 3}
+    gain: 1.031
+    pitchJitter: 0.08
+  - name: key
+    clips:
+    - {fileID: 8300000, guid: 90ae8d8a9df4e483894f80790fb07b0e, type: 3}
+    - {fileID: 8300000, guid: 2be869f0b202c454ca64c9bcf6e04b63, type: 3}
+    - {fileID: 8300000, guid: 30688d266c17944a9bb6d543111a7bab, type: 3}
+    - {fileID: 8300000, guid: e3bb83637a1e14217a8b5aa19774c0a3, type: 3}
+    - {fileID: 8300000, guid: fa1f863dac60444ef9dde2fbf6a168bf, type: 3}
+    - {fileID: 8300000, guid: 091b06aef0d7a40f2a4e03d93088f227, type: 3}
+    gain: 1.721
+    pitchJitter: 0.08
+  - name: type
+    clips:
+    - {fileID: 8300000, guid: 90ae8d8a9df4e483894f80790fb07b0e, type: 3}
+    - {fileID: 8300000, guid: 2be869f0b202c454ca64c9bcf6e04b63, type: 3}
+    - {fileID: 8300000, guid: 30688d266c17944a9bb6d543111a7bab, type: 3}
+    - {fileID: 8300000, guid: e3bb83637a1e14217a8b5aa19774c0a3, type: 3}
+    - {fileID: 8300000, guid: fa1f863dac60444ef9dde2fbf6a168bf, type: 3}
+    - {fileID: 8300000, guid: 091b06aef0d7a40f2a4e03d93088f227, type: 3}
+    gain: 1.253
+    pitchJitter: 0.1
+  - name: mouse_click
+    clips:
+    - {fileID: 8300000, guid: 7fe2b00c7c50b42309525e3f92972c36, type: 3}
+    - {fileID: 8300000, guid: 04c39f7b9b11e46a085d5e18c0d62f28, type: 3}
+    gain: 1.145
+    pitchJitter: 0.05
+  - name: buzz
+    clips:
+    - {fileID: 8300000, guid: 2d6dd7b953ad047fdb8e958659ad1433, type: 3}
+    gain: 0.426
+    pitchJitter: 0.02
+  - name: whoosh
+    clips:
+    - {fileID: 8300000, guid: 8da639c26c1344ea0abf5b312a205378, type: 3}
+    - {fileID: 8300000, guid: b24af15cbe9ff4f5d85f6162dbcda1ef, type: 3}
+    gain: 1.487
+    pitchJitter: 0.05
+  - name: chair
+    clips:
+    - {fileID: 8300000, guid: e40813e4ddd8d4c469889d31512c3cd1, type: 3}
+    - {fileID: 8300000, guid: 293e8b16391c24c2ca31f288a07baca2, type: 3}
+    gain: 2.644
+    pitchJitter: 0.04
+  - name: tick
+    clips:
+    - {fileID: 8300000, guid: 016827dee8c46419ea7d99ba5ac364a4, type: 3}
+    - {fileID: 8300000, guid: 389ab914c7f5542ec88df41d5c61408f, type: 3}
+    gain: 1.953
+    pitchJitter: 0.03
+  - name: click
+    clips:
+    - {fileID: 8300000, guid: 8867f845c853844758154cdf8a841123, type: 3}
+    - {fileID: 8300000, guid: e22339d9380774af7a90d4ad2334f19f, type: 3}
+    gain: 1.905
+    pitchJitter: 0.06
+  - name: hover
+    clips:
+    - {fileID: 8300000, guid: 62749b353f0e547b4bf835f004d9e0cd, type: 3}
+    gain: 1.415
+    pitchJitter: 0.06
+  - name: room_tone
+    clips:
+    - {fileID: 8300000, guid: 22508f615f4744daf9f1bdf6e33703dd, type: 3}
+    gain: 1.037
+    pitchJitter: 0
+  - name: clue
+    clips:
+    - {fileID: 8300000, guid: dc6ac0c294098472582ab18def1f7c84, type: 3}
+    gain: 1.32
+    pitchJitter: 0
+  - name: stamp_true
+    clips:
+    - {fileID: 8300000, guid: 33f80dcebae3548cca11b042ec99753d, type: 3}
+    gain: 1.098
+    pitchJitter: 0
+  - name: stamp_false
+    clips:
+    - {fileID: 8300000, guid: aab8ddd9f9b2e42059c68d1438591169, type: 3}
+    gain: 0.99
+    pitchJitter: 0
+  - name: call_in
+    clips:
+    - {fileID: 8300000, guid: 5db89ac99a7e94877ab0b0c82afa8903, type: 3}
+    gain: 1.379
+    pitchJitter: 0

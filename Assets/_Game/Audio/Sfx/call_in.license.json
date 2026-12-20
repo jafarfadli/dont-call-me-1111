@@ -1,0 +1,7 @@
+{
+ "source": "earshot sound bank, mixed by Tools/Audio/stingers.py: pro_impact/short D2, pro_sub_drop/low D1, mallet/glock D6, mallet/glock Eb6",
+ "licence": "made in code by the owner's earshot tool",
+ "what": "a call starts ringing",
+ "file": "call_in.wav",
+ "length_ms": 1439
+}

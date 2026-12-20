@@ -216,8 +216,11 @@ namespace DontCallMe.UI
             }).Every(30);
         }
 
+        /// <summary>Off in Training, where Space flags the line instead of cutting it short.</summary>
+        public bool AllowSkip { get; set; } = true;
+
         /// <summary>Shows or hides the Skip button (a line is being said).</summary>
-        public void SetSkippable(bool on) => skipButton.EnableInClassList("skip-btn--on", on);
+        public void SetSkippable(bool on) => skipButton.EnableInClassList("skip-btn--on", on && AllowSkip);
 
         /// <summary>The line was skipped: all of its text at once, and the voice meter stops.</summary>
         public void FinishLine()

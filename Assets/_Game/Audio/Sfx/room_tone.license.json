@@ -1,0 +1,12 @@
+{
+ "text": "Quiet small apartment room tone in Seoul, distant city traffic heard through a closed window, a faint fridge hum, no voices, no music, no birds, steady",
+ "duration_seconds": 22.0,
+ "prompt_influence": 0.6,
+ "source": "ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan",
+ "licence": "ElevenLabs Terms, paid plan: commercial use allowed",
+ "original": "room.mp3",
+ "loop": "last 1.5 s crossfaded into the start",
+ "lufs": -34,
+ "file": "room_tone.wav",
+ "length_ms": 20500
+}

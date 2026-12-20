@@ -53,6 +53,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: courier
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: 'I''m calling about your parcel from AliStar: the 27-inch monitor, tracking
         number HX-5520-1183-KR.'
@@ -66,6 +69,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 1
     decision:
       kind: 0
@@ -95,6 +101,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: held
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -122,6 +131,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: It's held at Incheon customs because the import duty and VAT haven't
         been paid.
@@ -131,6 +143,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: held
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -162,6 +177,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: 'Please pay it into our customs account: Hanbit Bank 620-557-301144.'
       spoken: Please pay it into our customs account. Hanbit Bank, six two zero,
@@ -174,6 +192,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: account
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: The desk closes at five. After that the parcel goes back to the seller,
         and you pay the return shipping.
@@ -183,6 +204,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: I'll stay on the line while you pay.
       spoken: 
@@ -191,6 +215,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -228,6 +255,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: The caller gave up at five. Your monitor arrived on Friday anyway.
   - id: go_along
     verdict: 0
@@ -243,6 +273,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: "The \u20A956,600 went to \"KR Customs Clearance\", an account opened
       last week. Your monitor, its taxes paid by the seller, arrived on Friday anyway."
   actions:
@@ -274,6 +307,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask why you owe duty
     playerLine: Why do I have to pay duty?
@@ -287,6 +323,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask about the notice Hangang Express sent you
     playerLine: What about the notice you sent me this morning?
@@ -300,6 +339,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask for a number to call back
     playerLine: What number can I call you back on?
@@ -316,6 +358,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   beats:
   - at: 16:39
@@ -328,6 +373,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:46
     line:
       speaker: 0
@@ -338,6 +386,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:52
     line:
       speaker: 0
@@ -348,6 +399,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:57
     line:
       speaker: 0
@@ -358,6 +412,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   verdict:
     goAlong: Pay the duty
     goAlongDetail: 
@@ -371,3 +428,22 @@ MonoBehaviour:
     faked: 0
     faceNote: 
     waveNote: 
+  training:
+    kind: 
+    title: 
+    instead: 
+    rules: 
+    callbacks: []
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

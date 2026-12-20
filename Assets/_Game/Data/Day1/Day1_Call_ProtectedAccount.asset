@@ -52,6 +52,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: bank
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Twenty minutes ago, someone logged into your account from an unregistered
         device in Busan.
@@ -61,6 +64,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: login
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 1
     decision:
       kind: 0
@@ -91,6 +97,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -118,6 +127,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: We're the protection team, not the call centre, so we call from our direct
         line.
@@ -130,6 +142,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -157,6 +172,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: protected
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: 'Please transfer 1,200,000 won to the protected account: Nuri Bank 110-900-551207.'
       spoken: Please transfer one million, two hundred thousand won to the protected
@@ -173,6 +191,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Stay on the line and don't tell anyone. The fraud ring may be watching
         your messages.
@@ -182,6 +203,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: I'll hold while you open your bank app. It has to be done before five.
       spoken: 
@@ -190,6 +214,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -227,6 +254,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Fine. Your account will be frozen. Don't call us when it's empty.
       spoken: 
@@ -235,6 +265,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: The caller gave up at five. You lost nothing, but you never decided
       and nobody reported the number.
   - id: go_along
@@ -250,6 +283,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Don't tell anyone until tomorrow's reset.
       spoken: 
@@ -258,6 +294,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: The 1,200,000 won went to Jeong Miran's account and was withdrawn
       within minutes. Nuri Bank has no "protected accounts".
   actions:
@@ -290,6 +329,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Please, just stay with me.
       spoken: 
@@ -298,6 +340,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask whose account it is
     playerLine: Whose name is on the protected account?
@@ -311,6 +356,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask why he calls from an 070 number
     playerLine: Why are you calling from an 070 number?
@@ -324,6 +372,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   beats:
   - at: 16:34
@@ -336,6 +387,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:40
     line:
       speaker: 0
@@ -347,6 +401,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:47
     line:
       speaker: 0
@@ -358,6 +415,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:53
     line:
       speaker: 0
@@ -368,6 +428,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:57
     line:
       speaker: 0
@@ -378,6 +441,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   verdict:
     goAlong: Send the money
     goAlongDetail: 
@@ -391,3 +457,22 @@ MonoBehaviour:
     faked: 0
     faceNote: 
     waveNote: 
+  training:
+    kind: 
+    title: 
+    instead: 
+    rules: 
+    callbacks: []
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

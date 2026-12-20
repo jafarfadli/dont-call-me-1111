@@ -1,0 +1,22 @@
+{
+ "role": "paper",
+ "file": "paper_2.wav",
+ "source_openverse_id": "ebb7fa8b-b886-42ca-abe9-d2172bfce500",
+ "title": "Paper Rustling 02.wav",
+ "creator": "swidmark",
+ "license": "cc0",
+ "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "foreign_landing_url": "https://freesound.org/people/swidmark/sounds/171325",
+ "trim_start_s": 25.673,
+ "trim_end_s": 26.25,
+ "earshot": {
+  "query": "a single sheet of paper crinkling briefly, a crisp rustle",
+  "find_z": 5.22,
+  "describe_summary": "0.58 s busy, 10.4 onsets/s (attack 260 ms, decays in 57 ms). Sounds most like: a page turning (z +3.3), a single mechanical keyboard key press (z +2.9), paper rustling (z +2.8) [clear reading]. Other readings: a punchy impact hit (impacts, z +2.5), a quick swipe (transitions, z +2.3). AudioSet tagger unsure (Speech 0.04). peak -3.1 dBFS, -23.3 LUFS, brightness 8.7 kHz, bandwidth 20.5 kHz, mono.",
+  "describe_tags": null,
+  "realness_summary": "paper_1.wav: real or pro-produced (p_real 0.98; clip thresholds lo 0.17 / hi 0.77): CLAP head score +3.4 (toward real).",
+  "peak_gain_db_applied": 17.4
+ },
+ "source": "Freesound via Openverse",
+ "length_ms": 577
+}

@@ -1,0 +1,10 @@
+{
+ "text": "A smartphone lying on a wooden desk vibrating once, a short rattling buzz, close-up, no ringtone, no music",
+ "duration_seconds": 1.2,
+ "prompt_influence": 0.6,
+ "source": "ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan",
+ "licence": "ElevenLabs Terms, paid plan: commercial use allowed",
+ "original": "vibrate.mp3",
+ "file": "phone_vibrate.wav",
+ "length_ms": 1013
+}

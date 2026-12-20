@@ -1,0 +1,10 @@
+{
+ "text": "A wooden desk chair creaking as a person sits down on it, close-up foley, quiet room",
+ "duration_seconds": 1.2,
+ "prompt_influence": 0.7,
+ "source": "ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan",
+ "licence": "ElevenLabs Terms, paid plan: commercial use allowed",
+ "original": "chair_a.mp3",
+ "file": "chair_1.wav",
+ "length_ms": 633
+}

@@ -24,7 +24,7 @@ namespace DontCallMe.Editor.UI
         const long SaleReturn = 540000;
 
         static string SaleAccountSpoken => L("six two zero, four eight one, two zero seven three five six", "육이공, 사팔일, 이공칠삼오육");
-        static string VoiceBuyer => L("Tessa", "Flo (Korean (South Korea))");
+        static string VoiceBuyer => L("Tessa", "Bae Sujin (ko)");
         static string Buyer => L("BAE SUJIN", "배수진");
         static string SaleMemo => L("Monitor (Neighbour Market)", "모니터 (이웃마켓)");
 

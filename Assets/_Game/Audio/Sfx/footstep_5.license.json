@@ -1,0 +1,24 @@
+{
+ "text": "Slow footsteps of a person in socks walking on a wooden apartment floor, separate soft steps, close-up foley, quiet room",
+ "duration_seconds": 4.0,
+ "prompt_influence": 0.7,
+ "source": "ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan",
+ "licence": "ElevenLabs Terms, paid plan: commercial use allowed",
+ "original": "steps.mp3",
+ "trim": {
+  "start": 2.766,
+  "end": 2.985,
+  "duration": 0.219,
+  "score": 4.65,
+  "z": 4.65,
+  "cosine": 0.502,
+  "verdict": "strong",
+  "kind": "event",
+  "peak_dbfs": -39.6,
+  "head_db": -31.8,
+  "tail_db": -34.5,
+  "cut": ""
+ },
+ "file": "footstep_5.wav",
+ "length_ms": 219
+}

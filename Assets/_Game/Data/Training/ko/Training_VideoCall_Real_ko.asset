@@ -1,0 +1,266 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
+  m_Name: Training_VideoCall_Real_ko
+  m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
+  title: "\uC77C\uBCF8\uC5D0\uC11C \uAC78\uB824 \uC628 \uCE5C\uAD6C\uC758 \uC601\uC0C1\uD1B5\uD654"
+  isScam: 0
+  revealAtEnd: 0
+  caller:
+    displayName: "\uC720\uB098"
+    number: 010-4870-2263
+    inContacts: 0
+    portrait: pt_unknown
+    voice: Flo (Korean (South Korea))
+  claims: []
+  nodes:
+  - id: talk
+    lines:
+    - speaker: 0
+      text: "\uC9C0\uC6B0\uC57C! \uB098 \uC720\uB098\uC57C. \uB0B4 \uD3F0 \uB3C4\uB451\uB9DE\uC544\uC11C
+        \uC18C\uBBFC\uC774 \uD3F0\uC73C\uB85C \uAC70\uB294 \uAC70\uC57C."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: "\uB204\uAC00 \uAC00\uBC29\uC744 \uB0A0\uCE58\uAE30\uD588\uC5B4. \uD3F0,
+        \uC9C0\uAC11, \uCE74\uB4DC \uB2E4."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: "\uC18C\uBBFC\uC774\uB3C4 \uC606\uC5D0 \uC788\uC5B4. \uC18C\uBBFC\uC544,
+        \uC778\uC0AC\uD574!"
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: "\uBD10, \uB098 \uAD1C\uCC2E\uC544, \uC880 \uB180\uB790\uC744 \uBFD0\uC774\uC57C."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: wave
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: "\uC18C\uBBFC\uC774 \uACC4\uC88C\uB85C 65\uB9CC \uC6D0\uB9CC \uBCF4\uB0B4
+        \uC904\uB798? \uC6D4\uC694\uC77C\uC5D0 \uAC1A\uC744\uAC8C."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    hasDecision: 1
+    decision:
+      kind: 2
+      prompt: "65\uB9CC \uC6D0\uC744 \uBCF4\uB0BC\uAE4C\uC694?"
+      patienceSeconds: 5
+      a:
+        label: "\uBCF4\uB0B4\uAE30"
+        playerLine: "\uC54C\uC558\uC5B4, \uC9C0\uAE08 \uBCF4\uB0BC\uAC8C."
+        next: went_along
+      b:
+        label: "\uBA3C\uC800 \uB2E4\uC2DC \uAC78\uAE30"
+        playerLine: "\uB0B4\uAC00 \uBA3C\uC800 \uB2E4\uC2DC \uAC78\uC5B4 \uBCFC\uAC8C."
+        next: refused
+      pressure: []
+    next: 
+    holds: 0
+  endings:
+  - id: went_along
+    verdict: 0
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: "\uC5ED\uC2DC \uB108\uBC16\uC5D0 \uC5C6\uC5B4. \uC6D4\uC694\uC77C\uC5D0
+        \uAC1A\uC744\uAC8C!"
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: refused
+    verdict: 2
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: "\uC544... \uC54C\uC558\uC5B4. \uC5B4\uB5BB\uAC8C\uB4E0 \uD574 \uBCFC\uAC8C."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: hung_up
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines: []
+    consequence: 
+  - id: too_slow
+    verdict: 1
+    timedOut: 1
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: "\uC9C0\uC6B0\uC57C? \uB4E3\uACE0 \uC788\uC5B4?"
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  actions: []
+  hangUpEndingId: hung_up
+  timeoutEndingId: too_slow
+  caseInfo:
+    caseTitle: 
+    claimedIdentity: 
+    ask: 
+    deadline: 17:00
+    deadlineReason: 
+    objective: 
+  questions: []
+  beats: []
+  verdict:
+    goAlong: Send the money
+    goAlongDetail: 
+    goAlongEndingId: 
+    refuse: Hang up
+    refuseDetail: Say no and end the call
+    goAlongLine: Okay. I'm sending it now.
+    refuseLine: I'm not sending anything. Goodbye.
+  video:
+    face: vc_yuna
+    faked: 0
+    faceNote: 
+    waveNote: 
+  training:
+    kind: "\uAC00\uC871\xB7\uC9C0\uC778 \uC0AC\uCE6D"
+    title: "\uC77C\uBCF8\uC5D0\uC11C \uAC78\uB824 \uC628 \uCE5C\uAD6C\uC758 \uC601\uC0C1\uD1B5\uD654"
+    instead: "\uC9C4\uC9DC\uC600\uC2B5\uB2C8\uB2E4. \uC190\uC744 \uD754\uB4E4 \uB54C
+      \uC190\uC774 \uC5BC\uAD74\uC744 \uAC00\uB838\uACE0, \uC0AC\uCD0C\uC758 \uD3F0\uC73C\uB85C
+      \uAC78\uC5C8\uACE0, \uB3C8\uB3C4 \uC0AC\uCD0C \uACC4\uC88C\uB85C \uAC00\uB294
+      \uAC83\uC774\uC5C8\uC2B5\uB2C8\uB2E4. \uB3C4\uC640\uC8FC\uB294 \uAC8C \uB9DE\uC558\uC2B5\uB2C8\uB2E4."
+    rules: 03000000
+    callbacks:
+    - label: "\uAC78\uB824 \uC628 \uBC88\uD638: \uC18C\uBBFC\uC774 \uD3F0"
+      number: 010-4870-2263
+      official: 1
+      noAnswer: 0
+      answeredBy:
+        displayName: "\uC720\uB098"
+        number: 010-4870-2263
+        inContacts: 0
+        portrait: pt_yuna
+        voice: Flo (Korean (South Korea))
+      lines:
+      - speaker: 0
+        text: "\uC9C0\uC6B0\uC57C, \uC9C4\uC9DC \uB098\uC57C. \uC18C\uBBFC\uC774
+          \uBC14\uB85C \uC606\uC5D0 \uC788\uC5B4."
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+      - speaker: 0
+        text: "\uD638\uD154\uC5D0 \uC624\uB298 \uBC24\uAE4C\uC9C0 \uBCF4\uC99D\uAE08\uC744
+          \uB0B4\uC57C \uD574. \uBD80\uD0C1\uD574."
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    - label: "\uC5F0\uB77D\uCC98\uC5D0 \uC800\uC7A5\uB41C \uC720\uB098"
+      number: 010-7780-1123
+      official: 0
+      noAnswer: 1
+      answeredBy:
+        displayName: "\uC720\uB098"
+        number: 010-7780-1123
+        inContacts: 0
+        portrait: pt_yuna
+        voice: 'Training: network message (ko)'
+      lines:
+      - speaker: 0
+        text: "\uC804\uD654\uAE30\uAC00 \uAEBC\uC838 \uC788\uC5B4 \uC5F0\uACB0\uD560
+          \uC218 \uC5C6\uC2B5\uB2C8\uB2E4."
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

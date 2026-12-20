@@ -53,6 +53,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: company
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Your September gas bill, 18,420 won, has not been paid. The gas to your
         unit will be shut off at five o'clock today.
@@ -64,6 +67,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: unpaid
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 1
     decision:
       kind: 0
@@ -93,6 +99,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -119,6 +128,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -154,6 +166,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: pay
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: As soon as it arrives, I'll cancel the shut-off. I'll stay on the line
         while you send it.
@@ -163,6 +178,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -200,6 +218,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Fine. Don't blame us when the gas goes off.
       spoken: 
@@ -208,6 +229,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: She gave up at five. The gas stayed on, but you never gave her an
       answer.
   - id: go_along
@@ -223,6 +247,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Enjoy the rest of your holiday.
       spoken: 
@@ -231,6 +258,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: The 18,420 won went to Han Sungmin's account. Your real bill had
       been paid a week ago.
   actions:
@@ -263,6 +293,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask why she isn't calling from the customer centre
     playerLine: Why aren't you calling from the customer centre?
@@ -275,6 +308,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Say you'll check your bill first
     playerLine: Let me check my bill first.
@@ -288,6 +324,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   beats:
   - at: 14:35
@@ -300,6 +339,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 15:10
     line:
       speaker: 0
@@ -310,6 +352,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:00
     line:
       speaker: 0
@@ -320,6 +365,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:40
     line:
       speaker: 0
@@ -330,6 +378,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:55
     line:
       speaker: 0
@@ -340,6 +391,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   verdict:
     goAlong: Pay the bill
     goAlongDetail: 
@@ -353,3 +407,22 @@ MonoBehaviour:
     faked: 0
     faceNote: 
     waveNote: 
+  training:
+    kind: 
+    title: 
+    instead: 
+    rules: 
+    callbacks: []
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

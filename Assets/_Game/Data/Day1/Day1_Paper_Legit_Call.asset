@@ -46,6 +46,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: manager
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: Your father took out the paper for you in March and paid up to September.
         From October, the fee hasn't been paid.
@@ -55,6 +58,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 1
     decision:
       kind: 0
@@ -84,6 +90,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -111,6 +120,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -138,6 +150,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: October to December comes to 54,000 won. Please send it to Nuri Bank
         110-457-803312. The account is in my name, Oh Sangchul.
@@ -155,6 +170,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: account
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: I close the branch's books at five. Whoever hasn't paid by then comes
         off tomorrow's delivery list.
@@ -164,6 +182,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     - speaker: 0
       text: I'll stay on the line while you send it.
       spoken: 
@@ -172,6 +193,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     hasDecision: 0
     decision:
       kind: 0
@@ -209,6 +233,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: Five o'clock passed. Mr. Oh closed his books without your fee.
   - id: go_along
     verdict: 0
@@ -223,6 +250,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     consequence: The fee reached the branch manager, as the paper's own notice said
       it should. The Seoul Daily keeps coming until December.
   actions:
@@ -255,6 +285,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask why nobody comes to the door any more
     playerLine: Why don't you collect at the door any more?
@@ -268,6 +301,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Ask for the branch office's number
     playerLine: What's the number of the branch office?
@@ -284,6 +320,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   - label: Say you'll ask your father first
     playerLine: Let me ask my dad first.
@@ -297,6 +336,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
     endingId: 
   beats:
   - at: 16:33
@@ -309,6 +351,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:41
     line:
       speaker: 0
@@ -319,6 +364,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:48
     line:
       speaker: 0
@@ -330,6 +378,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:54
     line:
       speaker: 0
@@ -340,6 +391,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   - at: 16:57
     line:
       speaker: 0
@@ -350,6 +404,9 @@ MonoBehaviour:
       pauseAfter: 0.4
       claim: 
       act: 
+      voice: 
+      redFlag: 
+      rule: 0
   verdict:
     goAlong: Pay the fee
     goAlongDetail: 
@@ -363,3 +420,22 @@ MonoBehaviour:
     faked: 0
     faceNote: 
     waveNote: 
+  training:
+    kind: 
+    title: 
+    instead: 
+    rules: 
+    callbacks: []
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

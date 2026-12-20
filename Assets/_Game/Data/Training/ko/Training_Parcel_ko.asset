@@ -1,0 +1,261 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
+  m_Name: Training_Parcel_ko
+  m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
+  title: "\uD130\uBBF8\uB110\uC5D0 \uBB36\uC778 \uD0DD\uBC30"
+  isScam: 1
+  revealAtEnd: 0
+  caller:
+    displayName: 
+    number: 1588-5502
+    inContacts: 0
+    portrait: pt_courier
+    voice: 'Training: parcel courier (ko)'
+  claims: []
+  nodes:
+  - id: talk
+    lines:
+    - speaker: 0
+      text: "\uC548\uB155\uD558\uC138\uC694, \uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4\uC785\uB2C8\uB2E4.
+        \uACE0\uAC1D\uB2D8 \uC55E\uC73C\uB85C \uD0DD\uBC30\uAC00 \uC788\uB294\uB370
+        \uC8FC\uC18C\uAC00 \uBD88\uC644\uC804\uD574\uC11C\uC694."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: "\uC9C0\uAE08 \uC800\uD76C \uD130\uBBF8\uB110\uC5D0 \uBCF4\uAD00 \uC911\uC778\uB370,
+        \uC624\uB298 \uC548\uC5D0 \uC218\uC815 \uC548 \uD558\uC2DC\uBA74 \uBC18\uC1A1\uB429\uB2C8\uB2E4."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: "\uC11C\uB450\uB974\uAC8C \uB9CC\uB4DC\uB294 \uB9C8\uAC10\uC785\uB2C8\uB2E4."
+      rule: 0
+    - speaker: 0
+      text: "\uC9C0\uAE08 \uBB38\uC790\uB85C \uB9C1\uD06C \uBCF4\uB0B4 \uB4DC\uB9B4\uAC8C\uC694.
+        \uB9C1\uD06C \uC5F4\uC5B4\uC11C \uC8FC\uC18C\uB791 \uC7AC\uBC30\uC1A1\uBE44
+        \uACB0\uC81C\uD560 \uCE74\uB4DC \uBC88\uD638\uB97C \uC785\uB825\uD574 \uC8FC\uC138\uC694."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: "\uCE74\uB4DC \uBC88\uD638\uB97C \uC694\uAD6C\uD558\uB294 \uBB38\uC790
+        \uC18D \uB9C1\uD06C\uC785\uB2C8\uB2E4."
+      rule: 7
+    - speaker: 0
+      text: "3\uCC9C \uC6D0\uBC16\uC5D0 \uC548 \uD574\uC694. \uD2B8\uB7ED\uC774 4\uC2DC\uC5D0
+        \uCD9C\uBC1C\uD558\uB2C8\uAE4C \uC9C0\uAE08 \uD574 \uC8FC\uC138\uC694."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: "\uC801\uC740 \uAE08\uC561\uC774\uB77C \uCE74\uB4DC \uBC88\uD638\uB97C
+        \uC918\uB3C4 \uB420 \uAC83\uCC98\uB7FC \uB290\uB07C\uAC8C \uD569\uB2C8\uB2E4."
+      rule: 7
+    hasDecision: 1
+    decision:
+      kind: 2
+      prompt: "\uB9C1\uD06C\uB97C \uC5F4\uACE0 3\uCC9C \uC6D0\uC744 \uACB0\uC81C\uD560\uAE4C\uC694?"
+      patienceSeconds: 6
+      a:
+        label: "\uC5F4\uAE30"
+        playerLine: "\uB124, \uC9C0\uAE08 \uC5F4\uC5B4 \uBCFC\uAC8C\uC694."
+        next: went_along
+      b:
+        label: "\uAC70\uC808\uD558\uAE30"
+        playerLine: "\uD0DD\uBC30\uC0AC \uC571\uC5D0\uC11C \uC9C1\uC811 \uD655\uC778\uD560\uAC8C\uC694."
+        next: refused
+      pressure: []
+    next: 
+    holds: 0
+  endings:
+  - id: went_along
+    verdict: 0
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4. \uC774\uC81C \uC740\uD589\uC5D0\uC11C
+        \uBC29\uAE08 \uC628 \uC778\uC99D\uBC88\uD638\uB97C \uC785\uB825\uD574 \uC8FC\uC138\uC694."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: refused
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: "\uADF8\uB7FC \uBC18\uC1A1\uB429\uB2C8\uB2E4. \uC54C\uC544\uC11C \uD558\uC138\uC694."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: hung_up
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines: []
+    consequence: 
+  - id: too_slow
+    verdict: 1
+    timedOut: 1
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: "\uC5EC\uBCF4\uC138\uC694? \uB9C1\uD06C\uB294 5\uBD84 \uB4A4\uC5D0 \uB9CC\uB8CC\uB3FC\uC694."
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  actions: []
+  hangUpEndingId: hung_up
+  timeoutEndingId: too_slow
+  caseInfo:
+    caseTitle: 
+    claimedIdentity: 
+    ask: 
+    deadline: 17:00
+    deadlineReason: 
+    objective: 
+  questions: []
+  beats: []
+  verdict:
+    goAlong: Send the money
+    goAlongDetail: 
+    goAlongEndingId: 
+    refuse: Hang up
+    refuseDetail: Say no and end the call
+    goAlongLine: Okay. I'm sending it now.
+    refuseLine: I'm not sending anything. Goodbye.
+  video:
+    face: 
+    faked: 0
+    faceNote: 
+    waveNote: 
+  training:
+    kind: "\uBC30\uC1A1 \uC0AC\uAE30"
+    title: "\uD130\uBBF8\uB110\uC5D0 \uBB36\uC778 \uD0DD\uBC30"
+    instead: "\uC804\uD654\uB098 \uBB38\uC790\uB85C \uBC1B\uC740 \uB9C1\uD06C\uB294
+      \uC5F4\uC9C0 \uB9C8\uC138\uC694. \uAC78\uB824 \uC628 1588-5502\uB294 \uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4\uC758
+      \uC9C4\uC9DC \uBC88\uD638 1588-5520\uACFC \uD55C \uC790\uB9AC\uAC00 \uB2E4\uB985\uB2C8\uB2E4.
+      \uD0DD\uBC30\uC0AC \uC571\uC5D0\uC11C \uC9C1\uC811 \uC870\uD68C\uD558\uC138\uC694."
+    rules: 07000000
+    callbacks:
+    - label: "\uAC78\uB824 \uC628 \uBC88\uD638"
+      number: 1588-5502
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 1588-5502
+        inContacts: 0
+        portrait: pt_courier
+        voice: 'Training: parcel courier (ko)'
+      lines:
+      - speaker: 0
+        text: "\uB9C1\uD06C \uC5EC\uC168\uC5B4\uC694? \uACE7 \uB9CC\uB8CC\uB3FC\uC694."
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    - label: "\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4 \uD648\uD398\uC774\uC9C0
+        \uBC88\uD638"
+      number: 1588-5520
+      official: 1
+      noAnswer: 0
+      answeredBy:
+        displayName: "\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4"
+        number: 1588-5520
+        inContacts: 0
+        portrait: pt_courier
+        voice: 'Training: courier office (ko)'
+      lines:
+      - speaker: 0
+        text: "\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4 \uACE0\uAC1D\uC13C\uD130\uC785\uB2C8\uB2E4.
+          \uACE0\uAC1D\uB2D8 \uC55E\uC73C\uB85C \uBCF4\uB958\uB41C \uD0DD\uBC30\uB294
+          \uC5C6\uC2B5\uB2C8\uB2E4."
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+      - speaker: 0
+        text: "\uC800\uD76C\uB294 \uBB38\uC790\uB85C \uCE74\uB4DC \uBC88\uD638\uB97C
+          \uC694\uAD6C\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4. \uADF8 \uB9C1\uD06C\uB294
+          \uC9C0\uC6CC \uC8FC\uC138\uC694."
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

@@ -144,7 +144,11 @@ namespace DontCallMe.Gameplay
             {
                 Vector2 pointer = Mouse.current.position.ReadValue();
                 var ray = view.ScreenPointToRay(pointer);
+                var was = hovered;
                 hovered = Nearest(ray, out float distance);
+                // A soft tick when the pointer comes onto something that can be used.
+                if (hovered != null && hovered != was)
+                    Sfx.Play(Sfx.Hover, 0.6f);
                 // The same test as a click's (the nearest point of the object, not where the ray hit it).
                 hoveredFar = hovered != null && distance > reach && !InReach(hovered);
                 if (hovered == null)

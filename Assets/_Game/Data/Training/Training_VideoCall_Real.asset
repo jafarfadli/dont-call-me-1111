@@ -1,0 +1,258 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
+  m_Name: Training_VideoCall_Real
+  m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
+  title: A friend's video call from Japan
+  isScam: 0
+  revealAtEnd: 0
+  caller:
+    displayName: Yuna
+    number: 010-4870-2263
+    inContacts: 0
+    portrait: pt_unknown
+    voice: Flo (English (US))
+  claims: []
+  nodes:
+  - id: talk
+    lines:
+    - speaker: 0
+      text: Jiwoo! It's me, Yuna. I'm on Somin's phone, mine got stolen.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: Someone snatched my bag. Phone, wallet, cards, everything.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: Somin is here with me. Say hi, Somin!
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: Look, I'm okay, just shaken.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: wave
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: Can you send six hundred fifty thousand won to Somin's account? I'll
+        pay you back on Monday.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    hasDecision: 1
+    decision:
+      kind: 2
+      prompt: "Send \u20A9650,000?"
+      patienceSeconds: 5
+      a:
+        label: Send it
+        playerLine: Okay, I'm sending it now.
+        next: went_along
+      b:
+        label: Call back first
+        playerLine: Let me call you back first.
+        next: refused
+      pressure: []
+    next: 
+    holds: 0
+  endings:
+  - id: went_along
+    verdict: 0
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: You're the best. I'll pay you back on Monday!
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: refused
+    verdict: 2
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Oh... okay. I'll figure something out.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: hung_up
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines: []
+    consequence: 
+  - id: too_slow
+    verdict: 1
+    timedOut: 1
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Jiwoo? Are you still there?
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  actions: []
+  hangUpEndingId: hung_up
+  timeoutEndingId: too_slow
+  caseInfo:
+    caseTitle: 
+    claimedIdentity: 
+    ask: 
+    deadline: 17:00
+    deadlineReason: 
+    objective: 
+  questions: []
+  beats: []
+  verdict:
+    goAlong: Send the money
+    goAlongDetail: 
+    goAlongEndingId: 
+    refuse: Hang up
+    refuseDetail: Say no and end the call
+    goAlongLine: Okay. I'm sending it now.
+    refuseLine: I'm not sending anything. Goodbye.
+  video:
+    face: vc_yuna
+    faked: 0
+    faceNote: 
+    waveNote: 
+  training:
+    kind: Family or friend impersonation
+    title: A friend's video call from Japan
+    instead: 'It was real: her hand covered her face when she waved, she called from
+      her cousin''s phone, and the money was for her cousin''s account. Helping was
+      right.'
+    rules: 03000000
+    callbacks:
+    - label: 'The number that called you: Somin''s phone'
+      number: 010-4870-2263
+      official: 1
+      noAnswer: 0
+      answeredBy:
+        displayName: Yuna
+        number: 010-4870-2263
+        inContacts: 0
+        portrait: pt_yuna
+        voice: Flo (English (US))
+      lines:
+      - speaker: 0
+        text: Jiwoo, it's really me. Somin's right here.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+      - speaker: 0
+        text: The hotel needs the deposit tonight. Please.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    - label: Yuna, saved in your contacts
+      number: 010-7780-1123
+      official: 0
+      noAnswer: 1
+      answeredBy:
+        displayName: Yuna
+        number: 010-7780-1123
+        inContacts: 0
+        portrait: pt_yuna
+        voice: 'Training: network message'
+      lines:
+      - speaker: 0
+        text: The phone you are calling is switched off.
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

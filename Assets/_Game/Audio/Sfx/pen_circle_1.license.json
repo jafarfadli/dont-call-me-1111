@@ -1,0 +1,22 @@
+{
+ "role": "pen_circle",
+ "file": "pen_circle_1.wav",
+ "source_openverse_id": "9cd7bf6f-2005-4a9d-8313-0d0ac3b3f52a",
+ "title": "Pencil Scratch 2",
+ "creator": "OwlStorm",
+ "license": "cc0",
+ "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "foreign_landing_url": "https://freesound.org/people/OwlStorm/sounds/320154",
+ "trim_start_s": 2.38,
+ "trim_end_s": 2.98,
+ "earshot": {
+  "query": "a ballpoint pen scribbling a quick circle on paper",
+  "find_z": 5.98,
+  "describe_summary": "0.60 s busy, 6.7 onsets/s (attack 1 ms, decays in 439 ms). Sounds most like: a single mechanical keyboard key press (z +3.5), a kalimba note (z +3.0), a record scratch (z +2.8) [clear reading]. Other readings: a soft UI button tap (ui, z +2.1), scissors cutting (foley, z +2.0). AudioSet tagger unsure (Zipper (clothing) 0.13, Scrape 0.05). peak -6.8 dBFS, -31.4 LUFS, brightness 3.2 kHz, bandwidth 20.5 kHz, mono.",
+  "describe_tags": null,
+  "realness_summary": "pen_circle_1.wav: real or pro-produced (p_real 0.91; clip thresholds lo 0.17 / hi 0.77): CLAP head score +2.1 (toward real).",
+  "peak_gain_db_applied": 11.0
+ },
+ "source": "Freesound via Openverse",
+ "length_ms": 549
+}

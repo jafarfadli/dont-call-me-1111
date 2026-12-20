@@ -1,0 +1,257 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
+  m_Name: Training_Brother
+  m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
+  title: Your brother on a new number
+  isScam: 1
+  revealAtEnd: 0
+  caller:
+    displayName: 
+    number: 010-7741-3392
+    inContacts: 0
+    portrait: pt_unknown
+    voice: Eddy (English (US))
+  claims: []
+  nodes:
+  - id: talk
+    lines:
+    - speaker: 0
+      text: Noona, it's me, Minjun. I dropped my phone in the river, I'm on a friend's.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: A new number, with a story for why his own can't be called.
+      rule: 3
+    - speaker: 0
+      text: Don't call my old number, it's dead. Just talk to me here.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: He stops you from checking on the number you know.
+      rule: 3
+    - speaker: 0
+      text: I'm at the repair shop. They want three hundred thousand won before they
+        start.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    - speaker: 0
+      text: Can you send it to the owner's account? It's under Park Sungho.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: Money for family, but into a stranger's account.
+      rule: 3
+    - speaker: 0
+      text: Please hurry, they close in ten minutes.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: A deadline, so there's no time to check.
+      rule: 3
+    hasDecision: 1
+    decision:
+      kind: 2
+      prompt: "Send \u20A9300,000 to Park Sungho?"
+      patienceSeconds: 6
+      a:
+        label: Send it
+        playerLine: Okay, sending it now.
+        next: went_along
+      b:
+        label: Refuse
+        playerLine: No. I'll call you on your own number.
+        next: refused
+      pressure: []
+    next: 
+    holds: 0
+  endings:
+  - id: went_along
+    verdict: 0
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Thanks, Noona. You're the best.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: refused
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Ugh, forget it.
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  - id: hung_up
+    verdict: 1
+    timedOut: 0
+    moneyDelta: 0
+    lines: []
+    consequence: 
+  - id: too_slow
+    verdict: 1
+    timedOut: 1
+    moneyDelta: 0
+    lines:
+    - speaker: 0
+      text: Noona? Are you there? Send it, please!
+      spoken: 
+      facts: []
+      deliver: []
+      pauseAfter: 0.4
+      claim: 
+      act: 
+      voice: 
+      redFlag: 
+      rule: 0
+    consequence: 
+  actions: []
+  hangUpEndingId: hung_up
+  timeoutEndingId: too_slow
+  caseInfo:
+    caseTitle: 
+    claimedIdentity: 
+    ask: 
+    deadline: 17:00
+    deadlineReason: 
+    objective: 
+  questions: []
+  beats: []
+  verdict:
+    goAlong: Send the money
+    goAlongDetail: 
+    goAlongEndingId: 
+    refuse: Hang up
+    refuseDetail: Say no and end the call
+    goAlongLine: Okay. I'm sending it now.
+    refuseLine: I'm not sending anything. Goodbye.
+  video:
+    face: 
+    faked: 0
+    faceNote: 
+    waveNote: 
+  training:
+    kind: Family or friend impersonation
+    title: Your brother, on a number you don't know
+    instead: Hang up and call your brother's own number, or ask Mom. Family can wait
+      the two minutes it takes to check.
+    rules: 03000000
+    callbacks:
+    - label: The number he is calling from
+      number: 010-7741-3392
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 010-7741-3392
+        inContacts: 0
+        portrait: pt_unknown
+        voice: Eddy (English (US))
+      lines:
+      - speaker: 0
+        text: Why did you hang up? Just send it, please, they're closing!
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    - label: Minjun, saved in your contacts
+      number: 010-3321-5580
+      official: 1
+      noAnswer: 0
+      answeredBy:
+        displayName: Minjun
+        number: 010-3321-5580
+        inContacts: 0
+        portrait: pt_minjun
+        voice: Eddy (English (US))
+      lines:
+      - speaker: 0
+        text: Noona? I'm in class. My phone's fine, why?
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+      - speaker: 0
+        text: Someone called pretending to be me? Don't send anything!
+        spoken: 
+        facts: []
+        deliver: []
+        pauseAfter: 0.4
+        claim: 
+        act: 
+        voice: 
+        redFlag: 
+        rule: 0
+    installsApp: 0
+    intercept:
+      label: 
+      number: 
+      official: 0
+      noAnswer: 0
+      answeredBy:
+        displayName: 
+        number: 
+        inContacts: 0
+        portrait: pt_unknown
+        voice: 
+      lines: []

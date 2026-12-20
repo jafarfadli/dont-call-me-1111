@@ -45,6 +45,9 @@ namespace DontCallMe.UI
 
         public virtual void OnOpen() { }
 
+        /// <summary>Called when the panel starts to close.</summary>
+        public virtual void OnClose() { }
+
         /// <summary>Handle Esc inside the panel (e.g. close a zoomed item). False lets the panel close.</summary>
         public virtual bool Back() => false;
 
@@ -155,6 +158,10 @@ namespace DontCallMe.UI
         readonly List<Button> tabButtons = new List<Button>();
 
         public DrawerPanel(UIManager ui) : base(ui) { }
+
+        public override void OnOpen() => Sfx.Play(Sfx.DrawerOpen, 0.8f);
+
+        public override void OnClose() => Sfx.Play(Sfx.DrawerClose, 0.7f);
 
         protected override VisualElement Build()
         {
@@ -356,6 +363,8 @@ namespace DontCallMe.UI
             {
                 if (e.keyCode == KeyCode.Return || e.keyCode == KeyCode.KeypadEnter)
                     Check(field.value);
+                else if (e.character != 0 || e.keyCode == KeyCode.Backspace)
+                    Sfx.Play(Sfx.Key, 0.55f);
             }, TrickleDown.TrickleDown);
             form.Add(row);
             suggestions = UIKit.Div("chip-row", "check__suggestions");
@@ -370,7 +379,7 @@ namespace DontCallMe.UI
             return laptop;
         }
 
-        public override void OnOpen() => Sfx.Play(Sfx.Click);
+        public override void OnOpen() => Sfx.Play(Sfx.MouseClick);
 
         void SetMode(bool account, bool clear = true)
         {
@@ -410,7 +419,7 @@ namespace DontCallMe.UI
             result.Clear();
             if (FactText.Digits(query).Length < 3)
                 return;
-            Sfx.Play(Sfx.Click);
+            Sfx.Play(Sfx.MouseClick);
             var number = UI.Directory.FindNumber(query);
             var account = UI.Directory.FindAccount(query);
             // Pasted into the wrong tab: switch to the one that knows it.
