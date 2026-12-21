@@ -30,7 +30,7 @@ Unity 6000.4.11f1, URP, Input System, UI Toolkit (C# builders plus USS). A first
 - **Scenes:** Home (title, Choose a day, Training, Case Files, Settings), Room (the day or a Training session), End (next morning, week summary). Days unlock for good; typing DEMO on the title opens every day.
 - **Run:** 5 days, Mon 5 – Fri 9 Oct 2026. Day 0 is the tutorial (unpaid gas bill, always a scam, eight clues). Days 1–3 each pick one of several cases (least played first, then a truth at random); Day 4 is Yuna's video call. A run has a legit day by Day 3. Days remember earlier days through echoes.
 - **Languages:** English and Korean.
-- **Kept across weeks:** truths seen per case and 15 trick cards. **Playtest log:** JSON Lines from `PlaytestLog`, summarized by `Tools/Playtest/summarize.py`.
+- **Kept across weeks:** truths seen per case and 15 trick cards. **Playtest log:** JSON Lines from `PlaytestLog`, summarized by `Tools/Playtest/summarize.py`. The January test: the "January test kit" artifact (claude.ai/artifact/WTi7VQZRseKUZMZqpKZeR2: session order, quiz, forms, interviews) and `Tools/Playtest/january.py` (every measure and the decision rule from the testers' files and `sheet.csv`).
 - **Training mode** (prototype A for the 6–9 Jan 2027 test): eight calls back to back at the desk; Space flags red flags, keys 1/2 answer the ask, H hangs up, C calls back an official number; a debrief after each call, a results card and a CSV. `TrainingDirector`; calls built by `TrainingBuilder`.
 - **Story prototype** (prototype B): `Prototypes/Story`, a browser page (chapter 1 "Payday"), the "Payday" artifact (claude.ai/artifact/EpRtcrcVTUXG5bvafaGGrF). 2D only for the test; built in 3D in Unity if it goes ahead.
 

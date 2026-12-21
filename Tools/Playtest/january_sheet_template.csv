@@ -1,0 +1,4 @@
+id,role,order,age,occupation,quiz_before,quiz_after,enjoy_training,enjoy_story,more_training,more_story,chapter2,suspect,wishlist,would_pilot,notes
+P01,player,TS,,,,,,,,,,,,,
+P02,player,ST,,,,,,,,,,,,,
+B01,buyer,T,,,,,,,,,,,,,
