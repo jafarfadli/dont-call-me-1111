@@ -19,14 +19,14 @@ export const BEATS = () => [
 
 /** Who speaks in the scenes. */
 export const CAST = () => ({
-  doyun: { name: L("Doyun", "도윤"), art: "cafe" },
+  doyun: { name: L("Doyun", "도윤"), art: "doyun" },
   mom: { name: L("Mom", "엄마"), art: "mom" },
-  siwoo: { name: L("Siwoo", "시우"), art: "minjun" },
-  arin: { name: L("Arin", "아린"), art: "buyer" },
-  taemin: { name: L("Taemin", "태민"), art: "hyunwoo" },
-  oh: { name: L("Manager Oh", "오 반장"), art: "landlord" },
-  seo: { name: L("Ms. Seo", "서 상담사"), art: "dental" },
-  gu: { name: L("Mr. Gu", "구 실장"), art: "unknown" },
+  siwoo: { name: L("Siwoo", "시우"), art: "siwoo" },
+  arin: { name: L("Arin", "아린"), art: "arin" },
+  taemin: { name: L("Taemin", "태민"), art: "taemin" },
+  oh: { name: L("Manager Oh", "오 반장"), art: "oh" },
+  seo: { name: L("Ms. Seo", "서 상담사"), art: "seo" },
+  gu: { name: L("Mr. Gu", "구 실장"), art: "gu" },
   tv: { name: L("TV news", "TV 뉴스"), art: null },
   note: { name: L("The envelope", "봉투"), art: null },
 });
@@ -57,12 +57,12 @@ const V = {
 export const PHONE = () => ({
   contacts: [
     { key: "mom", name: L("Mom", "엄마"), number: NUM.mom, art: "mom" },
-    { key: "siwoo", name: L("Siwoo", "시우"), number: NUM.siwoo, art: "minjun", memo: L("Little brother", "남동생") },
-    { key: "arin", name: L("Arin", "아린"), number: NUM.arin, art: "buyer", memo: L("Two years on 3 Dec", "12월 3일 2주년") },
-    { key: "taemin", name: L("Taemin", "태민"), number: NUM.taemin, art: "hyunwoo", memo: L("College friend · intern at work", "대학 동기 · 회사 인턴") },
-    { key: "oh", name: L("Manager Oh", "오 반장님"), number: NUM.oh, art: "landlord", memo: L("Line 2", "2라인") },
-    { key: "seo", name: L("Ms. Seo (debt counselor)", "서 상담사 (채무 상담)"), number: NUM.seo, art: "dental" },
-    { key: "gu", name: L("Mr. Gu", "구 실장"), number: NUM.gu, art: "unknown", memo: L("Dad's lenders", "아버지 빚") },
+    { key: "siwoo", name: L("Siwoo", "시우"), number: NUM.siwoo, art: "siwoo", memo: L("Little brother", "남동생") },
+    { key: "arin", name: L("Arin", "아린"), number: NUM.arin, art: "arin", memo: L("Two years on 3 Dec", "12월 3일 2주년") },
+    { key: "taemin", name: L("Taemin", "태민"), number: NUM.taemin, art: "taemin", memo: L("College friend · intern at work", "대학 동기 · 회사 인턴") },
+    { key: "oh", name: L("Manager Oh", "오 반장님"), number: NUM.oh, art: "oh", memo: L("Line 2", "2라인") },
+    { key: "seo", name: L("Ms. Seo (debt counselor)", "서 상담사 (채무 상담)"), number: NUM.seo, art: "seo" },
+    { key: "gu", name: L("Mr. Gu", "구 실장"), number: NUM.gu, art: "gu", memo: L("Dad's lenders", "아버지 빚") },
     { key: "bank", name: L("Nuri Bank", "누리은행"), number: NUM.bank, art: "branch" },
   ],
   chats: {
@@ -70,17 +70,17 @@ export const PHONE = () => ({
       { who: "them", time: L("Yesterday 21:40", "어제 21:40"), text: L("The doctor says the heart medicine has to change. The new one is 180,000 won a month. Don't worry, I'll manage.", "의사 선생님이 심장약을 바꿔야 한대. 새 약은 한 달에 18만 원이래. 걱정 마, 엄마가 알아서 할게.") },
       { who: "me", time: L("Yesterday 21:52", "어제 21:52"), text: L("I'll pay for it. Don't skip it.", "제가 낼게요. 빼먹지 마세요.") },
     ] },
-    arin: { name: L("Arin", "아린"), art: "buyer", msgs: [
+    arin: { name: L("Arin", "아린"), art: "arin", msgs: [
       { who: "them", time: L("Yesterday 23:10", "어제 23:10"), text: L("Two years on the 3rd!! Can we do something nice this weekend? Nothing big.", "3일이면 2주년이야!! 이번 주말에 좋은 데 가자. 거창한 거 말고.") },
       { who: "me", time: L("Yesterday 23:14", "어제 23:14"), text: L("Anything you want.", "너 하고 싶은 거 다 해.") },
     ] },
-    taemin: { name: L("Taemin", "태민"), art: "hyunwoo", msgs: [
+    taemin: { name: L("Taemin", "태민"), art: "taemin", msgs: [
       { who: "them", time: L("Wed 22:05", "수 22:05"), text: L("Heard the shift lead news is this week. Congrats in advance, boss.", "조장 발표 이번 주라며. 미리 축하한다, 보스.") },
     ] },
     gu: { name: L("Mr. Gu", "구 실장"), art: "unknown", msgs: [
       { who: "them", time: L("Wed 18:30", "수 18:30"), text: L("Payday is Friday. 2,000,000 by Sunday. You know what happens if not.", "금요일 월급날이지. 일요일까지 200만. 안 되면 어떻게 되는지 알지.") },
     ] },
-    seo: { name: L("Ms. Seo", "서 상담사"), art: "dental", msgs: [
+    seo: { name: L("Ms. Seo", "서 상담사"), art: "seo", msgs: [
       { who: "them", time: L("Tue 15:12", "화 15:12"), text: L("Mr. Han, I spoke to your father's lenders. They'll accept smaller payments as long as you keep to Sunday. Hang in there.", "한도윤 님, 아버님 채권자들과 얘기해 봤어요. 일요일 약속만 지키면 분할 상환도 받아 준대요. 힘내세요.") },
     ] },
   },
@@ -154,7 +154,7 @@ export const CALLS = () => ({
     },
   },
   ryu: {
-    id: "ryu", number: NUM.ryu, name: L("Unknown", "알 수 없음"), art: "dad", voice: V.ryu(), deadline: 150,
+    id: "ryu", number: NUM.ryu, name: L("Unknown", "알 수 없음"), art: "unknown", voice: V.ryu(), deadline: 150,
     deadlineLabel: L("He leaves at five", "5시에 퇴근"),
     lines: [
       { text: L("Mr. Han Doyun? Detective Ryu, Guro Police Station, financial crimes team.", "한도윤 씨죠? 구로경찰서 지능범죄수사팀 류 형사입니다.") },

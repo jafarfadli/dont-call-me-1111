@@ -854,7 +854,7 @@ function title() {
   const paint = () => {
     h.textContent = L("Payday", "월급날");
     sub.textContent = L("Don't Call Me! · Chapter 1, a story prototype. Doyun is 25 and the only one bringing money home. Today is payday.", "Don't Call Me! · 1장, 스토리 프로토타입. 도윤은 스물다섯, 집에서 유일하게 돈을 버는 사람이다. 오늘은 월급날이다.");
-    note.textContent = L("About 15 minutes. Sound on. Click or press Space to go on; 1 to 4 to choose. The portraits are placeholders.", "약 15분. 소리를 켜 주세요. 클릭하거나 Space로 넘기고, 1~4로 선택합니다. 인물 그림은 임시입니다.");
+    note.textContent = L("About 15 minutes. Sound on. Click or press Space to go on; 1 to 4 to choose.", "약 15분. 소리를 켜 주세요. 클릭하거나 Space로 넘기고, 1~4로 선택합니다.");
     start.textContent = L("Start", "시작");
   };
   for (const [k, n] of [["en", "English"], ["ko", "한국어"]]) {

@@ -102,4 +102,4 @@ for a in DontCallMe DontCallMe.Editor; do $U/Resources/Scripting/NetCoreRuntime/
 - Committed and pushed to `main` on 2026-12-20, in three commits after `b856059`: the game (Training mode, `DesktopBuild`, every voice on ElevenLabs at content version 16, the ElevenLabs music loops, the recorded sound effects, stingers, measured levels, levelled voices and music ducking), the Story prototype, and these docs. A teammate also pushes to `main`: check `git log origin/main` first.
 - Kept out of git on purpose: `.DS_Store` files, `.vscode/settings.json` (local), `voice-samples/` (November casting samples).
 - Verified so far in WebGL builds in headless Chrome and by stepping the paused editor (see `docs/history.md`). **Nobody has listened by ear** to the new voices, music and sound effects inside the game yet.
-- Next: the January 6–9 tests of both prototypes with the target audience, then tuning; JH's portraits for the Story prototype.
+- Next: the January 6–9 tests of both prototypes with the target audience, then tuning.

@@ -21,9 +21,11 @@ tester whether they want chapter 2 and who they think feeds the scammers, and co
   Contacts, Nuri Bank, CheckFirst), the calls, the recovery stage, the rewind and the end card.
 - `story.js`: every text (`L("English", "한국어")`), the phone's content, CheckFirst's records, the calls
   (`CALLS`), the recovery stage (`RECOVERY`) and the chapter's script (`chapter`).
-- `art/`: the game's caller portraits, as placeholders until the team's pixel art.
+- `art/`: the portraits. The cast's (`pt_doyun`, `pt_mom`, `pt_siwoo`, `pt_arin`, `pt_taemin`, `pt_oh`, `pt_seo`, `pt_gu`) are made by
+  `tools/portraits.py` with the game's pixel-people generator, like the game's callers; `pt_branch` and `pt_unknown` are the game's.
+  Detective Ryu and the fake detective both call from unsaved numbers, so both show the unknown caller.
 - `voices/`: the calls' lines as MP3s and `manifest.json` ("voice|text" → file).
-- `tools/lines.mjs`, `tools/voices.py`: make the voices.
+- `tools/lines.mjs`, `tools/voices.py`: make the voices; `tools/portraits.py`: makes the cast's portraits.
 
 ## Run it
 
