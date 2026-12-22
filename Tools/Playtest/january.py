@@ -49,6 +49,10 @@ def fmt(v, digits=1):
     return "–" if v is None else f"{v:.{digits}f}"
 
 
+def plural(n, word):
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
 def share(part, whole):
     return f"{part} of {whole}" + (f" ({100 * part / whole:.0f}%)" if whole else "")
 
@@ -96,7 +100,7 @@ def main():
     buyers = [r for r in rows if r.get("role", "").lower() == "buyer"]
     n = len(players)
 
-    print(f"# January prototype test\n\n{n} players, {len(buyers)} buyers. "
+    print(f"# January prototype test\n\n{plural(n, 'player')}, {plural(len(buyers), 'buyer')}. "
           f"Order: {sum(r.get('order', '').upper() == 'TS' for r in players)} Training first, "
           f"{sum(r.get('order', '').upper() == 'ST' for r in players)} Story first.\n")
 
@@ -134,16 +138,17 @@ def main():
         by_no = {}
         for c in calls:
             by_no.setdefault(int(c["call_no"]), []).append(c)
-        print("\n| Call | | Truth | Safe | Scammed | False alarm | Too slow | Checked | Call back failed | Flags caught | Flag seconds | Ask seconds |")
-        print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+        print("\n| Call | | Truth | Safe | Scammed | False alarm | Too slow | Checked | Call back failed | Flags caught | Ordinary lines flagged | Flag seconds | Ask seconds |")
+        print("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
         for no in sorted(by_no):
             cs = by_no[no]
             outcomes = [c["outcome"].lower() for c in cs]
             count = lambda *keys: sum(any(k in o for k in keys) for o in outcomes)
             caught = sum(int(c["flags_caught"] or 0) for c in cs)
             heard = sum(int(c["flags_heard"] or 0) for c in cs)
+            wrong = sum(int(c["flags_wrong"] or 0) for c in cs)
             print(f"| {no} | {cs[0]['call']} | {'/'.join(sorted({c['truth'] for c in cs}))} | {count('safe')} | {count('scammed')} "
-                  f"| {count('false')} | {count('slow')} | {count('checked')} | {count('intercepted', 'noanswer', 'calledscammers')} | {share(caught, heard)} "
+                  f"| {count('false')} | {count('slow')} | {count('checked')} | {count('intercepted', 'noanswer', 'calledscammers')} | {share(caught, heard)} | {wrong} "
                   f"| {fmt(med([num(c['flag_seconds_avg']) for c in cs]), 2)} | {fmt(med([num(c['ask_seconds']) for c in cs]), 2)} |")
         first_calls = by_no.get(min(by_no), [])
         last_calls = by_no.get(max(by_no), [])
@@ -153,7 +158,19 @@ def main():
         for c in calls:
             totals.setdefault(c["session"], 0)
             totals[c["session"]] += int(float(c["points_total"] or 0))
-        print(f"- Score per session: median {fmt(med(list(totals.values())), 0)} ({len(totals)} sessions).")
+        print(f"- Score per session: median {fmt(med(list(totals.values())), 0)} ({plural(len(totals), 'session')}).")
+        # Pressing Space on every line catches every red flag too; the share of flags that were red flags tells
+        # careful flagging from flagging everything.
+        flags = {}
+        for c in calls:
+            f = flags.setdefault(c["session"], [0, 0, 0])
+            f[0] += int(c["flags_caught"] or 0)
+            f[1] += int(c["flags_heard"] or 0)
+            f[2] += int(c["flags_wrong"] or 0)
+        print(f"- Flags per session, median: red flags caught {fmt(med([100 * f[0] / f[1] for f in flags.values() if f[1]]), 0)}%, "
+              f"ordinary lines flagged {fmt(med([f[2] for f in flags.values()]), 0)}, red flags among all lines flagged "
+              f"{fmt(med([100 * f[0] / (f[0] + f[2]) for f in flags.values() if f[0] + f[2]]), 0)}% "
+              f"(flagging every line catches every red flag; a careful player's flags are nearly all red flags).")
     else:
         print("- No Training CSVs found (P01-training.csv...).")
     print()
