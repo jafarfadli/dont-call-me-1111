@@ -7,7 +7,8 @@ Usage:
 FOLDER holds what the facilitators collect (the test kit says how):
     sheet.csv            one row per tester, the columns of january_sheet_template.csv beside this script
     P01-training.csv     Training's CSV for tester P01 (Save results on the results card, then renamed)
-    P01-story.json       the Story page's results for P01 ("Copy my results", pasted into a file)
+    P01-story.json       Story's results for P01 (the game: Save results, then renamed; the browser page:
+                         "Copy my results", pasted into a file)
 Answers already in a story file fill the sheet's chapter2 and suspect when those cells are empty.
 
 The decision rule, agreed before the test (the "Don't Call Me! prototypes" page, The test):
@@ -188,6 +189,13 @@ def main():
     chaos = [r["_story"].get("chaos") for r in players if "_story" in r]
     if chaos:
         print(f"- Chaos at the end: median {fmt(med(chaos), 0)} (from {min(chaos)} to {max(chaos)}).")
+    loans = [(r.get("order", "").upper(), r["_story"].get("flags", {})) for r in players if "_story" in r]
+    for real, label, right, did in ((False, "a scammer", lambda f: not f.get("paidLoan"), "did not pay"),
+                                    (True, "the real bank", lambda f: f.get("booked"), "booked the visit")):
+        met = [(o, f) for o, f in loans if f.get("loanReal") is real]
+        if met:
+            print(f"- The loan call was {label} for {len(met)} ({sum(o == 'TS' for o, _ in met)} Training first, "
+                  f"{sum(o == 'ST' for o, _ in met)} Story first): {share(sum(bool(right(f)) for _, f in met), len(met))} {did}.")
     print()
 
     # Buyers

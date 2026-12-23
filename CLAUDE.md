@@ -16,7 +16,7 @@ Keep this file under 20 KB: put long notes and history in `docs/`.
 - Reply to the user in Indonesian, short and direct. Code, comments, docs, commit messages: normal English.
 - Work directly. No superpowers/brainstorming/spec/writing-plans ceremony, no `docs/superpowers/` files. Ask only blocking questions.
 - Quality over speed. One coder (the user); teammates do art and content.
-- **The user commits.** Do not commit unless asked. Never commit `.DS_Store` files. Ask before `git push` and before deleting assets.
+- **Commit and push to `main` without asking** once a piece of work is finished and checked (the user, 2026-12-24). Fetch first; never force-push. Never commit `.DS_Store` files. Ask before deleting assets, and before pushing work a guest asked for.
 - All brands, people, accounts and phone numbers are fictional. Only 112 (police), 119 (fire/ambulance) and 1332 (FSS fraud hotline) are real.
 - The user may be play-testing in Unity. Check `IsPlaying` before touching Unity, and do not stop a session that is in use.
 

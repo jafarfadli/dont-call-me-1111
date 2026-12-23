@@ -35,7 +35,7 @@ namespace DontCallMe.Story
         /// <summary>The chapter being played (the pause menu and the tools read it); null outside the Story scene.</summary>
         public static StoryDirector Current { get; private set; }
 
-        /// <summary>Tests: which loan call the next chapter gets. Null: a coin flip the first time, then each in turn.</summary>
+        /// <summary>Tests: which loan call the next chapter gets. Null: the next of <see cref="LoanTurns"/>.</summary>
         public static bool? ForceLoanReal { get; set; }
 
         /// <summary>
@@ -170,8 +170,14 @@ namespace DontCallMe.Story
         static bool? keepLoan;
 
         /// <summary>
-        /// The loan call is the bank or a scammer: at random the first time, then each in turn. Only a finished
-        /// chapter counts as a turn (<see cref="End"/>), so the two stay balanced when someone stops halfway.
+        /// Whether the loan call is the bank, chapter after chapter. Not simply every other one: in the January
+        /// test every other tester plays Training first, and then one order would always meet the scammer.
+        /// </summary>
+        static readonly bool[] LoanTurns = { true, false, false, true };
+
+        /// <summary>
+        /// The loan call is the bank or a scammer, by <see cref="LoanTurns"/> from a random place. Only a finished
+        /// chapter counts as a turn (<see cref="TakeLoanTurn"/>), so the two stay balanced when someone stops halfway.
         /// </summary>
         static bool LoanIsReal()
         {
@@ -184,8 +190,22 @@ namespace DontCallMe.Story
                 forced = false;
             if (forced.HasValue)
                 return forced.Value;
-            int last = PlayerPrefs.GetInt(LoanKey, 0);
-            return last == 0 ? UnityEngine.Random.value < 0.5f : last == 1;
+            int turn = PlayerPrefs.GetInt(LoanKey, 0);
+            if (turn < 1 || turn > LoanTurns.Length)
+            {
+                turn = UnityEngine.Random.Range(1, LoanTurns.Length + 1);
+                PlayerPrefs.SetInt(LoanKey, turn);
+            }
+            return LoanTurns[turn - 1];
+        }
+
+        /// <summary>A chapter ended: the next one gets the next turn, unless a test had forced the other loan call.</summary>
+        static void TakeLoanTurn(bool real)
+        {
+            int turn = PlayerPrefs.GetInt(LoanKey, 0);
+            if (turn >= 1 && turn <= LoanTurns.Length && LoanTurns[turn - 1] == real)
+                PlayerPrefs.SetInt(LoanKey, turn % LoanTurns.Length + 1);
+            PlayerPrefs.Save();
         }
 
         // ================================================================ the chapter
@@ -955,8 +975,7 @@ namespace DontCallMe.Story
         {
             Log("end");
             bool real = Flag("loanReal"), lent = Flag("lent");
-            PlayerPrefs.SetInt(LoanKey, real ? 2 : 1);
-            PlayerPrefs.Save();
+            TakeLoanTurn(real);
             var stats = new List<(string, string)>
             {
                 (L("Chaos", "혼돈"), $"{chaos} / 100"),
