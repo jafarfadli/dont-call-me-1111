@@ -70,7 +70,7 @@ def load_story(folder, row):
     path = os.path.join(folder, f"{row['id']}-story.json")
     if not os.path.exists(path):
         return
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8-sig") as f:
         data = json.load(f)
     answers = data.get("answers", {})
     if not row.get("chapter2"):

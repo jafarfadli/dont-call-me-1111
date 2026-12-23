@@ -38,7 +38,11 @@ namespace DontCallMe.Flow
         static bool listening;
 
         /// <summary>One run of the game: the log file's name.</summary>
-        public static string Session => session ??= DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
+        public static string Session => session ??= TimeName();
+
+        /// <summary>The time now, for the name of a file that belongs to one Training session or Story run: several
+        /// testers may play in the same run of the game, and none may overwrite another's results.</summary>
+        public static string TimeName() => DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture);
 
         public static string Folder => Application.isEditor
             ? Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Temp", "Playtest"))
@@ -64,6 +68,13 @@ namespace DontCallMe.Flow
             Write("day_start", variant, data != null ? data.help.ToString() : "",
                   ("case", v != null ? v.Scenario : ""), ("scam", v == null || v.IsScam), ("language", Loc.Current.ToString()),
                   ("demo", GameRun.Demo));
+        }
+
+        /// <summary>Training or the Story starts: what follows belongs to no day, even when one was left halfway.</summary>
+        public static void NoDay()
+        {
+            day = -1;
+            variant = "";
         }
 
         /// <summary>The call was answered: the clock for the first circle starts.</summary>
@@ -237,8 +248,8 @@ namespace DontCallMe.Flow
 #endif
 
         /// <summary>
-        /// Saves a text file beside the log (Training's CSV for trainers) and hands it over: in a browser it
-        /// downloads; elsewhere it is written to the log's folder, which opens when <paramref name="open"/>.
+        /// Saves a text file beside the log (Training's CSV for trainers, the Story's JSON) and hands it over: in a
+        /// browser it downloads; elsewhere it is written to the log's folder, which opens when <paramref name="open"/>.
         /// </summary>
         public static void SaveText(string fileName, string text, bool open)
         {
@@ -249,7 +260,9 @@ namespace DontCallMe.Flow
             try
             {
                 Directory.CreateDirectory(Folder);
-                File.WriteAllText(Path.Combine(Folder, fileName), text, new UTF8Encoding(true));
+                // Excel needs the byte order mark to read a CSV as UTF-8; JSON readers refuse it.
+                bool csv = fileName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase);
+                File.WriteAllText(Path.Combine(Folder, fileName), text, new UTF8Encoding(csv));
                 if (open)
                     Application.OpenURL(new Uri(Folder).AbsoluteUri);
             }

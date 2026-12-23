@@ -183,6 +183,8 @@ namespace DontCallMe.Flow
             sheet.HangUpClicked += HangUp;
             sheet.SetCall(0, calls.Count);
             ui.AddOverlay(sheet.Root);
+            runName = PlaytestLog.TimeName();
+            PlaytestLog.NoDay();
             PlaytestLog.Log("training_start", calls.Count.ToString(), string.Join(",", calls.ConvertAll(c => c.name)));
             StartCoroutine(Session());
         }
@@ -645,7 +647,8 @@ namespace DontCallMe.Flow
 
         string csv;
 
-        string CsvName => $"training-{PlaytestLog.Session}.csv";
+        string runName;
+        string CsvName => $"training-{runName}.csv";
 
         void SaveResults()
         {
