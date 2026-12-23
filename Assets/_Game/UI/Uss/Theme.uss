@@ -118,6 +118,17 @@
     transition-duration: 0.08s;
 }
 
+/* Unity's default theme paints a grey box behind a button under the pointer, pressed or disabled; the drawn
+   buttons have none. (Its rules count two states, so these do too.) */
+.btn:enabled:hover,
+.btn:enabled:active,
+.btn:enabled:focus,
+.start-btn:enabled:hover,
+.start-btn:enabled:active,
+.nb-unpin:enabled:hover {
+    background-color: rgba(0, 0, 0, 0);
+}
+
 .btn:hover {
     scale: 1.03 1.03;
 }
@@ -138,6 +149,7 @@
 .btn--amber:active { background-image: url("project://database/Assets/_Game/UI/Sprites/button_amber_down.png"); }
 
 .btn:disabled {
+    background-color: rgba(0, 0, 0, 0);
     opacity: 0.45;
     scale: 1 1;
 }

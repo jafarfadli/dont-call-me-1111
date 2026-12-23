@@ -63,7 +63,7 @@
 
 .skip-btn--on { display: flex; }
 
-.skip-btn:hover { background-color: #FFF7E4; }
+.skip-btn:enabled:hover { background-color: #FFF7E4; }
 
 .skip-btn__text {
     font-size: 19px;
@@ -253,6 +253,7 @@
     border-color: var(--ink);
     border-radius: 6px;
     background-color: #F8EFDA;
+    color: var(--ink);
     -unity-text-align: middle-center;
     font-size: 19px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
@@ -1024,11 +1025,13 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
 }
 
-.nb-stamp-btn:hover { background-color: #FFFFFF; }
+.nb-stamp-btn:enabled:hover { background-color: #FFFFFF; }
 .nb-stamp-btn--true { color: #3F7F3A; border-color: #3F7F3A; }
 .nb-stamp-btn--false { color: var(--red); border-color: var(--red); }
-.nb-stamp-btn--true.nb-stamp-btn--on { background-color: #3F7F3A; color: #FFFFFF; }
-.nb-stamp-btn--false.nb-stamp-btn--on { background-color: var(--red); color: #FFFFFF; }
+.nb-stamp-btn--true.nb-stamp-btn--on,
+.nb-stamp-btn--true.nb-stamp-btn--on:enabled:hover { background-color: #3F7F3A; color: #FFFFFF; }
+.nb-stamp-btn--false.nb-stamp-btn--on,
+.nb-stamp-btn--false.nb-stamp-btn--on:enabled:hover { background-color: var(--red); color: #FFFFFF; }
 .nb-stamp-btn:disabled { opacity: 0.35; }
 
 .nb-claim__wait {
