@@ -22,11 +22,12 @@ namespace DontCallMe.UI
 
         public override PhoneScreen CreateHome() => new HomeScreenView(this);
 
-        public void Deposit(long amount, string from, string memo)
+        /// <param name="at">When it came in; null: now.</param>
+        public void Deposit(long amount, string from, string memo, string at = null)
         {
             if (Main != null)
                 Main.balance += amount;
-            Data.bank.transactions.Insert(0, new BankTransaction { when = Loc.Today + " " + GameClock.Now, counterparty = from, memo = memo, amount = amount });
+            Data.bank.transactions.Insert(0, new BankTransaction { when = Loc.Today + " " + (at ?? GameClock.Now), counterparty = from, memo = memo, amount = amount });
             Sfx.Play(Sfx.Pop);
             Phone.UI.Toast("app_bank", Loc.T("Nuri Bank"), Loc.F("Deposit {0}", FactText.Won(amount)) + " · " + from);
         }
@@ -39,6 +40,13 @@ namespace DontCallMe.UI
             {
                 when = Loc.Today + " " + GameClock.Now, counterparty = holder, memo = $"{bank} {number}", amount = -won
             });
+        }
+
+        /// <summary>The bank stops the account (the Story: stolen money came in).</summary>
+        public void Freeze(string note)
+        {
+            Data.bank.frozen = note;
+            Phone.UI.Toast("app_bank", Loc.T("Nuri Bank"), note);
         }
 
         class HomeScreenView : PhoneScreen
@@ -65,6 +73,11 @@ namespace DontCallMe.UI
                     Markable.Attach(card, app.Phone.UI, MarkPlace.Bank, $"balance|{a.number}", $"{a.name} {a.number}: {FactText.Won(a.balance)}", Loc.T("Nuri Bank"));
                     Content.Add(card);
                 }
+                if (!string.IsNullOrEmpty(data.frozen))
+                    Content.Add(UIKit.Text(data.frozen, "bank-note", "bank-note--frozen"));
+                if (data.notices != null)
+                    foreach (string notice in data.notices)
+                        Content.Add(UIKit.Text(notice, "bank-note"));
                 Section(Loc.T("History"));
                 // Nothing has come in today: the history says so at the top, so the absence can be circled.
                 if (!data.transactions.Exists(t => IsToday(t.when) && t.amount > 0))
@@ -79,7 +92,8 @@ namespace DontCallMe.UI
                 }
                 foreach (var t in data.transactions)
                     TxRow(t, Content, app.Phone.UI);
-                Content.Add(UIKit.Text(Loc.T("Transfers show the recipient's name before you confirm."), "t-muted", "t-center"));
+                if (!app.Data.checkFirst)
+                    Content.Add(UIKit.Text(Loc.T("Transfers show the recipient's name before you confirm."), "t-muted", "t-center"));
             }
 
             static bool IsToday(string when) =>

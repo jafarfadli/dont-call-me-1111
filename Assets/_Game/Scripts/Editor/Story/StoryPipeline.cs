@@ -1,0 +1,595 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using DontCallMe.Audio;
+using DontCallMe.Data;
+using DontCallMe.Editor.Audio;
+using DontCallMe.Editor.UI;
+using DontCallMe.Flow;
+using DontCallMe.Rendering;
+using DontCallMe.Story;
+using DontCallMe.UI;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.Rendering;
+using UnityEngine.UIElements;
+using RoomArt = DontCallMe.Editor.Art.RoomArtPipeline;
+
+namespace DontCallMe.Editor.Story
+{
+    /// <summary>
+    /// The Story's Unity side: texture settings, materials (Tools/ArtGen/materials_story.json), the four sets
+    /// built by Tools/ArtGen/blender/story_sets.py, their prefabs with lights, the voices copied from the browser
+    /// prototype, and the Story scene. Everything is generated: change the scripts and run it again.
+    /// </summary>
+    public static class StoryPipeline
+    {
+        const string Root = "Assets/_Game/Art/Story";
+        const string TextureDir = Root + "/Textures";
+        const string MaterialDir = Root + "/Materials";
+        const string ModelDir = Root + "/Models";
+        const string PrefabDir = "Assets/_Game/Prefabs/Story";
+        const string MaterialsJson = "Tools/ArtGen/materials_story.json";
+        const string VoiceSource = "Prototypes/Story/voices";
+        const string VoiceDir = "Assets/_Game/Audio/StoryVoices";
+        const string VoiceBankPath = "Assets/_Game/Data/StoryVoiceBank.asset";
+        public const string ScenePath = "Assets/_Game/Scenes/Story.unity";
+
+        static readonly string[] Sets = { "Home", "Plant", "Break", "Bus" };
+        static readonly string[] Tiling = { "T_St_City", "T_St_Tiles", "T_St_Wallpaper", "T_St_Seat" };
+
+        /// <summary>Parts that move or are picked up: left out of static batching.</summary>
+        static readonly string[] Moving = { "Conveyor_Bottles", "PROP_", "City_", "TV_Screen", "DAY_Chair_South", "NIGHT_Chair_Fallen" };
+
+        static string ProjectRoot => Path.GetDirectoryName(Application.dataPath);
+
+        [MenuItem("Tools/Don't Call Me/Story/Run Full Pipeline")]
+        public static void RunAll()
+        {
+            AssetDatabase.Refresh();
+            ConfigureTextures();
+            BuildMaterials();
+            ImportModels();
+            BuildPrefabs();
+            ImportVoices();
+            BuildScene();
+        }
+
+        /// <summary>Everything from the art files to the captures, in one batchmode launch (the UI pass brings in the portraits).</summary>
+        [MenuItem("Tools/Don't Call Me/Story/Run All, With Portraits and Captures")]
+        public static void RunAllAndCapture()
+        {
+            UIPipeline.ImportSprites();
+            UIPipeline.BuildSettings();
+            RunAll();
+            Capture();
+        }
+
+        [MenuItem("Tools/Don't Call Me/Story/1. Configure Textures")]
+        public static void ConfigureTextures()
+        {
+            AssetDatabase.Refresh();
+            foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { TextureDir }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                string name = Path.GetFileNameWithoutExtension(path);
+                bool figure = name.StartsWith("T_St_Fig_") || name.StartsWith("T_St_Back_");
+                bool tiles = Tiling.Contains(name);
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.Default;
+                importer.sRGBTexture = true;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.alphaSource = figure ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None;
+                importer.alphaIsTransparency = figure;
+                importer.mipMapsPreserveCoverage = figure;
+                importer.alphaTestReferenceValue = 0.5f;
+                importer.wrapMode = tiles ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
+                importer.mipmapEnabled = true;
+                importer.filterMode = figure ? FilterMode.Point : FilterMode.Trilinear;
+                importer.anisoLevel = tiles ? 8 : 4;
+                importer.maxTextureSize = 2048;
+                // The cut-outs keep every pixel's exact colour: block compression smears pixel art.
+                importer.textureCompression = figure ? TextureImporterCompression.Uncompressed : TextureImporterCompression.CompressedHQ;
+                importer.SaveAndReimport();
+            }
+        }
+
+        static string ModelPath(string set) => $"{ModelDir}/SM_St_{set}.fbx";
+        static string PrefabPath(string set) => $"{PrefabDir}/PF_St_{set}.prefab";
+
+        static Material FindMaterial(string name) =>
+            AssetDatabase.LoadAssetAtPath<Material>($"{(name.StartsWith("M_St_") ? MaterialDir : RoomArt.MaterialDir)}/{name}.mat");
+
+        [MenuItem("Tools/Don't Call Me/Story/2. Build Materials")]
+        public static void BuildMaterials()
+        {
+            RoomArt.EnsureFolder(MaterialDir);
+            var list = JsonUtility.FromJson<RoomArt.MaterialList>(File.ReadAllText(Path.Combine(ProjectRoot, MaterialsJson)));
+            var toon = Shader.Find("DontCallMe/Toon");
+            var glass = Shader.Find("DontCallMe/ToonGlass");
+            var backdrop = Shader.Find("DontCallMe/Backdrop");
+            // The sets borrow the bedroom's materials; their outline ids are taken.
+            var taken = new HashSet<int>();
+            foreach (string set in Sets)
+                foreach (string name in RoomArt.MaterialNames(ModelPath(set)).Where(n => !n.StartsWith("M_St_")))
+                {
+                    var mat = FindMaterial(name);
+                    if (mat != null && mat.HasFloat("_InkId"))
+                        taken.Add(Mathf.RoundToInt(mat.GetFloat("_InkId") * 127f));
+                }
+            int id = 127;
+            foreach (var spec in list.materials)
+            {
+                var shader = spec.shader == "glass" ? glass : spec.shader == "backdrop" ? backdrop : toon;
+                string path = $"{MaterialDir}/{spec.name}.mat";
+                var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+                if (mat == null)
+                {
+                    mat = new Material(shader);
+                    AssetDatabase.CreateAsset(mat, path);
+                }
+                mat.shader = shader;
+                if (shader == glass)
+                    RoomArt.ApplyGlass(mat, spec);
+                else if (shader == backdrop)
+                    RoomArt.ApplyBackdrop(mat, spec);
+                else
+                {
+                    RoomArt.ApplyToon(mat, spec);
+                    if (spec.name.StartsWith("M_St_Fig_"))
+                    {
+                        // The people carry a little light of their own, so a face reads in any of the rooms.
+                        mat.SetTexture("_EmissionMap", mat.GetTexture("_BaseMap"));
+                        mat.SetColor("_EmissionColor", new Color(0.4f, 0.4f, 0.4f));
+                    }
+                    do
+                        id--;
+                    while (taken.Contains(id) && id > 5);
+                    mat.SetFloat("_InkId", id / 127f);
+                }
+                // The late sky is the right half of the sky painting.
+                if (spec.name == "M_St_SkyDay" || spec.name == "M_St_SkyLate")
+                {
+                    mat.SetTextureScale("_BaseMap", new Vector2(0.5f, 1f));
+                    mat.SetTextureOffset("_BaseMap", new Vector2(spec.name == "M_St_SkyLate" ? 0.5f : 0f, 0f));
+                }
+                EditorUtility.SetDirty(mat);
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[StoryPipeline] {list.materials.Length} materials; the lowest outline id is {id} ({taken.Count} are the bedroom's)");
+        }
+
+        [MenuItem("Tools/Don't Call Me/Story/3. Import Sets")]
+        public static void ImportModels()
+        {
+            foreach (string set in Sets)
+                RoomArt.ImportModel(ModelPath(set), FindMaterial);
+        }
+
+        [MenuItem("Tools/Don't Call Me/Story/4. Build Set Prefabs")]
+        public static void BuildPrefabs()
+        {
+            RoomArt.EnsureFolder(PrefabDir);
+            foreach (string set in Sets)
+            {
+                var instance = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath(set)));
+                try
+                {
+                    foreach (var renderer in instance.GetComponentsInChildren<MeshRenderer>(true))
+                    {
+                        bool noShadow = renderer.sharedMaterials.Any(m => m != null && (m.shader.name == "DontCallMe/ToonGlass" || m.shader.name == "DontCallMe/Backdrop"));
+                        renderer.shadowCastingMode = noShadow ? ShadowCastingMode.Off : ShadowCastingMode.On;
+                        renderer.receiveShadows = true;
+                        renderer.lightProbeUsage = LightProbeUsage.Off;
+                        renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+                        bool moving = renderer.GetComponentsInParent<Transform>(true).Any(t => Moving.Any(m => t.name.StartsWith(m)));
+                        GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, moving ? 0 : StaticEditorFlags.BatchingStatic);
+                    }
+                    AddLights(set, instance.transform);
+                    if (set == "Bus")
+                        AddPassengers(instance.transform);
+                    foreach (var t in instance.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("PROP_")).ToList())
+                        MakeProp(t.gameObject);
+                    PrefabUtility.SaveAsPrefabAsset(instance, PrefabPath(set));
+                }
+                finally
+                {
+                    Object.DestroyImmediate(instance);
+                }
+            }
+        }
+
+        static Light Point(Transform parent, string name, Vector3 blender, Color color, float intensity, float range)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.position = RoomArt.FromBlender(blender);
+            var light = go.AddComponent<Light>();
+            light.type = LightType.Point;
+            light.color = color;
+            light.intensity = intensity;
+            light.range = range;
+            light.shadows = LightShadows.None;
+            return light;
+        }
+
+        static void AddLights(string set, Transform root)
+        {
+            var warm = new Color(1f, 0.8f, 0.52f);
+            var white = new Color(0.94f, 0.98f, 1f);
+            switch (set)
+            {
+                case "Home":
+                    Point(root, "DAY_LampLight", new Vector3(0.27f, 0.42f, 1.5f), warm, 0.3f, 4.5f);
+                    // At night the lamp is the only light: a cone under its shade, with shadows, and a weak glow around it.
+                    var lamp = Point(root, "NIGHT_LampLight", new Vector3(0.27f, 0.42f, 1.86f), new Color(1f, 0.76f, 0.46f), 2.1f, 5f);
+                    lamp.type = LightType.Spot;
+                    lamp.spotAngle = 138f;
+                    lamp.innerSpotAngle = 120f;
+                    lamp.transform.rotation = Quaternion.LookRotation(Vector3.down, Vector3.forward);
+                    lamp.shadows = LightShadows.Soft;
+                    lamp.shadowStrength = 1f;
+                    Point(root, "NIGHT_LampGlow", new Vector3(0.27f, 0.42f, 1.75f), warm, 0.22f, 4.5f);
+                    break;
+                case "Plant":
+                    Point(root, "LATE_TubeLight", new Vector3(0.7f, 0f, 3.1f), white, 1.6f, 6f);
+                    break;
+                case "Bus":
+                    for (int i = 0; i < 3; i++)
+                        Point(root, "Bus_Light" + i, new Vector3(-0.6f + i * 2.4f, 0f, 2.02f), new Color(1f, 0.95f, 0.84f), 1.25f, 3.6f);
+                    break;
+            }
+        }
+
+        static Mesh quad;
+
+        static GameObject Cutout(string name, Transform parent, string material, float width, float height)
+        {
+            if (quad == null)
+                quad = Resources.GetBuiltinResource<Mesh>("Quad.fbx");
+            var go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            go.transform.localScale = new Vector3(width, height, 1f);
+            go.AddComponent<MeshFilter>().sharedMesh = quad;
+            var r = go.AddComponent<MeshRenderer>();
+            r.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialDir}/{material}.mat");
+            r.lightProbeUsage = LightProbeUsage.Off;
+            r.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            return go;
+        }
+
+        /// <summary>Three people on the bus, seen from behind.</summary>
+        static void AddPassengers(Transform bus)
+        {
+            foreach (string key in new[] { "a", "b", "c" })
+            {
+                var mark = bus.GetComponentsInChildren<Transform>(true).First(t => t.name == "MARK_pass_" + key);
+                var p = Cutout("Passenger_" + key, bus, "M_St_Back_" + key, 0.6f, 0.75f);
+                // A quad is seen from behind its forward axis; they look to the front of the bus.
+                p.transform.rotation = Quaternion.LookRotation(Vector3.right, Vector3.up);
+                p.transform.position = mark.position + Vector3.up * 0.3f;
+            }
+        }
+
+        static void MakeProp(GameObject go)
+        {
+            var filters = go.GetComponentsInChildren<MeshFilter>(true);
+            var bounds = new Bounds();
+            bool any = false;
+            var toLocal = go.transform.worldToLocalMatrix;
+            foreach (var f in filters)
+            {
+                var m = toLocal * f.transform.localToWorldMatrix;
+                var b = f.sharedMesh.bounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    var p = m.MultiplyPoint3x4(b.center + Vector3.Scale(b.extents, new Vector3((i & 1) * 2 - 1, ((i >> 1) & 1) * 2 - 1, ((i >> 2) & 1) * 2 - 1)));
+                    if (any)
+                        bounds.Encapsulate(p);
+                    else
+                        bounds = new Bounds(p, Vector3.zero);
+                    any = true;
+                }
+            }
+            // Small things: a generous box, so the cursor finds them.
+            var box = go.AddComponent<BoxCollider>();
+            var pad = go.transform.InverseTransformVector(Vector3.one * 0.05f);
+            box.center = bounds.center;
+            box.size = bounds.size + new Vector3(Mathf.Abs(pad.x), Mathf.Abs(pad.y), Mathf.Abs(pad.z));
+            var prop = go.AddComponent<StoryProp>();
+            var so = new SerializedObject(prop);
+            so.FindProperty("hit").objectReferenceValue = box;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // ---------------------------------------------------------------- voices
+
+        [System.Serializable]
+        class VoiceFile
+        {
+            public string voice;
+            public string text;
+            public string file;
+        }
+
+        /// <summary>
+        /// Copies the browser prototype's voice clips (Prototypes/Story/voices, made by its tools/voices.py) into the
+        /// project and lists them in a bank of their own: the days' bank stays as it is.
+        /// </summary>
+        [MenuItem("Tools/Don't Call Me/Story/5. Import Voices")]
+        public static void ImportVoices()
+        {
+            string source = Path.Combine(ProjectRoot, VoiceSource);
+            var files = ReadManifest(File.ReadAllText(Path.Combine(source, "manifest.json")));
+            RoomArt.EnsureFolder(VoiceDir);
+            var wanted = new HashSet<string>(files.Select(f => f.file));
+            foreach (string old in Directory.GetFiles(Path.Combine(ProjectRoot, VoiceDir), "*.mp3"))
+                if (!wanted.Contains(Path.GetFileName(old)))
+                    AssetDatabase.DeleteAsset($"{VoiceDir}/{Path.GetFileName(old)}");
+            foreach (string file in wanted)
+            {
+                string from = Path.Combine(source, file), to = Path.Combine(ProjectRoot, VoiceDir, file);
+                if (!File.Exists(to) || File.GetLastWriteTimeUtc(from) > File.GetLastWriteTimeUtc(to))
+                    File.Copy(from, to, true);
+            }
+            AssetDatabase.Refresh();
+            var bank = AssetDatabase.LoadAssetAtPath<VoiceBank>(VoiceBankPath);
+            if (bank == null)
+            {
+                bank = ScriptableObject.CreateInstance<VoiceBank>();
+                AssetDatabase.CreateAsset(bank, VoiceBankPath);
+            }
+            bank.entries.Clear();
+            foreach (var f in files.OrderBy(f => f.voice).ThenBy(f => f.text))
+            {
+                string path = $"{VoiceDir}/{f.file}";
+                AudioPipeline.ConfigureVoice(path);
+                bank.entries.Add(new VoiceBank.Entry { voice = f.voice, text = f.text, clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path) });
+            }
+            EditorUtility.SetDirty(bank);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[StoryPipeline] Story voices: {bank.entries.Count} clips, {bank.entries.Count(e => e.clip == null)} missing");
+        }
+
+        /// <summary>{"voice|text": "voices/file.mp3"}, as tools/voices.py writes it (JsonUtility reads no maps).</summary>
+        static List<VoiceFile> ReadManifest(string json)
+        {
+            var list = new List<VoiceFile>();
+            foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(json, "\"((?:[^\"\\\\]|\\\\.)*)\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""))
+            {
+                string key = System.Text.RegularExpressions.Regex.Unescape(m.Groups[1].Value);
+                int bar = key.IndexOf('|');
+                list.Add(new VoiceFile { voice = key.Substring(0, bar), text = key.Substring(bar + 1), file = Path.GetFileName(m.Groups[2].Value) });
+            }
+            return list;
+        }
+
+        // ---------------------------------------------------------------- the scene
+
+        [MenuItem("Tools/Don't Call Me/Story/6. Build Story Scene")]
+        public static void BuildScene()
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+
+            var stageGo = new GameObject("Stage");
+            var stage = stageGo.AddComponent<StoryStage>();
+            var sso = new SerializedObject(stage);
+            foreach (var (field, set) in new[] { ("home", "Home"), ("plant", "Plant"), ("breakRoom", "Break"), ("bus", "Bus") })
+            {
+                var go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(set)));
+                go.name = "Set_" + set;
+                go.transform.SetParent(stageGo.transform, false);
+                go.SetActive(set == "Home");
+                sso.FindProperty(field).objectReferenceValue = go;
+            }
+
+            var lighting = new GameObject("Lighting");
+            var sunGo = new GameObject("Sun");
+            sunGo.transform.SetParent(lighting.transform);
+            var sun = sunGo.AddComponent<Light>();
+            sun.type = LightType.Directional;
+            sun.shadows = LightShadows.Soft;
+            sun.shadowStrength = 1f;
+            sun.shadowBias = 0.02f;
+            sun.shadowNormalBias = 0.2f;
+            RenderSettings.sun = sun;
+            var fill = new GameObject("Fill");
+            fill.transform.SetParent(lighting.transform);
+            var look = fill.AddComponent<DCMLook>();
+            var street = Point(lighting.transform, "StreetLight", new Vector3(8f, 1.9f, 1.9f), new Color(1f, 0.72f, 0.4f), 3f, 4.5f);
+            street.enabled = false;
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientIntensity = 1f;
+            RenderSettings.skybox = null;
+            RenderSettings.fog = false;
+            RenderSettings.defaultReflectionMode = DefaultReflectionMode.Custom;
+            RenderSettings.reflectionIntensity = 0f;
+            var volumeGo = new GameObject("PostFX");
+            volumeGo.transform.SetParent(lighting.transform);
+            var volume = volumeGo.AddComponent<Volume>();
+            volume.isGlobal = true;
+            // The bedroom's grade, as it is: building it again would only rewrite the file.
+            volume.sharedProfile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(RoomArt.VolumeProfilePath);
+
+            var cam = RoomArt.BuildShowCamera("StoryCamera", new Vector3(-1f, -0.72f, 1.55f), new Vector3(0.27f, 0.42f, 0.8f), 62f);
+            var view = cam.gameObject.AddComponent<StoryCamera>();
+
+            var cast = new GameObject("Cast");
+            var actors = new List<StoryActor>();
+            foreach (var (key, face) in new[] { ("siwoo", 1.42f), ("mom", 1.36f), ("oh", 1.5f), ("taemin", 1.52f), ("arin", 1.0f) })
+            {
+                var go = new GameObject("Actor_" + key);
+                go.transform.SetParent(cast.transform);
+                var body = Cutout("Body", go.transform, "M_St_Fig_" + key, 0.8f, 1.85f);
+                // The feet stand about two pixels above the picture's lower edge.
+                body.transform.localPosition = new Vector3(0f, 0.925f - 0.025f, 0f);
+                var actor = go.AddComponent<StoryActor>();
+                var so = new SerializedObject(actor);
+                so.FindProperty("key").stringValue = key;
+                so.FindProperty("body").objectReferenceValue = body.GetComponent<Renderer>();
+                so.FindProperty("faceHeight").floatValue = face;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                go.SetActive(false);
+                actors.Add(actor);
+            }
+            var down = Cutout("Mom_Down", cast.transform, "M_St_Fig_mom_down", 1.6f, 0.9f);
+            down.SetActive(false);
+
+            sso.FindProperty("sun").objectReferenceValue = sun;
+            sso.FindProperty("look").objectReferenceValue = look;
+            sso.FindProperty("view").objectReferenceValue = view;
+            sso.FindProperty("street").objectReferenceValue = street;
+            var list = sso.FindProperty("actors");
+            list.arraySize = actors.Count;
+            for (int i = 0; i < actors.Count; i++)
+                list.GetArrayElementAtIndex(i).objectReferenceValue = actors[i];
+            sso.FindProperty("momDown").objectReferenceValue = down;
+            sso.ApplyModifiedPropertiesWithoutUndo();
+
+            // Mom lies between the camera and the door, on the floor, tipped a little toward the player, and
+            // far enough from the shoe cabinet that her feet stay in front of it.
+            stage.Prepare();
+            var toward = stage.Mark("eye_fall") - stage.Mark("mom_down");
+            toward.y = 0f;
+            down.transform.SetPositionAndRotation(stage.Mark("mom_down") + toward.normalized * 0.3f + new Vector3(0f, 0.1f, 0f), Quaternion.Euler(72f, 78f, 0f));
+
+            BuildUi(stage);
+            stage.Go(StoryPlace.Home);
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            var scenes = EditorBuildSettings.scenes.ToList();
+            if (scenes.All(s => s.path != ScenePath))
+            {
+                scenes.Add(new EditorBuildSettingsScene(ScenePath, true));
+                EditorBuildSettings.scenes = scenes.ToArray();
+            }
+            Debug.Log("[StoryPipeline] Story scene built");
+        }
+
+        static void BuildUi(StoryStage stage)
+        {
+            var es = new GameObject("EventSystem");
+            es.AddComponent<EventSystem>();
+            var module = es.AddComponent<InputSystemUIInputModule>();
+            var actions = AssetDatabase.LoadAssetAtPath<InputActionAsset>(UIPipeline.InputActionsPath);
+            if (actions != null)
+                module.actionsAsset = actions;
+
+            var flow = new GameObject("Flow");
+            var director = flow.AddComponent<CallDirector>();
+            var story = flow.AddComponent<StoryDirector>();
+            var music = flow.AddComponent<MusicPlayer>();
+            var mso = new SerializedObject(music);
+            mso.FindProperty("playOnStart").boolValue = false;
+            mso.FindProperty("level").floatValue = 0.6f;
+            mso.ApplyModifiedPropertiesWithoutUndo();
+
+            var uiGo = new GameObject("GameUI");
+            var doc = uiGo.AddComponent<UIDocument>();
+            doc.panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(UIPipeline.PanelSettingsPath);
+            uiGo.AddComponent<Sfx>();
+            var ui = uiGo.AddComponent<UIManager>();
+            var so = new SerializedObject(ui);
+            so.FindProperty("skin").objectReferenceValue = AssetDatabase.LoadAssetAtPath<UISkin>(UIPipeline.SkinPath);
+            so.FindProperty("voices").objectReferenceValue = AssetDatabase.LoadAssetAtPath<VoiceBank>(VoiceBankPath);
+            so.FindProperty("phoneAction").objectReferenceValue = UIPipeline.FindAction("Player", "Phone");
+            so.FindProperty("backAction").objectReferenceValue = UIPipeline.FindAction("Player", "Back");
+            so.FindProperty("director").objectReferenceValue = director;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            var dso = new SerializedObject(director);
+            dso.FindProperty("ui").objectReferenceValue = ui;
+            dso.ApplyModifiedPropertiesWithoutUndo();
+
+            var sso = new SerializedObject(story);
+            sso.FindProperty("ui").objectReferenceValue = ui;
+            sso.FindProperty("director").objectReferenceValue = director;
+            sso.FindProperty("stage").objectReferenceValue = stage;
+            sso.FindProperty("music").objectReferenceValue = music;
+            sso.FindProperty("morningLoop").objectReferenceValue = AudioPipeline.Music("morning");
+            sso.FindProperty("dayLoop").objectReferenceValue = AudioPipeline.Music("home_lofi");
+            sso.FindProperty("calmLoop").objectReferenceValue = AudioPipeline.Music("investigate_calm");
+            sso.FindProperty("tenseLoop").objectReferenceValue = AudioPipeline.Music("investigate_tense");
+            sso.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // ---------------------------------------------------------------- looking at it
+
+        /// <summary>
+        /// Renders every place, hour and person as the player sees them into the folder in DCM_SHOTS (else Temp/StoryShots,
+        /// which Unity empties when it quits, so set DCM_SHOTS for a batchmode run),
+        /// without Play mode: Unity -batchmode -executeMethod DontCallMe.Editor.Story.StoryPipeline.Capture.
+        /// </summary>
+        [MenuItem("Tools/Don't Call Me/Story/Capture Views")]
+        public static void Capture()
+        {
+            string folder = System.Environment.GetEnvironmentVariable("DCM_SHOTS");
+            if (string.IsNullOrEmpty(folder))
+                folder = Path.Combine(ProjectRoot, "Temp/StoryShots");
+            Directory.CreateDirectory(folder);
+            EditorSceneManager.OpenScene(ScenePath);
+            var stage = Object.FindAnyObjectByType<StoryStage>();
+            var shots = new (string name, StoryPlace place, string eye, string target, string actor, string at)[]
+            {
+                ("home_table", StoryPlace.Home, "eye_morning", "table", null, null),
+                ("home_door", StoryPlace.Home, "eye_morning", "door", null, null),
+                ("home_tv", StoryPlace.Home, "eye_morning", "tv", null, null),
+                ("home_siwoo", StoryPlace.Home, "eye_morning", "@", "siwoo", "siwoo"),
+                ("home_mom", StoryPlace.Home, "eye_morning", "@", "mom", "mom"),
+                ("plant_line", StoryPlace.Plant, "eye_plant", "line", null, null),
+                ("plant_oh", StoryPlace.Plant, "eye_plant", "@", "oh", "oh"),
+                ("plant_taemin", StoryPlace.Plant, "eye_plant", "@", "taemin", "taemin"),
+                ("plant_vending", StoryPlace.Plant, "eye_vending", "@", "taemin", "taemin_vending"),
+                ("break", StoryPlace.Break, "eye_break", "break", null, null),
+                ("late", StoryPlace.PlantLate, "eye_late", "late", null, null),
+                ("bus", StoryPlace.Bus, "eye_bus", "bus", null, null),
+                ("bus_window", StoryPlace.Bus, "eye_bus", "bus_window", null, null),
+                ("night_door", StoryPlace.Night, "eye_night", "night_door", null, null),
+                ("night_fall", StoryPlace.Night, "eye_fall", "@down", "down", null),
+                ("night_arin", StoryPlace.Night, "eye_fall", "@bedside", "arin+down", "arin"),
+                ("night_watch", StoryPlace.Night, "eye_watch", "#PROP_Watch", null, null),
+            };
+            foreach (var s in shots)
+            {
+                stage.Go(s.place);
+                var target = s.target == "@bedside" ? Vector3.zero : s.target == "@down" ? stage.MomDown.transform.position : s.target.StartsWith("#") ? stage.Find(s.target.Substring(1)).position : s.target == "@" ? Vector3.zero : stage.Mark(s.target);
+                if (s.actor != null && s.actor.Contains("down"))
+                {
+                    stage.MomDown.SetActive(true);
+                    stage.SetChairFallen(true);
+                }
+                var actor = s.at != null ? stage.Actor(s.actor.Split('+')[0]) : null;
+                if (actor != null)
+                    target = stage.Mark(s.at) + (actor.Face - actor.transform.position);
+                actor?.Appear(stage.Mark(s.at), true);
+                if (s.target == "@bedside")
+                    target = stage.BedsideView;
+                stage.View.Cut(stage.Mark(s.eye), target, s.target == "@bedside" ? 66f : 62f);
+                stage.Tick(0.016f);
+                Shoot(stage.View.Camera, Path.Combine(folder, s.name + ".png"));
+            }
+            Debug.Log($"[StoryPipeline] {shots.Length} views in {folder}");
+        }
+
+        static void Shoot(Camera cam, string path)
+        {
+            var rt = new RenderTexture(1920, 1080, 24, RenderTextureFormat.ARGB32);
+            cam.targetTexture = rt;
+            // The first render after a scene change has no history or shadows yet.
+            cam.Render();
+            cam.Render();
+            cam.targetTexture = null;
+            RenderTexture.active = rt;
+            var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+            tex.Apply();
+            RenderTexture.active = null;
+            File.WriteAllBytes(path, tex.EncodeToPNG());
+            Object.DestroyImmediate(tex);
+            Object.DestroyImmediate(rt);
+        }
+    }
+}

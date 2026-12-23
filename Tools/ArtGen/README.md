@@ -57,6 +57,24 @@ The UI (UI Toolkit) takes its art from this folder too. It reuses printed art fr
 | The title logo and the title menu's icons (the Start button is the green 9-slice button, scaled up) | `ui_art.py` (`title_logo`, `title_icons`) |
 | Fonts | `Assets/_Game/UI/Fonts` (OFL, with their licences); the pipeline's font step builds an asset for every `.ttf` there, with fallbacks from `UIPipeline.FallbacksFor`. Reimport a style sheet that names a new font asset once the asset exists |
 
+## The Story's sets and people
+
+The Story scene (`Assets/_Game/Scenes/Story.unity`) is generated the same way, into `Assets/_Game/Art/Story`, `Prefabs/Story` and `UI/Sprites/pt_st_*.png`. It reuses the bedroom's helpers, shader and conventions.
+
+1. **People** — the figures that stand in the scenes (three frames: still, talking, blinking), Mom on the floor (`lying`: her own drawing, seen from above), the backs on the bus, and the portraits. The looks come from `Prototypes/Story/tools/portraits.py`, so the browser prototype and the game show the same faces; `LOOK` holds what the game draws differently (Arin's hair falls to both sides of her neck).
+   ```
+   python3 Tools/ArtGen/story_people.py [--sheet preview.png]
+   ```
+2. **Textures** — signs, labels, posters, the calendar, the TV's pictures and the city past the bus windows. `atlas_story.py` holds the atlas rectangles shared with the model's UVs. The contacts that are an office (Nuri Bank, 112, 1332) are `ui_art.py story_signs`.
+   ```
+   python3 Tools/ArtGen/tex_story.py
+   ```
+3. **Sets** — `home`, `plant`, `break` or `bus`, one FBX each. `MARK_*` empties place the camera, what it looks at, and the people; `PROP_*` can be picked up or moves; `DAY_*`, `LATE_*` and `NIGHT_*` show only at that time.
+   ```
+   /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P Tools/ArtGen/blender/story_sets.py -- home [--preview <folder>]
+   ```
+4. **Unity** — **Tools → Don't Call Me → Story → Run Full Pipeline** (materials from `materials_story.json`, prefabs with their lights, voices, the scene). **Run All, With Portraits and Captures** also imports the sprites; **Capture Views** renders every place to a folder (`DCM_SHOTS`; without it `Temp/StoryShots`, which Unity empties when it quits). Each place's sky, sun and ambient light are in `StoryStage.cs`; its lamps are placed in `StoryPipeline.cs`.
+
 ## Where to change things
 
 | What | Where |

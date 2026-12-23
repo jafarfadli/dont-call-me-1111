@@ -8,6 +8,8 @@ namespace DontCallMe.Data
     public enum DecisionKind { Ask, Test, Commit }
     public enum Verdict { GoAlong, Refuse, Verify }
     public enum ActionKind { Transfer, HangUp }
+    /// <summary>How a reply's button is coloured: plain, going along (gold) or refusing (red), as on the verdict.</summary>
+    public enum ReplyTone { Plain, Go, Refuse }
 
     /// <summary>
     /// One call: a small graph of nodes with two-option decisions, the hold (questions, pressure
@@ -38,6 +40,12 @@ namespace DontCallMe.Data
         public List<PressureBeat> beats = new List<PressureBeat>();
         [Tooltip("The verdicts offered on the call while the caller holds (go along, refuse).")]
         public VerdictInfo verdict = new VerdictInfo();
+
+        /// <summary>
+        /// The Story's calls: what the player has to answer while the caller waits. The questions are then the replies,
+        /// and there is no verdict panel. Built at run time, so not part of the saved calls.
+        /// </summary>
+        [NonSerialized] public string holdPrompt;
 
         [Tooltip("A video call: the caller's face on the phone (empty face: a voice call).")]
         public VideoCall video = new VideoCall();
@@ -185,6 +193,8 @@ namespace DontCallMe.Data
         public List<ConvLine> answer = new List<ConvLine>();
         [Tooltip("Optional: the ending that follows the answer (e.g. after saying no).")]
         public string endingId;
+        /// <summary>The Story's replies: the button's colour (not part of the saved calls).</summary>
+        [NonSerialized] public ReplyTone tone;
     }
 
     /// <summary>A line the holding caller says (with anything it delivers) at an in-game time.</summary>

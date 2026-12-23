@@ -1,0 +1,363 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2f8368b1b9ac41d69683bc5fd96d5d7, type: 3}
+  m_Name: StoryVoiceBank
+  m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.VoiceBank
+  entries:
+  - voice: 'Story: arin'
+    text: Doyun? How much? Okay. Breathe. I'm coming over.
+    clip: {fileID: 8300000, guid: 17f802e5a6c7e4a17921c2b009b70ae9, type: 3}
+  - voice: 'Story: arin'
+    text: Your mom? Call the bank, now! I'm coming.
+    clip: {fileID: 8300000, guid: 5a24028377ebc43d1b078d668f7a0438, type: 3}
+  - voice: 'Story: arin (ko)'
+    text: "\uB3C4\uC724\uC544? \uC5BC\uB9C8\uB098? \uC54C\uC558\uC5B4. \uC228 \uC26C\uC5B4.
+      \uB0B4\uAC00 \uAC08\uAC8C."
+    clip: {fileID: 8300000, guid: 01c0aa683cf4641889c27c038404399d, type: 3}
+  - voice: 'Story: arin (ko)'
+    text: "\uC5B4\uBA38\uB2D8\uC774? \uC9C0\uAE08 \uB2F9\uC7A5 \uC740\uD589\uC5D0
+      \uC804\uD654\uD574! \uB098\uB3C4 \uAC08\uAC8C."
+    clip: {fileID: 8300000, guid: 436c66e371c3647e581f715f25272a44, type: 3}
+  - voice: 'Story: bank adviser'
+    text: Done. Monday at ten, Guro branch. See you then.
+    clip: {fileID: 8300000, guid: 5430a5469241946b2a33852c7c68e16b, type: 3}
+  - voice: 'Story: bank adviser'
+    text: Hello, is this Mr. Han Doyun? This is Park Jiho, a loan adviser at Nuri
+      Bank's Guro branch.
+    clip: {fileID: 8300000, guid: 1240937aec81c42bfa1d2287177613fa, type: 3}
+  - voice: 'Story: bank adviser'
+    text: I can book you in for Monday at ten, if you like.
+    clip: {fileID: 8300000, guid: 42d19d48c87e44dc5bc32791e25a87a3, type: 3}
+  - voice: 'Story: bank adviser'
+    text: Of course. You can always call us on 1599-0000.
+    clip: {fileID: 8300000, guid: 8cefe666bf7894597947204f0cf9a116, type: 3}
+  - voice: 'Story: bank adviser'
+    text: There's nothing to pay today. Just bring your ID and your salary statement
+      to the branch.
+    clip: {fileID: 8300000, guid: 9ea4500ebb4c94ebc8fd2b2118bd6622, type: 3}
+  - voice: 'Story: bank adviser'
+    text: You asked us about refinancing last month. The government's 4.9 percent
+      program opened today, and your application qualifies.
+    clip: {fileID: 8300000, guid: 337624e8600a24ca3af1dc639e9a396a, type: 3}
+  - voice: 'Story: bank adviser'
+    text: Your father's private loan can be moved into it. You'd pay far less each
+      month.
+    clip: {fileID: 8300000, guid: 34e2a634171234d48b1aa0a870ceea92, type: 3}
+  - voice: 'Story: bank adviser (ko)'
+    text: "\uC544\uBC84\uB2D8 \uC0AC\uCC44\uB97C \uC774 \uB300\uCD9C\uB85C \uC62E\uAE30\uC2E4
+      \uC218 \uC788\uC5B4\uC694. \uB9E4\uB2EC \uB0B4\uC2DC\uB294 \uB3C8\uC774 \uD6E8\uC52C
+      \uC904\uC5B4\uC694."
+    clip: {fileID: 8300000, guid: 32eaecb5d030640478708bc69a59a98f, type: 3}
+  - voice: 'Story: bank adviser (ko)'
+    text: "\uC54C\uACA0\uC2B5\uB2C8\uB2E4. \uC5B8\uC81C\uB4E0 1599-0000\uC73C\uB85C
+      \uC5F0\uB77D \uC8FC\uC138\uC694."
+    clip: {fileID: 8300000, guid: 5756b507c6d134c5091ee9b835810cf6, type: 3}
+  - voice: 'Story: bank adviser (ko)'
+    text: "\uC5EC\uBCF4\uC138\uC694, \uD55C\uB3C4\uC724 \uACE0\uAC1D\uB2D8\uC774\uC2DC\uC8E0?
+      \uB204\uB9AC\uC740\uD589 \uAD6C\uB85C\uC9C0\uC810 \uB300\uCD9C\uC0C1\uB2F4\uC0AC
+      \uBC15\uC9C0\uD638\uC785\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 30afcb5e84481429a9254fa2b7f9ea87, type: 3}
+  - voice: 'Story: bank adviser (ko)'
+    text: "\uC608\uC57D\uB410\uC2B5\uB2C8\uB2E4. \uC6D4\uC694\uC77C 10\uC2DC, \uAD6C\uB85C\uC9C0\uC810\uC5D0\uC11C
+      \uBD50\uAC8C\uC694."
+    clip: {fileID: 8300000, guid: dea168e01b5bd444a982ad65db96d441, type: 3}
+  - voice: 'Story: bank adviser (ko)'
+    text: "\uC624\uB298 \uB0B4\uC2E4 \uB3C8\uC740 \uC5C6\uC5B4\uC694. \uC2E0\uBD84\uC99D\uC774\uB791
+      \uAE09\uC5EC\uBA85\uC138\uC11C\uB9CC \uAC00\uC9C0\uACE0 \uC9C0\uC810\uC5D0
+      \uC624\uC2DC\uBA74 \uB3FC\uC694."
+    clip: {fileID: 8300000, guid: 5ef5f04193ed542589de94892aafb35d, type: 3}
+  - voice: 'Story: bank adviser (ko)'
+    text: "\uC6D0\uD558\uC2DC\uBA74 \uC6D4\uC694\uC77C \uC624\uC804 10\uC2DC\uB85C
+      \uC608\uC57D\uD574 \uB4DC\uB9B4\uAC8C\uC694."
+    clip: {fileID: 8300000, guid: 47dba2c3bc5ab489a8f1ec35b835485e, type: 3}
+  - voice: 'Story: bank adviser (ko)'
+    text: "\uC9C0\uB09C\uB2EC \uB300\uD658\uB300\uCD9C \uBB38\uC758 \uC8FC\uC168\uC8E0.
+      \uC624\uB298 \uC5F0 4.9\uD37C\uC13C\uD2B8 \uC815\uBD80 \uB300\uD658\uB300\uCD9C\uC774
+      \uC5F4\uB838\uB294\uB370, \uC2E0\uCCAD\uD558\uC2E0 \uAC74\uC774 \uB300\uC0C1\uC774\uC5D0\uC694."
+    clip: {fileID: 8300000, guid: f3344867b230d488fa6fa66e3e90317d, type: 3}
+  - voice: 'Story: bank agent'
+    text: Nuri Bank fraud desk. I'm requesting a payment stop on the account you
+      sent to, now.
+    clip: {fileID: 8300000, guid: 9c9ada4b546164ed4ba320f7e8a3a879, type: 3}
+  - voice: 'Story: bank agent'
+    text: Nuri Bank. I've flagged your mother's account. The branch will hold any
+      transfer to a new account.
+    clip: {fileID: 8300000, guid: 9b1c72db143d0498ab6e8a167a022634, type: 3}
+  - voice: 'Story: bank agent'
+    text: Report it to the police too, and bring us the certificate within three
+      business days.
+    clip: {fileID: 8300000, guid: 3eb483378654442e28a3720484746adb, type: 3}
+  - voice: 'Story: bank agent (ko)'
+    text: "\uACBD\uCC30\uC5D0\uB3C4 \uC2E0\uACE0\uD558\uC2DC\uACE0, \uC0AC\uAC74\uC0AC\uACE0\uC0AC\uC2E4\uD655\uC778\uC6D0\uC744
+      3\uC601\uC5C5\uC77C \uC548\uC5D0 \uAC00\uC838\uC640 \uC8FC\uC138\uC694."
+    clip: {fileID: 8300000, guid: 13b3d4e6d04444852aecd30ddcf37ee8, type: 3}
+  - voice: 'Story: bank agent (ko)'
+    text: "\uB204\uB9AC\uC740\uD589 \uC0AC\uACE0\uC2E0\uACE0\uC13C\uD130\uC785\uB2C8\uB2E4.
+      \uC1A1\uAE08\uD558\uC2E0 \uACC4\uC88C\uC5D0 \uC9C0\uAE08 \uBC14\uB85C \uC9C0\uAE09\uC815\uC9C0
+      \uC694\uCCAD\uD558\uACA0\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 79cb27294983e47a18696c7ccd1d1208, type: 3}
+  - voice: 'Story: bank agent (ko)'
+    text: "\uB204\uB9AC\uC740\uD589\uC785\uB2C8\uB2E4. \uC5B4\uBA38\uB2D8 \uACC4\uC88C\uC5D0
+      \uD45C\uC2DC\uD574 \uB480\uC2B5\uB2C8\uB2E4. \uC9C0\uC810\uC5D0\uC11C \uC0C8
+      \uACC4\uC88C\uB85C \uAC00\uB294 \uC774\uCCB4\uB97C \uB9C9\uC744 \uAC70\uC608\uC694."
+    clip: {fileID: 8300000, guid: 344bade29313e4402ba2eb019e85745d, type: 3}
+  - voice: 'Story: detective'
+    text: At 15:12 your Nuri Bank account received three million won from a Ms. Lee
+      Oksoon. She's seventy-one. She was scammed this morning.
+    clip: {fileID: 8300000, guid: e67901afe8c86490d92766cc02aac68a, type: 3}
+  - voice: 'Story: detective'
+    text: If you want to check I'm real, call the station's main number and ask for
+      me. I leave at five.
+    clip: {fileID: 8300000, guid: ca32b61c9388a48d2870ab4f4bee6291, type: 3}
+  - voice: 'Story: detective'
+    text: I'm not asking you for anything over the phone. Come to the station tomorrow
+      at ten with your ID, and tell us how your account was used.
+    clip: {fileID: 8300000, guid: ee9be85c5393b4c9e838e6e2962a11c9, type: 3}
+  - voice: 'Story: detective'
+    text: It's five. I'll send you a summons by mail, then.
+    clip: {fileID: 8300000, guid: 2c2ab8ce687884f14a0d1e6f6f4c875c, type: 3}
+  - voice: 'Story: detective'
+    text: Mr. Han Doyun? Detective Ryu, Guro Police Station, financial crimes team.
+    clip: {fileID: 8300000, guid: 1d3f6dd3e0c904470a376a3a1ac61e52, type: 3}
+  - voice: 'Story: detective'
+    text: Thank you. Bring every message about that money.
+    clip: {fileID: 8300000, guid: 416b981b45d1d4096bed02074047ac3e, type: 3}
+  - voice: 'Story: detective'
+    text: Your account has been frozen as a fraud account. That happens automatically.
+    clip: {fileID: 8300000, guid: 6cda58f5055a046e89b4bab33a31b187, type: 3}
+  - voice: 'Story: detective (ko)'
+    text: "5\uC2DC\uB124\uC694. \uADF8\uB7FC \uCD9C\uC11D\uC694\uAD6C\uC11C\uB97C
+      \uC6B0\uD3B8\uC73C\uB85C \uBCF4\uB0B4\uACA0\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 9f43b1fe39ddb45dbbf16d79d87b31f7, type: 3}
+  - voice: 'Story: detective (ko)'
+    text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4. \uADF8 \uB3C8\uACFC \uAD00\uB828\uB41C
+      \uBA54\uC2DC\uC9C0\uB294 \uC804\uBD80 \uAC00\uC838\uC624\uC138\uC694."
+    clip: {fileID: 8300000, guid: 805d7abcba5494543bea5ecfb69480b1, type: 3}
+  - voice: 'Story: detective (ko)'
+    text: "\uC624\uB298 15\uC2DC 12\uBD84\uC5D0 \uD55C\uB3C4\uC724 \uC528 \uB204\uB9AC\uC740\uD589
+      \uACC4\uC88C\uB85C \uC774\uC625\uC21C \uC528\uAC00 300\uB9CC \uC6D0\uC744 \uBCF4\uB0C8\uC2B5\uB2C8\uB2E4.
+      \uC77C\uD754\uD55C \uC0B4 \uC5B4\uB974\uC2E0\uC774\uACE0, \uC624\uB298 \uC624\uC804\uC5D0
+      \uC0AC\uAE30\uB97C \uB2F9\uD558\uC168\uC5B4\uC694."
+    clip: {fileID: 8300000, guid: 150cf4150e22d41f9bfd1ff5c91e0091, type: 3}
+  - voice: 'Story: detective (ko)'
+    text: "\uC804\uD654\uB85C\uB294 \uC544\uBB34\uAC83\uB3C4 \uC694\uAD6C\uD558\uC9C0
+      \uC54A\uC2B5\uB2C8\uB2E4. \uB0B4\uC77C \uC624\uC804 10\uC2DC\uC5D0 \uC2E0\uBD84\uC99D
+      \uAC00\uC9C0\uACE0 \uACBD\uCC30\uC11C\uB85C \uC624\uC154\uC11C, \uACC4\uC88C\uAC00
+      \uC5B4\uB5BB\uAC8C \uC4F0\uC600\uB294\uC9C0 \uB9D0\uC500\uD574 \uC8FC\uC138\uC694."
+    clip: {fileID: 8300000, guid: df8b1ff97544943fda3a4098f4c5e1aa, type: 3}
+  - voice: 'Story: detective (ko)'
+    text: "\uC81C\uAC00 \uC9C4\uC9DC\uC778\uC9C0 \uD655\uC778\uD558\uC2DC\uB824\uBA74
+      \uACBD\uCC30\uC11C \uB300\uD45C\uBC88\uD638\uB85C \uC804\uD654\uD574\uC11C
+      \uC800\uB97C \uCC3E\uC73C\uC138\uC694. \uC800\uB294 5\uC2DC\uC5D0 \uD1F4\uADFC\uD569\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: ded0b4490c1d74b8a84cb174b6b09749, type: 3}
+  - voice: 'Story: detective (ko)'
+    text: "\uD55C\uB3C4\uC724 \uC528 \uACC4\uC88C\uB294 \uC0AC\uAE30\uC774\uC6A9\uACC4\uC88C\uB85C
+      \uC9C0\uAE09\uC815\uC9C0\uB410\uC2B5\uB2C8\uB2E4. \uC790\uB3D9\uC73C\uB85C
+      \uADF8\uB807\uAC8C \uB3FC\uC694."
+    clip: {fileID: 8300000, guid: 4c88d0ef130084ecabb30ec2b3d52fa5, type: 3}
+  - voice: 'Story: detective (ko)'
+    text: "\uD55C\uB3C4\uC724 \uC528\uC8E0? \uAD6C\uB85C\uACBD\uCC30\uC11C \uC9C0\uB2A5\uBC94\uC8C4\uC218\uC0AC\uD300
+      \uB958 \uD615\uC0AC\uC785\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 51f9a8ee07b9644cc82f6a098a89af0a, type: 3}
+  - voice: 'Story: fake detective'
+    text: And don't tell anyone, not even your family. It's a confidential investigation.
+      I need it done before five.
+    clip: {fileID: 8300000, guid: 0da4a53fe083549e9b8193ad64fa53ed, type: 3}
+  - voice: 'Story: fake detective'
+    text: Good. Stay on the line until it's done.
+    clip: {fileID: 8300000, guid: 833cca6ed15d54dd887b40a38e192020, type: 3}
+  - voice: 'Story: fake detective'
+    text: Hello? You have until five. I'll call again.
+    clip: {fileID: 8300000, guid: 699017a91e2be435d821791742b092fe, type: 3}
+  - voice: 'Story: fake detective'
+    text: Mr. Han Doyun? Detective Ryu, Guro Police Station, financial crimes team.
+    clip: {fileID: 8300000, guid: 1a7a75b01487741b1a801d8bdbe6cd4e, type: 3}
+  - voice: 'Story: fake detective'
+    text: 'To prove you''re innocent, move your savings to a safe account monitored
+      by the Financial Supervisory Service: Seoul Savings, nine one zero, four zero
+      two, one one eight eight three three.'
+    clip: {fileID: 8300000, guid: 616aac29698044e7d9ec776efa0abd90, type: 3}
+  - voice: 'Story: fake detective'
+    text: You'll be charged as an accomplice unless you cooperate.
+    clip: {fileID: 8300000, guid: 9636456f7c2d94076a114ea190c7280d, type: 3}
+  - voice: 'Story: fake detective'
+    text: Your Nuri Bank account was used by a fraud ring. A victim lost three million
+      won into it today.
+    clip: {fileID: 8300000, guid: bb19778974a4c46608a0c01e9181769b, type: 3}
+  - voice: 'Story: fake detective (ko)'
+    text: "\uADF8\uB9AC\uACE0 \uAC00\uC871\uC5D0\uAC8C\uB3C4 \uB9D0\uD558\uC9C0 \uB9C8\uC138\uC694.
+      \uBE44\uACF5\uAC1C \uC218\uC0AC\uC785\uB2C8\uB2E4. 5\uC2DC \uC804\uC5D0 \uB05D\uB0B4\uC154\uC57C
+      \uD574\uC694."
+    clip: {fileID: 8300000, guid: 86e7dae55cbd44f96a41cdc5a7a40143, type: 3}
+  - voice: 'Story: fake detective (ko)'
+    text: "\uBB34\uC8C4\uB97C \uC785\uC99D\uD558\uC2DC\uB824\uBA74 \uAE08\uC735\uAC10\uB3C5\uC6D0\uC774
+      \uAD00\uB9AC\uD558\uB294 \uC548\uC804\uACC4\uC88C\uB85C \uC608\uAE08\uC744
+      \uC62E\uAE30\uC138\uC694. \uC11C\uC6B8\uC800\uCD95\uC740\uD589 \uAD6C\uC77C\uACF5,
+      \uC0AC\uACF5\uC774, \uC77C\uC77C\uD314\uD314\uC0BC\uC0BC\uC785\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 11604d66cb14343f5887ec3bd933e989, type: 3}
+  - voice: 'Story: fake detective (ko)'
+    text: "\uC5EC\uBCF4\uC138\uC694? 5\uC2DC\uAE4C\uC9C0\uC785\uB2C8\uB2E4. \uB2E4\uC2DC
+      \uC804\uD654\uD558\uC8E0."
+    clip: {fileID: 8300000, guid: e22fd9638113b4b429256e9bdb770b07, type: 3}
+  - voice: 'Story: fake detective (ko)'
+    text: "\uC88B\uC2B5\uB2C8\uB2E4. \uB05D\uB0A0 \uB54C\uAE4C\uC9C0 \uC804\uD654
+      \uB04A\uC9C0 \uB9C8\uC138\uC694."
+    clip: {fileID: 8300000, guid: e196e736f21bf47789b9c192a04000c7, type: 3}
+  - voice: 'Story: fake detective (ko)'
+    text: "\uD55C\uB3C4\uC724 \uC528 \uB204\uB9AC\uC740\uD589 \uACC4\uC88C\uAC00
+      \uC0AC\uAE30 \uC870\uC9C1\uC5D0 \uC774\uC6A9\uB410\uC2B5\uB2C8\uB2E4. \uC624\uB298
+      \uD53C\uD574\uC790\uAC00 \uADF8 \uACC4\uC88C\uB85C 300\uB9CC \uC6D0\uC744 \uC783\uC5C8\uC5B4\uC694."
+    clip: {fileID: 8300000, guid: 6e11efa455cf44235876f2110c42dc8d, type: 3}
+  - voice: 'Story: fake detective (ko)'
+    text: "\uD55C\uB3C4\uC724 \uC528\uC8E0? \uAD6C\uB85C\uACBD\uCC30\uC11C \uC9C0\uB2A5\uBC94\uC8C4\uC218\uC0AC\uD300
+      \uB958 \uD615\uC0AC\uC785\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: d5c87e76815aa48fba45f8fcadccce6a, type: 3}
+  - voice: 'Story: fake detective (ko)'
+    text: "\uD611\uC870\uD558\uC9C0 \uC54A\uC73C\uC2DC\uBA74 \uACF5\uBC94\uC73C\uB85C
+      \uC785\uAC74\uB429\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 7519cd0066c794836bf9f8b3bd62bc5c, type: 3}
+  - voice: 'Story: FSS 1332'
+    text: Financial Supervisory Service. I've requested a payment stop on that account.
+    clip: {fileID: 8300000, guid: db951bc64fdd1462d92799584051ac35, type: 3}
+  - voice: 'Story: FSS 1332 (ko)'
+    text: "\uAE08\uC735\uAC10\uB3C5\uC6D0\uC785\uB2C8\uB2E4. \uADF8 \uACC4\uC88C\uC5D0
+      \uC9C0\uAE09\uC815\uC9C0\uB97C \uC694\uCCAD\uD588\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 0c436427efa8246988ed62c3fe7bcea3, type: 3}
+  - voice: 'Story: loan adviser'
+    text: Hello, is this Mr. Han Doyun? This is Park Jiho, a loan adviser at Nuri
+      Bank.
+    clip: {fileID: 8300000, guid: 80a25bb5590eb40d68bf906aafad459c, type: 3}
+  - voice: 'Story: loan adviser'
+    text: If you repay one million five hundred thousand of the old loan today, through
+      our settlement account, the new loan pays out on Monday.
+    clip: {fileID: 8300000, guid: 40c4c5e5b7d734c0b91b8a3a6ae7c8c3, type: 3}
+  - voice: 'Story: loan adviser'
+    text: I'm calling about your late father's private loan. Thirty-eight million
+      won, at forty percent a year.
+    clip: {fileID: 8300000, guid: c4030b8a9d0844ac5b70f233ab440d28, type: 3}
+  - voice: 'Story: loan adviser'
+    text: "Sir, this offer ends today. If you hang up now\u2014"
+    clip: {fileID: 8300000, guid: f1de0e20f4aed4d50821354e907e9e5c, type: 3}
+  - voice: 'Story: loan adviser'
+    text: Thank you, Mr. Han. You'll hear from us on Monday.
+    clip: {fileID: 8300000, guid: 511da9abc4b46413082755587fb53b26, type: 3}
+  - voice: 'Story: loan adviser'
+    text: 'The settlement account is under our manager''s name: Choi Minseok, Hanbit
+      Bank, three zero two, one one eight, four four five nine two zero.'
+    clip: {fileID: 8300000, guid: adf3aa8a61cce4629a181a05fe27cc02, type: 3}
+  - voice: 'Story: loan adviser'
+    text: There's a government refinancing program at 4.9 percent, and you qualify.
+      But your credit record needs a quick fix first.
+    clip: {fileID: 8300000, guid: ba07fdd251c324138935d371ea259691, type: 3}
+  - voice: 'Story: loan adviser (ko)'
+    text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4, \uACE0\uAC1D\uB2D8. \uC6D4\uC694\uC77C\uC5D0
+      \uC5F0\uB77D\uB4DC\uB9B4\uAC8C\uC694."
+    clip: {fileID: 8300000, guid: 4b945940ccc89469c9f46f7a225ff4c6, type: 3}
+  - voice: 'Story: loan adviser (ko)'
+    text: "\uACE0\uAC1D\uB2D8, \uC774 \uC870\uAC74\uC740 \uC624\uB298\uAE4C\uC9C0\uB9CC\uC774\uC5D0\uC694.
+      \uC9C0\uAE08 \uB04A\uC73C\uC2DC\uBA74\u2014"
+    clip: {fileID: 8300000, guid: 075a12120ec154c0eb003759ab21c26f, type: 3}
+  - voice: 'Story: loan adviser (ko)'
+    text: "\uB3CC\uC544\uAC00\uC2E0 \uC544\uBC84\uB2D8 \uC0AC\uCC44 \uAC74\uC73C\uB85C
+      \uC5F0\uB77D\uB4DC\uB838\uC5B4\uC694. 3,800\uB9CC \uC6D0, \uC5F0 40\uD37C\uC13C\uD2B8
+      \uC774\uC790\uC8E0."
+    clip: {fileID: 8300000, guid: e70fec1cfb6ce4bf6916c86006b80e49, type: 3}
+  - voice: 'Story: loan adviser (ko)'
+    text: "\uC5EC\uBCF4\uC138\uC694, \uD55C\uB3C4\uC724 \uACE0\uAC1D\uB2D8\uC774\uC2DC\uC8E0?
+      \uB204\uB9AC\uC740\uD589 \uB300\uCD9C\uC0C1\uB2F4\uC0AC \uBC15\uC9C0\uD638\uC785\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: f48bdba878cfd40beb5439dbbc4d0b42, type: 3}
+  - voice: 'Story: loan adviser (ko)'
+    text: "\uC5F0 4.9\uD37C\uC13C\uD2B8 \uC815\uBD80 \uB300\uD658\uB300\uCD9C\uC774
+      \uC788\uB294\uB370 \uACE0\uAC1D\uB2D8\uC774 \uB300\uC0C1\uC774\uC138\uC694.
+      \uB2E4\uB9CC \uC2E0\uC6A9 \uAE30\uB85D\uBD80\uD130 \uC815\uB9AC\uD558\uC154\uC57C
+      \uD574\uC694."
+    clip: {fileID: 8300000, guid: ed865eb53d108474688c1df5a16ed1d5, type: 3}
+  - voice: 'Story: loan adviser (ko)'
+    text: "\uC624\uB298 \uAE30\uC874 \uB300\uCD9C \uC911 150\uB9CC \uC6D0\uC744 \uC800\uD76C
+      \uC815\uC0B0 \uACC4\uC88C\uB85C \uC0C1\uD658\uD558\uC2DC\uBA74, \uC6D4\uC694\uC77C\uC5D0
+      \uC0C8 \uB300\uCD9C\uC774 \uB098\uAC11\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: ddef35ef3c8bd4d3cb312101831f372e, type: 3}
+  - voice: 'Story: loan adviser (ko)'
+    text: "\uC815\uC0B0 \uACC4\uC88C\uB294 \uC800\uD76C \uD300\uC7A5\uB2D8 \uBA85\uC758\uC608\uC694.
+      \uD55C\uBE5B\uC740\uD589 \uC0BC\uACF5\uC774, \uC77C\uC77C\uD314, \uC0AC\uC0AC\uC624\uAD6C\uC774\uACF5,
+      \uCD5C\uBBFC\uC11D."
+    clip: {fileID: 8300000, guid: e5078249dab0f4c1d9b988ea221b03f7, type: 3}
+  - voice: 'Story: mom'
+    text: Doyun-ah... a prosecutor called. He says your account is part of a crime.
+    clip: {fileID: 8300000, guid: c9d0aa17310764aa083c52e6c4917d00, type: 3}
+  - voice: 'Story: mom'
+    text: He says I mustn't stay on the phone with anyone. Don't be angry, okay?
+    clip: {fileID: 8300000, guid: ec1fb54fd1eff49a1a8a9605b7188fd3, type: 3}
+  - voice: 'Story: mom'
+    text: If I move my savings to a safe account, they won't arrest you. I'm at the
+      bank now.
+    clip: {fileID: 8300000, guid: b8b63f50f1e8f403490b34dccaf81324, type: 3}
+  - voice: 'Story: mom'
+    text: Oh, Doyun... It's only money. Come home.
+    clip: {fileID: 8300000, guid: 41ad8a65936284f07aed1f72958f553a, type: 3}
+  - voice: 'Story: mom (ko)'
+    text: "\uB2E4\uB978 \uC0AC\uB78C\uC774\uB791\uC740 \uD1B5\uD654\uD558\uBA74 \uC548
+      \uB41C\uB300. \uD654\uB0B4\uC9C0 \uB9C8, \uC751?"
+    clip: {fileID: 8300000, guid: a70a9e9cdd3d24af5a41b20855fba5f7, type: 3}
+  - voice: 'Story: mom (ko)'
+    text: "\uB3C4\uC724\uC544\u2026 \uAC80\uC0AC\uB77C\uB294 \uC0AC\uB78C\uC774 \uC804\uD654\uD588\uC5B4.
+      \uB124 \uACC4\uC88C\uAC00 \uBC94\uC8C4\uC5D0 \uC4F0\uC600\uB300."
+    clip: {fileID: 8300000, guid: 5364220a9dd2143c387ed51a55775ca4, type: 3}
+  - voice: 'Story: mom (ko)'
+    text: "\uC544\uC774\uACE0, \uB3C4\uC724\uC544\u2026 \uB3C8\uC740 \uB610 \uBC8C\uBA74
+      \uB3FC. \uC9D1\uC5D0 \uC640."
+    clip: {fileID: 8300000, guid: 5226b003362d64ec593b55c979b1add3, type: 3}
+  - voice: 'Story: mom (ko)'
+    text: "\uC5C4\uB9C8 \uC608\uAE08\uC744 \uC548\uC804\uACC4\uC88C\uB85C \uC62E\uAE30\uBA74
+      \uB108\uB97C \uC548 \uC7A1\uC544\uAC04\uB300. \uC5C4\uB9C8 \uC9C0\uAE08 \uC740\uD589\uC774\uC57C."
+    clip: {fileID: 8300000, guid: ef9a11d7a99cb4c9fa5f277accfb68e2, type: 3}
+  - voice: 'Story: network message'
+    text: The number you are calling is busy.
+    clip: {fileID: 8300000, guid: d584fd9b327fe4c6daa02c7f56fdedc0, type: 3}
+  - voice: 'Story: network message'
+    text: The phone you are calling is switched off.
+    clip: {fileID: 8300000, guid: 158e346623df04a3cbdcb58d64a852ec, type: 3}
+  - voice: 'Story: network message (ko)'
+    text: "\uC804\uD654\uAE30\uAC00 \uAEBC\uC838 \uC788\uC5B4 \uC5F0\uACB0\uD560
+      \uC218 \uC5C6\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 7bcafbc83f8764ee8b36e8817f56b77d, type: 3}
+  - voice: 'Story: network message (ko)'
+    text: "\uD1B5\uD654 \uC911\uC774\uC5B4\uC11C \uC5F0\uACB0\uD560 \uC218 \uC5C6\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: e8becb0ba487d4cebb398b3eecaedf06, type: 3}
+  - voice: 'Story: police 112'
+    text: Come to the station for the certificate.
+    clip: {fileID: 8300000, guid: 4a6ccaacdfc7244f7bcf6575d50984ea, type: 3}
+  - voice: 'Story: police 112'
+    text: Police. Officers are on their way to the branch. Keep trying her phone.
+    clip: {fileID: 8300000, guid: 311570c5661524ee1895a43e9c038515, type: 3}
+  - voice: 'Story: police 112'
+    text: Police. We've logged your report and asked the bank to freeze that account.
+    clip: {fileID: 8300000, guid: 1b30119ecb4f442019452300544c5887, type: 3}
+  - voice: 'Story: police 112 (ko)'
+    text: "\uACBD\uCC30\uC785\uB2C8\uB2E4. \uACBD\uCC30\uAD00\uC774 \uC9C0\uC810\uC73C\uB85C
+      \uCD9C\uB3D9\uD588\uC2B5\uB2C8\uB2E4. \uC5B4\uBA38\uB2D8\uAED8 \uACC4\uC18D
+      \uC804\uD654\uD574 \uBCF4\uC138\uC694."
+    clip: {fileID: 8300000, guid: 3537ac4e619f344e9b228a29e6d40b64, type: 3}
+  - voice: 'Story: police 112 (ko)'
+    text: "\uACBD\uCC30\uC785\uB2C8\uB2E4. \uC2E0\uACE0 \uC811\uC218\uD588\uACE0,
+      \uC740\uD589\uC5D0 \uADF8 \uACC4\uC88C \uC9C0\uAE09\uC815\uC9C0\uB97C \uC694\uCCAD\uD588\uC2B5\uB2C8\uB2E4."
+    clip: {fileID: 8300000, guid: 9d2e1d61bf08a4683b7ad62c5babb3ba, type: 3}
+  - voice: 'Story: police 112 (ko)'
+    text: "\uD655\uC778\uC6D0\uC740 \uACBD\uCC30\uC11C\uC5D0 \uC624\uC154\uC11C \uBC1B\uC73C\uC138\uC694."
+    clip: {fileID: 8300000, guid: c997a69da12214548b4fbc7255c9ce0b, type: 3}
+  - voice: 'Story: siwoo'
+    text: Hyung? Mom? The bank is right by school. I'm running there now!
+    clip: {fileID: 8300000, guid: 8382a92dd5abe44dc890686f5b614730, type: 3}
+  - voice: 'Story: siwoo (ko)'
+    text: "\uD615? \uC5C4\uB9C8\uAC00? \uC740\uD589 \uD559\uAD50 \uBC14\uB85C \uC55E\uC774\uC57C.
+      \uC9C0\uAE08 \uB6F0\uC5B4\uAC08\uAC8C!"
+    clip: {fileID: 8300000, guid: 20ca253af91504a06a9af01301e5c7e1, type: 3}

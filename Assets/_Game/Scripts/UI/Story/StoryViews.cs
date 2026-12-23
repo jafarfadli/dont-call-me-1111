@@ -1,0 +1,416 @@
+using System;
+using System.Collections.Generic;
+using DontCallMe.Data;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace DontCallMe.UI
+{
+    /// <summary>
+    /// Along the top of the Story: the day's six beats with where Doyun is now, the money in the bank and the
+    /// chaos meter. The clock is the HUD's own tag at the left.
+    /// </summary>
+    public class StoryBar
+    {
+        public VisualElement Root { get; }
+
+        readonly List<VisualElement> nodes = new List<VisualElement>();
+        readonly VisualElement money;
+        readonly Label moneyLabel;
+        readonly Label moneyValue;
+        readonly VisualElement chaos;
+        readonly VisualElement chaosFill;
+
+        public StoryBar(IReadOnlyList<(string time, string label)> beats)
+        {
+            Root = UIKit.Div("story-top");
+            var path = UIKit.Div("story-path");
+            foreach (var (time, label) in beats)
+            {
+                var node = UIKit.Div("story-path__node");
+                node.Add(UIKit.Div("story-path__dot"));
+                node.Add(UIKit.Text(time, "story-path__time"));
+                node.Add(UIKit.Text(label, "story-path__label"));
+                nodes.Add(node);
+                path.Add(node);
+            }
+            Root.Add(path);
+
+            var side = UIKit.Div("story-state");
+            money = UIKit.Div("story-money");
+            moneyLabel = UIKit.Text(Loc.T("Nuri Bank"), "story-state__label");
+            moneyValue = UIKit.Text("", "story-money__value");
+            money.Add(moneyLabel);
+            money.Add(moneyValue);
+            side.Add(money);
+            chaos = UIKit.Div("story-chaos");
+            chaos.Add(UIKit.Text(Loc.T("Chaos"), "story-state__label"));
+            var bar = UIKit.Div("story-chaos__bar");
+            chaosFill = UIKit.Div("story-chaos__fill");
+            bar.Add(chaosFill);
+            chaos.Add(bar);
+            side.Add(chaos);
+            Root.Add(side);
+            Root.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
+        }
+
+        public void SetBeat(int now)
+        {
+            for (int i = 0; i < nodes.Count; i++)
+            {
+                nodes[i].EnableInClassList("story-path__node--done", i < now);
+                nodes[i].EnableInClassList("story-path__node--now", i == now);
+            }
+        }
+
+        public void SetMoney(long balance, bool frozen)
+        {
+            moneyLabel.text = frozen ? Loc.T("Nuri Bank · frozen") : Loc.T("Nuri Bank");
+            moneyValue.text = FactText.Won(balance);
+            money.EnableInClassList("story-money--frozen", frozen);
+        }
+
+        /// <param name="bump">It just changed: the meter jumps.</param>
+        public void SetChaos(int value, bool bump)
+        {
+            chaosFill.style.width = Length.Percent(value);
+            chaos.EnableInClassList("story-chaos--high", value >= 50);
+            if (!bump)
+                return;
+            chaos.AddToClassList("story-chaos--bump");
+            chaos.schedule.Execute(() => chaos.RemoveFromClassList("story-chaos--bump")).ExecuteLater(220);
+        }
+    }
+
+    /// <summary>
+    /// The words of a scene, on paper along the lower edge: who speaks (portrait and name), the text as it is
+    /// written out, and the choices. Thoughts are in Doyun's hand; what just happens has no name.
+    /// </summary>
+    public class StoryBox
+    {
+        public VisualElement Root { get; }
+        public bool Typing => item != null;
+        public bool HasChoices => choices.childCount > 0;
+
+        readonly VisualElement portrait;
+        readonly Label name;
+        readonly Label text;
+        readonly Label more;
+        readonly VisualElement choices;
+        IVisualElementScheduledItem item;
+        string full = "";
+
+        public StoryBox()
+        {
+            Root = UIKit.Div("story-box");
+            portrait = UIKit.Portrait(null, "story-box__portrait");
+            Root.Add(portrait);
+            var col = UIKit.Div("story-box__col");
+            name = UIKit.Text("", "story-box__name");
+            col.Add(name);
+            text = UIKit.Text("", "story-box__text");
+            col.Add(text);
+            choices = UIKit.Div("story-box__choices");
+            col.Add(choices);
+            Root.Add(col);
+            more = UIKit.Text("▼", "story-box__more");
+            Root.Add(more);
+            SetVisible(false);
+        }
+
+        public void SetVisible(bool on) => Root.EnableInClassList("story-box--on", on);
+
+        /// <param name="kind">"think", "narration", "note" (the letter's hand) or null for speech.</param>
+        public void Say(string who, string portraitId, string line, string kind, float seconds)
+        {
+            choices.Clear();
+            name.text = who ?? "";
+            name.Hide(string.IsNullOrEmpty(who));
+            portrait.Hide(string.IsNullOrEmpty(portraitId));
+            if (!string.IsNullOrEmpty(portraitId))
+                UIKit.SetImage(portrait, UISkin.Tex(portraitId));
+            Root.EnableInClassList("story-box--think", kind == "think");
+            Root.EnableInClassList("story-box--narration", kind == "narration");
+            more.RemoveFromClassList("story-box__more--on");
+            Type(line, seconds);
+        }
+
+        /// <summary>Writes the text out; the rest is there but clear, so the lines do not jump as they fill.</summary>
+        void Type(string line, float seconds)
+        {
+            Finish();
+            full = line;
+            if (seconds <= 0f)
+            {
+                Finish();
+                return;
+            }
+            float elapsed = 0f;
+            text.text = "<alpha=#00>" + line;
+            item = text.schedule.Execute(timer =>
+            {
+                elapsed += timer.deltaTime / 1000f * Time.timeScale;
+                int n = Mathf.Clamp(Mathf.CeilToInt(line.Length * elapsed / seconds), 0, line.Length);
+                if (n >= line.Length)
+                    Finish();
+                else
+                    text.text = line.Substring(0, n) + "<alpha=#00>" + line.Substring(n);
+            }).Every(24);
+        }
+
+        /// <summary>All of the text at once.</summary>
+        public void Finish()
+        {
+            item?.Pause();
+            item = null;
+            text.text = full;
+        }
+
+        /// <summary>The mark that says the player can go on.</summary>
+        public void SetMore(bool on) => more.EnableInClassList("story-box__more--on", on);
+
+        public void Ask(IReadOnlyList<string> options, Action<int> pick)
+        {
+            SetMore(false);
+            choices.Clear();
+            for (int i = 0; i < options.Count; i++)
+            {
+                int index = i;
+                var b = new Button(() => pick(index)) { focusable = false };
+                b.AddToClassList("btn");
+                b.AddToClassList("option");
+                b.AddToClassList("story-choice");
+                b.Add(UIKit.Text((i + 1).ToString(), "option__key"));
+                b.Add(UIKit.Text(options[i], "option__text"));
+                choices.Add(b);
+            }
+        }
+
+        public void ClearChoices() => choices.Clear();
+    }
+
+    /// <summary>The letter in the red envelope, held up to read.</summary>
+    public class StoryLetter
+    {
+        public VisualElement Root { get; }
+
+        public StoryLetter(string text)
+        {
+            Root = UIKit.Div("story-letter-shade");
+            var paper = UIKit.Div("story-letter");
+            paper.Add(UIKit.Div("story-letter__flap"));
+            paper.Add(UIKit.Text(text, "story-letter__text"));
+            paper.Add(UIKit.Text(Loc.T("Space  go on"), "story-letter__hint"));
+            Root.Add(paper);
+            Root.schedule.Execute(() => paper.AddToClassList("story-letter--in")).ExecuteLater(30);
+        }
+    }
+
+    /// <summary>The black card between two beats: the hour and the place.</summary>
+    public class StoryBeatCard
+    {
+        public VisualElement Root { get; }
+
+        public StoryBeatCard(string time, string place)
+        {
+            Root = UIKit.Div("story-beat");
+            Root.Add(UIKit.Text(time, "story-beat__time"));
+            Root.Add(UIKit.Text(place, "story-beat__place"));
+            // Presses do not go through to the room while the place changes behind it.
+            Root.pickingMode = PickingMode.Position;
+        }
+
+        public void SetShown(bool on) => Root.EnableInClassList("story-beat--on", on);
+    }
+
+    /// <summary>
+    /// The recovery stage at the left edge: what is happening, the time left, how much is gone, stopped or at
+    /// risk, and Done once the money is stopped. The calls are made from the phone's contacts.
+    /// </summary>
+    public class RecoverySheet
+    {
+        public VisualElement Root { get; }
+        public event Action DoneClicked;
+
+        readonly Label time;
+        readonly VisualElement gone;
+        readonly VisualElement safe;
+        readonly Label lost;
+        readonly Label left;
+        readonly Label status;
+        readonly Button done;
+
+        public RecoverySheet(string title, string intro, string risk)
+        {
+            Root = UIKit.Div("story-recovery", "paper");
+            Root.Add(UIKit.Text(title, "section"));
+            Root.Add(UIKit.Text(intro, "story-recovery__intro"));
+            time = UIKit.Text("", "story-recovery__time");
+            Root.Add(time);
+            Root.Add(UIKit.Text(risk, "story-recovery__risk"));
+            var bar = UIKit.Div("story-recovery__bar");
+            gone = UIKit.Div("story-recovery__gone");
+            safe = UIKit.Div("story-recovery__safe");
+            bar.Add(gone);
+            bar.Add(safe);
+            Root.Add(bar);
+            var legend = UIKit.Div("story-recovery__legend");
+            lost = UIKit.Text("", "story-recovery__lost");
+            left = UIKit.Text("", "story-recovery__left");
+            legend.Add(lost);
+            legend.Add(left);
+            Root.Add(legend);
+            status = UIKit.Text(Loc.T("Call from the phone's contacts, or with the number keys. The clock keeps running while you talk."), "story-recovery__status");
+            Root.Add(status);
+            done = UIKit.Btn(Loc.T("Done"), () => DoneClicked?.Invoke(), "btn--green");
+            done.SetEnabled(false);
+            Root.Add(done);
+        }
+
+        public void SetTime(float seconds, bool urgent)
+        {
+            int s = Mathf.CeilToInt(Mathf.Max(0f, seconds));
+            time.text = $"{s / 60}:{s % 60:00}";
+            time.EnableInClassList("story-recovery__time--urgent", urgent);
+        }
+
+        public void SetMoney(long atRisk, long lostNow, bool stopped)
+        {
+            float part = atRisk > 0 ? (float)((double)lostNow / atRisk) : 0f;
+            gone.style.width = Length.Percent(part * 100f);
+            safe.style.width = Length.Percent(stopped ? (1f - part) * 100f : 0f);
+            lost.text = Loc.F("Lost {0}", FactText.Won(lostNow));
+            left.text = Loc.F(stopped ? "Stopped {0}" : "At risk {0}", FactText.Won(atRisk - lostNow));
+        }
+
+        /// <param name="tone">"good", "bad" or null.</param>
+        public void SetStatus(string text, string tone = null)
+        {
+            status.text = text;
+            status.EnableInClassList("story-recovery__status--good", tone == "good");
+            status.EnableInClassList("story-recovery__status--bad", tone == "bad");
+        }
+
+        public void SetDone(bool on) => done.SetEnabled(on);
+    }
+
+    /// <summary>The clock running back from 23:40 to the same morning.</summary>
+    public class StoryRewind
+    {
+        public VisualElement Root { get; }
+        readonly Label clock;
+        readonly Label text;
+
+        public StoryRewind()
+        {
+            Root = UIKit.Div("story-rewind");
+            clock = UIKit.Text("23:40", "story-rewind__clock");
+            Root.Add(clock);
+            text = UIKit.Text("", "story-rewind__text");
+            Root.Add(text);
+            Root.schedule.Execute(() => Root.AddToClassList("story-rewind--on")).ExecuteLater(20);
+        }
+
+        public void SetClock(string time) => clock.text = time;
+
+        public void SetText(string line)
+        {
+            text.text = line;
+            text.AddToClassList("story-rewind__text--on");
+        }
+    }
+
+    /// <summary>The card before the chapter: what it is, and the keys.</summary>
+    public class StoryStartCard
+    {
+        public VisualElement Root { get; }
+
+        public StoryStartCard(Action onStart, Action onMenu)
+        {
+            Root = UIKit.Div("modal");
+            var box = UIKit.Div("modal__box", "paper", "story-card");
+            box.Add(UIKit.Text(Loc.T("STORY · CHAPTER 1"), "section"));
+            box.Add(UIKit.Text(Loc.T("Payday"), "story-card__title"));
+            box.Add(UIKit.Text(Loc.T("Doyun is 25 and the only one bringing money home. Today is payday."), "modal__text"));
+            var keys = UIKit.Div("training-keys", "training-keys--card");
+            keys.Add(Key(Loc.T("Space"), Loc.T("Go on. A click does the same.")));
+            keys.Add(Key("1 - 4", Loc.T("Choose. What you choose stays with you.")));
+            keys.Add(Key("Tab", Loc.T("Your phone: chats, contacts, the bank and CheckFirst.")));
+            keys.Add(Key(Loc.T("Drag"), Loc.T("Look around.")));
+            box.Add(keys);
+            box.Add(UIKit.Text(Loc.T("About 15 minutes, with sound."), "story-card__note"));
+            var buttons = UIKit.Div("modal__buttons");
+            buttons.Add(UIKit.Btn(Loc.T("Main menu"), onMenu));
+            buttons.Add(UIKit.Btn(Loc.T("Start"), onStart, "btn--green"));
+            box.Add(buttons);
+            Root.Add(box);
+        }
+
+        static VisualElement Key(string key, string label)
+        {
+            var row = UIKit.Div("training-key");
+            row.Add(UIKit.Text(key, "training-key__cap"));
+            row.Add(UIKit.Text(label, "training-key__label"));
+            return row;
+        }
+    }
+
+    /// <summary>The end of the chapter: how the day went, and the two questions of the January test.</summary>
+    public class StoryEndCard
+    {
+        public VisualElement Root { get; }
+
+        /// <param name="answer">Called with "chapter2", "suspect" or "notes" and the answer as shown.</param>
+        public StoryEndCard(IReadOnlyList<(string label, string value)> stats, Action<string, string> answer, Action save, Action again, Action menu)
+        {
+            Root = UIKit.Div("modal");
+            var box = UIKit.Div("modal__box", "paper", "story-card", "story-end");
+            box.Add(UIKit.Text(Loc.T("CHAPTER 1 · PAYDAY"), "section"));
+            box.Add(UIKit.Text(Loc.T("The ring knows what you did."), "story-card__title"));
+            box.Add(UIKit.Text(Loc.T("Chapter 2 starts on the same morning. The scam you stopped will not come back the same way."), "modal__text"));
+            var grid = UIKit.Div("results__grid");
+            foreach (var (label, value) in stats)
+            {
+                var cell = UIKit.Div("results__cell", "story-end__cell");
+                cell.Add(UIKit.Text(label, "results__label"));
+                cell.Add(UIKit.Text(value, "story-end__value"));
+                grid.Add(cell);
+            }
+            box.Add(grid);
+            box.Add(Question(Loc.T("Do you want to play chapter 2?"), "chapter2", answer, Loc.T("Yes, now"), Loc.T("Maybe later"), Loc.T("No")));
+            box.Add(Question(Loc.T("Who do you think is feeding the scammers?"), "suspect", answer,
+                             Loc.T("Taemin"), Loc.T("Ms. Seo"), Loc.T("Manager Oh"), Loc.T("Arin"), Loc.T("No idea")));
+            var notes = new TextField { multiline = true };
+            notes.AddToClassList("story-end__notes");
+            notes.textEdition.placeholder = Loc.T("Anything confusing, or anything you loved? (optional)");
+            notes.RegisterValueChangedCallback(e => answer("notes", e.newValue));
+            box.Add(notes);
+            var buttons = UIKit.Div("modal__buttons");
+            buttons.Add(UIKit.Btn(Loc.T("Main menu"), menu));
+            buttons.Add(UIKit.Btn(Loc.T("Save results"), save, "btn--blue"));
+            buttons.Add(UIKit.Btn(Loc.T("Play again"), again, "btn--green"));
+            box.Add(buttons);
+            Root.Add(box);
+        }
+
+        static VisualElement Question(string text, string key, Action<string, string> answer, params string[] options)
+        {
+            var q = UIKit.Div("story-end__question");
+            q.Add(UIKit.Text(text, "story-end__ask"));
+            var row = UIKit.Div("story-end__row");
+            foreach (string o in options)
+            {
+                string option = o;
+                Button b = null;
+                b = UIKit.Btn(option, () =>
+                {
+                    row.Query<Button>().ForEach(x => x.EnableInClassList("btn--amber", x == b));
+                    answer(key, option);
+                }, "story-end__answer");
+                row.Add(b);
+            }
+            q.Add(row);
+            return q;
+        }
+    }
+}

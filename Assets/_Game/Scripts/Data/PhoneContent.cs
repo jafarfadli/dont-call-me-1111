@@ -19,6 +19,9 @@ namespace DontCallMe.Data
         public List<ChatThread> chats = new List<ChatThread>();
         public BankData bank = new BankData();
 
+        /// <summary>The Story's phone: it has CheckFirst as an app, as there is no computer to look things up on.</summary>
+        [NonSerialized] public bool checkFirst;
+
         public Contact FindContact(string number)
         {
             foreach (var c in contacts)
@@ -65,6 +68,10 @@ namespace DontCallMe.Data
         public string bankName = "Nuri Bank";
         public List<BankAccount> accounts = new List<BankAccount>();
         public List<BankTransaction> transactions = new List<BankTransaction>();
+
+        /// <summary>The Story: why the account is frozen (null while it is not), and the bank's own notices.</summary>
+        [NonSerialized] public string frozen;
+        [NonSerialized] public List<string> notices = new List<string>();
 
         /// <summary>
         /// Adds to (or takes from) the main account. Money going out beyond its balance comes out of

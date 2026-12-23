@@ -59,6 +59,9 @@ namespace DontCallMe.UI
         /// <summary>Called by the header's Skip button (the call director cuts the current line short).</summary>
         public Action SkipClicked;
 
+        /// <summary>Whose words the player's lines are: Jiwoo's, or Doyun's in the Story.</summary>
+        public string PlayerPortrait { get; set; } = "pt_jiwoo";
+
         public bool HasDecision => pickHandler != null;
         public bool HasQuestions => askHandler != null && holdQuestions != null && holdQuestions.Count > 0;
 
@@ -165,7 +168,7 @@ namespace DontCallMe.UI
             {
                 bool player = speaker == Speaker.Player;
                 row = UIKit.Div("line", player ? "line--player" : null);
-                row.Add(UIKit.Portrait(player ? "pt_jiwoo" : portrait ?? callerPortrait));
+                row.Add(UIKit.Portrait(player ? PlayerPortrait : portrait ?? callerPortrait));
                 var col = UIKit.Div("line__col");
                 var bubble = UIKit.Div("bubble");
                 var label = UIKit.Text(text, "bubble__text");
@@ -325,7 +328,8 @@ namespace DontCallMe.UI
         /// above the verdict panel. Only the questions are rebuilt, so a verdict the player is
         /// confirming survives the caller talking over it.
         /// </summary>
-        public void ShowHold(string callerTitle, List<ConvQuestion> questions, Action<ConvQuestion> ask)
+        /// <param name="prompt">The Story's calls: what the player has to answer, in place of "is holding the line".</param>
+        public void ShowHold(string callerTitle, List<ConvQuestion> questions, Action<ConvQuestion> ask, string prompt = null)
         {
             pickHandler = null;
             timer = null;
@@ -338,7 +342,7 @@ namespace DontCallMe.UI
                 var head = UIKit.Div("hold__head");
                 head.Add(UIKit.Div("hold__dot"));
                 string who = string.IsNullOrEmpty(callerTitle) || callerTitle == Loc.T("Unknown") ? Loc.T("The caller") : callerTitle;
-                head.Add(UIKit.Text(Loc.F("{0} is holding the line  ·  ask, or give your verdict", who), "hold__title"));
+                head.Add(UIKit.Text(!string.IsNullOrEmpty(prompt) ? prompt : Loc.F("{0} is holding the line  ·  ask, or give your verdict", who), "hold__title"));
                 holdBox.Add(head);
                 questionsArea = UIKit.Div("hold__questions");
                 holdBox.Add(questionsArea);
@@ -360,6 +364,8 @@ namespace DontCallMe.UI
                     b.AddToClassList("btn");
                     b.AddToClassList("option");
                     b.AddToClassList("option--ask");
+                    if (q.tone != ReplyTone.Plain)
+                        b.AddToClassList(q.tone == ReplyTone.Go ? "btn--amber" : "btn--red");
                     b.RegisterCallback<ClickEvent>(_ => Sfx.Play(Sfx.Click, 0.5f));
                     b.Add(UIKit.Text((i + 1).ToString(), "option__key"));
                     b.Add(UIKit.Text(q.label, "option__text"));

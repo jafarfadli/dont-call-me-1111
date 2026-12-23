@@ -50,6 +50,11 @@ namespace DontCallMe.UI
         public const string StampFalse = "stamp_false";
         public const string CallIn = "call_in";
         public const string RoomTone = "room_tone";
+        // The Story's: its places' beds, and the fall in the kitchen.
+        public const string PlantFloor = "plant_floor";
+        public const string PlantWall = "plant_wall";
+        public const string BusRide = "bus_ride";
+        public const string BodyFall = "body_fall";
 
         /// <summary>How long the suspense clip (the long drumroll) builds before the reveal lands on its last sample.</summary>
         public const float SuspenseSeconds = 3.2f;

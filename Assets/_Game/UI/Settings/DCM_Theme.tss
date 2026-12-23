@@ -5,3 +5,4 @@
 @import url("project://database/Assets/_Game/UI/Uss/Call.uss");
 @import url("project://database/Assets/_Game/UI/Uss/Menus.uss");
 @import url("project://database/Assets/_Game/UI/Uss/Training.uss");
+@import url("project://database/Assets/_Game/UI/Uss/Story.uss");

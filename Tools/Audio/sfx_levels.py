@@ -53,6 +53,11 @@ TARGETS = {
     "type": ("key", 0.6, -36.0),
     "hover": ("hover", 0.6, -37.0),
     "room_tone": ("room_tone", 0.8, -41.0),
+    # The Story's beds and the fall in the kitchen.
+    "plant_floor": ("plant_floor", 1.0, -35.0),
+    "plant_wall": ("plant_wall", 1.0, -41.0),
+    "bus_ride": ("bus_ride", 1.0, -36.0),
+    "body_fall": ("body_fall", 1.0, -19.0),
 }
 
 

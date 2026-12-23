@@ -19,15 +19,22 @@ namespace DontCallMe.UI
         {
             var s = new PhoneScreen(Phone, Loc.T("Contacts"), "#D9853B");
             ClueEvents.Raise(ClueEvent.ContactsOpened);
+            // Numbers that can be called come first, with their buttons.
+            var callable = Phone.Callable;
+            if (callable != null)
+                for (int i = 0; i < callable.Count; i++)
+                    RowFor(s, callable[i], i + 1);
             foreach (var c in Data.contacts.OrderBy(c => c.name))
             {
                 var contact = c;
-                RowFor(s, contact);
+                if (callable == null || !callable.Any(k => FactText.SameNumber(k.number, contact.number)))
+                    RowFor(s, contact);
             }
             return s;
         }
 
-        void RowFor(PhoneScreen s, Contact contact)
+        /// <param name="callKey">The key that calls this contact (and its button's number); 0: it cannot be called.</param>
+        void RowFor(PhoneScreen s, Contact contact, int callKey = 0)
         {
             var row = UIKit.Div("list-row");
             var av = UIKit.Div("list-row__avatar");
@@ -37,6 +44,24 @@ namespace DontCallMe.UI
             text.Add(UIKit.Text(contact.name, "list-row__title"));
             text.Add(UIKit.Text(contact.number, "list-row__subtitle"));
             row.Add(text);
+            if (callKey > 0)
+            {
+                var call = UIKit.Div("call-chip");
+                call.Add(UIKit.Text(callKey.ToString(), "call-chip__key"));
+                call.Add(UIKit.Icon("ic_answer", "call-chip__icon"));
+                call.Query().ForEach(e =>
+                {
+                    if (e != call)
+                        e.pickingMode = PickingMode.Ignore;
+                });
+                call.RegisterCallback<ClickEvent>(e =>
+                {
+                    Sfx.Play(Sfx.Click, 0.5f);
+                    Phone.Dial(contact);
+                    e.StopPropagation();
+                });
+                row.Add(call);
+            }
             row.RegisterCallback<ClickEvent>(e =>
             {
                 Sfx.Play(Sfx.Click, 0.5f);
@@ -214,8 +239,16 @@ namespace DontCallMe.UI
             unread[chatId] = n + 1;
         }
 
+        /// <summary>A thread from someone new, before their first message (the Story's unknown number).</summary>
+        public void AddThread(ChatThread thread)
+        {
+            if (Thread(thread.id) == null)
+                Data.chats.Insert(0, thread);
+        }
+
         /// <summary>A message arrives: stored, the thread moves to the top; shown live if it is open, else a badge and a toast.</summary>
-        public void Append(string chatId, ChatMessage m)
+        /// <param name="seen">The player is reading it as it comes (the Story's night): no badge and no toast.</param>
+        public void Append(string chatId, ChatMessage m, bool seen = false)
         {
             var t = Thread(chatId);
             if (t == null)
@@ -227,14 +260,26 @@ namespace DontCallMe.UI
             {
                 open.AddMessage(m);
             }
-            else if (!m.outgoing)
+            else if (!m.outgoing && !seen)
             {
                 unread.TryGetValue(chatId, out int n);
                 unread[chatId] = n + 1;
-                Phone.UI.Toast("app_talk", Loc.T("Chats") + $" · {t.title}", string.IsNullOrEmpty(m.text) ? Loc.T("[Photo]") : m.text);
+                // In the Story, where there is no notebook to keep, a click on the note opens the chat.
+                Phone.UI.Hud?.Toast("app_talk", Loc.T("Chats") + $" · {t.title}", string.IsNullOrEmpty(m.text) ? Loc.T("[Photo]") : m.text,
+                                    Data.checkFirst ? () => ShowThread(chatId) : (System.Action)null);
             }
             if (!m.outgoing)
                 Sfx.Play(Sfx.Pop);
+        }
+
+        /// <summary>Raises the phone on a chat.</summary>
+        void ShowThread(string chatId)
+        {
+            if (Phone.Locked)
+                return;
+            Phone.Raise(true);
+            Phone.OpenApp(this);
+            Phone.Push(OpenThread(chatId));
         }
 
         class ThreadScreen : PhoneScreen

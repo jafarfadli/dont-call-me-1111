@@ -50,6 +50,9 @@ namespace DontCallMe.UI
             Running = true;
         }
 
+        /// <summary>Puts the clock at a time without starting it (the Story sets the hour itself).</summary>
+        public static void Set(float minutesSinceMidnight) => minutes = minutesSinceMidnight;
+
         public static void Tick(float dt)
         {
             if (Running)

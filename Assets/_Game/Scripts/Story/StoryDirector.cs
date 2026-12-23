@@ -1,0 +1,1084 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using DontCallMe.Audio;
+using DontCallMe.Data;
+using DontCallMe.Flow;
+using DontCallMe.UI;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+
+namespace DontCallMe.Story
+{
+    /// <summary>
+    /// The Story's chapter 1, "Payday": Doyun's Friday in six beats, from the kitchen at 06:40 to the
+    /// night and back. The chapter is a script (<see cref="Chapter"/>) over a few verbs: go to a beat, say
+    /// a line, offer a choice, take a call, run the recovery stage. The words are the browser prototype's
+    /// (Prototypes/Story/story.js), and so is the results file, so the January test reads both alike.
+    /// </summary>
+    public class StoryDirector : MonoBehaviour
+    {
+        const float DeadlineSeconds = 150f;
+        const float DeadlineFrom = 16 * 60 + 50, DeadlineAt = 17 * 60;
+        const string LoanKey = "DCM.StoryLoan";
+
+        [SerializeField] UIManager ui;
+        [SerializeField] CallDirector director;
+        [SerializeField] StoryStage stage;
+        [SerializeField] MusicPlayer music;
+        [SerializeField] AudioClip morningLoop;
+        [SerializeField] AudioClip dayLoop;
+        [SerializeField] AudioClip calmLoop;
+        [SerializeField] AudioClip tenseLoop;
+
+        /// <summary>The chapter being played (the pause menu and the tools read it); null outside the Story scene.</summary>
+        public static StoryDirector Current { get; private set; }
+
+        /// <summary>Tests: which loan call the next chapter gets. Null: a coin flip the first time, then each in turn.</summary>
+        public static bool? ForceLoanReal { get; set; }
+
+        /// <summary>
+        /// What the chapter is doing, for tools and tests, in the browser prototype's words: "title", "beat:3", "say",
+        /// "choose:2:1", "message:arin", "take:envelope", "call:ringing:ryu", "call:lines:ryu", "call:ask:ryu",
+        /// "call:ended:ryu:come", "recovery:money", "recovery:dial:bank", "recovery:ended:money", "rewind", "end".
+        /// In a browser it is also window.dcmStory.
+        /// </summary>
+        public string State { get; private set; } = "";
+
+        StoryBar bar;
+        StoryBox box;
+        VisualElement note;
+        BankApp bank;
+        ChatsApp chats;
+
+        // The run: what the results file holds.
+        int chaos = 20;
+        long scammed;
+        bool frozen;
+        float startedAt;
+        int asked;
+        readonly Dictionary<string, object> flags = new Dictionary<string, object>();
+        readonly Dictionary<string, object> answers = new Dictionary<string, object>();
+        readonly List<object> choices = new List<object>();
+        readonly List<object> log = new List<object>();
+
+        // The words on screen.
+        bool boxWanted;
+        bool pressed;
+        bool pressOnRoom;
+        bool lockedBefore;
+        int choice = -1;
+        StoryActor speaking;
+        ConvEnding ended;
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        static extern void DCM_SetStory(string state, string results);
+#endif
+
+        static string L(string en, string ko) => StoryContent.L(en, ko);
+
+        void Report(string state, string results = "")
+        {
+            State = state;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            DCM_SetStory(state, results);
+#endif
+        }
+
+        void Awake() => Current = this;
+
+        void OnDestroy()
+        {
+            if (Current == this)
+                Current = null;
+            Clipboard.History.Clear();
+            if (director == null)
+                return;
+            director.ConversationEnded -= OnCallEnded;
+            director.Asked -= OnAsked;
+            director.LineDone -= OnLineDone;
+        }
+
+        void Start()
+        {
+            bank = ui.PhoneView.App<BankApp>();
+            chats = ui.PhoneView.App<ChatsApp>();
+            PlaytestLog.NoDay();
+            // What was copied in Jiwoo's days means nothing on Doyun's phone, nor the other way round (OnDestroy).
+            Clipboard.History.Clear();
+            director.showEndingCard = false;
+            director.hangUpAnyTime = true;
+            director.ConversationEnded += OnCallEnded;
+            director.Asked += OnAsked;
+            director.LineDone += OnLineDone;
+            ui.Transcript.PlayerPortrait = "pt_st_doyun";
+            ui.Hud.SetHints("Space  next", "Drag  look", "Tab  phone");
+            ui.Hud.Toasts.AddToClassList("toasts--story");
+            GameClock.DayLabel = L("Fri 4 Dec", "12월 4일 금");
+            ui.Hud.SetDayLabel(GameClock.DayLabel);
+            GameClock.Set(GameClock.Parse("06:40"));
+            GameClock.Running = false;
+
+            bar = new StoryBar(StoryContent.Beats);
+            ui.Hud.Root.Add(bar.Root);
+            box = new StoryBox();
+            ui.Hud.Root.Add(box.Root);
+            // A click on the paper goes on, like a click on the room.
+            box.Root.RegisterCallback<ClickEvent>(e =>
+            {
+                if (!box.HasChoices)
+                    pressed = true;
+            });
+            ShowMoney();
+            bar.SetChaos(chaos, false);
+            bar.SetBeat(0);
+            stage.View.Blocked = () => ui.InputLocked || ui.IsPointerOverUI();
+            stage.Go(StoryPlace.Home);
+            stage.View.Cut(stage.Mark("eye_morning"), stage.Mark("table"));
+            StartCoroutine(Run());
+        }
+
+        IEnumerator Run()
+        {
+            Report("title");
+            bool start = false;
+            var card = new StoryStartCard(() => start = true, ToMenu);
+            ui.ShowCard(card.Root);
+            music.Play(morningLoop, null, 2f);
+            Sfx.Ambience(Bed(StoryPlace.Home));
+            while (!start && (leaving || ui.Paused || !(Key(k => k.enterKey) || Key(k => k.spaceKey))))
+                yield return null;
+            ui.CloseCard(card.Root);
+            startedAt = Time.realtimeSinceStartup;
+            runName = PlaytestLog.TimeName();
+            bool real = LoanIsReal();
+            flags["loanReal"] = real;
+            Log("start", $"lang {(Loc.Ko ? "ko" : "en")} loan {(real ? "real" : "scam")}");
+            yield return Chapter();
+        }
+
+        /// <summary>The chapter again from the start with the same loan call (a new language, picked while paused).</summary>
+        public static void Restart()
+        {
+            if (Current != null && Current.flags.TryGetValue("loanReal", out var real))
+                keepLoan = (bool)real;
+            SceneFlow.StartStory();
+        }
+
+        static bool? keepLoan;
+
+        /// <summary>
+        /// The loan call is the bank or a scammer: at random the first time, then each in turn. Only a finished
+        /// chapter counts as a turn (<see cref="End"/>), so the two stay balanced when someone stops halfway.
+        /// </summary>
+        static bool LoanIsReal()
+        {
+            bool? forced = ForceLoanReal ?? keepLoan;
+            keepLoan = null;
+            string url = Application.absoluteURL ?? "";
+            if (url.Contains("loan=real"))
+                forced = true;
+            else if (url.Contains("loan=scam"))
+                forced = false;
+            if (forced.HasValue)
+                return forced.Value;
+            int last = PlayerPrefs.GetInt(LoanKey, 0);
+            return last == 0 ? UnityEngine.Random.value < 0.5f : last == 1;
+        }
+
+        // ================================================================ the chapter
+
+        IEnumerator Chapter()
+        {
+            var ev = stage.View;
+
+            // ---------------------------------------------------------------- 06:40 home
+            yield return Beat(0, StoryPlace.Home, "eye_morning", "table");
+            yield return Say(null, L("Friday. Payday.", "금요일. 월급날."));
+            yield return Say("think", L("Mom's pills: morning, noon, night. Siwoo's lunch money. The rent went out on the first.", "엄마 약은 아침, 점심, 저녁. 시우 점심값. 월세는 1일에 나갔다."));
+            ev.Look(stage.Mark("door"), 1.3f);
+            yield return Say(null, L("A red envelope has been pushed under the door.", "현관문 아래로 빨간 봉투가 밀려 들어와 있다."));
+            yield return Take("PROP_Envelope", L("Pick up the envelope", "봉투를 줍는다"), "envelope");
+            yield return Letter(L("\"Your father borrowed. You pay. ₩2,000,000 by Sunday. We know where your brother goes to school.\"", "\"아버지가 빌렸으면 아들이 갚는 거다. 일요일까지 200만 원. 동생 학교가 어딘지 우리도 안다.\""));
+            ev.Look(stage.Mark("tv"), 1.1f, 50f);
+            yield return Say("tv", L("...police say scam calls aimed at people in their twenties have doubled this year...", "...경찰에 따르면 20대를 노린 사기 전화가 올해 두 배로 늘었습니다..."));
+            yield return Choose((L("Turn it off. No time.", "끈다. 시간 없다."), 0), (L("Keep listening.", "계속 듣는다."), 0));
+            if (choice == 1)
+            {
+                flags["news"] = true;
+                stage.SetTv(1);
+                yield return Say("tv", L("...no one, not the police, not the prosecutors, not the FSS, will ever ask you to move your money to a \"safe account\" over the phone.", "...경찰도, 검찰도, 금융감독원도 전화로 '안전계좌'에 돈을 옮기라고 하지 않습니다."));
+            }
+            else
+            {
+                stage.SetTv(-1);
+                Sfx.Play(Sfx.MouseClick, 0.7f);
+                yield return Say("think", L("Warnings are for people with time.", "경고는 시간 있는 사람들 얘기다."));
+            }
+            Enter("siwoo", "siwoo");
+            yield return Say("siwoo", L("Hyung. The school trip money is due Monday. Eighty thousand.", "형. 수학여행비 월요일까지래. 8만 원."));
+            yield return Choose(
+                (L("\"I'll handle it. Don't you worry about money.\"", "\"형이 알아서 할게. 넌 돈 걱정하지 마.\""), 5),
+                (L("\"Money's tight this month. Let's talk tonight, all of us.\"", "\"이번 달은 빠듯해. 오늘 밤에 다 같이 얘기하자.\""), -5));
+            yield return Say("siwoo", choice == 0 ? L("...You always say that.", "…형은 맨날 그렇게 말하더라.") : L("Okay. I can skip it, you know.", "응. 나 안 가도 돼, 진짜로."));
+            Enter("mom", "mom");
+            yield return Say("mom", L("Doyun-ah... did you eat? Take something with you.", "도윤아… 밥은 먹었니? 뭐라도 챙겨 가."));
+            yield return Say("doyun", L("I'll eat at work, Mom. Take your pills.", "회사에서 먹을게요, 엄마. 약 꼭 드세요."));
+
+            // ---------------------------------------------------------------- 09:10 the plant
+            yield return Beat(1, StoryPlace.Plant, "eye_plant", "line", () => music.Play(dayLoop, null, 1.5f));
+            Deposit(StoryContent.Salary, L("Salary · Joint Yolk Department Fruit", "급여 · 조인트 요크 디파트먼트 프루트"), "09:00");
+            yield return new WaitForSeconds(0.9f);
+            Enter("oh", "oh");
+            yield return Say("oh", L("Han Doyun! Shift lead, starting Monday. Three years on Line 2 without a single bad batch. You earned it.", "한도윤! 월요일부터 조장이다. 2라인에서 3년 동안 불량 한 번 없었잖아. 네가 해낸 거야."));
+            yield return Say("doyun", L("Thank you, Manager Oh.", "감사합니다, 반장님."));
+            Enter("taemin", "taemin");
+            yield return Say("taemin", L("Shift lead. Congrats, man. Never thought I'd be taking orders from you.", "조장이라. 축하한다. 내가 너한테 지시받을 줄은 몰랐네."));
+            yield return Say("think", L("We started college together. He finished. I left after a year, when Dad died. Now he's the intern.", "우리는 같이 대학에 들어갔다. 태민이는 졸업했고, 나는 아버지가 돌아가신 해에 그만뒀다. 그런데 지금은 태민이가 인턴이다."));
+            yield return Message("gu", L("Payday today, right? Sunday. Don't make us visit your mother.", "오늘 월급날이지? 일요일이다. 어머니 찾아가게 만들지 마라."), "09:20");
+            yield return Message("arin", L("Happy payday!! Saturday, 7pm, the pasta place. I booked it!", "월급날 축하해!! 토요일 저녁 7시, 그 파스타집. 예약했어!"), "09:24");
+            // They walk over to the machine: he is out of sight before he stands there.
+            var taemin = stage.Actor("taemin");
+            ev.Move(stage.Mark("eye_vending"), stage.Mark("taemin_vending") + (taemin.Face - taemin.transform.position), 1.9f);
+            taemin.Leave();
+            Leave("oh");
+            yield return new WaitForSeconds(0.8f);
+            taemin.Appear(stage.Mark("taemin_vending"));
+            yield return Say(null, L("At the vending machine, Taemin lowers his voice.", "자판기 앞에서 태민이 목소리를 낮춘다."));
+            yield return Say("taemin", L("Can I ask you something weird? My bank froze my account. Some mix-up with my ID.", "좀 이상한 부탁 해도 돼? 은행이 내 계좌를 막았어. 신분증 쪽에 뭐가 꼬였대."));
+            yield return Say("taemin", L("A client's paying me three million tonight for a logo job. Can it go into your account? I'll take it out tomorrow, in cash. Dinner's on me.", "오늘 밤에 로고 작업비 300만 원이 들어오거든. 네 계좌로 받아도 될까? 내일 현금으로 찾아갈게. 밥은 내가 살게."));
+            var lend = (L("Lend him your account.", "계좌를 빌려준다."), 0);
+            var no = (L("\"Sorry. I can't do that.\"", "\"미안. 그건 안 돼.\""), 0);
+            yield return Choose(lend, no, (L("\"Who's the client?\"", "\"클라이언트가 누군데?\""), 0));
+            if (choice == 2)
+            {
+                yield return Say("taemin", L("Some online shop. They found me on a freelancer site. It's legit, I swear.", "어떤 온라인 쇼핑몰. 프리랜서 사이트에서 날 찾았대. 멀쩡한 데야, 진짜로."));
+                yield return Choose(lend, no);
+            }
+            if (choice == 0)
+            {
+                flags["lent"] = true;
+                Chaos(20, "lent the account");
+                yield return Say("taemin", L("You're a lifesaver. Seriously. I won't forget this.", "살았다. 진짜로. 이 은혜 안 잊을게."));
+            }
+            else
+            {
+                yield return Say("taemin", L("...Right. Shift lead. Sure.", "…그래. 조장님이시지. 알았어."));
+            }
+
+            // ---------------------------------------------------------------- 12:30 the break room: call 1
+            yield return Beat(2, StoryPlace.Break, "eye_break", "break", () => music.Play(calmLoop, tenseLoop, 1.5f));
+            yield return Say(null, L("Lunch break. Fourteen minutes left.", "점심시간. 14분 남았다."));
+            yield return Message("mom", L("Doyun, Taemin's mother called yesterday and asked about your father's debt. I told her how much it was. She was so kind about it. Is that all right?", "도윤아, 어제 태민이 엄마가 전화해서 아버지 빚 얘기를 묻더라. 얼마인지 말해 줬어. 참 다정하게 들어 주더라. 괜찮은 거지?"), "12:31");
+            if (Flag("loanReal"))
+                (ui.Phone.bank.notices ??= new List<string>()).Add(L("13 Nov · We received your refinancing inquiry. An adviser at the Guro branch will call you.", "11월 13일 · 대환대출 문의가 접수되었습니다. 구로지점 상담사가 연락드리겠습니다."));
+            yield return new WaitForSeconds(1.2f);
+            ShowNote(L("A call is coming. While the caller waits, you can check the phone: chats, contacts, the bank, CheckFirst.", "전화가 온다. 상대가 기다리는 동안 휴대폰을 확인할 수 있다. 채팅, 연락처, 은행, 체크퍼스트."));
+            yield return new WaitForSeconds(1.2f);
+            bool real = Flag("loanReal");
+            yield return Call(real ? StoryContent.LoanRealCall() : StoryContent.LoanScamCall());
+            ShowNote(null);
+            if (real)
+            {
+                if (result == "book")
+                {
+                    flags["booked"] = true;
+                    Chaos(-10, "booked the bank");
+                }
+                else
+                {
+                    Chaos(10, "hung up on the real bank");
+                    flags["missedBank"] = true;
+                }
+            }
+            else if (result == "send")
+            {
+                flags["paidLoan"] = true;
+                Pay(StoryContent.LoanAsk, L("CHOI MINSEOK", "최민석"), L("Hanbit Bank", "한빛은행"), StoryContent.ScamAccount);
+                Chaos(30, "sent the money");
+            }
+            else
+            {
+                Chaos(-10, "refused the scam");
+            }
+            if (!real)
+                yield return Say("think", L("Thirty-eight million. Exactly. How did a stranger know that?", "3,800만 원. 정확히. 모르는 사람이 그걸 어떻게 알았지?"));
+            else if (result == "book")
+                yield return Say("think", L("Monday at ten. Maybe this is the way out.", "월요일 10시. 어쩌면 이게 빠져나갈 길일지도."));
+            else
+                yield return Say("think", L("A bank calling about Dad's debt. Everyone is a scammer these days.", "아버지 빚 얘기를 하는 은행 전화라니. 요즘은 다 사기꾼이다."));
+
+            // ---------------------------------------------------------------- 16:50 call 2, against the clock
+            yield return Beat(3, StoryPlace.PlantLate, "eye_late", "late", () => music.SetTension(0.3f));
+            if (Flag("lent"))
+            {
+                Deposit(StoryContent.StolenMoney, L("LEE OKSOON", "이옥순"), "15:12");
+                yield return Message("taemin", L("Did it come in?? I'll pick it up tomorrow morning. I owe you big!!", "들어왔어?? 내일 아침에 찾으러 갈게. 진짜 신세 진다!!"), "15:20");
+                yield return new WaitForSeconds(1.4f);
+                frozen = true;
+                bank.Freeze(L("16:41 · This account is frozen: it received money reported as fraud. Call 1599-0000.", "16:41 · 사기 피해금이 입금되어 이 계좌가 지급정지되었습니다. 1599-0000으로 문의하세요."));
+                Sfx.Play(Sfx.Error, 0.8f);
+                ShowMoney();
+                Clock("16:50");
+                yield return Say("think", L("Frozen? My salary is in there.", "지급정지? 월급이 거기 있는데."));
+                yield return Call(StoryContent.RyuCall(), true);
+                if (result == "come")
+                {
+                    flags["cooperated"] = true;
+                    Chaos(-10, "agreed to go to the police");
+                }
+                else
+                {
+                    flags["dodged"] = true;
+                    Chaos(10, result == "timeout" ? "let the detective go" : "hung up on the police");
+                }
+                yield return Say("think", L("Seventy-one. Her money is sitting in my account.", "일흔한 살. 그분 돈이 내 계좌에 있다."));
+            }
+            else
+            {
+                yield return Call(StoryContent.FakeCopCall(), true);
+                if (result == "move")
+                {
+                    flags["movedSavings"] = true;
+                    Pay(Balance, L("KIM JUNHO", "김준호"), L("Seoul Savings", "서울저축은행"), StoryContent.SafeAccount);
+                    Chaos(30, "moved the savings");
+                }
+                else
+                {
+                    Chaos(-10, "hung up on the fake police");
+                    yield return Say("think", Flag("news")
+                        ? L("\"No one will ever ask you to move your money.\" The news said it this morning.", "\"전화로 돈을 옮기라고 하지 않습니다.\" 아침 뉴스에서 그랬다.")
+                        : L("A detective who wants my savings moved. Since when do the police need my money?", "내 예금을 옮기라는 형사라니. 경찰이 언제부터 내 돈이 필요했지?"));
+                }
+            }
+
+            // ---------------------------------------------------------------- 19:00 the bus: recovery
+            yield return Beat(4, StoryPlace.Bus, "eye_bus", "bus", () => music.SetTension(0.6f));
+            if (scammed > 0)
+            {
+                yield return Say("think", L("The money. It's gone. No... it's going.", "돈이… 없다. 아니, 빠져나가고 있다."));
+                ev.Look(stage.Mark("bus_window"), 1.6f);
+                yield return Recovery(StoryContent.MoneyRecovery(scammed));
+                flags["saved"] = recovered;
+                if (!told)
+                    Chaos(10, "told no one");
+            }
+            else
+            {
+                yield return Call(StoryContent.MomAlarmCall());
+                ev.Look(stage.Mark("bus_window"), 1.6f);
+                yield return Recovery(StoryContent.MomRecovery());
+                flags["momLost"] = lost > 0;
+                if (lost > 0)
+                    Chaos(20, "Mom's savings gone");
+                if (!told)
+                    Chaos(10, "told no one");
+            }
+
+            // ---------------------------------------------------------------- 23:40 night
+            yield return Beat(5, StoryPlace.Night, "eye_night", "night_door", () => music.Stop(2.5f));
+            long usable = frozen ? 0 : Balance;
+            string left = Loc.Ko ? $"{usable:N0}원" : $"₩{usable:N0}";
+            yield return Say(null, frozen
+                ? L("The account is frozen. ₩2,000,000 is due on Sunday, and there is nothing to pay it with.", "계좌는 막혔다. 일요일까지 200만 원인데, 낼 돈이 없다.")
+                : usable >= 2000000
+                    ? L($"{left} left. Enough for Mr. Gu. Nothing for anything else.", $"남은 돈 {left}. 구 실장 몫은 된다. 다른 건 아무것도 안 된다.")
+                    : L($"{left} left. Short of the ₩2,000,000 due on Sunday.", $"남은 돈 {left}. 일요일까지 200만 원이 모자란다."));
+            if (Flag("momLost"))
+                yield return Say(null, L("In the kitchen, Mom is crying quietly, so Siwoo won't hear.", "부엌에서 엄마가 시우가 깨지 않게 소리 죽여 울고 있다."));
+            if (Flag("booked"))
+                yield return Say("think", L("Monday at ten, the bank. Hold on until Monday.", "월요일 10시, 은행. 월요일까지만 버티자."));
+            if (Flag("cooperated"))
+                yield return Say("think", L("Tomorrow at ten, the station. And Taemin still isn't answering.", "내일 10시, 경찰서. 그리고 태민이는 아직도 전화를 안 받는다."));
+            yield return Message("arin", L("Still on for tomorrow? I can pay this time, you know.", "내일 그대로지? 이번엔 내가 내도 돼, 알지?"), "23:41", read: true);
+            yield return Choose(
+                (L("Tell her the truth about today.", "오늘 있었던 일을 사실대로 말한다."), -10),
+                (L("\"Of course. My treat.\"", "\"당연하지. 내가 살게.\""), 10));
+            if (choice == 0)
+                flags["toldArin"] = true;
+            yield return Message("seo", L("Mr. Han, I heard you had a hard day. Your father's lenders are difficult people. Call me anytime. I can help.", "한도윤 님, 오늘 힘든 하루였다고 들었어요. 아버님 채권자들이 만만한 사람들이 아니죠. 언제든 연락 주세요. 도와드릴 수 있어요."), "23:44", read: true);
+            yield return Say("think", L("Heard? From whom?", "들었다고? 누구한테?"));
+            yield return Message("unknown", L("You did well today, Doyun. Tomorrow will be harder.", "오늘 잘 버텼네, 도윤. 내일은 더 힘들 거야."), "23:46", read: true);
+            boxWanted = false;
+            yield return new WaitForSeconds(0.7f);
+            Sfx.Play(Sfx.BodyFall);
+            ev.Shake(1f);
+            stage.SetChairFallen(true);
+            stage.MomDown.SetActive(true);
+            music.Play(tenseLoop, null, 4f);
+            yield return Say(null, L("A thud from the kitchen.", "부엌에서 쿵 하는 소리."));
+            ev.Move(stage.Mark("eye_fall"), stage.MomDown.transform.position, 1.7f);
+            yield return Say(null, L("Mom is on the floor, one hand on her chest.", "엄마가 가슴에 손을 얹은 채 바닥에 쓰러져 있다."));
+            if (Flag("toldArin") || chaos < 50)
+            {
+                stage.Actor("arin").Appear(stage.Mark("arin"));
+                stage.View.Look(stage.BedsideView, 1.1f, 66f);
+                yield return Say("arin", L("I've got her. Hold her hand. I'm calling 119.", "내가 볼게. 손 잡아 드려. 119 부를게."));
+                yield return Say(null, L("You are not alone in the room. That is the only thing tonight that is not falling apart.", "방 안에 혼자가 아니다. 오늘 밤 무너지지 않은 건 그것 하나뿐이다."));
+            }
+            else
+            {
+                yield return Say(null, L("No one else is awake. Your hands shake on the screen: 1, 1, 9.", "깨어 있는 사람은 아무도 없다. 화면 위에서 손이 떨린다. 1, 1, 9."));
+            }
+            music.Stop(1.5f);
+            var watch = stage.Find("PROP_Watch");
+            ev.Move(stage.Mark("eye_watch"), watch.position, 1.8f, 46f);
+            Leave("arin");
+            stage.SetWatch(1f);
+            yield return new WaitForSeconds(2.2f);
+            stage.SetWatch(0f);
+            // The room goes silent with it.
+            Sfx.StopAmbience();
+            yield return Say(null, L("On the table, Dad's old watch. The second hand stops.", "식탁 위, 아버지의 낡은 시계. 초침이 멈춘다."));
+            stage.SetWatch(-60f);
+            yield return Say(null, L("Then it starts to turn backward.", "그리고 거꾸로 돌기 시작한다."));
+            yield return Rewind();
+            End();
+        }
+
+        // ================================================================ the verbs
+
+        // ---------------------------------------------------------------- places and people
+
+        /// <summary>A black card with the hour and the place; the scene changes behind it.</summary>
+        IEnumerator Beat(int index, StoryPlace place, string eye, string target, Action also = null)
+        {
+            boxWanted = false;
+            box.SetVisible(false);
+            speaking = null;
+            ui.PhoneView.Raise(false);
+            Sfx.StopAmbience();
+            var (time, label) = StoryContent.Beats[index];
+            var card = new StoryBeatCard(time, label);
+            ui.AddOverlay(card.Root);
+            ui.HideHints = true;
+            yield return null;
+            yield return null;
+            card.SetShown(true);
+            yield return new WaitForSeconds(0.5f);
+            Clock(time);
+            bar.SetBeat(index);
+            stage.Go(place);
+            stage.View.Cut(stage.Mark(eye), stage.Mark(target));
+            also?.Invoke();
+            Report($"beat:{index}");
+            Log("beat", $"{time} {label}");
+            yield return new WaitForSeconds(1.1f);
+            // The last place's bed has faded out under the card by now.
+            Sfx.Ambience(Bed(place));
+            card.SetShown(false);
+            yield return new WaitForSeconds(0.45f);
+            card.Root.RemoveFromHierarchy();
+            ui.HideHints = false;
+        }
+
+        /// <summary>What a place sounds like under everything else.</summary>
+        static string Bed(StoryPlace place) => place switch
+        {
+            StoryPlace.Plant or StoryPlace.PlantLate => Sfx.PlantFloor,
+            StoryPlace.Break => Sfx.PlantWall,
+            StoryPlace.Bus => Sfx.BusRide,
+            _ => Sfx.RoomTone,
+        };
+
+        void Enter(string who, string mark)
+        {
+            var actor = stage.Actor(who);
+            actor.Appear(stage.Mark(mark));
+            stage.View.Look(actor.Face, 0.9f, 56f);
+        }
+
+        void Leave(string who) => stage.Actor(who)?.Leave();
+
+        void Clock(string hhmm) => GameClock.Set(GameClock.Parse(hhmm));
+
+        // ---------------------------------------------------------------- words
+
+        /// <summary>One line in the box; goes on at the player's press.</summary>
+        /// <param name="who">A person's key, "think" (Doyun, to himself), "tv", or null for what just happens.</param>
+        IEnumerator Say(string who, string line, bool message = false)
+        {
+            Report(message ? State : "say");
+            bool think = who == "think", plain = who == null || who == "tv";
+            string person = think ? "doyun" : who;
+            string name = person == null ? null : StoryContent.Name(person);
+            if (message)
+                name += "  ·  " + L("message", "메시지");
+            float seconds = Mathf.Min(2.6f, line.Length / (Loc.Ko ? 30f : 55f));
+            box.Say(name, person == null ? null : StoryContent.Portrait(person) ?? (who == "tv" ? null : "pt_unknown"), line, think ? "think" : plain ? "narration" : null, seconds);
+            boxWanted = true;
+            var actor = message || think ? null : stage.Actor(who);
+            if (actor != null && actor.Here)
+            {
+                speaking = actor;
+                actor.Talk(true);
+                if (!stage.View.Moving)
+                    TurnTo(actor);
+            }
+            pressed = false;
+            while (box.Typing)
+            {
+                if (pressed)
+                {
+                    pressed = false;
+                    box.Finish();
+                }
+                yield return null;
+            }
+            speaking?.Talk(false);
+            speaking = null;
+            box.SetMore(true);
+            pressed = false;
+            while (!pressed)
+                yield return null;
+            pressed = false;
+            Sfx.Play(Sfx.Hover, 0.6f);
+        }
+
+        /// <summary>Turns to whoever speaks when the player has looked away, or someone else spoke before.</summary>
+        void TurnTo(StoryActor actor)
+        {
+            var cam = stage.View.Camera;
+            var p = cam.WorldToViewportPoint(actor.Face);
+            if (p.z < 0f || p.x < 0.34f || p.x > 0.66f || p.y < 0.25f || p.y > 0.9f)
+                stage.View.Look(actor.Face, 0.8f);
+        }
+
+        /// <summary>Offers the options (a click or keys 1 to 4) under the line on screen; the pick is in <see cref="choice"/>.</summary>
+        IEnumerator Choose(params (string text, int chaos)[] options)
+        {
+            Report($"choose:{options.Length}:{++asked}");
+            choice = -1;
+            var texts = new List<string>();
+            foreach (var o in options)
+                texts.Add(o.text);
+            box.Ask(texts, i => choice = i);
+            boxWanted = true;
+            while (choice < 0)
+            {
+                int key = Digit();
+                if (key >= 0 && key < options.Length && Free)
+                    choice = key;
+                yield return null;
+            }
+            box.ClearChoices();
+            Sfx.Play(Sfx.Pen, 0.6f);
+            var picked = options[choice];
+            Picked(picked.text);
+            if (picked.chaos != 0)
+                Chaos(picked.chaos, picked.text);
+        }
+
+        void Picked(string text)
+        {
+            choices.Add($"{GameClock.Now} {text}");
+            Log("choose", text);
+        }
+
+        /// <summary>Something in the room to pick up: outlined until it is clicked (Space takes it too).</summary>
+        IEnumerator Take(string propName, string prompt, string id)
+        {
+            var t = stage.Find(propName);
+            var prop = t != null ? t.GetComponent<StoryProp>() : null;
+            if (prop == null)
+                yield break;
+            Report("take:" + id);
+            boxWanted = false;
+            prop.Offer(true);
+            pressed = false;
+            while (true)
+            {
+                bool over = false;
+                if (Free && Mouse.current != null)
+                {
+                    var at = Mouse.current.position.ReadValue();
+                    over = !ui.IsPointerOverUI() && prop.Under(stage.View.Camera.ScreenPointToRay(at));
+                    if (over)
+                        ui.ShowPrompt(prompt, at);
+                    else
+                        ShowPromptAt(prompt, t.position);
+                }
+                else
+                {
+                    ui.HidePrompt();
+                }
+                prop.Wash(true, over);
+                // A click elsewhere is only a look around.
+                if (pressed && (over || pressedByKey))
+                    break;
+                pressed = false;
+                yield return null;
+            }
+            pressed = false;
+            ui.HidePrompt();
+            prop.Offer(false);
+            prop.gameObject.SetActive(false);
+            Sfx.Play(Sfx.Paper);
+        }
+
+        /// <summary>The prompt beside the thing itself while the cursor is elsewhere.</summary>
+        void ShowPromptAt(string prompt, Vector3 world)
+        {
+            var p = stage.View.Camera.WorldToScreenPoint(world);
+            if (p.z > 0f)
+                ui.ShowPrompt(prompt, p);
+            else
+                ui.HidePrompt();
+        }
+
+        IEnumerator Letter(string text)
+        {
+            Report("say");
+            var letter = new StoryLetter(text);
+            letter.Root.RegisterCallback<ClickEvent>(e => pressed = true);
+            ui.AddOverlay(letter.Root);
+            ui.HideHints = true;
+            yield return new WaitForSeconds(0.5f);
+            pressed = false;
+            while (!pressed)
+                yield return null;
+            pressed = false;
+            letter.Root.RemoveFromHierarchy();
+            ui.HideHints = false;
+            Sfx.Play(Sfx.Paper, 0.7f);
+        }
+
+        /// <summary>A yellow note at the left edge (null takes it away).</summary>
+        void ShowNote(string text)
+        {
+            note?.RemoveFromHierarchy();
+            note = null;
+            if (text == null)
+                return;
+            note = UIKit.Div("story-note");
+            note.Add(UIKit.Text(text, "story-note__text"));
+            note.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
+            note.pickingMode = PickingMode.Ignore;
+            ui.AddOverlay(note);
+        }
+
+        // ---------------------------------------------------------------- the phone
+
+        /// <summary>A chat message comes in.</summary>
+        /// <param name="read">The phone is in his hand: the message is read out in the box instead of a note in the corner.</param>
+        IEnumerator Message(string thread, string body, string time, bool read = false)
+        {
+            // One that came in while he worked is only seen now: the clock never goes back for it.
+            if (GameClock.Parse(time) > GameClock.Minutes)
+                Clock(time);
+            if (thread == "unknown")
+                chats.AddThread(new ChatThread { id = thread, title = L("Unknown", "알 수 없음"), avatar = "pt_unknown", messages = new List<ChatMessage>() });
+            chats.Append(thread, new ChatMessage { sender = chats.Thread(thread).title, when = Loc.Today + " " + time, text = body }, read);
+            Sfx.Play(Sfx.Buzz, 0.8f);
+            Log("message", $"{thread}: {(body.Length > 40 ? body.Substring(0, 40) : body)}");
+            Report("message:" + thread);
+            yield return new WaitForSeconds(0.7f);
+            if (read)
+                yield return Say(thread, body, true);
+        }
+
+        long Balance => bank.Main.balance;
+
+        void ShowMoney() => bar.SetMoney(Balance, frozen);
+
+        void Deposit(long amount, string from, string at)
+        {
+            bank.Deposit(amount, from, null, at);
+            ShowMoney();
+        }
+
+        void Pay(long amount, string holder, string bankName, string account)
+        {
+            bank.RecordTransfer(holder, bankName, account, amount);
+            scammed += amount;
+            Log("paid", $"{amount} {holder} · {bankName}");
+            ShowMoney();
+        }
+
+        void Chaos(int change, string why)
+        {
+            chaos = Mathf.Clamp(chaos + change, 0, 100);
+            Log("chaos", $"{(change > 0 ? "+" : "")}{change} {why}");
+            bar.SetChaos(chaos, true);
+        }
+
+        // ---------------------------------------------------------------- calls
+
+        string result;
+        bool inCallScript;
+
+        void OnCallEnded(ConvEnding ending) => ended = ending ?? new ConvEnding { id = "heard" };
+
+        void OnAsked(ConvQuestion question)
+        {
+            if (inCallScript)
+                Picked(question.label);
+        }
+
+        /// <summary>
+        /// A call: it rings, the caller speaks, then waits for one of the replies while the player looks things up.
+        /// How it ended (a reply's id, "hangup", "timeout" or "heard") is in <see cref="result"/>.
+        /// </summary>
+        /// <param name="deadline">The caller goes at 17:00: the clock runs from 16:50 while they wait.</param>
+        IEnumerator Call(ConversationData call, bool deadline = false)
+        {
+            string id = call.name;
+            boxWanted = false;
+            ended = null;
+            inCallScript = true;
+            Log("call", id);
+            music.SetTension(Mathf.Max(0.35f, deadline ? 0.5f : 0f));
+            director.StartCall(call);
+            Report("call:ringing:" + id);
+            // The press that ended the line before the call must not answer it too.
+            yield return null;
+            while (director.IsRinging)
+            {
+                if (!ui.ModalOpen && (Key(k => k.spaceKey) || Key(k => k.enterKey)))
+                {
+                    // A frame later, so the same press does not also skip the caller's first line.
+                    yield return null;
+                    (ui.PhoneView.Top as IncomingCallView)?.Slider.Complete();
+                }
+                yield return null;
+            }
+            Log("answer", id);
+            Report("call:lines:" + id);
+            bool waiting = false;
+            float left = DeadlineSeconds;
+            while (ended == null)
+            {
+                if (!waiting && ui.Transcript.HasQuestions)
+                {
+                    waiting = true;
+                    Report("call:ask:" + id);
+                    ui.Hud.Deadline.Show(deadline);
+                    music.SetTension(deadline ? 0.6f : 0.5f);
+                }
+                if (waiting && deadline && director.OnHold)
+                {
+                    left = Mathf.Max(0f, left - Time.deltaTime);
+                    float fraction = left / DeadlineSeconds;
+                    GameClock.Set(Mathf.Lerp(DeadlineAt, DeadlineFrom, fraction));
+                    ui.Hud.Deadline.Set("17:00", (DeadlineAt - DeadlineFrom) * fraction, fraction);
+                    director.ExternalPressure = fraction < 0.5f ? fraction : -1f;
+                    music.SetTension(Mathf.Lerp(1f, 0.6f, fraction));
+                    // Not in the middle of an aside, or right after a reply was given.
+                    if (left <= 0f && ui.Transcript.HasQuestions)
+                        director.Timeout();
+                }
+                else
+                {
+                    director.ExternalPressure = -1f;
+                }
+                yield return null;
+            }
+            ui.Hud.Deadline.Show(false);
+            director.ExternalPressure = -1f;
+            result = ended.timedOut ? "timeout" : ended.id;
+            Log("call_end", $"{id} {result}");
+            Report($"call:ended:{id}:{result}");
+            inCallScript = false;
+            PutPhoneAway();
+            yield return new WaitForSeconds(0.4f);
+        }
+
+        void PutPhoneAway()
+        {
+            director.Finish();
+            ui.PhoneView.GoHome();
+            ui.PhoneView.Raise(false);
+        }
+
+        // ---------------------------------------------------------------- the recovery stage
+
+        RecoveryDef recovery;
+        RecoverySheet sheet;
+        RecoveryContact dialled;
+        long lost, recovered;
+        bool stopped, told;
+
+        /// <summary>
+        /// The clock runs while the player calls the bank, the police, family from the contacts. What was lost and
+        /// kept, and whether anyone knows, is in <see cref="lost"/>, <see cref="recovered"/> and <see cref="told"/>.
+        /// </summary>
+        IEnumerator Recovery(RecoveryDef def)
+        {
+            recovery = def;
+            lost = recovered = 0;
+            stopped = told = false;
+            dialled = null;
+            ended = null;
+            boxWanted = false;
+            bool done = false;
+            Log("recovery", def.id);
+            sheet = new RecoverySheet(L("19:00 · On the bus", "19:00 · 버스 안"), def.intro, $"{def.risk}: {FactText.Won(def.atRisk)}");
+            sheet.DoneClicked += () => done = true;
+            sheet.SetMoney(def.atRisk, 0, false);
+            ui.AddOverlay(sheet.Root);
+            var who = new List<Contact>();
+            foreach (var c in def.contacts)
+                who.Add(c.contact);
+            ui.PhoneView.AllowCalls(who, contact => Dial(def.contacts.Find(c => c.contact == contact)));
+            ui.PhoneView.Raise(true);
+            ui.PhoneView.OpenApp<ContactsApp>();
+            Report("recovery:" + def.id);
+            music.SetTension(0.8f);
+            float left = def.seconds, chunk = 0f, clock = GameClock.Minutes;
+            while (true)
+            {
+                float dt = Time.deltaTime;
+                left -= dt;
+                clock += dt / 60f;
+                GameClock.Set(clock);
+                sheet.SetTime(left, left < 30f && !stopped);
+                if (def.drains && !stopped && lost < def.atRisk && (chunk += dt) >= def.every)
+                {
+                    chunk = 0f;
+                    lost = Math.Min(def.atRisk, lost + def.chunk);
+                    sheet.SetMoney(def.atRisk, lost, false);
+                    Sfx.Play(Sfx.Error, 0.5f);
+                }
+                if (ended != null)
+                {
+                    // Whoever it was has hung up: back to the contacts.
+                    ended = null;
+                    dialled = null;
+                    director.Finish();
+                    ui.PhoneView.OpenApp<ContactsApp>();
+                    Report("recovery:" + def.id);
+                }
+                bool canStop = (stopped || lost >= def.atRisk) && !director.IsBusy;
+                sheet.SetDone(canStop);
+                if (!ui.ModalOpen && !ui.Typing)
+                {
+                    int key = Digit();
+                    if (key >= 0 && key < def.contacts.Count)
+                        Dial(def.contacts[key]);
+                    if (canStop && Key(k => k.enterKey))
+                        done = true;
+                }
+                if (left <= 0f || (done && canStop))
+                    break;
+                yield return null;
+            }
+            if (!stopped)
+                lost = def.atRisk;
+            recovered = stopped ? def.atRisk - lost : 0;
+            dialled = null;
+            PutPhoneAway();
+            ui.PhoneView.AllowCalls(null, null);
+            sheet.SetDone(false);
+            sheet.SetTime(Mathf.Max(0f, left), false);
+            sheet.SetMoney(def.atRisk, lost, stopped);
+            sheet.SetStatus(lost > 0 ? L($"Lost: {FactText.Won(lost)}", $"잃은 돈: {FactText.Won(lost)}") : L("Nothing was lost.", "잃은 돈은 없다."), lost > 0 ? "bad" : "good");
+            Log("recovery_end", $"{def.id} lost {lost} stopped {(stopped ? "true" : "false")} told {(told ? "true" : "false")}");
+            Report("recovery:ended:" + def.id);
+            yield return new WaitForSeconds(2.2f);
+            sheet.Root.RemoveFromHierarchy();
+            sheet = null;
+            recovery = null;
+        }
+
+        void Dial(RecoveryContact contact)
+        {
+            if (contact == null || recovery == null || director.IsBusy)
+                return;
+            dialled = contact;
+            Log("dial", contact.key);
+            Report("recovery:dial:" + contact.key);
+            director.StartOutgoing(contact.call);
+        }
+
+        /// <summary>What a call does counts once it has been said, not when it is dialled.</summary>
+        void OnLineDone(ConvLine line)
+        {
+            if (recovery == null || dialled == null)
+                return;
+            var lines = dialled.call.nodes[0].lines;
+            if (line != lines[lines.Count - 1])
+                return;
+            if (dialled.effect == RecoveryEffect.Stop && !stopped)
+            {
+                stopped = true;
+                sheet.SetMoney(recovery.atRisk, lost, true);
+                sheet.SetStatus(L("The money is stopped. You can still call someone.", "돈을 막았다. 아직 누군가에게 전화할 수 있다."), "good");
+                Sfx.Play(Sfx.Success, 0.8f);
+                music.SetTension(0.3f);
+                Log("stopped", dialled.key);
+            }
+            else if (dialled.effect == RecoveryEffect.Tell && !told)
+            {
+                told = true;
+                Sfx.Play(Sfx.Clue, 0.6f);
+                Log("told", dialled.key);
+                if (!stopped)
+                    sheet.SetStatus(L("Someone knows now. The money is still leaving.", "이제 혼자가 아니다. 하지만 돈은 아직 위험하다."));
+            }
+        }
+
+        // ---------------------------------------------------------------- the end
+
+        IEnumerator Rewind()
+        {
+            boxWanted = false;
+            Report("rewind");
+            Log("rewind");
+            var over = new StoryRewind();
+            ui.AddOverlay(over.Root);
+            ui.HideHints = true;
+            Sfx.Play(Sfx.Suspense, 0.8f);
+            yield return new WaitForSeconds(0.8f);
+            const int to = 6 * 60 + 40;
+            for (int m = 23 * 60 + 40; m > to;)
+            {
+                m = Mathf.Max(to, m - 23);
+                over.SetClock(GameClock.Format(m));
+                GameClock.Set(m);
+                Sfx.Play(Sfx.Tick, 0.5f);
+                yield return new WaitForSeconds(0.045f);
+            }
+            stage.SetWatch(1f);
+            over.SetText(L("Friday. Payday. Again. And you remember everything.", "금요일. 월급날. 다시. 그리고 모든 게 기억난다."));
+            yield return new WaitForSeconds(3.2f);
+            stage.Go(StoryPlace.Home);
+            stage.View.Cut(stage.Mark("eye_morning"), stage.Mark("table"));
+            bar.SetBeat(0);
+            music.Play(morningLoop, null, 2f);
+            Sfx.Ambience(Bed(StoryPlace.Home));
+            over.Root.RemoveFromHierarchy();
+        }
+
+        void End()
+        {
+            Log("end");
+            bool real = Flag("loanReal"), lent = Flag("lent");
+            PlayerPrefs.SetInt(LoanKey, real ? 2 : 1);
+            PlayerPrefs.Save();
+            var stats = new List<(string, string)>
+            {
+                (L("Chaos", "혼돈"), $"{chaos} / 100"),
+                (L("Money you can use", "쓸 수 있는 돈"), frozen ? L("Frozen", "지급정지") : FactText.Won(Balance)),
+                (L("Taemin's favor", "태민의 부탁"), lent ? L("You lent your account", "계좌를 빌려줬다") : L("You said no", "거절했다")),
+                (L("12:30, the loan call", "12:30 대출 전화"), real
+                    ? Flag("booked") ? L("The real bank: booked", "진짜 은행: 예약함") : L("The real bank: hung up", "진짜 은행: 끊음")
+                    : Flag("paidLoan") ? L("A scam: you paid", "사기: 돈을 보냄") : L("A scam: you hung up", "사기: 끊음")),
+                (L("16:50, the police call", "16:50 경찰 전화"), lent
+                    ? Flag("cooperated") ? L("The real police: you'll go", "진짜 경찰: 가기로 함") : L("The real police: you dodged", "진짜 경찰: 피함")
+                    : Flag("movedSavings") ? L("A fake: you moved your savings", "가짜: 예금을 옮김") : L("A fake: you hung up", "가짜: 끊음")),
+                (L("19:00, the money", "19:00 돈"), Flag("momLost") ? L("Mom's savings are gone", "엄마의 예금을 잃음")
+                    : flags.ContainsKey("saved") ? recovered > 0
+                        ? L($"Stopped {FactText.Won(recovered)}", $"{FactText.Won(recovered)} 막음") : L($"Lost {FactText.Won(lost)}", $"{FactText.Won(lost)} 잃음") : L("Mom's savings are safe", "엄마의 예금을 지킴")),
+            };
+            minutes = Mathf.Round((Time.realtimeSinceStartup - startedAt) / 6f) / 10f;
+            var card = new StoryEndCard(stats, Answer, () => SaveResults(true), Again, ToMenu);
+            ui.ShowCard(card.Root);
+            SaveResults(false);
+            Report("end", Results());
+            PlaytestLog.Log("story_end", chaos.ToString(), string.Join(",", FlagNames()));
+        }
+
+        float minutes;
+        string runName;
+
+        void Answer(string key, string value)
+        {
+            answers[key] = value;
+            SaveResults(false);
+            Report("end", Results());
+        }
+
+        void SaveResults(bool open) => PlaytestLog.SaveText($"story-{runName}.json", Results(), open);
+
+        void Again() => LeaveTo(SceneFlow.StartStory);
+
+        void ToMenu() => LeaveTo(() => SceneFlow.Load(SceneFlow.Home));
+
+        bool leaving;
+
+        void LeaveTo(Action load)
+        {
+            if (leaving)
+                return;
+            leaving = true;
+            music.Stop(0.8f);
+            Sfx.StopAmbience();
+            ui.Fade.FadeOut(0.8f, load);
+        }
+
+        // ================================================================ the results
+
+        bool Flag(string name) => flags.TryGetValue(name, out var v) && v is bool b && b;
+
+        IEnumerable<string> FlagNames()
+        {
+            foreach (var f in flags)
+                if (!(f.Value is bool b) || b)
+                    yield return f.Key;
+        }
+
+        void Log(string kind, string detail = "")
+        {
+            log.Add(new Dictionary<string, object>
+            {
+                ["t"] = Mathf.Round((Time.realtimeSinceStartup - startedAt) * 10f) / 10f, ["clock"] = GameClock.Now, ["kind"] = kind, ["detail"] = detail,
+            });
+            PlaytestLog.Log("story_" + kind, detail);
+        }
+
+        /// <summary>The same file as the browser prototype's "Copy my results" (Tools/Playtest/january.py reads it).</summary>
+        public string Results() => Json.Write(new Dictionary<string, object>
+        {
+            ["prototype"] = "story-ch1", ["build"] = "unity", ["session"] = PlaytestLog.Session, ["lang"] = Loc.Ko ? "ko" : "en", ["minutes"] = minutes, ["chaos"] = chaos, ["balance"] = Balance,
+            ["frozen"] = frozen, ["scammed"] = scammed, ["flags"] = flags, ["answers"] = answers, ["choices"] = choices, ["log"] = log,
+        });
+
+        // ================================================================ the player's presses
+
+        bool pressedByKey;
+
+        /// <summary>Nothing is over the scene: the words and the room have the keys.</summary>
+        bool Free => !ui.InputLocked && !director.IsBusy;
+
+        static bool Key(Func<Keyboard, UnityEngine.InputSystem.Controls.KeyControl> which) =>
+            Keyboard.current != null && which(Keyboard.current).wasPressedThisFrame;
+
+        /// <summary>The number key pressed in this frame, from 0 (-1 for none).</summary>
+        static int Digit()
+        {
+            var kb = Keyboard.current;
+            if (kb == null)
+                return -1;
+            for (int i = 0; i < 6; i++)
+                if (kb[UnityEngine.InputSystem.Key.Digit1 + i].wasPressedThisFrame || kb[UnityEngine.InputSystem.Key.Numpad1 + i].wasPressedThisFrame)
+                    return i;
+            return -1;
+        }
+
+        void Update()
+        {
+            if (box == null)
+                return;
+            box.SetVisible(boxWanted && !ui.PhoneView.IsUp && !director.IsBusy && !ui.CardOpen);
+            var mouse = Mouse.current;
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+                pressOnRoom = Free && !lockedBefore && !ui.IsPointerOverUI();
+            if (Free)
+            {
+                if (Key(k => k.spaceKey) || Key(k => k.enterKey) || Key(k => k.numpadEnterKey))
+                {
+                    pressed = pressedByKey = true;
+                }
+                else if (mouse != null && mouse.leftButton.wasReleasedThisFrame && pressOnRoom && !stage.View.PressWasDrag)
+                {
+                    pressed = true;
+                    pressedByKey = false;
+                }
+            }
+        }
+
+        void LateUpdate() => lockedBefore = ui.InputLocked;
+    }
+}

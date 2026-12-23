@@ -20,12 +20,13 @@ namespace DontCallMe.Editor.Art
     {
         const string ArtRoot = "Assets/_Game/Art";
         const string TextureDir = ArtRoot + "/Textures";
-        const string MaterialDir = ArtRoot + "/Materials";
+        internal const string StoryTextureDir = ArtRoot + "/Story/Textures";
+        internal const string MaterialDir = ArtRoot + "/Materials";
         const string ModelPath = ArtRoot + "/Models/SM_Bedroom.fbx";
         const string PrefabPath = "Assets/_Game/Prefabs/Room/PF_Bedroom.prefab";
         const string RenderingDir = "Assets/_Game/Rendering";
         const string InkMaterialPath = RenderingDir + "/M_InkComposite.mat";
-        const string VolumeProfilePath = RenderingDir + "/VP_Room.asset";
+        internal const string VolumeProfilePath = RenderingDir + "/VP_Room.asset";
         const string ScenePath = "Assets/_Game/Scenes/Room.unity";
         const string RendererPath = "Assets/Settings/PC_Renderer.asset";
         const string PipelinePath = "Assets/Settings/PC_RPAsset.asset";
@@ -48,7 +49,7 @@ namespace DontCallMe.Editor.Art
         const float ObstacleHeight = 0.5f;
 
         [Serializable]
-        class MaterialSpec
+        internal class MaterialSpec
         {
             public string name;
             public string shader = "toon";
@@ -76,7 +77,7 @@ namespace DontCallMe.Editor.Art
         }
 
         [Serializable]
-        class MaterialList
+        internal class MaterialList
         {
             public MaterialSpec[] materials;
         }
@@ -190,7 +191,7 @@ namespace DontCallMe.Editor.Art
             Debug.Log($"[RoomArtPipeline] Removed {stale.Count} stale assets:\n{string.Join("\n", stale)}");
         }
 
-        static void ApplyToon(Material mat, MaterialSpec spec)
+        internal static void ApplyToon(Material mat, MaterialSpec spec)
         {
             mat.SetColor("_BaseColor", Hex(spec.color));
             mat.SetTexture("_BaseMap", LoadTexture(spec.texture));
@@ -226,7 +227,7 @@ namespace DontCallMe.Editor.Art
             mat.enableInstancing = true;
         }
 
-        static void ApplyGlass(Material mat, MaterialSpec spec)
+        internal static void ApplyGlass(Material mat, MaterialSpec spec)
         {
             Color tint = Hex(spec.tint);
             tint.a = spec.tint_alpha;
@@ -238,7 +239,7 @@ namespace DontCallMe.Editor.Art
             mat.renderQueue = (int)RenderQueue.Transparent;
         }
 
-        static void ApplyBackdrop(Material mat, MaterialSpec spec)
+        internal static void ApplyBackdrop(Material mat, MaterialSpec spec)
         {
             mat.SetTexture("_BaseMap", LoadTexture(spec.texture));
             mat.SetColor("_BaseColor", Hex(spec.color));
@@ -246,10 +247,13 @@ namespace DontCallMe.Editor.Art
         }
 
         [MenuItem("Tools/Don't Call Me/Art/3. Import Room Model")]
-        public static void ImportModel()
+        public static void ImportModel() => ImportModel(ModelPath, name => AssetDatabase.LoadAssetAtPath<Material>($"{MaterialDir}/{name}.mat"));
+
+        /// <summary>Imports a generated model with its materials remapped to the project's (found by name).</summary>
+        internal static void ImportModel(string path, Func<string, Material> find)
         {
-            AssetDatabase.ImportAsset(ModelPath, ImportAssetOptions.ForceUpdate);
-            var importer = (ModelImporter)AssetImporter.GetAtPath(ModelPath);
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+            var importer = (ModelImporter)AssetImporter.GetAtPath(path);
             importer.globalScale = 1f;
             importer.useFileScale = true;
             importer.bakeAxisConversion = true;
@@ -268,24 +272,30 @@ namespace DontCallMe.Editor.Art
             importer.materialLocation = ModelImporterMaterialLocation.InPrefab;
             importer.SaveAndReimport();
 
-            var names = AssetDatabase.LoadAllAssetsAtPath(ModelPath).OfType<Material>().Select(m => m.name).ToList();
-            foreach (var pair in importer.GetExternalObjectMap())
-                if (pair.Key.type == typeof(Material) && !names.Contains(pair.Key.name))
-                    names.Add(pair.Key.name);
             int mapped = 0;
-            foreach (string name in names.Distinct())
+            foreach (string name in MaterialNames(path))
             {
-                var mat = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialDir}/{name}.mat");
+                var mat = find(name);
                 if (mat == null)
                 {
-                    Debug.LogWarning($"[RoomArtPipeline] No material for '{name}'");
+                    Debug.LogWarning($"[RoomArtPipeline] No material for '{name}' in {path}");
                     continue;
                 }
                 importer.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material), name), mat);
                 mapped++;
             }
             importer.SaveAndReimport();
-            Debug.Log($"[RoomArtPipeline] Remapped {mapped} materials on {ModelPath}");
+            Debug.Log($"[RoomArtPipeline] Remapped {mapped} materials on {path}");
+        }
+
+        /// <summary>The names of the materials a model uses, remapped or not.</summary>
+        internal static List<string> MaterialNames(string modelPath)
+        {
+            var names = AssetDatabase.LoadAllAssetsAtPath(modelPath).OfType<Material>().Select(m => m.name).ToList();
+            foreach (var pair in ((ModelImporter)AssetImporter.GetAtPath(modelPath)).GetExternalObjectMap())
+                if (pair.Key.type == typeof(Material))
+                    names.Add(pair.Key.name);
+            return names.Distinct().ToList();
         }
 
         [MenuItem("Tools/Don't Call Me/Art/4. Build Room Prefab")]
@@ -824,17 +834,18 @@ namespace DontCallMe.Editor.Art
         /// <summary>Blender (x, y, z) to Unity with Bake Axis Conversion on: (x, z, y). North is +Z, the window wall is -X.</summary>
         public static Vector3 FromBlender(Vector3 b) => new Vector3(b.x, b.z, b.y);
 
-        static Texture2D LoadTexture(string name) =>
-            string.IsNullOrEmpty(name) ? null : AssetDatabase.LoadAssetAtPath<Texture2D>($"{TextureDir}/{name}.png");
+        /// <summary>A generated texture by name; the Story's (T_St_...) live in a folder of their own.</summary>
+        internal static Texture2D LoadTexture(string name) =>
+            string.IsNullOrEmpty(name) ? null : AssetDatabase.LoadAssetAtPath<Texture2D>($"{(name.StartsWith("T_St_") ? StoryTextureDir : TextureDir)}/{name}.png");
 
-        static Color Hex(string hex)
+        internal static Color Hex(string hex)
         {
             if (!ColorUtility.TryParseHtmlString(hex.StartsWith("#") ? hex : "#" + hex, out var c))
                 c = Color.magenta;
             return c;
         }
 
-        static void EnsureFolder(string path)
+        internal static void EnsureFolder(string path)
         {
             if (AssetDatabase.IsValidFolder(path))
                 return;

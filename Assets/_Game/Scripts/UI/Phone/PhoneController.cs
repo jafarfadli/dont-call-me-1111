@@ -32,6 +32,23 @@ namespace DontCallMe.UI
 
         public event Action<bool> UpChanged;
 
+        /// <summary>
+        /// The Story's recovery stage: who can be called from the contacts now, in this order. Null: the phone
+        /// only answers calls, as in the rest of the game.
+        /// </summary>
+        public IReadOnlyList<Contact> Callable { get; private set; }
+
+        Action<Contact> dial;
+
+        /// <summary>Puts Call buttons on these contacts (null takes them away).</summary>
+        public void AllowCalls(IReadOnlyList<Contact> who, Action<Contact> onCall)
+        {
+            Callable = who;
+            dial = onCall;
+        }
+
+        public void Dial(Contact contact) => dial?.Invoke(contact);
+
         readonly VisualElement screen;
         readonly VisualElement content;
         readonly Label statusTime;
@@ -108,6 +125,8 @@ namespace DontCallMe.UI
             Apps.Add(new ContactsApp());
             Apps.Add(new ChatsApp());
             Apps.Add(new BankApp());
+            if (content.checkFirst)
+                Apps.Add(new CheckFirstApp());
             foreach (var app in Apps)
                 app.Attach(this);
 

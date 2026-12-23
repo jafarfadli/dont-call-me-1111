@@ -79,6 +79,22 @@
   {
    "name": "room_tone",
    "gain": 1.037
+  },
+  {
+   "name": "plant_floor",
+   "gain": 0.666
+  },
+  {
+   "name": "plant_wall",
+   "gain": 0.416
+  },
+  {
+   "name": "bus_ride",
+   "gain": 0.5
+  },
+  {
+   "name": "body_fall",
+   "gain": 2.059
   }
  ]
 }

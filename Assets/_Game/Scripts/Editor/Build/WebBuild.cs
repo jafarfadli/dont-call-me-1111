@@ -22,6 +22,7 @@ namespace DontCallMe.Editor.Build
         static readonly string[] Scenes =
         {
             "Assets/_Game/Scenes/Home.unity", "Assets/_Game/Scenes/Room.unity", "Assets/_Game/Scenes/End.unity",
+            "Assets/_Game/Scenes/Story.unity",
         };
 
         [MenuItem("Tools/Don't Call Me/Build/WebGL for itch.io")]

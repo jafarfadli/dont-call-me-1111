@@ -1,0 +1,585 @@
+/* The Story: the day's path, money and chaos along the top, the words along the lower edge, and its cards.
+   The same paper, ink and buttons as the rest of the game. */
+
+/* ---------------------------------------------------------------- the top */
+
+.story-top {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 90px;
+}
+
+.story-path {
+    position: absolute;
+    left: 330px;
+    top: 24px;
+    height: 50px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 10px;
+    background-color: rgba(21, 23, 43, 0.86);
+    border-radius: 25px;
+}
+
+.story-path__node {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 13px;
+    opacity: 0.62;
+}
+
+.story-path__node--done { opacity: 0.86; }
+.story-path__node--now { opacity: 1; }
+
+.story-path__dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    border-width: 2px;
+    border-color: #FFF8EA;
+    margin-right: 8px;
+}
+
+.story-path__node--done .story-path__dot { background-color: #FFF8EA; }
+
+.story-path__node--now .story-path__dot {
+    background-color: var(--amber);
+    border-color: var(--amber);
+    scale: 1.25 1.25;
+}
+
+.story-path__time {
+    font-size: 16px;
+    color: #FFF8EA;
+    margin-right: 6px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.story-path__label {
+    font-size: 17px;
+    color: #FFF8EA;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+    white-space: nowrap;
+}
+
+.story-path__node--now .story-path__time,
+.story-path__node--now .story-path__label {
+    color: #FFD98A;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.story-state {
+    position: absolute;
+    right: 28px;
+    top: 16px;
+    flex-direction: row;
+    align-items: center;
+    background-image: url("project://database/Assets/_Game/UI/Sprites/frame_card.png");
+    -unity-slice-left: 36;
+    -unity-slice-top: 36;
+    -unity-slice-right: 40;
+    -unity-slice-bottom: 40;
+    -unity-slice-scale: 0.6px;
+    padding: 8px 24px 16px 18px;
+}
+
+.story-state__label {
+    font-size: 15px;
+    color: var(--muted);
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.story-money { min-width: 150px; margin-right: 18px; }
+
+.story-money__value {
+    font-size: 24px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.story-money--frozen .story-money__value { color: var(--red); }
+.story-money--frozen .story-state__label { color: var(--red); }
+
+.story-chaos {
+    width: 180px;
+    transition-property: scale;
+    transition-duration: 0.12s;
+}
+
+.story-chaos--bump { scale: 1.12 1.12; }
+
+.story-chaos__bar {
+    height: 18px;
+    margin-top: 7px;
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 9px;
+    background-color: #E3D3B2;
+    overflow: hidden;
+}
+
+.story-chaos__fill {
+    height: 100%;
+    background-color: var(--amber);
+    transition-property: width, background-color;
+    transition-duration: 0.5s;
+}
+
+.story-chaos--high .story-chaos__fill { background-color: var(--red); }
+
+/* The bank's and the chats' notes come in under the money. */
+.toasts.toasts--story { top: 104px; }
+
+/* ---------------------------------------------------------------- the words */
+
+.story-box {
+    position: absolute;
+    left: 50%;
+    bottom: 34px;
+    width: 1180px;
+    margin-left: -590px;
+    flex-direction: row;
+    align-items: flex-start;
+    background-image: url("project://database/Assets/_Game/UI/Sprites/frame_paper.png");
+    -unity-slice-left: 44;
+    -unity-slice-top: 44;
+    -unity-slice-right: 50;
+    -unity-slice-bottom: 50;
+    -unity-slice-scale: 0.8px;
+    padding: 26px 44px 38px 30px;
+    min-height: 186px;
+    opacity: 0;
+    translate: 0 40px;
+    transition-property: opacity, translate;
+    transition-duration: 0.18s;
+    visibility: hidden;
+}
+
+.story-box--on {
+    opacity: 1;
+    translate: 0 0;
+    visibility: visible;
+}
+
+.portrait.story-box__portrait {
+    width: 118px;
+    height: 118px;
+    margin-right: 24px;
+    flex-shrink: 0;
+}
+
+.story-box__col { flex-grow: 1; flex-shrink: 1; }
+
+.story-box__name {
+    font-size: 24px;
+    color: var(--red);
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+    margin-bottom: 4px;
+}
+
+.story-box__text {
+    font-size: 28px;
+    color: var(--ink);
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.story-box--think .story-box__text {
+    font-size: 34px;
+    color: #2F3F5C;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
+}
+
+.story-box--think .story-box__name { color: #4A5C79; }
+
+.story-box--narration { padding-left: 46px; }
+.story-box--narration .story-box__text { color: var(--ink-soft); }
+
+.story-box__more {
+    position: absolute;
+    right: 40px;
+    bottom: 26px;
+    font-size: 20px;
+    color: var(--red);
+    opacity: 0;
+    translate: 0 0;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+
+.story-box__more--on { opacity: 1; }
+
+.story-box__choices { margin-top: 6px; }
+
+.btn.story-choice {
+    min-height: 58px;
+    margin: 5px 0 0 0;
+}
+
+.btn.story-choice .option__text { font-size: 23px; }
+
+/* the letter */
+
+.story-letter-shade {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(18, 12, 16, 0.5);
+}
+
+.story-letter {
+    width: 760px;
+    padding: 70px 70px 40px 70px;
+    background-color: #F6EBD0;
+    border-width: 3px;
+    border-color: var(--ink);
+    rotate: 6deg;
+    translate: 0 500px;
+    transition-property: translate, rotate;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.story-letter--in { translate: 0 0; rotate: -2deg; }
+
+.story-letter__flap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 34px;
+    background-color: #B5332A;
+}
+
+.story-letter__text {
+    font-size: 50px;
+    color: #7A1E18;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
+}
+
+.story-letter__hint {
+    margin-top: 34px;
+    font-size: 18px;
+    color: var(--muted);
+    -unity-text-align: middle-right;
+}
+
+/* ---------------------------------------------------------------- between beats, and the rewind */
+
+.story-beat {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: #100C12;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.4s;
+}
+
+.story-beat--on { opacity: 1; }
+
+.story-beat__time {
+    font-size: 150px;
+    color: #FBF4E4;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}
+
+.story-beat__place {
+    font-size: 40px;
+    color: #E3A53C;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}
+
+.story-rewind {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(12, 8, 14, 0);
+    transition-property: background-color;
+    transition-duration: 0.9s;
+}
+
+.story-rewind--on { background-color: rgba(12, 8, 14, 0.9); }
+
+.story-rewind__clock {
+    font-size: 210px;
+    color: #FBF4E4;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}
+
+.story-rewind__text {
+    font-size: 40px;
+    color: #FFD98A;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.7s;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}
+
+.story-rewind__text--on { opacity: 1; }
+
+/* ---------------------------------------------------------------- the recovery stage */
+
+.story-recovery {
+    position: absolute;
+    left: 34px;
+    top: 92px;
+    width: 420px;
+    padding: 26px 32px 38px 30px;
+}
+
+.story-recovery__intro {
+    font-size: 20px;
+    margin: 4px 0 8px 0;
+}
+
+.story-recovery__time {
+    font-size: 76px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+    -unity-text-align: middle-center;
+}
+
+.story-recovery__time--urgent { color: var(--red); }
+
+.story-recovery__risk {
+    font-size: 18px;
+    color: var(--muted);
+}
+
+.story-recovery__bar {
+    flex-direction: row;
+    height: 24px;
+    margin: 6px 0;
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 12px;
+    background-color: #F2C76A;
+    overflow: hidden;
+}
+
+.story-recovery__gone, .story-recovery__safe {
+    height: 100%;
+    transition-property: width;
+    transition-duration: 0.4s;
+}
+
+.story-recovery__gone { background-color: var(--red); }
+.story-recovery__safe { background-color: var(--green); }
+
+.story-recovery__legend {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.story-recovery__lost, .story-recovery__left {
+    font-size: 18px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.story-recovery__lost { color: var(--red); }
+
+.story-recovery__status {
+    font-size: 18px;
+    margin: 12px 0;
+}
+
+.story-recovery__status--good { color: #2F6B2A; }
+.story-recovery__status--bad { color: var(--red); }
+
+/* ---------------------------------------------------------------- the phone's additions */
+
+.call-chip {
+    flex-direction: row;
+    align-items: center;
+    background-color: #5E9E55;
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 18px;
+    padding: 4px 10px 4px 6px;
+    margin-left: 6px;
+    flex-shrink: 0;
+}
+
+.call-chip:hover { background-color: #74B86A; }
+
+.call-chip__key {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    background-color: #F8EFDA;
+    font-size: 15px;
+    -unity-text-align: middle-center;
+    margin-right: 6px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.icon.call-chip__icon { width: 26px; height: 26px; }
+
+.bank-note {
+    font-size: 17px;
+    padding: 8px 12px;
+    margin: 4px 2px;
+    border-left-width: 4px;
+    border-color: #2F7A6A;
+    background-color: #E9F0E2;
+}
+
+.bank-note--frozen {
+    border-color: var(--red);
+    background-color: #F6D3C6;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.pcheck__prompt { font-size: 19px; margin: 4px 4px 6px 4px; }
+
+.pcheck__field { margin: 0 2px 6px 2px; }
+
+.pcheck__field > .unity-text-field__input {
+    background-color: #FBF4E4;
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 8px;
+    padding: 9px 10px;
+    font-size: 20px;
+    color: var(--ink);
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.pcheck__card {
+    margin: 6px 2px;
+    padding: 12px 14px;
+    background-color: #FBF4E4;
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 12px;
+}
+
+.pcheck__what { font-size: 18px; color: var(--muted); }
+
+.pcheck__owner {
+    font-size: 25px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.pcheck__official {
+    align-self: flex-start;
+    font-size: 14px;
+    padding: 2px 8px 1px 8px;
+    margin: 2px 0;
+    border-radius: 5px;
+    color: #FBF4E4;
+    background-color: #2F7A6A;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.pcheck__note { font-size: 18px; margin: 2px 0 6px 0; }
+
+.pcheck__count {
+    align-self: flex-start;
+    font-size: 17px;
+    padding: 3px 10px 2px 10px;
+    border-radius: 6px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.pcheck__count--bad { color: #FBF4E4; background-color: var(--red); }
+.pcheck__count--clean { color: #1F4428; background-color: var(--sage); }
+
+.pcheck__report {
+    font-size: 17px;
+    margin-top: 6px;
+    padding-left: 10px;
+    border-left-width: 3px;
+    border-color: var(--red);
+}
+
+.pcheck__tip { font-size: 16px; color: var(--muted); margin-top: 6px; }
+
+/* ---------------------------------------------------------------- the cards */
+
+.modal__box.story-card { width: 800px; }
+
+.story-card__title {
+    font-size: 44px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+    margin: 2px 0 8px 0;
+}
+
+.story-card__note { font-size: 18px; color: var(--muted); margin-top: 8px; }
+
+.modal__box.story-end { width: 1060px; }
+
+.results__cell.story-end__cell { width: 33.3%; }
+
+.story-end__value {
+    font-size: 20px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.story-end__question { margin-top: 8px; }
+
+.story-end__ask {
+    font-size: 20px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.story-end__row {
+    flex-direction: row;
+    margin: 4px -4px 0 -4px;
+}
+
+.btn.story-end__answer {
+    flex-grow: 1;
+    flex-basis: 0;
+    min-height: 56px;
+    margin: 0 4px;
+    font-size: 19px;
+}
+
+.story-end__notes { margin: 10px 0 4px 0; }
+
+.story-end__notes > .unity-text-field__input {
+    min-height: 74px;
+    white-space: normal;
+    background-color: #FBF4E4;
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 19px;
+    color: var(--ink);
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+/* The note before the first call. */
+
+.story-note {
+    position: absolute;
+    left: 28px;
+    top: 196px;
+    width: 390px;
+    padding: 16px 20px 18px 20px;
+    background-color: #F7E27A;
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 6px;
+    rotate: -1deg;
+}
+
+.story-note__text {
+    font-size: 21px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}

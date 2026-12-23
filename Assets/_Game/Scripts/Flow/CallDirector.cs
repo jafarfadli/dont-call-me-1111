@@ -50,6 +50,9 @@ namespace DontCallMe.Flow
         /// <summary>The caller has made the ask and is holding the line.</summary>
         public event Action HoldStarted;
 
+        /// <summary>The player put a question to the holding caller (in the Story: gave one of the replies).</summary>
+        public event Action<ConvQuestion> Asked;
+
         /// <summary>The conversation reached an ending (after its closing lines).</summary>
         public event Action<ConvEnding> ConversationEnded;
 
@@ -420,7 +423,9 @@ namespace DontCallMe.Flow
         {
             onHold = true;
             ShowHoldOptions();
-            ui.Transcript.ShowVerdict(BuildVerdict());
+            // A Story call is answered with its replies; there is no verdict to give.
+            if (string.IsNullOrEmpty(conv.holdPrompt))
+                ui.Transcript.ShowVerdict(BuildVerdict());
             HoldStarted?.Invoke();
         }
 
@@ -498,8 +503,8 @@ namespace DontCallMe.Flow
             if (!OnHold)
                 return;
             var open = conv.questions.FindAll(q => !asked.Contains(q));
-            ui.Transcript.ShowHold(title, open, Ask);
-            ui.CallHud.SetIdleHint(Loc.T("Holding the line  ·  Tab to ask or decide"));
+            ui.Transcript.ShowHold(title, open, Ask, conv.holdPrompt);
+            ui.CallHud.SetIdleHint(Loc.T(string.IsNullOrEmpty(conv.holdPrompt) ? "Holding the line  ·  Tab to ask or decide" : "Waiting for your answer  ·  Tab"));
         }
 
         /// <summary>Put one of the conversation's questions to the holding caller.</summary>
@@ -508,8 +513,11 @@ namespace DontCallMe.Flow
             if (!OnHold || running != null || question == null || asked.Contains(question))
                 return;
             asked.Add(question);
-            PlaytestLog.Log("ask", question.label);
-            ui.Transcript.ShowHold(title, null, null);
+            // The Story logs its replies itself: they are choices, not questions.
+            if (string.IsNullOrEmpty(conv.holdPrompt))
+                PlaytestLog.Log("ask", question.label);
+            Asked?.Invoke(question);
+            ui.Transcript.ShowHold(title, null, null, conv.holdPrompt);
             running = StartCoroutine(AskRoutine(question));
         }
 
@@ -544,7 +552,7 @@ namespace DontCallMe.Flow
 
         IEnumerator SayRoutine()
         {
-            ui.Transcript.ShowHold(title, null, null);
+            ui.Transcript.ShowHold(title, null, null, conv.holdPrompt);
             while (sayQueue.Count > 0 && OnHold)
                 yield return PlayLine(sayQueue.Dequeue(), caller.portrait, voice);
             running = null;
@@ -579,6 +587,8 @@ namespace DontCallMe.Flow
                 StopCoroutine(running);
             running = null;
             VoicePlayer.Stop();
+            // Hung up while an outgoing call was still ringing.
+            Sfx.StopLoop();
             ui.Transcript.SetTyping(false, null);
             SetSkippable(false);
             onHold = false;

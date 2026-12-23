@@ -516,7 +516,7 @@ def menu_glyphs():
 
 
 def title_icons():
-    """The title menu's icons (start, choose a day, case files, settings, quit): cream with a thick ink line and
+    """The title menu's icons (start, choose a day, story, case files, settings, quit): cream with a thick ink line and
     an offset ink shadow, like the logo's letters."""
     K = INK + (255,)
     C = (248, 239, 218, 255)
@@ -562,7 +562,16 @@ def title_icons():
             for col in (-19, 0, 19):
                 cv.ellipse(x + col, y + row, 5, 5, fill=ink)
 
-    for name, fn in (("mi_play", play), ("mi_folder", folder), ("mi_gear", gear), ("mi_exit", door), ("mi_calendar", calendar)):
+    def book(cv, x, y, fill, ink):
+        # An open book: two pages rising from the spine, a few lines of text on each.
+        for side in (-1, 1):
+            cv.poly([(x, y - 18), (x + side * 16, y - 27), (x + side * 38, y - 25), (x + side * 38, y + 22),
+                     (x + side * 16, y + 20), (x, y + 29)], fill=fill, outline=ink, width=8)
+            for row in (-11, 1, 13):
+                cv.line([(x + side * 13, y + row - 1), (x + side * 28, y + row - 2)], ink, 5)
+
+    for name, fn in (("mi_play", play), ("mi_folder", folder), ("mi_gear", gear), ("mi_exit", door), ("mi_calendar", calendar),
+                     ("mi_book", book)):
         sticker(name, fn)
 
 
@@ -710,6 +719,37 @@ def portraits():
              100 + 58 * math.sin(-math.pi / 2 + k * math.pi / 5) * (1 if k % 2 == 0 else 0.45)) for k in range(10)]
     cv.poly(star, fill=hexc("FBF4E4"), outline=INK, width=5)
     save(cv.result(), "av_shop")
+    story_signs()
+
+
+def story_signs():
+    """The Story's contacts that are an office, not a person: Nuri Bank, the police (112) and the FSS (1332)."""
+    s = 192
+    cream = hexc("F4EAD2")
+    cv = Canvas(s, s, ss=3, bg=hexc("2F7A6A"))
+    cv.poly([(40, 80), (96, 42), (152, 80)], fill=cream, outline=INK, width=5)
+    for x in (55, 83, 109, 137):
+        cv.poly(rrect(x - 7, 86, x + 7, 128, 2), fill=cream, outline=INK, width=4)
+    cv.poly(rrect(40, 130, 152, 146, 3), fill=cream, outline=INK, width=5)
+    save(cv.result(), "av_st_bank")
+    cv = Canvas(s, s, ss=3, bg=hexc("2E3F66"))
+    cv.poly([(96, 36), (146, 54), (143, 100), (126, 132), (96, 154), (66, 132), (49, 100), (46, 54)], fill=hexc("E3A53C"), outline=INK, width=6)
+    star = [(96 + 36 * math.cos(-math.pi / 2 + k * math.pi / 5) * (1 if k % 2 == 0 else 0.45),
+             93 + 36 * math.sin(-math.pi / 2 + k * math.pi / 5) * (1 if k % 2 == 0 else 0.45)) for k in range(10)]
+    cv.poly(star, fill=cream, outline=INK, width=4)
+    save(cv.result(), "av_st_police")
+    cv = Canvas(s, s, ss=3, bg=hexc("6B4A5E"))
+    cv.line([(96, 48), (96, 138)], INK, 14)
+    cv.line([(52, 66), (140, 66)], INK, 14)
+    cv.line([(66, 142), (126, 142)], INK, 18)
+    cv.line([(96, 48), (96, 138)], cream, 6)
+    cv.line([(52, 66), (140, 66)], cream, 6)
+    cv.line([(66, 142), (126, 142)], cream, 9)
+    for x in (54, 138):
+        cv.line([(x, 66), (x - 18, 102)], cream, 4)
+        cv.line([(x, 66), (x + 18, 102)], cream, 4)
+        cv.poly([(x - 24, 102), (x + 24, 102), (x + 13, 119), (x - 13, 119)], fill=cream, outline=INK, width=4)
+    save(cv.result(), "av_st_fss")
 
 
 # ---------------------------------------------------------------- video calls

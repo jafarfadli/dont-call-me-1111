@@ -4,6 +4,7 @@ using DontCallMe.Audio;
 using DontCallMe.Data;
 using DontCallMe.Flow;
 using DontCallMe.Player;
+using DontCallMe.Story;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -75,6 +76,12 @@ namespace DontCallMe.UI
         /// <summary>A card of another mode is up (Training's start, debrief and results): it holds the keys and the room.</summary>
         public bool CardOpen => card != null;
 
+        /// <summary>The Story hides the hints while there is nothing to do but wait.</summary>
+        public bool HideHints { get; set; }
+
+        /// <summary>A question, an ending card or the pause menu is up.</summary>
+        public bool ModalOpen => modal != null || endingCard != null || Paused;
+
         /// <summary>
         /// What Space does on a call instead of cutting the line short (Training flags the line). Null: skip.
         /// </summary>
@@ -103,7 +110,14 @@ namespace DontCallMe.UI
             // A day brings its own evidence (already cloned); otherwise use the scene's content.
             var dayDirector = FindAnyObjectByType<DayDirector>();
             var plan = dayDirector != null && dayDirector.enabled ? dayDirector.Prepare() : null;
-            Phone = plan != null ? plan.phone : phoneContent != null ? Instantiate(phoneContent) : ScriptableObject.CreateInstance<PhoneContent>();
+            // The Story scene has no day: its chapter brings the phone and what CheckFirst knows.
+            var story = FindAnyObjectByType<StoryDirector>();
+            if (story != null)
+            {
+                phoneContent = StoryContent.Phone();
+                directory = StoryContent.Directory();
+            }
+            Phone = plan != null ? plan.phone : story != null ? phoneContent : phoneContent != null ? Instantiate(phoneContent) : ScriptableObject.CreateInstance<PhoneContent>();
             Directory = plan != null ? plan.directory : directory != null ? Instantiate(directory) : ScriptableObject.CreateInstance<WorldDirectory>();
             Room = plan != null ? plan.room : roomContent != null ? Instantiate(roomContent) : ScriptableObject.CreateInstance<RoomContent>();
             GameClock.Start(Phone.startTime);
@@ -210,7 +224,7 @@ namespace DontCallMe.UI
             bool inCall = director != null && director.IsCallActive;
             Transcript.SetVisible(inCall && PhoneView.IsUp);
             CallHud.SetVisible(inCall && !PhoneView.IsUp);
-            Hud.SetHintsVisible(!PhoneView.IsUp && openPanel == null && card == null && (player == null || !player.IsSeated));
+            Hud.SetHintsVisible(!PhoneView.IsUp && openPanel == null && card == null && (player == null || !player.IsSeated) && !HideHints);
             Hud.SetButtonsVisible(!PhoneView.IsUp);
 
             PlaceNotebook();
@@ -242,10 +256,13 @@ namespace DontCallMe.UI
                 PhoneView.Raise(false);
         }
 
+        /// <summary>The player is writing in a text field: letters and Space belong to it.</summary>
+        public bool Typing => root?.panel?.focusController?.focusedElement is TextField ||
+                              root?.panel?.focusController?.focusedElement is VisualElement v && v.GetFirstAncestorOfType<TextField>() != null;
+
         void HandleInput()
         {
-            bool typing = root.panel?.focusController?.focusedElement is TextField ||
-                          root.panel?.focusController?.focusedElement is VisualElement v && v.GetFirstAncestorOfType<TextField>() != null;
+            bool typing = Typing;
 
             if (phoneAction != null && phoneAction.action.WasPressedThisFrame())
             {
@@ -361,7 +378,9 @@ namespace DontCallMe.UI
 
         void ConfirmMainMenu()
         {
-            Confirm(Loc.T("Back to the main menu?"), Loc.T("Today's case ends here. You can start the day again from the title screen."),
+            Confirm(Loc.T("Back to the main menu?"), Loc.T(StoryDirector.Current != null
+                        ? "The chapter ends here. You can start it again from the title screen."
+                        : "Today's case ends here. You can start the day again from the title screen."),
                     Loc.T("Main menu"), Loc.T("Stay"), () =>
                     {
                         MusicPlayer.Current?.Stop(0.8f);
@@ -378,12 +397,20 @@ namespace DontCallMe.UI
             // Asked in the language the player picked.
             var previous = Loc.Current;
             Loc.Use(lang);
-            string title = Loc.T("Restart today's case?"), text = Loc.F("The case starts again from the beginning, in {0}.", Loc.Name(lang)),
+            bool story = StoryDirector.Current != null;
+            string title = Loc.T(story ? "Restart the chapter?" : "Restart today's case?"),
+                   text = Loc.F(story ? "The chapter starts again from the beginning, in {0}." : "The case starts again from the beginning, in {0}.", Loc.Name(lang)),
                    yes = Loc.T("Restart"), no = Loc.T("Stay");
             Loc.Use(previous);
             Confirm(title, text, yes, no, () =>
             {
                 Loc.Current = lang;
+                if (story)
+                {
+                    MusicPlayer.Current?.Stop(0.8f);
+                    Fade.FadeOut(0.8f, StoryDirector.Restart);
+                    return;
+                }
                 var dayDirector = FindAnyObjectByType<DayDirector>();
                 int day = dayDirector?.Day?.day ?? GameRun.FirstDay;
                 // The same case and truth again, not another one of the day's cases.
@@ -460,6 +487,8 @@ namespace DontCallMe.UI
                 return;
             if (openPanel != null)
                 ClosePanel();
+            // A field in an app gives the keys back when the phone goes down.
+            (root?.panel?.focusController?.focusedElement as VisualElement)?.Blur();
             PhoneView.Toggle();
         }
 
@@ -623,7 +652,8 @@ namespace DontCallMe.UI
 
         public void Toast(string icon, string title, string text) => Hud?.Toast(icon, title, text);
 
-        void OnCopied(Fact f) => Hud?.Toast("ic_copy", Loc.T("Copied"), f.value + Loc.T("  ·  paste it on the computer"));
+        // In the Story CheckFirst is an app and offers what was copied; there is no computer.
+        void OnCopied(Fact f) => Hud?.Toast("ic_copy", Loc.T("Copied"), Phone.checkFirst ? f.value : f.value + Loc.T("  ·  paste it on the computer"));
 
         /// <summary>Facts worth offering as one-click suggestions: today's case first, then recent copies.</summary>
         public List<Fact> SuggestedFacts(params FactKind[] kinds)

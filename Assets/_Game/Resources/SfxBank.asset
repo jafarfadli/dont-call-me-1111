@@ -118,6 +118,26 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 22508f615f4744daf9f1bdf6e33703dd, type: 3}
     gain: 1.037
     pitchJitter: 0
+  - name: plant_floor
+    clips:
+    - {fileID: 8300000, guid: 385482a671c7d40b3a73303a3cd70059, type: 3}
+    gain: 0.666
+    pitchJitter: 0
+  - name: plant_wall
+    clips:
+    - {fileID: 8300000, guid: cf32e2ee6c7ea45ddbf4c82beaa1d07a, type: 3}
+    gain: 0.416
+    pitchJitter: 0
+  - name: bus_ride
+    clips:
+    - {fileID: 8300000, guid: 40a86f67ef39b4a9b9739d6c1834e3fa, type: 3}
+    gain: 0.5
+    pitchJitter: 0
+  - name: body_fall
+    clips:
+    - {fileID: 8300000, guid: ce5f0123f15c7442abf82ce41ffd2e5b, type: 3}
+    gain: 2.059
+    pitchJitter: 0
   - name: clue
     clips:
     - {fileID: 8300000, guid: dc6ac0c294098472582ab18def1f7c84, type: 3}

@@ -138,7 +138,7 @@ namespace DontCallMe.Editor.Audio
             Debug.Log($"[AudioPipeline] VoiceBank: {bank.entries.Count} clips" + (missing > 0 ? $", {missing} missing" : ""));
         }
 
-        static void ConfigureVoice(string path)
+        internal static void ConfigureVoice(string path)
         {
             if (!(AssetImporter.GetAtPath(path) is AudioImporter importer))
                 return;
@@ -216,6 +216,10 @@ namespace DontCallMe.Editor.Audio
             ("ui_tap", Sfx.Click, 0.5f, 0.06f),
             ("hover", Sfx.Hover, 0.3f, 0.06f),
             ("room_tone", Sfx.RoomTone, 0.5f, 0f),
+            ("plant_floor", Sfx.PlantFloor, 0.5f, 0f),
+            ("plant_wall", Sfx.PlantWall, 0.5f, 0f),
+            ("bus_ride", Sfx.BusRide, 0.5f, 0f),
+            ("body_fall", Sfx.BodyFall, 1f, 0f),
             // The stingers (Tools/Audio/stingers.py) keep their pitch: they are in the music's key.
             ("clue", Sfx.Clue, 0.7f, 0f),
             ("stamp_true", Sfx.StampTrue, 1f, 0f),
@@ -240,7 +244,7 @@ namespace DontCallMe.Editor.Audio
         /// <summary>
         /// Builds Resources/SfxBank from the recordings in Assets/_Game/Audio/Sfx (licences beside them in
         /// *.license.json, the list in Assets/_Game/Audio/Sfx/CREDITS.md): short sounds decoded when they load,
-        /// the room's tone compressed in memory.
+        /// the beds (the room's tone, the Story's places) compressed in memory.
         /// </summary>
         [MenuItem("Tools/Don't Call Me/Audio/Import Sound Effects")]
         public static void ImportSfx()
@@ -256,7 +260,7 @@ namespace DontCallMe.Editor.Audio
                     role = role.Substring(0, us);
                 if (AssetImporter.GetAtPath(path) is AudioImporter importer)
                 {
-                    bool bed = role == "room_tone";
+                    bool bed = role is "room_tone" or "plant_floor" or "plant_wall" or "bus_ride";
                     var st = importer.defaultSampleSettings;
                     st.loadType = bed ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
                     st.compressionFormat = bed ? AudioCompressionFormat.Vorbis : AudioCompressionFormat.ADPCM;

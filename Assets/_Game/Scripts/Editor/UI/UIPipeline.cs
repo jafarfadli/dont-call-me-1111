@@ -32,12 +32,12 @@ namespace DontCallMe.Editor.UI
         const string FontDir = UIRoot + "/Fonts";
         const string FontOut = FontDir + "/Generated";
         const string SettingsDir = UIRoot + "/Settings";
-        const string PanelSettingsPath = SettingsDir + "/PS_Game.asset";
+        internal const string PanelSettingsPath = SettingsDir + "/PS_Game.asset";
         const string TextSettingsPath = SettingsDir + "/PTS_Game.asset";
         const string ThemePath = SettingsDir + "/DCM_Theme.tss";
-        const string SkinPath = SettingsDir + "/UISkin.asset";
+        internal const string SkinPath = SettingsDir + "/UISkin.asset";
         const string ScenePath = "Assets/_Game/Scenes/Room.unity";
-        const string InputActionsPath = "Assets/InputSystem_Actions.inputactions";
+        internal const string InputActionsPath = "Assets/InputSystem_Actions.inputactions";
 
         static string SlicesJson => Path.Combine(Application.dataPath, "_Game", "UI", "Sprites", "slices.json");
 
@@ -433,7 +433,7 @@ namespace DontCallMe.Editor.UI
         /// <summary>Metres added on every side of a clickable object's box.</summary>
         const float ClickPad = 0.025f;
 
-        static InputActionReference FindAction(string map, string action)
+        internal static InputActionReference FindAction(string map, string action)
         {
             var reference = AssetDatabase.LoadAllAssetsAtPath(InputActionsPath)
                 .OfType<InputActionReference>()

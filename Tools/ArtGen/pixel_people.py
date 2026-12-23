@@ -238,6 +238,11 @@ def person(p, hx, hy, R, spec, seed=0):
         back = np.maximum(p.ellipse(hx, hy - R * 0.08, rx * 1.2, R * 1.08),
                           p.polygon([(hx - rx * 1.2, hy - R * 0.1), (hx + rx * 1.2, hy - R * 0.1), (hx + rx * 1.3, length),
                                      (hx - rx * 1.3, length)]))
+        if spec.get("open_neck"):
+            # The hair falls to both sides of the neck instead of closing under the chin.
+            gap = p.polygon([(hx - R * 0.33, hy + R * 0.3), (hx + R * 0.33, hy + R * 0.3), (hx + R * 0.4, ys - R * 0.05),
+                             (hx + R * 0.56, length + 4), (hx - R * 0.56, length + 4), (hx - R * 0.4, ys - R * 0.05)])
+            back = back * (1.0 - gap)
         p.shaded(back, hair * 0.85, R * 0.3, warm=False)
 
     # ears

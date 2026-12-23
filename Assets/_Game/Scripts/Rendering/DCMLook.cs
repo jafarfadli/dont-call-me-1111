@@ -45,6 +45,18 @@ namespace DontCallMe.Rendering
             Shader.SetGlobalVector(FillColorId, Vector4.zero);
         }
 
+        /// <summary>Another light on the same scene (the Story's places and times of day): the fill's direction, colour and strength.</summary>
+        /// <param name="contact">How dark a corner has to be before it counts as a contact shadow (lower: fewer of them).</param>
+        public void Set(Vector3 direction, Color color, float intensity, float contact = 0.45f)
+        {
+            aoThreshold = contact;
+            transform.rotation = Quaternion.LookRotation(direction.normalized, Vector3.up);
+            transform.hasChanged = false;
+            fillColor = color;
+            fillIntensity = intensity;
+            Apply();
+        }
+
         void Apply()
         {
             Vector3 toLight = -transform.forward;

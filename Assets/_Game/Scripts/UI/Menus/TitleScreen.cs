@@ -129,6 +129,8 @@ namespace DontCallMe.UI
                 menu.Add(Row("mi_calendar", Loc.T("Choose a day"), OpenDays));
             // Training: calls back to back, scored (the training prototype).
             menu.Add(Row("mi_play", Loc.T("Training"), StartTraining));
+            // The Story's first chapter: Doyun's payday (the story prototype).
+            menu.Add(Row("mi_book", Loc.T("Story: Payday"), StartStory));
             menu.Add(Row("mi_folder", Loc.T("Case Files"), OpenFiles));
             menu.Add(Row("mi_gear", Loc.T("Settings"), OpenSettings));
 #if !UNITY_WEBGL || UNITY_EDITOR
@@ -291,14 +293,18 @@ namespace DontCallMe.UI
             confirm = null;
         }
 
-        void StartTraining()
+        void StartTraining() => StartMode(SceneFlow.StartTraining);
+
+        void StartStory() => StartMode(SceneFlow.StartStory);
+
+        void StartMode(System.Action start)
         {
             if (leaving || files != null || settings != null || days != null)
                 return;
             leaving = true;
             Sfx.Play(Sfx.Answer);
             MusicPlayer.Current?.Stop(1.1f);
-            fade.FadeOut(1.1f, SceneFlow.StartTraining);
+            fade.FadeOut(1.1f, start);
         }
 
         void StartGame(int day)

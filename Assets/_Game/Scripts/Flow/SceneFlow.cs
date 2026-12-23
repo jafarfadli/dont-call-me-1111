@@ -31,12 +31,13 @@ namespace DontCallMe.Flow
         public int minutesTaken;
     }
 
-    /// <summary>The three scenes and what passes between them.</summary>
+    /// <summary>The scenes (the title, the room, the next morning, the Story) and what passes between them.</summary>
     public static class SceneFlow
     {
         public const string Home = "Home";
         public const string Room = "Room";
         public const string End = "End";
+        public const string Story = "Story";
 
         /// <summary>Set when a day ends; the End scene reads it.</summary>
         public static DayResult LastResult { get; set; }
@@ -53,6 +54,14 @@ namespace DontCallMe.Flow
             Training = true;
             GameRun.PendingDay = -1;
             Load(Room);
+        }
+
+        /// <summary>Opens the Story's chapter 1, "Payday" (<see cref="DontCallMe.Story.StoryDirector"/>).</summary>
+        public static void StartStory()
+        {
+            Training = false;
+            GameRun.PendingDay = -1;
+            Load(Story);
         }
 
         /// <summary>Opens the Room scene on the given day of the run.</summary>

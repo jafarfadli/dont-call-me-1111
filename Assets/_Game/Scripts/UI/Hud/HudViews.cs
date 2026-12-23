@@ -54,9 +54,7 @@ namespace DontCallMe.UI
 
             hints = UIKit.Div("controls-hint");
             hints.pickingMode = PickingMode.Ignore;
-            foreach (string h in new[] { "WASD  walk", "Drag  look", "Click  interact", "Tab  phone", "Esc  back" }.Select(Loc.T))
-                hints.Add(UIKit.Text(h));
-            IgnorePointer(hints);
+            SetHints("WASD  walk", "Drag  look", "Click  interact", "Tab  phone", "Esc  back");
             Root.Add(hints);
 
             var hud = UIKit.Div("hud");
@@ -83,6 +81,15 @@ namespace DontCallMe.UI
             Toasts = UIKit.Div("toasts");
             Toasts.pickingMode = PickingMode.Ignore;
             Root.Add(Toasts);
+        }
+
+        /// <summary>What the keys do here, along the lower edge (the Story has its own: there is no walking).</summary>
+        public void SetHints(params string[] keys)
+        {
+            hints.Clear();
+            foreach (string h in keys.Select(Loc.T))
+                hints.Add(UIKit.Text(h));
+            IgnorePointer(hints);
         }
 
         public void SetTime(string now) => time.text = now;

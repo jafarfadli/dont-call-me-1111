@@ -6,6 +6,8 @@ paid plan (commercial use allowed); the earshot sounds are made in code by the o
 
 | File | Source | Licence |
 | --- | --- | --- |
+| `body_fall.wav` | Freesound via Openverse — Body fall_04.wav (deleted_user_2104797) https://freesound.org/people/deleted_user_2104797/sounds/346692 (the fall in the Story's kitchen) | CC0 1.0 |
+| `bus_ride.wav` | Freesound via Openverse — VEHBus_FieldRecording_Cinematis_Vol2_Bus2_Freebie (guidofm) https://freesound.org/people/guidofm/sounds/773535, 50-64.6 s looped (the Story's bus) | CC0 1.0 |
 | `call_in.wav` | earshot sound bank, mixed by Tools/Audio/stingers.py: pro_impact/short D2, pro_sub_drop/low D1, mallet/glock D6, mallet/glock Eb6 (a call starts ringing) | made in code by the owner's earshot tool |
 | `chair_1.wav` | ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan — chair_a.mp3 — prompt: "A wooden desk chair creaking as a person sits down on it, close-up foley, quiet room" | ElevenLabs Terms, paid plan: commercial use allowed |
 | `chair_2.wav` | ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan — chair_b.mp3 — prompt: "An office chair creaks and squeaks once as someone stands up, close-up foley" | ElevenLabs Terms, paid plan: commercial use allowed |
@@ -38,6 +40,8 @@ paid plan (commercial use allowed); the earshot sounds are made in code by the o
 | `phone_handle_1.wav` | Kenney rpg-audio (kenney.nl/assets/rpg-audio) — cloth2.ogg (Kenney (www.kenney.nl)) | CC0 1.0 |
 | `phone_handle_2.wav` | Kenney rpg-audio (kenney.nl/assets/rpg-audio) — cloth4.ogg (Kenney (www.kenney.nl)) | CC0 1.0 |
 | `phone_vibrate.wav` | ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan — vibrate.mp3 — prompt: "A smartphone lying on a wooden desk vibrating once, a short rattling buzz, close-up, no ringtone, no music" | ElevenLabs Terms, paid plan: commercial use allowed |
+| `plant_floor.wav` | Freesound via Openverse — Assembly_Line_1.mp3 (C-V) https://freesound.org/people/C-V/sounds/528090, 5.67-22.28 s looped (the Story's plant) | CC0 1.0 |
+| `plant_wall.wav` | the same recording as `plant_floor.wav`, low-passed at 420 Hz (the plant heard from the break room) | CC0 1.0 |
 | `room_tone.wav` | ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan — room.mp3 — prompt: "Quiet small apartment room tone in Seoul, distant city traffic heard through a closed window, a faint fridge hum, no voices, no music, no birds, steady" | ElevenLabs Terms, paid plan: commercial use allowed |
 | `stamp_1.wav` | ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan — stamp_b.mp3 — prompt: "Someone stamps a document with an ink rubber stamp, a single firm thump on paper over wood, close-up, no music" | ElevenLabs Terms, paid plan: commercial use allowed |
 | `stamp_2.wav` | ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan — stamp_c.mp3 — prompt: "Rubber stamp foley: a hand presses an office rubber stamp down hard on paper lying on a wooden desk, one dull thud" | ElevenLabs Terms, paid plan: commercial use allowed |
