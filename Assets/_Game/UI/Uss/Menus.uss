@@ -1474,6 +1474,7 @@
 
 .end-claim__stamp {
     margin-left: 10px;
+    translate: 0 -4px;
     padding: 2px 8px 0 8px;
     font-size: 16px;
     letter-spacing: 1px;

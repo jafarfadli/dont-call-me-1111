@@ -249,11 +249,37 @@ namespace DontCallMe.UI
                 headline = UIKit.Balanced(UIKit.Text(paper.headline, "news__headline", "end-paper__headline", "end-late"));
                 c.Add(headline);
                 c.Add(Late(UIKit.Balanced(UIKit.Text(paper.subhead, "news__subhead"))));
+                var body = new List<Label>();
                 foreach (string p in (paper.body ?? "").Split(new[] { "\n\n" }, System.StringSplitOptions.RemoveEmptyEntries))
-                    c.Add(Late(UIKit.Text(p.Trim(), "news__body")));
+                {
+                    var paragraph = UIKit.Text(p.Trim(), "news__body");
+                    body.Add(paragraph);
+                    c.Add(Late(paragraph));
+                }
+                FitStory(scroll, body);
             }
             sheet.Add(scroll);
             return sheet;
+        }
+
+        /// <summary>A long story is set a little smaller, so that the whole page shows without scrolling.</summary>
+        static void FitStory(ScrollView page, List<Label> body)
+        {
+            const float Smallest = 18f;
+            float size = 0f;
+            page.contentContainer.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                float room = page.contentViewport.layout.height;
+                if (body.Count == 0 || !(room > 0f) || page.contentContainer.layout.height <= room + 0.5f)
+                    return;
+                if (size <= 0f)
+                    size = body[0].resolvedStyle.fontSize;
+                if (size <= Smallest)
+                    return;
+                size = Mathf.Max(Smallest, size - 0.5f);
+                foreach (var paragraph in body)
+                    paragraph.style.fontSize = size;
+            });
         }
 
         VisualElement BuildSummary(DayResult result, DayVariant variant, EndPaper paper)
@@ -365,7 +391,7 @@ namespace DontCallMe.UI
                 line.Add(top);
                 var pen = UIKit.Div("end-claim__pen");
                 pen.Add(UIKit.Icon(right ? "ic_check" : "ic_cross", "end-clue__icon"));
-                pen.Add(UIKit.Text(missed ? Loc.T("You never wrote this one down.") + " " + claim.note : claim.note, "end-claim__note"));
+                pen.Add(UIKit.Text(UIKit.KeepNumbers(missed ? Loc.T("You never wrote this one down.") + " " + claim.note : claim.note), "end-claim__note"));
                 line.Add(pen);
                 list.Add(line);
                 clueLines.Add((line, right));

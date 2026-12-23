@@ -171,7 +171,7 @@ namespace DontCallMe.UI
             }
             var top = UIKit.Div("nb-claim__top");
             top.Add(UIKit.Text(number.ToString(), "nb-claim__n"));
-            top.Add(UIKit.Text(entry.text, "nb-claim__quote"));
+            top.Add(UIKit.Text(UIKit.KeepNumbers(entry.text), "nb-claim__quote"));
             box.Add(top);
 
             var stamp = claimId != null ? notebook.StampOf(claimId) : Stamp.None;
