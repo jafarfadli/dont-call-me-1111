@@ -67,7 +67,7 @@ namespace DontCallMe.Editor.UI
         static string VoiceCustoms => L("Shelley (English (UK))", "Yuna");
 
         /// <summary>Bump when the built content changes, so open projects rebuild it (and its voices) by themselves.</summary>
-        public const int Version = 16;
+        public const int Version = 17;
 
         /// <summary>The language being built.</summary>
         static Lang lang = Lang.En;
@@ -353,7 +353,7 @@ namespace DontCallMe.Editor.UI
         static string KoWeekday(DateTime d) => KoWeekdays[(int)d.DayOfWeek];
 
         /// <summary>"Tuesday, 6 October" or "10월 6일 화요일".</summary>
-        static string DateLabel(DateTime d) => L(d.ToString("dddd, d MMMM", CultureInfo.InvariantCulture), $"{d.Month}월 {d.Day}일 {KoWeekday(d)}");
+        static string DateLabel(DateTime d) => L(d.ToString("dddd d MMMM", CultureInfo.InvariantCulture), $"{d.Month}월 {d.Day}일 {KoWeekday(d)}");
 
         /// <summary>"Day 2 · Wed 7 Oct" or "2일차 · 10월 7일 (수)".</summary>
         static string ShortLabel(int day, DateTime d) =>

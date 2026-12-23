@@ -82,8 +82,8 @@ namespace DontCallMe.UI
             date.Add(UIKit.Text(Loc.T("MANGWON · MAPO · SEOUL")));
             date.Add(UIKit.Text(n.price));
             c.Add(date);
-            c.Add(Circleable(UIKit.Text(n.headline, "news__headline"), "headline", n.headline));
-            c.Add(UIKit.Text(n.subhead, "news__subhead"));
+            c.Add(Circleable(UIKit.Balanced(UIKit.Text(n.headline, "news__headline")), "headline", n.headline));
+            c.Add(UIKit.Balanced(UIKit.Text(n.subhead, "news__subhead")));
 
             var cols = UIKit.Div("news__cols");
             var main = UIKit.Div("news__main");
@@ -309,6 +309,7 @@ namespace DontCallMe.UI
         TextField field;
         VisualElement suggestions;
         VisualElement result;
+        ScrollView scroll;
         bool accountMode;
 
         public ComputerPanel(UIManager ui) : base(ui) { }
@@ -327,7 +328,7 @@ namespace DontCallMe.UI
             bar.Add(address);
             window.Add(bar);
 
-            var scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll = new ScrollView(ScrollViewMode.Vertical);
             // An ink ring reaches past the item it circles: never a sideways scroll for it.
             scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             scroll.AddToClassList("browser__page");
@@ -414,6 +415,16 @@ namespace DontCallMe.UI
             }
         }
 
+        /// <summary>A long list of reports reaches past the window: scroll until the card is in view.</summary>
+        void ShowResult(VisualElement card)
+        {
+            card.schedule.Execute(() =>
+            {
+                if (card.panel != null)
+                    scroll.ScrollTo(card);
+            }).ExecuteLater(60);
+        }
+
         void Check(string query)
         {
             result.Clear();
@@ -467,6 +478,7 @@ namespace DontCallMe.UI
                            (count > 1 ? " · " + Loc.F("{0} reports", count) : count == 1 ? " · " + Loc.T("1 report") : "");
             Markable.Attach(card, UI, MarkPlace.Computer, accountMode ? account.number : number.number, found, Loc.T("Computer · CheckFirst"));
             result.Add(card);
+            ShowResult(card);
         }
     }
 }

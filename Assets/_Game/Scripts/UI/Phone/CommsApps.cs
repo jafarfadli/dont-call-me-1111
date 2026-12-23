@@ -107,7 +107,7 @@ namespace DontCallMe.UI
     public static class Bubbles
     {
         public static VisualElement Message(string text, bool outgoing, string avatar = null, string name = null, string when = null,
-                                            string photoCaption = null, List<Fact> facts = null)
+                                            string photo = null, string photoCaption = null, List<Fact> facts = null)
         {
             var msg = UIKit.Div("msg");
             msg.EnableInClassList("msg--out", outgoing);
@@ -118,14 +118,20 @@ namespace DontCallMe.UI
                 col.Add(UIKit.Text(name, "msg__name"));
             if (!string.IsNullOrEmpty(photoCaption))
             {
-                var photo = UIKit.Div("msg__photo");
-                photo.Add(UIKit.Text(Loc.T("[Photo]") + "  " + photoCaption, "msg__photo-caption"));
-                col.Add(photo);
+                // The picture, or its description in a plain frame when there is none.
+                var frame = UIKit.Div("msg__photo");
+                var picture = UISkin.Tex(photo);
+                if (picture != null)
+                    UIKit.SetImage(frame, picture);
+                else
+                    frame.Add(UIKit.Text(Loc.T("[Photo]") + "  " + photoCaption, "msg__photo-caption"));
+                frame.tooltip = photoCaption;
+                col.Add(frame);
             }
             if (!string.IsNullOrEmpty(text))
             {
                 var bubble = UIKit.Div("msg__bubble");
-                bubble.Add(UIKit.Text(text));
+                bubble.Add(UIKit.Text(UIKit.KeepNumbers(text)));
                 if (facts != null && facts.Count > 0)
                 {
                     var chips = UIKit.Div("chip-row");
@@ -186,9 +192,9 @@ namespace DontCallMe.UI
                 var top = UIKit.Div("list-row__top");
                 top.Add(UIKit.Text(t.title + (t.group ? $"  <color=#453C42>{Members(t)}</color>" : ""), "list-row__title"));
                 if (last != null)
-                    top.Add(UIKit.Text(last.when, "list-row__meta"));
+                    top.Add(UIKit.Text(ListTime(last.when), "list-row__meta"));
                 text.Add(top);
-                text.Add(UIKit.Text(snippet, "list-row__subtitle"));
+                text.Add(UIKit.Text(UIKit.KeepNumbers(snippet), "list-row__subtitle"));
                 row.Add(text);
                 if (n > 0)
                 {
@@ -207,6 +213,16 @@ namespace DontCallMe.UI
                 s.Content.Add(row);
             }
             return s;
+        }
+
+        /// <summary>The list's short time, which leaves room for the chat's name: the hour today, only the day before that.</summary>
+        static string ListTime(string when)
+        {
+            int cut = string.IsNullOrEmpty(when) ? -1 : when.LastIndexOf(' ');
+            if (cut < 0 || when.IndexOf(':', cut) < 0)
+                return when;
+            string day = when.Substring(0, cut);
+            return day == "Today" || day == "오늘" ? when.Substring(cut + 1) : day;
         }
 
         static string Members(ChatThread t)
@@ -311,7 +327,7 @@ namespace DontCallMe.UI
 
             public void AddMessage(ChatMessage m, bool scroll = true)
             {
-                var msg = Bubbles.Message(m.text, m.outgoing, m.avatar ?? thread.avatar, thread.group ? m.sender : null, m.when, m.photoCaption, m.facts);
+                var msg = Bubbles.Message(m.text, m.outgoing, m.avatar ?? thread.avatar, thread.group ? m.sender : null, m.when, m.photo, m.photoCaption, m.facts);
                 string said = string.IsNullOrEmpty(m.text) ? Loc.T("[Photo]") + " " + m.photoCaption : m.text;
                 string who = m.outgoing ? Loc.T("You") : string.IsNullOrEmpty(m.sender) ? thread.title : m.sender;
                 Markable.Attach(msg, app.Phone.UI, MarkPlace.Chats, $"{thread.id}|{m.text ?? m.photoCaption}", $"{who}, {m.when}: \"{said}\"", Loc.T("Chats") + " · " + thread.title);

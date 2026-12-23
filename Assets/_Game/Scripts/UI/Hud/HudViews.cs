@@ -21,6 +21,9 @@ namespace DontCallMe.UI
         /// <summary>The caller's deadline, under the clock, while a case is being investigated.</summary>
         public DeadlineView Deadline { get; }
 
+        /// <summary>A notification is a glimpse: a longer chat message is cut.</summary>
+        const int ToastLength = 110;
+
         readonly Label day;
         readonly Label time;
         readonly Label badge;
@@ -106,6 +109,9 @@ namespace DontCallMe.UI
 
         public void SetHintsVisible(bool on) => hints.Hide(!on);
 
+        /// <summary>The notebook or the guide's note takes the left edge: the key hints move to its right.</summary>
+        public void SetHintsBeside(bool on) => hints.EnableInClassList("controls-hint--beside", on);
+
         /// <summary>The phone button steps aside while the phone is in Jiwoo's hand (Tab, Esc or a click on the room lowers it).</summary>
         public void SetButtonsVisible(bool on) => buttons.Hide(!on);
 
@@ -149,7 +155,7 @@ namespace DontCallMe.UI
             var col = UIKit.Div("grow");
             col.style.flexShrink = 1;
             col.Add(UIKit.Text(title, "toast__title"));
-            col.Add(UIKit.Text(text.Length > 90 ? text.Substring(0, 90) + "…" : text, "toast__text"));
+            col.Add(UIKit.Text(text.Length > ToastLength ? text.Substring(0, ToastLength).TrimEnd() + "…" : text, "toast__text"));
             t.Add(col);
             if (onClick != null)
                 t.RegisterCallback<ClickEvent>(e =>

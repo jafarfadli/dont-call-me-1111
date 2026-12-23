@@ -218,13 +218,17 @@
     margin-right: 22px;
 }
 
-/* The "DESK DRAWER" heading sits on wood: cream ink with a dark outline. */
+/* The "DESK DRAWER" heading sits on wood: a dark label with cream letters. */
 .drawer__tabs > .section {
-    color: var(--paper-light);
-    -unity-text-outline-width: 1px;
-    -unity-text-outline-color: var(--ink);
-    font-size: 16px;
-    letter-spacing: 2px;
+    align-self: flex-start;
+    margin: 4px 0 16px 0;
+    padding: 4px 14px 2px 14px;
+    color: #F8EFDA;
+    background-color: var(--ink);
+    border-radius: 5px;
+    font-size: 19px;
+    letter-spacing: 1px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
 }
 
 .drawer__tab {

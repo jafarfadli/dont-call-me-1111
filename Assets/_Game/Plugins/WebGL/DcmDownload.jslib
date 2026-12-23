@@ -18,6 +18,31 @@ mergeInto(LibraryManager.library, {
     }, 1000);
   },
 
+  // Full screen for the whole page (FullScreen.cs): the canvas already fills the page. In a frame it works
+  // when the frame is allowed to, as itch.io's is.
+  DCM_CanFullScreen: function () {
+    var d = document;
+    return d.fullscreenEnabled || d.webkitFullscreenEnabled ? 1 : 0;
+  },
+
+  DCM_IsFullScreen: function () {
+    return document.fullscreenElement || document.webkitFullscreenElement ? 1 : 0;
+  },
+
+  DCM_SetFullScreen: function (on) {
+    var d = document, page = d.documentElement;
+    var full = d.fullscreenElement || d.webkitFullscreenElement;
+    if (!!on === !!full) return;
+    var ask = on ? page.requestFullscreen || page.webkitRequestFullscreen : d.exitFullscreen || d.webkitExitFullscreen;
+    if (!ask) return;
+    var asked = ask.call(on ? page : d);
+    if (!asked || !asked.then) return;
+    asked.then(function () {
+      // Esc belongs to the game (it closes panels); where a browser allows it, holding Esc leaves instead.
+      if (on && navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(["Escape"]).catch(function () {});
+    }).catch(function () {});
+  },
+
   // What the Story is doing ("say", "choose:2:1", "call:ask:ryu", "end"; see StoryDirector.State) and, at
   // the end, its results as JSON, for tools that drive the page.
   DCM_SetStory: function (statePtr, resultsPtr) {

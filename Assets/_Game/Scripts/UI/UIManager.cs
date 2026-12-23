@@ -563,6 +563,7 @@ namespace DontCallMe.UI
         /// <summary>Under the guide's note when it is up, else under the deadline.</summary>
         void PlaceNotebook()
         {
+            Hud?.SetHintsBeside(LeftColumnInUse);
             if (NotebookView == null)
                 return;
             float top = 196f;

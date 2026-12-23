@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.PhoneContent
   ownerName: Kim Jiwoo
   ownerNumber: 010-6620-0921
-  dateLabel: Friday, 9 October
+  dateLabel: Friday 9 October
   startTime: 16:20
   contacts:
   - name: Mom
@@ -64,6 +64,7 @@ MonoBehaviour:
       when: Sun 18:55
       text: Tickets done!! Standing A-128 and A-129, 7 Nov
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 
@@ -71,6 +72,7 @@ MonoBehaviour:
       when: Sun 19:01
       text: I owe you 55,000 won, sending it on payday
       outgoing: 1
+      photo: 
       photoCaption: 
       facts: []
     - sender: Yuna
@@ -78,6 +80,7 @@ MonoBehaviour:
       when: Wed 12:14
       text: Tteokbokki after class tomorrow?
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 
@@ -85,6 +88,7 @@ MonoBehaviour:
       when: Wed 12:20
       text: Yes!! 5pm?
       outgoing: 1
+      photo: 
       photoCaption: 
       facts: []
     - sender: Yuna
@@ -93,6 +97,7 @@ MonoBehaviour:
       text: Flight's at 7 tomorrow!! Fukuoka with my cousin Somin till Sunday. Ramen
         photos incoming
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 
@@ -100,6 +105,7 @@ MonoBehaviour:
       when: Yesterday 22:44
       text: Jealous!! Bring me back something
       outgoing: 1
+      photo: 
       photoCaption: 
       facts: []
     - sender: Yuna
@@ -107,6 +113,7 @@ MonoBehaviour:
       when: Today 09:20
       text: Landed in Fukuoka!!
       outgoing: 0
+      photo: chat_airport
       photoCaption: Fukuoka airport, the arrivals hall
       facts: []
     - sender: Yuna
@@ -114,6 +121,7 @@ MonoBehaviour:
       when: Today 15:58
       text: Ramen queue, 40 minutes. Worth it??
       outgoing: 0
+      photo: chat_ramen
       photoCaption: The queue outside a ramen shop near Hakata station
       facts: []
   - id: villa
@@ -127,6 +135,7 @@ MonoBehaviour:
       text: 'Reminder: gas safety inspection on Wed 14 Oct, 10:00-17:00. Inspectors
         never ask for money.'
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 201
@@ -134,6 +143,7 @@ MonoBehaviour:
       when: Mon 10:31
       text: Did anyone else get a call about a 'protected account'? Hung up on them.
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 401
@@ -142,6 +152,7 @@ MonoBehaviour:
       text: Now someone "from the gas company" called me about an unpaid bill. They
         wanted a transfer today!
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: Landlord Choi
@@ -150,6 +161,7 @@ MonoBehaviour:
       text: 'Don''t send anything! Mapo City Gas never phones for money. The real
         number is on your bill: 02-555-0181. - Choi, 1F'
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: Office
@@ -157,6 +169,7 @@ MonoBehaviour:
       when: Tue 14:05
       text: Water tank cleaning on Thursday 10:00-12:00. Please keep some water aside.
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: Office
@@ -164,6 +177,7 @@ MonoBehaviour:
       when: Yesterday 12:15
       text: The water is back on. Thank you for your patience!
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
   - id: family
@@ -176,6 +190,7 @@ MonoBehaviour:
       when: Sat 11:42
       text: Sent you a little Chuseok pocket money. Eat something nice!
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 
@@ -183,6 +198,7 @@ MonoBehaviour:
       when: Sat 11:50
       text: "Thank you Mom!! \u2665"
       outgoing: 1
+      photo: 
       photoCaption: 
       facts: []
     - sender: Dad
@@ -190,6 +206,7 @@ MonoBehaviour:
       when: Sun 20:10
       text: Tomorrow is a holiday. Get some rest, and lock your door.
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: Mom
@@ -197,6 +214,7 @@ MonoBehaviour:
       when: Mon 19:10
       text: Jiwoo-ya, did you eat dinner?
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 
@@ -204,6 +222,7 @@ MonoBehaviour:
       when: Mon 19:14
       text: Yes! Kimchi stew after my shift
       outgoing: 1
+      photo: 
       photoCaption: 
       facts: []
     - sender: Minjun
@@ -212,6 +231,7 @@ MonoBehaviour:
       text: I'm coming up to Seoul on Saturday for a concert. Noona, can I sleep
         over?
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 
@@ -219,6 +239,7 @@ MonoBehaviour:
       when: Mon 22:41
       text: Only if you bring snacks
       outgoing: 1
+      photo: 
       photoCaption: 
       facts: []
     - sender: Mom
@@ -226,6 +247,7 @@ MonoBehaviour:
       when: Tue 16:12
       text: 
       outgoing: 0
+      photo: chat_stew
       photoCaption: Doenjang stew on the stove
       facts: []
     - sender: Mom
@@ -233,6 +255,7 @@ MonoBehaviour:
       when: Tue 16:12
       text: Your dad cooked today! Come home for Mom's birthday on the 17th, okay?
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: Mom
@@ -240,6 +263,7 @@ MonoBehaviour:
       when: Wed 08:05
       text: Good morning! Rent day today, don't forget :)
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 
@@ -247,6 +271,7 @@ MonoBehaviour:
       when: Wed 08:20
       text: I know, Mom...
       outgoing: 1
+      photo: 
       photoCaption: 
       facts: []
     - sender: Minjun
@@ -254,6 +279,7 @@ MonoBehaviour:
       when: Wed 21:15
       text: Midterms start Monday. Send help (and snacks)
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: Dad
@@ -261,6 +287,7 @@ MonoBehaviour:
       when: Yesterday 12:03
       text: Grandma made extra kimchi for you. Come and get it on the 17th.
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
   - id: cafe
@@ -274,6 +301,7 @@ MonoBehaviour:
       text: Thanks for covering Chuseok week, everyone. We are closed on Monday the
         5th.
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: Manager Han
@@ -281,6 +309,7 @@ MonoBehaviour:
       when: Mon 21:00
       text: Wages go out on the 10th as usual. Can someone cover Saturday morning?
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: Manager Han
@@ -289,6 +318,7 @@ MonoBehaviour:
       text: Sunday opening shift still free, please! Double stamps for whoever takes
         it.
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
   - id: hangang
@@ -301,6 +331,7 @@ MonoBehaviour:
       when: Mon 21 Sep 14:20
       text: '[Hangang Express] Delivered: phone case, left at the door of 302.'
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: Hangang Express
@@ -309,6 +340,7 @@ MonoBehaviour:
       text: '[Hangang Express] Your parcel (desk lamp bulbs) arrives tomorrow, 16:00-18:00.
         Questions? Customer centre 1588-5520.'
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: Hangang Express
@@ -316,6 +348,7 @@ MonoBehaviour:
       when: Wed 17:32
       text: '[Hangang Express] Delivered: desk lamp bulbs, left at the door of 302.'
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
   - id: alistar
@@ -329,6 +362,7 @@ MonoBehaviour:
       text: "Thanks for your order, Kim Jiwoo!\n27-inch IPS monitor \xD7 1: US$ 214.00\nShipping
         to Korea: US$ 9.00"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: AliStar
@@ -337,6 +371,7 @@ MonoBehaviour:
       text: 'Your monitor has left our warehouse in Shenzhen. In Korea it travels
         with Hangang Express: HX-5520-1183-KR.'
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
   bank:

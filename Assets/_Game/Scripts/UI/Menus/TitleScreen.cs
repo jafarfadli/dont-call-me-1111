@@ -24,6 +24,7 @@ namespace DontCallMe.UI
         VisualElement logo;
         VisualElement phone;
         SettingsView settings;
+        CreditsView credits;
         CaseFilesView files;
         DaySelectView days;
         ModalView confirm;
@@ -127,9 +128,9 @@ namespace DontCallMe.UI
             // When every open day is done the green button itself opens the day select.
             if (first >= 0)
                 menu.Add(Row("mi_calendar", Loc.T("Choose a day"), OpenDays));
-            // Training: calls back to back, scored (the training prototype).
-            menu.Add(Row("mi_play", Loc.T("Training"), StartTraining));
-            // The Story's first chapter: Doyun's payday (the story prototype).
+            // Training: calls back to back, scored.
+            menu.Add(Row("mi_target", Loc.T("Training"), StartTraining));
+            // The Story's first chapter: Doyun's payday.
             menu.Add(Row("mi_book", Loc.T("Story: Payday"), StartStory));
             menu.Add(Row("mi_folder", Loc.T("Case Files"), OpenFiles));
             menu.Add(Row("mi_gear", Loc.T("Settings"), OpenSettings));
@@ -142,6 +143,11 @@ namespace DontCallMe.UI
 
             phone = BuildPhone();
             screen.Add(phone);
+#if UNITY_WEBGL && !UNITY_EDITOR
+            // In a page the game sits in a small frame, and its small print is meant for a whole screen.
+            if (FullScreen.Available)
+                screen.Add(FullScreenButton());
+#endif
             root.Add(screen);
 
             fade = new Fader(true);
@@ -162,6 +168,17 @@ namespace DontCallMe.UI
             }
         }
 
+
+        /// <summary>Fills the screen from the page; gone while the screen is full.</summary>
+        static VisualElement FullScreenButton()
+        {
+            var b = UIKit.Btn("", () => FullScreen.Set(true), "title-full");
+            b.Add(UIKit.Icon("ic_screen", "title-full__icon"));
+            b.Add(UIKit.Text(Loc.T("Full screen"), "title-full__text"));
+            b.Hide(FullScreen.On);
+            b.schedule.Execute(() => b.Hide(FullScreen.On)).Every(250);
+            return b;
+        }
 
         /// <summary>A menu line: a sticker icon and its label, lighting up under the pointer.</summary>
         static VisualElement Row(string icon, string label, System.Action onClick)
@@ -239,6 +256,8 @@ namespace DontCallMe.UI
             {
                 if (confirm != null)
                     CloseConfirm();
+                else if (credits != null)
+                    CloseCredits();
                 else if (settings != null)
                     CloseSettings();
                 else if (files != null)
@@ -382,10 +401,29 @@ namespace DontCallMe.UI
             if (settings != null || files != null || days != null)
                 return;
             main.Hide(true);
-            settings = new SettingsView(CloseSettings, ChangeLanguage);
+            settings = new SettingsView(CloseSettings, ChangeLanguage, OpenCredits);
             settings.Root.AddToClassList("title-settings");
             settings.Root.AddToClassList("menu-card--in");
             screen.Add(settings.Root);
+        }
+
+        /// <summary>The credits lie over the settings and go back to them.</summary>
+        void OpenCredits()
+        {
+            if (credits != null || leaving)
+                return;
+            settings.Root.Hide(true);
+            credits = new CreditsView(CloseCredits);
+            credits.Root.AddToClassList("title-settings");
+            credits.Root.AddToClassList("menu-card--in");
+            screen.Add(credits.Root);
+        }
+
+        void CloseCredits()
+        {
+            credits?.Root.RemoveFromHierarchy();
+            credits = null;
+            settings?.Root.Hide(false);
         }
 
         /// <summary>The title screen comes back in the new language.</summary>

@@ -518,6 +518,8 @@
     font-size: 21px;
 }
 
+.settings__buttons { margin-top: 18px; }
+
 .settings__note {
     font-size: 17px;
     color: var(--muted);
@@ -718,6 +720,77 @@
     position: absolute;
     left: 90px;
     top: 120px;
+}
+
+/* ---------------------------------------------------------------- credits (from the title's settings) */
+
+.credits { width: 980px; }
+
+.credits__row {
+    flex-direction: row;
+    padding: 12px 0;
+    border-bottom-width: 1px;
+    border-color: rgba(43, 36, 48, 0.2);
+}
+
+.credits__label {
+    width: 220px;
+    flex-shrink: 0;
+    font-size: 19px;
+    padding-top: 2px;
+    color: var(--muted);
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.credits__value {
+    flex-shrink: 1;
+    font-size: 21px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.credits__value--big {
+    font-size: 27px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}
+
+.credits__note {
+    margin: 20px 0 22px 0;
+    padding: 14px 20px 16px 20px;
+    background-color: #FFF6DE;
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 8px;
+    border-left-width: 8px;
+    border-left-color: var(--amber);
+}
+
+.credits__note-text {
+    font-size: 20px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.credits__note-text--strong {
+    margin-top: 8px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+/* ---------------------------------------------------------------- full screen (the title in a web page) */
+
+.btn.title-full {
+    position: absolute;
+    right: 28px;
+    top: 24px;
+    flex-direction: row;
+    align-items: center;
+    min-height: 74px;
+    padding: 8px 24px 18px 18px;
+}
+
+.title-full__icon { width: 40px; height: 40px; margin-right: 12px; }
+
+.title-full__text {
+    font-size: 26px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
 /* ---------------------------------------------------------------- case files (title screen) */
@@ -1230,9 +1303,12 @@
     transition-timing-function: ease-out-cubic;
 }
 
-.end-paper__headline {
-    font-size: 64px;
-}
+/* The whole story fits the sheet: a smaller masthead, headline and margins than the paper on the desk. */
+.end-paper { padding: 26px 48px 34px 42px; }
+.end-paper .news__masthead { font-size: 68px; }
+.end-paper .news__headline { font-size: 52px; }
+.end-paper .news__subhead { font-size: 25px; margin-bottom: 10px; }
+.end-paper .news__body { font-size: 22px; margin-bottom: 9px; }
 
 .end-card {
     width: 700px;

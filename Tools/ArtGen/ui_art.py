@@ -509,14 +509,21 @@ def menu_glyphs():
             half = math.sqrt(29 ** 2 - dy ** 2) - 3
             cv.line([(x - half, y + dy), (x + half, y + dy)], K, 3)
 
+    def screen(cv, x, y):
+        # Four corners pulling apart: fill the screen.
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                cv.line([(x + sx * 28, y + sy * 8), (x + sx * 28, y + sy * 24), (x + sx * 12, y + sy * 24)], K, 7)
+        cv.poly([(x - 13, y - 9), (x + 13, y - 9), (x + 13, y + 9), (x - 13, y + 9)], fill=hexc("C99A5C") + (255,), outline=K, width=5)
+
     for name, fn in (("ic_music", music), ("ic_sfx", speaker), ("ic_voice", mic), ("ic_mouse", mouse), ("ic_clock", clock),
                      ("ic_pause", pause), ("ic_play", play), ("ic_gear", gear), ("ic_exit", exit_door), ("ic_check", check),
-                     ("ic_cross", cross), ("ic_case", case), ("ic_globe", globe)):
+                     ("ic_cross", cross), ("ic_case", case), ("ic_globe", globe), ("ic_screen", screen)):
         glyph(name, fn)
 
 
 def title_icons():
-    """The title menu's icons (start, choose a day, story, case files, settings, quit): cream with a thick ink line and
+    """The title menu's icons (start, choose a day, training, story, case files, settings, quit): cream with a thick ink line and
     an offset ink shadow, like the logo's letters."""
     K = INK + (255,)
     C = (248, 239, 218, 255)
@@ -570,8 +577,14 @@ def title_icons():
             for row in (-11, 1, 13):
                 cv.line([(x + side * 13, y + row - 1), (x + side * 28, y + row - 2)], ink, 5)
 
+    def target(cv, x, y, fill, ink):
+        # A practice target: the red bull's-eye in two rings.
+        cv.ellipse(x, y, 36, 36, fill=fill, outline=ink, width=8)
+        cv.ellipse(x, y, 21, 21, fill=fill, outline=ink, width=7)
+        cv.ellipse(x, y, 9, 9, fill=(hexc("C9483A") + (255,)) if fill != ink else ink)
+
     for name, fn in (("mi_play", play), ("mi_folder", folder), ("mi_gear", gear), ("mi_exit", door), ("mi_calendar", calendar),
-                     ("mi_book", book)):
+                     ("mi_book", book), ("mi_target", target)):
         sticker(name, fn)
 
 
@@ -671,21 +684,21 @@ PORTRAITS = {
     "pt_mom": (pp.MOM, "sand"),
     "pt_dad": (pp.DAD, "blue"),
     "pt_minjun": (dict(sex="m", skin="E0B592", hair="221A16", style="short", outfit="sweater", cloth="6F8A5A", expression="smile"), "olive"),
-    "pt_yuna": (dict(sex="f", skin="E2B794", hair="4A2E22", style="long", outfit="sweater", cloth="7FA0B8", expression="smile"), "rose"),
+    "pt_yuna": (dict(sex="f", skin="E2B794", hair="4A2E22", style="long", open_neck=True, outfit="sweater", cloth="7FA0B8", expression="smile"), "rose"),
     "pt_landlord": (dict(sex="m", skin="D2A07A", hair="B7B2AA", style="short", outfit="cardigan", cloth="7A5A40", inner="E6DCC8",
                          age="old", expression="smile", glasses=True), "sand"),
     "pt_hyunwoo": (dict(sex="m", skin="D8A57E", hair="231C18", style="short", outfit="shirt", cloth="9AAFC7", stubble=True), "blue"),
     "pt_cafe": (dict(sex="m", skin="D9A982", hair="2B211B", style="short", outfit="shirt", cloth="3E4B5E", glasses=True), "sand"),
     "pt_jeon": (dict(sex="m", skin="D6A47E", hair="1F1A18", style="short", outfit="blazer", cloth="2F3A52", expression="neutral",
                      glasses=True), "dusk"),
-    "pt_courier": (dict(sex="f", skin="E6BE9E", hair="3A2A22", style="long", outfit="blazer", cloth="B89A72", expression="smile"), "teal"),
+    "pt_courier": (dict(sex="f", skin="E6BE9E", hair="3A2A22", style="long", open_neck=True, outfit="blazer", cloth="B89A72", expression="smile"), "teal"),
     # Day 0: "Team Leader Baek" of the gas company's billing team.
-    "pt_billing": (dict(sex="f", skin="E3B998", hair="2B1E19", style="bob", outfit="blazer", cloth="3E5476", expression="smile"), "olive"),
+    "pt_billing": (dict(sex="f", skin="E3B998", hair="4A3428", style="updo", outfit="blazer", cloth="3E5476", expression="smile", glasses=True), "olive"),
     # The other cases' callers: the newspaper's branch manager, the monitor's buyer, the dentist's coordinator.
     "pt_branch": (dict(sex="m", skin="CC9A74", hair="6F6A66", style="short", outfit="shirt", cloth="6E6F4C", age="old",
                        expression="smile"), "blue"),
-    "pt_buyer": (dict(sex="f", skin="E4BA98", hair="3A2820", style="long", outfit="sweater", cloth="A85C6B", expression="neutral"), "dusk"),
-    "pt_dental": (dict(sex="f", skin="E8C2A4", hair="241B18", style="bun", outfit="uniform", cloth="8DB8AE", tie="5E8F86",
+    "pt_buyer": (dict(sex="f", skin="E4BA98", hair="3A2820", style="long", open_neck=True, outfit="sweater", cloth="A85C6B", expression="neutral"), "dusk"),
+    "pt_dental": (dict(sex="f", skin="E8C2A4", hair="241B18", style="updo", outfit="uniform", cloth="8DB8AE", tie="5E8F86",
                        expression="smile"), "teal"),
 }
 

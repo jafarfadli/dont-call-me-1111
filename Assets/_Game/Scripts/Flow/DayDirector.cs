@@ -323,7 +323,7 @@ namespace DontCallMe.Flow
             if (music != null && calmLoop != null)
                 music.Play(calmLoop, tenseLoop, 3f);
             if (tutorial == null)
-                ui.Toast("ic_case", Loc.T("Investigate"), Loc.F("The caller is holding the line. Check the room and your phone before {0}, then give your verdict on the call (Tab).", conv.caseInfo.deadline));
+                ui.Toast("ic_case", Loc.T("Investigate"), Loc.F("The caller is holding. Check the room and your phone before {0}, then press Tab to decide.", conv.caseInfo.deadline));
         }
 
         void Update()

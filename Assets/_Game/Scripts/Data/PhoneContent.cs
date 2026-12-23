@@ -13,7 +13,7 @@ namespace DontCallMe.Data
     {
         public string ownerName = "Kim Jiwoo";
         public string ownerNumber = "010-6620-0921";
-        public string dateLabel = "Tuesday, 6 October";
+        public string dateLabel = "Tuesday 6 October";
         public string startTime = "16:20";
         public List<Contact> contacts = new List<Contact>();
         public List<ChatThread> chats = new List<ChatThread>();
@@ -58,7 +58,8 @@ namespace DontCallMe.Data
         public string when;
         [TextArea(2, 6)] public string text;
         public bool outgoing;
-        public string photoCaption;     // a photo message, described
+        public string photo;            // a photo message: its picture's name in the UI skin (chat_stew)...
+        public string photoCaption;     // ...and what it shows, in words
         public List<Fact> facts = new List<Fact>();
     }
 

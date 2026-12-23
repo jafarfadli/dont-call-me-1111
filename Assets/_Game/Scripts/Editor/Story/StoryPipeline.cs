@@ -23,8 +23,8 @@ namespace DontCallMe.Editor.Story
 {
     /// <summary>
     /// The Story's Unity side: texture settings, materials (Tools/ArtGen/materials_story.json), the four sets
-    /// built by Tools/ArtGen/blender/story_sets.py, their prefabs with lights, the voices copied from the browser
-    /// prototype, and the Story scene. Everything is generated: change the scripts and run it again.
+    /// built by Tools/ArtGen/blender/story_sets.py, their prefabs with lights, the voices copied from
+    /// Prototypes/Story, and the Story scene. Everything is generated: change the scripts and run it again.
     /// </summary>
     public static class StoryPipeline
     {
@@ -317,7 +317,7 @@ namespace DontCallMe.Editor.Story
         }
 
         /// <summary>
-        /// Copies the browser prototype's voice clips (Prototypes/Story/voices, made by its tools/voices.py) into the
+        /// Copies the Story's voice clips (Prototypes/Story/voices, made by tools/voices.py there) into the
         /// project and lists them in a bank of their own: the days' bank stays as it is.
         /// </summary>
         [MenuItem("Tools/Don't Call Me/Story/5. Import Voices")]

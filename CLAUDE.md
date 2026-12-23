@@ -3,11 +3,11 @@
 Read this first. It sums up the project, how the user works and how to build and test. Details live in `docs/`:
 
 - `docs/technical-plan.md`: the design, the source of truth (keep it updated when behaviour changes).
-- `docs/game-overview.md`: every case, Training mode and the Story prototype in detail.
+- `docs/game-overview.md`: every case, Training mode and Story mode in detail.
 - `docs/content-guide.md`: the full rules for writing content (claims, marks, echoes, video calls, voices, fonts).
 - `docs/builds-and-testing.md`: desktop and web builds, the offline compile, the UI tour, driving Unity through MCP.
 - `docs/history.md`: what was built and verified when.
-- Asset pipelines: `Tools/ArtGen/README.md`, `Tools/Audio/README.md`, `Prototypes/Story/README.md`.
+- Asset pipelines: `Tools/ArtGen/README.md`, `Tools/Audio/README.md`, `Prototypes/Story/README.md` (the Story's voice clips).
 
 Keep this file under 20 KB: put long notes and history in `docs/`.
 
@@ -31,9 +31,8 @@ Unity 6000.4.11f1, URP, Input System, UI Toolkit (C# builders plus USS). A first
 - **Run:** 5 days, Mon 5 – Fri 9 Oct 2026. Day 0 is the tutorial (unpaid gas bill, always a scam, eight clues). Days 1–3 each pick one of several cases (least played first, then a truth at random); Day 4 is Yuna's video call. A run has a legit day by Day 3. Days remember earlier days through echoes.
 - **Languages:** English and Korean.
 - **Kept across weeks:** truths seen per case and 15 trick cards. **Playtest log:** JSON Lines from `PlaytestLog`, summarized by `Tools/Playtest/summarize.py`. The January test: the "January test kit" artifact (claude.ai/artifact/WTi7VQZRseKUZMZqpKZeR2: session order, quiz, forms, interviews) and `Tools/Playtest/january.py` (every measure and the decision rule from the testers' files and `sheet.csv`).
-- **Training mode** (prototype A for the 6–9 Jan 2027 test): eight calls back to back at the desk; Space flags red flags, keys 1/2 answer the ask, H hangs up, C calls back an official number; a debrief after each call, a results card and a CSV. `TrainingDirector`; calls built by `TrainingBuilder`.
-- **Story mode** ("Payday", chapter 1, in 3D since 2026-12-23): the title's Story: Payday row, scene `Story`; a script of lines, choices, calls, a recovery and a rewind, about 15 minutes. `StoryDirector` (plan §17.2).
-- **Story prototype** (prototype B): `Prototypes/Story`, the same chapter as a 2D browser page, the "Payday" artifact (claude.ai/artifact/EpRtcrcVTUXG5bvafaGGrF). Kept as it is, as the January test's backup.
+- **Training mode** (for the 6–9 Jan 2027 test): eight calls back to back at the desk; Space flags red flags, keys 1/2 answer the ask, H hangs up, C calls back an official number; a debrief after each call, a results card and a CSV. `TrainingDirector`; calls built by `TrainingBuilder`.
+- **Story mode** ("Payday", chapter 1, in 3D since 2026-12-23): the title's Story: Payday row, scene `Story`; a script of lines, choices, calls, a recovery and a rewind, about 15 minutes. `StoryDirector` (plan §17).
 
 ## Code map (`Assets/_Game/Scripts`)
 
@@ -101,9 +100,9 @@ for a in DontCallMe DontCallMe.Editor; do $U/Resources/Scripting/NetCoreRuntime/
 
 ## State (2026-12-24; history in `docs/history.md`)
 
-- Committed and pushed to `main` on 2026-12-24, after `b77f5cf`: the Story mode (Payday in 3D) with its art, voices, sounds and docs, one results file per Training session and Story run, and small fixes to buttons and the slide hint. A teammate also pushes to `main`: check `git log origin/main` first.
-- The Story was played to the end in WebGL builds in headless Chrome over every branch (`docs/history.md`).
+- `main` holds everything: the Story (Payday, 3D), one results file per Training session and Story run, and the 24 Dec polish pass (full screen, Credits, icons, loading page, chat photos, layout fixes in both languages). A teammate also pushes to `main`: check `git log origin/main` first.
+- Checked by a robot that plays every case and photographs every screen, and in WebGL builds in headless Chrome (`docs/history.md`).
 - Kept out of git on purpose: `.DS_Store` files, `.vscode/settings.json` (local), `voice-samples/` (November casting samples).
-- `Builds/` holds the 24 Dec builds with the Story; itch.io plays the web one (what goes on that public page is the user's call).
+- `Builds/` holds the 24 Dec polished builds; itch.io plays the web one (what goes on that public page is the user's call).
 - **Nobody has listened by ear** to the new voices, music and sound effects inside the game yet; the Windows build has not been tried on a PC.
-- Next: the January 6–9 tests with the target audience (decide which Story to show: the 3D chapter in the game or the old 2D page), then tuning.
+- Next: the January 6–9 tests with the target audience (Training and the Story, both in the game), then tuning.

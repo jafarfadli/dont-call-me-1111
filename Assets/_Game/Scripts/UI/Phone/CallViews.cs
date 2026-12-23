@@ -98,6 +98,7 @@ namespace DontCallMe.UI
         readonly VisualElement hangButton;
         readonly Label hangLabel;
         readonly VisualElement moments;
+        readonly VisualElement buttons;
         bool hangUpEnabled = true;
 
         public InCallView(PhoneController phone, CallerInfo caller, string title, string statusText = null, VideoCall video = null)
@@ -146,7 +147,7 @@ namespace DontCallMe.UI
             info.Add(timer);
             call.Add(info);
 
-            var buttons = UIKit.Div("call__buttons");
+            buttons = UIKit.Div("call__buttons");
             var grid = UIKit.Div("call__grid");
             grid.Add(Small("ic_apps", Loc.T("Apps"), phone.GoHome));
             grid.Add(Small("ic_speaker", Loc.T("Speaker"), () => Sfx.Play(Sfx.Click)));
@@ -198,5 +199,15 @@ namespace DontCallMe.UI
         }
 
         public void SetStatus(string text) => status.text = text;
+
+        /// <summary>The line is dead: the status says so and nothing on the call can be pressed any more.</summary>
+        public void SetEnded()
+        {
+            SetStatus(Loc.T("CALL ENDED"));
+            hangUpEnabled = false;
+            hangLabel.text = Loc.T("Hang up");
+            buttons.AddToClassList("call__buttons--ended");
+            buttons.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
+        }
     }
 }

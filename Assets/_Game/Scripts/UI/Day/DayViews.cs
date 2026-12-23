@@ -38,10 +38,10 @@ namespace DontCallMe.UI
                 inner.Add(stars);
             }
             if (!string.IsNullOrEmpty(intro))
-                inner.Add(UIKit.Text(intro, "daycard__intro"));
+                inner.Add(UIKit.Balanced(UIKit.Text(intro, "daycard__intro"), true));
             if (extraLines != null)
                 foreach (string line in extraLines)
-                    inner.Add(UIKit.Text(line, "daycard__echo"));
+                    inner.Add(UIKit.Balanced(UIKit.Text(line, "daycard__echo"), true));
             if (!string.IsNullOrEmpty(day.newToday))
             {
                 var news = UIKit.Div("daycard__new");
@@ -136,7 +136,7 @@ namespace DontCallMe.UI
         {
             var row = UIKit.Div("case-file__row");
             row.Add(UIKit.Text(label, "case-file__label"));
-            row.Add(UIKit.Text(value, "case-file__value", valueClass));
+            row.Add(UIKit.Balanced(UIKit.Text(UIKit.KeepNumbers(value), "case-file__value", valueClass)));
             return row;
         }
     }

@@ -24,7 +24,7 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, "Prototypes", "Story", "tools"))
 import pixel_people as pp  # noqa: E402
-import portraits  # noqa: E402  (the cast's looks, shared with the browser prototype)
+import portraits  # noqa: E402  (the cast's looks)
 
 TEX = os.path.join(ROOT, "Assets", "_Game", "Art", "Story", "Textures")
 SPRITES = os.path.join(ROOT, "Assets", "_Game", "UI", "Sprites")
@@ -44,7 +44,7 @@ BODY = {
 }
 
 
-# Where the game's figures and portraits differ from the browser prototype's.
+# What the game draws differently from portraits.py.
 LOOK = {"arin": dict(open_neck=True)}
 
 

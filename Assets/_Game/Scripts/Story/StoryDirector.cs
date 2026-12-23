@@ -14,8 +14,7 @@ namespace DontCallMe.Story
     /// <summary>
     /// The Story's chapter 1, "Payday": Doyun's Friday in six beats, from the kitchen at 06:40 to the
     /// night and back. The chapter is a script (<see cref="Chapter"/>) over a few verbs: go to a beat, say
-    /// a line, offer a choice, take a call, run the recovery stage. The words are the browser prototype's
-    /// (Prototypes/Story/story.js), and so is the results file, so the January test reads both alike.
+    /// a line, offer a choice, take a call, run the recovery stage. The results file goes to Tools/Playtest/january.py.
     /// </summary>
     public class StoryDirector : MonoBehaviour
     {
@@ -39,7 +38,7 @@ namespace DontCallMe.Story
         public static bool? ForceLoanReal { get; set; }
 
         /// <summary>
-        /// What the chapter is doing, for tools and tests, in the browser prototype's words: "title", "beat:3", "say",
+        /// What the chapter is doing, for tools and tests: "title", "beat:3", "say",
         /// "choose:2:1", "message:arin", "take:envelope", "call:ringing:ryu", "call:lines:ryu", "call:ask:ryu",
         /// "call:ended:ryu:come", "recovery:money", "recovery:dial:bank", "recovery:ended:money", "rewind", "end".
         /// In a browser it is also window.dcmStory.
@@ -1047,7 +1046,7 @@ namespace DontCallMe.Story
             PlaytestLog.Log("story_" + kind, detail);
         }
 
-        /// <summary>The same file as the browser prototype's "Copy my results" (Tools/Playtest/january.py reads it).</summary>
+        /// <summary>What happened in this chapter, as JSON (Tools/Playtest/january.py reads it).</summary>
         public string Results() => Json.Write(new Dictionary<string, object>
         {
             ["prototype"] = "story-ch1", ["build"] = "unity", ["session"] = PlaytestLog.Session, ["lang"] = Loc.Ko ? "ko" : "en", ["minutes"] = minutes, ["chaos"] = chaos, ["balance"] = Balance,

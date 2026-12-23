@@ -1,8 +1,10 @@
-# Story prototype: chapter 1, "Payday"
+# The Story's first draft: chapter 1, "Payday"
 
-Prototype B of the two the team tests in January (the other is Training mode in the Unity game; the design
-and the test plan are the "Don't Call Me! prototypes" page). It asks one question: do players care enough
-about Doyun to want chapter 2? A browser page, about 15 minutes, in English and Korean.
+**Not played or tested any more (since 2026-12-24).** The Story is a mode of the game, in 3D (the title's
+Story: Payday row; `Assets/_Game/Scripts/Story`, plan §17). This folder stays because the game still uses
+three things made here: the voice clips (`voices/`, from the call lines in `story.js`), the script that makes
+them (`tools/lines.mjs`, `tools/voices.py`) and the cast's looks (`tools/portraits.py`, used by
+`Tools/ArtGen/story_people.py`). What follows describes the old 2D page.
 
 Doyun is 25 and the only one bringing money home. One Friday in six beats, shown on the path line at the
 top: home at 06:40 (the lenders' notice, the news, Siwoo's trip money), the plant at 09:10 (shift lead;

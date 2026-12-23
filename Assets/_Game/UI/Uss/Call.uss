@@ -525,6 +525,8 @@
     border-radius: 6px;
 }
 
+.controls-hint--beside { left: 430px; }
+
 .controls-hint Label {
     font-size: 16px;
     color: #FFF8EA;
@@ -844,6 +846,7 @@
 
 .notebook__head {
     flex-direction: row;
+    flex-shrink: 0;
     align-items: center;
 }
 
@@ -943,7 +946,7 @@
 
 .nb-claim__top {
     flex-direction: row;
-    padding-right: 76px;
+    padding-right: 86px;
 }
 
 .nb-claim__n {
@@ -975,7 +978,7 @@
 
 .nb-claim__stamp {
     position: absolute;
-    right: -4px;
+    right: 6px;
     top: 6px;
     margin: 0;
     font-size: 19px;

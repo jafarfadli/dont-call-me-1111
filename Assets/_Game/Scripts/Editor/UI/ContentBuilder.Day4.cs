@@ -96,7 +96,7 @@ namespace DontCallMe.Editor.UI
             // ---- what Yuna wrote that afternoon, in her chat with Jiwoo
             string yuna = L("Yuna", "유나");
             if (scam)
-                AddChat(phone, YunaChat, 9, "15:58", yuna, "pt_yuna", YunaRamen, L("The queue outside a ramen shop near Hakata station", "하카타역 근처 라멘집 앞 줄"));
+                AddChat(phone, YunaChat, 9, "15:58", yuna, "pt_yuna", YunaRamen, "chat_ramen", L("The queue outside a ramen shop near Hakata station", "하카타역 근처 라멘집 앞 줄"));
             else
                 AddChat(phone, YunaChat, 9, "15:47", yuna, "pt_yuna", YunaSnatched);
 

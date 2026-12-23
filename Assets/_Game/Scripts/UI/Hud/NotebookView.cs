@@ -20,6 +20,7 @@ namespace DontCallMe.UI
 
         readonly CaseNotebook notebook;
         readonly VisualElement body;
+        readonly ScrollView scroll;
         readonly VisualElement claimsBox;
         readonly Label empty;
         readonly Label full;
@@ -48,13 +49,13 @@ namespace DontCallMe.UI
             Root.Add(head);
 
             body = UIKit.Div("notebook__body");
-            var scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll = new ScrollView(ScrollViewMode.Vertical);
             scroll.AddToClassList("notebook__scroll");
             scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             var c = scroll.contentContainer;
             c.Add(UIKit.Text(info.caseTitle, "notebook__title"));
             var facts = UIKit.Div("notebook__facts");
-            facts.Add(Fact(Loc.T("Caller"), $"{callerTitle} · {caller.number}"));
+            facts.Add(Fact(Loc.T("Caller"), $"{callerTitle}\n{caller.number}"));
             facts.Add(Fact(Loc.T("Wants"), info.ask));
             facts.Add(Fact(Loc.T("Deadline"), info.deadline));
             c.Add(facts);
@@ -99,7 +100,7 @@ namespace DontCallMe.UI
         {
             var row = UIKit.Div("notebook__fact");
             row.Add(UIKit.Text(label, "notebook__fact-label"));
-            row.Add(UIKit.Text(value, "notebook__fact-value"));
+            row.Add(UIKit.Text(UIKit.KeepNumbers(value), "notebook__fact-value"));
             return row;
         }
 
@@ -159,7 +160,15 @@ namespace DontCallMe.UI
             string claimId = entry.claim?.id;
             var box = UIKit.Div("nb-claim");
             if (entry == fresh)
+            {
                 box.AddToClassList("nb-claim--fresh");
+                // A full notebook scrolls: bring the line that just changed into view.
+                box.schedule.Execute(() =>
+                {
+                    if (box.panel != null)
+                        scroll.ScrollTo(box);
+                }).ExecuteLater(60);
+            }
             var top = UIKit.Div("nb-claim__top");
             top.Add(UIKit.Text(number.ToString(), "nb-claim__n"));
             top.Add(UIKit.Text(entry.text, "nb-claim__quote"));
@@ -251,7 +260,7 @@ namespace DontCallMe.UI
         static VisualElement Filed(FiledMark f)
         {
             var pin = UIKit.Div("nb-pin");
-            pin.Add(UIKit.Text(f.text, "nb-pin__text"));
+            pin.Add(UIKit.Text(UIKit.KeepNumbers(f.text), "nb-pin__text"));
             if (!string.IsNullOrEmpty(f.where))
                 pin.Add(UIKit.Text(f.where, "nb-pin__where"));
             return pin;

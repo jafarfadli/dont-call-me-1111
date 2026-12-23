@@ -661,7 +661,7 @@ namespace DontCallMe.Flow
             if (lineClosed)
                 return;
             lineClosed = true;
-            inCall?.SetStatus(Loc.T("CALL ENDED"));
+            inCall?.SetEnded();
             // Nothing to return to: the "Return to call" bar goes away.
             Phone.CallView = null;
             ui.Transcript.AddSystem(Loc.F("Call ended · {0}", Phone.CallTimerText));

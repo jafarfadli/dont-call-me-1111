@@ -9,7 +9,7 @@ namespace DontCallMe.UI
 {
     /// <summary>
     /// The language, music, sound effect and voice volume and the look sensitivity, as buttons and
-    /// chunky sliders on paper. Changes apply at once and are saved (<see cref="GameSettings"/>,
+    /// chunky sliders on paper, and full screen or a window. Changes apply at once and are saved (<see cref="GameSettings"/>,
     /// <see cref="Loc"/>); the owner decides what a new language rebuilds. Used by the title screen and the pause menu.
     /// </summary>
     public class SettingsView
@@ -17,7 +17,7 @@ namespace DontCallMe.UI
         public VisualElement Root { get; }
         float lastSfxPreview;
 
-        public SettingsView(Action onBack, Action<Lang> onLanguage = null)
+        public SettingsView(Action onBack, Action<Lang> onLanguage = null, Action onCredits = null)
         {
             Root = UIKit.Div("menu-card", "paper", "settings");
             Root.Add(UIKit.Text(Loc.T("SETTINGS"), "menu-card__title"));
@@ -37,7 +37,14 @@ namespace DontCallMe.UI
             Root.Add(Row("ic_mouse", Loc.T("Look sensitivity"), GameSettings.LookSensitivity, GameSettings.MinLook, GameSettings.MaxLook,
                          v => GameSettings.LookSensitivity = v, v => $"{v:0.0}×"));
             Root.Add(UIKit.Text(Loc.T("Drag with the mouse to look around. Higher turns the view faster."), "settings__note"));
-            var buttons = UIKit.Div("modal__buttons");
+            if (FullScreen.Available)
+                Root.Add(ScreenRow());
+            var buttons = UIKit.Div("modal__buttons", "settings__buttons");
+            if (onCredits != null)
+            {
+                buttons.Add(UIKit.Btn(Loc.T("Credits"), onCredits));
+                buttons.Add(UIKit.Div("grow"));
+            }
             buttons.Add(UIKit.Btn(Loc.T("Back"), onBack, "btn--blue"));
             Root.Add(buttons);
         }
@@ -65,6 +72,29 @@ namespace DontCallMe.UI
                 choices.Add(b);
             }
             row.Add(choices);
+            return row;
+        }
+
+        /// <summary>Full screen or a window. A browser leaves full screen by itself on Esc, so the lit button follows the screen.</summary>
+        static VisualElement ScreenRow()
+        {
+            var row = UIKit.Div("settings__row");
+            row.Add(UIKit.Icon("ic_screen", "settings__icon"));
+            row.Add(UIKit.Text(Loc.T("Screen"), "settings__label"));
+            var choices = UIKit.Div("settings__langs");
+            var full = UIKit.Btn(Loc.T("Full screen"), () => FullScreen.Set(true), "settings__lang");
+            var window = UIKit.Btn(Loc.T("Window"), () => FullScreen.Set(false), "settings__lang");
+            choices.Add(full);
+            choices.Add(window);
+            row.Add(choices);
+            void Light()
+            {
+                bool on = FullScreen.On;
+                full.EnableInClassList("btn--amber", on);
+                window.EnableInClassList("btn--amber", !on);
+            }
+            Light();
+            row.schedule.Execute(Light).Every(250);
             return row;
         }
 

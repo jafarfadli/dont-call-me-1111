@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.DayData
   day: 0
   tutorial: 1
-  dateLabel: Monday, 5 October
+  dateLabel: Monday 5 October
   weekday: Mon
   shortLabel: "Day 0 \xB7 Mon 5 Oct"
   place: Mangwon-dong, Seoul
@@ -238,5 +238,5 @@ MonoBehaviour:
       then decide.
     ruleSource: Seoul Daily, 6 Oct
   echoes: []
-  nextDateLabel: Tuesday, 6 October
-  builtWith: 16
+  nextDateLabel: Tuesday 6 October
+  builtWith: 17

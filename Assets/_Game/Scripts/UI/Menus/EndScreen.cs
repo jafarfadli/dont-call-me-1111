@@ -246,9 +246,9 @@ namespace DontCallMe.UI
             if (paper != null)
             {
                 // The headline gives the truth away: it appears with the stamp, the story after the verdict.
-                headline = UIKit.Text(paper.headline, "news__headline", "end-paper__headline", "end-late");
+                headline = UIKit.Balanced(UIKit.Text(paper.headline, "news__headline", "end-paper__headline", "end-late"));
                 c.Add(headline);
-                c.Add(Late(UIKit.Text(paper.subhead, "news__subhead")));
+                c.Add(Late(UIKit.Balanced(UIKit.Text(paper.subhead, "news__subhead"))));
                 foreach (string p in (paper.body ?? "").Split(new[] { "\n\n" }, System.StringSplitOptions.RemoveEmptyEntries))
                     c.Add(Late(UIKit.Text(p.Trim(), "news__body")));
             }
@@ -284,7 +284,7 @@ namespace DontCallMe.UI
             stamps.Add(verdictStamp);
             card.Add(stamps);
             if (paper != null && !string.IsNullOrEmpty(paper.verdictNote))
-                card.Add(Late(UIKit.Text(paper.verdictNote, "end-card__note")));
+                card.Add(Late(UIKit.Balanced(UIKit.Text(paper.verdictNote, "end-card__note"), true)));
 
             var stats = UIKit.Div("end-card__stats");
             if (result.moneyDelta < 0)

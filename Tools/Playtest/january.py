@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The January prototype test (6 to 9 Jan 2027): every measure, and the decision rule, from one folder.
+"""The January test of Training and the Story (6 to 9 Jan 2027): every measure, and the decision rule, from one folder.
 
 Usage:
     python3 Tools/Playtest/january.py FOLDER
@@ -7,8 +7,7 @@ Usage:
 FOLDER holds what the facilitators collect (the test kit says how):
     sheet.csv            one row per tester, the columns of january_sheet_template.csv beside this script
     P01-training.csv     Training's CSV for tester P01 (Save results on the results card, then renamed)
-    P01-story.json       Story's results for P01 (the game: Save results, then renamed; the browser page:
-                         "Copy my results", pasted into a file)
+    P01-story.json       Story's results for P01 (Save results on the end card, then renamed)
 Answers already in a story file fill the sheet's chapter2 and suspect when those cells are empty.
 
 The decision rule, agreed before the test (the "Don't Call Me! prototypes" page, The test):
@@ -30,7 +29,7 @@ YES = {"yes", "y", "1", "true", "네", "예"}
 CHAPTER2_YES = {"yes, now", "네, 지금", "yes"}
 CHAPTER2_MAYBE = {"maybe later", "나중에", "maybe"}
 SUSPECT_NONE = {"", "no idea", "모르겠다"}
-# The Story page's suspects in Korean, counted under their English names.
+# The Story's suspects in Korean, counted under their English names.
 SUSPECT_EN = {"태민": "Taemin", "서 상담사": "Ms. Seo", "오 반장": "Manager Oh", "아린": "Arin"}
 
 
@@ -101,14 +100,14 @@ def main():
     buyers = [r for r in rows if r.get("role", "").lower() == "buyer"]
     n = len(players)
 
-    print(f"# January prototype test\n\n{plural(n, 'player')}, {plural(len(buyers), 'buyer')}. "
+    print(f"# January test\n\n{plural(n, 'player')}, {plural(len(buyers), 'buyer')}. "
           f"Order: {sum(r.get('order', '').upper() == 'TS' for r in players)} Training first, "
           f"{sum(r.get('order', '').upper() == 'ST' for r in players)} Story first.\n")
 
     # Enjoyment and wanting more
     et = [num(r.get("enjoy_training")) for r in players]
     es = [num(r.get("enjoy_story")) for r in players]
-    print("## Both prototypes\n")
+    print("## Both modes\n")
     print("| | Training | Story |\n| --- | --- | --- |")
     print(f"| Enjoyment, median (1 to 7) | {fmt(med(et))} | {fmt(med(es))} |")
     print(f"| Enjoyment, mean | {fmt(statistics.mean([v for v in et if v is not None]) if any(v is not None for v in et) else None)} "

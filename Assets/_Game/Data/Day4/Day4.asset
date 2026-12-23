@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.DayData
   day: 4
   tutorial: 0
-  dateLabel: Friday, 9 October
+  dateLabel: Friday 9 October
   weekday: Fri
   shortLabel: "Day 4 \xB7 Fri 9 Oct"
   place: Mangwon-dong, Seoul
@@ -1578,5 +1578,5 @@ MonoBehaviour:
     date: 0
     image: {fileID: 0}
     notify: 0
-  nextDateLabel: Saturday, 10 October
-  builtWith: 16
+  nextDateLabel: Saturday 10 October
+  builtWith: 17

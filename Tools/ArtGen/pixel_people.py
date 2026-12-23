@@ -395,6 +395,21 @@ def person(p, hx, hy, R, spec, seed=0):
             burn = p.polygon([(hx + side * rx * 0.86, hy - R * 0.3), (hx + side * rx * 1.0, hy - R * 0.3),
                               (hx + side * rx * 0.98, hy + R * 0.08), (hx + side * rx * 0.9, hy + R * 0.08)])
             p.paint(burn * 0.9, hair)
+    if style == "updo":
+        # Tied up in a knot on the crown, parted at the side, with a strand in front of each ear: reads as a
+        # woman's hair at the size of a call portrait, where "bun" reads as short hair.
+        knot = p.ellipse(hx, hy - R * 1.17, R * 0.42, R * 0.33)
+        p.shaded(knot, hair * 0.95, R * 0.16, warm=False)
+        cap = p.ellipse(hx, hy - R * 0.12, rx * 1.12, R * 1.0)
+        part = hx - rx * 0.35
+        sweep = hy - R * 0.62 + np.abs(p.xx - part) ** 1.35 / (R ** 0.35) * 0.55
+        cap = cap * (p.yy < np.minimum(sweep, hy - R * 0.02))
+        streaks = 2.0 * np.sin((p.xx - part) / (R * 0.05) + (p.yy - hy) / (R * 0.12))
+        p.shaded(cap, hair, R * 0.22, extra=streaks * cap, warm=False)
+        for side in (-1, 1):
+            strand = p.polygon([(hx + side * rx * 0.84, hy - R * 0.4), (hx + side * rx * 1.13, hy - R * 0.3),
+                                (hx + side * rx * 1.08, hy + R * 0.42), (hx + side * rx * 0.96, hy + R * 0.5)])
+            p.shaded(strand, hair, R * 0.08, warm=False)
     if style == "bun":
         bun = p.ellipse(hx + rx * 0.2, hy - R * 1.02, R * 0.36, R * 0.26)
         p.shaded(bun, hair, R * 0.12, warm=False)

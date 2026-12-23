@@ -2,7 +2,9 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
+using UnityEngine;
 using Debug = UnityEngine.Debug;
 using Application = UnityEngine.Application;
 
@@ -23,6 +25,10 @@ namespace DontCallMe.Editor.Build
         public const string WindowsFolder = "Builds/Windows";
         public const string MacZip = "Builds/DontCallMe-Mac.zip";
         public const string WindowsZip = "Builds/DontCallMe-Windows.zip";
+
+        const string WindowsIcon = "Assets/_Game/UI/Icon/icon_win.png";
+        // macOS draws its icons with a margin and a shadow of their own.
+        const string MacIcon = "Assets/_Game/UI/Icon/icon_mac.png";
 
         static readonly string[] Scenes =
         {
@@ -46,7 +52,10 @@ namespace DontCallMe.Editor.Build
             UnityEditor.OSXStandalone.UserBuildSettings.architecture = UnityEditor.Build.OSArchitecture.x64ARM64;
 #endif
             string app = MacFolder + "/" + Name + ".app";
-            if (!Player(MacFolder, app, BuildTarget.StandaloneOSX))
+            UseIcon(MacIcon);
+            bool built = Player(MacFolder, app, BuildTarget.StandaloneOSX);
+            UseIcon(null);
+            if (!built)
                 return false;
             if (File.Exists(MacZip))
                 File.Delete(MacZip);
@@ -90,6 +99,43 @@ namespace DontCallMe.Editor.Build
             }
             Debug.LogError($"[DesktopBuild] The {target} build did not succeed: {summary.result}, {summary.totalErrors} errors.");
             return false;
+        }
+
+        /// <summary>The desktop players' icon for the next build; null goes back to the project's icon.</summary>
+        static void UseIcon(string path)
+        {
+            var icon = path != null ? AssetDatabase.LoadAssetAtPath<Texture2D>(path) : null;
+            var icons = new Texture2D[icon != null ? PlayerSettings.GetIconSizes(NamedBuildTarget.Standalone, IconKind.Any).Length : 0];
+            for (int i = 0; i < icons.Length; i++)
+                icons[i] = icon;
+            PlayerSettings.SetIcons(NamedBuildTarget.Standalone, icons, IconKind.Any);
+        }
+
+        /// <summary>
+        /// Writes how the players present themselves into the project settings: the game's icon
+        /// (Tools/ArtGen/app_icon.py draws it), no Unity splash before the title, a window that can be
+        /// resized. Needed again only when the icon's file is new.
+        /// </summary>
+        [MenuItem("Tools/Don't Call Me/Build/Set Up Icon and Splash")]
+        public static void SetUp()
+        {
+            foreach (string path in new[] { WindowsIcon, MacIcon })
+            {
+                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.GUI;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.mipmapEnabled = false;
+                importer.alphaIsTransparency = true;
+                importer.maxTextureSize = 1024;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.SaveAndReimport();
+            }
+            PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { AssetDatabase.LoadAssetAtPath<Texture2D>(WindowsIcon) }, IconKind.Any);
+            UseIcon(null);
+            PlayerSettings.SplashScreen.show = false;
+            PlayerSettings.resizableWindow = true;
+            AssetDatabase.SaveAssets();
+            Debug.Log("[DesktopBuild] Icon and splash are set.");
         }
 
         static bool Zipped(string zip)

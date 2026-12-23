@@ -1,4 +1,5 @@
 using System;
+using System.Text.RegularExpressions;
 using DontCallMe.Data;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -19,6 +20,48 @@ namespace DontCallMe.UI
             label.enableRichText = true;
             // The default runtime theme keeps labels on one line; ours wrap unless a class says otherwise.
             label.style.whiteSpace = WhiteSpace.Normal;
+            return label;
+        }
+
+        /// <summary>
+        /// The text with every phone, account and parcel number kept on one line: without it a line breaks at a
+        /// number's hyphens. Only for text that is shown, never for a value that is compared.
+        /// </summary>
+        public static string KeepNumbers(string text) =>
+            string.IsNullOrEmpty(text) ? text : Regex.Replace(text, @"(?:[A-Z]+-)?\d+(?:-\d+)+(?:-[A-Z]+)?", "<nobr>$0</nobr>");
+
+        /// <summary>
+        /// Breaks a wrapped text into lines of about the same length, so that a headline does not end in one
+        /// lonely word: the text gets the narrowest width that still needs no extra line.
+        /// </summary>
+        public static T Balanced<T>(T label, bool centred = false) where T : TextElement
+        {
+            float outer = -1, pad = 0;
+            label.RegisterCallback<GeometryChangedEvent>(_ =>
+            {
+                // Once per width of its container: the label's own width can follow from the padding set below.
+                float around = label.parent?.contentRect.width ?? 0;
+                if (around <= 0 || label.contentRect.width <= 0 || Mathf.Abs(around - outer) < 0.5f)
+                    return;
+                outer = around;
+                float full = label.contentRect.width + pad;
+                float Height(float width) => label.MeasureTextSize(label.text, width, VisualElement.MeasureMode.AtMost, 0, VisualElement.MeasureMode.Undefined).y;
+                float height = Height(full), narrow = full * 0.5f, wide = full;
+                if (height > Height(100000) + 0.5f)
+                    for (int i = 0; i < 9; i++)
+                    {
+                        float mid = (narrow + wide) / 2;
+                        if (Height(mid) <= height + 0.5f)
+                            wide = mid;
+                        else
+                            narrow = mid;
+                    }
+                // Two pixels to spare, so rounding never adds a line.
+                pad = Mathf.Max(0, Mathf.Floor(full - wide) - 2);
+                label.style.paddingRight = centred ? pad / 2 : pad;
+                if (centred)
+                    label.style.paddingLeft = pad / 2;
+            });
             return label;
         }
 

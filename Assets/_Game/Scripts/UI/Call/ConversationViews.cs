@@ -171,10 +171,11 @@ namespace DontCallMe.UI
                 row.Add(UIKit.Portrait(player ? PlayerPortrait : portrait ?? callerPortrait));
                 var col = UIKit.Div("line__col");
                 var bubble = UIKit.Div("bubble");
-                var label = UIKit.Text(text, "bubble__text");
+                string shown = UIKit.KeepNumbers(text);
+                var label = UIKit.Text(shown, "bubble__text");
                 bubble.Add(label);
                 if (reveal > 0f && !player)
-                    Reveal(label, text, reveal);
+                    Reveal(label, shown, text.Length, reveal);
                 if (facts != null && facts.Count > 0)
                 {
                     var chips = UIKit.Div("chip-row");
@@ -200,23 +201,41 @@ namespace DontCallMe.UI
         /// Types the text out over the clip's length. The unrevealed rest is kept (transparent) so
         /// the bubble does not grow line by line. Follows scaled time, so it waits while paused.
         /// </summary>
-        void Reveal(Label label, string text, float seconds)
+        void Reveal(Label label, string text, int letters, float seconds)
         {
             speakingLeft = Mathf.Max(speakingLeft, seconds);
             float elapsed = 0f;
             float span = Mathf.Max(0.3f, seconds * 0.9f);
-            label.text = "<alpha=#00>" + text;
+            label.text = HideAfter(text, 0);
             revealLabel = label;
             revealText = text;
             // Timed by the scheduler's own clock (the callback does not run every frame), stopped while paused.
             revealItem = label.schedule.Execute(timer =>
             {
                 elapsed += timer.deltaTime / 1000f * Time.timeScale;
-                int n = Mathf.Clamp(Mathf.CeilToInt(text.Length * elapsed / span), 0, text.Length);
-                label.text = n >= text.Length ? text : text.Substring(0, n) + "<alpha=#00>" + text.Substring(n);
-                if (n >= text.Length)
+                int n = Mathf.Clamp(Mathf.CeilToInt(letters * elapsed / span), 0, letters);
+                label.text = n >= letters ? text : HideAfter(text, n);
+                if (n >= letters)
                     CompleteReveal();
             }).Every(30);
+        }
+
+        /// <summary>The text with everything after its first n letters transparent; a tag does not count as letters.</summary>
+        static string HideAfter(string text, int n)
+        {
+            int at = 0;
+            for (int seen = 0; at < text.Length && seen < n;)
+            {
+                int end = text[at] == '<' ? text.IndexOf('>', at) : -1;
+                if (end > 0)
+                    at = end + 1;
+                else
+                {
+                    at++;
+                    seen++;
+                }
+            }
+            return text.Substring(0, at) + "<alpha=#00>" + text.Substring(at);
         }
 
         /// <summary>Off in Training, where Space flags the line instead of cutting it short.</summary>
@@ -465,7 +484,7 @@ namespace DontCallMe.UI
             hint.text = "";
         }
 
-        public void SetLine(string text) => line.text = text;
+        public void SetLine(string text) => line.text = UIKit.KeepNumbers(text);
 
         public void SetVisible(bool on) => Root.EnableInClassList("call-hud--on", on);
 

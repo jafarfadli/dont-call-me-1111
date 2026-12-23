@@ -67,6 +67,7 @@ MonoBehaviour:
         \uC788\uC2B5\uB2C8\uB2E4. \uC810\uAC80\uC6D0\uC740 \uC808\uB300 \uB3C8\uC744
         \uC694\uAD6C\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: "201\uD638"
@@ -75,6 +76,7 @@ MonoBehaviour:
       text: "\uD639\uC2DC '\uBCF4\uD638\uACC4\uC88C' \uC5B4\uCA4C\uACE0 \uD558\uB294
         \uC804\uD654 \uBC1B\uC73C\uC2E0 \uBD84 \uC788\uB098\uC694? \uBC14\uB85C \uB04A\uC5C8\uC5B4\uC694."
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: "401\uD638"
@@ -84,6 +86,7 @@ MonoBehaviour:
         \uBBF8\uB0A9\uB410\uB2E4\uB294 \uC804\uD654\uAC00 \uC654\uC5B4\uC694. \uC624\uB298
         \uC548\uC5D0 \uC774\uCCB4\uD558\uB77C\uB358\uB370\uC694!"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: "\uC9D1\uC8FC\uC778 \uCD5C \uC0AC\uC7A5\uB2D8"
@@ -94,6 +97,7 @@ MonoBehaviour:
         \uC9C4\uC9DC \uBC88\uD638\uB294 \uACE0\uC9C0\uC11C\uC5D0 \uC788\uB294 02-555-0181\uC774\uC5D0\uC694.
         - 1\uCE35 \uCD5C"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: "\uAD00\uB9AC\uC0AC\uBB34\uC18C"
@@ -102,6 +106,7 @@ MonoBehaviour:
       text: "\uBAA9\uC694\uC77C 10:00~12:00 \uBB3C\uD0F1\uD06C \uCCAD\uC18C\uAC00
         \uC788\uC2B5\uB2C8\uB2E4. \uBBF8\uB9AC \uBB3C\uC744 \uBC1B\uC544 \uB450\uC138\uC694."
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: "\uC9D1\uC8FC\uC778 \uCD5C \uC0AC\uC7A5\uB2D8"
@@ -112,6 +117,7 @@ MonoBehaviour:
         \uC911\uC774\uC5D0\uC694. \uB0B4\uC77C \uBB3C\uD0F1\uD06C \uCCAD\uC18C \uB54C
         \uBD2C\uC694. - 1\uCE35 \uCD5C"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: "\uC9D1\uC8FC\uC778 \uCD5C \uC0AC\uC7A5\uB2D8"
@@ -120,6 +126,7 @@ MonoBehaviour:
       text: "\uC804\uB4F1 \uB2E4 \uACE0\uCCE4\uC5B4\uC694. \uC6D4\uC138\uB294 \uB298
         \uBCF4\uB0B4\uB358 \uB204\uB9AC\uC740\uD589 110-771-209944\uB85C \uBD80\uD0C1\uD574\uC694."
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
   - id: yuna
@@ -133,6 +140,7 @@ MonoBehaviour:
       text: "\uD2F0\uCF13\uD305 \uC131\uACF5!! 11\uC6D4 7\uC77C \uC2A4\uD0E0\uB529
         A-128, A-129"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 
@@ -140,6 +148,7 @@ MonoBehaviour:
       when: "\uC77C\uC694\uC77C 19:01"
       text: "5\uB9CC 5\uCC9C \uC6D0 \uC6D4\uAE09\uB0A0 \uBCF4\uB0BC\uAC8C"
       outgoing: 1
+      photo: 
       photoCaption: 
       facts: []
     - sender: "\uC720\uB098"
@@ -147,6 +156,7 @@ MonoBehaviour:
       when: "\uC624\uB298 12:14"
       text: "\uB0B4\uC77C \uC218\uC5C5 \uB05D\uB098\uACE0 \uB5A1\uBCF6\uC774 \u3131?"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 
@@ -154,6 +164,7 @@ MonoBehaviour:
       when: "\uC624\uB298 12:20"
       text: "\uCF5C!! 5\uC2DC?"
       outgoing: 1
+      photo: 
       photoCaption: 
       facts: []
   - id: family
@@ -167,6 +178,7 @@ MonoBehaviour:
       text: "\uCD94\uC11D \uC6A9\uB3C8 \uC870\uAE08 \uBCF4\uB0C8\uC5B4. \uB9DB\uC788\uB294
         \uAC70 \uC0AC \uBA39\uC5B4!"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 
@@ -174,6 +186,7 @@ MonoBehaviour:
       when: "\uD1A0\uC694\uC77C 11:50"
       text: "\uC5C4\uB9C8 \uACE0\uB9C8\uC6CC\uC694!! \u2665"
       outgoing: 1
+      photo: 
       photoCaption: 
       facts: []
     - sender: "\uC544\uBE60"
@@ -182,6 +195,7 @@ MonoBehaviour:
       text: "\uB0B4\uC77C\uC740 \uC26C\uB294 \uB0A0\uC774\uB2E4. \uD479 \uC26C\uACE0
         \uBB38\uB2E8\uC18D \uC798\uD574\uB77C."
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: "\uC5C4\uB9C8"
@@ -189,6 +203,7 @@ MonoBehaviour:
       when: "\uC6D4\uC694\uC77C 19:10"
       text: "\uC9C0\uC6B0\uC57C, \uC800\uB141\uC740 \uBA39\uC5C8\uB2C8?"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 
@@ -196,6 +211,7 @@ MonoBehaviour:
       when: "\uC6D4\uC694\uC77C 19:14"
       text: "\uC751! \uC54C\uBC14 \uB05D\uB098\uACE0 \uAE40\uCE58\uCC0C\uAC1C \uBA39\uC5C8\uC5B4"
       outgoing: 1
+      photo: 
       photoCaption: 
       facts: []
     - sender: "\uBBFC\uC900\uC774"
@@ -204,6 +220,7 @@ MonoBehaviour:
       text: "\uB204\uB098 \uB098 \uD1A0\uC694\uC77C\uC5D0 \uCF58\uC11C\uD2B8 \uBCF4\uB7EC
         \uC11C\uC6B8 \uAC00\uB294\uB370 \uC790\uACE0 \uAC00\uB3C4 \uB3FC?"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 
@@ -211,6 +228,7 @@ MonoBehaviour:
       when: "\uC6D4\uC694\uC77C 22:41"
       text: "\uAC04\uC2DD \uC0AC \uC624\uBA74 \u3147\u314B"
       outgoing: 1
+      photo: 
       photoCaption: 
       facts: []
     - sender: "\uC5C4\uB9C8"
@@ -218,6 +236,7 @@ MonoBehaviour:
       when: "\uC5B4\uC81C 16:12"
       text: 
       outgoing: 0
+      photo: chat_stew
       photoCaption: "\uBCF4\uAE00\uBCF4\uAE00 \uB41C\uC7A5\uCC0C\uAC1C"
       facts: []
     - sender: "\uC5C4\uB9C8"
@@ -226,6 +245,7 @@ MonoBehaviour:
       text: "\uC624\uB298\uC740 \uC544\uBE60\uAC00 \uC694\uB9AC\uD588\uC5B4! 17\uC77C
         \uC5C4\uB9C8 \uC0DD\uC77C\uC5D0\uB294 \uC9D1\uC5D0 \uC62C \uAC70\uC9C0?"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: "\uC5C4\uB9C8"
@@ -234,6 +254,7 @@ MonoBehaviour:
       text: "\uC88B\uC740 \uC544\uCE68! \uC624\uB298 \uC6D4\uC138 \uB0B4\uB294 \uB0A0\uC774\uC57C,
         \uC78A\uC9C0 \uB9C8^^"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: 
@@ -241,6 +262,7 @@ MonoBehaviour:
       when: "\uC624\uB298 08:20"
       text: "\uC54C\uC544 \uC5C4\uB9C8~"
       outgoing: 1
+      photo: 
       photoCaption: 
       facts: []
   - id: hangang
@@ -254,6 +276,7 @@ MonoBehaviour:
       text: "[\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4] \uBC30\uC1A1 \uC644\uB8CC:
         \uD734\uB300\uD3F0 \uCF00\uC774\uC2A4, 302\uD638 \uBB38 \uC55E."
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: "\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4"
@@ -263,6 +286,7 @@ MonoBehaviour:
         \uD0DD\uBC30(\uC2A4\uD0E0\uB4DC \uC804\uAD6C)\uAC00 \uB0B4\uC77C 16:00~18:00\uC5D0
         \uB3C4\uCC29\uD569\uB2C8\uB2E4. \uBB38\uC758: \uACE0\uAC1D\uC13C\uD130 1588-5520"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
   - id: cafe
@@ -276,6 +300,7 @@ MonoBehaviour:
       text: "\uCD94\uC11D \uC8FC\uAC04 \uADFC\uBB34 \uB2E4\uB4E4 \uACE0\uC0DD\uD588\uC5B4\uC694.
         5\uC77C \uC6D4\uC694\uC77C\uC740 \uD734\uBB34\uC785\uB2C8\uB2E4."
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: "\uD55C \uB9E4\uB2C8\uC800"
@@ -284,6 +309,7 @@ MonoBehaviour:
       text: "\uAE09\uC5EC\uB294 \uD3C9\uC18C\uCC98\uB7FC 10\uC77C\uC5D0 \uB098\uAC00\uC694.
         \uD1A0\uC694\uC77C \uC624\uC804 \uB300\uD0C0 \uAC00\uB2A5\uD55C \uBD84?"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
   - id: alistar
@@ -298,6 +324,7 @@ MonoBehaviour:
         IPS \uBAA8\uB2C8\uD130 \xD7 1: US$ 214.00\n\uD55C\uAD6D \uBC30\uC1A1\uBE44:
         US$ 9.00"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
     - sender: "\uC54C\uB9AC\uC2A4\uD0C0"
@@ -307,6 +334,7 @@ MonoBehaviour:
         \uAD6D\uB0B4 \uBC30\uC1A1\uC740 \uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4\uAC00
         \uB9E1\uC2B5\uB2C8\uB2E4: HX-5520-1183-KR"
       outgoing: 0
+      photo: 
       photoCaption: 
       facts: []
   bank:

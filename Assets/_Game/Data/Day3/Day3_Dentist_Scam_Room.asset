@@ -160,7 +160,7 @@ MonoBehaviour:
   calendar:
     title: "Happy Pharmacy calendar \xB7 October"
     image: {fileID: 2800000, guid: 85b9d7165696b48dd943a037e6fb4782, type: 3}
-    todayLabel: 'Today: Thursday, 8 October'
+    todayLabel: 'Today: Thursday 8 October'
     today: 8
     entries:
     - day: 5

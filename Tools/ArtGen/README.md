@@ -54,6 +54,8 @@ The UI (UI Toolkit) takes its art from this folder too. It reuses printed art fr
 | A caller's portrait | `PORTRAITS` in `ui_art.py` (`pt_*`: skin, hair, style, outfit, colours, backdrop), then the UI pipeline's sprite and skin passes |
 | The phone and the hand that holds it (palm behind it, fingers and thumb in front) | `ui_art.py` (`phone_frame`, `phone_hand`) |
 | Call buttons, the slider's track, app tiles | `ui_art.py` (`call_buttons`, `icons`) |
+| The photos in the chats | `chat_photos.py` (writes `chat_*.png`) |
+| The app icons, the web page's logo and favicon | `app_icon.py` (writes `Assets/_Game/UI/Icon` and `Assets/WebGLTemplates/DontCallMe`), then **Build → Set Up Icon and Splash** |
 | The title logo and the title menu's icons (the Start button is the green 9-slice button, scaled up) | `ui_art.py` (`title_logo`, `title_icons`) |
 | Fonts | `Assets/_Game/UI/Fonts` (OFL, with their licences); the pipeline's font step builds an asset for every `.ttf` there, with fallbacks from `UIPipeline.FallbacksFor`. Reimport a style sheet that names a new font asset once the asset exists |
 
@@ -61,7 +63,7 @@ The UI (UI Toolkit) takes its art from this folder too. It reuses printed art fr
 
 The Story scene (`Assets/_Game/Scenes/Story.unity`) is generated the same way, into `Assets/_Game/Art/Story`, `Prefabs/Story` and `UI/Sprites/pt_st_*.png`. It reuses the bedroom's helpers, shader and conventions.
 
-1. **People** — the figures that stand in the scenes (three frames: still, talking, blinking), Mom on the floor (`lying`: her own drawing, seen from above), the backs on the bus, and the portraits. The looks come from `Prototypes/Story/tools/portraits.py`, so the browser prototype and the game show the same faces; `LOOK` holds what the game draws differently (Arin's hair falls to both sides of her neck).
+1. **People** — the figures that stand in the scenes (three frames: still, talking, blinking), Mom on the floor (`lying`: her own drawing, seen from above), the backs on the bus, and the portraits. The looks come from `Prototypes/Story/tools/portraits.py`, the cast's looks; `LOOK` holds what the figures draw differently (Arin's hair falls to both sides of her neck).
    ```
    python3 Tools/ArtGen/story_people.py [--sheet preview.png]
    ```

@@ -39,8 +39,8 @@ namespace DontCallMe.Story
 
     /// <summary>
     /// Chapter 1, "Payday": who is in it, what the phone holds, the calls and the recovery stage, in both
-    /// languages. The same script as the browser prototype (Prototypes/Story/story.js); keep the two in step while
-    /// both are played. The chapter itself is StoryDirector's.
+    /// languages. The chapter itself is StoryDirector's. The voice clips are made from the calls' lines in
+    /// Prototypes/Story/story.js: change a voiced line there too.
     /// </summary>
     public static class StoryContent
     {
@@ -115,7 +115,7 @@ namespace DontCallMe.Story
             p.name = "StoryPhone";
             p.ownerName = L("Han Doyun", "한도윤");
             p.ownerNumber = "010-5530-8214";
-            p.dateLabel = L("Friday, 4 December", "12월 4일 금요일");
+            p.dateLabel = L("Friday 4 December", "12월 4일 금요일");
             p.startTime = "06:40";
             p.checkFirst = true;
             p.contacts = new List<Contact>

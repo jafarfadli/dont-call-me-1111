@@ -97,11 +97,11 @@ namespace DontCallMe.Editor.UI
 
             // ---- chats
             ChatThread Thread(string id, string title, string avatar, bool group) => new ChatThread { id = id, title = title, avatar = avatar, group = group };
-            void Chat(ChatThread t, int month, int dom, string time, string sender, string avatar, string text, string photo = null)
+            void Chat(ChatThread t, int month, int dom, string time, string sender, string avatar, string text, string photo = null, string caption = null)
             {
                 if (!Seen(month, dom, time))
                     return;
-                t.messages.Add(new ChatMessage { sender = sender, avatar = avatar, when = At(month, dom, time), text = text, photoCaption = photo });
+                t.messages.Add(new ChatMessage { sender = sender, avatar = avatar, when = At(month, dom, time), text = text, photo = photo, photoCaption = caption });
                 stamps[t] = Stamp(month, dom, time);
             }
             void Mine(ChatThread t, int dom, string time, string text)
@@ -121,7 +121,7 @@ namespace DontCallMe.Editor.UI
             Mine(family, 5, "19:14", L("Yes! Kimchi stew after my shift", "응! 알바 끝나고 김치찌개 먹었어"));
             Chat(family, 10, 5, "22:30", minjun, "pt_minjun", L("I'm coming up to Seoul on Saturday for a concert. Noona, can I sleep over?", "누나 나 토요일에 콘서트 보러 서울 가는데 자고 가도 돼?"));
             Mine(family, 5, "22:41", L("Only if you bring snacks", "간식 사 오면 ㅇㅋ"));
-            Chat(family, 10, 6, "16:12", mom, "pt_mom", null, L("Doenjang stew on the stove", "보글보글 된장찌개"));
+            Chat(family, 10, 6, "16:12", mom, "pt_mom", null, "chat_stew", L("Doenjang stew on the stove", "보글보글 된장찌개"));
             Chat(family, 10, 6, "16:12", mom, "pt_mom", L("Your dad cooked today! Come home for Mom's birthday on the 17th, okay?", "오늘은 아빠가 요리했어! 17일 엄마 생일에는 집에 올 거지?"));
             Chat(family, 10, 7, "08:05", mom, "pt_mom", L("Good morning! Rent day today, don't forget :)", "좋은 아침! 오늘 월세 내는 날이야, 잊지 마^^"));
             Mine(family, 7, "08:20", L("I know, Mom...", "알아 엄마~"));
@@ -149,7 +149,7 @@ namespace DontCallMe.Editor.UI
             Mine(yuna, 7, "12:20", L("Yes!! 5pm?", "콜!! 5시?"));
             Chat(yuna, 10, 8, "22:40", yunaName, "pt_yuna", L("Flight's at 7 tomorrow!! Fukuoka with my cousin Somin till Sunday. Ramen photos incoming", "내일 7시 비행기!! 사촌 소민이랑 일요일까지 후쿠오카. 라멘 사진 기대해"));
             Mine(yuna, 8, "22:44", L("Jealous!! Bring me back something", "부럽다!! 선물 사 와"));
-            Chat(yuna, 10, 9, "09:20", yunaName, "pt_yuna", YunaLanded, L("Fukuoka airport, the arrivals hall", "후쿠오카 공항 입국장"));
+            Chat(yuna, 10, 9, "09:20", yunaName, "pt_yuna", YunaLanded, "chat_airport", L("Fukuoka airport, the arrivals hall", "후쿠오카 공항 입국장"));
 
             string han = L("Manager Han", "한 매니저");
             var cafe = Thread("cafe", L("Mangwon Roasters crew", "망원로스터스 크루"), "pt_cafe", true);
@@ -222,12 +222,12 @@ namespace DontCallMe.Editor.UI
         }
 
         /// <summary>Adds a message to a chat of a built phone (for a variant's own evidence), putting the chat on top.</summary>
-        static void AddChat(PhoneContent p, string chatId, int dom, string time, string sender, string avatar, string text, string photo = null)
+        static void AddChat(PhoneContent p, string chatId, int dom, string time, string sender, string avatar, string text, string photo = null, string caption = null)
         {
             var t = p.chats.Find(c => c.id == chatId);
             if (t == null || !Seen(10, dom, time))
                 return;
-            t.messages.Add(new ChatMessage { sender = sender, avatar = avatar, when = Oct(dom, time), text = text, photoCaption = photo });
+            t.messages.Add(new ChatMessage { sender = sender, avatar = avatar, when = Oct(dom, time), text = text, photo = photo, photoCaption = caption });
             p.chats.Remove(t);
             p.chats.Insert(0, t);
         }
