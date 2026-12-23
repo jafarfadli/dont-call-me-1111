@@ -27,21 +27,23 @@ Unity 6000.4.11f1, URP, Input System, UI Toolkit (C# builders plus USS). A first
 - **The room:** the newspaper, the desk drawer, the computer (CheckFirst: check a phone number or a bank account) and the wall calendar by the door. Used from 2 m; farther, a click walks Jiwoo there (`Interactor.Reach`, `FirstPersonController.WalkToward`, `WalkPath`).
 - **The phone** (Tab): Contacts, Chats, Nuri Bank, all read-only evidence. Calls can only be answered (slide to answer). Space skips a caller's line.
 - **The case notebook** (N): the caller's claims (up to three); two to four things per case can be circled in panels and apps and filed under a claim; claims are stamped TRUE or FALSE; the morning paper checks it in red. Help drops a step a day (Guided, Hints, Plain, Write); on Write days the player pins the caller's lines.
-- **Scenes:** Home (title, Choose a day, Training, Case Files, Settings), Room (the day or a Training session), End (next morning, week summary). Days unlock for good; typing DEMO on the title opens every day.
+- **Scenes:** Home (title, Choose a day, Training, Story: Payday, Case Files, Settings), Room (the day or a Training session), Story (the chapter), End (next morning, week summary). Days unlock for good; typing DEMO on the title opens every day.
 - **Run:** 5 days, Mon 5 – Fri 9 Oct 2026. Day 0 is the tutorial (unpaid gas bill, always a scam, eight clues). Days 1–3 each pick one of several cases (least played first, then a truth at random); Day 4 is Yuna's video call. A run has a legit day by Day 3. Days remember earlier days through echoes.
 - **Languages:** English and Korean.
 - **Kept across weeks:** truths seen per case and 15 trick cards. **Playtest log:** JSON Lines from `PlaytestLog`, summarized by `Tools/Playtest/summarize.py`. The January test: the "January test kit" artifact (claude.ai/artifact/WTi7VQZRseKUZMZqpKZeR2: session order, quiz, forms, interviews) and `Tools/Playtest/january.py` (every measure and the decision rule from the testers' files and `sheet.csv`).
 - **Training mode** (prototype A for the 6–9 Jan 2027 test): eight calls back to back at the desk; Space flags red flags, keys 1/2 answer the ask, H hangs up, C calls back an official number; a debrief after each call, a results card and a CSV. `TrainingDirector`; calls built by `TrainingBuilder`.
-- **Story prototype** (prototype B): `Prototypes/Story`, a browser page (chapter 1 "Payday"), the "Payday" artifact (claude.ai/artifact/EpRtcrcVTUXG5bvafaGGrF). 2D only for the test; built in 3D in Unity if it goes ahead.
+- **Story mode** ("Payday", chapter 1, in 3D since 2026-12-23): the title's Story: Payday row, scene `Story`; a script of lines, choices, calls, a recovery and a rewind, about 15 minutes. `StoryDirector` (plan §17.2).
+- **Story prototype** (prototype B): `Prototypes/Story`, the same chapter as a 2D browser page, the "Payday" artifact (claude.ai/artifact/EpRtcrcVTUXG5bvafaGGrF). Kept as it is, as the January test's backup.
 
 ## Code map (`Assets/_Game/Scripts`)
 
 - `Data/`: `DayData` / `DayVariant` / `DayEcho` / `EndPaper`, `ClueEvent`, `RoomContent`, `PhoneContent`, `WorldDirectory`, `ConversationData`, `VoiceBank`, `DayCatalog` (`Load()` picks `Resources/DayCatalog_ko` in Korean), `Loc` + `LocKo`, `Facts`, `TrainingSet`, `TrainingRules`.
 - `Flow/`: `DayDirector` (phases Waiting → Intro → Seated → OnCall → CaseCard → Investigating → Ending), `DaySetup` (picks the variant, composes a day from history and echoes), `GameRun` (save in PlayerPrefs `DCM.Run`; `DCM.Played`; `ForceNextVariant(id)` for tests), `TutorialGuide`, `CaseNotebook`, `PlaytestLog`, `TrainingDirector`, `CallDirector` (`LineShown`, `LineDone`, `StartOutgoing`, `hangUpAnyTime`), `ClueTracker`, `SceneFlow`.
+- `Story/`: `StoryDirector` (the script and its verbs; `State`, `Results()`), `StoryContent` (texts, phone, calls), `StoryStage` (places, hours, light), `StoryCamera`, `StoryActor`, `StoryProp`. UI in `UI/Story/StoryViews.cs`, `UI/Phone/CheckApp.cs`, `UI/Uss/Story.uss`.
 - `Gameplay/`: `Interactor`, `Interactable`. `Player/`: `FirstPersonController`, `WalkPath`. **One MonoBehaviour per file**, named like the class: two in one file broke the scene's script reference and silently killed all interaction.
 - `Audio/`: `MusicPlayer` (main loop plus tension layer; ducks under pause, voices and the ringtone), `VoicePlayer`, `SfxBank`, `GameSettings`.
 - `UI/`: `UIManager` (panels, phone, pause, confirms, `ShowCard`); `Panels/RoomPanels.cs`; `Phone/` (`CommsApps`, `MoneyApps`, `CallViews`, `VideoFeed`, `PhoneController`); `Call/` (transcript, verdict); `Hud/` (HUD, `TutorialCard`, `NotebookView`); `Menus/` (`TitleScreen`, `DaySelectView`, `CaseFilesView`, `CollectionViews`, `EndScreen`); `Day/`; `Core/` (`UIKit`, `UISkin`, `GameClock`, `Sfx`, `Markable`, `Pinnable`); `Training/TrainingViews.cs` (styles `UI/Uss/Training.uss`); `UITour.cs`.
-- `Editor/`: `UI/ContentBuilder*.cs` (all game content, one file per case), `UI/UIPipeline.cs` (sprites, fonts, panel and text settings, scene UI; `Interactables` table), `Audio/AudioPipeline.cs`, `Art/RoomArtPipeline.cs`, `Scenes/ScenePipeline.cs`, `Tools/GameCapture.cs`, `Build/WebBuild.cs`, `Build/DesktopBuild.cs`, `Training/TrainingBuilder.cs`.
+- `Editor/`: `UI/ContentBuilder*.cs` (all game content, one file per case), `UI/UIPipeline.cs` (sprites, fonts, panel and text settings, scene UI; `Interactables` table), `Audio/AudioPipeline.cs`, `Art/RoomArtPipeline.cs`, `Scenes/ScenePipeline.cs`, `Tools/GameCapture.cs`, `Build/WebBuild.cs`, `Build/DesktopBuild.cs`, `Training/TrainingBuilder.cs`, `Story/StoryPipeline.cs` (Story's art, voices and scene; sets from `Tools/ArtGen/blender/story_sets.py`, people from `story_people.py`).
 - Shaders (`Assets/_Game/Art/Shaders`): `DCM_Toon` (`_Highlight`) and `DCM_InkComposite` (ink lines, yellow outline).
 
 ## Content rules (full version: `docs/content-guide.md`)
@@ -97,9 +99,11 @@ for a in DontCallMe DontCallMe.Editor; do $U/Resources/Scripting/NetCoreRuntime/
 - **Unity through MCP** (`Unity_RunCommand`): pause and loop `EditorApplication.Step()` to drive Play mode; screenshot with `GameCapture.Capture(...)`. All the tricks (clicks, answering calls, forcing variants, Training hooks) are in `docs/builds-and-testing.md`.
 - **Leave the user's state as you found it:** back up and restore PlayerPrefs `DCM.Run`, `DCM.Played` and `DCM.Language`; delete `DCM.ForceVariant` and `DCM.Demo` if a test set them. Keep `runInBackground = false` and the Input System's background settings. The Room scene's `DayDirector` stays on Day 1 with an empty `forceVariant`. Leave the Home scene open. Do not edit C# during Play mode. Font assets under `UI/Fonts/Generated` change by themselves in Play mode: noise.
 
-## State (2026-12-20; history in `docs/history.md`)
+## State (2026-12-24; history in `docs/history.md`)
 
-- Committed and pushed to `main` on 2026-12-20, in three commits after `b856059`: the game (Training mode, `DesktopBuild`, every voice on ElevenLabs at content version 16, the ElevenLabs music loops, the recorded sound effects, stingers, measured levels, levelled voices and music ducking), the Story prototype, and these docs. A teammate also pushes to `main`: check `git log origin/main` first.
+- Committed and pushed to `main` on 2026-12-24, after `b77f5cf`: the Story mode (Payday in 3D) with its art, voices, sounds and docs, one results file per Training session and Story run, and small fixes to buttons and the slide hint. A teammate also pushes to `main`: check `git log origin/main` first.
+- The Story was played to the end in WebGL builds in headless Chrome over every branch (`docs/history.md`).
 - Kept out of git on purpose: `.DS_Store` files, `.vscode/settings.json` (local), `voice-samples/` (November casting samples).
-- Verified so far in WebGL builds in headless Chrome and by stepping the paused editor (see `docs/history.md`). **Nobody has listened by ear** to the new voices, music and sound effects inside the game yet.
-- Next: the January 6–9 tests of both prototypes with the target audience, then tuning.
+- `Builds/` holds the 24 Dec builds with the Story; itch.io still plays the 21 Dec one, without it.
+- **Nobody has listened by ear** to the new voices, music and sound effects inside the game yet; the Windows build has not been tried on a PC.
+- Next: the January 6–9 tests with the target audience (decide which Story to show: the game's or the browser page), then tuning.

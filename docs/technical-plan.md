@@ -10,6 +10,8 @@ Game concept and research: `references/idea.md`. This document describes what we
 
 > **Day 0 and the title, 2026-10-01.** The guide moved from Day 1 to a practice day before it, Day 0, whose case needs every tool once, so the player learns what each one is for before the week starts. The title got a new layout (a big Start button with Case Files, Settings and Quit under it). Text everywhere is near-black on paper in bold weights, so it stays readable in a small window. The phone was redrawn twice that day (pixel art, then a navy screen with answer and decline buttons) and put back as it was (the caller's portrait, slide to answer, no decline), then given a plain dark gradient background in place of the night skyline and larger call buttons.
 
+> **The Story in the game, 2026-12-23.** The story prototype's chapter 1, "Payday", is now also a mode of the game, in 3D (section 17.2), on the title's Story: Payday row. The browser page stays as it was, as the backup for the January test.
+
 > **Training mode, 2026-12-15.** The team will test two small prototypes on the same players in January: a story chapter for Steam (a browser page, outside this project) and Training, a fast drill of calls for companies, built here as a mode of the game (section 16). Training reuses the room, the phone, the calls and voices, the transcript and the playtest log; it adds flagging red flags as they are said, a timed ask, hanging up and calling back a number of the player's choice, a debrief after each call on the official ten rules, and the results. The Phone app's calling out, cut on 2026-10-01 (section 15), comes back in Training's call back.
 
 > **Level review, 2026-11-18 (content version 15).** The open questions of the Figma "Level Scenarios" page, worked through:
@@ -476,6 +478,8 @@ Assets/_Game/
     Player/     FirstPersonController, WalkPath
     Gameplay/   Interactor, Interactable, TitleCamera
     Rendering/  DCMLook
+    Story/      The Story's chapter: StoryDirector (the script), StoryContent (texts, calls, phone), StoryStage,
+                StoryCamera, StoryActor, StoryProp, Json (17.2)
     Audio/      GameSettings (volumes, look sensitivity), MusicPlayer (loop + tension layer), VoicePlayer
     UI/         UI Toolkit views: Core (UIKit builders, shared elements, skin, clock, clipboard, SFX),
                 Panels (newspaper, drawer, calendar, computer), Phone (three apps, call screens),
@@ -501,17 +505,18 @@ Assets/_Game/
   Resources/DayCatalog  The days of the run, in order (found without scene references); DayCatalog_ko in Korean
   Art/          The room model, textures, materials, shaders; Textures/Papers holds the desk newspaper prints
   Prefabs/
-  Scenes/Home.unity, Room.unity, End.unity
+  Scenes/Home.unity, Room.unity, End.unity, Story.unity
 ```
 
 Assemblies: `DontCallMe` (runtime), `DontCallMe.Editor`.
 
 ### 8.2 Game flow
 
-Three scenes; `SceneFlow` loads them and hands the day's result from Room to End.
+Four scenes; `SceneFlow` loads them and hands the day's result from Room to End.
 
 ```
 Home (TitleScreen) → Room (DayDirector + CallDirector) → End (EndScreen) → Room again or Home
+Home → Room (TrainingDirector) → Home        Home → Story (StoryDirector) → Home
 ```
 
 `DayDirector` runs a day. `Prepare` (called by `UIManager` as it wakes up, so the phone and room show the day's content from the first frame) takes the day from `GameRun.PendingDay` (or its own field, Day 1, when the Room scene is opened directly; a run starts at `GameRun.FirstDay`, 0), picks the case and the truth and composes the evidence (7.1, 7.2). Then: the DAY card with the case's intro and the echoes' lines, the seated start (a tutorial day: the guide; other days: the echoes buzz in), the forced call, the CASE OPENED card when `CallDirector` reports the hold, the investigation against the deadline (beats, music tension, screen-edge pressure, ticking), and the fade to the End scene with a `DayResult` (outcome, ending, money, time taken, clues found), recorded in `GameRun`. `CallDirector` plays the call: voiced lines, decisions, the hold and its questions, the verdict and the endings.
@@ -726,6 +731,28 @@ The training prototype the team compares in January with a story prototype (desi
 
 **Later.** Loading calls from a sheet a trainer fills in, team summaries for trainers, ElevenLabs voices for every caller, tuning the timers and the points with players.
 
-## 17. The Story prototype (outside the game)
+## 17. The Story: "Payday"
 
-Prototype B of the January test lives in `Prototypes/Story`, a browser page with its own engine (no Unity), described in its README: chapter 1 "Payday" of a story game for Steam, about 15 minutes in English and Korean, with the game's call-and-check gameplay on a phone (Chats, Contacts, Nuri Bank, CheckFirst), two calls (the second against a clock and decided by a favor earlier in the day), a recovery stage, a chaos meter that measures how alone the hero is, and a rewind at the end. It reuses the game's caller portraits and its phone-line voice filter. If the team picks the story direction, it is rebuilt in Unity in 3D, like the main game (decided 2026-12-16: the 2D page is only for the test), where Stage Mode is the existing Choose a day screen. Its voices are ElevenLabs since 2026-12-16 (README, Voices).
+Two versions of the same chapter: the browser prototype (17.1) and, since 2026-12-23, the chapter in the game, in 3D (17.2).
+
+### 17.1 The browser prototype (outside the game)
+
+Prototype B of the January test lives in `Prototypes/Story`, a browser page with its own engine (no Unity), described in its README: chapter 1 "Payday" of a story game for Steam, about 15 minutes in English and Korean, with the game's call-and-check gameplay on a phone (Chats, Contacts, Nuri Bank, CheckFirst), two calls (the second against a clock and decided by a favor earlier in the day), a recovery stage, a chaos meter that measures how alone the hero is, and a rewind at the end. It reuses the game's caller portraits and its phone-line voice filter. Its voices are ElevenLabs since 2026-12-16 (README, Voices). It stays as it is, as the backup for the January test.
+
+### 17.2 The chapter in the game
+
+The title's **Story: Payday** row (`SceneFlow.StartStory`) opens the scene `Story.unity`. The chapter has the prototype's words, choices, calls, numbers and results, word for word; what changed is where it happens: four sets in 3D, in the game's toon and ink look, seen through Doyun's eyes.
+
+**The stage.** One scene holds the sets on the same spot and shows one at a time: the family's kitchen (06:40, and 23:40 at night seen from the bedroom's sliding door), the juice plant (09:10, and 16:50 with a low sun), its break room (12:30) and the bus (19:00, the city passing outside). `StoryStage` switches them with that hour's light, sky and objects, and runs what moves (the bottles on the line, the city, the TV, Dad's watch, the bus's sway). `StoryCamera` cuts, turns, moves and shakes; the player can drag to look around within a limit, and the view turns back to whoever speaks. The people are life-size pixel-art figures (`StoryActor`: still, talking, blinking), drawn by the same generator as the portraits. Things to pick up are outlined until they are clicked (`StoryProp`).
+
+**A beat.** `StoryDirector` plays the chapter as one script (`Chapter`): a black card with the hour and the place, lines in a paper box at the lower edge (Space or a click goes on; thoughts in handwriting), choices (keys 1 to 4 or a click), chat messages and bank notes on the real phone, and calls. Along the top: the day's path, the money Doyun can use and the chaos meter.
+
+**The calls** are ordinary `ConversationData`, built at run time by `StoryContent` and played by `CallDirector`: the call rings on the phone (slide, Space or Enter), the caller's lines play with their voices, then the caller waits while the player looks things up in Chats, Contacts, Nuri Bank and CheckFirst, which is an app here (`CheckApp`). There is no verdict panel: the replies are buttons under the transcript (`ConversationData.holdPrompt`, `ConvQuestion.tone`), and the phone's red button hangs up at any time. The 16:50 call has a deadline: the clock runs from 16:50 to 17:00 in 150 s while the caller waits.
+
+**Recovery** (19:00): a clock, the money at risk, and Call buttons in Contacts (`PhoneController.AllowCalls`; keys 1 to 6). What a call does counts when its last line has been said. Money already sent drains ₩300,000 every 20 s until the bank, 112 or 1332 stops it (150 s); Mom's savings are lost if nobody stops her within 120 s.
+
+**The end.** Night, the fall in the kitchen (Mom on the floor; with Arin kneeling behind her when Doyun told her the truth or the chaos is under 50, both in one picture, `StoryStage.BedsideView`), the watch, the rewind to 06:40, and the end card with what happened, the two questions for testers and a note field. Save results writes `story-<start time>.json`, one per run (a download in a browser), the same shape as the browser page's results with `"build": "unity"`, so `Tools/Playtest/january.py` reads both. The loan call's truth is random the first time and alternates with every finished chapter (PlayerPrefs `DCM.StoryLoan`; a language change restarts the chapter with the same truth; `?loan=real` or `?loan=scam` in a browser build's address, or `StoryDirector.ForceLoanReal`, decides it).
+
+**Sound.** Each place has its own quiet bed (the kitchen's room tone, the plant's line, the same line through the break room's wall, the bus), which goes silent when the watch stops. The 88 voice clips are the prototype's, copied into `Audio/StoryVoices` with their own bank (`StoryVoiceBank`), loaded only by this scene.
+
+**Not in it:** walking, the notebook, clues and the day save. Finishing the chapter changes nothing in the week.
