@@ -104,6 +104,6 @@ for a in DontCallMe DontCallMe.Editor; do $U/Resources/Scripting/NetCoreRuntime/
 - Committed and pushed to `main` on 2026-12-24, after `b77f5cf`: the Story mode (Payday in 3D) with its art, voices, sounds and docs, one results file per Training session and Story run, and small fixes to buttons and the slide hint. A teammate also pushes to `main`: check `git log origin/main` first.
 - The Story was played to the end in WebGL builds in headless Chrome over every branch (`docs/history.md`).
 - Kept out of git on purpose: `.DS_Store` files, `.vscode/settings.json` (local), `voice-samples/` (November casting samples).
-- `Builds/` holds the 24 Dec builds with the Story; itch.io still plays the 21 Dec one, without it.
+- `Builds/` holds the 24 Dec builds with the Story; itch.io plays the web one (what goes on that public page is the user's call).
 - **Nobody has listened by ear** to the new voices, music and sound effects inside the game yet; the Windows build has not been tried on a PC.
-- Next: the January 6–9 tests with the target audience (decide which Story to show: the game's or the browser page), then tuning.
+- Next: the January 6–9 tests with the target audience (decide which Story to show: the 3D chapter in the game or the old 2D page), then tuning.
