@@ -128,8 +128,16 @@ namespace DontCallMe.Data
         public string text;
         [Tooltip("Where to find it, e.g. \"Computer · check the account\".")]
         public string where;
-        [Tooltip("Tutorial days: what the guide tells the player to do to find it, and why that place is worth checking.")]
+        [Tooltip("Tutorial days, the guide's note: the question this place answers, e.g. \"Claim 2: is the bill unpaid?\".")]
+        public string topic;
+        [Tooltip("Tutorial days: how to open the place, e.g. \"Open the desk drawer.\". Empty for the phone's apps.")]
+        public string go;
+        [Tooltip("Tutorial days: why the place is worth a look, e.g. \"Your own papers are in it.\".")]
+        public string why;
+        [Tooltip("Tutorial days: what to do once the place is open, e.g. \"Find the gas bill.\".")]
         [TextArea(2, 4)] public string guide;
+        [Tooltip("Tutorial days: what to do once the thing to circle is in sight, e.g. \"Circle the result.\". Empty: guide says it already.")]
+        public string circle;
         public List<ClueWhen> when = new List<ClueWhen>();
     }
 

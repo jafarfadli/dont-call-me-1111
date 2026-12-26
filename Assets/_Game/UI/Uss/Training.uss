@@ -121,18 +121,19 @@
 
 /* ---------------------------------------------------------------- flags on the caller's lines */
 
+/* Four pixels round the drawn bubble, which is smaller than its box: the tail is on the left, the shadow at the foot. */
 .flag-ring {
     position: absolute;
-    left: -8px;
-    top: -6px;
-    right: -6px;
-    bottom: -6px;
-    border-width: 3px;
+    left: 17px;
+    top: -5px;
+    right: 2px;
+    bottom: 0;
+    border-width: 4px;
     border-color: var(--red);
-    border-radius: 20px;
+    border-radius: 18px;
 }
 
-.flag-ring--wrong { border-color: #8A7F85; }
+.flag-ring--wrong { border-color: var(--ink); }
 
 .flag-tag {
     align-self: flex-end;
@@ -146,7 +147,7 @@
 }
 
 .flag-tag--good { background-color: var(--red); }
-.flag-tag--bad { background-color: #8A7F85; }
+.flag-tag--bad { background-color: var(--ink); }
 
 /* ---------------------------------------------------------------- the cards */
 

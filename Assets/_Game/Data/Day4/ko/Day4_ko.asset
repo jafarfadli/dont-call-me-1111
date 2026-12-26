@@ -44,7 +44,11 @@ MonoBehaviour:
         \uC5BC\uAD74 \uAC00\uC7A5\uC790\uB9AC\uAC00 \uC77C\uB801\uC600\uB2E4. \uC18C\uD504\uD2B8\uC6E8\uC5B4\uB85C
         \uC50C\uC6B4 \uC5BC\uAD74\uC774\uC5C8\uB2E4."
       where: "\uC601\uC0C1\uD1B5\uD654 \u2192 \uC5BC\uAD74\uC5D0 \uB3D9\uADF8\uB77C\uBBF8"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: video_face
@@ -54,7 +58,11 @@ MonoBehaviour:
         \uBCF4\uC600\uB2E4."
       where: "\uC601\uC0C1\uD1B5\uD654 \u2192 \uC190\uC744 \uD754\uB4E4\uC5B4 \uB2EC\uB77C\uACE0
         \uD55C \uB4A4 \uB3D9\uADF8\uB77C\uBBF8"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: video_wave
@@ -62,7 +70,11 @@ MonoBehaviour:
       text: "\uC720\uB098\uB294 15:58\uC5D0 \uC790\uAE30 \uD3F0\uC73C\uB85C \uB77C\uBA58
         \uC904 \uC0AC\uC9C4\uC744 \uBCF4\uB0C8\uB2E4."
       where: "\uCC44\uD305 \u2192 \uC720\uB098"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_yuna
@@ -70,7 +82,11 @@ MonoBehaviour:
       text: "\uC720\uB098\uB9CC \uB2F5\uD560 \uC218 \uC788\uB294 \uC9C8\uBB38\uC744
         \uD53C\uD588\uB2E4. \uC5B4\uC81C \uC218\uC5C5 \uB05D\uB098\uACE0 \uBB58 \uBA39\uC5C8\uB294\uC9C0."
       where: "\uD1B5\uD654 \u2192 \uC5B4\uC81C \uBB50 \uBA39\uC5C8\uB294\uC9C0 \uBB3C\uC5B4\uBCF4\uAE30"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: call_quiz
@@ -234,7 +250,11 @@ MonoBehaviour:
       text: "\uC785 \uBAA8\uC591\uC774 \uB9D0\uACFC \uB9DE\uC558\uACE0 \uD654\uBA74\uB3C4
         \uD754\uB4E4\uB9BC \uC5C6\uC5C8\uB2E4."
       where: "\uC601\uC0C1\uD1B5\uD654 \u2192 \uC5BC\uAD74\uC5D0 \uB3D9\uADF8\uB77C\uBBF8"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: video_face
@@ -243,7 +263,11 @@ MonoBehaviour:
         \uC5BC\uAD74\uC744 \uAC00\uB838\uB2E4."
       where: "\uC601\uC0C1\uD1B5\uD654 \u2192 \uC190\uC744 \uD754\uB4E4\uC5B4 \uB2EC\uB77C\uACE0
         \uD55C \uB4A4 \uB3D9\uADF8\uB77C\uBBF8"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: video_wave
@@ -252,7 +276,11 @@ MonoBehaviour:
         \uAC00\uBC29\uC744 \uB0A0\uCE58\uAE30\uB2F9\uD588\uACE0 \uC18C\uBBFC\uC774
         \uD3F0\uC73C\uB85C \uC804\uD654\uD558\uACA0\uB2E4\uACE0."
       where: "\uCC44\uD305 \u2192 \uC720\uB098"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_yuna
@@ -261,7 +289,11 @@ MonoBehaviour:
         \uC54C\uACE0 \uC788\uC5C8\uB2E4. \uB5A1\uBCF6\uC774, \uADF8\uB9AC\uACE0 \uB370\uC778
         \uD600\uAE4C\uC9C0."
       where: "\uD1B5\uD654 \u2192 \uC5B4\uC81C \uBB50 \uBA39\uC5C8\uB294\uC9C0 \uBB3C\uC5B4\uBCF4\uAE30"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: call_quiz
@@ -1720,4 +1752,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: "10\uC6D4 10\uC77C \uD1A0\uC694\uC77C"
-  builtWith: 20
+  builtWith: 21

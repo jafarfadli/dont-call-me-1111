@@ -84,9 +84,9 @@ Title screen (Home scene) → Start
 
 ### 2.1 Day 0: the guided day
 
-Day 0 (`DayData.tutorial`) runs with `TutorialGuide`: a yellow note on the left of the screen, "HOW TO PLAY · n/17", one instruction at a time. Its case, "the unpaid gas bill", is written so that each tool gives one piece of the answer (6.2), and the guide takes the tools in the order the day's clues are listed.
+Day 0 (`DayData.tutorial`) runs with `TutorialGuide`: a yellow note on the left of the screen, "HOW TO PLAY · n/17", one thing to do at a time in large bold letters, with the question it answers above it and a word on why under it. Its case, "the unpaid gas bill", is written so that each tool gives one piece of the answer (6.2), and the guide takes the tools in the order the day's clues are listed.
 
-| Step | The note says |
+| Step | What the note leads to |
 | --- | --- |
 | 1 | Hold the mouse button and drag to look around |
 | 2 | Every morning's paper warns about the trick going round. Things you can use glow: click the newspaper |
@@ -106,9 +106,10 @@ Day 0 (`DayData.tutorial`) runs with `TutorialGuide`: a yellow note on the left 
 | 16 | Judge each claim in the notebook: TRUE or FALSE. One false claim is enough to hang up |
 | 17 | You have checked everything: give your verdict under the conversation |
 
-- Steps 9 to 15 are data, not code: each clue of the day carries a `guide` line, and the guide shows the first clue not found yet. The seven clues after the newspaper may be found in any order; the note then moves to the next one still open, so nobody is stuck.
-- Above the instruction, a green line with a tick repeats what the last place showed ("Her number is a prepaid phone opened three days ago, with four scam reports. It is not the gas company's."). That is the lesson of the day: what each tool is for.
-- The note says how to get there from where the player is: "Close this first (Esc).", "Lower the phone first (Tab).", "Press Tab to raise your phone." While the step's object is out of the view, a yellow tab with an arrow at the edge it lies beyond names it (`WayView`); a click on it turns the view there, so nobody has to know about dragging. When a step needs the phone and the phone is down, it comes up on the call, not in the app it was left in.
+- Steps 9 to 15 are data, not code: each clue of the day carries the question its place answers (`topic`: "Claim 2: is the bill unpaid?"), how to open the place (`go`), why it is worth a look (`why`), what to do there (`guide`: "Find the gas bill.") and what to do once the thing is in sight (`circle`: "Circle the line that says when it was paid."). The guide shows the first clue not found yet. The seven clues after the newspaper may be found in any order; the note then moves to the next one still open, so nobody is stuck.
+- **One action at a time.** Of all that a step needs, the note says only what comes next from where the player is (`TutorialGuide.Next`): "Close this first (Esc).", "Lower the phone first (Tab).", "Follow the arrow: click it, or drag to turn.", "Click the glowing laptop.", "Click her number under Check a phone number.", "Click the result to circle it." On the phone: "Press Tab to raise your phone.", "On the phone, press Apps, then open Contacts.", "Open Mapo City Gas.", "Click the card to circle the number." (It used to say all of a step at once, in up to eight lines.)
+- For twelve seconds after something is found, a green line with a tick says what it showed ("Her number is a prepaid phone opened three days ago, with four scam reports. It is not the gas company's."). That is the lesson of the day: what each tool is for. Then it folds away and leaves its room to the notebook, where the find is written down.
+- While the step's object is out of the view, a yellow tab with an arrow at the edge it lies beyond names it (`WayView`); a click on it turns the view there, so nobody has to know about dragging. When a step needs the phone and the phone is down, it comes up on the call, not in the app it was left in.
 - Once every place has been checked the note asks for the stamps: the notebook lights up the claim it asks about and scrolls to it, and a stamp leads on to the next claim.
 - The object a step is about blinks (the newspaper, the laptop, the drawer, the calendar). Room panels open further right while the note is on screen, so it never covers them.
 - The call waits until the newspaper has been opened and closed (at most 75 seconds), and the game clock stays stopped until then, so reading costs no time.
@@ -325,7 +326,7 @@ Day 0 is small on purpose (18,420 won, a far deadline) and every tool answers it
 
 Clues per variant (`DayVariant.clues`; each lists the events that count as finding it, see 7.5):
 
-- **Day 0**: `paper`, `caller_number`, `account_owner` (the account lookup, or the name on the send step), `bill`, `calendar`, `bank`, `chat`, `contacts`, each with its `guide` line.
+- **Day 0**: `paper`, `caller_number`, `account_owner` (the account lookup, or the name on the send step), `bill`, `calendar`, `bank`, `chat`, `contacts`, each with what the guide says about it (`topic`, `go`, `why`, `guide`, `circle`).
 - **Day 1, the protected account**: `account_owner` (the account lookup, or the name on the send step), `caller_number` (the number lookup, Contacts, or the bank's own number on CheckFirst), `script` (the paper's local item describing the call).
 - **Day 1, the subscription fee**: `notice` (the newspaper).
 - **Day 1, the extra zero**: `deposit` (the bank app: the deposit, or in the scam the "nothing received yet today" row or the balance).
@@ -427,7 +428,7 @@ The wording follows the public warnings of Korea's Financial Supervisory Service
 - what was circled (`FiledMark`: the mark, the item's text as quoted, where it was), filed under the mark's claim and any it also settles (`MarkDef.also`). A mark none of whose claims has been heard yet waits under "Other notes";
 - a stamp per claim (TRUE or FALSE), allowed only when something is filed under the claim. Letting go of the last circled item takes the stamp off too.
 
-A stamped claim folds to its first words, its stamp and the number of notes under it; a click opens it again. That way the claims still open stay in sight. When the notebook is longer than its page all the same, a strip at that edge names the claim that is scrolled out.
+A stamped claim folds to its first words, its stamp and the number of notes under it; a click opens it again. That way the claims still open stay in sight. When the notebook is longer than its page all the same, a strip at that edge names what is scrolled out: the claim whose stamps are above or below, or the case at the top; a click leads there. Once the words of a claim have gone up while its notes and stamps are still on the page, the strip carries those words, so nobody stamps a claim without seeing it. A strip is as high as it takes to cut no line of text in half.
 
 `Markable.Attach` (UI/Core) makes an item circleable when today's case has a `MarkDef` for it: the newspaper's headline, paragraphs, warning box, local items and ads; a drawer document's fields, body lines and scanned picture; calendar notes; a CheckFirst result card; a chat message; a bank history line, the "nothing received yet today" row or an account card; a contact's card; a caller's answer in the transcript (on a Write day through a small Circle button, since a click on the line pins it). A mark names its claim, its place (`MarkPlace`) and a key (see `MarkDef.key`). Under the pointer an item lights up with a faint ring; a click draws the full ring (`ink_ring_*` sprites from `ui_art.py ink_rings`, picked by the item's shape) and plays a pen scribble; a second click lets go. On the guided day every circleable item shows the faint ring all the time. Decoys are marks too: every circleable item is filed under some claim, so filing gives nothing away.
 
@@ -471,7 +472,7 @@ After the last day (Day 4), **Your week** lists each day's case and truth (Day 0
 Two collections give a reason to play another week. Both live in PlayerPrefs `DCM.Played` (with the cases' play counts) and survive New week.
 
 - **Truths seen.** Every case has a twin (its scam and its legit truth share the caller and the words; the protected account and Day 0 have one truth). `GameRun.MarkPlayed(day, case, scam)` records which truth was played to the end. Case Files' **Cases** page (`CaseBook`, UI/Menus/CollectionViews.cs) lists every case day by day: a case not met yet shows no name and a grey portrait, each truth is a SCAM or REAL stamp when seen and a face-down "?" when not, with "1 of 2 truths seen". The next morning says the same under the red pen ("Every case has a twin. You have seen 1 of 2 truths of this one."). Older saves count this week's finished days too.
-- **Trick cards.** `DayCatalog.tricks` lists 15 `TrickDef`s (`ContentBuilder.Tricks.cs`: a name, how it works, the tell), and every false claim names one (`ClaimDef.trick`, set with `.Via(...)`; several cases share a trick, the new account appears in four). Stamping a false claim FALSE wins its card (`GameRun.CatchTrick`, with the day and case where it was first caught). The next morning shows NEW TRICK CARD(S) under the red pen with a chime; Case Files' **Trick cards** page shows all 15, the ones not won as face-down silhouettes. `ContentCheck` makes sure every false claim names a trick that exists and every trick can be won.
+- **Trick cards.** `DayCatalog.tricks` lists 15 `TrickDef`s (`ContentBuilder.Tricks.cs`: a name, how it works, the tell), and every false claim names one (`ClaimDef.trick`, set with `.Via(...)`; several cases share a trick, the new account appears in four). Stamping a false claim FALSE wins its card (`GameRun.CatchTrick`, with the day and case where it was first caught). The next morning shows NEW TRICK CARD(S) under the red pen with a chime; Case Files' **Trick cards** page says how a card is won and shows all 15, the won ones first and the others face down. `ContentCheck` makes sure every false claim names a trick that exists and every trick can be won.
 
 ### 7.8 The playtest log
 
@@ -565,7 +566,7 @@ DayCatalog (SO)        days[]   in Resources, loaded by name (DayCatalog_ko in K
 DayData (SO)           day, tutorial, dateLabel, shortLabel, place, startTime, intro, ringDelay, nextDateLabel, builtWith
                        variants[]   DayVariant { id (scam | legit | paper_scam | …), scenario (the case), intro,
                                     conversation, phone, room, directory,
-                                    clues[] { id, text, where, guide (tutorial day), when[] { ClueEvent, target } },
+                                    clues[] { id, text, where, topic, go, why, guide, circle (tutorial day), when[] { ClueEvent, target } },
                                     papers[] { outcome, headline, subhead, body, verdictNote, print },
                                     ruleTitle, rule, ruleSource }
                        echoes[]     DayEcho { afterDay, scenario (that day's case; empty for any),
@@ -617,8 +618,8 @@ All panels are UI Toolkit: one `UIDocument` with a panel settings asset scaled f
 | Panel | Notes |
 | --- | --- |
 | Newspaper | Paper sheet, *Seoul Daily* masthead, front page with a halftone photo, warning box, local news, ads |
-| Drawer | Documents as paper on a wooden tray: a tab per document, previous and next; numbers and accounts as chips; a PAID stamp as an image (납부완료 in Korean) |
-| Calendar | The pharmacy calendar's picture beside a paper list: today's date, then each handwritten note with its day (past days greyed, today highlighted). One truth of the dentist case swaps the picture for one with the 8th crossed out and the 22nd circled |
+| Drawer | The open drawer seen from above (rim, dark boards, a pencil, an eraser, two clips) with the documents in it as paper: a tab per document, previous and next; numbers and accounts as chips; a PAID stamp as an image (납부완료 in Korean) |
+| Calendar | The pharmacy calendar's picture beside a paper list: today's date, then each handwritten note with its day (past days greyed, today highlighted). The month's print lies over the yellow marker, so the marked number stays as black as the others. One truth of the dentist case swaps the picture for one with the 8th crossed out and the 22nd circled |
 | Computer | A laptop screen with a browser window (tab, address bar `https://checkfirst.kr`): two tabs, a field with Paste and Check, chips "from the call and your notes", and a result card (owner or holder, registration note, OFFICIAL NUMBER badge, report count in red or green, the reports, the "no reports doesn't mean safe" tip). A number pasted into the wrong tab switches tabs by itself |
 | Phone | Inked frame (copper rim, dark bezel, notch) + status bar (clock, signal, battery) + home screen + three apps, held by a hand (palm behind the phone, fingers and thumb in front). Screens share list and detail templates; a long title ends in an ellipsis |
 | Incoming call | The caller's round portrait with a pulsing ring on the phone's dark gradient, "INCOMING CALL", name or "Unknown", number, a shaking phone and slide to answer (no decline) |
@@ -627,7 +628,7 @@ All panels are UI Toolkit: one `UIDocument` with a panel settings asset scaled f
 | Call HUD | Top centre while the phone is down: caller, latest line, "Holding the line · Tab to ask or decide"; without the line, and smaller, from eight seconds after it |
 | Decision timer | Ring with seconds; amber at 50%, red and pulsing at 25%; pressure overlay at the screen edges |
 | HUD | Top left: day, date and clock with a pause button (in a browser's full screen Esc only leaves the full screen; Training has no button), and the deadline under it. Bottom right: the phone button with a notification badge (hidden while the phone is up). Bottom left: the control hints. The interact prompt at the cursor |
-| Tutorial card | Day 0: a yellow note on the left, HOW TO PLAY, the step number, a green line with what the last place showed, and one instruction. It sits over the case file's shade and beside the room panels. The arrow to an object out of the view (`WayView`) is a tab in the same yellow |
+| Tutorial card | Day 0: a yellow note on the left: HOW TO PLAY, the step number, the step's question in small letters, one action in large bold ones and a word on why; for twelve seconds a green line with what the last place showed. It sits over the case file's shade and beside the room panels. The arrow to an object out of the view (`WayView`) is a tab in the same yellow |
 | DAY card | Black card: DAY 0 (with a yellow TUTORIAL tag) or DAY 1…, the date, time and place, the difficulty in stars, a line of intro (the day's, or the case's own), the echoes' lines and a NEW TODAY box (7.5); click or wait |
 | CASE OPENED | Paper case file with a tab (CASE #01), the caller's portrait, "Says they are", "Wants you to", "Deadline", "Your job" and Start investigating |
 | Deadline | Under the clock: deadline time, minutes left and a bar; amber at half, red and pulsing in the last quarter |

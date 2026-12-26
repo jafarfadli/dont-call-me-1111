@@ -133,16 +133,18 @@ namespace DontCallMe.UI
     /// </summary>
     public static class TrickCards
     {
-        /// <summary>The Trick cards page of Case Files: every card, won or face down.</summary>
+        /// <summary>The Trick cards page of Case Files: how a card is won, the won ones, and the others face down.</summary>
         public static VisualElement Page(DayCatalog catalog)
         {
             var page = UIKit.Div("tricks");
+            page.Add(UIKit.Text(Loc.T("Stamp a false claim FALSE in your notebook to win the card of its trick."), "tricks__note"));
             var grid = UIKit.Div("tricks__grid");
             if (catalog != null)
-                for (int i = 0; i < catalog.tricks.Count; i++)
-                    grid.Add(Card(catalog, i));
+                foreach (bool won in new[] { true, false })
+                    for (int i = 0; i < catalog.tricks.Count; i++)
+                        if (GameRun.Trick(catalog.tricks[i].id) != null == won)
+                            grid.Add(Card(catalog, i));
             page.Add(grid);
-            page.Add(UIKit.Text(Loc.T("Stamp a false claim FALSE in your notebook to win the card of its trick."), "casebook__note"));
             return page;
         }
 
@@ -186,7 +188,7 @@ namespace DontCallMe.UI
                 return null;
             var box = UIKit.Div("trick-won");
             box.Add(UIKit.Text(Loc.T(ids.Count == 1 ? "NEW TRICK CARD" : "NEW TRICK CARDS"), "trick-won__tag"));
-            // Straight into the row, which wraps: names in a box of their own once wrapped inside it, and the row stayed one line high.
+            var names = UIKit.Div("trick-won__names");
             foreach (string id in ids)
             {
                 var t = catalog.Trick(id);
@@ -194,9 +196,10 @@ namespace DontCallMe.UI
                     continue;
                 var chip = UIKit.Text(t.name, "trick-won__name");
                 chip.tooltip = t.tell;
-                box.Add(chip);
+                names.Add(chip);
             }
-            box.Add(UIKit.Text(Loc.T("in Case Files"), "trick-won__where"));
+            names.Add(UIKit.Text(Loc.T("in Case Files"), "trick-won__where"));
+            box.Add(names);
             return box;
         }
     }

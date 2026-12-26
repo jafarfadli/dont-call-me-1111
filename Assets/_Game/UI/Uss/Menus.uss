@@ -997,14 +997,19 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
 }
 
+.tricks__note {
+    margin: 2px 6px 10px 2px;
+    font-size: 22px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
+}
+
 .tricks__grid {
     flex-direction: row;
     flex-wrap: wrap;
-    margin-top: 6px;
 }
 
 .trick-card {
-    width: 350px;
+    width: 360px;
     min-height: 232px;
     margin: 0 14px 14px 0;
     padding: 12px 16px 14px 16px;
@@ -1015,7 +1020,7 @@
 }
 
 .trick-card__no {
-    font-size: 14px;
+    font-size: 15px;
     letter-spacing: 2px;
     color: var(--muted);
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
@@ -1027,28 +1032,30 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
 }
 
-.trick-card__how { font-size: 16px; color: var(--ink-soft); }
+.trick-card__how { font-size: 17px; color: var(--ink-soft); }
 
 .trick-card__label {
     margin-top: 10px;
-    font-size: 13px;
+    font-size: 15px;
     letter-spacing: 2px;
     color: #C9483A;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
 .trick-card__tell {
-    font-size: 17px;
+    font-size: 18px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
 .trick-card__caught {
     margin-top: 10px;
-    font-size: 13px;
+    font-size: 15px;
     color: var(--muted);
 }
 
+/* Lower than a won card, unless it stands beside one. */
 .trick-card--down {
+    min-height: 150px;
     background-color: #3B3F52;
     border-color: #2B2430;
     align-items: center;
@@ -1058,9 +1065,9 @@
 .trick-card--down .trick-card__no { color: #C9C2B3; align-self: flex-start; }
 
 .trick-card__mark {
-    font-size: 84px;
+    font-size: 64px;
     color: #F2E4C4;
-    margin-top: 6px;
+    margin-top: 2px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
 }
 
@@ -1086,19 +1093,26 @@
 
 .trick-won {
     flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     margin: 6px 0 2px 0;
-    padding: 6px 10px;
+    padding: 5px 10px;
     background-color: #3B3F52;
     border-radius: 8px;
+}
+
+/* A width of its own: names that wrap in a box without one leave the row one line high. */
+.trick-won__names {
+    width: 432px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
 }
 
 .trick-won__tag {
     font-size: 14px;
     letter-spacing: 2px;
     padding: 2px 8px 1px 8px;
-    margin-right: 10px;
+    margin: 5px 10px 0 0;
     color: #17121A;
     background-color: #F5C23E;
     border-radius: 4px;
@@ -1106,9 +1120,12 @@
 }
 
 .trick-won__name {
-    font-size: 19px;
+    font-size: 18px;
     color: #F8EFDA;
-    margin-right: 14px;
+    margin: 2px 8px 2px 0;
+    padding: 2px 10px 1px 10px;
+    background-color: rgba(248, 239, 218, 0.14);
+    border-radius: 6px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
 }
 
@@ -1348,14 +1365,16 @@
     padding-top: 30px;
 }
 
+/* On a strip of its own: the wall behind it is full of papers. */
 .end-caption {
-    font-size: 30px;
+    font-size: 28px;
     color: #F8EFDA;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
     letter-spacing: 3px;
-    -unity-text-outline-width: 1px;
-    -unity-text-outline-color: rgba(20, 14, 18, 0.9);
-    margin-bottom: 18px;
+    padding: 7px 30px 5px 30px;
+    background-color: rgba(38, 33, 48, 0.92);
+    border-radius: 24px;
+    margin-bottom: 14px;
     opacity: 0;
     transition-property: opacity;
     transition-duration: 0.8s;
@@ -1605,14 +1624,17 @@
     margin: 4px 0 0 24px;
 }
 
+/* Dark ink for what is so; the red pen only where the player's stamp was wrong. */
 .end-claim__note {
     flex-grow: 1;
     flex-shrink: 1;
     flex-basis: 0;
     font-size: 16px;
-    color: var(--red);
+    color: var(--ink-soft);
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
 }
+
+.end-claim--wrong .end-claim__note { color: #B23A2D; }
 
 .end-rule {
     margin-top: 18px;
@@ -1786,6 +1808,29 @@
 
 .week-stats { margin-top: 6px; }
 
+/* A week of a few days has the height for larger rows. */
+.week--few .week-row { padding: 18px 8px; }
+.week--few .week-row__portrait { width: 104px; height: 104px; margin-right: 20px; }
+.week--few .week-row__name { width: 326px; }
+.week--few .week-row__day { font-size: 19px; margin-bottom: 4px; }
+.week--few .week-row__title { font-size: 36px; }
+.week--few .week-row__truth { font-size: 25px; }
+.week--few .week-head > .week-row__truth { font-size: 16px; }
+.week--few .week-row__did { font-size: 24px; }
+.week--few .week-row__clues { font-size: 27px; }
+.week--few .week-row__icon { width: 46px; height: 46px; }
+.week--few .week-head > Label { font-size: 17px; }
+.week--few .week-stats { padding: 18px 24px 22px 24px; margin-top: 12px; }
+.week--few .end-stat__label { font-size: 18px; }
+.week--few .end-stat__value { font-size: 35px; }
+.week--few .week-collection { font-size: 18px; margin-top: 8px; }
+.week--few .end-card__buttons { margin-top: 18px; }
+.week--few .week-rating { padding: 26px 26px 34px 26px; }
+.week--few .week-rating__note { font-size: 26px; }
+.week--few .week-rules__rule { font-size: 21px; }
+.week--few .week-rules__line { margin-top: 10px; }
+.week--few .week-rules__dot { margin-top: 11px; }
+
 .week-side { width: 640px; margin-left: 36px; }
 
 .week-rating {
@@ -1807,6 +1852,9 @@
     font-size: 22px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
+
+/* Turned like the rating over it, so their edges are in line. */
+.week-rules { rotate: 1deg; margin-top: 22px; }
 
 .week-rules__line { flex-direction: row; margin-top: 7px; }
 

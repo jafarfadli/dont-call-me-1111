@@ -38,7 +38,11 @@ MonoBehaviour:
         and CheckFirst shows the caller''s as a prepaid phone opened six days ago.'
       where: "Desk drawer \u2192 Lease contract, or Computer \u2192 Check a phone
         number"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: lease_son
@@ -47,7 +51,11 @@ MonoBehaviour:
     - id: account_owner
       text: 'The "new rent account" is in a stranger''s name: SEO JIYEON.'
       where: "Computer \u2192 Check a bank account"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: check_account
@@ -57,7 +65,11 @@ MonoBehaviour:
       text: 'Mr. Choi was writing in the residents'' chat this afternoon: at home,
         fixing a light, asking for the rent on the usual account.'
       where: "Chats \u2192 Mangwon Heights residents"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_fixing
@@ -208,7 +220,11 @@ MonoBehaviour:
         registered to Choi Hyunwoo.
       where: "Desk drawer \u2192 Lease contract, or Computer \u2192 Check a phone
         number"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: lease_son
@@ -217,7 +233,11 @@ MonoBehaviour:
     - id: account_owner
       text: The new account is in Choi Hyunwoo's name, the son your lease names.
       where: "Computer \u2192 Check a bank account"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: check_account
@@ -227,7 +247,11 @@ MonoBehaviour:
       text: Mr. Choi wrote in the residents' chat this morning that he is in hospital
         and that Hyunwoo collects this month's rent on this account.
       where: "Chats \u2192 Mangwon Heights residents, or the calendar by the door"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_hospital
@@ -376,7 +400,11 @@ MonoBehaviour:
       text: 'Mom wrote in the family chat at 15:52: Minjun had just texted her from
         his own phone, in the library. His phone is not broken.'
       where: "Chats \u2192 Our family"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_mom
@@ -384,7 +412,11 @@ MonoBehaviour:
       text: 'He dodged a question only Minjun could answer: what you told him about
         Saturday.'
       where: "The call \u2192 ask what you told him about Saturday"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: call_quiz
@@ -507,14 +539,22 @@ MonoBehaviour:
       text: 'Mom wrote in the family chat at 15:31: Minjun had just called her from
         his roommate Dohyun''s phone, his screen dead.'
       where: "Chats \u2192 Our family"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_mom
     - id: quiz
       text: 'He knew what you told him about Saturday: only if he brings snacks.'
       where: "The call \u2192 ask what you told him about Saturday"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: call_quiz
@@ -1304,4 +1344,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Thursday 8 October
-  builtWith: 20
+  builtWith: 21

@@ -32,7 +32,7 @@ To check the look, use **Tools → Don't Call Me → Art → Capture Audit Views
 
 The UI (UI Toolkit) takes its art from this folder too. It reuses printed art from the room, so rebuild the textures first.
 
-1. **UI art** — writes `Assets/_Game/UI/Sprites` (9-slice frames, buttons, chips, the phone frame, the hand that holds it, the round call buttons, the slider's track, the phone's dark gradient background, the next morning's spotlight, app icons, glyphs, pixel portraits of every caller, chat avatars, documents, stamps, menu glyphs, the title logo, the title menu's sticker icons and the title's shade) and `slices.json` with the 9-slice borders. Pictures with writing on them also come as `*_ko` versions written in Korean (handwriting in Gaegu, from the game's fonts); the Korean days use the calendar, the receipt and the PAID stamp. `board_calendar_moved` (and `_ko`) is the calendar with the dentist crossed out on the 8th and circled on the 22nd, for the one truth of Day 3's dentist case in which Jiwoo moved the appointment (`tex_prints.calendar_image(dentist_moved_to=22)`)
+1. **UI art** — writes `Assets/_Game/UI/Sprites` (9-slice frames, buttons, chips, the phone frame, the hand that holds it, the round call buttons, the slider's track, the phone's dark gradient background, the next morning's spotlight, app icons, glyphs, pixel portraits of every caller, chat avatars, documents, the inside of the desk drawer, stamps, menu glyphs, the title logo, the title menu's sticker icons and the title's shade) and `slices.json` with the 9-slice borders. Pictures with writing on them also come as `*_ko` versions written in Korean (handwriting in Gaegu, from the game's fonts); the Korean days use the calendar, the receipt and the PAID stamp. `board_calendar_moved` (and `_ko`) is the calendar with the dentist crossed out on the 8th and circled on the 22nd, for the one truth of Day 3's dentist case in which Jiwoo moved the appointment (`tex_prints.calendar_image(dentist_moved_to=22)`)
    ```
    python3 Tools/ArtGen/ui_art.py
    ```
@@ -50,7 +50,7 @@ The UI (UI Toolkit) takes its art from this folder too. It reuses printed art fr
 | Frames, icons, portraits, cards and documents | `ui_art.py` |
 | Screen layouts | C# builders in `Assets/_Game/Scripts/UI` (`Panels/` for the room, `Phone/` for the apps and call screens, `Call/` for the transcript) |
 | Jiwoo's week (contacts, chats, bank, the lease and other papers, the calendar's notes, who owns which number and account) | `Assets/_Game/Scripts/Editor/UI/ContentBuilder.Household.cs` |
-| Each case's call, evidence, clues, papers and echoes | One file per case: `ContentBuilder.Day0.cs` (the tutorial, with each clue's guide line), `ContentBuilder.Day1.cs`, `Day1Paper.cs`, `Day1Sale.cs`, `ContentBuilder.Day2.cs`, `Day2Brother.cs`, `ContentBuilder.Day3.cs`, `Day3Dentist.cs` |
+| Each case's call, evidence, clues, papers and echoes | One file per case: `ContentBuilder.Day0.cs` (the tutorial, with what the guide says about each clue), `ContentBuilder.Day1.cs`, `Day1Paper.cs`, `Day1Sale.cs`, `ContentBuilder.Day2.cs`, `Day2Brother.cs`, `ContentBuilder.Day3.cs`, `Day3Dentist.cs` |
 | A caller's portrait | `PORTRAITS` in `ui_art.py` (`pt_*`: skin, hair, style, outfit, colours, backdrop), then the UI pipeline's sprite and skin passes |
 | The phone and the hand that holds it (palm behind it, fingers and thumb in front) | `ui_art.py` (`phone_frame`, `phone_hand`) |
 | Call buttons, the slider's track, app tiles | `ui_art.py` (`call_buttons`, `icons`) |

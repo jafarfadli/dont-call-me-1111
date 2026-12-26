@@ -360,13 +360,16 @@ def calendar(w=768, h=1152):
     return save(calendar_image(w, h), "T_Calendar")
 
 
+CALENDAR_PAPER = hexc("F7F2E6")
+
+
 def calendar_image(w=768, h=1152, lang="en", dentist_moved_to=None):
     """The pharmacy calendar with Jiwoo's notes on it, in English or (lang="ko": the room in Korean, the close-up) Korean.
 
     dentist_moved_to: the day Jiwoo moved the dentist to (Day 3's "dentist" case): the 8th is crossed
     out and that day is circled instead."""
     ko = lang == "ko"
-    cv = Canvas(w, h, ss=2, bg=hexc("F7F2E6"))
+    cv = Canvas(w, h, ss=2, bg=CALENDAR_PAPER)
     red, blue = hexc("C8392F"), hexc("2F5A9A")
     cv.rect(0, 0, w, 70, fill=hexc("2F5A4F"))
     cv.text((w / 2, 36), "행복약국  HAPPY PHARMACY", gothic(cv, 30, True), (250, 244, 228), anchor="mm")
@@ -384,7 +387,7 @@ def calendar_image(w=768, h=1152, lang="en", dentist_moved_to=None):
         col = red if i == 0 else (blue if i == 6 else INK)
         cv.text((gx0 + cw * i + cw / 2, gy0), dname, gothic(cv, 20, True), col, anchor="ma")
     rule(cv, gx0, w - 30, gy0 + 30, INK, 1.2)
-    fn, fp = cv.font("Arial Black.ttf", 40), gothic(cv, 11)
+    fn, fp, fh = cv.font("Arial Black.ttf", 40), gothic(cv, 11), gothic(cv, 15, True)
     first = datetime.date(2026, 10, 1)
     start_col = (first.weekday() + 1) % 7
 
@@ -398,7 +401,10 @@ def calendar_image(w=768, h=1152, lang="en", dentist_moved_to=None):
         col = red if (c == 0 or day in HOLIDAYS) else (blue if c == 6 else INK)
         cv.text((x, y), str(day), fn, col, anchor="ma")
         lm, ld = lunar(day)
-        cv.text((x, y + 50), HOLIDAYS.get(day, "%d.%d" % (lm, ld)), fp, col, anchor="ma")
+        if day in HOLIDAYS:
+            cv.text((x, y + 46), HOLIDAYS[day], fh, col, anchor="ma")
+        else:
+            cv.text((x, y + 46), "%d.%d" % (lm, ld), fp, col, anchor="ma")
     for r in range(1, 6):
         rule(cv, gx0, w - 30, gy0 + 36 + r * chh, mix(INK, (247, 242, 230), 0.75), 0.8)
 
@@ -406,9 +412,9 @@ def calendar_image(w=768, h=1152, lang="en", dentist_moved_to=None):
 
     def note(x, y, dx, en, kr, col):
         if ko:
-            cv.text((x, y + 60), kr, hand, col, anchor="ma")
+            cv.text((x, y + 55), kr, hand, col, anchor="ma")
         else:
-            cv.text((x + dx, y + 62), en, hand, col)
+            cv.text((x + dx, y + 57), en, hand, col)
 
     rng = np.random.default_rng(5)
     x, y = cell_xy(8)
@@ -418,7 +424,7 @@ def calendar_image(w=768, h=1152, lang="en", dentist_moved_to=None):
     if dentist_moved_to:
         moved = np.random.default_rng(8)
         cv.line(wobble([(x - 38, y + 58), (x + 40, y - 4)], 1.0, moved), BLUE_PEN, 3.0)
-        cv.line(wobble([(x - 44, y + 81), (x + 30, y + 79)] if not ko else [(x - 28, y + 73), (x + 28, y + 71)], 0.8, moved), BLUE_PEN, 2.4)
+        cv.line(wobble([(x - 44, y + 76), (x + 30, y + 74)] if not ko else [(x - 28, y + 68), (x + 28, y + 66)], 0.8, moved), BLUE_PEN, 2.4)
         x, y = cell_xy(dentist_moved_to)
         cv.line(wobble([(x + 36 * math.cos(a), y + 26 + 30 * math.sin(a)) for a in np.linspace(0.4, 7.0, 40)], 1.2, moved),
                 BLUE_PEN, 2.2)
@@ -434,7 +440,7 @@ def calendar_image(w=768, h=1152, lang="en", dentist_moved_to=None):
     note(x, y, -38, "Mom b-day", "엄마 생신", RED_PEN)
     x, y = cell_xy(7)
     note(x, y, -26, "Rent!", "월세!", RED_PEN)
-    cv.line([(x - 30, y + 84), (x + 22, y + 84)], RED_PEN, 2)
+    cv.line([(x - 30, y + 79), (x + 22, y + 79)], RED_PEN, 2)
     x, y = cell_xy(13)
     note(x, y, -40, "Midterms", "중간고사", BLUE_PEN)
     return paper_tone(cv.result(), 222, 0.05)

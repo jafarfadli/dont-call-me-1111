@@ -138,6 +138,10 @@ namespace DontCallMe.UI
 
         public PhoneScreen Top => stack.Count > 0 ? stack[stack.Count - 1] : null;
 
+        PhoneApp opened;
+        /// <summary>The app on the screen now, or null: the home screen or a call.</summary>
+        public PhoneApp AppOnTop => stack.Count > 1 && Top != CallView ? opened : null;
+
         public T App<T>() where T : PhoneApp
         {
             foreach (var a in Apps)
@@ -215,6 +219,7 @@ namespace DontCallMe.UI
 
         public void GoHome()
         {
+            opened = null;
             while (stack.Count > 1)
             {
                 var s = stack[stack.Count - 1];
@@ -247,6 +252,7 @@ namespace DontCallMe.UI
         /// <summary>Clear the stack down to the home screen and show one screen on top (calls).</summary>
         public void ShowOnly(PhoneScreen s)
         {
+            opened = null;
             while (stack.Count > 1)
             {
                 var top = stack[stack.Count - 1];
@@ -286,6 +292,7 @@ namespace DontCallMe.UI
             if (Locked)
                 return;
             GoHome();
+            opened = app;
             Push(app.CreateHome());
         }
 

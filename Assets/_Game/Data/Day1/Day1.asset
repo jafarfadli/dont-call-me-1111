@@ -39,7 +39,11 @@ MonoBehaviour:
       text: The "protected account" belongs to a private person, JEONG MIRAN, and
         has two fraud reports.
       where: "Computer \u2192 Check a bank account"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: check_account
@@ -49,7 +53,11 @@ MonoBehaviour:
       text: The caller's number, 070-8844-2019, is an unregistered internet phone
         with seven scam reports. It isn't Nuri Bank's.
       where: "Computer \u2192 Check a phone number"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: check_number
@@ -61,7 +69,11 @@ MonoBehaviour:
       text: 'This morning''s paper describes the call word for word: a "protection
         team", a stranger in your account, a "protected account".'
       where: the newspaper on the desk
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: news_script
@@ -197,7 +209,11 @@ MonoBehaviour:
         manager since 1 October, Oh Sangchul no longer works for the paper, and the
         fee is paid by giro slip only, never by a transfer over the phone.'
       where: the newspaper on the desk
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: news_notice
@@ -312,7 +328,11 @@ MonoBehaviour:
         Oh Sangchul phones readers for the October to December fee, 54,000 won, into
         the very account he gave you.'
       where: the newspaper on the desk
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: news_notice
@@ -421,7 +441,11 @@ MonoBehaviour:
       text: Your bank history shows no deposit today. Nothing came from her, so there
         is nothing to send back.
       where: "Phone \u2192 Nuri Bank"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: bank_today
@@ -552,7 +576,11 @@ MonoBehaviour:
       text: "Your bank history shows \u20A9600,000 from BAE SUJIN at 16:07, ten times
         the price. The extra \u20A9540,000 is hers."
       where: "Phone \u2192 Nuri Bank"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: tx_deposit
@@ -791,4 +819,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Wednesday 7 October
-  builtWith: 20
+  builtWith: 21

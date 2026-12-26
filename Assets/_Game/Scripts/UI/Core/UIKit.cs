@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using DontCallMe.Data;
 using UnityEngine;
@@ -47,9 +48,15 @@ namespace DontCallMe.UI
         {
             if (string.IsNullOrEmpty(text) || text.IndexOf(' ') < 0 || text.Contains("<nobr>"))
                 return text;
-            text = Groups.Replace(text, "<nobr>$0</nobr>");
-            text = Leaning.Replace(text, m => m.Groups[1].Success ? $"<nobr>{m.Groups[1]}{m.Groups[2]}</nobr>" : m.Value);
+            text = Grouped(text);
             return text.IndexOf('\n') < 0 ? KeepEnd(text) : string.Join("\n", Array.ConvertAll(text.Split('\n'), KeepEnd));
+        }
+
+        /// <summary>The same without its end: for the first part of a text.</summary>
+        public static string Grouped(string text)
+        {
+            text = Groups.Replace(text, "<nobr>$0</nobr>");
+            return Leaning.Replace(text, m => m.Groups[1].Success ? $"<nobr>{m.Groups[1]}{m.Groups[2]}</nobr>" : m.Value);
         }
 
         /// <summary>
@@ -119,6 +126,9 @@ namespace DontCallMe.UI
 
         // The end of a sentence that another one follows.
         static readonly Regex Stop = new Regex(@"(?<!\b(?:Mrs?|Ms|Dr|[ap]\.m))[.!?…][""')]*(?:</nobr>)? +");
+
+        // A number with hyphens at the start of a word, with the quotation mark before it.
+        static readonly Regex Hyphened = new Regex(@"^[^A-Za-z\d가-힣]*[A-Za-z\d]+(?:-[A-Za-z\d]+)+");
 
         // No line ends in "a", "the" or "I": they go with the word or the group after them. A group already kept is passed over.
         static readonly Regex Leaning = new Regex(
@@ -200,18 +210,38 @@ namespace DontCallMe.UI
         static (string text, float spare) Compose(TextElement label, string text, float room, float margin)
         {
             float Height(float width) => label.MeasureTextSize(text, width, VisualElement.MeasureMode.AtMost, 0, VisualElement.MeasureMode.Undefined).y;
+            Vector2 InOne(string part) => label.MeasureTextSize(part, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined);
+            float Width(string part) => InOne(part).x;
+            // The longest pieces that stay on one line. One that is wider than the label itself cannot: its words are set free,
+            // or it would be measured in one line and drawn torn apart in two. A number with hyphens still stays whole, and what
+            // Korean hangs on it goes to the next line if it has to ("620-557-301144 / 입니다").
+            List<(string text, float width)> Longest() =>
+                Words(text).OrderByDescending(w => Plain(w).Length).Take(4).Select(w => (w, Width(w))).ToList();
+            string Loose(string piece) => string.Join(" ", piece.Replace("<nobr>", "").Replace("</nobr>", "").Split(' ').Select(Whole));
+            string Whole(string word)
+            {
+                string number = Hyphened.Match(word).Value, rest = word.Substring(number.Length);
+                return number == "" || Width(number) > room - 2f ? word
+                     : Width(word) <= room - 2f ? $"<nobr>{word}</nobr>"
+                     : rest.Any(char.IsLetter) ? $"<nobr>{number}</nobr>\n{rest}" : word;
+            }
+            foreach (var piece in Longest().Where(p => p.width > room - 2f))
+                text = text.Replace(piece.text, Loose(piece.text));
             // Lines are a few pixels taller or lower than each other when their letters come from two fonts: only
-            // half a line more counts as another line.
-            float height = Height(room), line = Height(100000);
+            // half a line more counts as another line. A text that would fill its lines to the last pixel gets one more:
+            // what just fits when it is measured does not always fit when it is drawn.
+            float height = Height(room - 2f), line = InOne(Plain(text)).y;
             if (height <= line * 1.5f)
                 return (text, 0f);
-            if (height < line * 2.5f)
+            // One with a break of its own has its two lines already.
+            if (height < line * 2.5f && text.IndexOf('\n') < 0)
             {
-                string broken = InTwo(text, part => label.MeasureTextSize(part, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined).x, room - margin);
+                string broken = InTwo(text, Width, room - margin);
                 if (broken != null)
                     return (broken, 0f);
             }
-            float narrow = room * 0.5f, wide = room;
+            // Never narrower than those pieces.
+            float narrow = Longest().Where(p => p.width <= room - 2f).Select(p => p.width + 1f).Append(room * 0.5f).Max(), wide = room;
             for (int i = 0; i < 9; i++)
             {
                 float mid = (narrow + wide) / 2;

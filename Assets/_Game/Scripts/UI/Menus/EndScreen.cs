@@ -538,9 +538,9 @@ namespace DontCallMe.UI
         }
 
         /// <summary>
-        /// The case notebook gone over in red ink: every claim the caller made, the stamp the player
-        /// gave it (or "?"), a tick or a cross for the stamp, and the truth with where it could be seen. A
-        /// claim left without a stamp was not wrong: it gets neither. The lines come in one by one after the verdict.
+        /// The case notebook gone over by the paper: every claim the caller made, the stamp the player gave it (or
+        /// "?"), a tick or a cross for the stamp, and the truth with where it could be seen, in red where the stamp was
+        /// wrong. A claim left without a stamp was not wrong: it gets neither. The lines come in one by one after the verdict.
         /// </summary>
         VisualElement BuildRedPen(ConversationData conv, DayResult result)
         {
@@ -555,7 +555,8 @@ namespace DontCallMe.UI
                 bool missed = wrote && !result.noted.Contains(claim.id);
                 var stamp = CaseNotebook.ParseStamp(result.stamps, claim.id);
                 bool right = stamp == (claim.truth ? Flow.Stamp.True : Flow.Stamp.False);
-                var line = UIKit.Div("end-clue", "end-claim", right ? "end-clue--found" : "end-clue--missed");
+                bool open = stamp == Flow.Stamp.None;
+                var line = UIKit.Div("end-clue", "end-claim", right ? "end-clue--found" : "end-clue--missed", right || open ? null : "end-claim--wrong");
                 var top = UIKit.Div("end-claim__top");
                 top.Add(UIKit.Text((i + 1).ToString(), "end-claim__n"));
                 top.Add(UIKit.Text(claim.text, "end-claim__quote"));
@@ -566,7 +567,6 @@ namespace DontCallMe.UI
                 top.Add(yours);
                 line.Add(top);
                 var pen = UIKit.Div("end-claim__pen");
-                bool open = stamp == Flow.Stamp.None;
                 pen.Add(open ? UIKit.Div("end-clue__open") : UIKit.Icon(right ? "ic_check" : "ic_cross", "end-clue__icon"));
                 string before = missed ? Loc.T("You never wrote this one down.") + " " : open ? Loc.T("You left this one open.") + " " : "";
                 pen.Add(UIKit.Balanced(UIKit.Text(before + claim.note, "end-claim__note")));
@@ -599,7 +599,7 @@ namespace DontCallMe.UI
 
             var caption = UIKit.Text(Loc.T("YOUR WEEK  ·  WHO REALLY CALLED"), "end-caption");
             screen.Add(caption);
-            var both = UIKit.Div("end-row");
+            var both = UIKit.Div("end-row", days.Count <= 2 ? "week--few" : null);
             screen.Add(both);
             Show(both);
             var card = UIKit.Div("week-card", "paper");

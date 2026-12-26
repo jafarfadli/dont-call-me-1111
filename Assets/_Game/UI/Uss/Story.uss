@@ -414,15 +414,17 @@
 .story-recovery__lost { color: var(--red); }
 
 .story-recovery__status {
-    font-size: 18px;
-    margin: 12px 0;
+    font-size: 20px;
+    margin: 0 0 14px 0;
+    -unity-text-align: upper-center;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
 .story-recovery__status--good { color: #2F6B2A; }
 .story-recovery__status--bad { color: var(--red); }
 
 /* The calls made so far, each with what came of it. */
-.story-recovery__calls { margin-bottom: 10px; }
+.story-recovery__calls { margin: 12px 0 6px 0; }
 
 .story-recovery__call {
     flex-direction: row;
@@ -566,25 +568,44 @@
 
 .story-card__note { font-size: 18px; color: var(--muted); margin-top: 8px; }
 
-.modal__box.story-end { width: 1060px; }
+.modal__box.story-end {
+    width: 1260px;
+    padding: 38px 54px 46px 46px;
+}
 
-.results__cell.story-end__cell { width: 33.3%; }
+.results__cell.story-end__cell {
+    width: 33.3%;
+    padding: 9px 12px 4px 0;
+    border-top-width: 2px;
+}
+
+.story-end__cell > .results__label { font-size: 18px; }
 
 .story-end__value {
-    font-size: 20px;
+    margin-top: 1px;
+    font-size: 25px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
 .story-end__why {
-    margin: 1px 22px 10px 0;
-    font-size: 16px;
-    color: var(--muted);
+    margin: 3px 24px 8px 0;
+    font-size: 18px;
+    color: var(--ink-soft);
+}
+
+.story-end__asks {
+    margin-top: 6px;
+    padding: 8px 20px 14px 20px;
+    background-color: #FFFBF0;
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 8px;
 }
 
 .story-end__question { margin-top: 8px; }
 
 .story-end__ask {
-    font-size: 20px;
+    font-size: 21px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
@@ -601,12 +622,12 @@
     font-size: 19px;
 }
 
-.story-end__notes { margin: 10px 0 4px 0; }
+.story-end__notes { margin: 12px 0 0 0; }
 
 .story-end__notes > .unity-text-field__input {
     min-height: 74px;
     white-space: normal;
-    background-color: #FBF4E4;
+    background-color: #FFFFFF;
     border-width: 3px;
     border-color: var(--ink);
     border-radius: 8px;

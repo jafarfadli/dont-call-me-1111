@@ -122,17 +122,20 @@ namespace DontCallMe.UI
                 Markable.Attach(Video.Face, phone.UI, MarkPlace.Video, "face", video.faceNote, where);
                 Video.Waved += frame =>
                 {
-                    // What the wave showed stays on screen, small, to be circled.
+                    // What the wave showed stays on screen, small, to be circled. The ring goes round
+                    // the picture; its name and the time stand under it.
                     var moment = UIKit.Div("video__moment");
                     var still = UIKit.Div("video__still");
                     UIKit.SetImage(still, UISkin.Tex(frame));
-                    still.pickingMode = PickingMode.Ignore;
                     moment.Add(still);
-                    var caption = UIKit.Text(Loc.F("The wave · {0}", GameClock.Now), "video__caption");
-                    caption.pickingMode = PickingMode.Ignore;
-                    moment.Add(caption);
+                    foreach (string line in new[] { Loc.T("The wave"), GameClock.Now })
+                    {
+                        var caption = UIKit.Text(line, "video__caption");
+                        caption.pickingMode = PickingMode.Ignore;
+                        moment.Add(caption);
+                    }
                     moments.Add(moment);
-                    Markable.Attach(moment, phone.UI, MarkPlace.Video, "wave", video.waveNote, where);
+                    Markable.Attach(still, phone.UI, MarkPlace.Video, "wave", video.waveNote, where);
                 };
             }
             else

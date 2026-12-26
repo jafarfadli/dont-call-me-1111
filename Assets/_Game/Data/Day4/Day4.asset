@@ -40,7 +40,11 @@ MonoBehaviour:
       text: 'Her lips trailed her voice and the edges of her face shimmered: a face
         put on by software.'
       where: "Video call \u2192 circle her face"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: video_face
@@ -48,14 +52,22 @@ MonoBehaviour:
       text: 'When she waved, her face stayed on top of her hand: only her fingertips
         showed.'
       where: "Video call \u2192 ask her to wave, then circle it"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: video_wave
     - id: yuna_chat
       text: Yuna sent you a photo from a ramen queue at 15:58, from her own phone.
       where: "Chats \u2192 Yuna"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_yuna
@@ -63,7 +75,11 @@ MonoBehaviour:
       text: 'She dodged a question only Yuna could answer: what you ate after class
         yesterday.'
       where: "The call \u2192 ask what you ate yesterday"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: call_quiz
@@ -205,14 +221,22 @@ MonoBehaviour:
     - id: face
       text: Her lips moved with her words, and the picture held steady.
       where: "Video call \u2192 circle her face"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: video_face
     - id: wave
       text: When she waved, her hand covered her face as it passed.
       where: "Video call \u2192 ask her to wave, then circle it"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: video_wave
@@ -220,7 +244,11 @@ MonoBehaviour:
       text: 'Yuna wrote to you from the hotel lobby PC at 15:47: her bag was snatched,
         and she would call from Somin''s phone.'
       where: "Chats \u2192 Yuna"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_yuna
@@ -228,7 +256,11 @@ MonoBehaviour:
       text: 'She knew what you ate after class yesterday: tteokbokki, and your burnt
         tongue.'
       where: "The call \u2192 ask what you ate yesterday"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: call_quiz
@@ -1604,4 +1636,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Saturday 10 October
-  builtWith: 20
+  builtWith: 21

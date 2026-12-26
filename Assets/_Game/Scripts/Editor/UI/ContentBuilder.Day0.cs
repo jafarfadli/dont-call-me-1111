@@ -9,7 +9,7 @@ namespace DontCallMe.Editor.UI
     /// says the September bill is unpaid and the gas goes off at five unless it is transferred now.
     /// Always a scam, with a small sum and a far deadline, and built so that every place the player
     /// can check gives one piece of the answer. The guide (TutorialGuide) walks through the clues in
-    /// the order they are listed here, showing each clue's <see cref="ClueDef.guide"/>.
+    /// the order they are listed here, showing each clue's question and what to do next.
     /// </summary>
     public static partial class ContentBuilder
     {
@@ -71,36 +71,48 @@ namespace DontCallMe.Editor.UI
             // rest are circled for the notebook once the caller holds.
             v.clues = new List<ClueDef>
             {
-                Guided(Clue("paper", L("Today's paper warns about exactly this: callers who say a bill is unpaid and want a transfer.", "오늘 신문이 바로 이 수법을 경고한다. 요금이 미납됐다며 이체를 요구하는 전화."),
-                            AtPaper, new ClueWhen(ClueEvent.PanelOpened, "Newspaper"), Circled("news_warning")),
-                       L("Every morning's paper warns about the trick going round. Click the newspaper on the desk.", "매일 아침 신문에는 요즘 도는 수법이 실립니다. 책상 위 신문을 클릭하세요.")),
+                Clue("paper", L("Today's paper warns about exactly this: callers who say a bill is unpaid and want a transfer.", "오늘 신문이 바로 이 수법을 경고한다. 요금이 미납됐다며 이체를 요구하는 전화."),
+                     AtPaper, new ClueWhen(ClueEvent.PanelOpened, "Newspaper"), Circled("news_warning")),
                 Guided(Clue("caller_number", L("Her number is a prepaid phone opened three days ago, with four scam reports. It is not the gas company's.", "발신 번호는 3일 전 개통된 선불폰이고 사기 신고가 4건 있다. 가스 회사 번호가 아니다."),
                             AtNumberCheck, Circled("check_number")),
-                       L("Claim 1: is she really the gas company? The computer shows who owns a number. Click the glowing laptop, click her number under Check a phone number, then click the result to circle it.",
-                         "주장 1: 정말 가스 회사일까요? 컴퓨터로 번호의 주인을 볼 수 있습니다. 빛나는 노트북을 클릭하고 '전화번호 조회'에서 상대 번호를 누른 뒤, 결과를 클릭해 동그라미를 치세요.")),
+                       L("Claim 1: is she really the gas company?", "주장 1: 정말 가스 회사일까요?"),
+                       L("Click the glowing laptop.", "빛나는 노트북을 클릭하세요."), L("It shows who owns a number.", "번호의 주인을 보여 줍니다."),
+                       L("Click her number under Check a phone number.", "'전화번호 조회'에서 상대 번호를 누르세요."),
+                       L("Click the result to circle it.", "결과를 클릭해 동그라미를 치세요.")),
                 Guided(Clue("contacts", L("Mapo City Gas is saved in your contacts as 02-555-0181, the number on the bill. The caller's number is not it.", "연락처에 저장된 마포도시가스 번호는 고지서에 적힌 것과 같은 02-555-0181이다. 발신 번호와 다르다."),
                             AtContacts, Circled("contact_gas")),
-                       L("A company you deal with is in your contacts. On the phone, open Apps, then Contacts, open Mapo City Gas and click its card to circle the number.",
-                         "거래하는 회사는 연락처에 있습니다. 휴대폰에서 '앱', '연락처'를 차례로 열고 마포도시가스를 연 뒤, 카드를 클릭해 번호에 동그라미를 치세요.")),
-                Guided(Clue("bill", L("The gas bill in your drawer is stamped PAID (auto-pay, 28 September), and the company's real number on it is 02-555-0181.", "서랍 속 가스 고지서에는 '납부완료' 도장이 찍혀 있고(9월 28일 자동이체), 회사의 진짜 번호는 02-555-0181이다."),
+                       L("Claim 1: what is the company's real number?", "주장 1: 가스 회사의 진짜 번호는?"),
+                       "", L("A company you deal with is in your contacts.", "거래하는 회사는 연락처에 있습니다."),
+                       L("Open Mapo City Gas.", "마포도시가스를 여세요."),
+                       L("Click the card to circle the number.", "카드를 클릭해 번호에 동그라미를 치세요.")),
+                Guided(Clue("bill", L("Your gas bill was paid on 28 September. It also shows the company's real number: 02-555-0181.", "서랍 속 가스 고지서에는 '납부완료' 도장이 찍혀 있고(9월 28일 자동이체), 회사의 진짜 번호는 02-555-0181이다."),
                             AtGasBill, Circled("bill_paid")),
-                       L("Claim 2: is the bill unpaid? Your own papers are in the desk drawer. Open it, find the gas bill and circle the line that says when it was paid.",
-                         "주장 2: 정말 미납일까요? 내 서류는 책상 서랍에 있습니다. 서랍을 열어 가스 고지서를 찾고, 납부한 날짜가 적힌 줄에 동그라미를 치세요.")),
+                       L("Claim 2: is the bill unpaid?", "주장 2: 정말 미납일까요?"),
+                       L("Open the desk drawer.", "책상 서랍을 여세요."), L("Your own papers are in it.", "내 서류가 들어 있습니다."),
+                       L("Find the gas bill.", "가스 고지서를 찾으세요."),
+                       L("Circle the line that says when it was paid.", "납부한 날짜가 적힌 줄에 동그라미를 치세요.")),
                 Guided(Clue("bank", L("Your bank history shows 18,420 won went to Mapo City Gas on 28 September. The bill is paid.", "은행 내역에 9월 28일 마포도시가스로 18,420원이 나간 기록이 있다. 요금은 이미 냈다."),
                             AtBank, Circled("tx_gas")),
-                       L("Your bank app shows what really left your account. On the phone, open Apps, then Nuri Bank, and circle the payment to Mapo City Gas.",
-                         "은행 앱에서 실제로 빠져나간 돈을 볼 수 있습니다. 휴대폰에서 '앱'과 누리은행을 연 뒤, 마포도시가스로 나간 내역에 동그라미를 치세요.")),
+                       L("Claim 2: what does your bank say?", "주장 2: 은행 내역은 뭐라고 할까요?"),
+                       "", L("Your bank app shows what really left your account.", "은행 앱에서 실제로 빠져나간 돈을 볼 수 있습니다."),
+                       L("Circle the payment to Mapo City Gas.", "마포도시가스로 나간 내역에 동그라미를 치세요.")),
                 Guided(Clue("account_owner", L("The \"collection account\" belongs to a private person, HAN SUNGMIN, not to Mapo City Gas.", "'수납 계좌'의 예금주는 마포도시가스가 아니라 개인 '한성민'이다."),
                             AtAccountCheck, Circled("check_account"), new ClueWhen(ClueEvent.RecipientShown, GasScamAccount)),
-                       L("Claim 3: should the money go to her account? The computer shows whose account it is. Open the laptop, choose Check a bank account, click her account and circle the result.",
-                         "주장 3: 그 계좌로 보내야 할까요? 컴퓨터로 누구 계좌인지 알 수 있습니다. 노트북에서 '계좌 조회'를 고르고 상대 계좌를 누른 뒤 결과에 동그라미를 치세요.")),
+                       L("Claim 3: should the money go to her account?", "주장 3: 그 계좌로 보내야 할까요?"),
+                       L("Click the laptop again.", "노트북을 다시 클릭하세요."), L("It also shows whose account it is.", "누구 계좌인지도 보여 줍니다."),
+                       L("Choose Check a bank account and click her account.", "'계좌 조회'를 고르고 상대 계좌를 누르세요."),
+                       L("Circle the result.", "결과에 동그라미를 치세요.")),
                 Guided(Clue("calendar", L("Your calendar says today is a public holiday. Offices are closed, yet \"the gas company\" is calling.", "달력을 보니 오늘은 대체공휴일이다. 회사들이 쉬는 날인데 '가스 회사'에서 전화가 왔다."),
                             AtCalendar, Circled("cal_holiday")),
-                       L("The calendar hangs on the board by the door and shows what day it is. Click it and circle today's note.", "문 옆 게시판에 걸린 달력에는 오늘이 무슨 날인지 적혀 있습니다. 달력을 클릭하고 오늘 메모에 동그라미를 치세요.")),
+                       L("Claim 3: would an office call today?", "주장 3: 오늘 회사에서 전화가 올까요?"),
+                       L("Click the calendar on the board by the door.", "문 옆 게시판의 달력을 클릭하세요."), L("It shows what day it is.", "오늘이 무슨 날인지 적혀 있습니다."),
+                       L("Circle today's note.", "오늘 메모에 동그라미를 치세요.")),
                 Guided(Clue("chat", L("In the residents' chat the landlord warns everyone: the gas company never phones for money.", "입주민 채팅방에서 집주인이 모두에게 경고했다. 가스 회사는 전화로 돈을 요구하지 않는다고."),
                             AtVillaChat, Circled("chat_landlord")),
-                       L("People you know write to you themselves. On the phone, open Apps, then Chats, read the residents' chat and circle what the landlord wrote.",
-                         "아는 사람들은 직접 글을 남깁니다. 휴대폰에서 '앱'과 '채팅'을 열어 입주민 채팅방을 읽고, 집주인이 쓴 글에 동그라미를 치세요.")),
+                       L("Claim 3: what do people you know say?", "주장 3: 아는 사람들은 뭐라고 할까요?"),
+                       "", L("They write to you themselves.", "아는 사람들은 직접 글을 남깁니다."),
+                       L("Open the residents' chat.", "입주민 채팅방을 여세요."),
+                       L("Circle what the landlord wrote.", "집주인이 쓴 글에 동그라미를 치세요.")),
             };
             v.papers = Day0Papers();
             v.ruleTitle = L("Check before you pay", "보내기 전에 확인하라");
@@ -129,10 +141,14 @@ namespace DontCallMe.Editor.UI
             return Store(d, Localized(Day0Dir + "/Day0.asset"));
         }
 
-        /// <summary>The clue with what the tutorial guide says to find it.</summary>
-        static ClueDef Guided(ClueDef clue, string guide)
+        /// <summary>The clue with what the tutorial guide says to find it: the question, how to open the place, why it is worth a look, what to do there.</summary>
+        static ClueDef Guided(ClueDef clue, string topic, string go, string why, string guide, string circle = "")
         {
+            clue.topic = topic;
+            clue.go = go;
+            clue.why = why;
             clue.guide = guide;
+            clue.circle = circle;
             return clue;
         }
 

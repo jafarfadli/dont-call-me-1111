@@ -43,7 +43,11 @@ MonoBehaviour:
         6\uC77C \uC804 \uAC1C\uD1B5\uB41C \uC120\uBD88\uD3F0\uC73C\uB85C \uB098\uC628\uB2E4."
       where: "\uCC45\uC0C1 \uC11C\uB78D \u2192 \uC784\uB300\uCC28 \uACC4\uC57D\uC11C,
         \uB610\uB294 \uCEF4\uD4E8\uD130 \u2192 \uC804\uD654\uBC88\uD638 \uC870\uD68C"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: lease_son
@@ -53,7 +57,11 @@ MonoBehaviour:
       text: "'\uC0C8 \uC6D4\uC138 \uACC4\uC88C'\uB294 \uBAA8\uB974\uB294 \uC0AC\uB78C
         \uBA85\uC758\uB2E4: \uC11C\uC9C0\uC5F0."
       where: "\uCEF4\uD4E8\uD130 \u2192 \uACC4\uC88C \uC870\uD68C"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: check_account
@@ -65,7 +73,11 @@ MonoBehaviour:
         \uACE0\uCE58\uACE0 \uC788\uC5C8\uACE0, \uC6D4\uC138\uB294 \uB298 \uBCF4\uB0B4\uB358
         \uACC4\uC88C\uB85C \uB2EC\uB77C\uACE0 \uD588\uB2E4."
       where: "\uCC44\uD305 \u2192 \uB9DD\uC6D0\uD558\uC774\uCE20 \uC785\uC8FC\uBBFC"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_fixing
@@ -239,7 +251,11 @@ MonoBehaviour:
         \uC801\uD78C \uC544\uB4E4 \uBC88\uD638\uC774\uACE0, \uCD5C\uD604\uC6B0 \uBA85\uC758\uB2E4."
       where: "\uCC45\uC0C1 \uC11C\uB78D \u2192 \uC784\uB300\uCC28 \uACC4\uC57D\uC11C,
         \uB610\uB294 \uCEF4\uD4E8\uD130 \u2192 \uC804\uD654\uBC88\uD638 \uC870\uD68C"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: lease_son
@@ -249,7 +265,11 @@ MonoBehaviour:
       text: "\uC0C8 \uACC4\uC88C\uB294 \uACC4\uC57D\uC11C\uC5D0 \uC801\uD78C \uC544\uB4E4
         \uCD5C\uD604\uC6B0 \uBA85\uC758\uB2E4."
       where: "\uCEF4\uD4E8\uD130 \u2192 \uACC4\uC88C \uC870\uD68C"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: check_account
@@ -262,7 +282,11 @@ MonoBehaviour:
         \uAE00\uC744 \uC62C\uB838\uB2E4."
       where: "\uCC44\uD305 \u2192 \uB9DD\uC6D0\uD558\uC774\uCE20 \uC785\uC8FC\uBBFC,
         \uB610\uB294 \uBB38 \uC606 \uB2EC\uB825"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_hospital
@@ -439,7 +463,11 @@ MonoBehaviour:
         \uB3C4\uC11C\uAD00\uC5D0\uC11C \uD1A1\uC744 \uBCF4\uB0C8\uB2E4\uACE0. \uD3F0\uC740
         \uACE0\uC7A5 \uB098\uC9C0 \uC54A\uC558\uB2E4."
       where: "\uCC44\uD305 \u2192 \uC6B0\uB9AC \uAC00\uC871"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_mom
@@ -447,7 +475,11 @@ MonoBehaviour:
       text: "\uBBFC\uC900\uC774\uB9CC \uB2F5\uD560 \uC218 \uC788\uB294 \uC9C8\uBB38\uC744
         \uD53C\uD588\uB2E4. \uD1A0\uC694\uC77C\uC5D0 \uBB50\uB77C\uACE0 \uD588\uB294\uC9C0."
       where: "\uD1B5\uD654 \u2192 \uD1A0\uC694\uC77C \uC598\uAE30 \uBB3C\uC5B4\uBCF4\uAE30"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: call_quiz
@@ -594,7 +626,11 @@ MonoBehaviour:
         \uB3C4\uD604\uC774 \uD3F0\uC73C\uB85C \uC804\uD654\uD588\uACE0, \uC561\uC815\uC774
         \uB098\uAC14\uB2E4\uACE0."
       where: "\uCC44\uD305 \u2192 \uC6B0\uB9AC \uAC00\uC871"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_mom
@@ -602,7 +638,11 @@ MonoBehaviour:
       text: "\uD1A0\uC694\uC77C\uC5D0 \uBB50\uB77C\uACE0 \uD588\uB294\uC9C0 \uC54C\uACE0
         \uC788\uC5C8\uB2E4. \uAC04\uC2DD \uC0AC \uC624\uBA74 \uB41C\uB2E4\uACE0."
       where: "\uD1B5\uD654 \u2192 \uD1A0\uC694\uC77C \uC598\uAE30 \uBB3C\uC5B4\uBCF4\uAE30"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: call_quiz
@@ -1449,4 +1489,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: "10\uC6D4 8\uC77C \uBAA9\uC694\uC77C"
-  builtWith: 20
+  builtWith: 21

@@ -39,8 +39,11 @@ MonoBehaviour:
       text: 'Today''s paper warns about exactly this: callers who say a bill is unpaid
         and want a transfer.'
       where: the newspaper on the desk
-      guide: Every morning's paper warns about the trick going round. Click the newspaper
-        on the desk.
+      topic: 
+      go: 
+      why: 
+      guide: 
+      circle: 
       when:
       - kind: 0
         target: Newspaper
@@ -50,9 +53,11 @@ MonoBehaviour:
       text: Her number is a prepaid phone opened three days ago, with four scam reports.
         It is not the gas company's.
       where: "Computer \u2192 Check a phone number"
-      guide: 'Claim 1: is she really the gas company? The computer shows who owns
-        a number. Click the glowing laptop, click her number under Check a phone
-        number, then click the result to circle it.'
+      topic: 'Claim 1: is she really the gas company?'
+      go: Click the glowing laptop.
+      why: It shows who owns a number.
+      guide: Click her number under Check a phone number.
+      circle: Click the result to circle it.
       when:
       - kind: 7
         target: check_number
@@ -60,17 +65,23 @@ MonoBehaviour:
       text: Mapo City Gas is saved in your contacts as 02-555-0181, the number on
         the bill. The caller's number is not it.
       where: "Phone \u2192 Contacts"
-      guide: A company you deal with is in your contacts. On the phone, open Apps,
-        then Contacts, open Mapo City Gas and click its card to circle the number.
+      topic: 'Claim 1: what is the company''s real number?'
+      go: 
+      why: A company you deal with is in your contacts.
+      guide: Open Mapo City Gas.
+      circle: Click the card to circle the number.
       when:
       - kind: 7
         target: contact_gas
     - id: bill
-      text: The gas bill in your drawer is stamped PAID (auto-pay, 28 September),
-        and the company's real number on it is 02-555-0181.
+      text: 'Your gas bill was paid on 28 September. It also shows the company''s
+        real number: 02-555-0181.'
       where: "Desk drawer \u2192 Gas bill"
-      guide: 'Claim 2: is the bill unpaid? Your own papers are in the desk drawer.
-        Open it, find the gas bill and circle the line that says when it was paid.'
+      topic: 'Claim 2: is the bill unpaid?'
+      go: Open the desk drawer.
+      why: Your own papers are in it.
+      guide: Find the gas bill.
+      circle: Circle the line that says when it was paid.
       when:
       - kind: 7
         target: bill_paid
@@ -78,8 +89,11 @@ MonoBehaviour:
       text: Your bank history shows 18,420 won went to Mapo City Gas on 28 September.
         The bill is paid.
       where: "Phone \u2192 Nuri Bank"
-      guide: Your bank app shows what really left your account. On the phone, open
-        Apps, then Nuri Bank, and circle the payment to Mapo City Gas.
+      topic: 'Claim 2: what does your bank say?'
+      go: 
+      why: Your bank app shows what really left your account.
+      guide: Circle the payment to Mapo City Gas.
+      circle: 
       when:
       - kind: 7
         target: tx_gas
@@ -87,9 +101,11 @@ MonoBehaviour:
       text: The "collection account" belongs to a private person, HAN SUNGMIN, not
         to Mapo City Gas.
       where: "Computer \u2192 Check a bank account"
-      guide: 'Claim 3: should the money go to her account? The computer shows whose
-        account it is. Open the laptop, choose Check a bank account, click her account
-        and circle the result.'
+      topic: 'Claim 3: should the money go to her account?'
+      go: Click the laptop again.
+      why: It also shows whose account it is.
+      guide: Choose Check a bank account and click her account.
+      circle: Circle the result.
       when:
       - kind: 7
         target: check_account
@@ -99,8 +115,11 @@ MonoBehaviour:
       text: Your calendar says today is a public holiday. Offices are closed, yet
         "the gas company" is calling.
       where: the calendar by the door
-      guide: The calendar hangs on the board by the door and shows what day it is.
-        Click it and circle today's note.
+      topic: 'Claim 3: would an office call today?'
+      go: Click the calendar on the board by the door.
+      why: It shows what day it is.
+      guide: Circle today's note.
+      circle: 
       when:
       - kind: 7
         target: cal_holiday
@@ -108,8 +127,11 @@ MonoBehaviour:
       text: 'In the residents'' chat the landlord warns everyone: the gas company
         never phones for money.'
       where: "Chats \u2192 Mangwon Heights residents"
-      guide: People you know write to you themselves. On the phone, open Apps, then
-        Chats, read the residents' chat and circle what the landlord wrote.
+      topic: 'Claim 3: what do people you know say?'
+      go: 
+      why: They write to you themselves.
+      guide: Open the residents' chat.
+      circle: Circle what the landlord wrote.
       when:
       - kind: 7
         target: chat_landlord
@@ -250,4 +272,4 @@ MonoBehaviour:
     ruleSource: Seoul Daily, 6 Oct
   echoes: []
   nextDateLabel: Tuesday 6 October
-  builtWith: 20
+  builtWith: 21

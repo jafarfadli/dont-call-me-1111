@@ -44,7 +44,11 @@ MonoBehaviour:
         \uC801\uD600 \uC788\uB2E4."
       where: "\uCC44\uD305 \u2192 \uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4, \uB610\uB294
         \uBB38 \uC606 \uB2EC\uB825"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_courier
@@ -55,7 +59,11 @@ MonoBehaviour:
         \uBD80\uAC00\uC138\uAC00 \uACB0\uC81C \uB54C \uD3EC\uD568\uB410\uB2E4\uACE0
         \uC801\uD600 \uC788\uB2E4."
       where: "\uCC44\uD305 \u2192 \uC54C\uB9AC\uC2A4\uD0C0"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_shop
@@ -66,7 +74,11 @@ MonoBehaviour:
         \uBA85\uC758\uB2E4."
       where: "\uCC45\uC0C1 \uC11C\uB78D \u2192 \uD0DD\uBC30 \uC1A1\uC7A5, \uB610\uB294
         \uCEF4\uD4E8\uD130 \u2192 \uC804\uD654\uBC88\uD638 \uC870\uD68C"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: slip_number
@@ -76,7 +88,11 @@ MonoBehaviour:
       text: "\uACC4\uC88C \uC8FC\uC778\uC740 \uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4\uAC00
         \uC544\uB2C8\uB77C '(\uC8FC)\uCF00\uC774\uC54C\uD1B5\uAD00'\uC774\uB2E4."
       where: "\uCEF4\uD4E8\uD130 \u2192 \uACC4\uC88C \uC870\uD68C"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: check_account
@@ -252,7 +268,11 @@ MonoBehaviour:
         \uC788\uB2E4."
       where: "\uCC44\uD305 \u2192 \uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4, \uB610\uB294
         \uBB38 \uC606 \uB2EC\uB825"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_courier
@@ -263,7 +283,11 @@ MonoBehaviour:
         \uBD80\uAC00\uC138\uAC00 \uD3EC\uD568\uB418\uC9C0 \uC54A\uC558\uB2E4\uACE0
         \uC801\uD600 \uC788\uB2E4."
       where: "\uCC44\uD305 \u2192 \uC54C\uB9AC\uC2A4\uD0C0"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_shop
@@ -272,7 +296,11 @@ MonoBehaviour:
         \uACF5\uC2DD \uBC88\uD638\uB2E4."
       where: "\uCC45\uC0C1 \uC11C\uB78D \u2192 \uD0DD\uBC30 \uC1A1\uC7A5, \uB610\uB294
         \uCEF4\uD4E8\uD130 \u2192 \uC804\uD654\uBC88\uD638 \uC870\uD68C"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: slip_number
@@ -282,7 +310,11 @@ MonoBehaviour:
       text: "\uACC4\uC88C\uB294 '\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4(\uAD00\uC138)'
         \uBA85\uC758\uC758 \uAC00\uC0C1\uACC4\uC88C\uB2E4."
       where: "\uCEF4\uD4E8\uD130 \u2192 \uACC4\uC88C \uC870\uD68C"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: check_account
@@ -448,7 +480,11 @@ MonoBehaviour:
         \uC608\uC57D\uC744 22\uC77C(\uBAA9)\uB85C \uC62E\uACBC\uB2E4. \uC624\uB298\uC740
         \uC608\uC57D\uAE08\uC744 \uB0BC \uC608\uC57D \uC790\uCCB4\uAC00 \uC5C6\uB2E4."
       where: "\uBB38 \uC606 \uB2EC\uB825"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: cal_today
@@ -459,7 +495,11 @@ MonoBehaviour:
         \uD588\uC9C0\uB9CC \uB2EC\uB825\uC5D0\uB294 \uC0AC\uB791\uB2C8\uB77C\uACE0
         \uC801\uD600 \uC788\uB2E4."
       where: "\uD1B5\uD654 \u2192 \uBB34\uC2A8 \uC9C4\uB8CC\uC778\uC9C0 \uBB3C\uC5B4\uBCF4\uAE30"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: call_booking
@@ -615,7 +655,11 @@ MonoBehaviour:
         \uB450\uC5C8\uB2E4. \uCE58\uACFC 18:30, \uADF8\uB9AC\uACE0 \uC624\uD6C4\uC5D0
         \uC608\uC57D\uAE08 3\uB9CC \uC6D0 \uC804\uD654\uAC00 \uC628\uB2E4\uACE0."
       where: "\uBB38 \uC606 \uB2EC\uB825"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: cal_today
@@ -623,7 +667,11 @@ MonoBehaviour:
       text: "\uC608\uC57D \uB0B4\uC6A9\uC744 \uC54C\uACE0 \uC788\uC5C8\uB2E4. \uC624\uB978\uCABD
         \uC544\uB798 \uC0AC\uB791\uB2C8, \uC7A5 \uC6D0\uC7A5\uB2D8."
       where: "\uD1B5\uD654 \u2192 \uBB34\uC2A8 \uC9C4\uB8CC\uC778\uC9C0 \uBB3C\uC5B4\uBCF4\uAE30"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: call_booking
@@ -1950,4 +1998,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: "10\uC6D4 9\uC77C \uAE08\uC694\uC77C"
-  builtWith: 20
+  builtWith: 21

@@ -269,8 +269,10 @@ namespace DontCallMe.UI
         {
             var cal = UI.Room.calendar;
             var wrap = UIKit.Div("calendar");
-            var month = UIKit.Image(cal.image, "calendar__image");
+            // Paper, the highlighter's stroke, the print: so today's red number stays red.
+            var month = UIKit.Div("calendar__month");
             month.Add(Today(cal.today));
+            month.Add(UIKit.Image(cal.image, "calendar__print"));
             wrap.Add(month);
             var side = UIKit.Div("calendar__side", "paper");
             side.Add(UIKit.Text(cal.title, "doc__title"));

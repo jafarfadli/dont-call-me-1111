@@ -233,16 +233,29 @@ def person(p, hx, hy, R, spec, seed=0):
     p.paint(shadow * 0.45, tones(skin)[0])
 
     style = spec.get("style", "short")
-    if style in ("long", "bob"):
+    # Long hair that parts at the neck and falls in front of both shoulders, in locks that swell and taper.
+    falls = style == "long" and spec.get("open_neck")
+    if falls:
+        back = p.ellipse(hx, hy - R * 0.08, rx * 1.2, R * 1.08) * (p.yy < hy + R * 0.5)
+        for side in (-1, 1):
+            tip = (hx + side * rx * 1.12, hy + R * (2.2 if side < 0 else 2.34))
+            swell = (hx + side * rx * 1.45, hy + R * 1.38)
+            back = np.maximum(back, p.polygon(
+                bezier((hx + side * rx * 1.17, hy - R * 0.2), (hx + side * rx * 1.24, hy + R * 0.8), swell) +
+                bezier(swell, (hx + side * rx * 1.56, hy + R * 1.95), tip) +
+                bezier(tip, (hx + side * rx * 0.72, hy + R * 1.95), (hx + side * rx * 0.72, hy + R * 1.42)) +
+                bezier((hx + side * rx * 0.72, hy + R * 1.42), (hx + side * rx * 0.56, hy + R * 0.9), (hx + side * R * 0.34, hy + R * 0.3))))
+            # A shorter lock over it, so the end is not one line.
+            back = np.maximum(back, p.polygon(
+                bezier((hx + side * rx * 1.2, hy + R * 0.9), (hx + side * rx * 1.62, hy + R * 1.5), (hx + side * rx * 1.5, hy + R * 2.0)) +
+                bezier((hx + side * rx * 1.5, hy + R * 2.0), (hx + side * rx * 1.2, hy + R * 1.8), (hx + side * rx * 1.0, hy + R * 1.2))))
+        wave = 1.6 * np.sin((p.xx - hx) / (R * 0.075) + 1.5 * np.sin((p.yy - hy) / (R * 0.42)))
+        p.shaded(back, hair * 0.88, R * 0.2, extra=wave * back, warm=False)
+    elif style in ("long", "bob"):
         length = ys + R * 1.0 if style == "long" else hy + R * 0.62
         back = np.maximum(p.ellipse(hx, hy - R * 0.08, rx * 1.2, R * 1.08),
                           p.polygon([(hx - rx * 1.2, hy - R * 0.1), (hx + rx * 1.2, hy - R * 0.1), (hx + rx * 1.3, length),
                                      (hx - rx * 1.3, length)]))
-        if spec.get("open_neck"):
-            # The hair falls to both sides of the neck instead of closing under the chin.
-            gap = p.polygon([(hx - R * 0.33, hy + R * 0.3), (hx + R * 0.33, hy + R * 0.3), (hx + R * 0.4, ys - R * 0.05),
-                             (hx + R * 0.56, length + 4), (hx - R * 0.56, length + 4), (hx - R * 0.4, ys - R * 0.05)])
-            back = back * (1.0 - gap)
         p.shaded(back, hair * 0.85, R * 0.3, warm=False)
 
     # ears
@@ -374,9 +387,20 @@ def person(p, hx, hy, R, spec, seed=0):
         p.shaded(cap, hair, R * 0.22, extra=streaks * cap, warm=False)
         side_len = hy + (R * 1.15 if style == "long" else R * 0.6)
         for side in (-1, 1):
-            lock = p.polygon([(hx + side * rx * 0.8, hy - R * 0.4), (hx + side * rx * 1.18, hy - R * 0.3),
-                              (hx + side * rx * 1.2, side_len), (hx + side * rx * 0.86, side_len - R * 0.1)])
+            if falls:
+                # In front of the ear, past the cheek and away over the collarbone.
+                lock = p.polygon(bezier((hx + side * rx * 1.14, hy - R * 0.42), (hx + side * rx * 1.26, hy + R * 0.5),
+                                        (hx + side * rx * 1.36, hy + R * 1.45)) +
+                                 bezier((hx + side * rx * 1.36, hy + R * 1.45), (hx + side * rx * 1.0, hy + R * 0.9),
+                                        (hx + side * rx * 0.9, hy + R * 0.3)) + [(hx + side * rx * 0.82, hy - R * 0.36)])
+            else:
+                lock = p.polygon([(hx + side * rx * 0.8, hy - R * 0.4), (hx + side * rx * 1.18, hy - R * 0.3),
+                                  (hx + side * rx * 1.2, side_len), (hx + side * rx * 0.86, side_len - R * 0.1)])
             p.shaded(lock, hair, R * 0.1, warm=False)
+        if falls:
+            # The light on the crown, broken by the strands.
+            sheen = np.clip(p.ellipse(hx - rx * 0.1, hy - R * 0.34, rx * 0.9, R * 0.5) - p.ellipse(hx - rx * 0.1, hy - R * 0.2, rx * 0.96, R * 0.52), 0, 1)
+            p.paint(sheen * cap * (0.3 + 0.25 * (np.sin(p.xx / (R * 0.06)) > 0)), hair * 1.75)
     if style in ("short", "mortar", "peci", "bun", "blangkon"):
         ang = np.arctan2(dy, dx)
         tuft = 1.0 + 0.05 * np.sin(ang * 9 + seed) + 0.03 * np.sin(ang * 17 + seed * 2)
@@ -464,8 +488,14 @@ def hand(p, cx, cy, R, spec):
     """An open hand held up, palm to the camera, with its sleeve coming up from below the picture."""
     skin = rgb(spec.get("skin", "C98E66"))
     cloth = rgb(spec.get("cloth", "8FA3C4"))
-    sleeve = p.polygon([(cx - R * 0.42, cy + R * 0.5), (cx + R * 0.36, cy + R * 0.5), (cx + R * 0.62, p.h + 10), (cx - R * 0.4, p.h + 10)])
-    p.shaded(sleeve, cloth, max(2, int(R * 0.1)))
+    arm = [(cx - R * 0.42, cy + R * 0.5), (cx + R * 0.36, cy + R * 0.5), (cx + R * 0.62, p.h + 10), (cx - R * 0.4, p.h + 10)]
+    sleeve = p.polygon(arm)
+    # The arm's shadow on the body behind it: both wear the same cloth.
+    for grow, k in ((0.2, 0.3), (0.11, 0.35)):
+        p.paint(p.polygon([(x + (R * grow if x > cx else -R * grow * 0.45), y) for x, y in arm]) * k, tones(cloth)[0] * 0.8)
+    p.shaded(sleeve, cloth * 1.05, max(2, int(R * 0.1)))
+    cuff = p.polygon([(cx - R * 0.42, cy + R * 0.5), (cx + R * 0.36, cy + R * 0.5), (cx + R * 0.4, cy + R * 0.66), (cx - R * 0.42, cy + R * 0.66)])
+    p.paint(cuff * 0.45, tones(cloth)[0])
     mask = p.ellipse(cx, cy, R * 0.36, R * 0.42)
     mask = np.maximum(mask, p.polygon([(cx - R * 0.3, cy + R * 0.2), (cx + R * 0.26, cy + R * 0.2), (cx + R * 0.22, cy + R * 0.56), (cx - R * 0.28, cy + R * 0.56)]))
     for k, dx in enumerate((-0.25, -0.085, 0.08, 0.24)):

@@ -229,6 +229,7 @@ namespace DontCallMe.UI
             // Keys mean nothing to a finger: their caps leave the screen, and texts name none.
             Loc.ByFinger = Pointing.ByTouch;
             root.EnableInClassList("by-touch", Loc.ByFinger);
+            root.EnableInClassList("in-korean", Loc.Ko);
 
             bool inCall = director != null && director.IsCallActive;
             Transcript.SetVisible(inCall && PhoneView.IsUp);

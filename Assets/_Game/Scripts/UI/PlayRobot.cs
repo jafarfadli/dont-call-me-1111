@@ -292,6 +292,9 @@ namespace DontCallMe.UI
             SceneFlow.PlayDay(day);
             yield return null;
             yield return Until(() => Ui != null && Day != null && Day.Plan != null && Day.Plan.day.day == day, 20f, "the room");
+            // An id the day does not have picks a case at random.
+            if (Day.Plan.variant.id != variant)
+                Report($"ANOTHER CASE {part}asked for {variant}, got {Day.Plan.variant.id}");
             yield return Shot("daycard", 3.4f);
             yield return Tap(Key.Space);
             yield return Shot("seated", 2.6f);
@@ -698,6 +701,19 @@ namespace DontCallMe.UI
                     book.Toggle(mark, mark.key.Substring(mark.key.IndexOf('|') + 1), NotebookView.PlaceName(mark.place));
                 }
             yield return Shot("notebook_full", 1.6f);
+            if (!quick)
+            {
+                // From its top, and in the middle of a long claim.
+                var sheet = Root.Q<ScrollView>(className: "notebook__scroll");
+                float to = sheet.contentContainer.layout.height - sheet.contentViewport.layout.height;
+                sheet.scrollOffset = Vector2.zero;
+                yield return Shot("notebook_top", 0.4f);
+                if (to > 60f)
+                {
+                    sheet.scrollOffset = new Vector2(0f, to * 0.55f);
+                    yield return Shot("notebook_middle", 0.4f);
+                }
+            }
             // Stamped with its own buttons, one claim after the other: the page leads on to the next one by itself.
             var claims = Root.Query(className: "nb-claim--entry").ToList();
             for (int i = 0; i < claims.Count; i++)

@@ -336,7 +336,8 @@ namespace DontCallMe.UI
 
     /// <summary>
     /// The tutorial day's guide: a yellow note at the left edge with the step number, what the last
-    /// thing checked showed (in green, with a tick) and one instruction. It never takes the pointer.
+    /// thing checked showed (in green, with a tick, for a while), what the step is about, the one
+    /// thing to do now in large letters, and a word on why. It never takes the pointer.
     /// </summary>
     public class TutorialCard
     {
@@ -344,10 +345,28 @@ namespace DontCallMe.UI
 
         readonly Label count;
         readonly VisualElement learnedRow;
-        readonly Label learned;
-        readonly Label text;
-        /// <summary>The instruction and the finding on the card, as they were given: the labels' own texts get line breaks.</summary>
-        string shown, shownFound;
+        /// <summary>The lines of the note; what each was given is kept, because the labels' own texts get line breaks.</summary>
+        readonly Line learned, topic, now, aside;
+
+        class Line
+        {
+            public readonly Label label;
+            public string given;
+
+            public Line(string style) => label = UIKit.Text("", style);
+
+            /// <returns>True when the line says something else than before.</returns>
+            public bool Set(string text)
+            {
+                if (given == text)
+                    return false;
+                given = text;
+                if (string.IsNullOrEmpty(text))
+                    return true;
+                label.text = UIKit.KeepTogether(text);
+                return true;
+            }
+        }
 
         public TutorialCard()
         {
@@ -360,29 +379,43 @@ namespace DontCallMe.UI
             Root.Add(head);
             learnedRow = UIKit.Div("tutorial__learned");
             learnedRow.Add(UIKit.Icon("ic_check", "tutorial__learned-icon"));
-            learned = UIKit.Text("", "tutorial__learned-text");
-            learnedRow.Add(learned);
+            learned = new Line("tutorial__learned-text");
+            learnedRow.Add(learned.label);
             learnedRow.Hide(true);
             Root.Add(learnedRow);
-            text = UIKit.Balanced(UIKit.Text("", "tutorial__text"));
-            Root.Add(text);
+            topic = new Line("tutorial__topic");
+            now = new Line("tutorial__text");
+            aside = new Line("tutorial__aside");
+            foreach (var line in new[] { topic, now, aside })
+                Root.Add(UIKit.Balanced(line.label));
+            topic.label.Hide(true);
+            aside.label.Hide(true);
             Root.pickingMode = PickingMode.Ignore;
             Root.Query().ForEach(c => c.pickingMode = PickingMode.Ignore);
         }
 
         /// <summary>Shows a step; the card pops when the instruction changes.</summary>
         /// <param name="found">What the place just checked showed, or null.</param>
-        public void Show(int step, int total, string found, string instruction)
+        /// <param name="about">What the step is about, or null.</param>
+        /// <param name="instruction">The one thing to do now.</param>
+        /// <param name="more">A word on why, or on what comes of it; or null.</param>
+        public void Show(int step, int total, string found, string about, string instruction, string more = null)
         {
-            bool changed = shown != instruction;
             count.text = $"{step}/{total}";
-            if (changed)
-                text.text = UIKit.KeepTogether(instruction);
-            shown = instruction;
-            if (shownFound != found)
-                learned.text = UIKit.KeepTogether(found ?? "");
-            shownFound = found;
-            learnedRow.Hide(string.IsNullOrEmpty(found));
+            if (learned.Set(found))
+            {
+                bool gone = string.IsNullOrEmpty(found);
+                learnedRow.EnableInClassList("tutorial__learned--gone", gone);
+                if (gone)
+                    learnedRow.schedule.Execute(() => learnedRow.Hide(string.IsNullOrEmpty(learned.given))).ExecuteLater(320);
+                else
+                    learnedRow.Hide(false);
+            }
+            bool changed = now.Set(instruction);
+            if (topic.Set(about))
+                topic.label.Hide(string.IsNullOrEmpty(about));
+            if (aside.Set(more))
+                aside.label.Hide(string.IsNullOrEmpty(more));
             Root.AddToClassList("tutorial--on");
             if (!changed)
                 return;

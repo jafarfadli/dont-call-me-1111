@@ -39,7 +39,11 @@ MonoBehaviour:
       text: Hangang Express's own notice says the monitor cleared customs and arrives
         on Friday, with nothing to pay.
       where: "Chats \u2192 Hangang Express, or the calendar by the door"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_courier
@@ -48,7 +52,11 @@ MonoBehaviour:
     - id: taxes
       text: AliStar's message says the import taxes were included at checkout.
       where: "Chats \u2192 AliStar"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_shop
@@ -57,7 +65,11 @@ MonoBehaviour:
         last two digits swapped and belongs to "KR Clearance Service".
       where: "Desk drawer \u2192 Delivery slip, or Computer \u2192 Check a phone
         number"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: slip_number
@@ -66,7 +78,11 @@ MonoBehaviour:
     - id: account_owner
       text: The account belongs to "KR CUSTOMS CLEARANCE", not to Hangang Express.
       where: "Computer \u2192 Check a bank account"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: check_account
@@ -215,7 +231,11 @@ MonoBehaviour:
       text: "Hangang Express's own notice says the monitor is held at customs, with
         \u20A956,600 due and the same account."
       where: "Chats \u2192 Hangang Express, or the calendar by the door"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_courier
@@ -224,7 +244,11 @@ MonoBehaviour:
     - id: taxes
       text: AliStar's message says the import taxes were not included.
       where: "Chats \u2192 AliStar"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: chat_shop
@@ -232,7 +256,11 @@ MonoBehaviour:
       text: 1588-5520, the number calling you, is Hangang Express's official number.
       where: "Desk drawer \u2192 Delivery slip, or Computer \u2192 Check a phone
         number"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: slip_number
@@ -241,7 +269,11 @@ MonoBehaviour:
     - id: account_owner
       text: The account is a virtual account in the name HANGANG EXPRESS (CUSTOMS).
       where: "Computer \u2192 Check a bank account"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: check_account
@@ -390,7 +422,11 @@ MonoBehaviour:
       text: Your calendar says you moved the dentist this morning, to Thursday the
         22nd. There is no appointment today to pay a deposit for.
       where: the calendar by the door
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: cal_today
@@ -400,7 +436,11 @@ MonoBehaviour:
       text: 'She didn''t know what you''re booked in for: "a check-up", when your
         calendar says wisdom tooth.'
       where: "The call \u2192 ask what the appointment is for"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: call_booking
@@ -534,14 +574,22 @@ MonoBehaviour:
       text: 'Your own note for today says it: dentist at 18:30, and the clinic rings
         this afternoon for a 30,000 won deposit.'
       where: the calendar by the door
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: cal_today
     - id: booking
       text: 'She knew your booking: the lower-right wisdom tooth, with Dr. Jang.'
       where: "The call \u2192 ask what the appointment is for"
+      topic: 
+      go: 
+      why: 
       guide: 
+      circle: 
       when:
       - kind: 7
         target: call_booking
@@ -1799,4 +1847,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Friday 9 October
-  builtWith: 20
+  builtWith: 21

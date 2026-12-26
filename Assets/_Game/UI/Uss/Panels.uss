@@ -38,7 +38,8 @@
 
 .news {
     width: 1180px;
-    height: 960px;
+    /* Its top edge starts under the caller's bar, like the drawer's. */
+    height: 912px;
     background-image: url("project://database/Assets/_Game/UI/Sprites/frame_paper.png");
     -unity-slice-left: 44;
     -unity-slice-top: 44;
@@ -205,11 +206,12 @@
 .drawer {
     width: 1240px;
     height: 900px;
-    background-image: url("project://database/Assets/_Game/UI/Sprites/tile_wood.png");
+    background-image: url("project://database/Assets/_Game/UI/Sprites/drawer_inside.png");
+    -unity-background-scale-mode: stretch-to-fill;
     border-width: 5px;
     border-color: var(--ink);
     border-radius: 18px;
-    padding: 26px;
+    padding: 34px;
     flex-direction: row;
 }
 
@@ -328,20 +330,29 @@
     align-items: center;
 }
 
-.calendar__image {
+.calendar__month {
     width: 540px;
     height: 810px;
     margin-right: 28px;
-    -unity-background-scale-mode: scale-to-fit;
+    background-color: #F7F2E6;
     border-width: 4px;
     border-color: var(--ink);
     rotate: -1.5deg;
 }
 
+.calendar__print {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
 /* Today: the same yellow on the month, on the heading and on today's line. */
 .calendar__mark {
     position: absolute;
-    background-color: rgba(255, 214, 10, 0.42);
+    background-color: #FFE684;
     border-radius: 10px;
 }
 

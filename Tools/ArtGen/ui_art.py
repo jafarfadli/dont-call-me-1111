@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import atlas
 import pixel_people as pp
 import tex_prints
-from texlib import OUT as TEX_OUT, ROOT, Canvas, fbm, font_path, hexc, mix, shade, wobble
+from texlib import OUT as TEX_OUT, ROOT, Canvas, fbm, font_path, hexc, ink_stroke, mix, shade, wobble
 
 UI_OUT = os.path.join(ROOT, "Assets", "_Game", "UI", "Sprites")
 
@@ -876,17 +876,26 @@ def crop_image(img, key, atlas_name, out_name, scale=1.0):
     return save(part, out_name)
 
 
+def print_only(img, paper):
+    """A picture without the paper it is printed on: laid on that colour it looks as it did, and
+    a highlighter's stroke between the two shows through the paper but not through the print."""
+    rgb, base = np.asarray(img.convert("RGB")).astype(np.float32), np.array(paper, np.float32)
+    alpha = np.clip(1.0 - (rgb / base).min(axis=2), 0.0, 1.0)
+    ink = np.where(alpha[..., None] > 0.004, base + (rgb - base) / np.maximum(alpha, 0.004)[..., None], np.array(INK, np.float32))
+    out = np.concatenate([np.clip(ink, 0, 255), alpha[..., None] * 255.0], axis=2)
+    return Image.fromarray(np.round(out).astype(np.uint8), "RGBA")
+
+
 def documents():
     crop_atlas("T_Notes_Atlas", "receipt", "notes", "doc_receipt")
     crop_atlas("T_Photos_Atlas", "family", "photos", "photo_family")
-    cal = Image.open(os.path.join(TEX_OUT, "T_Calendar.png")).convert("RGB")
-    save(cal, "board_calendar")
     # The same close-ups written in Korean; ContentBuilder picks "<name>_ko" for the Korean days.
     crop_image(tex_prints.notes_image("ko"), "receipt", "notes", "doc_receipt_ko")
-    save(tex_prints.calendar_image(lang="ko"), "board_calendar_ko")
-    # Day 3's dentist case, when Jiwoo has moved the appointment: the 8th crossed out, the 22nd circled.
-    save(tex_prints.calendar_image(dentist_moved_to=22), "board_calendar_moved")
-    save(tex_prints.calendar_image(lang="ko", dentist_moved_to=22), "board_calendar_moved_ko")
+    # The wall calendar, its print only: the panel lays it on paper with today marked under it. "moved" is for Day 3's
+    # dentist case, when Jiwoo has moved the appointment: the 8th crossed out, the 22nd circled.
+    for name, how in (("board_calendar", {}), ("board_calendar_ko", {"lang": "ko"}), ("board_calendar_moved", {"dentist_moved_to": 22}),
+                      ("board_calendar_moved_ko", {"lang": "ko", "dentist_moved_to": 22})):
+        save(print_only(tex_prints.calendar_image(**how), tex_prints.CALENDAR_PAPER), name)
 
     # Stamps (the Korean one is for the Korean days' bill).
     for name, text, col in (("stamp_paid", "PAID", hexc("B8453A")), ("stamp_paid_ko", "납부완료", hexc("B8453A")),
@@ -908,11 +917,127 @@ def documents():
     save(printed("transfer", 900, 570).resize((600, 380), Image.LANCZOS), "news_photo")
 
 
-# ---------------------------------------------------------------- tiles
+# ---------------------------------------------------------------- desk drawer
 
-def tiles():
-    wood = Image.open(os.path.join(TEX_OUT, "T_Floor_Vinyl.png")).convert("RGB").crop((0, 0, 512, 512)).resize((256, 256), Image.LANCZOS)
-    save(wood, "tile_wood")
+def drawer():
+    """The open desk drawer from above, as large as its panel: a wooden rim, a darker floor of
+    three boards with inked grain, the shadow of the walls, and what gathers in a corner."""
+    w, h, rim = 1240, 900, 20
+    rng = np.random.default_rng(83)
+    floor, dark, light = hexc("8C5E3B"), hexc("5F3B22"), hexc("A97C50")
+    cv = Canvas(w, h, ss=2, mode="RGBA", bg=floor + (255,))
+
+    boards = 3
+    bh = (h - rim * 2) / boards
+    for b in range(boards):
+        y0 = rim + b * bh
+        cv.rect(0, y0, w, y0 + bh, fill=shade(floor, (1.03, 0.96, 1.0)[b]) + (255,))
+        # The grain bends round a knot or two and closes in long flat arches at the heart.
+        knots = [(rng.uniform(320, w - 160), y0 + rng.uniform(0.3, 0.7) * bh, rng.uniform(9, 15))]
+        heart, axis, reach = rng.uniform(200, w - 200), y0 + bh * rng.uniform(0.42, 0.58), rng.uniform(560, 760)
+
+        def bend(x, y):
+            for kx, ky, kr in knots:
+                pull = math.exp(-((x - kx) / (kr * 5.0)) ** 2) * math.exp(-((y - ky) / (kr * 3.4)) ** 2)
+                y += (1 if y >= ky else -1) * pull * kr * 1.5
+            return y
+
+        lines = 15
+        for i in range(lines):
+            v = y0 + (i + 0.5 + rng.uniform(-0.28, 0.28)) * bh / lines
+            off = (v - axis) / bh
+            x = rng.uniform(-60, 40)
+            phase = rng.uniform(0, 6.28)
+            while x < w:
+                length = rng.uniform(140, 520)
+                pts = []
+                for px in np.arange(x, x + length, 7.0):
+                    # Nearer the axis the lines pinch together away from the heart.
+                    squeeze = 1.0 - 0.34 * math.exp(-((px - heart) / reach) ** 2)
+                    pts.append((px, bend(px, axis + off * bh * (0.72 + 0.28 / squeeze) + 2.6 * math.sin(px * 0.0085 + phase))))
+                pts = [q for q in pts if y0 + 3 < q[1] < y0 + bh - 3]
+                if len(pts) > 2:
+                    tone = mix(floor, dark, rng.uniform(0.45, 0.85))
+                    ink_stroke(cv, pts, tone + (255,), rng.uniform(1.2, 2.5), rng, amp=0.5)
+                x += length + rng.uniform(14, 90)
+        for kx, ky, kr in knots:
+            for ring, k in ((1.9, 0.5), (1.35, 0.7), (0.8, 0.95)):
+                cv.ellipse(kx, ky, kr * ring, kr * ring * 0.52, outline=mix(floor, dark, k) + (255,), width=1.8)
+            cv.ellipse(kx, ky, kr * 0.45, kr * 0.25, fill=dark + (255,))
+        if b:
+            joint = [(0, y0), (w, y0)]
+            cv.line(wobble([(x, y + 2.6) for x, y in joint], 0.5, rng), light + (255,), 1.6)
+            cv.line(wobble(joint, 0.6, rng), INK + (255,), 2.6)
+
+    # The walls' shadow on the floor: one flat step, wide under the top and the left wall.
+    dusk = Canvas(w, h, ss=2, mode="RGBA", bg=(0, 0, 0, 0))
+    edge = wobble([(rim + 17, h), (rim + 17, rim + 20), (w, rim + 20)], 1.0, rng, step=9.0)
+    dusk.poly([(0, h), (0, 0), (w, 0)] + edge[::-1], fill=(30, 14, 22, 92))
+
+    # What gathers in a drawer: a pencil, an eraser, two paper clips.
+    things, shade_ = Canvas(w, h, ss=2, mode="RGBA", bg=(0, 0, 0, 0)), Canvas(w, h, ss=2, mode="RGBA", bg=(0, 0, 0, 0))
+
+    def turned(pts, cx, cy, deg):
+        a = math.radians(deg)
+        return [(cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a)) for x, y in pts]
+
+    def piece(pts, fill, cx, cy, deg, width=2.8, cast=True):
+        q = turned(pts, cx, cy, deg)
+        if cast:
+            shade_.poly([(x + 5, y + 7) for x, y in q], fill=(30, 14, 22, 120))
+        things.poly(wobble(q + [q[0]], 0.35, rng, step=6.0), fill=fill + (255,))
+        things.line(wobble(q + [q[0]], 0.35, rng, step=6.0), INK + (255,), width)
+
+    cx, cy, deg = 150, 742, -34
+    piece([(-104, -8), (70, -8), (102, 0), (70, 8), (-104, 8)], hexc("E2A63C"), cx, cy, deg)
+    piece([(70, -8), (102, 0), (70, 8)], hexc("EBCB98"), cx, cy, deg, 2.2, cast=False)
+    piece([(92, -2.6), (102, 0), (92, 2.6)], INK, cx, cy, deg, 1.4, cast=False)
+    piece([(-104, -8), (-82, -8), (-82, 8), (-104, 8)], hexc("A9AEB6"), cx, cy, deg, 2.2, cast=False)
+    piece([(-122, -7.4), (-104, -8), (-104, 8), (-122, 7.4)], hexc("D98078"), cx, cy, deg, 2.4)
+    things.line(turned([(-80, -2.6), (70, -2.6)], cx, cy, deg), hexc("F3CB72") + (255,), 2.4, caps=False)
+    things.line(turned([(-80, 3.2), (70, 3.2)], cx, cy, deg), hexc("B47C22") + (255,), 1.8, caps=False)
+
+    piece(rrect(-33, -19, 33, 19, 5), hexc("F1ECE0"), 226, 806, 14)
+    piece([(-33, -19), (13, -19), (13, 19), (-33, 19)], hexc("53709B"), 226, 806, 14, 2.4, cast=False)
+    things.line(turned([(-24, -7), (5, -7)], 226, 806, 14), hexc("DCE4F0") + (255,), 2.4)
+
+    for cx, cy, deg, s in ((84, 640, 28, 1.0), (124, 612, 104, 0.92)):
+        loop = []
+        for x0, y0, r, a0, a1 in ((-20, 0, 10, 90, 270), (20, 0, 10, -90, 90), (-13, 0, 6.6, 90, 270), (13, 1, 6.6, -90, 60)):
+            loop += [(x0 * s + r * s * math.cos(math.radians(a0 + (a1 - a0) * i / 14)),
+                      y0 * s + r * s * math.sin(math.radians(a0 + (a1 - a0) * i / 14))) for i in range(15)]
+        q = turned(loop, cx, cy, deg)
+        shade_.line([(x + 3, y + 4) for x, y in q], (30, 14, 22, 110), 4.6)
+        things.line(q, INK + (255,), 5.6)
+        things.line(q, hexc("C3C8D0") + (255,), 2.6)
+
+    out = cv.result()
+    out.alpha_composite(dusk.result())
+    out.alpha_composite(shade_.result())
+    out.alpha_composite(things.result())
+
+    # The rim: four walls seen from above, mitred at the corners.
+    walls = Canvas(w, h, ss=2, mode="RGBA", bg=(0, 0, 0, 0))
+    wood = hexc("BC8A57")
+    inner = [(rim, rim), (w - rim, rim), (w - rim, h - rim), (rim, h - rim)]
+    outer = [(0, 0), (w, 0), (w, h), (0, h)]
+    for i, k in enumerate((1.08, 0.94, 0.88, 1.02)):
+        j = (i + 1) % 4
+        walls.poly([outer[i], outer[j], inner[j], inner[i]], fill=shade(wood, k) + (255,))
+        (ax, ay), (bx, by) = outer[i], outer[j]
+        for t in (0.34, 0.68):
+            ox, oy = (0, rim * t) if i == 0 else (-rim * t, 0) if i == 1 else (0, -rim * t) if i == 2 else (rim * t, 0)
+            x = rng.uniform(0.02, 0.08)
+            while x < 0.95:
+                e = min(0.98, x + rng.uniform(0.08, 0.3))
+                ink_stroke(walls, [(ax + (bx - ax) * u + ox, ay + (by - ay) * u + oy) for u in np.linspace(x, e, 24)],
+                           shade(wood, k * 0.74) + (255,), 1.6, rng, amp=0.6)
+                x = e + rng.uniform(0.02, 0.07)
+    for a, b in zip(outer, inner):
+        walls.line([a, b], INK + (255,), 2.2)
+    walls.line(wobble(inner + [inner[0]], 0.6, rng, step=8.0), INK + (255,), 3.6)
+    out.alpha_composite(walls.result())
+    save(out.convert("RGB"), "drawer_inside")
 
 
 # ---------------------------------------------------------------- phone wallpaper
@@ -998,7 +1123,7 @@ def run():
     portraits()
     video_faces()
     documents()
-    tiles()
+    drawer()
     wallpaper()
     menu_glyphs()
     title_icons()

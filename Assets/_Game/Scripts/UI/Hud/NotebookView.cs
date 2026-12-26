@@ -12,8 +12,9 @@ namespace DontCallMe.UI
     /// claim as the caller makes it, with an empty place until the player stamps it TRUE or FALSE, and
     /// under it what the player circled about it. What they want, and the case's name, are
     /// written in once the caller has said so (<see cref="OpenCase"/>). N folds it. A stamped claim folds
-    /// up to its words and its stamp (a click opens it again), and the page moves on to the next one; a
-    /// claim that is scrolled out of the page is named on a strip at that edge.
+    /// up to its words and its stamp (a click opens it again), and the page moves on to the next one. The
+    /// words of a claim that is longer than the page stay at its top, and a claim that is scrolled out of the
+    /// page is named on a strip at that edge.
     /// On a Write day it starts with three empty lines that the player fills by clicking the
     /// caller's lines in the transcript (<see cref="Pinnable"/>).
     /// </summary>
@@ -33,6 +34,12 @@ namespace DontCallMe.UI
         readonly Label full;
         readonly Label foldKey;
         readonly Dictionary<string, List<MarkPlace>> hints;
+        /// <summary>
+        /// Where the page is gliding: nowhere, to a whole line (its foot, where the stamps are, if it is taller than the
+        /// page), to a line's own words, to the top with the case, or to the end.
+        /// </summary>
+        enum Aim { None, Line, Words, Top, End }
+
         /// <summary>The claims on the page: what each line shows, in order.</summary>
         readonly List<(NoteEntry entry, VisualElement box)> lines = new List<(NoteEntry entry, VisualElement box)>();
         readonly More above, below;
@@ -46,6 +53,7 @@ namespace DontCallMe.UI
         /// <summary>The line the page is gliding to, and how long it still waits before it moves.</summary>
         NoteEntry toward;
         float glideIn;
+        Aim aim;
         IVisualElementScheduledItem glide;
         IVisualElementScheduledItem fullItem;
 
@@ -90,8 +98,9 @@ namespace DontCallMe.UI
             c.Add(full);
             c.Add(UIKit.Balanced(UIKit.Text(Loc.T("One false claim is enough to hang up."), "notebook__rule")));
             body.Add(scroll);
-            above = new More("nb-more--up", "▲", GlideTo);
-            below = new More("nb-more--down", "▼", GlideTo);
+            above = new More("nb-more--up", "▲", (entry, words) => GlideTo(entry, 0, entry == null ? Aim.Top : words ? Aim.Words : Aim.Line));
+            below = new More("nb-more--down", "▼", (entry, words) => GlideTo(entry, 0, entry == null ? Aim.End : Aim.Line));
+            above.RegisterCallback<GeometryChangedEvent>(_ => ShowMore());
             body.Add(above);
             body.Add(below);
             Root.Add(body);
@@ -99,8 +108,8 @@ namespace DontCallMe.UI
             scroll.contentViewport.RegisterCallback<GeometryChangedEvent>(_ => ShowMore());
             scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(_ => ShowMore());
             // The player's own scrolling comes first.
-            scroll.RegisterCallback<WheelEvent>(_ => toward = null, TrickleDown.TrickleDown);
-            scroll.verticalScroller.RegisterCallback<PointerDownEvent>(_ => toward = null, TrickleDown.TrickleDown);
+            scroll.RegisterCallback<WheelEvent>(_ => aim = Aim.None, TrickleDown.TrickleDown);
+            scroll.verticalScroller.RegisterCallback<PointerDownEvent>(_ => aim = Aim.None, TrickleDown.TrickleDown);
 
             notebook.Changed += Rebuild;
             notebook.EntryAdded += Flash;
@@ -172,13 +181,12 @@ namespace DontCallMe.UI
 
         // ---------------------------------------------------------------- moving through the page
 
-        void GlideTo(NoteEntry entry) => GlideTo(entry, 0);
-
         /// <summary>Scrolls to a line in one smooth move, after a moment.</summary>
-        void GlideTo(NoteEntry entry, long afterMs)
+        void GlideTo(NoteEntry entry, long afterMs, Aim at = Aim.Line)
         {
-            if (entry == null)
+            if (entry == null && (at == Aim.Line || at == Aim.Words))
                 return;
+            aim = at;
             toward = entry;
             glideIn = afterMs / 1000f;
             glide ??= scroll.schedule.Execute(Glide).Every(10);
@@ -188,12 +196,16 @@ namespace DontCallMe.UI
         void Glide(TimerState timer)
         {
             float dt = Mathf.Min(timer.deltaTime / 1000f, 0.05f);
-            if (toward != null && (glideIn -= dt) > 0f)
+            // Not while a stamp is landing: its claim folds up right after, and everything below it moves.
+            if (aim != Aim.None && ((glideIn -= dt) > 0f || landing != null))
                 return;
-            var box = lines.Find(l => l.entry == toward).box;
-            float now = scroll.scrollOffset.y, to = toward == null || box == null ? now : Place(box);
-            if (float.IsNaN(to) || Mathf.Abs(to - now) < 0.5f)
+            float now = scroll.scrollOffset.y, to = Place(now);
+            // The lines have just been written again and have no place on the page yet.
+            if (float.IsNaN(to))
+                return;
+            if (Mathf.Abs(to - now) < 0.5f)
             {
+                aim = Aim.None;
                 toward = null;
                 glide.Pause();
                 return;
@@ -202,16 +214,23 @@ namespace DontCallMe.UI
         }
 
         /// <summary>
-        /// Where the page has to stand for the whole line to show, moving it no farther than needed. A line taller than the
-        /// page shows its foot, where the stamps are.
+        /// Where the page has to stand for what it glides to. For a whole line it moves no farther than needed; a line taller
+        /// than the page shows its foot, where the stamps are.
         /// </summary>
-        float Place(VisualElement box)
+        float Place(float now)
         {
             // Clear of the strips at the page's edges.
             const float Edge = 38f;
-            float page = scroll.contentViewport.layout.height, now = scroll.scrollOffset.y;
+            float page = scroll.contentViewport.layout.height;
             float end = Mathf.Max(0f, scroll.contentContainer.layout.height - page);
+            if (aim == Aim.Top || aim == Aim.End)
+                return aim == Aim.Top ? 0f : end;
+            var box = lines.Find(l => l.entry == toward).box;
+            if (aim == Aim.None || box == null)
+                return now;
             var (top, bottom) = Span(box);
+            if (aim == Aim.Words)
+                return Mathf.Min(top, end);
             bool tall = bottom - top > page - 2f * Edge;
             float to = tall || bottom + Edge > now + page ? bottom + Edge - page
                      : top - Edge < now ? top - Edge : now;
@@ -228,29 +247,80 @@ namespace DontCallMe.UI
             return (top, top + box.layout.height);
         }
 
-        /// <summary>The strips at the page's edges: the nearest claim whose stamps are above the page, and the nearest below it.</summary>
+        /// <summary>
+        /// The strips at the page's edges. At the top: the words of the claim the page is in, once they have been scrolled
+        /// out while its notes and stamps are still to be seen; or else the nearest claim whose stamps are above the page, or
+        /// the case. At the bottom: the nearest claim whose stamps are below, or that something else is (the lines still
+        /// empty, notes without a claim). A strip is as high as it takes to cut no line of text in half.
+        /// </summary>
         void ShowMore()
         {
-            // The strips cover this much of the page; a claim's row of stamps is this far from its foot.
+            // The strips cover at least this much of the page; a claim's row of stamps is this far from its foot.
             const float Strip = 32f, Stamps = 40f;
             float page = scroll.contentViewport.layout.height, now = scroll.scrollOffset.y;
-            NoteEntry up = null, down = null;
+            NoteEntry up = null, down = null, within = null;
+            bool more = false;
             if (page > 0f && lines.Count > 0)
             {
                 float foot = now + page;
+                more = now > 6f;
                 if (Span(lines[lines.Count - 1].box).bottom > foot + 1f)
                     foot -= Strip;
                 foreach (var (entry, box) in lines)
                 {
-                    float bottom = Span(box).bottom;
-                    if (bottom - Stamps < now + Strip && now > 0f)
+                    var (top, bottom) = Span(box);
+                    if (more && top + 6f < now && bottom - Stamps - Strip > now + Strip)
+                        within = entry;
+                    if (bottom - Stamps < now + Strip && more)
                         up = entry;
                     else if (down == null && bottom > foot + 1f)
                         down = entry;
                 }
             }
-            above.Set(up, Number(up));
-            below.Set(down, Number(down));
+            float strip = Strip;
+            if (within != null)
+                strip = above.SetWords(Number(within), Short(within.Quotes[0], Loc.Ko ? 30 : 56), within, asked != null && within.claim?.id == asked);
+            else
+                above.Set(up != null ? Loc.F("Claim {0}", Number(up)) : more ? Loc.T("The case") : null, up);
+            bool rest = down == null && page > 0f && claimsBox.childCount > lines.Count && claimsBox.layout.yMax > now + page + 12f;
+            below.Set(down != null ? Loc.F("Claim {0}", Number(down)) : rest ? Loc.T("More") : null, down);
+            if (more)
+                above.style.height = Mathf.Min(page / 3f, Clear(now + strip, up: false) - now);
+            if (down != null || rest)
+                below.style.height = Mathf.Min(page / 3f, now + page - Clear(now + page - Strip, up: true));
+        }
+
+        /// <summary>The place nearest to this one on the page, up or down from it, where no line of text and no button is cut.</summary>
+        float Clear(float place, bool up)
+        {
+            for (int again = 0; again < 4; again++)
+            {
+                float before = place;
+                // No sliver of a note's white paper either.
+                scroll.contentContainer.Query(className: "nb-pin").ForEach(pin =>
+                {
+                    var at = pin.ChangeCoordinatesTo(scroll.contentContainer, new Rect(0f, 0f, pin.layout.width, pin.layout.height));
+                    if (up && place > at.yMin && place < at.yMin + 8f)
+                        place = at.yMin;
+                    else if (!up && place < at.yMax && place > at.yMax - 8f)
+                        place = at.yMax;
+                });
+                scroll.contentContainer.Query<TextElement>().ForEach(text =>
+                {
+                    if (string.IsNullOrEmpty(text.text) || text.resolvedStyle.display == DisplayStyle.None)
+                        return;
+                    var at = text.ChangeCoordinatesTo(scroll.contentContainer, new Rect(0f, 0f, text.layout.width, text.layout.height));
+                    if (float.IsNaN(at.height) || at.yMin >= place - 0.5f || at.yMax <= place + 0.5f)
+                        return;
+                    // Between two lines of a longer text; a button or a stamp is one piece.
+                    int rows = text is Label && text.childCount == 0 ? Mathf.Max(1, Mathf.RoundToInt(at.height / (text.resolvedStyle.fontSize * 1.25f))) : 1;
+                    float row = at.height / rows, cut = (place - at.yMin) / row;
+                    place = at.yMin + row * (up ? Mathf.Floor(cut + 0.02f) : Mathf.Ceil(cut - 0.02f));
+                });
+                if (Mathf.Abs(place - before) < 0.5f)
+                    break;
+            }
+            return place;
         }
 
         int Number(NoteEntry entry) => lines.FindIndex(l => l.entry == entry) + 1;
@@ -269,14 +339,19 @@ namespace DontCallMe.UI
             }
         }
 
-        /// <summary>A strip at an edge of the page: which way, and "Claim 1".</summary>
+        /// <summary>
+        /// A strip at an edge of the page: which way, and what is there ("Claim 1", or the case at the top); or the words of
+        /// the claim the page is in.
+        /// </summary>
         class More : VisualElement
         {
-            readonly Label text;
+            readonly Label text, number, words;
+            readonly VisualElement claim;
             readonly string arrow;
             NoteEntry entry;
+            bool worded;
 
-            public More(string edge, string arrow, System.Action<NoteEntry> go)
+            public More(string edge, string arrow, System.Action<NoteEntry, bool> go)
             {
                 this.arrow = arrow;
                 AddToClassList("nb-more");
@@ -284,21 +359,55 @@ namespace DontCallMe.UI
                 text = UIKit.Text("", "nb-more__text");
                 text.pickingMode = PickingMode.Ignore;
                 Add(text);
+                claim = UIKit.Div("nb-more__claim");
+                claim.pickingMode = PickingMode.Ignore;
+                claim.Add(number = UIKit.Text("", "nb-claim__n"));
+                claim.Add(words = UIKit.Text("", "nb-more__words"));
+                claim.Add(UIKit.Text(arrow, "nb-more__way"));
+                foreach (var part in claim.Children())
+                    part.pickingMode = PickingMode.Ignore;
+                Add(claim);
                 RegisterCallback<ClickEvent>(e =>
                 {
                     Sfx.Play(Sfx.Paper, 0.3f);
-                    go(entry);
+                    go(entry, worded);
                     e.StopPropagation();
                 });
-                Set(null, 0);
+                Set(null, null);
             }
 
-            public void Set(NoteEntry entry, int number)
+            /// <summary>What the strip names (null: no strip), and the claim it leads to (null: the top of the page).</summary>
+            public void Set(string what, NoteEntry entry)
             {
                 this.entry = entry;
-                this.Hide(entry == null);
-                if (entry != null)
-                    text.text = arrow + "  " + Loc.F("Claim {0}", number);
+                this.Hide(what == null);
+                Wear(false, false);
+                if (what != null)
+                    text.text = arrow + "  " + what;
+            }
+
+            /// <summary>The strip carries a claim's own words. Returns how high it has to be for them.</summary>
+            public float SetWords(int number, string quote, NoteEntry entry, bool asked)
+            {
+                this.entry = entry;
+                this.Hide(false);
+                Wear(true, asked);
+                this.number.text = number.ToString();
+                quote = UIKit.KeepTogether(quote);
+                words.text = quote;
+                float room = words.layout.width;
+                float high = room > 1f ? words.MeasureTextSize(quote, room, MeasureMode.Exactly, 0f, MeasureMode.Undefined).y : 0f;
+                // Before the first layout: one line. It is measured again as soon as the strip has its width.
+                return Mathf.Max(24f, high) + 10f;
+            }
+
+            void Wear(bool worded, bool asked)
+            {
+                this.worded = worded;
+                text.Hide(worded);
+                claim.Hide(!worded);
+                EnableInClassList("nb-more--words", worded);
+                EnableInClassList("nb-more--asked", asked);
             }
         }
 
@@ -519,7 +628,7 @@ namespace DontCallMe.UI
             // The dots stay with the last word, and what is quoted stays in its quotes.
             int last = kept.LastIndexOf(' ') + 1;
             string close = kept.Split('"').Length % 2 == 0 ? "\"" : "";
-            return $"{kept.Substring(0, last)}<nobr>{kept.Substring(last)} …{close}</nobr>";
+            return $"{UIKit.Grouped(kept.Substring(0, last))}<nobr>{kept.Substring(last)} …{close}</nobr>";
         }
 
         static readonly Regex Title = new Regex(@"\b(Mr|Ms|Mrs|Dr|No)\.$");

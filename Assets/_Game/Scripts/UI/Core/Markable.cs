@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DontCallMe.Data;
 using DontCallMe.Flow;
 using UnityEngine.UIElements;
@@ -12,6 +13,28 @@ namespace DontCallMe.UI
     /// </summary>
     public static class Markable
     {
+        /// <summary>The items in the panels and apps that are open now, and the mark each one stands for.</summary>
+        static readonly List<(VisualElement item, string mark)> open = new List<(VisualElement, string)>();
+
+        /// <summary>The item for this mark can be seen and circled now.</summary>
+        public static bool InSight(string markId)
+        {
+            foreach (var (item, mark) in open)
+                if (mark == markId && Seen(item))
+                    return true;
+            return false;
+        }
+
+        static bool Seen(VisualElement item)
+        {
+            if (item.panel == null || !(item.worldBound.height > 1f))
+                return false;
+            for (var e = item; e != null; e = e.hierarchy.parent)
+                if (e.resolvedStyle.display == DisplayStyle.None || e.resolvedStyle.visibility == Visibility.Hidden)
+                    return false;
+            return true;
+        }
+
         /// <param name="text">The item as the notebook quotes it.</param>
         /// <param name="where">Where it was, e.g. "Desk drawer · Lease contract".</param>
         /// <param name="handle">
@@ -47,11 +70,21 @@ namespace DontCallMe.UI
                     label.text = Loc.T(on ? "Circled" : "Circle");
             }
 
-            Action changed = Refresh;
-            item.RegisterCallback<AttachToPanelEvent>(_ => notebook.Changed += changed);
-            item.RegisterCallback<DetachFromPanelEvent>(_ => notebook.Changed -= changed);
+            void Opened()
+            {
+                notebook.Changed += Refresh;
+                open.RemoveAll(o => o.item.panel == null);
+                open.Add((item, mark.id));
+            }
+
+            item.RegisterCallback<AttachToPanelEvent>(_ => Opened());
+            item.RegisterCallback<DetachFromPanelEvent>(_ =>
+            {
+                notebook.Changed -= Refresh;
+                open.RemoveAll(o => o.item == item);
+            });
             if (item.panel != null)
-                notebook.Changed += changed;
+                Opened();
             // A long line gets a long flat ring, a block a rounder one.
             item.RegisterCallback<GeometryChangedEvent>(e =>
             {

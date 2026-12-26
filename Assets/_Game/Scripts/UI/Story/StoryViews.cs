@@ -321,6 +321,9 @@ namespace DontCallMe.UI
             Root.Add(UIKit.Balanced(UIKit.Text(intro, "story-recovery__intro")));
             time = UIKit.Text("", "story-recovery__time");
             Root.Add(time);
+            // What to do, right under the clock that asks for it.
+            status = UIKit.Balanced(UIKit.Text(Loc.T("Call from the phone's contacts, or with the number keys. The clock keeps running while you talk."), "story-recovery__status"), true);
+            Root.Add(status);
             Root.Add(UIKit.Text(risk, "story-recovery__risk"));
             var bar = UIKit.Div("story-recovery__bar");
             gone = UIKit.Div("story-recovery__gone");
@@ -334,13 +337,11 @@ namespace DontCallMe.UI
             legend.Add(lost);
             legend.Add(left);
             Root.Add(legend);
-            status = UIKit.Balanced(UIKit.Text(Loc.T("Call from the phone's contacts, or with the number keys. The clock keeps running while you talk."), "story-recovery__status"));
-            Root.Add(status);
             calls = UIKit.Div("story-recovery__calls");
             Root.Add(calls);
             done = UIKit.Btn(Loc.T("Done"), () => DoneClicked?.Invoke(), "btn--green");
-            done.SetEnabled(false);
             Root.Add(done);
+            SetDone(false);
         }
 
         public void SetTime(float seconds, bool urgent)
@@ -379,7 +380,8 @@ namespace DontCallMe.UI
             calls.Add(row);
         }
 
-        public void SetDone(bool on) => done.SetEnabled(on);
+        /// <summary>The way on is not there until somebody has been called.</summary>
+        public void SetDone(bool on) => done.Hide(!on);
     }
 
     /// <summary>The clock running back from 23:40 to the same morning.</summary>
@@ -459,14 +461,17 @@ namespace DontCallMe.UI
                 grid.Add(cell);
             }
             box.Add(grid);
-            box.Add(Question(Loc.T("Do you want to play chapter 2?"), "chapter2", answer, Loc.T("Yes, now"), Loc.T("Maybe later"), Loc.T("No")));
-            box.Add(Question(Loc.T("Who do you think is feeding the scammers?"), "suspect", answer,
-                             Loc.T("Taemin"), Loc.T("Ms. Seo"), Loc.T("Manager Oh"), Loc.T("Arin"), Loc.T("No idea")));
+            // How the day went above; what the player is asked in a box of its own.
+            var asks = UIKit.Div("story-end__asks");
+            asks.Add(Question(Loc.T("Do you want to play chapter 2?"), "chapter2", answer, Loc.T("Yes, now"), Loc.T("Maybe later"), Loc.T("No")));
+            asks.Add(Question(Loc.T("Who do you think is feeding the scammers?"), "suspect", answer,
+                              Loc.T("Taemin"), Loc.T("Ms. Seo"), Loc.T("Manager Oh"), Loc.T("Arin"), Loc.T("No idea")));
             var notes = new TextField { multiline = true };
             notes.AddToClassList("story-end__notes");
             notes.textEdition.placeholder = Loc.T("Anything confusing, or anything you loved? (optional)");
             notes.RegisterValueChangedCallback(e => answer("notes", e.newValue));
-            box.Add(notes);
+            asks.Add(notes);
+            box.Add(asks);
             box.Add(UIKit.Text(Loc.T("\"Save results\" writes your choices and answers to a file for the people who make this game. Nothing is sent by itself."), "story-card__note"));
             var buttons = UIKit.Div("modal__buttons");
             buttons.Add(UIKit.Btn(Loc.T("Main menu"), menu));

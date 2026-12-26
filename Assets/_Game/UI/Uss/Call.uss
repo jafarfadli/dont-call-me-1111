@@ -944,7 +944,11 @@
 }
 
 /* What the place just checked showed. */
+.tutorial__learned--gone { opacity: 0; }
+
 .tutorial__learned {
+    transition-property: opacity;
+    transition-duration: 0.3s;
     flex-direction: row;
     align-items: flex-start;
     margin: 2px 0 10px 0;
@@ -964,9 +968,24 @@
     color: #143A13;
 }
 
-.tutorial__text {
-    font-size: 21px;
+/* The question of the step, the one thing to do now, and why. */
+.tutorial__topic {
+    margin-bottom: 6px;
+    font-size: 18px;
+    color: #4A4150;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.tutorial__text {
+    font-size: 24px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.tutorial__aside {
+    margin-top: 7px;
+    font-size: 18px;
+    color: #4A4150;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
 }
 
 /* ---------------------------------------------------------------- the case notebook
@@ -1059,18 +1078,18 @@
 .notebook__fact-label {
     width: 78px;
     flex-shrink: 0;
-    font-size: 15px;
+    font-size: 17px;
     color: var(--muted);
 }
 
 .notebook__fact-value {
     flex-shrink: 1;
-    font-size: 15px;
+    font-size: 17px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
 .notebook__empty {
-    font-size: 17px;
+    font-size: 18px;
     color: var(--muted);
     margin: 10px 0 4px 0;
 }
@@ -1124,10 +1143,36 @@
 
 .nb-more:hover .nb-more__text { background-color: #4A3F54; }
 
+/* The words of the claim the page is in, once they are scrolled out. */
+.nb-more--words {
+    align-items: stretch;
+    justify-content: flex-start;
+    border-color: var(--ink);
+}
+.nb-more--asked { background-color: #F5E28D; }
+
+.nb-more__claim {
+    flex-direction: row;
+    padding: 4px 6px 4px 4px;
+}
+.nb-more__words {
+    flex-grow: 1;
+    flex-basis: 0;
+    font-size: 18px;
+}
+.nb-more__way {
+    margin: 3px 0 0 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
 .nb-claim__top {
     flex-direction: row;
     padding-right: 86px;
 }
+/* The Korean stamps are two letters wide, and an account number with its ending needs the room. */
+.in-korean .nb-claim__top { padding-right: 68px; }
+
 
 .nb-claim__n {
     width: 24px;
@@ -1141,7 +1186,7 @@
 .nb-claim__quote {
     flex-shrink: 1;
     margin-bottom: 3px;
-    font-size: 18px;
+    font-size: 20px;
 }
 
 .nb-claim--loose .nb-claim__quote { color: var(--muted); }
@@ -1170,7 +1215,7 @@
 
 .nb-claim__more {
     margin: 4px 0 0 24px;
-    font-size: 14px;
+    font-size: 16px;
     color: var(--muted);
 }
 
@@ -1191,7 +1236,7 @@
 
 .nb-claim__hint {
     margin: 6px 0 0 24px;
-    font-size: 15px;
+    font-size: 17px;
     color: #264296;
 }
 
@@ -1203,11 +1248,11 @@
     border-color: #264296;
 }
 
-.nb-pin__text { font-size: 15px; }
+.nb-pin__text { font-size: 17px; }
 
 .nb-pin__where {
     margin-top: 2px;
-    font-size: 13px;
+    font-size: 15px;
     color: var(--muted);
 }
 
@@ -1219,8 +1264,8 @@
 
 .nb-stamp-btn {
     margin: 0 8px 0 0;
-    padding: 3px 10px 1px 10px;
-    font-size: 16px;
+    padding: 3px 11px 1px 11px;
+    font-size: 18px;
     letter-spacing: 1px;
     background-color: rgba(255, 253, 246, 0.6);
     border-width: 2px;
@@ -1235,11 +1280,11 @@
 .nb-stamp-btn--true.nb-stamp-btn--on:enabled:hover { background-color: #3F7F3A; color: #FFFFFF; }
 .nb-stamp-btn--false.nb-stamp-btn--on,
 .nb-stamp-btn--false.nb-stamp-btn--on:enabled:hover { background-color: var(--red); color: #FFFFFF; }
-.nb-stamp-btn:disabled { opacity: 0.35; }
+.nb-stamp-btn:disabled { opacity: 0.55; }
 
 .nb-claim__wait {
     flex-shrink: 1;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--muted);
 }
 
@@ -1248,20 +1293,20 @@
 .nb-claim__hint--loose { margin: 2px 0 2px 0; }
 
 .notebook__write {
-    font-size: 15px;
+    font-size: 17px;
     color: #264296;
     margin: 0 0 6px 0;
 }
 
 .notebook__full {
-    font-size: 15px;
+    font-size: 17px;
     color: var(--red);
     margin: 6px 0 0 0;
 }
 
 .nb-slot__text {
     flex-shrink: 1;
-    font-size: 16px;
+    font-size: 18px;
     color: var(--muted);
 }
 
@@ -1275,7 +1320,7 @@
     flex-shrink: 0;
     margin: 0 0 0 6px;
     padding: 2px 8px 1px 8px;
-    font-size: 13px;
+    font-size: 15px;
     color: var(--muted);
     background-color: rgba(0, 0, 0, 0);
     border-width: 0;
@@ -1303,8 +1348,8 @@
     display: none;
     align-self: flex-start;
     margin-top: 6px;
-    padding: 2px 8px 1px 8px;
-    font-size: 13px;
+    padding: 2px 9px 2px 9px;
+    font-size: 15px;
     letter-spacing: 1px;
     color: #17121A;
     background-color: #F2C230;
@@ -1316,9 +1361,9 @@
 /* An answer that can be circled, on a Write day (a click on the line itself pins it). */
 .mark-handle {
     align-self: flex-start;
-    margin-top: 6px;
-    padding: 2px 8px 1px 8px;
-    font-size: 13px;
+    margin-top: 7px;
+    padding: 4px 12px 4px 12px;
+    font-size: 16px;
     letter-spacing: 1px;
     color: #17121A;
     background-color: rgba(255, 255, 255, 0.7);
