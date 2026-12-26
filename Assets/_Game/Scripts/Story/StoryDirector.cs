@@ -435,7 +435,7 @@ namespace DontCallMe.Story
                     ? L($"{left} left. Enough for Mr. Gu, and not much after that.", $"남은 돈 {left}. 구 실장한테 줄 돈은 된다. 주고 나면 얼마 안 남는다.")
                     : L($"{left} left. Short of the ₩2,000,000 due on Sunday.", $"남은 돈 {left}. 일요일까지 줘야 할 200만 원에는 모자란다."));
             if (talkTonight)
-                yield return Say(null, L("We were going to talk tonight, all of us. Nobody brought it up.", "오늘 밤에 다 같이 얘기하기로 했는데, 아무도 먼저 꺼내지 않았다."));
+                yield return Say("think", L("We were going to talk tonight, all of us. Nobody brought it up.", "오늘 밤에 다 같이 얘기하기로 했는데, 아무도 먼저 꺼내지 않았다."));
             if (siwooRan)
                 yield return Say(null, L("Siwoo ran all the way to the bank. He hasn't said a word since.", "시우는 은행까지 뛰어갔다 왔다. 그 뒤로 한마디도 안 한다."));
             if (Flag("momLost"))
@@ -471,7 +471,7 @@ namespace DontCallMe.Story
             stage.SetChairFallen(true);
             stage.MomDown.SetActive(true);
             music.Play(tenseLoop, null, 4f);
-            ev.Move(stage.Mark("eye_night"), stage.Mark("night_door"), 0.8f, 62f);
+            ev.Move(stage.Mark("eye_night"), stage.ThudView, 0.8f, 62f);
             yield return Say(null, L("A thud from the kitchen.", "부엌에서 쿵 하는 소리."));
             ev.Move(stage.Mark("eye_fall"), stage.FallView, 1.7f, 62f);
             yield return Say(null, L("Mom is on the floor, one hand on her chest.", "엄마가 가슴에 손을 얹은 채 바닥에 쓰러져 있다."));
@@ -483,13 +483,14 @@ namespace DontCallMe.Story
                 stage.Actor("arin").Appear(stage.Mark("arin"), comingFrom: Vector3.Lerp(stage.Mark("arin"), stage.Mark("door"), 0.9f), stand: 0.42f);
                 stage.View.Look(stage.BedsideView, 1.1f, 66f);
                 yield return Say("arin", L("I've got her. Hold her hand. I'm calling 119.", "내가 볼게. 손 잡아 드려. 119 부를게."));
-                yield return Say(null, L("You are not alone in the room. That is the only thing tonight that is not falling apart.", "방 안에 혼자가 아니다. 오늘 밤 무너지지 않은 건 그것 하나뿐이다."));
+                yield return Say(null, L("You are not alone in the room. That is the only thing tonight that is not falling apart.", "이제 혼자가 아니다. 오늘 밤 무너지지 않은 건 그것 하나뿐이다."));
             }
             else
             {
                 yield return Say(null, L("No one else is awake. Your hands shake on the screen: 1, 1, 9.", "깨어 있는 사람은 아무도 없다. 화면 위에서 손이 떨린다. 1, 1, 9."));
             }
             music.Stop(1.5f);
+            boxWanted = false;
             var watch = stage.Find("PROP_Watch");
             ev.Move(stage.Mark("eye_watch"), watch.position, 1.8f, 46f);
             Leave("arin");
@@ -842,7 +843,7 @@ namespace DontCallMe.Story
             if (chaosTold)
                 return;
             chaosTold = true;
-            bar.Explain(L("Chaos: how far this day slips out of Doyun's hands. Lies and losses push it up. Honesty brings it down.", "혼돈: 오늘 하루가 도윤의 손에서 얼마나 벗어났는지. 거짓말하거나 손해를 보면 오르고, 솔직하면 내려간다."));
+            bar.Explain(L("Chaos: how far this day slips out of Doyun's hands. Lies and losses push it up. Honesty brings it down.", "혼란: 오늘 하루가 얼마나 걷잡을 수 없이 흘러가는지. 거짓말하거나 손해를 보면 오르고, 솔직하면 내려간다."));
         }
 
         bool chaosTold;
@@ -1119,7 +1120,7 @@ namespace DontCallMe.Story
             // How it went, and why: what the chaos did, and what gave each caller away.
             var stats = new List<(string, string, string)>
             {
-                (L("Chaos", "혼돈"), $"{chaos} / 100", Flag("toldArin")
+                (L("Chaos", "혼란"), $"{chaos} / 100", Flag("toldArin")
                     ? L("You told Arin the truth, and she came.", "아린에게 사실대로 말했고, 아린이 와 주었다.")
                     : chaos < 50 ? L("Under 50, Arin sensed something and came.", "50보다 낮아서 아린이 낌새를 채고 와 주었다.")
                                  : L("At 50 or more, with Arin told nothing, no one came.", "50 이상인데 아린에게 말하지도 않아서 아무도 오지 않았다.")),
@@ -1129,14 +1130,14 @@ namespace DontCallMe.Story
                 (L("Taemin's favour", "태민의 부탁"), lent ? L("You lent your account", "계좌를 빌려줬다") : L("You said no", "거절했다"),
                     L("Lending an account is a crime, even to a friend.", "친구에게라도 계좌를 빌려주는 건 불법이다.")),
                 (L("12:30, the loan call", "12:30 대출 전화"), real
-                    ? Flag("booked") ? L("The real bank: booked", "진짜 은행: 예약함") : L("The real bank: hung up", "진짜 은행: 끊음")
-                    : Flag("paidLoan") ? L("A scam: you paid", "사기: 돈을 보냄") : L("A scam: you hung up", "사기: 끊음"), real
-                    ? L("1599-0000 is the bank's own number, it knew your inquiry and it asked for no money.", "1599-0000은 은행 대표번호다. 상담원은 내 문의를 알고 있었고 돈도 요구하지 않았다.")
+                    ? Flag("booked") ? L("The real bank: booked", "진짜 은행: 상담 예약함") : L("The real bank: hung up", "진짜 은행: 전화를 끊음")
+                    : Flag("paidLoan") ? L("A scam: you paid", "사기: 돈을 보냄") : L("A scam: you hung up", "사기: 전화를 끊음"), real
+                    ? L("It knew your inquiry and asked for no money. In doubt, hang up and call 1599-0000 yourself.", "내 문의를 알고 있었고 돈도 요구하지 않았다. 의심되면 끊고 1599-0000으로 직접 걸면 된다.")
                     : L("A three-day-old 070 number, and a repayment into a person's account. No bank works that way.", "개통 3일 된 070 번호에, 개인 계좌로 갚으라는 말. 그런 은행은 없다.")),
                 (L("16:50, the police call", "16:50 경찰 전화"), lent
                     ? Flag("cooperated") ? L("The real police: you'll go", "진짜 경찰: 가기로 함") : L("The real police: you dodged", "진짜 경찰: 피함")
-                    : Flag("movedSavings") ? L("A fake: you moved your savings", "가짜: 예금을 옮김") : L("A fake: you hung up", "가짜: 끊음"), lent
-                    ? L("The station's own line. The detective asked for nothing by phone, only to come in.", "경찰서 번호였고, 전화로는 아무것도 요구하지 않고 직접 오라고만 했다.")
+                    : Flag("movedSavings") ? L("A fake: you moved your savings", "가짜: 예금을 옮김") : L("A fake: you hung up", "가짜: 전화를 끊음"), lent
+                    ? L("The detective asked for nothing by phone, only that you come in. In doubt, call the station yourself.", "전화로는 아무것도 요구하지 않고 직접 오라고만 했다. 의심되면 경찰서로 직접 걸어 보면 된다.")
                     : L("Real police never have you move money or keep a secret from your family.", "진짜 경찰은 돈을 옮기라고도, 가족에게 숨기라고도 하지 않는다.")),
                 (L("19:00, the money", "19:00 돈"), Flag("momLost") ? L("Mom's savings are gone", "엄마의 예금을 잃음")
                     : flags.ContainsKey("saved") ? recovered > 0
@@ -1161,7 +1162,7 @@ namespace DontCallMe.Story
             Report("end", Results());
         }
 
-        void SaveResults(bool open) => PlaytestLog.SaveText($"story-{runName}.json", Results(), open);
+        bool SaveResults(bool open) => PlaytestLog.SaveText($"story-{runName}.json", Results(), open);
 
         void Again() => LeaveTo(SceneFlow.StartStory);
 
@@ -1233,6 +1234,7 @@ namespace DontCallMe.Story
             if (box == null)
                 return;
             box.SetVisible(boxWanted && !ui.PhoneView.IsUp && !director.IsBusy && !ui.CardOpen);
+            bar.KeepClearOfPhone(ui.PhoneView.IsUp);
             if (Pointing.Pressed)
                 pressOnRoom = Free && !lockedBefore && !ui.IsPointerOverUI();
             if (Free)

@@ -187,8 +187,12 @@ MonoBehaviour:
   video:
     face: vc_yuna
     faked: 1
-    faceNote: 
-    waveNote: 
+    lips:
+      real: 
+      faked: 
+    wave:
+      real: 
+      faked: 
   training:
     kind: "\uAC00\uC871\xB7\uC9C0\uC778 \uC0AC\uCE6D"
     title: "\uC77C\uBCF8\uC5D0\uC11C \uAC78\uB824 \uC628 \uCE5C\uAD6C\uC758 \uC601\uC0C1\uD1B5\uD654"

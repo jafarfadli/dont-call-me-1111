@@ -383,8 +383,8 @@ namespace DontCallMe.UI
                 yield break;
             Press(Loc.T("Your week"));
             yield return Shot("week", 7f);
-            Press(Loc.T("Save as a picture"));
-            yield return Wait(1.5f);
+            yield return Save("Save as a picture");
+            yield return Wait(0.5f);
             string saved = Path.Combine(PictureFile.Folder, "dont-call-me-week.png");
             if (File.Exists(saved))
                 File.Copy(saved, Path.Combine(folder, $"{shots:000}_{part}week_picture.png"), true);
@@ -855,6 +855,7 @@ namespace DontCallMe.UI
                 }
             }
             yield return Shot("results", 3f);
+            yield return Save("Save results");
         }
 
         // ---------------------------------------------------------------- the Story
@@ -873,7 +874,8 @@ namespace DontCallMe.UI
             var seen = new HashSet<string>();
             string last = "";
             float since = 0f, until = Time.realtimeSinceStartup + 900f;
-            int choice = (loan == "scam" ? 1 : 0) + (others ? 1 : 0), says = 0;
+            int choice = (loan == "scam" ? 1 : 0) + (others ? 1 : 0), says = 0, rung = 0;
+            bool noted = false;
             while (story != null && Time.realtimeSinceStartup < until)
             {
                 string state = story.State;
@@ -904,7 +906,16 @@ namespace DontCallMe.UI
                 if (state == "end")
                 {
                     yield return Shot("end", 1.2f);
+                    yield return Save("Save results");
                     yield break;
+                }
+                if (!noted && kind == "say" && First("story-note--in") != null)
+                {
+                    noted = true;
+                    yield return Tap(Key.Tab);
+                    yield return Shot("note_beside_phone", 1f);
+                    yield return Tap(Key.Tab);
+                    yield return Wait(0.6f);
                 }
                 switch (kind)
                 {
@@ -919,8 +930,9 @@ namespace DontCallMe.UI
                         yield return Wait(0.8f);
                         break;
                     case "recovery" when call != "recovery:dial" && call != "recovery:ended":
-                        if (seen.Add(state + "+called"))
-                            yield return Tap(Key.Digit1 + choice++ % 3);
+                        // One call and on; with the other answers everybody in turn.
+                        if (others ? rung < 6 : seen.Add(state + "+called"))
+                            yield return Tap(Key.Digit1 + (others ? rung++ : choice++ % 3));
                         else
                             yield return Tap(Key.Enter);
                         yield return Wait(0.4f);
@@ -971,8 +983,19 @@ namespace DontCallMe.UI
                 }
         }
 
+        /// <summary>Presses a button that saves a file: it has to say that it has.</summary>
+        IEnumerator Save(string button)
+        {
+            Press(Loc.T(button));
+            yield return Shot("saved", 1f);
+            bool said = false;
+            Root.Query<TextElement>().ForEach(t => said |= t.text == Loc.T("Saved") && Shown(t));
+            if (!said)
+                Report($"NOT SAVED {part} {button}");
+        }
+
         /// <summary>A label's words without the marks that keep its numbers on one line.</summary>
-        static string Plain(string text) => UIKit.Plain(text);
+        static string Plain(string text) => LineBreaks.Plain(text);
 
         /// <summary>Presses the button that says this (a tab may have a count after its name).</summary>
         void Press(string text)

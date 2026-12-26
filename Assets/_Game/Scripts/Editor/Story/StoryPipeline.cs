@@ -656,7 +656,7 @@ namespace DontCallMe.Editor.Story
                 ("night_mom", StoryPlace.Night, "eye_night", "night_door", "mom", "mom_night"),
                 ("night_phone", StoryPlace.Night, "eye_phone", "phone_night", null, null),
                 ("night_window", StoryPlace.Night, "eye_window", "night_window", null, null),
-                ("night_thud", StoryPlace.Night, "eye_night", "night_door", "down", null),
+                ("night_thud", StoryPlace.Night, "eye_night", "@thud", "down", null),
                 ("night_fall", StoryPlace.Night, "eye_fall", "@down", "down", null),
                 ("night_arin", StoryPlace.Night, "eye_fall", "@bedside", "arin+down", "arin"),
                 ("night_watch", StoryPlace.Night, "eye_watch", "#PROP_Watch", null, null),
@@ -664,7 +664,7 @@ namespace DontCallMe.Editor.Story
             foreach (var s in shots)
             {
                 stage.Go(s.place);
-                var target = s.target == "@bedside" ? Vector3.zero : s.target == "@down" ? stage.FallView : s.target.StartsWith("#") ? stage.Find(s.target.Substring(1)).position : s.target == "@" ? Vector3.zero : stage.Mark(s.target);
+                var target = s.target == "@bedside" ? Vector3.zero : s.target == "@down" ? stage.FallView : s.target == "@thud" ? stage.ThudView : s.target.StartsWith("#") ? stage.Find(s.target.Substring(1)).position : s.target == "@" ? Vector3.zero : stage.Mark(s.target);
                 if (s.actor != null && s.actor.Contains("down"))
                 {
                     stage.MomDown.SetActive(true);

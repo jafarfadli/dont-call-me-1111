@@ -417,12 +417,6 @@
     margin: 6px 0 6px 8px;
 }
 
-.hold__hint {
-    font-size: 16px;
-    color: var(--muted);
-    margin: 6px 4px 0 4px;
-}
-
 .option--ask {
     min-height: 46px;
     margin: 2px 0;
@@ -1169,7 +1163,6 @@
 
 .week-row--closed { opacity: 0.5; }
 
-
 /* ---------------------------------------------------------------- day select (title screen) */
 
 .day-select { width: 1240px; }
@@ -1604,18 +1597,6 @@
     border-width: 3px;
     border-radius: 8px;
     border-color: var(--red);
-}
-
-.end-clue__text {
-    font-size: 18px;
-    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
-}
-
-.end-clue--missed .end-clue__text { color: var(--ink-soft); }
-
-.end-clue__where {
-    font-size: 16px;
-    color: var(--red);
 }
 
 /* The notebook, checked by the paper: each claim with the player's stamp, then the red pen. */

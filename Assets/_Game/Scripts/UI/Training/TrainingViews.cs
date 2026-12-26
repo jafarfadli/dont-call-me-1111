@@ -103,7 +103,8 @@ namespace DontCallMe.UI
     {
         public VisualElement Root { get; }
 
-        public TrainingStartCard(int calls, Action onStart)
+        /// <param name="cost">What flagging an ordinary line costs.</param>
+        public TrainingStartCard(int calls, int cost, Action onStart)
         {
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper", "training-card");
@@ -111,7 +112,7 @@ namespace DontCallMe.UI
             box.Add(UIKit.Text(Loc.F("{0} calls back to back", calls), "training-card__title"));
             box.Add(UIKit.Balanced(UIKit.Text(Loc.T("Some are scams and some are real. Catch the red flags while the caller is still talking, and refuse what a scammer asks for."), "modal__text")));
             var keys = UIKit.Div("training-keys", "training-keys--card");
-            keys.Add(UIKit.KeyRow("Space", "Tap", Loc.T("Flag the line being said, or click it. The sooner, the more points.")));
+            keys.Add(UIKit.KeyRow("Space", "Tap", Loc.F("Flag the line being said, or click it: the sooner, the more points. Flagging an ordinary line costs {0}.", cost)));
             keys.Add(UIKit.KeyRow("1  2", "Tap", Loc.T("Answer what the caller asks before the timer runs out.")));
             keys.Add(UIKit.KeyRow("C", "Call back", Loc.T("Hang up and call back a number you choose.")));
             keys.Add(UIKit.KeyRow("H", "Hang up", Loc.T("Hang up at any moment.")));
@@ -183,7 +184,11 @@ namespace DontCallMe.UI
         public int points;
         public readonly List<DebriefLine> lines = new List<DebriefLine>();
         public readonly List<int> rules = new List<int>();
+        /// <summary>The rules this call had not come to when the player ended it.</summary>
+        public readonly HashSet<int> ahead = new HashSet<int>();
         public string instead;
+        /// <summary>A video call: the frame that <see cref="instead"/> speaks of, the hand in front of the face.</summary>
+        public string still;
         /// <summary>Something that went wrong beyond the call itself (an earlier app took the call back), in red.</summary>
         public string note;
         public bool last;
@@ -239,11 +244,23 @@ namespace DontCallMe.UI
                 box.Add(UIKit.Text(Loc.T("THE FINANCIAL SUPERVISORY SERVICE'S RULES"), "section", "debrief__whose"));
             foreach (int rule in info.rules)
                 if (TrainingRules.Valid(rule))
-                    box.Add(Rule(rule));
+                    box.Add(Rule(rule, info.ahead.Contains(rule) ? Loc.T("You ended the call before it came to this.") : null));
             if (!string.IsNullOrEmpty(info.note))
                 box.Add(UIKit.Balanced(UIKit.Text(info.note, "debrief__note")));
             if (!string.IsNullOrEmpty(info.instead))
-                box.Add(UIKit.Balanced(UIKit.Text(info.instead, "debrief__instead")));
+            {
+                var instead = UIKit.Div("debrief__instead");
+                if (info.still != null)
+                {
+                    var still = UIKit.Div("debrief__still");
+                    UIKit.SetImage(still, UISkin.Tex(info.still));
+                    instead.Add(still);
+                }
+                var words = UIKit.Div("grow");
+                words.Add(UIKit.Balanced(UIKit.Text(info.instead, "debrief__instead-text")));
+                instead.Add(words);
+                box.Add(instead);
+            }
             var foot = UIKit.Div("debrief__foot");
             next = UIKit.Text("", "debrief__next");
             foot.Add(next);
@@ -327,7 +344,7 @@ namespace DontCallMe.UI
     {
         public VisualElement Root { get; }
 
-        public ResultsCard(ResultsInfo r, Action again, Action menu, Action save)
+        public ResultsCard(ResultsInfo r, Action again, Action menu, Func<bool> save)
         {
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper", "training-card", "results");
@@ -379,7 +396,7 @@ namespace DontCallMe.UI
             var buttons = UIKit.Div("modal__buttons");
             buttons.Add(UIKit.Btn(Loc.T("Main menu"), menu));
             if (save != null)
-                buttons.Add(UIKit.Btn(Loc.T("Save results"), save, "btn--blue"));
+                buttons.Add(UIKit.SaveBtn(Loc.T("Save results"), save, "btn--blue"));
             buttons.Add(UIKit.Btn(Loc.T("Play again"), again, "btn--green"));
             box.Add(buttons);
             Root.Add(box);

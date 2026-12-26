@@ -227,8 +227,12 @@ MonoBehaviour:
   video:
     face: 
     faked: 0
-    faceNote: 
-    waveNote: 
+    lips:
+      real: 
+      faked: 
+    wave:
+      real: 
+      faked: 
   training:
     kind: "\uAE30\uAD00 \uC0AC\uCE6D"
     title: "\uAC80\uC0AC\uC640 \uBAA8\uD154"

@@ -207,6 +207,8 @@ namespace DontCallMe.Data
         public string portrait = "pt_unknown";
         [Tooltip("TTS voice (macOS `say` voice name) for the caller's lines.")]
         public string voice;
+        /// <summary>The number is busy or switched off: the network's recording speaks, and nobody is there (set as the call is made).</summary>
+        [NonSerialized] public bool recorded;
     }
 
     /// <summary>What the CASE OPENED card says once the caller has made the ask.</summary>

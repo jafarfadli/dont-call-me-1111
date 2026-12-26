@@ -178,8 +178,12 @@ MonoBehaviour:
   video:
     face: 
     faked: 0
-    faceNote: 
-    waveNote: 
+    lips:
+      real: 
+      faked: 
+    wave:
+      real: 
+      faked: 
   training:
     kind: Family or friend impersonation
     title: Your brother on a number you don't know

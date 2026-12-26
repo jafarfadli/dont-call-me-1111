@@ -19,7 +19,7 @@ MonoBehaviour:
     displayName: 
     number: 1588-5502
     inContacts: 0
-    portrait: pt_courier
+    portrait: pt_unknown
     voice: 'Training: parcel courier'
   claims: []
   nodes:
@@ -169,8 +169,12 @@ MonoBehaviour:
   video:
     face: 
     faked: 0
-    faceNote: 
-    waveNote: 
+    lips:
+      real: 
+      faked: 
+    wave:
+      real: 
+      faked: 
   training:
     kind: Delivery scam
     title: A parcel held at the depot
@@ -187,7 +191,7 @@ MonoBehaviour:
         displayName: 
         number: 1588-5502
         inContacts: 0
-        portrait: pt_courier
+        portrait: pt_unknown
         voice: 'Training: parcel courier'
       lines:
       - speaker: 0

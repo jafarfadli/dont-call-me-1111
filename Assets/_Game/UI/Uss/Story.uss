@@ -152,6 +152,15 @@
 /* The bank's and the chats' notes come in under the money. */
 .toasts.toasts--story { top: 104px; }
 
+/* In a call that place is the phone's upper edge: they come up on its screen, as a phone's own notes do. */
+.toasts.toasts--story.toasts--over-talk {
+    right: 108px;
+    top: 146px;
+    width: 372px;
+}
+
+.toasts--story.toasts--over-talk .toast { width: 100%; }
+
 /* ---------------------------------------------------------------- the words */
 
 .story-box {
@@ -674,9 +683,12 @@
     width: 440px;
     rotate: 1deg;
     opacity: 0;
-    transition-property: opacity;
-    transition-duration: 0.4s;
+    transition-property: opacity, right;
+    transition-duration: 0.4s, 0.3s;
 }
+
+/* Left of the raised phone, not under it. */
+.story-note--beside { right: 546px; }
 
 .story-note--in { opacity: 1; }
 

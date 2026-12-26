@@ -4,7 +4,8 @@ Usage (from the repository root):
     /Library/Frameworks/Python.framework/Versions/Current/bin/python3 Tools/ArtGen/tex_story.py [name ...]
 
 Writes into Assets/_Game/Art/Story/Textures. The cast is drawn by story_people.py. All names are fictional;
-112, 119 and 1332 are real.
+112, 119 and 1332 are real. The scene holds the printed atlas in Korean; "signs" also writes it in English, as the
+picture the game fetches for an English player (RoomPrints.cs).
 """
 import math
 import os
@@ -21,10 +22,26 @@ import pixel_people as pp  # noqa: E402
 from texlib import INK, ROOT, Canvas, fbm, hexc, mix, multiply, shade, to_img  # noqa: E402
 
 OUT = os.path.join(ROOT, "Assets", "_Game", "Art", "Story", "Textures")
+FETCHED = os.path.join(ROOT, "Assets", "StreamingAssets", "Room")
 GOTHIC = "AppleSDGothicNeo.ttc"
 HAND = "Gaegu-Bold.ttf"
 CREAM = hexc("F1E6CC")
 RED, NAVY, GREEN, AMBER = hexc("B8432F"), hexc("2F4668"), hexc("4E7A4E"), hexc("E0A33A")
+
+
+# The language the printed atlas is being drawn in (see signs_image).
+english = False
+
+
+def T(ko, en):
+    return en if english else ko
+
+
+def fit(cv, font, size, text, width):
+    """The font at this size, or as much smaller as the text needs to stay within the width."""
+    while size > 8 and cv.text_width(text, font(cv, size)) > width:
+        size -= 1
+    return font(cv, size)
 
 
 def bold(cv, size):
@@ -65,7 +82,7 @@ def gradient(cv, x0, y0, x1, y1, stops, bands=24):
 def vending(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("B23A32"))
     cv.rect(0, 0, w, 96, fill=hexc("8E2A26"))
-    cv.text((w / 2, 48), "시원한 한 캔", heavy(cv, 48), CREAM, anchor="mm")
+    cv.text((w / 2, 48), T("시원한 한 캔", "ICE COLD CANS"), heavy(cv, 48), CREAM, anchor="mm")
     cv.rect(26, 116, w - 26, 660, fill=hexc("F4E9CF"), outline=INK, width=5)
     cans = ["C8503C", "3C6E8E", "E0A33A", "4E7A4E", "7A4A7E", "D98A4A", "2F4668", "A8473A"]
     for r in range(4):
@@ -80,8 +97,8 @@ def vending(w, h):
             cv.rect(x - 14, y0 + 114, x + 14, y0 + 124, fill=hexc("E9E1C8") if (r + c) % 5 else hexc("D2403A"))
     cv.rect(26, 690, 330, 1000, fill=hexc("8E2A26"), outline=INK, width=4)
     cv.rect(50, 860, 306, 970, fill=hexc("241C1E"), outline=INK, width=4)
-    cv.text((178, 915), "꺼내는 곳", bold(cv, 26), hexc("8A7F78"), anchor="mm")
-    cv.text((178, 770), "1,000원", heavy(cv, 62), hexc("F3D27A"), anchor="mm")
+    cv.text((178, 915), T("꺼내는 곳", "PICK UP"), bold(cv, 26), hexc("8A7F78"), anchor="mm")
+    cv.text((178, 770), T("1,000원", "₩1,000"), heavy(cv, 62), hexc("F3D27A"), anchor="mm")
     cv.rect(356, 690, w - 26, 1000, fill=hexc("D8CDB4"), outline=INK, width=4)
     cv.rect(378, 716, w - 48, 760, fill=hexc("1E2A24"))
     cv.text((421, 738), "1000", bold(cv, 28), hexc("7CE08A"), anchor="mm")
@@ -98,9 +115,9 @@ def calendar(w, h):
     cv.text((34, 74), "12", heavy(cv, 120), CREAM, anchor="lm")
     cv.text((190, 56), "DECEMBER", bold(cv, 38), CREAM, anchor="lm")
     cv.text((190, 104), "2026", bold(cv, 34), mix(GREEN, CREAM, 0.7), anchor="lm")
-    cv.text((w - 28, 110), "누리은행", bold(cv, 28), CREAM, anchor="rm")
+    cv.text((w - 28, 110), T("누리은행", "Nuri Bank"), bold(cv, 28), CREAM, anchor="rm")
     cw, y0, ch = (w - 40) / 7, 206, 82
-    for i, d in enumerate("일월화수목금토"):
+    for i, d in enumerate(T("일월화수목금토", "SMTWTFS")):
         cv.text((20 + cw * (i + 0.5), 180), d, bold(cv, 26), RED if i == 0 else NAVY if i == 6 else INK, anchor="mm")
     cv.line([(20, 200), (w - 20, 200)], INK, 2.5, caps=False)
     first = 2   # the 1st is a Tuesday; the week starts on Sunday
@@ -114,11 +131,11 @@ def calendar(w, h):
     cx = lambda d: 20 + cw * ((d - 1 + first) % 7 + 0.5)
     cy = lambda d: y0 + ch * ((d - 1 + first) // 7) + 26
     cv.ellipse(cx(4), cy(4), 30, 26, outline=pen, width=4.5)
-    cv.text((cx(4), cy(4) + 40), "월급", hand(cv, 32), pen, anchor="mm")
-    cv.text((cx(3), cy(3) + 40), "♥ 2주년", cv.font(GOTHIC, 19, index=6), hexc("C2558A"), anchor="mm")
-    cv.text((cx(6), cy(6) + 40), "200만", hand(cv, 32), hexc("2C4A9A"), anchor="mm")
+    cv.text((cx(4), cy(4) + 40), T("월급", "Payday"), hand(cv, T(32, 24)), pen, anchor="mm")
+    cv.text((cx(3), cy(3) + 40), T("♥ 2주년", "♥ 2 yrs"), cv.font(GOTHIC, 17, index=6), hexc("C2558A"), anchor="mm")
+    cv.text((cx(6), cy(6) + 40), T("200만", "₩2m"), hand(cv, 27), hexc("2C4A9A"), anchor="mm")
     cv.ellipse(cx(6), cy(6), 30, 26, outline=hexc("2C4A9A"), width=4.5)
-    cv.text((cx(7), cy(7) + 40), "8만", hand(cv, 32), hexc("2C4A9A"), anchor="mm")
+    cv.text((cx(7), cy(7) + 40), T("8만", "₩80k"), hand(cv, 27), hexc("2C4A9A"), anchor="mm")
     cv.rect(1, 1, w - 1, h - 1, outline=shade(CREAM, 0.7), width=3)
     return aged(cv.result(), 3)
 
@@ -127,7 +144,8 @@ def safety(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("E7C34A"))
     cv.rect(16, 16, w - 16, h - 16, outline=INK, width=7)
     cv.rect(16, 16, w - 16, 130, fill=GREEN, outline=INK, width=7)
-    cv.text((w / 2, 74), "안 전 제 일", heavy(cv, 64), CREAM, anchor="mm")
+    title = T("안 전 제 일", "SAFETY FIRST")
+    cv.text((w / 2, 74), title, fit(cv, heavy, 64, title, w - 72), CREAM, anchor="mm")
     # A worker's head in cap and mask.
     cx, cy = w / 2, 288
     cv.ellipse(cx, cy + 26, 92, 104, fill=hexc("E8B68E"), outline=INK, width=6)
@@ -135,24 +153,30 @@ def safety(w, h):
     cv.poly([(cx - 78, cy + 40), (cx + 78, cy + 40), (cx + 60, cy + 116), (cx, cy + 134), (cx - 60, cy + 116)], fill=hexc("9CC4D4"), outline=INK, width=5)
     for s in (-1, 1):
         cv.ellipse(cx + s * 36, cy + 14, 9, 11, fill=INK)
-    cv.text((w / 2, h - 52), "모자 · 마스크 · 장갑", bold(cv, 34), INK, anchor="mm")
+    wear = T("모자 · 마스크 · 장갑", "CAP · MASK · GLOVES")
+    cv.text((w / 2, h - 52), wear, fit(cv, bold, 34, wear, w - 60), INK, anchor="mm")
     return aged(cv.result(), 5, 0.12)
 
 
 def roster(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("F5F1E6"))
     cv.rect(0, 0, w, h, outline=hexc("8A8A88"), width=16)
-    cv.text((34, 58), "2라인 근무표", heavy(cv, 44), INK, anchor="lm")
-    cv.text((w - 34, 60), "12월 1주", bold(cv, 28), hexc("6A6460"), anchor="rm")
-    rows = [("반장", "오창수"), ("조장", "박상민"), ("충진", "한도윤"), ("포장", "이선영 · 정민호"), ("인턴", "강태민")]
+    cv.text((34, 58), T("2라인 근무표", "LINE 2 SHIFTS"), heavy(cv, 44), INK, anchor="lm")
+    cv.text((w - 34, 60), T("12월 1주", "Dec, week 1"), bold(cv, 28), hexc("6A6460"), anchor="rm")
+    rows = T([("반장", "오창수"), ("조장", "박상민"), ("충진", "한도윤"), ("포장", "이선영 · 정민호"), ("인턴", "강태민")],
+             [("Manager", "Oh Changsoo"), ("Lead", "Park Sangmin"), ("Filling", "Han Doyun"),
+              ("Packing", "Lee Sunyoung · Jung Minho"), ("Intern", "Kang Taemin")])
+    names = T(170, 192)
     for i, (a, b) in enumerate(rows):
         y = 116 + i * 62
         cv.line([(30, y - 14), (w - 30, y - 14)], hexc("B8B2A4"), 2.4, caps=False)
         cv.text((44, y + 18), a, bold(cv, 32), hexc("2F4668"), anchor="lm")
-        cv.text((170, y + 18), b, bold(cv, 34), INK, anchor="lm")
+        cv.text((names, y + 18), b, fit(cv, bold, 34, b, w - 34 - names), INK, anchor="lm")
     y = 116 + 62 + 18
-    cv.line([(160, y), (290, y)], hexc("C23B32"), 5)
-    cv.text((318, y), "월요일부터 한도윤!", hand(cv, 40), hexc("C23B32"), anchor="lm")
+    end = names + cv.text_width(rows[1][1], bold(cv, 34)) + 10
+    cv.line([(names - 10, y), (end, y)], hexc("C23B32"), 5)
+    new = T("월요일부터 한도윤!", "Han Doyun!")
+    cv.text((end + 24, y), new, fit(cv, hand, 40, new, w - end - 44), hexc("C23B32"), anchor="lm")
     return cv.result()
 
 
@@ -161,19 +185,19 @@ def line2(w, h):
     cv.rect(10, 10, w - 10, h - 10, outline=CREAM, width=5)
     cv.text((150, h / 2 + 2), "2", heavy(cv, 170), hexc("F3D27A"), anchor="mm")
     cv.text((280, h / 2 - 34), "LINE 2", heavy(cv, 74), CREAM, anchor="lm")
-    cv.text((282, h / 2 + 44), "오렌지 · 충진", bold(cv, 42), mix(NAVY, CREAM, 0.75), anchor="lm")
+    cv.text((282, h / 2 + 44), T("오렌지 · 충진", "Orange · Filling"), bold(cv, 42), mix(NAVY, CREAM, 0.75), anchor="lm")
     return cv.result()
 
 
 def days(w, h):
     cv = Canvas(w, h, ss=2, bg=GREEN)
     cv.rect(10, 10, w - 10, h - 10, outline=CREAM, width=4)
-    cv.text((w / 2, 46), "무재해 기록", heavy(cv, 42), CREAM, anchor="mm")
+    cv.text((w / 2, 46), T("무재해 기록", "ACCIDENT-FREE"), heavy(cv, 42), CREAM, anchor="mm")
     for i, d in enumerate("0412"):
         x = 44 + i * 78
         cv.rect(x, 84, x + 66, 180, fill=hexc("1E1C1E"), outline=INK, width=3)
         cv.text((x + 33, 133), d, heavy(cv, 74), hexc("F3D27A"), anchor="mm")
-    cv.text((w - 14, 216), "일째", bold(cv, 36), CREAM, anchor="rm")
+    cv.text((w - 24, 214), T("일째", "days"), bold(cv, 36), CREAM, anchor="rm")
     return cv.result()
 
 
@@ -198,8 +222,8 @@ def label(w, h):
     for x in (w * 0.25, w * 0.75):
         cv.ellipse(x, h / 2, 104, 64, fill=CREAM, outline=INK, width=3)
         fruit(cv, x - 58, h / 2 + 6, 24)
-        cv.text((x + 26, h / 2 - 16), "요크", heavy(cv, 40), hexc("C8641E"), anchor="mm")
-        cv.text((x + 26, h / 2 + 22), "오렌지", heavy(cv, 34), INK, anchor="mm")
+        cv.text((x + 26, h / 2 - 16), T("요크", "YOLK"), heavy(cv, T(40, 38)), hexc("C8641E"), anchor="mm")
+        cv.text((x + 26, h / 2 + 22), T("오렌지", "ORANGE"), heavy(cv, T(34, 25)), INK, anchor="mm")
     return cv.result()
 
 
@@ -215,9 +239,11 @@ def panel(w, h):
         cv.line([(x, 112), (x + math.cos(a) * 48, 112 + math.sin(a) * 48)], hexc("C23B32"), 6)
         cv.dot(x, 112, 8, INK)
     cv.rect(374, 44, w - 40, 176, fill=hexc("16241E"), outline=INK, width=5)
-    cv.text((w / 2 + 164, 84), "2라인 1,840병", bold(cv, 34), hexc("7CE08A"), anchor="mm")
-    cv.text((w / 2 + 164, 136), "불량 0", heavy(cv, 40), hexc("7CE08A"), anchor="mm")
-    for i, (c, t) in enumerate((("4CA05A", "운전"), ("E0A33A", "주의"), ("C23B32", "정지"), ("3F76C8", "세척"))):
+    count = T("2라인 1,840병", "LINE 2  1,840")
+    cv.text((w / 2 + 164, 84), count, fit(cv, bold, 34, count, 206), hexc("7CE08A"), anchor="mm")
+    cv.text((w / 2 + 164, 136), T("불량 0", "REJECTS 0"), heavy(cv, T(40, 36)), hexc("7CE08A"), anchor="mm")
+    for i, (c, t) in enumerate((("4CA05A", T("운전", "RUN")), ("E0A33A", T("주의", "CAUTION")), ("C23B32", T("정지", "STOP")),
+                                ("3F76C8", T("세척", "WASH")))):
         x = 100 + i * 146
         cv.ellipse(x, 256, 40, 40, fill=hexc(c), outline=INK, width=6)
         cv.ellipse(x - 12, 242, 11, 8, fill=mix(hexc(c), CREAM, 0.6))
@@ -231,15 +257,17 @@ def envelope(w, h):
     cv.poly([(0, 0), (w, 0), (w / 2, h * 0.56)], fill=shade(base, 1.12), outline=shade(base, 0.55), width=4)
     cv.rect(2, 2, w - 2, h - 2, outline=shade(base, 0.55), width=5)
     cv.ellipse(w / 2, h * 0.5, 34, 34, fill=hexc("7E1E1C"), outline=shade(base, 0.45), width=4)
-    cv.text((w / 2, h * 0.81), "한도윤", hand(cv, 72), hexc("FBE7B8"), anchor="mm")
+    cv.text((w / 2, h * 0.81), T("한도윤", "Han Doyun"), hand(cv, 72), hexc("FBE7B8"), anchor="mm")
     return aged(cv.result(), 9, 0.16)
 
 
 def letter(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("EFE3C6"))
     pen = hexc("2A2024")
-    for i, t in enumerate(("아버지가 빌렸으면", "아들이 갚는 거다.", "일요일까지 200만 원.", "동생 학교가 어딘지", "우리도 안다.")):
-        cv.text((36, 56 + i * 66), t, hand(cv, 52), RED if i == 2 else pen, anchor="lm")
+    # The words of the close-up in the morning (StoryDirector, Letter).
+    for i, t in enumerate(T(("아버지가 빌렸으면", "아들이 갚는 거다.", "일요일까지 200만 원.", "동생 학교가 어딘지", "우리도 안다."),
+                            ("Your father borrowed.", "You pay.", "₩2,000,000 by Sunday.", "We know your", "brother's school."))):
+        cv.text((36, 56 + i * 66), t, fit(cv, hand, 52, t, w - 60), RED if i == 2 else pen, anchor="lm")
     return aged(cv.result(), 11, 0.14)
 
 
@@ -263,23 +291,23 @@ def watch(w, h):
 
 def tripform(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("F4EEDC"))
-    cv.text((w / 2, 34), "수학여행 안내", heavy(cv, 30), INK, anchor="mm")
+    cv.text((w / 2, 34), T("수학여행 안내", "SCHOOL TRIP"), heavy(cv, 30), INK, anchor="mm")
     for i in range(5):
         cv.line([(24, 72 + i * 22), (w - (24 if i % 2 else 60), 72 + i * 22)], hexc("8A8480"), 3)
     cv.rect(22, 196, w - 22, 268, fill=hexc("F2D98A"), outline=INK, width=2.5)
-    cv.text((w / 2, 218), "참가비 80,000원", bold(cv, 24), INK, anchor="mm")
-    cv.text((w / 2, 248), "12월 7일(월)까지", bold(cv, 21), RED, anchor="mm")
-    cv.text((26, 310), "보호자 확인", bold(cv, 20), INK, anchor="lm")
+    cv.text((w / 2, 218), T("참가비 80,000원", "Fee: ₩80,000"), bold(cv, 24), INK, anchor="mm")
+    cv.text((w / 2, 248), T("12월 7일(월)까지", "due Mon, 7 Dec"), bold(cv, 21), RED, anchor="mm")
+    cv.text((26, 310), T("보호자 확인", "Guardian"), bold(cv, 20), INK, anchor="lm")
     cv.line([(136, 322), (w - 24, 322)], INK, 2.4)
     return cv.result()
 
 
 def pills(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("8FB4C8"))
-    for i, t in enumerate(("아침", "점심", "저녁")):
+    for i, t in enumerate(T(("아침", "점심", "저녁"), ("AM", "NOON", "PM"))):
         x = 8 + i * 82
         cv.rect(x, 8, x + 76, h - 8, fill=(hexc("E9D27A"), hexc("9CC48E"), hexc("8E9ACB"))[i], outline=INK, width=3)
-        cv.text((x + 38, h / 2), t, heavy(cv, 30), INK, anchor="mm")
+        cv.text((x + 38, h / 2), t, fit(cv, heavy, 30, t, 66), INK, anchor="mm")
     return cv.result()
 
 
@@ -299,19 +327,22 @@ def microwave(w, h):
 def ad_fss(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("2C5A74"))
     cv.poly([(0, h), (0, h * 0.6), (w * 0.5, h * 0.82), (w, h * 0.55), (w, h)], fill=hexc("244A60"))
-    cv.text((34, 60), "\"안전계좌로 옮기세요\"", heavy(cv, 48), hexc("F3D27A"), anchor="lm")
-    cv.text((34, 126), "경찰도 검찰도 그런 말 안 합니다", bold(cv, 37), CREAM, anchor="lm")
-    cv.text((34, 210), "의심되면 끊고 1332", heavy(cv, 60), CREAM, anchor="lm")
-    cv.text((36, 262), "금융감독원", bold(cv, 24), mix(hexc("2C5A74"), CREAM, 0.7), anchor="lm")
+    said, never, call = T(("\"안전계좌로 옮기세요\"", "경찰도 검찰도 그런 말 안 합니다", "의심되면 끊고 1332"),
+                          ("\"Move it to a safe account\"", "No police, no prosecutor says that", "HANG UP, CALL 1332"))
+    cv.text((34, 60), said, fit(cv, heavy, 48, said, w - 60), hexc("F3D27A"), anchor="lm")
+    cv.text((34, 126), never, fit(cv, bold, 37, never, w - 60), CREAM, anchor="lm")
+    cv.text((34, 210), call, fit(cv, heavy, 60, call, w - 60), CREAM, anchor="lm")
+    cv.text((36, 262), T("금융감독원", "Financial Supervisory Service"), bold(cv, 24), mix(hexc("2C5A74"), CREAM, 0.7), anchor="lm")
     return cv.result()
 
 
 def ad_loan(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("D8443A"))
     cv.poly([(w * 0.62, 0), (w, 0), (w, h), (w * 0.72, h)], fill=hexc("E9C04A"))
-    cv.text((34, 70), "급할 땐", heavy(cv, 54), CREAM, anchor="lm")
-    cv.text((34, 160), "바로 대출", heavy(cv, 92), hexc("F9E7A0"), anchor="lm")
-    cv.text((36, 244), "무서류 · 당일 입금 · 전화 한 통", bold(cv, 27), CREAM, anchor="lm")
+    hurry, loan, terms = T(("급할 땐", "바로 대출", "무서류 · 당일 입금 · 전화 한 통"), ("In a hurry?", "LOAN NOW", "No papers · Paid today · One call"))
+    cv.text((34, 70), hurry, heavy(cv, 54), CREAM, anchor="lm")
+    cv.text((34, 160), loan, fit(cv, heavy, 92, loan, w * 0.62 - 26), hexc("F9E7A0"), anchor="lm")
+    cv.text((36, 244), terms, fit(cv, bold, 27, terms, w * 0.68 - 36), CREAM, anchor="lm")
     cv.text((w - 100, 120), "₩", bold(cv, 150), RED, anchor="mm")
     return cv.result()
 
@@ -323,20 +354,20 @@ def ad_pasta(w, h):
         a = i * 0.7
         cv.ellipse(w - 130 + math.cos(a) * 26, h / 2 + math.sin(a) * 20, 44, 30, outline=hexc("E0A33A"), width=6, rot=a)
     cv.ellipse(w - 130, h / 2 - 6, 22, 18, fill=RED, outline=INK, width=3)
-    cv.text((32, 66), "구로 파스타", heavy(cv, 58), RED, anchor="lm")
-    cv.text((34, 134), "둘이 오면 더 맛있는", bold(cv, 36), INK, anchor="lm")
-    cv.text((34, 186), "토요일 저녁 예약", bold(cv, 32), GREEN, anchor="lm")
+    cv.text((32, 66), T("구로 파스타", "GURO PASTA"), heavy(cv, T(58, 54)), RED, anchor="lm")
+    cv.text((34, 134), T("둘이 오면 더 맛있는", "Better for two"), bold(cv, 36), INK, anchor="lm")
+    cv.text((34, 186), T("토요일 저녁 예약", "Book for Saturday"), bold(cv, 32), GREEN, anchor="lm")
     return cv.result()
 
 
 def notice(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("F6F0E0"))
     cv.rect(0, 0, w, 52, fill=RED)
-    cv.text((w / 2, 27), "알 림", heavy(cv, 34), CREAM, anchor="mm")
-    cv.text((w / 2, 92), "회사 사칭 문자 주의", bold(cv, 23), INK, anchor="mm")
+    cv.text((w / 2, 27), T("알 림", "NOTICE"), heavy(cv, 34), CREAM, anchor="mm")
+    cv.text((w / 2, 92), T("회사 사칭 문자 주의", "Fake company texts"), bold(cv, 23), INK, anchor="mm")
     for i in range(6):
         cv.line([(24, 128 + i * 22), (w - (24 if i % 3 else 70), 128 + i * 22)], hexc("8A8480"), 3)
-    cv.text((w / 2, 284), "총무팀", bold(cv, 22), hexc("6A6460"), anchor="mm")
+    cv.text((w / 2, 284), T("총무팀", "The office"), bold(cv, 22), hexc("6A6460"), anchor="mm")
     return cv.result()
 
 
@@ -344,13 +375,14 @@ def stop(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("D9B23C"))
     cv.ellipse(w / 2, h / 2 - 12, 92, 92, fill=hexc("C2352E"), outline=INK, width=7)
     cv.text((w / 2, h / 2 - 12), "STOP", heavy(cv, 56), CREAM, anchor="mm")
-    cv.text((w / 2, h - 34), "하차벨", heavy(cv, 34), INK, anchor="mm")
+    cv.text((w / 2, h - 34), T("하차벨", "TO GET OFF"), heavy(cv, T(34, 31)), INK, anchor="mm")
     return cv.result()
 
 
 def lockers(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("6F8C92"))
-    names = ["오창수", "박상민", "한도윤", "이선영", "정민호", "강태민", "김유라", "—"]
+    names = T(["오창수", "박상민", "한도윤", "이선영", "정민호", "강태민", "김유라", "—"],
+              ["OH C.S.", "PARK S.M.", "HAN D.Y.", "LEE S.Y.", "JUNG M.H.", "KANG T.M.", "KIM Y.R.", "—"])
     lw = w / 8
     for i, n in enumerate(names):
         x = i * lw
@@ -358,7 +390,7 @@ def lockers(w, h):
         for k in range(4):
             cv.rect(x + 34, 34 + k * 13, x + lw - 34, 39 + k * 13, fill=shade(hexc("6F8C92"), 0.55))
         cv.rect(x + 22, 108, x + lw - 22, 144, fill=CREAM, outline=INK, width=2)
-        cv.text((x + lw / 2, 126), n, bold(cv, 22), INK, anchor="mm")
+        cv.text((x + lw / 2, 126), n, fit(cv, bold, 22, n, lw - 52), INK, anchor="mm")
         cv.rect(x + lw - 32, 190, x + lw - 18, 236, fill=hexc("B7B2A7"), outline=INK, width=2.5)
     # Doyun's door keeps a photo strip of the two of them.
     x = 2 * lw + 30
@@ -373,11 +405,13 @@ def lockers(w, h):
 def menu(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("F6F0E0"))
     cv.rect(0, 0, w, 62, fill=hexc("C8641E"))
-    cv.text((w / 2, 32), "이번 주 식단", heavy(cv, 38), CREAM, anchor="mm")
-    for i, (d, m) in enumerate((("월", "김치찌개 · 계란말이"), ("화", "제육볶음 · 콩나물국"), ("수", "카레라이스"), ("목", "순두부 · 감자조림"), ("금", "컵라면 데이"))):
+    cv.text((w / 2, 32), T("이번 주 식단", "THIS WEEK'S MENU"), heavy(cv, 38), CREAM, anchor="mm")
+    for i, (d, m) in enumerate(T((("월", "김치찌개 · 계란말이"), ("화", "제육볶음 · 콩나물국"), ("수", "카레라이스"), ("목", "순두부 · 감자조림"), ("금", "컵라면 데이")),
+                                 (("MON", "Kimchi stew · Rolled egg"), ("TUE", "Spicy pork · Sprout soup"), ("WED", "Curry and rice"),
+                                  ("THU", "Tofu stew · Potatoes"), ("FRI", "Cup noodle day")))):
         y = 98 + i * 50
-        cv.text((38, y), d, heavy(cv, 30), RED if d == "금" else NAVY, anchor="mm")
-        cv.text((74, y), m, bold(cv, 30), INK, anchor="lm")
+        cv.text((T(38, 50), y), d, heavy(cv, T(30, 26)), RED if i == 4 else NAVY, anchor="mm")
+        cv.text((T(74, 96), y), m, fit(cv, bold, 30, m, w - T(74, 96) - 20), INK, anchor="lm")
         cv.line([(20, y + 25), (w - 20, y + 25)], hexc("C8BFA8"), 2, caps=False)
     return cv.result()
 
@@ -385,7 +419,8 @@ def menu(w, h):
 def busled(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("141216"))
     cv.text((22, h / 2), "5698", heavy(cv, 52), hexc("7CE08A"), anchor="lm")
-    cv.text((170, h / 2), "다음  구로시장", heavy(cv, 46), hexc("FF9A3A"), anchor="lm")
+    stop = T("다음  구로시장", "Next  Guro Market")
+    cv.text((170, h / 2), stop, fit(cv, heavy, 46, stop, w - 190), hexc("FF9A3A"), anchor="lm")
     img = np.asarray(cv.result()).astype(np.float32)
     grid = np.ones((h, w))
     grid[::4, :] *= 0.45
@@ -396,17 +431,22 @@ def busled(w, h):
 def route(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("F2EDDC"))
     cv.rect(0, 0, w, 70, fill=GREEN)
-    cv.text((22, 36), "5698번 노선", heavy(cv, 36), CREAM, anchor="lm")
-    stops = ["구로공단", "디지털단지", "구로시장", "중앙병원", "남구로역", "가리봉"]
+    cv.text((22, 36), T("5698번 노선", "BUS 5698"), heavy(cv, 36), CREAM, anchor="lm")
+    stops = T(["구로공단", "디지털단지", "구로시장", "중앙병원", "남구로역", "가리봉"],
+              ["Works", "Digital Park", "Guro Market", "City Hospital", "Namguro Stn", "Garibong"])
     cv.line([(50, 170), (w - 50, 170)], GREEN, 12)
     for i, s in enumerate(stops):
         x = 50 + (w - 100) * i / (len(stops) - 1)
         cv.ellipse(x, 170, 14, 14, fill=RED if i == 2 else CREAM, outline=INK, width=4)
-        cv.text((x, 212 + (i % 2) * 44), s, bold(cv, 23), RED if i == 2 else INK, anchor="mm")
+        # The last name ends at the edge of the strip.
+        half = cv.text_width(s, bold(cv, 23)) / 2
+        cv.text((min(x, w - 14 - half), 212 + (i % 2) * 44), s, bold(cv, 23), RED if i == 2 else INK, anchor="mm")
     return cv.result()
 
 
-def signs():
+def signs_image(lang="ko"):
+    global english
+    english = lang == "en"
     draw = {"vending": vending, "calendar": calendar, "safety": safety, "roster": roster, "line2": line2, "days": days, "logo": logo,
             "busled": busled, "watch": watch, "label": label, "panel": panel, "envelope": envelope, "letter": letter,
             "tripform": tripform, "pills": pills, "microwave": microwave, "ad_fss": ad_fss, "ad_loan": ad_loan, "ad_pasta": ad_pasta,
@@ -414,7 +454,15 @@ def signs():
     img = Image.new("RGB", atlas_story.SIZE, (200, 190, 170))
     for key, (x0, y0, x1, y1) in atlas_story.SIGNS.items():
         img.paste(draw[key](x1 - x0, y1 - y0), (x0, y0))
-    return save(img, "T_St_Signs")
+    english = False
+    return img
+
+
+def signs():
+    """The printed atlas: in Korean for the scene, in English as the JPEG the game lays over it."""
+    os.makedirs(FETCHED, exist_ok=True)
+    signs_image("en").save(os.path.join(FETCHED, "T_St_Signs_en.jpg"), quality=88, subsampling=0, optimize=True)
+    return save(signs_image(), "T_St_Signs")
 
 
 # ---------------------------------------------------------------- the television

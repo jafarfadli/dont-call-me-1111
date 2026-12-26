@@ -297,8 +297,23 @@
 }
 
 .debrief__instead {
-    font-size: 20px;
+    flex-direction: row;
+    align-items: center;
     margin: 8px 0 10px 0;
+}
+
+.debrief__instead-text { font-size: 20px; }
+
+/* The video call's telling picture, beside the words about it. */
+.debrief__still {
+    width: 102px;
+    height: 136px;
+    margin-right: 18px;
+    flex-shrink: 0;
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 6px;
+    -unity-background-scale-mode: scale-and-crop;
 }
 
 .debrief__note {

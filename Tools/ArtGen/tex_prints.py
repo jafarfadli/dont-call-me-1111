@@ -119,7 +119,7 @@ WANTS = re.compile(r"(?:[을를]|(?:하|되|있|없|받|않|싶|찾|묻|믿|맞|
 
 def break_cost(before, after):
     """How badly a headline reads when it breaks between these words: the lower, the more a reader would pause there.
-    The game's own texts break by the same rules (UIKit.BreakCost); only there, a name stays whole too: a headline
+    The game's own texts break by the same rules (LineBreaks.BreakCost); only there, a name stays whole too: a headline
     printed here is in capitals."""
     last, first = before[-1], after[0].lower()
     cost = 0.0

@@ -182,8 +182,12 @@ MonoBehaviour:
   video:
     face: vc_yuna
     faked: 1
-    faceNote: 
-    waveNote: 
+    lips:
+      real: 
+      faked: 
+    wave:
+      real: 
+      faked: 
   training:
     kind: Family or friend impersonation
     title: A friend's video call from Japan

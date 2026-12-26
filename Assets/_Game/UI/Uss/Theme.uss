@@ -24,21 +24,11 @@
 
 /* ---------------------------------------------------------------- type */
 
-.t-ui { -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Regular.asset"); }
 .t-bold { -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset"); }
-.t-heavy { -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset"); }
-.t-display { -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset"); }
-.t-hand { -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset"); }
-.t-hand-bold { -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset"); }
-.t-serif-display { -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DMSerifDisplay-Regular.asset"); }
-.t-serif { -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/CrimsonText-SemiBold.asset"); }
-.t-serif-bold { -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/CrimsonText-Bold.asset"); }
-.t-serif-italic { -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/CrimsonText-Italic.asset"); }
 .t-muted { color: var(--muted); }
 .t-red { color: var(--red); }
 .t-green { color: var(--green); }
 .t-center { -unity-text-align: middle-center; }
-.t-wrap { white-space: normal; }
 
 /* The default theme makes labels single-line; ours wrap. */
 .unity-label {
@@ -69,31 +59,6 @@
     -unity-slice-right: 40;
     -unity-slice-bottom: 40;
     padding: 22px 28px 28px 22px;
-}
-
-.inset-blue {
-    background-image: url("project://database/Assets/_Game/UI/Sprites/frame_inset_blue.png");
-    -unity-slice-left: 22;
-    -unity-slice-top: 22;
-    -unity-slice-right: 22;
-    -unity-slice-bottom: 22;
-}
-
-.inset-paper {
-    background-image: url("project://database/Assets/_Game/UI/Sprites/frame_inset_paper.png");
-    -unity-slice-left: 22;
-    -unity-slice-top: 22;
-    -unity-slice-right: 22;
-    -unity-slice-bottom: 22;
-    padding: 12px 16px;
-}
-
-.input-frame {
-    background-image: url("project://database/Assets/_Game/UI/Sprites/frame_input.png");
-    -unity-slice-left: 26;
-    -unity-slice-top: 26;
-    -unity-slice-right: 26;
-    -unity-slice-bottom: 26;
 }
 
 /* ---------------------------------------------------------------- buttons */
@@ -197,8 +162,6 @@
 
 .chip:hover { scale: 1.05 1.05; }
 .chip--copied { background-image: url("project://database/Assets/_Game/UI/Sprites/chip_green.png"); }
-.chip--warn { background-image: url("project://database/Assets/_Game/UI/Sprites/chip_red.png"); }
-
 .chip__label {
     font-size: 18px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
@@ -308,9 +271,7 @@
 
 .row { flex-direction: row; align-items: center; }
 .grow { flex-grow: 1; }
-.hidden { display: none; }
 .rule { height: 2px; background-color: var(--ink); margin: 8px 0; opacity: 0.8; }
-.rule-thin { height: 1px; background-color: var(--ink); margin: 6px 0; opacity: 0.5; }
 
 .dim {
     position: absolute;

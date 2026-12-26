@@ -177,7 +177,7 @@ namespace DontCallMe.UI
                 row.Add(UIKit.Portrait(player ? PlayerPortrait : portrait ?? callerPortrait));
                 var col = UIKit.Div("line__col");
                 var bubble = UIKit.Div("bubble");
-                string shown = UIKit.KeepTogether(text);
+                string shown = LineBreaks.KeepTogether(text);
                 var label = UIKit.Text(shown, "bubble__text");
                 UIKit.BalancedOnce(label, fitted => SetText(label, fitted));
                 bubble.Add(label);
@@ -527,7 +527,7 @@ namespace DontCallMe.UI
 
         public void SetLine(string text)
         {
-            line.text = UIKit.KeepTogether(text);
+            line.text = LineBreaks.KeepTogether(text);
             row.text = text;
             shown = 0f;
             FitRow();

@@ -253,12 +253,14 @@ namespace DontCallMe.Flow
         /// <summary>
         /// Saves a text file beside the log (Training's CSV for trainers, the Story's JSON) and hands it over: in a
         /// browser it downloads; elsewhere it is written to the log's folder, which opens when <paramref name="open"/>.
+        /// False when it could not be written.
         /// </summary>
-        public static void SaveText(string fileName, string text, bool open)
+        public static bool SaveText(string fileName, string text, bool open)
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
             if (open)
                 DCM_DownloadText(fileName, text);
+            return true;
 #else
             try
             {
@@ -268,25 +270,28 @@ namespace DontCallMe.Flow
                 File.WriteAllText(Path.Combine(Folder, fileName), text, new UTF8Encoding(csv));
                 if (open && !Application.isBatchMode)
                     Application.OpenURL(new Uri(Folder).AbsoluteUri);
+                return true;
             }
             catch (Exception e)
             {
                 Debug.LogWarning("[PlaytestLog] Could not save " + fileName + ": " + e.Message);
+                return false;
             }
 #endif
         }
 
         /// <summary>Hands the log over: opens its folder, or in a browser downloads it.</summary>
-        public static void Export()
+        public static bool Export()
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
-            PlayerPrefs.Save();
+            Saves.Write();
             DCM_DownloadText($"dcm-playtest-{Session}.jsonl", PlayerPrefs.GetString(BrowserKey, ""));
 #else
             Directory.CreateDirectory(Folder);
             if (!Application.isBatchMode)
                 Application.OpenURL(new Uri(Folder).AbsoluteUri);
 #endif
+            return true;
         }
     }
 }

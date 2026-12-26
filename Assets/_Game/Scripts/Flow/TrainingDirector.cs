@@ -217,7 +217,7 @@ namespace DontCallMe.Flow
             phase = Phase.Starting;
             Report("start");
             advance = false;
-            var start = new TrainingStartCard(calls.Count, () => advance = true);
+            var start = new TrainingStartCard(calls.Count, -WrongFlagPoints, () => advance = true);
             ui.ShowCard(start.Root);
             while (!advance)
                 yield return null;
@@ -447,7 +447,7 @@ namespace DontCallMe.Flow
             var answers = interceptedBy ?? o;
             var who = answers.answeredBy ?? new CallerInfo();
             var shown = o.answeredBy ?? new CallerInfo();
-            c.caller = new CallerInfo { displayName = shown.displayName, number = o.number, portrait = shown.portrait, voice = who.voice, inContacts = shown.inContacts };
+            c.caller = new CallerInfo { displayName = shown.displayName, number = o.number, portrait = shown.portrait, voice = who.voice, inContacts = shown.inContacts, recorded = answers.noAnswer };
             c.nodes.Add(new ConvNode { id = "start", lines = new List<ConvLine>(answers.lines), next = "end" });
             c.endings.Add(new ConvEnding { id = "end", verdict = Verdict.Verify });
             c.hangUpEndingId = "end";
@@ -542,6 +542,7 @@ namespace DontCallMe.Flow
                 outcomePoints = r.points,
                 points = r.Total,
                 instead = t.instead,
+                still = r.call.IsVideo ? VideoFeed.WaveFrame(r.call.video) : null,
                 last = last,
             };
             foreach (var h in r.heard)
@@ -560,6 +561,9 @@ namespace DontCallMe.Flow
                     info.lines.Add(new DebriefLine { mark = DebriefMark.Wrong, text = h.line.text, points = h.points });
             }
             info.rules.AddRange(t.rules);
+            foreach (int rule in t.rules)
+                if (r.call.nodes[0].lines.Exists(l => l.rule == rule) && !r.heard.Exists(h => h.line.rule == rule))
+                    info.ahead.Add(rule);
             if (r.intercepted)
                 info.note = Loc.F("The app you installed on call {0} sent your call to the scammers. Once a caller has had you install an app, call back from someone else's phone.", installedOnCall);
             advance = false;
@@ -701,10 +705,10 @@ namespace DontCallMe.Flow
         string runName;
         string CsvName => $"training-{runName}.csv";
 
-        void SaveResults()
+        bool SaveResults()
         {
-            PlaytestLog.SaveText(CsvName, csv ?? Csv(), true);
             PlaytestLog.Log("training_saved", CsvName);
+            return PlaytestLog.SaveText(CsvName, csv ?? Csv(), true);
         }
 
         /// <summary>

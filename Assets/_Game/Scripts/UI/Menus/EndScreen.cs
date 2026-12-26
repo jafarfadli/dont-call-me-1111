@@ -372,7 +372,7 @@ namespace DontCallMe.UI
                 c.Add(columns);
                 c.Add(below);
                 var story = (paper.body ?? "").Split(new[] { "\n\n" }, System.StringSplitOptions.RemoveEmptyEntries);
-                SetStory(scroll, System.Array.ConvertAll(story, p => UIKit.KeepTogether(p.Trim())), columns, beside, picture, below);
+                SetStory(scroll, System.Array.ConvertAll(story, p => LineBreaks.KeepTogether(p.Trim())), columns, beside, picture, below);
             }
             sheet.Add(scroll);
             return sheet;
@@ -396,7 +396,7 @@ namespace DontCallMe.UI
             // The words that fill this height of a column, and the words left over.
             (string, string) Part(string text, float width, float height)
             {
-                var words = UIKit.Words(text);
+                var words = LineBreaks.Words(text);
                 int fits = 0, most = words.Length;
                 while (fits < most)
                 {
@@ -731,7 +731,12 @@ namespace DontCallMe.UI
             {
                 picture.SetEnabled(false);
                 PictureFile.Save(WeekPicture.Build(days, catalog, right, lost, rating, good), WeekPicture.Width, WeekPicture.Height, "dont-call-me-week.png",
-                    GetComponent<UIDocument>().panelSettings, () => picture.SetEnabled(true));
+                    GetComponent<UIDocument>().panelSettings, saved =>
+                    {
+                        picture.SetEnabled(true);
+                        if (saved)
+                            UIKit.SaySaved(picture);
+                    });
             }, null);
             weekButtons.Add(picture);
             weekButtons.Add(PauseMenuView.MenuButton("ic_exit", Loc.T("Main menu"), () => Leave(SceneFlow.Home), "btn--blue"));

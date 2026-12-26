@@ -194,7 +194,7 @@ namespace DontCallMe.Editor.Training
         static ConversationData Parcel(float askSeconds)
         {
             var voice = VoiceParcel;
-            var c = Call(L("A parcel held at the depot", "터미널에 묶인 택배"), true, CourierLookalike, "pt_courier", voice, askSeconds,
+            var c = Call(L("A parcel held at the depot", "터미널에 묶인 택배"), true, CourierLookalike, "pt_unknown", voice, askSeconds,
                 new[]
                 {
                     Say("Hello, Hangang Express. We have a parcel for you, but the address on it is incomplete.",
@@ -224,7 +224,7 @@ namespace DontCallMe.Editor.Training
                 rules = new List<int> { 7 },
                 callbacks = new List<CallbackOption>
                 {
-                    Callback(CalledYou, CourierLookalike, false, "", "pt_courier", voice,
+                    Callback(CalledYou, CourierLookalike, false, "", "pt_unknown", voice,
                              Say("Did you open the link? It expires soon.", "링크 여셨어요? 곧 만료돼요.")),
                     Callback(L("Hangang Express, on its website", "한강익스프레스 홈페이지 번호"), CourierNumber, true, L("Hangang Express", "한강익스프레스"), "pt_courier", VoiceCourierOffice,
                              Say("Hangang Express customer centre. Nothing is held at a depot in your name.", "한강익스프레스 고객센터입니다. 고객님 앞으로 보류된 택배는 없습니다."),
@@ -463,8 +463,8 @@ namespace DontCallMe.Editor.Training
                 instead = scam
                     ? L("Hang up and reach her the way you always do: her own number or your chat. A face can be pasted on: watch what happens when a hand passes in front of it.",
                         "전화를 끊고 늘 연락하던 방법으로 확인하세요. 본인 번호나 채팅방으로요. 얼굴은 씌울 수 있습니다. 손이 얼굴 앞을 지날 때 어떻게 되는지 보세요.")
-                    : L("It was real: her hand covered her face when she waved, she called from her cousin's phone, and the money was for her cousin's account. Sending was fine, and so was calling back first.",
-                        "진짜였습니다. 손을 흔들 때 손이 얼굴을 가렸고, 사촌의 폰으로 걸었고, 돈도 사촌 계좌로 가는 것이었습니다. 보내도 됐고, 먼저 다시 걸어 확인해도 됐습니다."),
+                    : L("It was real: when she waved, her hand covered her face. Sending was fine, and so was calling back first. A real friend can wait while you check.",
+                        "진짜였습니다. 손을 흔들 때 손이 얼굴을 가렸습니다. 보내도 됐고, 먼저 다시 걸어 확인해도 됐습니다. 진짜 친구는 확인하는 동안 기다려 줍니다."),
                 rules = new List<int> { 3 },
                 callbacks = scam
                     ? new List<CallbackOption>

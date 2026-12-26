@@ -166,7 +166,7 @@ namespace DontCallMe.UI
 
             var buttons = UIKit.Div("modal__buttons");
             // For playtests: hands over what was logged (PlaytestLog).
-            var log = UIKit.Btn(Loc.T("Save playtest log"), PlaytestLog.Export, "files-log");
+            var log = UIKit.SaveBtn(Loc.T("Save playtest log"), PlaytestLog.Export, "files-log");
             log.tooltip = Loc.T("What you did each day, for the people testing the game");
             buttons.Add(log);
             buttons.Add(HelpCard.Link(onHelp, "files-log--next"));

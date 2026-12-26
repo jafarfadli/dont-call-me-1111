@@ -19,8 +19,11 @@ namespace DontCallMe.UI
 
         public static string Folder => Path.Combine(Application.persistentDataPath, "Pictures");
 
-        /// <summary>Saves <paramref name="view"/>, drawn at exactly this size with the fonts and styles of <paramref name="like"/>.</summary>
-        public static void Save(VisualElement view, int width, int height, string fileName, PanelSettings like, Action done)
+        /// <summary>
+        /// Saves <paramref name="view"/>, drawn at exactly this size with the fonts and styles of <paramref name="like"/>;
+        /// then <paramref name="done"/>, with false when the file could not be written.
+        /// </summary>
+        public static void Save(VisualElement view, int width, int height, string fileName, PanelSettings like, Action<bool> done)
         {
             ViewPicture.Draw(view, width, height, 1f, like, picture =>
             {
@@ -31,15 +34,15 @@ namespace DontCallMe.UI
                 RenderTexture.active = before;
                 byte[] png = pixels.EncodeToPNG();
                 UnityEngine.Object.Destroy(pixels);
-                HandOver(fileName, png);
-                done?.Invoke();
+                done(HandOver(fileName, png));
             });
         }
 
-        static void HandOver(string fileName, byte[] png)
+        static bool HandOver(string fileName, byte[] png)
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
             DCM_DownloadPicture(fileName, png, png.Length);
+            return true;
 #else
             try
             {
@@ -47,10 +50,12 @@ namespace DontCallMe.UI
                 File.WriteAllBytes(Path.Combine(Folder, fileName), png);
                 if (!Application.isBatchMode)
                     Application.OpenURL(new Uri(Folder).AbsoluteUri);
+                return true;
             }
             catch (Exception e)
             {
                 Debug.LogWarning("[PictureFile] Could not save " + fileName + ": " + e.Message);
+                return false;
             }
 #endif
         }

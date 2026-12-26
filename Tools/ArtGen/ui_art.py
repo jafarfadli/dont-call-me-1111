@@ -299,7 +299,8 @@ def phone_hand():
 
     # ---- over the phone
     cv = Canvas(w, h, ss=2, mode="RGBA", bg=(0, 0, 0, 0))
-    for y, length, thick in ((494, 34, 56), (562, 40, 58), (632, 36, 56), (698, 26, 50)):
+    # Their tips end on the bezel: the first letters of a row start 12 px inside the screen.
+    for y, length, thick in ((494, 23, 56), (562, 28, 58), (632, 25, 56), (698, 17, 50)):
         finger(cv, ox - 14 + length / 2, y, length, thick, 4)
     # The thumb lies along the right edge, its pad on the bezel.
     finger(cv, ox + 432, 690, 112, 66, -104)

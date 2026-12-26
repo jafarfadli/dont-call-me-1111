@@ -112,6 +112,9 @@ namespace DontCallMe.UI
             note.schedule.Execute(DropNote).ExecuteLater(11600);
         }
 
+        /// <summary>The raised phone has the note's place: the note moves aside, to its left.</summary>
+        public void KeepClearOfPhone(bool up) => note?.EnableInClassList("story-note--beside", up);
+
         /// <summary>Takes the note away: the day goes on, and the phone's notices come up in its place.</summary>
         public void DropNote()
         {
@@ -203,7 +206,7 @@ namespace DontCallMe.UI
         void Type(string line, Func<float, int> pace)
         {
             Finish();
-            full = UIKit.KeepTogether(line);
+            full = LineBreaks.KeepTogether(line);
             float elapsed = 0f;
             int ticks = 0, shown = 0;
             lastLetter = Time.time;
@@ -367,7 +370,7 @@ namespace DontCallMe.UI
         /// <param name="tone">"good", "bad" or null.</param>
         public void SetStatus(string text, string tone = null)
         {
-            status.text = UIKit.KeepTogether(text);
+            status.text = LineBreaks.KeepTogether(text);
             status.EnableInClassList("story-recovery__status--good", tone == "good");
             status.EnableInClassList("story-recovery__status--bad", tone == "bad");
         }
@@ -382,7 +385,7 @@ namespace DontCallMe.UI
             var row = UIKit.Div("story-recovery__call");
             row.userData = who;
             row.Add(UIKit.Div("story-recovery__dot", tone != null ? "story-recovery__dot--" + tone : null));
-            row.Add(UIKit.Text($"<b>{who}</b>  {outcome}", "story-recovery__outcome"));
+            row.Add(UIKit.Balanced(UIKit.Text($"<b>{who}:</b> {outcome}", "story-recovery__outcome")));
             calls.Add(row);
         }
 
@@ -450,7 +453,7 @@ namespace DontCallMe.UI
 
         /// <param name="stats">How the day went: each with what it was, how it ended and why.</param>
         /// <param name="answer">Called with "chapter2", "suspect" or "notes" and the answer as shown.</param>
-        public StoryEndCard(IReadOnlyList<(string label, string value, string why)> stats, Action<string, string> answer, Action save, Action again, Action menu)
+        public StoryEndCard(IReadOnlyList<(string label, string value, string why)> stats, Action<string, string> answer, Func<bool> save, Action again, Action menu)
         {
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper", "story-card", "story-end");
@@ -481,7 +484,7 @@ namespace DontCallMe.UI
             box.Add(UIKit.Text(Loc.T("\"Save results\" writes your choices and answers to a file for the people who make this game. Nothing is sent by itself."), "story-card__note"));
             var buttons = UIKit.Div("modal__buttons");
             buttons.Add(UIKit.Btn(Loc.T("Main menu"), menu));
-            buttons.Add(UIKit.Btn(Loc.T("Save results"), save, "btn--blue"));
+            buttons.Add(UIKit.SaveBtn(Loc.T("Save results"), save, "btn--blue"));
             buttons.Add(UIKit.Btn(Loc.T("Play again"), again, "btn--green"));
             box.Add(buttons);
             Root.Add(box);

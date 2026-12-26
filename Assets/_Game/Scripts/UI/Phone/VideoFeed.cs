@@ -25,7 +25,7 @@ namespace DontCallMe.UI
         public VisualElement Root { get; }
         public VisualElement Face { get; }
 
-        /// <summary>The wave is over; its telling frame (<see cref="WaveFrame"/>), for the notebook.</summary>
+        /// <summary>The wave is over; its telling frame (<see cref="WaveFrame(VideoCall)"/>), for the notebook.</summary>
         public event Action<string> Waved;
 
         readonly VideoCall video;
@@ -55,7 +55,7 @@ namespace DontCallMe.UI
         bool Faked => video.faked;
 
         /// <summary>The wave's telling frame: the hand halfway across the face (covering it, or vanishing behind a pasted one).</summary>
-        public string WaveFrame => video.face + (Faked ? "_fake_wave2" : "_wave2");
+        public static string WaveFrame(VideoCall video) => video.face + (video.faked ? "_fake_wave2" : "_wave2");
 
         /// <summary>The caller starts a line that lasts <paramref name="seconds"/>; the lips follow <paramref name="shape"/>, its voice.</summary>
         public void Talk(float seconds, VoiceShape shape = null)
@@ -98,7 +98,7 @@ namespace DontCallMe.UI
                 if (!waveOver && t >= waveFrom + WaveSeconds)
                 {
                     waveOver = true;
-                    Waved?.Invoke(WaveFrame);
+                    Waved?.Invoke(WaveFrame(video));
                 }
                 if (t >= talkFrom && t < talkTo)
                 {

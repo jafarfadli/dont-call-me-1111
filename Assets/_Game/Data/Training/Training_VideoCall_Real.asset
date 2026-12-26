@@ -178,14 +178,17 @@ MonoBehaviour:
   video:
     face: vc_yuna
     faked: 0
-    faceNote: 
-    waveNote: 
+    lips:
+      real: 
+      faked: 
+    wave:
+      real: 
+      faked: 
   training:
     kind: Family or friend impersonation
     title: A friend's video call from Japan
-    instead: 'It was real: her hand covered her face when she waved, she called from
-      her cousin''s phone, and the money was for her cousin''s account. Sending was
-      fine, and so was calling back first.'
+    instead: 'It was real: when she waved, her hand covered her face. Sending was
+      fine, and so was calling back first. A real friend can wait while you check.'
     rules: 03000000
     callbacks:
     - label: 'The number that called you: Somin''s phone'

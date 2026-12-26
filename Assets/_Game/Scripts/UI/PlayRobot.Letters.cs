@@ -26,9 +26,13 @@ namespace DontCallMe.UI
         void AskForLetters()
         {
             letters.Clear();
-            Root?.Query<TextElement>().ForEach(t =>
+            if (Root == null)
+                return;
+            // The caller's banner waits above the screen, and changes there while nobody sees it.
+            var screen = Root.panel.visualTree.worldBound;
+            Root.Query<TextElement>().ForEach(t =>
             {
-                if (string.IsNullOrWhiteSpace(t.text) || !Shown(t))
+                if (string.IsNullOrWhiteSpace(t.text) || !Shown(t) || !t.worldBound.Overlaps(screen))
                     return;
                 t.PostProcessTextVertices = glyphs =>
                 {

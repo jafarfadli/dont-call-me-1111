@@ -30,8 +30,8 @@
 # outside their box (DRAWN) or whose words are torn apart at the end of a line (TORN), marks of a case that no click
 # could circle (NOT CIRCLED), a pen's ring that the edge of its page cuts off (RING CUT), a notebook that does not lead
 # on to the next claim (NOT LED ON), the tutorial's arrow (NO ARROW, ARROW LOST), a hurried morning with something missing
-# (NOT WHOLE), and something Jiwoo has words for that is not in the room, or that the pointer finds from nowhere (NO
-# THING, HIDDEN THING). lines.txt has every text of more than one line as it was broken.
+# (NOT WHOLE), a button that does not say it has saved the file (NOT SAVED), and something Jiwoo has words for that is not
+# in the room, or that the pointer finds from nowhere (NO THING, HIDDEN THING). lines.txt has every text of more than one line as it was broken.
 # Everything is in one function: bash reads it whole before it starts, so editing this file never disturbs a running robot.
 main() {
 set -euo pipefail

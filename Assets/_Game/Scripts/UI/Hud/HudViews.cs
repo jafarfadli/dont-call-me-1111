@@ -206,6 +206,7 @@ namespace DontCallMe.UI
                 ClearToasts();
             overTalk = talking;
             Toasts.EnableInClassList("toasts--beside", up && !talking);
+            Toasts.EnableInClassList("toasts--over-talk", talking);
         }
 
         bool overTalk;
@@ -303,7 +304,7 @@ namespace DontCallMe.UI
         {
             // A new label for new words: the strip shrinks around it, so it is broken into lines once.
             text?.RemoveFromHierarchy();
-            text = UIKit.BalancedOnce(UIKit.Text(UIKit.KeepTogether(words), "thought__text"));
+            text = UIKit.BalancedOnce(UIKit.Text(LineBreaks.KeepTogether(words), "thought__text"));
             text.pickingMode = PickingMode.Ignore;
             strip.Add(text);
             Words = words;
@@ -406,7 +407,7 @@ namespace DontCallMe.UI
                 given = text;
                 if (string.IsNullOrEmpty(text))
                     return true;
-                label.text = UIKit.KeepTogether(text);
+                label.text = LineBreaks.KeepTogether(text);
                 return true;
             }
         }

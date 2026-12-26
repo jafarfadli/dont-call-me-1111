@@ -180,6 +180,9 @@ namespace DontCallMe.Story
         /// above the text box.</summary>
         public Vector3 BedsideView => Vector3.Lerp(MomDown.transform.position, Actor("arin").Face, 0.42f);
 
+        /// <summary>From the bed to the kitchen when something falls there: the floor is above the text box.</summary>
+        public Vector3 ThudView => Mark("night_door") + Vector3.down * 0.4f;
+
         /// <summary>Mom on the floor: her face and her hands.</summary>
         public Vector3 FallView => MomDown.transform.position + new Vector3(0f, 0.1f, 0f);
 

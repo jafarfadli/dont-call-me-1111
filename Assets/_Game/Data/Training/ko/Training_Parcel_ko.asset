@@ -19,7 +19,7 @@ MonoBehaviour:
     displayName: 
     number: 1588-5502
     inContacts: 0
-    portrait: pt_courier
+    portrait: pt_unknown
     voice: 'Training: parcel courier (ko)'
   claims: []
   nodes:
@@ -175,8 +175,12 @@ MonoBehaviour:
   video:
     face: 
     faked: 0
-    faceNote: 
-    waveNote: 
+    lips:
+      real: 
+      faked: 
+    wave:
+      real: 
+      faked: 
   training:
     kind: "\uBC30\uC1A1 \uC0AC\uAE30"
     title: "\uD130\uBBF8\uB110\uC5D0 \uBB36\uC778 \uD0DD\uBC30"
@@ -195,7 +199,7 @@ MonoBehaviour:
         displayName: 
         number: 1588-5502
         inContacts: 0
-        portrait: pt_courier
+        portrait: pt_unknown
         voice: 'Training: parcel courier (ko)'
       lines:
       - speaker: 0

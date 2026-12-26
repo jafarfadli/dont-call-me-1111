@@ -178,7 +178,7 @@ namespace DontCallMe.Flow
             yield return new WaitForSeconds(1.8f);
             Sfx.StopLoop();
             Sfx.Play(Sfx.Answer, 0.6f);
-            inCall?.SetStatus(Loc.T("ON CALL"));
+            inCall?.SetStatus(Loc.T(caller.recorded ? "NOT CONNECTED" : "ON CALL"));
             yield return new WaitForSeconds(PickUpBreath);
             running = null;
             Run(conv.nodes.Count > 0 ? conv.nodes[0] : null);
@@ -336,7 +336,7 @@ namespace DontCallMe.Flow
             ui.CallHud.Speaking = on;
         }
 
-        void SetTyping(bool on, string portrait) => ui.Transcript.SetTyping(on, portrait);
+        void SetTyping(bool on, string portrait) => ui.Transcript.SetTyping(on && !caller.recorded, portrait);
 
         /// <summary>The caller does something on camera: the phone comes up on the call so the player sees it.</summary>
         void ShowFace(string act)
@@ -349,10 +349,14 @@ namespace DontCallMe.Flow
         }
 
         /// <param name="claim">The claim the line makes, if any: on a Write day every caller line can be pinned to the notebook.</param>
-        /// <returns>The line's bubble; null for a system line.</returns>
+        /// <returns>The line's bubble; null for a system line and for the network's recording.</returns>
         VisualElement Show(Speaker speaker, string text, List<Fact> facts, string portrait, float reveal = 0f, string claim = null)
         {
-            if (speaker == Speaker.System)
+            // The network's recording is heard, but nobody says it: it stands among the call's own notices.
+            bool recording = speaker == Speaker.Caller && caller.recorded;
+            if (recording)
+                ui.CallHud.SetLine(text);
+            if (speaker == Speaker.System || recording)
             {
                 ui.Transcript.AddSystem(text);
                 return null;

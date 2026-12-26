@@ -55,7 +55,7 @@ The UI (UI Toolkit) takes its art from this folder too. It reuses printed art fr
 | The phone and the hand that holds it (palm behind it, fingers and thumb in front) | `ui_art.py` (`phone_frame`, `phone_hand`) |
 | Call buttons, the slider's track, app tiles | `ui_art.py` (`call_buttons`, `icons`) |
 | The photos in the chats | `chat_photos.py` (writes `chat_*.png`) |
-| What is written in the room when the game is in Korean (cork board, wall calendar, laptop, notebook), and the calendar with the moved appointment | `tex_prints.py room` (writes `Assets/StreamingAssets/Room/*.jpg`; `RoomPrints.cs` lays them over the English pictures of the same name) |
+| What is written in the room when the game is in Korean (cork board, wall calendar, laptop, notebook), and the calendar with the moved appointment | `tex_prints.py room` (writes `Assets/StreamingAssets/Room/*.jpg`; `RoomPrints.cs` lays them over the English pictures of the same name). The Story's signs are the other way round: `tex_story.py signs` draws them in Korean for the scene and in English as `Room/T_St_Signs_en.jpg` |
 | The newspaper's photos, one per case | `news_photos.py [name…]` (writes `Assets/StreamingAssets/Photos/*.png`, and `news_photo.png` for a paper without a case); then print the desk papers again |
 | The app icons, the web page's logo and favicon | `app_icon.py` (writes `Assets/_Game/UI/Icon` and `Assets/WebGLTemplates/DontCallMe`), then **Build → Set Up Icon and Splash** |
 | The title logo and the title menu's icons (the Start button is the green 9-slice button, scaled up) | `ui_art.py` (`title_logo`, `title_icons`) |
@@ -71,7 +71,7 @@ The Story scene (`Assets/_Game/Scenes/Story.unity`) is generated the same way, i
    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P Tools/ArtGen/blender/story_figures.py -- <key> --export
    ```
    `--preview <folder>` instead of `--export` draws the figure as the game would (`ink_preview.py`: light bands, shadows, ink lines) in a few seconds, without Unity. A body is modelled as a distance field (`sdf.py`: balls, cones and lofted ovals melted together, furrows pressed in for folds) and turned into triangles; `people.py` has what lies on it: hands, locks of hair, collars, straps, pockets. Every piece carries a number in UV1 and the pen draws a line where two numbers meet. **The portraits** in the speech box and the phone stay pixel art: `story_people.py`, with the looks from `Prototypes/Story/tools/portraits.py` (it also still draws the flat figures the scenes used before).
-2. **Textures** — signs, labels, posters, the calendar, the TV's pictures, the city past the bus windows and the screen of Doyun's phone at night (`phone`, a chat of shapes without words). `atlas_story.py` holds the atlas rectangles shared with the model's UVs. The contacts that are an office (Nuri Bank, 112, 1332) are `ui_art.py story_signs`.
+2. **Textures** — signs (in both languages: every text is written `T("한국어", "English")`), labels, posters, the calendar, the TV's pictures, the city past the bus windows and the screen of Doyun's phone at night (`phone`, a chat of shapes without words). `atlas_story.py` holds the atlas rectangles shared with the model's UVs. The contacts that are an office (Nuri Bank, 112, 1332) are `ui_art.py story_signs`.
    ```
    python3 Tools/ArtGen/tex_story.py
    ```
