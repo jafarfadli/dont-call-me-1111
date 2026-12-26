@@ -720,7 +720,8 @@ namespace DontCallMe.UI
         public void Toast(string icon, string title, string text) => Hud?.Toast(icon, title, text);
 
         // In the Story CheckFirst is an app and offers what was copied; there is no computer.
-        void OnCopied(Fact f) => Hud?.Toast("ic_copy", Loc.T("Copied"), f.value + Loc.T(Phone.checkFirst ? "  ·  look it up in CheckFirst" : "  ·  paste it on the computer"), atOnce: true);
+        void OnCopied(Fact f) => Hud?.Toast("ic_copy", Loc.T("Copied") + " · " + f.value,
+            Loc.T(Phone.checkFirst ? "Look it up in CheckFirst" : "Paste it on the computer"), atOnce: true);
 
         /// <summary>Facts worth offering as one-click suggestions: today's case first, then recent copies.</summary>
         public List<Fact> SuggestedFacts(params FactKind[] kinds)

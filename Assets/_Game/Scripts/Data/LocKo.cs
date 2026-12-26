@@ -350,8 +350,8 @@ namespace DontCallMe.Data
             { "WRITTEN ON IT", "적어 둔 메모" },
             { "Look at the calendar", "달력 보기" },
             { "Use the computer", "컴퓨터 사용하기" },
-            { "  ·  paste it on the computer", "  ·  컴퓨터에서 붙여 넣으세요" },
-            { "  ·  look it up in CheckFirst", "  ·  체크퍼스트에서 조회해 보세요" },
+            { "Paste it on the computer", "컴퓨터에서 붙여 넣으세요" },
+            { "Look it up in CheckFirst", "체크퍼스트에서 조회해 보세요" },
 
             // ---- the phone's apps
             { "Chats", "채팅" },

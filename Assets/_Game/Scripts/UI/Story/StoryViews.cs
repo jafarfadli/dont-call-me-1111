@@ -142,6 +142,8 @@ namespace DontCallMe.UI
         readonly VisualElement choices;
         IVisualElementScheduledItem item;
         string full = "";
+        /// <summary>The text has its breaks, or will have them in a moment.</summary>
+        bool broken = true;
         float lastLetter;
 
         public StoryBox()
@@ -207,6 +209,7 @@ namespace DontCallMe.UI
         {
             Finish();
             full = LineBreaks.KeepTogether(line);
+            broken = false;
             float elapsed = 0f;
             int ticks = 0, shown = 0;
             lastLetter = Time.time;
@@ -219,7 +222,10 @@ namespace DontCallMe.UI
                 if (++ticks == 1)
                     return;
                 if (ticks == 2)
+                {
                     full = UIKit.Fitted(text, full);
+                    broken = true;
+                }
                 elapsed += timer.deltaTime / 1000f * Time.timeScale;
                 int n = pace(elapsed);
                 if (n != shown)
@@ -238,6 +244,16 @@ namespace DontCallMe.UI
             item?.Pause();
             item = null;
             text.text = full;
+            if (broken)
+                return;
+            // Cut short before the box had its shape for this speaker: the lines are broken once it has.
+            broken = true;
+            string said = full;
+            text.schedule.Execute(() =>
+            {
+                if (full == said)
+                    text.text = full = UIKit.Fitted(text, full);
+            }).ExecuteLater(50);
         }
 
         /// <summary>The mark that says the player can go on.</summary>

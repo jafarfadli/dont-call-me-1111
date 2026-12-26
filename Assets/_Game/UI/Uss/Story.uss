@@ -152,10 +152,10 @@
 /* The bank's and the chats' notes come in under the money. */
 .toasts.toasts--story { top: 104px; }
 
-/* In a call that place is the phone's upper edge: they come up on its screen, as a phone's own notes do. */
+/* In a call that place is the phone's upper edge: they come up on its screen, below its clock, as a phone's own notes do. */
 .toasts.toasts--story.toasts--over-talk {
     right: 108px;
-    top: 146px;
+    top: 172px;
     width: 372px;
 }
 
