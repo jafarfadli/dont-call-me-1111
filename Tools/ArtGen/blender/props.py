@@ -1,5 +1,5 @@
 """Reusable prop builders: printed sheets, tape, frames, drawers, plants, fabric,
-small desk items, the fan and the cat.
+small desk items and the fan.
 
 Conventions (see dcm.py): metres, Z up. Upright things face local -Y. Wall groups
 are rotated so that local -Y points into the room (see bedroom_shell.wall_group).
@@ -398,34 +398,6 @@ def standing_fan(parent, name, pos, rot):
                       (0, -0.028, 0), "M_Fan_Blade", head, rot=(90, a, 0), bev=0.0015)
     sphere(name + "_Knob", 0.022, (0, -0.1, 0), "M_Plastic_White", head, seg=12, rings=6)
     box(name + "_Switch", (0.06, 0.03, 0.02), (0.06, -0.02, 0.62 + 0.03), "M_Plastic_Blue", g, bev=0.006)
-    return g
-
-
-def cat(parent, pos, rot_z):
-    """Orange tabby asleep in the sun."""
-    g = group("Cat", parent, pos, (0, 0, rot_z))
-    sphere("Cat_Body", 0.14, (0.02, 0.0, 0.085), "M_Cat", g, seg=32, rings=16, scale=(1.35, 1.0, 0.6))
-    sphere("Cat_Haunch", 0.09, (0.1, 0.045, 0.1), "M_Cat", g, seg=24, rings=12, scale=(1.0, 1.0, 0.85))
-    for sx in (-1, 1):
-        sphere("Cat_Paw%d" % sx, 0.024, (-0.17, -0.02 + sx * 0.035, 0.022), "M_Cat_Light", g, seg=14, rings=7, scale=(1.5, 0.9, 0.7))
-    head = group("Cat_Head", g, (-0.14, -0.06, 0.115), (0, 14, -35))
-    sphere("Cat_Skull", 0.075, (0, 0, 0), "M_Cat", head, seg=28, rings=14, scale=(1.0, 1.12, 0.86))
-    sphere("Cat_Muzzle", 0.031, (-0.06, 0.0, -0.022), "M_Cat_Light", head, seg=18, rings=9, scale=(0.9, 1.35, 0.75))
-    sphere("Cat_Nose", 0.008, (-0.087, 0.0, -0.009), "M_Flower_Pink", head, seg=8, rings=5)
-    for sy in (-1, 1):
-        cylinder("Cat_Ear%d" % sy, 0.032, 0.062, (0.012, sy * 0.045, 0.045), "M_Cat", head, rot=(sy * -20, 8, 0), verts=3, r2=0.002)
-        cylinder("Cat_EarIn%d" % sy, 0.02, 0.042, (0.0, sy * 0.045, 0.05), "M_Flower_Pink", head, rot=(sy * -20, 8, 0), verts=3,
-                 r2=0.001)
-        eye = [(-0.066 + 0.006 * math.sin(a), sy * (0.03 + 0.014 * math.cos(a)), 0.016 - 0.007 * math.sin(a))
-               for a in [k * math.pi / 8 for k in range(9)]]
-        cable("Cat_Eye%d" % sy, eye, 0.0026, "M_Cable", head, res=3, bevel_res=1)
-        for k in range(3):
-            cable("Cat_Whisker%d_%d" % (sy, k), [(-0.075, sy * 0.022, -0.02 + k * 0.006), (-0.1, sy * (0.06 + k * 0.004), -0.018 + k * 0.012)],
-                  0.0014, "M_Cat_Light", head, res=2, bevel_res=0)
-    tail = [(0.18, 0.06, 0.04), (0.215, -0.05, 0.035), (0.12, -0.145, 0.03), (-0.02, -0.165, 0.028), (-0.13, -0.13, 0.025),
-            (-0.19, -0.08, 0.022)]
-    cable("Cat_Tail", tail, 0.021, "M_Cat", g, res=8, bevel_res=2)
-    sphere("Cat_TailTip", 0.02, (-0.19, -0.08, 0.022), "M_Cat_Light", g, seg=12, rings=6)
     return g
 
 

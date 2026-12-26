@@ -90,7 +90,8 @@ The Story scene (`Assets/_Game/Scenes/Story.unity`) is generated the same way, i
 | Furniture (bed, wardrobe, shelves, desk, chair, TV cabinet, ...) | `blender/bedroom_furniture.py` |
 | Where everything stands, desk items, cork board, posters, photos | `blender/bedroom_props.py` |
 | The view from the window (neighbour's rooftop, power lines, city) | `blender/bedroom_exterior.py`, backdrop painting in `tex_prints.backdrop` |
-| Reusable small props (paper, tape, frames, drawers, plants, fan, cat, interactables) | `blender/props.py` |
+| Reusable small props (paper, tape, frames, drawers, plants, fan, interactables) | `blender/props.py` |
+| Mandu the cat, and the picture of its coat (`T_Cat.png`, painted while the room is built) | `blender/cat.py` |
 | Printed art (newspaper, calendar, notes, photos, labels, posters, rug, clock) | `tex_prints.py` (the paper's weather box: `WEATHER`, by date) |
 | Each day's light and weather (sun, fill, rain, desk lamp) | `Assets/_Game/Scripts/Rendering/Daylight.cs` (the table `Days`); the rain's sheets and the lamp's light are put in the scene by `RoomArtPipeline.AddDaylight` (**Art → 7. Add The Days' Light**) |
 | The rain's look | `Assets/_Game/Art/Shaders/DCM_Rain.shader` and the four `M_Rain_*` materials in `Assets/_Game/Rendering` |

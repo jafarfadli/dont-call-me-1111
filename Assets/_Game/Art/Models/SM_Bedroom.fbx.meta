@@ -52,6 +52,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Cat_Head
+    second: {fileID: 2100000, guid: 81dc5406e4f954760a349aa22bd70438, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Cat_Light
     second: {fileID: 2100000, guid: 7e6c0c6bf2b9f4482a5a5f6b061baade, type: 2}
   - first:

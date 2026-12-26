@@ -23,7 +23,7 @@ namespace DontCallMe.Gameplay
         int twitching;
 
         /// <summary>The parts of the model that move, so they are not joined with the furniture (MergeStatics).</summary>
-        public static bool Moves(string part) => part.StartsWith("Cat_Body") || part.StartsWith("Cat_Haunch") || part.StartsWith("Cat_Ear");
+        public static bool Moves(string part) => part.StartsWith("Cat_Body") || part.StartsWith("Cat_Ear");
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         static void Watch()
@@ -52,7 +52,7 @@ namespace DontCallMe.Gameplay
             }
             alongNose = muzzle.position - skull.position;
             // It lies on the bed: what moves turns and swells about where it rests, straight up whatever way the cat lies.
-            flank = Joint("Cat_Body Cat_Haunch");
+            flank = Joint("Cat_Body");
             ears = new[] { Joint("Cat_Ear-1 Cat_EarIn-1"), Joint("Cat_Ear1 Cat_EarIn1") };
             twitchAt = Time.time + Random.Range(2f, 6f);
         }

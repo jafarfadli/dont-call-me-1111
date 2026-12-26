@@ -81,7 +81,7 @@
     {"name": "M_Terracotta", "color": "#A9573A", "detail": "T_Ink_Plaster", "detail_mode": 1, "detail_scale": 3.0, "detail_strength": 0.6, "hatch": 0.0},
     {"name": "M_Soil", "color": "#4A3526", "detail": "T_Ink_Plaster", "detail_mode": 1, "detail_scale": 8.0, "detail_strength": 0.8, "hatch": 0.0},
     {"name": "M_Lettuce", "color": "#7FA05A", "detail": "T_Ink_Plaster", "detail_mode": 1, "detail_scale": 4.0, "detail_strength": 0.5, "hatch": 0.0},
-    {"name": "M_Cat", "color": "#D08240", "detail": "T_Ink_Tabby", "detail_mode": 1, "detail_scale": 4.0, "detail_strength": 0.85, "hatch": 0.0, "rim": 0.25, "light_threshold": -0.1},
+    {"name": "M_Cat", "color": "#FFFFFF", "texture": "T_Cat", "detail": "T_Ink_Fabric", "detail_mode": 1, "detail_scale": 9.0, "detail_strength": 0.35, "hatch": 0.0, "rim": 0.2, "light_threshold": -0.1},
     {"name": "M_Cat_Light", "color": "#EFE0C6", "hatch": 0.0, "light_threshold": -0.1},
     {"name": "M_Flower_Pink", "color": "#D98A8E", "hatch": 0.0, "cull": 0},
     {"name": "M_Brick_Red", "color": "#A85A42", "detail": "T_Ink_Brick", "detail_mode": 2, "detail_scale": 1.7, "detail_strength": 0.8, "hatch": 0.18},
@@ -93,6 +93,7 @@
     {"name": "M_ExteriorWall", "color": "#E8E0D2", "detail": "T_Ink_Plaster", "detail_mode": 2, "detail_scale": 0.5, "detail_strength": 0.7, "hatch": 0.22},
     {"name": "M_Asphalt", "color": "#7C7773", "detail": "T_Ink_Plaster", "detail_mode": 2, "detail_scale": 0.6, "detail_strength": 0.8, "hatch": 0.14},
     {"name": "M_Pole", "color": "#9E9890", "detail": "T_Ink_Plaster", "detail_mode": 1, "detail_scale": 1.5, "detail_strength": 0.7, "hatch": 0.0},
-    {"name": "M_Backdrop", "shader": "backdrop", "texture": "T_Backdrop_Street", "color": "#FFFFFF", "brightness": 1.0, "hatch": 0.0}
+    {"name": "M_Backdrop", "shader": "backdrop", "texture": "T_Backdrop_Street", "color": "#FFFFFF", "brightness": 1.0, "hatch": 0.0},
+    {"name": "M_Cat_Head", "color": "#FFFFFF", "texture": "T_Cat", "detail": "T_Ink_Fabric", "detail_mode": 1, "detail_scale": 9.0, "detail_strength": 0.35, "hatch": 0.0, "rim": 0.2, "light_threshold": -0.1}
   ]
 }

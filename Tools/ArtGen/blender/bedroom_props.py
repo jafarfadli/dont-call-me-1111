@@ -8,8 +8,9 @@ import random
 import atlas
 import bedroom_furniture as bf
 from bedroom_shell import ROOM_X, ROOM_Y, wall_group
+from cat import cat
 from dcm import box, cable, cushion, cylinder, group, join, lathe, plane, sphere, uv_job
-from props import (book_stack, books_row, bills, card, cat, cork_board, flat, frame, mug, newspaper, pin, pinned, pothos, pot,
+from props import (book_stack, books_row, bills, card, cork_board, flat, frame, mug, newspaper, pin, pinned, pothos, pot,
                    rulebook, slipper, standing_fan, taped, trash_bin, wallet)
 
 DESK_TOP = 0.74
@@ -306,7 +307,8 @@ def build(root):
     g = group("Furnishing", root)
     fg = group("Furniture", g)
     bed = bf.bed(fg, (-1.25, 0.83, 0), (0, 0, 0))
-    cat(bed, (0.1, -0.3, bf.BED_TOP + 0.035), 70)
+    # Its face to the middle of the room, where the title's camera and the player are.
+    cat(bed, (0.1, -0.3, bf.BED_TOP + 0.030), 52)
     # Phone charger from the socket by the bed head, over the side rail; the phone itself is in the player's hand.
     cable("Phone_Charger", [(0.63, 1.04, 0.25), (0.61, 1.03, 0.05), (0.56, 0.95, 0.012), (0.55, 0.75, 0.012), (0.545, 0.64, 0.25),
                             (0.52, 0.6, 0.5), (0.47, 0.6, bf.BED_TOP + 0.02), (0.4, 0.64, bf.BED_TOP + 0.012), (0.36, 0.7, bf.BED_TOP + 0.01)],

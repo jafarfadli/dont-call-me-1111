@@ -24,11 +24,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 496a8417404a04ee291590663806e01e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailMap:
-        m_Texture: {fileID: 2800000, guid: 9863891a7ddb84fc58931472379d0029, type: 3}
+        m_Texture: {fileID: 2800000, guid: 4d61054d311bf400db1986b1bff184af, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
@@ -40,22 +40,27 @@ Material:
     - _AlphaClip: 0
     - _Cull: 2
     - _Cutoff: 0.5
+    - _DetailBaked: 0
     - _DetailMode: 1
-    - _DetailScale: 4
-    - _DetailStrength: 0.85
+    - _DetailScale: 9
+    - _DetailStrength: 0.35
     - _GlintSize: 0.06
     - _HatchDensity: 38
     - _HatchStrength: 0
     - _HatchWidth: 0.2
     - _InkId: 0.6456693
+    - _LightLimit: 0
     - _LightSoftness: 0.03
     - _LightThreshold: -0.1
+    - _PartIds: 0
     - _RimSize: 0.25
+    - _ShadowLift: 0
     m_Colors:
-    - _BaseColor: {r: 0.8156863, g: 0.50980395, b: 0.2509804, a: 1}
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _GlintColor: {r: 1, g: 0.98, b: 0.93, a: 0}
-    - _RimColor: {r: 1, g: 0.96, b: 0.88, a: 0.25}
+    - _Highlight: {r: 0, g: 0, b: 0, a: 0}
+    - _RimColor: {r: 1, g: 0.96, b: 0.88, a: 0.2}
     - _ShadeTint: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
