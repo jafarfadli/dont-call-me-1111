@@ -182,7 +182,7 @@ MonoBehaviour:
     waveNote: 
   training:
     kind: Family or friend impersonation
-    title: Your brother, on a number you don't know
+    title: Your brother on a number you don't know
     instead: Hang up and call your brother's own number, or ask Mom. Family can wait
       the two minutes it takes to check.
     rules: 03000000

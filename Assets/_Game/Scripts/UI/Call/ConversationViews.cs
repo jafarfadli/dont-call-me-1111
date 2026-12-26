@@ -51,6 +51,7 @@ namespace DontCallMe.UI
         float speakingLeft;
         Label revealLabel;
         string revealText;
+        int revealed;
         IVisualElementScheduledItem revealItem;
         VisualElement holdBox;
         VisualElement questionsArea;
@@ -98,7 +99,7 @@ namespace DontCallMe.UI
             header.Add(rec);
             Root.Add(header);
 
-            log = new ScrollView(ScrollViewMode.Vertical);
+            log = UIKit.StaysAtEnd(new ScrollView(ScrollViewMode.Vertical));
             log.AddToClassList("transcript__log");
             log.contentContainer.AddToClassList("transcript__content");
             log.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
@@ -171,8 +172,9 @@ namespace DontCallMe.UI
                 row.Add(UIKit.Portrait(player ? PlayerPortrait : portrait ?? callerPortrait));
                 var col = UIKit.Div("line__col");
                 var bubble = UIKit.Div("bubble");
-                string shown = UIKit.KeepNumbers(text);
+                string shown = UIKit.KeepTogether(text);
                 var label = UIKit.Text(shown, "bubble__text");
+                UIKit.BalancedOnce(label, fitted => SetText(label, fitted));
                 bubble.Add(label);
                 if (reveal > 0f && !player)
                     Reveal(label, shown, text.Length, reveal);
@@ -206,36 +208,31 @@ namespace DontCallMe.UI
             speakingLeft = Mathf.Max(speakingLeft, seconds);
             float elapsed = 0f;
             float span = Mathf.Max(0.3f, seconds * 0.9f);
-            label.text = HideAfter(text, 0);
+            revealed = 0;
             revealLabel = label;
-            revealText = text;
+            SetText(label, text);
             // Timed by the scheduler's own clock (the callback does not run every frame), stopped while paused.
             revealItem = label.schedule.Execute(timer =>
             {
                 elapsed += timer.deltaTime / 1000f * Time.timeScale;
-                int n = Mathf.Clamp(Mathf.CeilToInt(letters * elapsed / span), 0, letters);
-                label.text = n >= letters ? text : HideAfter(text, n);
-                if (n >= letters)
+                revealed = Mathf.Clamp(Mathf.CeilToInt(letters * elapsed / span), 0, letters);
+                if (revealed >= letters)
                     CompleteReveal();
+                else
+                    label.text = UIKit.HideAfter(revealText, revealed);
             }).Every(30);
         }
 
-        /// <summary>The text with everything after its first n letters transparent; a tag does not count as letters.</summary>
-        static string HideAfter(string text, int n)
+        /// <summary>A line's text, as far as it has been said.</summary>
+        void SetText(Label label, string text)
         {
-            int at = 0;
-            for (int seen = 0; at < text.Length && seen < n;)
+            if (label != revealLabel)
             {
-                int end = text[at] == '<' ? text.IndexOf('>', at) : -1;
-                if (end > 0)
-                    at = end + 1;
-                else
-                {
-                    at++;
-                    seen++;
-                }
+                label.text = text;
+                return;
             }
-            return text.Substring(0, at) + "<alpha=#00>" + text.Substring(at);
+            revealText = text;
+            label.text = UIKit.HideAfter(text, revealed);
         }
 
         /// <summary>Off in Training, where Space flags the line instead of cutting it short.</summary>
@@ -455,7 +452,7 @@ namespace DontCallMe.UI
             Root.Add(portrait);
             var text = UIKit.Div("call-hud__text");
             name = UIKit.Text("", "call-hud__name");
-            line = UIKit.Text("", "call-hud__line");
+            line = UIKit.Balanced(UIKit.Text("", "call-hud__line"));
             hint = UIKit.Text("", "call-hud__hint");
             text.Add(name);
             text.Add(line);
@@ -484,7 +481,7 @@ namespace DontCallMe.UI
             hint.text = "";
         }
 
-        public void SetLine(string text) => line.text = UIKit.KeepNumbers(text);
+        public void SetLine(string text) => line.text = UIKit.KeepTogether(text);
 
         public void SetVisible(bool on) => Root.EnableInClassList("call-hud--on", on);
 

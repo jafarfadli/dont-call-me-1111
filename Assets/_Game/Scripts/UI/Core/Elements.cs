@@ -220,14 +220,15 @@ namespace DontCallMe.UI
                 Complete();
         }
 
-        void Animate()
+        void Animate(TimerState timer)
         {
-            time += 0.016f;
+            float dt = Mathf.Min(timer.deltaTime / 1000f, 0.1f);
+            time += dt;
             float nudge = 0f;
             if (!dragging && !done)
             {
                 if (progress > 0f)
-                    progress = Mathf.MoveTowards(progress, 0f, 0.06f);
+                    progress = Mathf.MoveTowards(progress, 0f, 3.75f * dt);
                 else
                 {
                     // A little nudge every two seconds shows which way to slide.

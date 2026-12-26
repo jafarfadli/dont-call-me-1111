@@ -10,8 +10,8 @@ namespace DontCallMe.UI
     public enum PromptReach { Near, Walk, TooFar }
 
     /// <summary>
-    /// Always-on HUD: day and clock tag, control hints, the phone button with the notification
-    /// badge, the interact prompt at the cursor and toast notifications.
+    /// Always-on HUD: day and clock tag with the pause button, control hints, the phone button with the
+    /// notification badge, the interact prompt at the cursor and toast notifications.
     /// </summary>
     public class HudView
     {
@@ -24,8 +24,10 @@ namespace DontCallMe.UI
         /// <summary>A notification is a glimpse: a longer chat message is cut.</summary>
         const int ToastLength = 110;
 
+        readonly VisualElement top;
         readonly Label day;
         readonly Label time;
+        readonly Button pause;
         readonly Label badge;
         readonly VisualElement prompt;
         readonly Label promptKey;
@@ -33,7 +35,7 @@ namespace DontCallMe.UI
         readonly VisualElement hints;
         readonly VisualElement buttons;
 
-        public HudView(Action onPhone)
+        public HudView(Action onPhone, Action onPause)
         {
             Root = UIKit.Div();
             Root.style.position = Position.Absolute;
@@ -50,7 +52,14 @@ namespace DontCallMe.UI
             tag.Add(day);
             tag.Add(time);
             IgnorePointer(tag);
-            Root.Add(tag);
+            top = UIKit.Div("hud-top");
+            top.pickingMode = PickingMode.Ignore;
+            top.Add(tag);
+            // For the mouse, and because in a browser's full screen Esc only leaves the full screen.
+            pause = UIKit.IconBtn("ic_pause", onPause, "hud-pause");
+            top.Add(pause);
+            Root.Add(top);
+            SetClock(true, true);
 
             Deadline = new DeadlineView();
             Root.Add(Deadline.Root);
@@ -93,6 +102,14 @@ namespace DontCallMe.UI
             foreach (string h in keys.Select(Loc.T))
                 hints.Add(UIKit.Text(h));
             IgnorePointer(hints);
+        }
+
+        /// <param name="wide">As wide as the deadline under it (a day), or only as wide as its words.</param>
+        /// <param name="canPause">With the pause button beside it. Training has none: its calls are answered in one go.</param>
+        public void SetClock(bool wide, bool canPause)
+        {
+            top.EnableInClassList("hud-top--wide", wide);
+            pause.Hide(!canPause);
         }
 
         public void SetTime(string now) => time.text = now;
@@ -162,12 +179,16 @@ namespace DontCallMe.UI
 
         public void Toast(string icon, string title, string text, Action onClick = null)
         {
+            // The same note again (a number copied twice): the one on the screen makes way for it.
+            string note = title + "\n" + text;
+            Toasts.Children().FirstOrDefault(old => (string)old.userData == note)?.RemoveFromHierarchy();
             var t = UIKit.Div("toast");
+            t.userData = note;
             t.Add(UIKit.Icon(icon, "toast__icon"));
             var col = UIKit.Div("grow");
             col.style.flexShrink = 1;
             col.Add(UIKit.Text(title, "toast__title"));
-            col.Add(UIKit.Text(text.Length > ToastLength ? text.Substring(0, ToastLength).TrimEnd() + "…" : text, "toast__text"));
+            col.Add(UIKit.Balanced(UIKit.Text(text.Length > ToastLength ? text.Substring(0, ToastLength).TrimEnd() + "…" : text, "toast__text")));
             t.Add(col);
             if (onClick != null)
                 t.RegisterCallback<ClickEvent>(e =>
@@ -199,6 +220,8 @@ namespace DontCallMe.UI
         readonly VisualElement learnedRow;
         readonly Label learned;
         readonly Label text;
+        /// <summary>The instruction and the finding on the card, as they were given: the labels' own texts get line breaks.</summary>
+        string shown, shownFound;
 
         public TutorialCard()
         {
@@ -225,10 +248,14 @@ namespace DontCallMe.UI
         /// <param name="found">What the place just checked showed, or null.</param>
         public void Show(int step, int total, string found, string instruction)
         {
-            bool changed = text.text != instruction;
+            bool changed = shown != instruction;
             count.text = $"{step}/{total}";
-            text.text = instruction;
-            learned.text = found ?? "";
+            if (changed)
+                text.text = UIKit.KeepTogether(instruction);
+            shown = instruction;
+            if (shownFound != found)
+                learned.text = UIKit.KeepTogether(found ?? "");
+            shownFound = found;
             learnedRow.Hide(string.IsNullOrEmpty(found));
             Root.AddToClassList("tutorial--on");
             if (!changed)
@@ -253,7 +280,7 @@ namespace DontCallMe.UI
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper");
             box.Add(UIKit.Text(title, "modal__title"));
-            box.Add(UIKit.Text(text, "modal__text"));
+            box.Add(UIKit.Balanced(UIKit.Text(text, "modal__text")));
             var buttons = UIKit.Div("modal__buttons");
             if (!string.IsNullOrEmpty(no))
                 buttons.Add(UIKit.Btn(no, onNo));

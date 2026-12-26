@@ -67,6 +67,7 @@ namespace DontCallMe.Flow
         /// <summary>Opens the Room scene on the given day of the run.</summary>
         public static void PlayDay(int day)
         {
+            Training = false;
             GameRun.PendingDay = Mathf.Max(GameRun.FirstDay, day);
             Load(Room);
         }

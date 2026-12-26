@@ -97,7 +97,7 @@ def gothic(cv, size, bold=False):
 # Where a headline may break. A line should not end in the first group ("the / rent", "안 / 내면"), nor start with the
 # second ("한 / 뒤에도"); it starts well with the third.
 HOLD_NEXT = set("a an the to of on in at by for and or but with from as if go we you i he she they it my your his her our their 안 못 더 한 두 세 석 몇 새 가짜 진짜".split())
-HOLD_BEFORE = set("뒤 뒤에 뒤에도 때 적 수 것 치 않은 않는 낸 온 원 원을 원이".split())
+HOLD_BEFORE = set("뒤 뒤에 뒤에도 전 전에 전까지 때 적 수 것 치 않은 않는 낸 온 원 원을 원이".split())
 GOOD_START = set("and or but that who when while after as through".split())
 
 
@@ -106,7 +106,9 @@ def break_cost(before, after):
     The game's own headlines break by the same rules (UIKit.BreakCost)."""
     last, first = before[-1], after[0].lower()
     cost = 0.0
-    if re.search(r"[,:;.?!][\"')]*$", last):
+    if re.search(r"[.?!][\"')]*$", last):
+        cost -= 0.55
+    elif re.search(r"[,:;][\"')]*$", last):
         cost -= 0.35
     elif re.search(r"(에게|에서|에|면)$", last):
         cost -= 0.1

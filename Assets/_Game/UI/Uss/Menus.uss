@@ -1104,8 +1104,6 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
-.trick-won__names { flex-direction: row; flex-wrap: wrap; flex-shrink: 1; }
-
 .trick-won__name {
     font-size: 19px;
     color: #F8EFDA;

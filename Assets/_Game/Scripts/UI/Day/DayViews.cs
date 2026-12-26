@@ -46,7 +46,7 @@ namespace DontCallMe.UI
             {
                 var news = UIKit.Div("daycard__new");
                 news.Add(UIKit.Text(Loc.T("NEW TODAY"), "daycard__new-tag"));
-                news.Add(UIKit.Text(day.newToday, "daycard__new-text"));
+                news.Add(UIKit.BalancedOnce(UIKit.Text(day.newToday, "daycard__new-text")));
                 inner.Add(news);
             }
             inner.Add(UIKit.Text(Loc.T("click to continue"), "daycard__hint"));
@@ -109,7 +109,7 @@ namespace DontCallMe.UI
 
             var job = UIKit.Div("case-file__job");
             job.Add(UIKit.Text(Loc.T("YOUR JOB"), "case-file__job-title"));
-            job.Add(UIKit.Text(info.objective, "case-file__job-text"));
+            job.Add(UIKit.Balanced(UIKit.Text(info.objective, "case-file__job-text")));
             card.Add(job);
 
             var stamp = UIKit.Text(Loc.T("OPEN"), "stamp", "stamp--red", "case-file__stamp");
@@ -142,7 +142,7 @@ namespace DontCallMe.UI
         {
             var row = UIKit.Div("case-file__row");
             row.Add(UIKit.Text(label, "case-file__label"));
-            row.Add(UIKit.Balanced(UIKit.Text(UIKit.KeepNumbers(value), "case-file__value", valueClass)));
+            row.Add(UIKit.Balanced(UIKit.Text(value, "case-file__value", valueClass)));
             return row;
         }
     }
@@ -224,9 +224,10 @@ namespace DontCallMe.UI
             float from = Root.resolvedStyle.opacity;
             float t = 0f;
             IVisualElementScheduledItem item = null;
-            item = Root.schedule.Execute(() =>
+            item = Root.schedule.Execute(timer =>
             {
-                t += Time.unscaledDeltaTime / Mathf.Max(0.01f, seconds);
+                // By the scheduler's own clock: on a fast screen it skips frames, and their time would be lost.
+                t += timer.deltaTime / 1000f / Mathf.Max(0.01f, seconds);
                 Root.style.opacity = Mathf.Lerp(from, target, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t)));
                 if (t < 1f)
                     return;

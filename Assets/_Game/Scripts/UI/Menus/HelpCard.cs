@@ -31,7 +31,7 @@ namespace DontCallMe.UI
             box.Add(Step(2, "Did you install an app or open a link?", "Turn on flight mode and use another phone. A scam app can catch your calls, even to the police or the bank."));
             box.Add(Step(3, "Within three business days", "Get a report from the police and take it to the bank with the claim form, to ask for the money back."));
             box.Add(Step(4, "Tell someone", "It happens to careful people every day. It is not your fault, and you do not have to sort it out alone."));
-            box.Add(UIKit.Text(Loc.T("These steps are for South Korea (checked in December 2026). In another country, call your bank first, then the police."), "help-card__note"));
+            box.Add(UIKit.Balanced(UIKit.Text(Loc.T("These steps are for South Korea (checked in December 2026). In another country, call your bank first, then the police."), "help-card__note")));
 
             var buttons = UIKit.Div("modal__buttons");
             buttons.Add(UIKit.Btn(Loc.T("Close"), onClose, "btn--blue"));
@@ -53,7 +53,7 @@ namespace DontCallMe.UI
             row.Add(UIKit.Text(number.ToString(), "help-step__n"));
             var body = UIKit.Div("help-step__body");
             body.Add(UIKit.Text(Loc.T(head), "help-step__head"));
-            body.Add(UIKit.Text(Loc.T(text), "help-step__text"));
+            body.Add(UIKit.Balanced(UIKit.Text(Loc.T(text), "help-step__text")));
             row.Add(body);
             return row;
         }

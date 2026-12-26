@@ -117,6 +117,7 @@ namespace DontCallMe.Story
             director.LineDone += OnLineDone;
             ui.Transcript.PlayerPortrait = "pt_st_doyun";
             ui.Hud.SetHints("Space  next", "Drag  look", "Tab  phone");
+            ui.Hud.SetClock(false, true);
             ui.Hud.Toasts.AddToClassList("toasts--story");
             GameClock.DayLabel = L("Fri 4 Dec", "12월 4일 금");
             ui.Hud.SetDayLabel(GameClock.DayLabel);
@@ -207,7 +208,7 @@ namespace DontCallMe.Story
             int turn = PlayerPrefs.GetInt(LoanKey, 0);
             if (turn >= 1 && turn <= LoanTurns.Length && LoanTurns[turn - 1] == real)
                 PlayerPrefs.SetInt(LoanKey, turn % LoanTurns.Length + 1);
-            PlayerPrefs.Save();
+            Saves.Write();
         }
 
         // ================================================================ the chapter
@@ -223,7 +224,7 @@ namespace DontCallMe.Story
             ev.Look(stage.Mark("door"), 1.3f);
             yield return Say(null, L("A red envelope has been pushed under the door.", "현관문 아래로 빨간 봉투가 밀려 들어와 있다."));
             yield return Take("PROP_Envelope", L("Pick up the envelope", "봉투를 줍는다"), "envelope");
-            yield return Letter(L("\"Your father borrowed. You pay. ₩2,000,000 by Sunday. We know where your brother goes to school.\"", "\"아버지가 빌렸으면 아들이 갚는 거다. 일요일까지 200만 원. 동생 학교가 어딘지 우리도 안다.\""));
+            yield return Letter(L("Your father borrowed. You pay.\n₩2,000,000 by Sunday.\nWe know where your brother goes to school.", "아버지가 빌렸으면 아들이 갚는 거다.\n일요일까지 200만 원.\n동생 학교가 어딘지 우리도 안다."));
             ev.Look(stage.Mark("tv"), 1.1f, 50f);
             yield return Say("tv", L("...police say scam calls aimed at people in their twenties have doubled this year...", "...경찰에 따르면 20대를 노린 사기 전화가 올해 두 배로 늘었습니다..."));
             yield return Choose((L("Turn it off. No time.", "끈다. 시간 없다."), 0), (L("Keep listening.", "계속 듣는다."), 0));

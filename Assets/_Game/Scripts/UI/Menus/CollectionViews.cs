@@ -186,7 +186,7 @@ namespace DontCallMe.UI
                 return null;
             var box = UIKit.Div("trick-won");
             box.Add(UIKit.Text(Loc.T(ids.Count == 1 ? "NEW TRICK CARD" : "NEW TRICK CARDS"), "trick-won__tag"));
-            var names = UIKit.Div("trick-won__names");
+            // Straight into the row, which wraps: names in a box of their own once wrapped inside it, and the row stayed one line high.
             foreach (string id in ids)
             {
                 var t = catalog.Trick(id);
@@ -194,9 +194,8 @@ namespace DontCallMe.UI
                     continue;
                 var chip = UIKit.Text(t.name, "trick-won__name");
                 chip.tooltip = t.tell;
-                names.Add(chip);
+                box.Add(chip);
             }
-            box.Add(names);
             box.Add(UIKit.Text(Loc.T("in Case Files"), "trick-won__where"));
             return box;
         }

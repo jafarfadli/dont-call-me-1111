@@ -194,7 +194,7 @@ namespace DontCallMe.Flow
                     PlayerPrefs.SetInt(DemoKey, 1);
                 else
                     PlayerPrefs.DeleteKey(DemoKey);
-                PlayerPrefs.Save();
+                Saves.Write();
             }
         }
 
@@ -302,7 +302,7 @@ namespace DontCallMe.Flow
         static void SavePlayed()
         {
             PlayerPrefs.SetString(PlayedKey, JsonUtility.ToJson(Played));
-            PlayerPrefs.Save();
+            Saves.Write();
         }
 
         static PlayedState Played
@@ -338,7 +338,7 @@ namespace DontCallMe.Flow
         public static void ForceNextVariant(string id)
         {
             PlayerPrefs.SetString(ForceKey, id ?? "");
-            PlayerPrefs.Save();
+            Saves.Write();
         }
 
         /// <summary>The variant asked for with <see cref="ForceNextVariant"/>, once: reading it clears it.</summary>
@@ -348,7 +348,7 @@ namespace DontCallMe.Flow
             if (id.Length > 0)
             {
                 PlayerPrefs.DeleteKey(ForceKey);
-                PlayerPrefs.Save();
+                Saves.Write();
             }
             return id;
         }
@@ -380,7 +380,7 @@ namespace DontCallMe.Flow
         static void Save()
         {
             PlayerPrefs.SetString(Key, JsonUtility.ToJson(state));
-            PlayerPrefs.Save();
+            Saves.Write();
         }
     }
 }

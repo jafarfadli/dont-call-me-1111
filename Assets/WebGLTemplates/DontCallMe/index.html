@@ -20,14 +20,15 @@
       #loading-track { box-sizing: border-box; width: min(36vw, 60vh, 420px); margin-top: 5vh; height: 18px; border: 3px solid #F4EAD2; border-radius: 10px; padding: 2px; }
       #loading-fill { height: 100%; width: 0; background: #C9483A; border-radius: 5px; transition: width 0.25s ease-out; }
       #loading-tip { margin-top: 2.6vh; max-width: 80%; min-height: 1.4em; opacity: 0.85; }
-      #loading-note { margin-top: 12px; max-width: 80%; font-weight: 400; display: none; }
-      /* On a phone or a tablet: a word before the download, because the game is played with a mouse and keys. */
-      #touch { display: none; max-width: min(84%, 26em); margin-top: 4vh; padding: 14px 18px 16px; background: #F3E8CF; color: #17121A;
-               border: 3px solid #17121A; border-radius: 12px; box-shadow: 4px 5px 0 #0C0A0E; }
-      #touch b { display: block; font-size: 1.15em; margin-bottom: 4px; }
-      #touch button { margin-top: 12px; padding: 9px 16px; font: inherit; color: #F4EAD2; background: #C9483A; border: 3px solid #17121A; border-radius: 9px; }
-      #loading.touch #touch { display: block; }
-      #loading.touch #loading-track, #loading.touch #loading-tip { display: none; }
+      /* A word instead of the bar: on a phone, in a browser that cannot draw the game, or when it did not start. */
+      #word { display: none; max-width: min(84%, 28em); margin-top: 4vh; padding: 14px 18px 16px; background: #F3E8CF; color: #17121A;
+              border: 3px solid #17121A; border-radius: 12px; box-shadow: 4px 5px 0 #0C0A0E; }
+      #word b { display: block; font-size: 1.15em; margin-bottom: 4px; }
+      #word small { display: block; margin-top: 8px; font-weight: 400; opacity: 0.75; overflow-wrap: anywhere; }
+      #word small:empty { display: none; }
+      #word button { display: block; margin: 12px auto 0; padding: 9px 16px; font: inherit; color: #F4EAD2; background: #C9483A; border: 3px solid #17121A; border-radius: 9px; cursor: pointer; }
+      #loading.word #word { display: block; }
+      #loading.word #loading-track, #loading.word #loading-tip { display: none; }
       @keyframes ring { 0%, 22%, 100% { transform: none; } 2%, 6%, 10%, 14%, 18% { transform: translateX(-3px) rotate(-0.5deg); } 4%, 8%, 12%, 16%, 20% { transform: translateX(3px) rotate(0.5deg); } }
       @media (prefers-reduced-motion: reduce) { #loading-logo { animation: none; } }
     </style>
@@ -38,18 +39,46 @@
       <img id="loading-logo" src="logo.png" alt="Don't Call Me!">
       <div id="loading-track"><div id="loading-fill"></div></div>
       <div id="loading-tip"></div>
-      <div id="loading-note"></div>
-      <div id="touch"><b></b><span></span><br><button type="button"></button></div>
+      <div id="word"><b></b><span></span><small></small><button type="button"></button></div>
     </div>
     <script src="Build/{{{ LOADER_FILENAME }}}"></script>
     <script>
       var loading = document.querySelector("#loading");
       var fill = document.querySelector("#loading-fill");
-      var note = document.querySelector("#loading-note");
       var ko = /^ko/i.test(navigator.language || "");
       document.querySelector("#loading-tip").textContent = ko ? "헤드폰을 권장합니다. 전화를 잘 들어 보세요." : "Headphones recommended. Listen closely to the caller.";
 
+      // A word in place of the loading bar, with the one thing to do about it.
+      function say(head, text, button, then, detail) {
+        var word = document.querySelector("#word");
+        word.querySelector("b").textContent = head;
+        word.querySelector("span").textContent = text;
+        word.querySelector("small").textContent = detail || "";
+        word.querySelector("button").textContent = button;
+        word.querySelector("button").onclick = function () { loading.classList.remove("word"); then(); };
+        loading.classList.add("word");
+      }
+
+      function again() { location.reload(); }
+
+      // Asked before the download: without WebGL 2 there would be nothing to see after it.
+      function canDraw() {
+        try {
+          var gl = document.createElement("canvas").getContext("webgl2");
+          var lose = gl && gl.getExtension("WEBGL_lose_context");
+          if (lose) lose.loseContext();
+          return !!gl;
+        } catch (e) { return false; }
+      }
+
       function start() {
+        if (!canDraw()) {
+          say(ko ? "이 브라우저에서는 게임을 그릴 수 없습니다." : "This browser cannot draw the game.",
+              ko ? "크롬, 엣지, 파이어폭스, 사파리의 최신 버전에서 열어 주세요. 이미 최신 버전이라면 브라우저 설정에서 하드웨어 가속(그래픽 가속)을 켜 주세요."
+                 : "Please use an up-to-date Chrome, Edge, Firefox or Safari. If yours is, turn on hardware (graphics) acceleration in its settings.",
+              ko ? "다시 시도" : "Try again", again, "WebGL 2");
+          return;
+        }
         createUnityInstance(document.querySelector("#unity-canvas"), {
           arguments: [],
           dataUrl: "Build/{{{ DATA_FILENAME }}}",
@@ -74,21 +103,18 @@
           loading.classList.add("done");
           setTimeout(function () { loading.style.display = "none"; }, 600);
         }).catch(function (message) {
-          note.style.display = "block";
-          note.textContent = (ko ? "게임을 열지 못했습니다. 페이지를 새로 고쳐 주세요. " : "The game could not start. Please reload the page. ") + String(message);
+          say(ko ? "게임을 열지 못했습니다." : "The game could not start.",
+              ko ? "인터넷 연결을 확인하고 다시 시도해 주세요." : "Please check the connection and try again.",
+              ko ? "다시 시도" : "Try again", again, String(message));
         });
       }
 
       // A device with nothing but a touch screen: say so before the download, and let whoever wants to go on.
       if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
-        var touch = document.querySelector("#touch");
-        touch.querySelector("b").textContent = ko ? "컴퓨터에서 열어 주세요." : "Please open this on a computer.";
-        touch.querySelector("span").textContent = ko
-          ? "마우스와 키보드로 하는 게임이라 휴대폰에서는 제대로 할 수 없습니다."
-          : "The game is played with a mouse and a keyboard, so it does not work well on a phone.";
-        touch.querySelector("button").textContent = ko ? "그래도 열기" : "Open it anyway";
-        touch.querySelector("button").onclick = function () { loading.classList.remove("touch"); start(); };
-        loading.classList.add("touch");
+        say(ko ? "컴퓨터에서 열어 주세요." : "Please open this on a computer.",
+            ko ? "마우스와 키보드로 하는 게임이라 휴대폰에서는 제대로 할 수 없습니다."
+               : "The game is played with a mouse and a keyboard, so it does not work well on a phone.",
+            ko ? "그래도 열기" : "Open it anyway", start);
       } else {
         start();
       }

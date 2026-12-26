@@ -23,9 +23,10 @@ namespace DontCallMe.UI
     /// logs. It runs in batchmode in a copy of the project, both made by Tools/Robot/robot.sh: the copy has a
     /// name of its own and so its own saves, which the robot wipes first. Anywhere else it does nothing.
     /// The plan is a list of parts: "home", "files" (the title with every day open), "papers" (the paper after every case and
-    /// verdict), "training", "story:scam" and "story:real" (the loan call's truth), a day as "2:brother_scam:red" (case and verdict: "gold" sends the money;
-    /// ":quick" at the end skips the panels), or every case of a day as "2" (the verdicts take turns); "film:…" films a
-    /// scene instead (PlayRobot.Film.cs).
+    /// verdict), "pauses" (the pause menu and its questions everywhere), "training", "story:scam" and "story:real" (the loan
+    /// call's truth; ":others" at the end gives the other answers), a day as "2:brother_scam:red" (case and verdict: "gold"
+    /// sends the money; ":quick" at the end skips the panels), or every case of a day as "2" (the verdicts take turns);
+    /// "film:…" films a scene instead (PlayRobot.Film.cs), and "monkey:…" presses anything (PlayRobot.Monkey.cs).
     /// </summary>
     public partial class PlayRobot : MonoBehaviour
     {
@@ -78,11 +79,11 @@ namespace DontCallMe.UI
             roomPicture = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32);
             Application.logMessageReceived += (message, stack, type) =>
             {
-                // The editor's own search window trips over itself in batchmode.
-                if ((stack ?? "").Contains("QuickSearch"))
+                // The editor's own search window and assistant trip over themselves in batchmode.
+                if ((stack ?? "").Contains("QuickSearch") || (stack ?? "").Contains("Unity.AI."))
                     return;
                 if (type == LogType.Exception || type == LogType.Error || type == LogType.Assert || message.StartsWith("[Loc]") || message.StartsWith("[VoicePacks]"))
-                    Report($"LOG {type}: {message.Split('\n')[0]} @ {(stack ?? "").Split('\n').FirstOrDefault()}");
+                    Report($"LOG {type}: {message.Split('\n')[0]} @ {(stack ?? "").Split('\n').FirstOrDefault()}{Doings()}");
             };
             StartCoroutine(Guard(Run()));
         }
@@ -98,9 +99,10 @@ namespace DontCallMe.UI
                 panels.targetTexture = uiPicture;
                 panels.clearColor = true;
                 panels.colorClearValue = Color.clear;
-                if (RobotFilm.Current != null)
+                if (RobotFilm.Current != null || monkey)
                     PointAtPanels(panels);
             }
+            KeepMonkey();
         }
 
         /// <summary>Runs the plan and quits, whatever goes wrong on the way.</summary>
@@ -153,14 +155,20 @@ namespace DontCallMe.UI
                     case "papers":
                         yield return Papers();
                         break;
+                    case "pauses":
+                        yield return Pauses();
+                        break;
                     case "training":
                         yield return Training();
                         break;
                     case "story":
-                        yield return Story(a.Length > 1 ? a[1] : "");
+                        yield return Story(a.Length > 1 ? a[1] : "", a.Contains("others"));
                         break;
                     case "film":
                         yield return Film(a[1], a.Contains("music"));
+                        break;
+                    case "monkey":
+                        yield return Monkey(a[1], a.Length > 2 ? float.Parse(a[2]) : 240f, a.Length > 3 ? int.Parse(a[3]) : 1);
                         break;
                     default:
                         yield return PlayDay(int.Parse(a[0]), a[1], a.Contains("gold"), a.Contains("quick"));
@@ -218,6 +226,53 @@ namespace DontCallMe.UI
             SceneFlow.Load(SceneFlow.Home);
             yield return Wait(2.3f);
         }
+
+        // ---------------------------------------------------------------- the pause menu
+
+        /// <summary>
+        /// The pause menu in a day, in Training and in the Story, with what it asks, and what a yes does: a new language starts
+        /// the same thing again in that language, and the main menu is the title.
+        /// </summary>
+        IEnumerator Pauses()
+        {
+            var here = Loc.Current;
+            var other = here == Lang.Ko ? Lang.En : Lang.Ko;
+            foreach (var (name, start, runs) in new (string, Action, Func<bool>)[]
+                     {
+                         ("day", () => SceneFlow.PlayDay(1), () => TrainingDirector.Current == null && Day?.Plan != null),
+                         ("training", SceneFlow.StartTraining, () => TrainingDirector.Current != null),
+                         ("story", SceneFlow.StartStory, () => StoryDirector.Current != null && StoryDirector.Current.State.Length > 0),
+                     })
+            {
+                start();
+                yield return null;
+                yield return Until(runs, 20f, name);
+                yield return Wait(4f);
+                yield return Tap(Key.Space);
+                yield return Wait(3f);
+                Ui.SetPaused(true);
+                yield return Shot(name, 0.6f);
+                Press(Loc.T("Settings"));
+                yield return Shot(name + "_settings", 0.5f);
+                Press(Loc.Name(other));
+                yield return Shot(name + "_language", 0.5f);
+                Press(Yes());
+                yield return Until(() => Loc.Current == other && !Ui.Paused && runs(), 20f, name + " again in the other language");
+                yield return Wait(4f);
+                Ui.SetPaused(true);
+                yield return Shot(name + "_again", 0.6f);
+                // Not by its text: the Story's first card, under the menu, has a button that says the same.
+                Press(Root.Q(className: "pause")?.Q<Button>(className: "btn--red"));
+                yield return Shot(name + "_leave", 0.5f);
+                Press(Yes());
+                yield return Until(() => SceneManager.GetActiveScene().name == SceneFlow.Home, 20f, "the title");
+                yield return Wait(1f);
+                Loc.Current = here;
+            }
+        }
+
+        /// <summary>The yes of the question on the screen.</summary>
+        static Button Yes() => Root.Query(className: "modal__box").Last()?.Q<Button>(className: "btn--green");
 
         // ---------------------------------------------------------------- a day
 
@@ -408,7 +463,7 @@ namespace DontCallMe.UI
             yield return Shot("contacts", 0.6f);
             foreach (var mark in Day.Plan.variant.marks.Where(m => m.place == MarkPlace.Contacts))
             {
-                Press(Root.Query(className: "list-row").ToList().FirstOrDefault(r => Shown(r) && r.Q<Label>(className: "list-row__subtitle")?.text == mark.key));
+                Press(Root.Query(className: "list-row").ToList().FirstOrDefault(r => Shown(r) && Plain(r.Q<Label>(className: "list-row__subtitle")?.text) == mark.key));
                 yield return Shot("contact", 0.6f);
                 yield return Circle();
                 phone.Back();
@@ -578,7 +633,7 @@ namespace DontCallMe.UI
         /// The chapter by its keys, following <see cref="StoryDirector.State"/>. Choices, answers and the numbers dialled
         /// go round from one to the next, so the two truths of the loan call lead through different scenes.
         /// </summary>
-        IEnumerator Story(string loan)
+        IEnumerator Story(string loan, bool others)
         {
             StoryDirector.ForceLoanReal = loan.Length > 0 ? loan == "real" : (bool?)null;
             SceneFlow.StartStory();
@@ -588,7 +643,7 @@ namespace DontCallMe.UI
             var seen = new HashSet<string>();
             string last = "";
             float since = 0f, until = Time.realtimeSinceStartup + 900f;
-            int choice = loan == "scam" ? 1 : 0, says = 0;
+            int choice = (loan == "scam" ? 1 : 0) + (others ? 1 : 0), says = 0;
             while (story != null && Time.realtimeSinceStartup < until)
             {
                 string state = story.State;
@@ -686,13 +741,16 @@ namespace DontCallMe.UI
                 }
         }
 
+        /// <summary>A label's words without the marks that keep its numbers on one line.</summary>
+        static string Plain(string text) => UIKit.Plain(text);
+
         /// <summary>Presses the button that says this (a tab may have a count after its name).</summary>
         void Press(string text)
         {
             TextElement found = null;
             Root.Query<TextElement>().ForEach(t =>
             {
-                if (found == null && Shown(t) && (t.text == text || (t is Button || t.ClassListContains("files-tab")) && t.text.StartsWith(text)))
+                if (found == null && Shown(t) && (Plain(t.text) == text || (t is Button || t.ClassListContains("files-tab")) && Plain(t.text).StartsWith(text)))
                     found = t;
             });
             if (found == null)
@@ -724,11 +782,15 @@ namespace DontCallMe.UI
 
         // ---------------------------------------------------------------- pictures and checks
 
-        /// <summary>Waits, then saves the room and the UI over it as the player sees them, and checks the texts.</summary>
-        /// <summary>A picture of the screen after a wait; <paramref name="from"/> has the room seen from somewhere else.</summary>
+        /// <summary>
+        /// Waits, then saves the room and the UI over it as the player sees them, and checks the texts.
+        /// <paramref name="from"/> has the room seen from somewhere else.
+        /// </summary>
         IEnumerator Shot(string name, float wait, Pose? from = null)
         {
             yield return Wait(wait);
+            if (!monkey)
+                AskForLetters();
             yield return null;
             yield return null;
             var room = new Texture2D(width, height, TextureFormat.RGBA32, false);
@@ -761,7 +823,12 @@ namespace DontCallMe.UI
             File.WriteAllBytes(Path.Combine(folder, $"{++shots:000}_{part}{name.Replace(' ', '_')}.jpg"), room.EncodeToJPG(88));
             Destroy(room);
             Destroy(ui);
-            CheckTexts(part + name);
+            // The monkey's pictures catch things on their way in or out of the screen.
+            if (!monkey)
+            {
+                CheckTexts(part + name);
+                CheckLetters(part + name);
+            }
             File.WriteAllText(Path.Combine(folder, "report.txt"), report.ToString());
         }
 

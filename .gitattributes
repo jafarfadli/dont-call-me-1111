@@ -172,3 +172,6 @@ LightingData.asset     binary
 
 # The voices as the game fetches them (Assets/StreamingAssets/Voices)
 *.voice                 lfs
+
+# The README's pictures are plain files: small, and shown without a download from LFS
+docs/images/*.jpg       !filter !diff !merge -text

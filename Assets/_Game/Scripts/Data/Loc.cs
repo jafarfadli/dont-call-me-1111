@@ -38,7 +38,7 @@ namespace DontCallMe.Data
                     return;
                 current = value;
                 PlayerPrefs.SetInt(Key, (int)value);
-                PlayerPrefs.Save();
+                Saves.Write();
                 Changed?.Invoke();
             }
         }

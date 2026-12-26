@@ -36,7 +36,7 @@ Unity 6000.4.11f1, URP, Input System, UI Toolkit (C# builders plus USS). A first
 
 ## Code map (`Assets/_Game/Scripts`)
 
-- `Data/`: `DayData` / `DayVariant` / `DayEcho` / `EndPaper`, `ClueEvent`, `RoomContent`, `PhoneContent`, `WorldDirectory`, `ConversationData`, `VoiceBank`, `DayCatalog` (`Load()` picks `Resources/DayCatalog_ko` in Korean), `Loc` + `LocKo`, `Facts`, `TrainingSet`, `TrainingRules`.
+- `Data/`: `DayData` / `DayVariant` / `DayEcho` / `EndPaper`, `ClueEvent`, `RoomContent`, `PhoneContent`, `WorldDirectory`, `ConversationData`, `VoiceBank`, `DayCatalog` (`Load()` picks `Resources/DayCatalog_ko` in Korean), `Loc` + `LocKo`, `Facts`, `Saves` (call `Saves.Write()`, never `PlayerPrefs.Save()`: on the web it also keeps a copy that outlives a new upload), `TrainingSet`, `TrainingRules`.
 - `Flow/`: `DayDirector` (phases Waiting → Intro → Seated → OnCall → CaseCard → Investigating → Ending), `DaySetup` (picks the variant, composes a day from history and echoes), `GameRun` (save in PlayerPrefs `DCM.Run`; `DCM.Played`; `ForceNextVariant(id)` for tests), `TutorialGuide`, `CaseNotebook`, `PlaytestLog`, `TrainingDirector`, `CallDirector` (`LineShown`, `LineDone`, `StartOutgoing`, `hangUpAnyTime`), `ClueTracker`, `SceneFlow`.
 - `Story/`: `StoryDirector` (the script and its verbs; `State`, `Results()`), `StoryContent` (texts, phone, calls), `StoryStage` (places, hours, light), `StoryCamera`, `StoryActor`, `StoryProp`. UI in `UI/Story/StoryViews.cs`, `UI/Phone/CheckApp.cs`, `UI/Uss/Story.uss`.
 - `Gameplay/`: `Interactor`, `Interactable`. `Player/`: `FirstPersonController`, `WalkPath`. **One MonoBehaviour per file**, named like the class: two in one file broke the scene's script reference and silently killed all interaction.
@@ -100,10 +100,11 @@ for a in DontCallMe DontCallMe.Editor; do $U/Resources/Scripting/NetCoreRuntime/
 - **Unity through MCP** (`Unity_RunCommand`): pause and loop `EditorApplication.Step()` to drive Play mode; screenshot with `GameCapture.Capture(...)`. All the tricks (clicks, answering calls, forcing variants, Training hooks) are in `docs/builds-and-testing.md`.
 - **Leave the user's state as you found it:** back up and restore PlayerPrefs `DCM.Run`, `DCM.Played` and `DCM.Language`; delete `DCM.ForceVariant` and `DCM.Demo` if a test set them. Keep `runInBackground = false` and the Input System's background settings. The Room scene's `DayDirector` stays on Day 1 with an empty `forceVariant`. Leave the Home scene open. Do not edit C# during Play mode. Font assets under `UI/Fonts/Generated` change by themselves in Play mode: noise.
 
-## State (2026-12-24; history in `docs/history.md`)
+## State (2026-12-26; history in `docs/history.md`)
 
-- `main` holds everything: the Story (Payday, 3D), one results file per Training session and Story run, and the 24 Dec polish pass (full screen, Credits, icons, loading page, chat photos, layout fixes in both languages). A teammate also pushes to `main`: check `git log origin/main` first.
-- Checked by a robot that plays every case and photographs every screen, and in WebGL builds in headless Chrome (`docs/history.md`).
+- `main` holds everything: the Story (Payday, 3D), one results file per Training session and Story run, the 24 Dec polish pass, and the 26 Dec one (a first download of 36 MB instead of 130, light and weather per day, press photos, line breaks, `HelpCard`, `WeekPicture`, any window shape). A teammate also pushes to `main`: check `git log origin/main` first.
+- Checked by the play robot (every case, every screen, both languages) and in WebGL builds in headless Chrome (`docs/history.md`).
+- `README.md` is the public repository's front page; its pictures (`docs/images`) are plain files, not LFS.
 - Kept out of git on purpose: `.DS_Store` files, `.vscode/settings.json` (local), `voice-samples/` (November casting samples).
 - `Builds/` holds the 24 Dec polished builds; itch.io plays the web one (what goes on that public page is the user's call).
 - **Nobody has listened by ear** to the new voices, music and sound effects inside the game yet; the Windows build has not been tried on a PC.

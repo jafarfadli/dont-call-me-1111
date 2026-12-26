@@ -1,4 +1,5 @@
 using System;
+using DontCallMe.Data;
 using UnityEngine;
 
 namespace DontCallMe.Audio
@@ -50,7 +51,7 @@ namespace DontCallMe.Audio
                 return;
             field = value;
             PlayerPrefs.SetFloat(key, value);
-            PlayerPrefs.Save();
+            Saves.Write();
             Changed?.Invoke();
         }
     }

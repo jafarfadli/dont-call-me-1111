@@ -295,14 +295,17 @@
     font-size: 20px;
 }
 
+.doc__item { margin-bottom: 7px; }
+
+/* The picture leans 8 degrees to the right; a stamp put down by hand leans to the left. */
 .doc__stamp {
     position: absolute;
-    right: 50px;
-    top: 40px;
+    right: 20px;
+    top: 24px;
     width: 250px;
     height: 120px;
     -unity-background-scale-mode: scale-to-fit;
-    rotate: -8deg;
+    rotate: -15deg;
 }
 
 .doc__image {

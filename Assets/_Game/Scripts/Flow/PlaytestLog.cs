@@ -263,7 +263,7 @@ namespace DontCallMe.Flow
                 // Excel needs the byte order mark to read a CSV as UTF-8; JSON readers refuse it.
                 bool csv = fileName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase);
                 File.WriteAllText(Path.Combine(Folder, fileName), text, new UTF8Encoding(csv));
-                if (open)
+                if (open && !Application.isBatchMode)
                     Application.OpenURL(new Uri(Folder).AbsoluteUri);
             }
             catch (Exception e)
@@ -281,7 +281,8 @@ namespace DontCallMe.Flow
             DCM_DownloadText($"dcm-playtest-{Session}.jsonl", PlayerPrefs.GetString(BrowserKey, ""));
 #else
             Directory.CreateDirectory(Folder);
-            Application.OpenURL(new Uri(Folder).AbsoluteUri);
+            if (!Application.isBatchMode)
+                Application.OpenURL(new Uri(Folder).AbsoluteUri);
 #endif
         }
     }

@@ -20,10 +20,10 @@ using MouseButton = UnityEngine.InputSystem.LowLevel.MouseButton;
 namespace DontCallMe.UI
 {
     /// <summary>
-    /// The robot in front of a camera: "film:day", "film:video", "film:training", "film:story" and "film:title" play a
+    /// The robot in front of a camera: "film:day", "film:rain", "film:video", "film:training", "film:story" and "film:title" play a
     /// scene the way a person does, with a mouse that moves, hovers, presses and drags, and film it with its sound
     /// (<see cref="RobotFilm"/>). Beside each film lies a list of what happens when, for whoever cuts it.
-    /// "film:day:music" keeps the game's music; without it only voices and sounds are heard.
+    /// "film:day:music" keeps the game's music, as loud as a new player has it; without it only voices and sounds are heard.
     /// </summary>
     public partial class PlayRobot
     {
@@ -38,10 +38,11 @@ namespace DontCallMe.UI
 
         IEnumerator Film(string scene, bool music)
         {
-            GameSettings.Music = music ? 1f : 0f;
+            GameSettings.Music = music ? 0.7f : 0f;
             switch (scene)
             {
                 case "day": return FilmDay();
+                case "rain": return FilmRain();
                 case "video": return FilmVideo();
                 case "training": return FilmTraining();
                 case "story": return FilmStory();
@@ -171,7 +172,7 @@ namespace DontCallMe.UI
         }
 
         static VisualElement Button(string text) =>
-            Root.Query<Button>().ToList().FirstOrDefault(b => Shown(b) && (b.text == text || b.Query<TextElement>().ToList().Any(t => t.text == text)));
+            Root.Query<Button>().ToList().FirstOrDefault(b => Shown(b) && (Plain(b.text) == text || b.Query<TextElement>().ToList().Any(t => Plain(t.text) == text)));
 
         /// <summary>Circles the marks in sight, the nth ones only when a number is given.</summary>
         IEnumerator CircleFirst(int count = 1)
@@ -209,7 +210,9 @@ namespace DontCallMe.UI
             MouseAt(pointer);
             yield return Wait(0.12f);
             var slide = knob.parent;
-            yield return MoveTo(At(slide, 0.97f), 0.55f);
+            // Training picks up by itself, and the slide is gone.
+            if (slide.panel != null)
+                yield return MoveTo(At(slide, 0.97f), 0.55f);
             pressed = false;
             MouseAt(pointer);
             yield return Wait(0.2f);
@@ -225,23 +228,29 @@ namespace DontCallMe.UI
             Cut("title");
         }
 
-        /// <summary>Day 1 from the ring to the next morning: the protected account, looked up, proved and turned down.</summary>
-        IEnumerator FilmDay()
+        /// <summary>Opens the scam of a day, rolls the camera at the desk, lets the phone ring and answers it.</summary>
+        IEnumerator Answer(int day, string film)
         {
             GameRun.ForceNextVariant("scam");
-            SceneFlow.PlayDay(1);
+            SceneFlow.PlayDay(day);
             yield return null;
-            yield return Until(() => Ui != null && Day != null && Day.Plan != null && Day.Plan.day.day == 1, 20f, "the room");
+            yield return Until(() => Ui != null && Day != null && Day.Plan != null && Day.Plan.day.day == day, 20f, "the room");
             yield return Wait(3f);
             yield return Tap(Key.Space);
             yield return Wait(1.2f);
-            Roll("day");
+            Roll(film);
             Note("seated");
             yield return Until(() => Calls.IsRinging, 40f, "the ring");
             Note("ring");
             yield return Wait(2.2f);
             yield return SlideToTalk();
             Note("answered");
+        }
+
+        /// <summary>Day 1 from the ring to the next morning: the protected account, looked up, proved and turned down.</summary>
+        IEnumerator FilmDay()
+        {
+            yield return Answer(1, "day");
             yield return Listen(() => Calls.OnHold, 90f);
             Note("hold");
             yield return Wait(2.6f);
@@ -307,23 +316,32 @@ namespace DontCallMe.UI
             Cut("day");
         }
 
+        /// <summary>Day 2, the rainy Wednesday: the landlord's son asks for the rent, and Jiwoo goes to the window while he holds.</summary>
+        IEnumerator FilmRain()
+        {
+            yield return Answer(2, "rain");
+            yield return Listen(() => Calls.OnHold, 90f);
+            Note("hold");
+            yield return Wait(1.6f);
+            yield return Click(Button(Loc.T("Start investigating")));
+            Note("standing");
+            // Out of the picture's middle, and long enough for the note about the investigation to go.
+            yield return MoveTo(new Vector2(width * 0.62f, height * 0.94f));
+            yield return Wait(6f);
+            Note("walk");
+            var player = FindAnyObjectByType<FirstPersonController>();
+            player.WalkToward(new Vector3(-1.93f, 1.5f, 0.85f));
+            yield return null;
+            yield return Until(() => !player.AutoWalking, 8f, "the window");
+            Note("window");
+            yield return Wait(6f);
+            Cut("rain");
+        }
+
         /// <summary>Day 4: Yuna calls from Japan, with a face that may not be hers.</summary>
         IEnumerator FilmVideo()
         {
-            GameRun.ForceNextVariant("scam");
-            SceneFlow.PlayDay(4);
-            yield return null;
-            yield return Until(() => Ui != null && Day != null && Day.Plan != null && Day.Plan.day.day == 4, 20f, "the room");
-            yield return Wait(3f);
-            yield return Tap(Key.Space);
-            yield return Wait(1.2f);
-            Roll("video");
-            Note("seated");
-            yield return Until(() => Calls.IsRinging, 40f, "the ring");
-            Note("ring");
-            yield return Wait(2f);
-            yield return SlideToTalk();
-            Note("answered");
+            yield return Answer(4, "video");
             yield return Listen(() => Calls.OnHold, 60f);
             Note("hold");
             yield return Wait(1.5f);
@@ -402,6 +420,7 @@ namespace DontCallMe.UI
             string last = "";
             float since = Now, end = Now + 480f;
             int choice = 0;
+            bool letter = false;
             // On the bus: the bank first, then Arin (their places in the contacts).
             var numbers = new Queue<Key>(new[] { Key.Digit1, Key.Digit4 });
             while (Now < end && story != null && story.State != "end")
@@ -413,8 +432,16 @@ namespace DontCallMe.UI
                     since = Now;
                     Note(state);
                 }
+                if (letter != Shown(Root.Q(className: "story-letter")))
+                {
+                    letter = !letter;
+                    since = Now;
+                    if (letter)
+                        Note("letter");
+                }
                 string kind = state.Split(':')[0];
-                float settle = kind == "say" ? 2.2f : kind == "choose" ? 1.6f : 1.4f;
+                // The letter stays up until it can have been read.
+                float settle = letter ? 5f : kind == "say" ? 2.2f : kind == "choose" ? 1.6f : 1.4f;
                 if (Now - since >= settle)
                 {
                     since = Now;

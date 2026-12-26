@@ -91,7 +91,7 @@ namespace DontCallMe.UI
             var cols = UIKit.Div("news__cols");
             var main = UIKit.Div("news__main");
             main.Add(NewsPhoto.View(n.photo, "news__photo"));
-            main.Add(UIKit.Text(n.caption, "news__caption"));
+            main.Add(UIKit.Balanced(UIKit.Text(n.caption, "news__caption")));
             foreach (string p in n.body)
                 main.Add(Circleable(UIKit.Text(p, "news__body"), p, p));
             cols.Add(main);
@@ -229,7 +229,7 @@ namespace DontCallMe.UI
                 foreach (string line in d.body.Split('\n'))
                 {
                     // In a box of its own: a label cannot hold the ink ring.
-                    var l = UIKit.Div();
+                    var l = UIKit.Div("doc__item");
                     l.Add(UIKit.Text(line, "doc__line"));
                     Markable.Attach(l, UI, MarkPlace.Drawer, $"{d.title}|{line}", line, where);
                     body.Add(l);
@@ -282,7 +282,7 @@ namespace DontCallMe.UI
             {
                 var row = UIKit.Div("calendar__row", entry.day == cal.today ? "calendar__row--today" : entry.day < cal.today ? "calendar__row--past" : null);
                 row.Add(UIKit.Text(entry.label, "calendar__date"));
-                row.Add(UIKit.Text(UIKit.KeepNumbers(entry.text), "calendar__note"));
+                row.Add(UIKit.Text(entry.text, "calendar__note"));
                 Markable.Attach(row, UI, MarkPlace.Calendar, entry.text, $"{entry.label}: {entry.text}", Loc.T("Calendar"));
                 scroll.contentContainer.Add(row);
             }
@@ -451,7 +451,7 @@ namespace DontCallMe.UI
                 result.Add(card);
                 return;
             }
-            string what = accountMode ? $"{account.bank}  {account.number}" : number.number;
+            string what = accountMode ? $"{account.bank} {account.number}" : number.number;
             string owner = accountMode ? account.holder : number.owner;
             string note = accountMode ? account.note : number.note;
             var reports = accountMode ? account.reports : number.reports;

@@ -139,22 +139,25 @@ namespace DontCallMe.UI
         void Type(string line, float seconds)
         {
             Finish();
-            full = line;
-            if (seconds <= 0f)
-            {
-                Finish();
-                return;
-            }
+            full = UIKit.KeepTogether(line);
             float elapsed = 0f;
-            text.text = "<alpha=#00>" + line;
+            int ticks = 0;
+            text.style.maxWidth = StyleKeyword.Null;
+            text.text = UIKit.HideAfter(full, 0);
             item = text.schedule.Execute(timer =>
             {
+                // The first tick comes before the layout that gives the box its shape and hand for this speaker.
+                // From the second on it has them: the lines break where a reader would pause.
+                if (++ticks == 1)
+                    return;
+                if (ticks == 2)
+                    full = UIKit.Fitted(text, full);
                 elapsed += timer.deltaTime / 1000f * Time.timeScale;
-                int n = Mathf.Clamp(Mathf.CeilToInt(line.Length * elapsed / seconds), 0, line.Length);
+                int n = Mathf.CeilToInt(line.Length * elapsed / Mathf.Max(seconds, 0.01f));
                 if (n >= line.Length)
                     Finish();
                 else
-                    text.text = line.Substring(0, n) + "<alpha=#00>" + line.Substring(n);
+                    text.text = UIKit.HideAfter(full, n);
             }).Every(24);
         }
 
@@ -199,7 +202,9 @@ namespace DontCallMe.UI
             Root = UIKit.Div("story-letter-shade");
             var paper = UIKit.Div("story-letter");
             paper.Add(UIKit.Div("story-letter__flap"));
-            paper.Add(UIKit.Text(text, "story-letter__text"));
+            // A sentence to a line, as someone writes who wants to be understood at once.
+            foreach (string line in text.Split('\n'))
+                paper.Add(UIKit.Balanced(UIKit.Text(line, "story-letter__text")));
             paper.Add(UIKit.Text(Loc.T("Space  go on"), "story-letter__hint"));
             Root.Add(paper);
             Root.schedule.Execute(() => paper.AddToClassList("story-letter--in")).ExecuteLater(30);
@@ -244,7 +249,7 @@ namespace DontCallMe.UI
         {
             Root = UIKit.Div("story-recovery", "paper");
             Root.Add(UIKit.Text(title, "section"));
-            Root.Add(UIKit.Text(intro, "story-recovery__intro"));
+            Root.Add(UIKit.Balanced(UIKit.Text(intro, "story-recovery__intro")));
             time = UIKit.Text("", "story-recovery__time");
             Root.Add(time);
             Root.Add(UIKit.Text(risk, "story-recovery__risk"));
@@ -260,7 +265,7 @@ namespace DontCallMe.UI
             legend.Add(lost);
             legend.Add(left);
             Root.Add(legend);
-            status = UIKit.Text(Loc.T("Call from the phone's contacts, or with the number keys. The clock keeps running while you talk."), "story-recovery__status");
+            status = UIKit.Balanced(UIKit.Text(Loc.T("Call from the phone's contacts, or with the number keys. The clock keeps running while you talk."), "story-recovery__status"));
             Root.Add(status);
             done = UIKit.Btn(Loc.T("Done"), () => DoneClicked?.Invoke(), "btn--green");
             done.SetEnabled(false);
@@ -286,7 +291,7 @@ namespace DontCallMe.UI
         /// <param name="tone">"good", "bad" or null.</param>
         public void SetStatus(string text, string tone = null)
         {
-            status.text = text;
+            status.text = UIKit.KeepTogether(text);
             status.EnableInClassList("story-recovery__status--good", tone == "good");
             status.EnableInClassList("story-recovery__status--bad", tone == "bad");
         }
@@ -306,7 +311,7 @@ namespace DontCallMe.UI
             Root = UIKit.Div("story-rewind");
             clock = UIKit.Text("23:40", "story-rewind__clock");
             Root.Add(clock);
-            text = UIKit.Text("", "story-rewind__text");
+            text = UIKit.Balanced(UIKit.Text("", "story-rewind__text"), true);
             Root.Add(text);
             Root.schedule.Execute(() => Root.AddToClassList("story-rewind--on")).ExecuteLater(20);
         }
@@ -331,7 +336,7 @@ namespace DontCallMe.UI
             var box = UIKit.Div("modal__box", "paper", "story-card");
             box.Add(UIKit.Text(Loc.T("STORY · CHAPTER 1"), "section"));
             box.Add(UIKit.Text(Loc.T("Payday"), "story-card__title"));
-            box.Add(UIKit.Text(Loc.T("Doyun is 25 and the only one bringing money home. Today is payday."), "modal__text"));
+            box.Add(UIKit.Balanced(UIKit.Text(Loc.T("Doyun is 25 and the only one bringing money home. Today is payday."), "modal__text")));
             var keys = UIKit.Div("training-keys", "training-keys--card");
             keys.Add(Key(Loc.T("Space"), Loc.T("Go on. A click does the same.")));
             keys.Add(Key("1 - 4", Loc.T("Choose. What you choose stays with you.")));
@@ -367,7 +372,7 @@ namespace DontCallMe.UI
             var box = UIKit.Div("modal__box", "paper", "story-card", "story-end");
             box.Add(UIKit.Text(Loc.T("CHAPTER 1 · PAYDAY"), "section"));
             box.Add(UIKit.Text(Loc.T("The scammers know what you did."), "story-card__title"));
-            box.Add(UIKit.Text(Loc.T("Chapter 2 starts on the same morning. The scams will not come back the same way."), "modal__text"));
+            box.Add(UIKit.Balanced(UIKit.Text(Loc.T("Chapter 2 starts on the same morning. The scams will not come back the same way."), "modal__text")));
             var grid = UIKit.Div("results__grid");
             foreach (var (label, value) in stats)
             {

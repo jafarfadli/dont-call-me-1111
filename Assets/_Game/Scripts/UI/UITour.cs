@@ -215,7 +215,7 @@ namespace DontCallMe.UI
             bool found = false;
             root.Query<TextElement>().ForEach(t =>
             {
-                if (!found && t.text != null && t.text.Contains(text))
+                if (!found && t.text != null && UIKit.Plain(t.text).Contains(text))
                     found = true;
             });
             return found;

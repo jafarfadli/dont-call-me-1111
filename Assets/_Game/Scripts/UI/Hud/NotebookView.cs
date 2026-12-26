@@ -116,7 +116,7 @@ namespace DontCallMe.UI
         {
             var row = UIKit.Div("notebook__fact");
             row.Add(UIKit.Text(label, "notebook__fact-label"));
-            row.Add(UIKit.Text(UIKit.KeepNumbers(value), "notebook__fact-value"));
+            row.Add(UIKit.Text(value, "notebook__fact-value"));
             return row;
         }
 
@@ -187,7 +187,7 @@ namespace DontCallMe.UI
             }
             var top = UIKit.Div("nb-claim__top");
             top.Add(UIKit.Text(number.ToString(), "nb-claim__n"));
-            top.Add(UIKit.Text(UIKit.KeepNumbers(entry.text), "nb-claim__quote"));
+            top.Add(UIKit.Balanced(UIKit.Text(entry.text, "nb-claim__quote")));
             box.Add(top);
 
             var stamp = claimId != null ? notebook.StampOf(claimId) : Stamp.None;
@@ -203,7 +203,7 @@ namespace DontCallMe.UI
             {
                 var names = new List<string>();
                 foreach (var p in places)
-                    names.Add(PlaceName(p));
+                    names.Add($"<nobr>{PlaceName(p)}</nobr>");
                 box.Add(UIKit.Text(Loc.T("Check: ") + string.Join(", ", names), "nb-claim__hint"));
             }
 
@@ -276,7 +276,7 @@ namespace DontCallMe.UI
         static VisualElement Filed(FiledMark f)
         {
             var pin = UIKit.Div("nb-pin");
-            pin.Add(UIKit.Text(UIKit.KeepNumbers(f.text), "nb-pin__text"));
+            pin.Add(UIKit.Text(f.text, "nb-pin__text"));
             if (!string.IsNullOrEmpty(f.where))
                 pin.Add(UIKit.Text(f.where, "nb-pin__where"));
             return pin;

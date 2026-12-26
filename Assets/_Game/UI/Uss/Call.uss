@@ -454,10 +454,29 @@
 
 .hud .badge { right: -6px; top: -8px; }
 
-.daytag {
+.hud-top {
     position: absolute;
     left: 28px;
     top: 24px;
+    flex-direction: row;
+}
+
+/* A day: the clock and the pause button together are as wide as the deadline under them. */
+.hud-top--wide { width: 360px; }
+.hud-top--wide .daytag { flex-grow: 1; }
+
+.btn.hud-pause {
+    width: 58px;
+    height: auto;
+    min-height: 0;
+    margin: 0 0 0 8px;
+    padding: 6px 8px 14px 8px;
+    -unity-slice-scale: 0.6px;
+}
+
+.hud-pause > .icon { width: 26px; height: 26px; }
+
+.daytag {
     flex-direction: row;
     align-items: center;
     background-image: url("project://database/Assets/_Game/UI/Sprites/frame_card.png");

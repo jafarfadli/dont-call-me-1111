@@ -232,7 +232,7 @@
 }
 
 .story-letter {
-    width: 760px;
+    width: 860px;
     padding: 70px 70px 40px 70px;
     background-color: #F6EBD0;
     border-width: 3px;
@@ -256,6 +256,7 @@
 }
 
 .story-letter__text {
+    margin-bottom: 10px;
     font-size: 50px;
     color: #7A1E18;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");

@@ -29,12 +29,15 @@ namespace DontCallMe.UI
         HelpCard help;
         DaySelectView days;
         ModalView confirm;
+        SlideToAnswer slider;
         Fader fade;
         bool leaving;
         float t;
         // The last letters typed, for the DEMO switch.
         string typed = "";
         VisualElement toast;
+        // The whole screen has been offered, once in a visit.
+        static bool offered;
 
         void Awake()
         {
@@ -190,7 +193,7 @@ namespace DontCallMe.UI
             void Follow()
             {
                 b.Hide(FullScreen.On);
-                b.EnableInClassList("btn--amber", Screen.height < 800);
+                b.EnableInClassList("btn--amber", FullScreen.Cramped);
             }
             Follow();
             b.schedule.Execute(Follow).Every(250);
@@ -235,7 +238,7 @@ namespace DontCallMe.UI
             info.Add(UIKit.Text(Loc.T("Unknown"), "call__name"));
             info.Add(UIKit.Text("070-8844-2019", "call__number"));
             call.Add(info);
-            var slider = new SlideToAnswer();
+            slider = new SlideToAnswer();
             slider.Answered += Begin;
             call.Add(slider);
             content.Add(call);
@@ -329,6 +332,29 @@ namespace DontCallMe.UI
         {
             confirm?.Root.RemoveFromHierarchy();
             confirm = null;
+            slider.ResetSlider();
+        }
+
+        /// <summary>
+        /// Before the first start from a small frame in a page: offers the whole screen. True when it asks;
+        /// <paramref name="start"/> goes on with either answer.
+        /// </summary>
+        bool OffersWholeScreen(System.Action start)
+        {
+            if (offered || confirm != null || !FullScreen.Cramped)
+                return false;
+            offered = true;
+            void Answer(bool full)
+            {
+                if (full)
+                    FullScreen.Set(true);
+                CloseConfirm();
+                start();
+            }
+            confirm = new ModalView(Loc.T("Fill the screen?"), Loc.T("The small print is easier to read on the whole screen."),
+                Loc.T("Full screen"), Loc.T("Stay in the window"), () => Answer(true), () => Answer(false));
+            root.Add(confirm.Root);
+            return true;
         }
 
         void StartTraining() => StartMode(SceneFlow.StartTraining);
@@ -337,7 +363,7 @@ namespace DontCallMe.UI
 
         void StartMode(System.Action start)
         {
-            if (leaving || files != null || settings != null || days != null)
+            if (leaving || files != null || settings != null || days != null || OffersWholeScreen(() => StartMode(start)))
                 return;
             leaving = true;
             Sfx.Play(Sfx.Answer);
@@ -347,7 +373,7 @@ namespace DontCallMe.UI
 
         void StartGame(int day)
         {
-            if (leaving)
+            if (leaving || OffersWholeScreen(() => StartGame(day)))
                 return;
             leaving = true;
             Sfx.Play(Sfx.Answer);
@@ -426,6 +452,7 @@ namespace DontCallMe.UI
             days?.Root.RemoveFromHierarchy();
             days = null;
             main.Hide(false);
+            slider.ResetSlider();
         }
 
         // ---------------------------------------------------------------- settings

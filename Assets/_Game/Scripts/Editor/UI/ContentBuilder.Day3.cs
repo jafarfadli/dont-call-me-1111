@@ -89,7 +89,7 @@ namespace DontCallMe.Editor.UI
                 ? L($"[Hangang Express] Your overseas parcel {Tracking} has cleared customs (taxes paid by the seller). Delivery: Fri 9 Oct, 14:00-18:00. Nothing to pay.",
                     $"[한강익스프레스] 해외 택배 {Tracking} 통관 완료(세금은 판매자 납부). 배송 예정: 10월 9일(금) 14:00~18:00. 납부하실 금액은 없습니다.")
                 : L($"[Hangang Express] Your overseas parcel {Tracking} is held at Incheon customs: duty and VAT ₩56,600. Pay by 17:00 today to our virtual account Nuri Bank {Day3LegitAccount} (HANGANG EXPRESS (CUSTOMS)). Our customs desk may call you from 1588-5520.",
-                    $"[한강익스프레스] 해외 택배 {Tracking}이 인천세관에 보류되었습니다: 관세·부가세 56,600원. 오늘 17:00까지 가상계좌 누리은행 {Day3LegitAccount}(한강익스프레스(관세))로 납부해 주세요. 통관팀이 1588-5520으로 연락드릴 수 있습니다.");
+                    $"[한강익스프레스] 해외 택배 {Tracking}이 인천세관에 보류되었습니다: 관세·부가세 56,600원. 오늘 17:00까지 가상계좌 누리은행 {Day3LegitAccount} (한강익스프레스(관세))로 납부해 주세요. 통관팀이 1588-5520으로 연락드릴 수 있습니다.");
             string calendarSays = scam
                 ? L("Monitor arrives! Hangang Express, 14:00-18:00", "모니터 도착! 한강익스프레스 14:00~18:00")
                 : L("Monitor held at customs: duty 56,600 won, pay Hangang Express by 17:00", "모니터 세관 보류: 관세 56,600원, 17시까지 한강익스프레스에 납부");

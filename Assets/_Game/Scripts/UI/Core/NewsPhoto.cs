@@ -13,6 +13,8 @@ namespace DontCallMe.UI
     public static class NewsPhoto
     {
         const int Kept = 2;
+        /// <summary>A photo that takes longer than this (milliseconds) has the standing one in its place until it arrives.</summary>
+        const long Patience = 1200;
 
         class Photo
         {
@@ -30,7 +32,19 @@ namespace DontCallMe.UI
         public static VisualElement View(string name, params string[] classes)
         {
             var frame = UIKit.Div(classes);
-            Get(name, picture => UIKit.SetImage(frame, picture != null ? picture : UISkin.Tex("news_photo")));
+            bool filled = false;
+            void Fill(Texture2D picture)
+            {
+                filled = true;
+                UIKit.SetImage(frame, picture != null ? picture : UISkin.Tex("news_photo"));
+            }
+            Get(name, Fill);
+            if (!filled)
+                frame.schedule.Execute(() =>
+                {
+                    if (!filled)
+                        Fill(null);
+                }).ExecuteLater(Patience);
             return frame;
         }
 
@@ -44,6 +58,9 @@ namespace DontCallMe.UI
             var photo = photos.Find(p => p.name == name);
             if (photo != null && photo.waiting == null && photo.picture != null)
             {
+                // Used again: the last to go.
+                photos.Remove(photo);
+                photos.Add(photo);
                 done?.Invoke(photo.picture);
                 return;
             }
@@ -67,7 +84,7 @@ namespace DontCallMe.UI
                     picture.wrapMode = TextureWrapMode.Clamp;
                     picture.filterMode = FilterMode.Trilinear;
                 }
-                // The oldest one's page is long gone.
+                // The page of the one used longest ago is long gone.
                 while (photos.Count > Kept && photos[0].waiting == null)
                 {
                     UnityEngine.Object.Destroy(photos[0].picture);

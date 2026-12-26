@@ -131,7 +131,7 @@ namespace DontCallMe.UI
             if (!string.IsNullOrEmpty(text))
             {
                 var bubble = UIKit.Div("msg__bubble");
-                bubble.Add(UIKit.Text(UIKit.KeepNumbers(text)));
+                bubble.Add(UIKit.Text(text));
                 if (facts != null && facts.Count > 0)
                 {
                     var chips = UIKit.Div("chip-row");
@@ -190,11 +190,11 @@ namespace DontCallMe.UI
                 row.Add(av);
                 var text = UIKit.Div("list-row__text");
                 var top = UIKit.Div("list-row__top");
-                top.Add(UIKit.Text(t.title + (t.group ? $"  <color=#453C42>{Members(t)}</color>" : ""), "list-row__title"));
+                top.Add(UIKit.Text(Named(t), "list-row__title"));
                 if (last != null)
                     top.Add(UIKit.Text(ListTime(last.when), "list-row__meta"));
                 text.Add(top);
-                text.Add(UIKit.Text(UIKit.KeepNumbers(snippet), "list-row__subtitle"));
+                text.Add(UIKit.Text(snippet, "list-row__subtitle"));
                 row.Add(text);
                 if (n > 0)
                 {
@@ -223,6 +223,13 @@ namespace DontCallMe.UI
                 return when;
             string day = when.Substring(0, cut);
             return day == "Today" || day == "오늘" ? when.Substring(cut + 1) : day;
+        }
+
+        /// <summary>The chat's name; a group's number of people stays beside its last word.</summary>
+        static string Named(ChatThread t)
+        {
+            int last = t.title.LastIndexOf(' ') + 1;
+            return t.group ? $"{t.title.Substring(0, last)}<nobr>{t.title.Substring(last)}  <color=#453C42>{Members(t)}</color></nobr>" : t.title;
         }
 
         static string Members(ChatThread t)

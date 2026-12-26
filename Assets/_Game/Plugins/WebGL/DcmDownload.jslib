@@ -28,6 +28,28 @@ mergeInto(LibraryManager.library, {
     dcmHandOver(new Blob([text], { type: type }), fileName);
   },
 
+  // A copy of the player's saves that outlives the build (Saves.cs): localStorage belongs to the site, not to the
+  // build's address. Private windows may refuse it: then there is no copy.
+  DCM_KeepSave: function (keyPtr, valuePtr) {
+    try {
+      var key = "dont-call-me/" + UTF8ToString(keyPtr);
+      var value = UTF8ToString(valuePtr);
+      if (value) localStorage.setItem(key, value);
+      else localStorage.removeItem(key);
+    } catch (e) {}
+  },
+
+  DCM_KeptSave: function (keyPtr) {
+    var value = "";
+    try {
+      value = localStorage.getItem("dont-call-me/" + UTF8ToString(keyPtr)) || "";
+    } catch (e) {}
+    var size = lengthBytesUTF8(value) + 1;
+    var at = _malloc(size);
+    stringToUTF8(value, at, size);
+    return at;
+  },
+
   // Full screen for the whole page (FullScreen.cs): the canvas already fills the page. In a frame it works
   // when the frame is allowed to, as itch.io's is.
   DCM_CanFullScreen: function () {
@@ -37,6 +59,11 @@ mergeInto(LibraryManager.library, {
 
   DCM_IsFullScreen: function () {
     return document.fullscreenElement || document.webkitFullscreenElement ? 1 : 0;
+  },
+
+  // In the page's pixels: a sharp display has two or more of its own to each.
+  DCM_FrameHeight: function () {
+    return window.innerHeight;
   },
 
   DCM_SetFullScreen: function (on) {

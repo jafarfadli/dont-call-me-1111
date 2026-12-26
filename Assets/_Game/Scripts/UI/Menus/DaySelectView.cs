@@ -73,7 +73,7 @@ namespace DontCallMe.UI
             if (!open)
             {
                 week.Add(UIKit.Icon("ic_lock", "day-pick__lock"));
-                week.Add(UIKit.Text(Loc.F("Finish Day {0} first", n - 1), "day-pick__why"));
+                week.Add(UIKit.Balanced(UIKit.Text(Loc.F("Finish Day {0} first", n - 1), "day-pick__why")));
             }
             else if (record != null)
             {
@@ -85,11 +85,11 @@ namespace DontCallMe.UI
                 who.Add(UIKit.Div("grow"));
                 who.Add(UIKit.Icon(record.Right ? "ic_check" : "ic_cross", "day-pick__mark"));
                 week.Add(who);
-                week.Add(UIKit.Text(conv != null ? conv.caseInfo.caseTitle : "", "day-pick__case"));
+                week.Add(UIKit.Balanced(UIKit.Text(conv != null ? conv.caseInfo.caseTitle : "", "day-pick__case")));
             }
             else
             {
-                week.Add(UIKit.Text(Loc.T("Not played this week"), "day-pick__why"));
+                week.Add(UIKit.Balanced(UIKit.Text(Loc.T("Not played this week"), "day-pick__why")));
             }
             body.Add(week);
 

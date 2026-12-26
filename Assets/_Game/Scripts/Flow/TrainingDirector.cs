@@ -174,6 +174,7 @@ namespace DontCallMe.Flow
                 player.Sit(seat.position, seat.eulerAngles.y, Mathf.DeltaAngle(0f, seat.eulerAngles.x));
             GameClock.DayLabel = Loc.T("Training");
             ui.Hud.SetDayLabel(GameClock.DayLabel);
+            ui.Hud.SetClock(false, false);
             GameClock.Start("10:00");
             GameClock.Running = true;
             if (music != null && calm != null)

@@ -163,7 +163,7 @@ namespace DontCallMe.UI
             root.pickingMode = PickingMode.Ignore;
             root.AddToClassList("dcm-root");
 
-            Hud = new HudView(TogglePhone);
+            Hud = new HudView(TogglePhone, () => SetPaused(true));
             root.Add(Hud.Root);
 
             CallHud = new CallHud();
@@ -385,8 +385,9 @@ namespace DontCallMe.UI
 
         void ConfirmMainMenu()
         {
-            Confirm(Loc.T("Back to the main menu?"), Loc.T(StoryDirector.Current != null
-                        ? "The chapter ends here. You can start it again from the title screen."
+            Confirm(Loc.T("Back to the main menu?"), Loc.T(
+                        StoryDirector.Current != null ? "The chapter ends here. You can start it again from the title screen."
+                        : SceneFlow.Training ? "Training ends here, without a result. You can start it again from the title screen."
                         : "Today's case ends here. You can start the day again from the title screen."),
                     Loc.T("Main menu"), Loc.T("Stay"), () =>
                     {
@@ -396,26 +397,28 @@ namespace DontCallMe.UI
         }
 
         /// <summary>
-        /// A new language from the pause menu: today's case starts again in that language (the call
-        /// and the evidence are built per language).
+        /// A new language from the pause menu: today's case, the chapter or Training starts again in that language
+        /// (the calls and the evidence are built per language).
         /// </summary>
         void ConfirmLanguage(Lang lang)
         {
             // Asked in the language the player picked.
             var previous = Loc.Current;
             Loc.Use(lang);
-            bool story = StoryDirector.Current != null;
-            string title = Loc.T(story ? "Restart the chapter?" : "Restart today's case?"),
-                   text = Loc.F(story ? "The chapter starts again from the beginning, in {0}." : "The case starts again from the beginning, in {0}.", Loc.Name(lang)),
+            bool story = StoryDirector.Current != null, training = SceneFlow.Training;
+            string title = Loc.T(story ? "Restart the chapter?" : training ? "Restart Training?" : "Restart today's case?"),
+                   text = Loc.F(story ? "The chapter starts again from the beginning, in {0}."
+                                : training ? "Training starts again from the first call, in {0}."
+                                : "The case starts again from the beginning, in {0}.", Loc.Name(lang)),
                    yes = Loc.T("Restart"), no = Loc.T("Stay");
             Loc.Use(previous);
             Confirm(title, text, yes, no, () =>
             {
                 Loc.Current = lang;
-                if (story)
+                if (story || training)
                 {
                     MusicPlayer.Current?.Stop(0.8f);
-                    Fade.FadeOut(0.8f, StoryDirector.Restart);
+                    Fade.FadeOut(0.8f, story ? StoryDirector.Restart : SceneFlow.StartTraining);
                     return;
                 }
                 var dayDirector = FindAnyObjectByType<DayDirector>();
@@ -643,11 +646,11 @@ namespace DontCallMe.UI
             if (stamps.childCount > 0)
                 card.Add(stamps);
             if (!string.IsNullOrEmpty(info.subtitle))
-                card.Add(UIKit.Text(info.subtitle, "modal__text", "t-center"));
+                card.Add(UIKit.Balanced(UIKit.Text(info.subtitle, "modal__text", "t-center"), true));
             if (!string.IsNullOrEmpty(info.money))
                 card.Add(UIKit.Text(info.money, "recipient__amount", "t-center", info.moneyIn ? "amount-in" : "amount-out"));
             if (!string.IsNullOrEmpty(info.consequence))
-                card.Add(UIKit.Text(info.consequence, "ending__line"));
+                card.Add(UIKit.Balanced(UIKit.Text(info.consequence, "ending__line")));
             var buttons = UIKit.Div("modal__buttons");
             buttons.Add(UIKit.Btn(Loc.T("Continue"), () =>
             {

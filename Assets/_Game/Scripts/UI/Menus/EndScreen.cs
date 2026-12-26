@@ -35,9 +35,13 @@ namespace DontCallMe.UI
         const long RestAfter = 650;
         /// <summary>The spotlight's dark sheet (a square, in panel pixels; the same in Menus.uss): big enough to cover the screen from any spot.</summary>
         const float SpotSize = 4400f;
+        /// <summary>The least space above the page (the padding of .end-screen in Menus.uss).</summary>
+        const float TopMargin = 30f;
 
         VisualElement root;
         VisualElement screen;
+        /// <summary>The sheets on the page now: the paper and the notebook, or the week.</summary>
+        VisualElement sheets;
         Fader fade;
         bool built;
         bool leaving;
@@ -122,6 +126,8 @@ namespace DontCallMe.UI
             row.Add(left);
             row.Add(summary);
             screen.Add(row);
+            screen.RegisterCallback<GeometryChangedEvent>(_ => Centre());
+            Show(row);
 
             // The day that starts now has its own weather.
             if (Daylight.Rains(day.day + 1))
@@ -284,13 +290,13 @@ namespace DontCallMe.UI
                 var picture = UIKit.Div("end-paper__picture");
                 var below = Late(UIKit.Div());
                 picture.Add(NewsPhoto.View(paper.photo, "news__photo", "end-paper__photo"));
-                picture.Add(UIKit.Text(paper.photoCaption, "news__caption"));
+                picture.Add(UIKit.Balanced(UIKit.Text(paper.photoCaption, "news__caption")));
                 columns.Add(beside);
                 columns.Add(picture);
                 c.Add(columns);
                 c.Add(below);
-                var story = UIKit.KeepNumbers(paper.body ?? "").Split(new[] { "\n\n" }, System.StringSplitOptions.RemoveEmptyEntries);
-                SetStory(scroll, System.Array.ConvertAll(story, p => p.Trim()), columns, beside, picture, below);
+                var story = (paper.body ?? "").Split(new[] { "\n\n" }, System.StringSplitOptions.RemoveEmptyEntries);
+                SetStory(scroll, System.Array.ConvertAll(story, p => UIKit.KeepTogether(p.Trim())), columns, beside, picture, below);
             }
             sheet.Add(scroll);
             return sheet;
@@ -502,7 +508,7 @@ namespace DontCallMe.UI
                 line.Add(top);
                 var pen = UIKit.Div("end-claim__pen");
                 pen.Add(UIKit.Icon(right ? "ic_check" : "ic_cross", "end-clue__icon"));
-                pen.Add(UIKit.Text(UIKit.KeepNumbers(missed ? Loc.T("You never wrote this one down.") + " " + claim.note : claim.note), "end-claim__note"));
+                pen.Add(UIKit.Balanced(UIKit.Text(missed ? Loc.T("You never wrote this one down.") + " " + claim.note : claim.note, "end-claim__note")));
                 line.Add(pen);
                 list.Add(line);
                 clueLines.Add((line, right));
@@ -532,6 +538,7 @@ namespace DontCallMe.UI
             screen.Add(caption);
             var both = UIKit.Div("end-row");
             screen.Add(both);
+            Show(both);
             var card = UIKit.Div("week-card", "paper");
             both.Add(card);
 
@@ -610,7 +617,7 @@ namespace DontCallMe.UI
                     continue;
                 var line = UIKit.Div("week-rules__line");
                 line.Add(UIKit.Div("week-rules__dot"));
-                line.Add(UIKit.Text(variant.rule, "week-rules__rule"));
+                line.Add(UIKit.Balanced(UIKit.Text(variant.rule, "week-rules__rule")));
                 rules.Add(line);
             }
             side.Add(rules);
@@ -658,6 +665,24 @@ namespace DontCallMe.UI
         }
 
         // ---------------------------------------------------------------- helpers
+
+        /// <summary>Makes this row of sheets the one the page is centred on.</summary>
+        void Show(VisualElement row)
+        {
+            sheets = row;
+            row.RegisterCallback<GeometryChangedEvent>(_ => Centre());
+        }
+
+        /// <summary>
+        /// Hangs the page a little above the middle when there is height to spare: a week of a few days, or a
+        /// window taller than 16:9. What the page measures does not depend on where it hangs, so this settles at once.
+        /// </summary>
+        void Centre()
+        {
+            float spare = screen.layout.height - (sheets.layout.yMax - screen.resolvedStyle.paddingTop);
+            if (!float.IsNaN(spare))
+                screen.style.paddingTop = Mathf.Max(TopMargin, Mathf.Round(spare * 0.42f));
+        }
 
         static VisualElement Stat(string label, string value, string valueClass)
         {

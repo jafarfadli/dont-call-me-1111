@@ -127,6 +127,16 @@ namespace DontCallMe.Flow
             ui.CallHud.Set(title, caller.number, caller.portrait);
             ui.Transcript.AddSystem(Loc.F("Call started · {0}", GameClock.Now));
             PlaytestLog.Answer();
+            running = StartCoroutine(PickUp());
+        }
+
+        /// <summary>The breath after a call is picked up, before anyone speaks: the caller does not talk into the tone.</summary>
+        const float PickUpBreath = 0.45f;
+
+        IEnumerator PickUp()
+        {
+            yield return new WaitForSeconds(PickUpBreath);
+            running = null;
             Run(conv.nodes.Count > 0 ? conv.nodes[0] : null);
         }
 
@@ -162,6 +172,7 @@ namespace DontCallMe.Flow
             Sfx.StopLoop();
             Sfx.Play(Sfx.Answer, 0.6f);
             inCall?.SetStatus(Loc.T("ON CALL"));
+            yield return new WaitForSeconds(PickUpBreath);
             running = null;
             Run(conv.nodes.Count > 0 ? conv.nodes[0] : null);
         }

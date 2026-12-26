@@ -10,10 +10,13 @@
 #            2:brother_scam:red   one case (the variant's id) and its verdict: gold sends the money, red hangs up
 #                          (":quick" at the end skips the tour of every panel and app)
 #            papers        the paper after every case and verdict: the next morning, and on the desk the day after
+#            pauses        the pause menu in a day, in Training and in the Story: its questions, a new language, the way out
 #            training      the eight calls
-#            story:scam, story:real   the chapter, with either loan call
-#            film:day, film:video, film:training, film:story, film:title   films that scene with a moving mouse and the
+#            story:scam, story:real   the chapter, with either loan call (":others" at the end gives the other answers)
+#            film:day, film:rain, film:video, film:training, film:story, film:title   films that scene with a moving mouse and the
 #                          game's own sound (".mp4", a ".wav", and a ".txt" of what happens when); ":music" keeps the music
+#            monkey:title, monkey:2, monkey:training, monkey:story   clicks, drags and keys at random, for errors nobody would look for;
+#                          monkey:2:300:7 is 300 seconds and another throw of the dice
 #   name   the run's folder under Builds/Robot, and its copy of the project (default: the language)
 #   SIZE=1440x900 in front plays in a window of that size (1920x1080 without it); FPS=60 films at 60 frames a second (30)
 #
@@ -21,8 +24,9 @@
 # "DCM Robot <name>", so its saves are its own and an open editor is left alone. Two robots can run side by side under
 # two names. The pictures and report.txt land in Builds/Robot/<name>; look at them with sheet.py.
 # report.txt lists errors the game logged, buttons and screens that never came, and texts that are cut off (CUT, NO ROOM),
-# off the screen (OFF), spilling out of their frame (SPILLS) or missing a letter (NO LETTER), and marks of a case that no
-# click could circle (NOT CIRCLED).
+# off the screen (OFF), spilling out of their frame (SPILLS) or missing a letter (NO LETTER), whose letters are drawn
+# outside their box (DRAWN) or whose words are torn apart at the end of a line (TORN), and marks of a case that no click
+# could circle (NOT CIRCLED). lines.txt has every text of more than one line as it was broken.
 # Everything is in one function: bash reads it whole before it starts, so editing this file never disturbs a running robot.
 main() {
 set -euo pipefail
@@ -32,7 +36,7 @@ out=$repo/Builds/Robot/$name
 copy=$repo/Builds/Robot/.copies/$name
 unity=${UNITY:-/Applications/Unity/Hub/Editor/$(sed -n 's/^m_EditorVersion: //p' "$repo/ProjectSettings/ProjectVersion.txt")/Unity.app/Contents/MacOS/Unity}
 
-[ "$plan" = all ] && plan=home,0,1,2,3,4,training,story:scam,story:real,files
+[ "$plan" = all ] && plan=home,0,1,2,3,4,training,story:scam,story:real,pauses,files
 
 mkdir -p "$copy"
 for d in Library Assets Packages ProjectSettings; do

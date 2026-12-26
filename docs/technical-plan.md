@@ -376,6 +376,8 @@ Clues per variant (`DayVariant.clues`; each lists the events that count as findi
 
 Picking a day plays it at once. Its earlier days must be in the week for the money and the echoes: any this week has not played comes back as it went the last time it was finished (`GameRun.FillBefore`). Finishing it drops this week's later days, which are played again (they were built on another outcome).
 
+**On the web** a browser files PlayerPrefs under the build's address, and every upload to itch.io has a new one. `Saves.Write()` (used instead of `PlayerPrefs.Save()`) therefore keeps a copy of the saves and settings in the page's localStorage (`dont-call-me/<key>`), and a build that has no save of its own takes it from there when it starts: an update no longer sends a returning player back to Day 0.
+
 **Demo.** Typing DEMO on the title screen opens every day on that machine (`GameRun.Demo`, PlayerPrefs `DCM.Demo`), for a booth or a pitch where the audience should jump straight to Day 3; a yellow note says so, and typing it again closes them. A day started without its earlier days plays without their echoes. The playtest log marks each day with `demo`, so demo sessions can be left out.
 
 The title's green button plays the suggested day (Start on a first visit, Continue after) and becomes Choose a day when every open day is finished. The first finish of a day says DAY n OPENED under the red pen. **Case Files** keeps this week's record (one row per day, "Not played this week" for the others) and New week, which clears the week's rows: a player who has opened more than the tutorial then picks the day to start from. The morning after offers the next day, the same day again or the menu; the week's summary offers Choose a day, the week as a picture to save, or the menu.
@@ -610,7 +612,7 @@ All panels are UI Toolkit: one `UIDocument` with a panel settings asset scaled f
 | Transcript | Chat log left of the phone: portraits, bubbles with times, typing indicator, fact chips, two decision buttons, decision timer |
 | Call HUD | Top centre while the phone is down: caller, latest line, "Holding the line · Tab to ask or decide" |
 | Decision timer | Ring with seconds; amber at 50%, red and pulsing at 25%; pressure overlay at the screen edges |
-| HUD | Top left: day, date and clock, with the deadline under it. Bottom right: the phone button with a notification badge (hidden while the phone is up). Bottom left: the control hints. The interact prompt at the cursor |
+| HUD | Top left: day, date and clock with a pause button (in a browser's full screen Esc only leaves the full screen; Training has no button), and the deadline under it. Bottom right: the phone button with a notification badge (hidden while the phone is up). Bottom left: the control hints. The interact prompt at the cursor |
 | Tutorial card | Day 0: a yellow note on the left, HOW TO PLAY, the step number, a green line with what the last place showed, and one instruction. It sits over the case file's shade and beside the room panels |
 | DAY card | Black card: DAY 0 (with a yellow TUTORIAL tag) or DAY 1…, the date, time and place, the difficulty in stars, a line of intro (the day's, or the case's own), the echoes' lines and a NEW TODAY box (7.5); click or wait |
 | CASE OPENED | Paper case file with a tab (CASE #01), the caller's portrait, "Says they are", "Wants you to", "Deadline", "Your job" and Start investigating |

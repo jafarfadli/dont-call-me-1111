@@ -169,7 +169,7 @@ namespace DontCallMe.Editor.Training
             c.training = new TrainingInfo
             {
                 kind = KindFamily,
-                title = L("Your brother, on a number you don't know", "모르는 번호로 걸려 온 남동생"),
+                title = L("Your brother on a number you don't know", "모르는 번호로 걸려 온 남동생"),
                 instead = L("Hang up and call your brother's own number, or ask Mom. Family can wait the two minutes it takes to check.",
                             "전화를 끊고 동생의 원래 번호로 걸거나 엄마에게 물어보세요. 가족이라면 확인하는 2분은 기다려 줍니다."),
                 rules = new List<int> { 3 },

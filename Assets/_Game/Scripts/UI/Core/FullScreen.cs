@@ -19,6 +19,8 @@ namespace DontCallMe.UI
         static extern int DCM_CanFullScreen();
         [DllImport("__Internal")]
         static extern void DCM_SetFullScreen(int on);
+        [DllImport("__Internal")]
+        static extern int DCM_FrameHeight();
 
         /// <summary>The page allows it (a frame has to be given the right to it).</summary>
         public static bool Available => DCM_CanFullScreen() != 0;
@@ -27,10 +29,15 @@ namespace DontCallMe.UI
 
         /// <summary>Call it from a click: a browser only fills the screen for one.</summary>
         public static void Set(bool on) => DCM_SetFullScreen(on ? 1 : 0);
+
+        /// <summary>The game's frame sits in a page, as on itch.io, and is too small for the small print, which is made for a whole screen.</summary>
+        public static bool Cramped => !On && Available && DCM_FrameHeight() < 700;
 #else
         public static bool Available => true;
 
         public static bool On => Screen.fullScreen;
+
+        public static bool Cramped => false;
 
         public static void Set(bool on)
         {

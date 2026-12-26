@@ -117,7 +117,7 @@ namespace DontCallMe.UI
             var box = UIKit.Div("modal__box", "paper", "training-card");
             box.Add(UIKit.Text(Loc.T("TRAINING"), "section"));
             box.Add(UIKit.Text(Loc.F("{0} calls back to back", calls), "training-card__title"));
-            box.Add(UIKit.Text(Loc.T("Some are scams and some are real. Catch the red flags while the caller is still talking, and refuse what a scammer asks for."), "modal__text"));
+            box.Add(UIKit.Balanced(UIKit.Text(Loc.T("Some are scams and some are real. Catch the red flags while the caller is still talking, and refuse what a scammer asks for."), "modal__text")));
             var keys = UIKit.Div("training-keys", "training-keys--card");
             keys.Add(Key("Space", Loc.T("Flag the line being said, or click it. The sooner, the more points.")));
             keys.Add(Key("1  2", Loc.T("Answer what the caller asks before the timer runs out.")));
@@ -249,14 +249,14 @@ namespace DontCallMe.UI
                 var r = UIKit.Div("debrief__rule");
                 r.Add(UIKit.Text(Loc.F("Rule {0}", rule), "debrief__rule-no"));
                 var col = UIKit.Div("grow");
-                col.Add(UIKit.Text(TrainingRules.Text(rule), "debrief__rule-text"));
+                col.Add(UIKit.Balanced(UIKit.Text(TrainingRules.Text(rule), "debrief__rule-text")));
                 if (!Loc.Ko)
                     col.Add(UIKit.Text(TrainingRules.Official(rule), "debrief__rule-ko"));
                 r.Add(col);
                 box.Add(r);
             }
             if (!string.IsNullOrEmpty(info.note))
-                box.Add(UIKit.Text(info.note, "debrief__note"));
+                box.Add(UIKit.Balanced(UIKit.Text(info.note, "debrief__note")));
             if (!string.IsNullOrEmpty(info.instead))
                 box.Add(UIKit.Balanced(UIKit.Text(info.instead, "debrief__instead")));
             var foot = UIKit.Div("debrief__foot");
@@ -282,7 +282,7 @@ namespace DontCallMe.UI
             var col = UIKit.Div("grow");
             col.Add(UIKit.Balanced(UIKit.Text("\"" + l.text + "\"", "debrief__quote")));
             if (!string.IsNullOrEmpty(l.why))
-                col.Add(UIKit.Text(l.why, "debrief__why"));
+                col.Add(UIKit.Balanced(UIKit.Text(l.why, "debrief__why")));
             row.Add(col);
             if (l.mark != DebriefMark.Missed)
                 row.Add(UIKit.Text(Points(l.points), "debrief__points"));
@@ -343,7 +343,7 @@ namespace DontCallMe.UI
             grid.Add(Cell(Loc.T("Ordinary lines flagged"), r.wrongFlags.ToString()));
             box.Add(grid);
             if (r.calledScammers > 0)
-                box.Add(UIKit.Text(Loc.F("Callbacks that reached the scammers: {0}. Call a number you already have, from a phone you trust.", r.calledScammers), "results__note"));
+                box.Add(UIKit.Balanced(UIKit.Text(Loc.F("Callbacks that reached the scammers: {0}. Call a number you already have, from a phone you trust.", r.calledScammers), "results__note")));
             if (r.noAnswer > 0)
                 box.Add(UIKit.Text(Loc.F("Callbacks nobody answered: {0}. Try another number you already have.", r.noAnswer), "results__note"));
             if (!string.IsNullOrEmpty(r.weakest))
@@ -351,7 +351,7 @@ namespace DontCallMe.UI
             var tip = UIKit.Div("debrief__rule");
             tip.Add(UIKit.Text(Loc.F("Rule {0}", 10), "debrief__rule-no"));
             var col = UIKit.Div("grow");
-            col.Add(UIKit.Text(TrainingRules.Text(10), "debrief__rule-text"));
+            col.Add(UIKit.Balanced(UIKit.Text(TrainingRules.Text(10), "debrief__rule-text")));
             if (!Loc.Ko)
                 col.Add(UIKit.Text(TrainingRules.Official(10), "debrief__rule-ko"));
             tip.Add(col);
