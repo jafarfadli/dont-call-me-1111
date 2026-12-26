@@ -30,9 +30,7 @@ namespace DontCallMe.Player
 
         [Header("View")]
         [SerializeField] Transform cameraPivot;
-        [Tooltip("Degrees the view turns per pixel dragged.")]
-        [SerializeField, Range(0.05f, 1f)] float dragSensitivity = 0.3f;
-        [Tooltip("Pixels to drag before the view starts turning, so a click does not nudge it.")]
+        [Tooltip("Points to drag before the view starts turning, so a click does not nudge it.")]
         [SerializeField, Range(0f, 30f)] float dragDeadZone = 10f;
         [Tooltip("Off: the view turns the way you drag. On: you drag the scene, like a photo on a phone.")]
         [SerializeField] bool invertDrag;
@@ -276,10 +274,11 @@ namespace DontCallMe.Player
                 return;
             }
 
+            var way = PointerTravel.Points(delta);
             if (!dragTurning)
             {
                 // How far the pointer got from the press, not how much it wobbled on the way.
-                dragTravel += delta;
+                dragTravel += way;
                 if (dragTravel.magnitude < dragDeadZone)
                     return;
                 dragTurning = true;
@@ -287,7 +286,7 @@ namespace DontCallMe.Player
                 StopWalking();
                 // The view catches up with the whole way the pointer went, so the drag does not
                 // stick at its start and then jump (the ease spreads it over a few frames).
-                Turn(dragTravel * DragDegreesPerPixel);
+                Turn(dragTravel * DragDegreesPerPoint);
                 // Hide and pin the cursor so the drag never stops at the screen edge.
                 // Locking recentres the cursor, so ignore the jump that follows.
                 if (LockCursorOnDrag)
@@ -299,7 +298,7 @@ namespace DontCallMe.Player
                 return;
             }
 
-            Turn(delta * DragDegreesPerPixel);
+            Turn(way * DragDegreesPerPoint);
         }
 
         /// <summary>
@@ -312,7 +311,7 @@ namespace DontCallMe.Player
         static readonly bool LockCursorOnDrag = true;
 #endif
 
-        float DragDegreesPerPixel => dragSensitivity * GameSettings.LookSensitivity * (invertDrag ? -1f : 1f);
+        float DragDegreesPerPoint => PointerTravel.DegreesPerPoint * GameSettings.LookSensitivity * (invertDrag ? -1f : 1f);
 
         void Turn(Vector2 degrees)
         {

@@ -96,7 +96,9 @@ namespace DontCallMe.UI
             var delta = to - pointer;
             pointer = to;
             var scale = new Vector2(Screen.width / (float)width, Screen.height / (float)height);
-            var state = new MouseState { position = new Vector2(to.x * scale.x, Screen.height - to.y * scale.y), delta = new Vector2(delta.x * scale.x, -delta.y * scale.y) };
+            // The way in points, as on a screen 1080 points tall.
+            var way = PointerTravel.Reported(new Vector2(delta.x, -delta.y) * 1080f / height);
+            var state = new MouseState { position = new Vector2(to.x * scale.x, Screen.height - to.y * scale.y), delta = way };
             InputSystem.QueueStateEvent(Mouse.current, pressed ? state.WithButton(MouseButton.Left) : state);
         }
 

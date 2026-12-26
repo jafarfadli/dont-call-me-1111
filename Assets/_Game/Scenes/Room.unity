@@ -7084,7 +7084,6 @@ MonoBehaviour:
   drag: {fileID: 6865405344708328084, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   sprint: {fileID: -7471211009204490832, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   cameraPivot: {fileID: 1442241935}
-  dragSensitivity: 0.3
   dragDeadZone: 10
   invertDrag: 0
   stickSensitivity: 160

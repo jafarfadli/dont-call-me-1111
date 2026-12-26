@@ -1,5 +1,6 @@
 using System;
 using DontCallMe.Audio;
+using DontCallMe.Player;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,7 +13,7 @@ namespace DontCallMe.Story
     [RequireComponent(typeof(Camera))]
     public class StoryCamera : MonoBehaviour
     {
-        const float DegreesPerPixel = 0.12f;
+        /// <summary>Points a press may slip and still be a click.</summary>
         const float DeadZone = 7f;
         const float MaxYaw = 48f;
         const float MaxPitch = 26f;
@@ -110,7 +111,7 @@ namespace DontCallMe.Story
             }
             if (!dragging || Time.timeScale <= 0f)
                 return;
-            var delta = mouse.delta.ReadValue();
+            var delta = PointerTravel.Points(mouse.delta.ReadValue());
             if (!PressWasDrag)
             {
                 travel += delta;
@@ -119,7 +120,7 @@ namespace DontCallMe.Story
                 PressWasDrag = true;
                 delta = travel;
             }
-            float k = DegreesPerPixel * GameSettings.LookSensitivity * 1080f / Mathf.Max(480f, Screen.height);
+            float k = PointerTravel.DegreesPerPoint * GameSettings.LookSensitivity;
             drag.x = Mathf.Clamp(drag.x + delta.x * k, -MaxYaw, MaxYaw);
             drag.y = Mathf.Clamp(drag.y - delta.y * k, -MaxPitch, MaxPitch);
         }

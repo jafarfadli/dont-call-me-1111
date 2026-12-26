@@ -50,6 +50,11 @@ mergeInto(LibraryManager.library, {
     return at;
   },
 
+  // The picture's pixels to one of the page's: two or more on a dense screen (PointerTravel.cs).
+  DCM_PixelRatio: function () {
+    return window.devicePixelRatio || 1;
+  },
+
   // Full screen for the whole page (FullScreen.cs): the canvas already fills the page. In a frame it works
   // when the frame is allowed to, as itch.io's is.
   DCM_CanFullScreen: function () {
