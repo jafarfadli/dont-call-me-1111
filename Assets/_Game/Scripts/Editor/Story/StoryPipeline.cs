@@ -201,10 +201,12 @@ namespace DontCallMe.Editor.Story
                 mat.SetFloat("_PartIds", 1f);
                 mat.SetFloat("_InkId", 40f / 127f);
                 mat.SetFloat("_ShadowLift", part == "Face" ? 0.12f : part == "Hair" ? 0.05f : 0.004f);
-                mat.SetFloat("_LightLimit", 1.25f);
+                mat.SetFloat("_LightLimit", part == "Face" ? 0.92f : 1.25f);
+                // The neck, under the chin, is the face's skin and stays close to it.
+                mat.SetFloat("_ShadeFloor", part == "Face" ? 0.5f : 0f);
                 // A little light of their own, so a face reads in any of the rooms.
                 mat.SetTexture("_EmissionMap", picture);
-                mat.SetColor("_EmissionColor", Color.white * (part == "Face" ? 0.28f : 0.14f));
+                mat.SetColor("_EmissionColor", Color.white * (part == "Face" ? 0.26f : 0.14f));
                 mat.enableInstancing = true;
                 EditorUtility.SetDirty(mat);
             }
@@ -302,6 +304,9 @@ namespace DontCallMe.Editor.Story
                     own.FindProperty("m_Shadows.m_Resolution").intValue = 2048;
                     own.ApplyModifiedPropertiesWithoutUndo();
                     Point(root, "NIGHT_LampGlow", new Vector3(0.27f, 0.42f, 1.75f), warm, 0.22f, 4.5f);
+                    // The phone on Doyun's quilt: a small pool of light, and a weaker one around it.
+                    Point(root, "NIGHT_PhoneLight", new Vector3(-3.6f, -0.8f, 0.3f), new Color(0.62f, 0.8f, 1f), 0.6f, 0.2f);
+                    Point(root, "NIGHT_PhoneGlow", new Vector3(-3.6f, -0.8f, 0.3f), new Color(0.5f, 0.66f, 1f), 0.42f, 0.32f);
                     break;
                 case "Plant":
                     Point(root, "LATE_TubeLight", new Vector3(0.7f, 0f, 3.1f), white, 1.6f, 6f);
@@ -591,7 +596,7 @@ namespace DontCallMe.Editor.Story
             var shots = new (string name, StoryPlace place, string eye, string target, string actor, string at)[]
             {
                 ("home_table", StoryPlace.Home, "eye_morning", "table", null, null),
-                ("home_door", StoryPlace.Home, "eye_morning", "door", null, null),
+                ("home_envelope", StoryPlace.Home, "eye_envelope", "envelope", null, null),
                 ("home_tv", StoryPlace.Home, "eye_morning", "tv", null, null),
                 ("home_siwoo", StoryPlace.Home, "eye_morning", "@", "siwoo", "siwoo"),
                 ("home_mom", StoryPlace.Home, "eye_morning", "@", "mom", "mom"),
@@ -603,7 +608,10 @@ namespace DontCallMe.Editor.Story
                 ("late", StoryPlace.PlantLate, "eye_late", "late", null, null),
                 ("bus", StoryPlace.Bus, "eye_bus", "bus", null, null),
                 ("bus_window", StoryPlace.Bus, "eye_bus", "bus_window", null, null),
-                ("night_door", StoryPlace.Night, "eye_night", "night_door", null, null),
+                ("night_mom", StoryPlace.Night, "eye_night", "night_door", "mom", "mom_night"),
+                ("night_phone", StoryPlace.Night, "eye_phone", "phone_night", null, null),
+                ("night_window", StoryPlace.Night, "eye_window", "night_window", null, null),
+                ("night_thud", StoryPlace.Night, "eye_night", "night_door", "down", null),
                 ("night_fall", StoryPlace.Night, "eye_fall", "@down", "down", null),
                 ("night_arin", StoryPlace.Night, "eye_fall", "@bedside", "arin+down", "arin"),
                 ("night_watch", StoryPlace.Night, "eye_watch", "#PROP_Watch", null, null),
@@ -618,14 +626,16 @@ namespace DontCallMe.Editor.Story
                     stage.SetChairFallen(true);
                 }
                 var actor = s.at != null ? stage.Actor(s.actor.Split('+')[0]) : null;
-                if (actor != null)
+                if (actor != null && s.target.StartsWith("@"))
                     target = StoryCamera.Below(stage.Mark(s.at) + (actor.Face - actor.transform.position), stage.Mark(s.eye));
-                actor?.Appear(stage.Mark(s.at), true);
+                Vector3? watching = s.at == "mom_night" ? stage.Mark("table") : null;
+                actor?.Appear(stage.Mark(s.at), true, watching: watching);
                 if (s.target == "@bedside")
                     target = stage.BedsideView;
-                stage.View.Cut(stage.Mark(s.eye), target, s.target == "@bedside" ? 66f : s.target == "@" ? StoryCamera.PersonFov : 62f);
+                float fov = s.target switch { "@bedside" => 66f, "@" => StoryCamera.PersonFov, "envelope" => 50f, "phone_night" => 40f, "night_window" => 46f, _ => 62f };
+                stage.View.Cut(stage.Mark(s.eye), target, fov);
                 // Again, now that the camera is there for them to turn to.
-                actor?.Appear(stage.Mark(s.at), true);
+                actor?.Appear(stage.Mark(s.at), true, watching: watching);
                 stage.Tick(0.016f);
                 Shoot(stage.View.Camera, Path.Combine(folder, s.name + ".png"));
             }

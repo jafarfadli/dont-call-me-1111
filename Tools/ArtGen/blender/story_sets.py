@@ -21,6 +21,7 @@ sys.path.insert(0, HERE)
 sys.path.insert(1, os.path.dirname(HERE))   # atlas.py, atlas_story.py
 
 import bpy  # noqa: E402
+from mathutils import Matrix, Vector  # noqa: E402
 
 import atlas  # noqa: E402
 import atlas_story  # noqa: E402
@@ -155,6 +156,62 @@ def watch(parent, pos, rot_z):
     sg = group("Watch_Second", g, (0, 0, 0.009), (0, 0, -60))
     box("Watch_SecondHand", (0.0005, 0.0185, 0.0002), (0, 0.0062, 0), "M_St_SecondHand", sg, bev=0)
     cylinder("Watch_Pin", 0.0011, 0.0008, (0, 0, 0.0088), "M_St_WatchCase", g, verts=10)
+    return g
+
+
+def surface_of(thing):
+    """How high a soft thing is under a point of the room (the floor beside it: 0)."""
+    bpy.context.view_layer.update()
+    ob = thing.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    back = ob.matrix_world.inverted()
+
+    def top(x, y):
+        a = back @ Vector((x, y, 1.0))
+        hit, p, _, _ = ob.ray_cast(a, ((back @ Vector((x, y, 0.0))) - a).normalized())
+        return (ob.matrix_world @ p).z if hit else 0.0
+    return top
+
+
+def stitches(parent, quilt, name, step=0.24, dash=0.024, gap=0.016, r=0.0016):
+    """The seams of a quilt, in diamonds: a dark running stitch that follows its puffs."""
+    top = surface_of(quilt)
+    w, d = quilt.dimensions.x * 0.45, quilt.dimensions.y * 0.45
+    made = []
+    for lean in (-1, 1):
+        way = Vector((lean * math.cos(math.radians(52)), math.sin(math.radians(52)), 0))
+        side = Vector((-way.y, way.x, 0))
+        for k in range(-6, 7):
+            along = -1.0
+            while along < 1.0:
+                a, b = side * (k * step) + way * along, side * (k * step) + way * (along + dash)
+                along += dash + gap
+                if max(abs(a.x), abs(b.x)) > w or max(abs(a.y), abs(b.y)) > d:
+                    continue
+                pts = []
+                for q in (a, b):
+                    p = quilt.matrix_world @ q
+                    pts.append((p.x, p.y, top(p.x, p.y) + 0.0006))
+                # A thread: a thin box laid from hole to hole.
+                a3, b3 = Vector(pts[0]), Vector(pts[1])
+                line = b3 - a3
+                made.append(box("Stitch%d" % len(made), (r * 2, line.length, r), tuple((a3 + b3) / 2), "M_St_WatchStrap", parent, rot=tuple(math.degrees(v) for v in line.to_track_quat('Y', 'Z').to_euler()), bev=0))
+    return join(name, made)
+
+
+def night_phone(parent, quilt, at, turn):
+    """Doyun's phone on the quilt beside him, lit by a chat, its charger's cable running off to the wall."""
+    top = surface_of(quilt)
+    x, y = at
+    d = 0.05
+    slope = Vector((-(top(x + d, y) - top(x - d, y)) / (2 * d), -(top(x, y + d) - top(x, y - d)) / (2 * d), 1.0)).normalized()
+    lie = slope.rotation_difference(Vector((0, 0, 1))).inverted().to_matrix() @ Matrix.Rotation(math.radians(turn), 3, 'Z')
+    g = group("NIGHT_Phone", parent, (x, y, top(x, y) + 0.004), tuple(math.degrees(a) for a in lie.to_euler()))
+    box("Phone_Body", (0.08, 0.166, 0.009), (0, 0, 0.0045), "M_Plastic_Black", g, bev=0.004, segs=3)
+    flat("Phone_Screen", g, 0.073, 0.157, (0, 0, 0.0093), 0, "M_St_Phone", (0, 0, 1, 1))
+    down = lie @ Vector((0, -1, 0))
+    start = Vector((x, y, 0)) + down * 0.084
+    line = [(start.x, start.y), (start.x + down.x * 0.05, start.y - 0.02), (start.x + 0.05, start.y - 0.16), (start.x - 0.02, start.y - 0.34), (start.x + 0.06, start.y - 0.52)]
+    cable("NIGHT_PhoneCable", [(a, b, top(a, b) + (0.0085 if i == 0 else 0.004)) for i, (a, b) in enumerate(line)], 0.0026, "M_Paper_White", parent, res=10)
     return g
 
 
@@ -333,9 +390,10 @@ def home(root):
     socket("Home_Socket", east, 0.1, 0.3)
     printed("Home_Calendar", east, "calendar", 0.36, (-0.28, -0.004, 1.52), (0, 0, 0), "M_St_Signs")
     box("Home_CalendarBar", (0.37, 0.012, 0.016), (-0.28, -0.006, 1.773), "M_Plastic_Red", east, bev=0.003)
-    env = group("PROP_Envelope", root, (1.37, -0.86, -0.088), (0, 0, 68))
-    box("Envelope_Body", (0.235, 0.132, 0.004), (0, 0, 0.002), "M_Cover_Red", env, bev=0.0008)
-    flat("Envelope_Face", env, 0.23, 0.128, (0, 0, 0.0045), 0, "M_St_Signs", S("envelope"))
+    # Its name reads the right way up for whoever comes to it from the kitchen.
+    env = group("PROP_Envelope", root, (1.42, -0.86, -0.088), (0, 0, -78))
+    box("Envelope_Body", (0.33, 0.185, 0.005), (0, 0, 0.0025), "M_Cover_Red", env, bev=0.001)
+    flat("Envelope_Face", env, 0.324, 0.18, (0, 0, 0.0055), 0, "M_St_Signs", S("envelope"))
     slipper(root, "Shoe_L", (1.46, -1.22, -0.09), 82, "M_Leather", 1.05)
     slipper(root, "Shoe_R", (1.46, -1.34, -0.09), 90, "M_Leather", 1.05)
     slipper(root, "Slipper_L", (1.4, -0.46, -0.09), 96, "M_Slipper")
@@ -366,6 +424,8 @@ def home(root):
     box("Yo_Doyun", (1.0, 1.9, 0.07), (-3.72, -0.62, 0.035), "M_St_Yo", rm, bev=0.03, segs=3)
     cushion("Yo_Quilt", (1.02, 1.2, 0.1), 0.25, (-3.7, -0.92, 0.11), "M_St_Quilt", rm, rot=(0, 0, 4), cuts=6)
     cushion("Yo_Pillow", (0.5, 0.3, 0.1), 0.35, (-3.74, 0.18, 0.12), "M_Pillow", rm, rot=(0, 0, -6))
+    stitches(rm, bpy.data.objects["Yo_Quilt"], "Yo_Stitches")
+    night_phone(rm, bpy.data.objects["Yo_Quilt"], (-3.6, -0.8), 97)
     ld = group("LowDesk", rm, (-2.72, 0.42, 0))
     box("LowDesk_Top", (0.9, 0.44, 0.03), (0, 0, 0.34), "M_Wood_Pine", ld, bev=0.006)
     for a in (-1, 1):
@@ -387,9 +447,10 @@ def home(root):
     coat("Coat_Doyun", ww, (0.0, -0.06, 1.56), 0.42, 0.64, "M_Fabric_Navy")
 
     for n, p in {"eye_morning": (-1.0, -0.72, 1.55), "door": (1.45, -0.88, 0.3), "tv": (-1.42, 1.32, 0.86), "table": (0.27, 0.42, 0.8),
-                 "siwoo": (0.72, -0.62, 0), "mom": (0.42, 0.98, 0), "eye_night": (-3.2, -0.72, 0.98), "night_door": (-1.0, -0.76, 1.05),
+                 "siwoo": (0.72, -0.62, 0), "mom": (0.42, 0.98, 0), "eye_night": (-2.74, -0.98, 1.0), "night_door": (-1.2, -0.76, 1.06), "eye_window": (-3.16, -0.5, 1.14),
                  "eye_fall": (-1.0, -0.62, 1.42), "mom_down": (0.25, -0.80, 0.0), "arin": (0.74, -0.68, 0), "eye_watch": (-0.22, 0.0, 1.02),
-                 "eye_shoes": (0.55, -0.86, 1.2), "window": (-0.36, 1.7, 1.55)}.items():
+                 "eye_shoes": (0.55, -0.86, 1.2), "window": (-0.36, 1.7, 1.55), "eye_envelope": (0.26, -0.78, 1.12), "envelope": (1.27, -0.86, -0.09),
+                 "mom_night": (-0.05, -0.2, 0), "eye_phone": (-3.33, -0.76, 0.76), "phone_night": (-3.54, -0.8, 0.17), "night_window": (-2.95, -1.7, 1.4)}.items():
         mark(root, n, p)
 
 

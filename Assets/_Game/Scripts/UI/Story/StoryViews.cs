@@ -297,8 +297,9 @@ namespace DontCallMe.UI
     }
 
     /// <summary>
-    /// The recovery stage at the left edge: what is happening, the time left, how much is gone, stopped or at
-    /// risk, and Done once the money is stopped. The calls are made from the phone's contacts.
+    /// The recovery stage at the left edge: the time left, what to do, how much is gone, stopped or at risk, and why,
+    /// until the calls made so far take that place; Done once the money is stopped. The calls are made from the
+    /// phone's contacts.
     /// </summary>
     public class RecoverySheet
     {
@@ -312,19 +313,19 @@ namespace DontCallMe.UI
         readonly Label left;
         readonly Label status;
         readonly VisualElement calls;
+        readonly Label why;
         readonly Button done;
 
-        public RecoverySheet(string title, string intro, string risk)
+        /// <param name="contacts">How many people can be called: number keys 1 to this one.</param>
+        public RecoverySheet(string title, string intro, int contacts)
         {
             Root = UIKit.Div("story-recovery", "paper");
             Root.Add(UIKit.Text(title, "section"));
-            Root.Add(UIKit.Balanced(UIKit.Text(intro, "story-recovery__intro")));
             time = UIKit.Text("", "story-recovery__time");
             Root.Add(time);
             // What to do, right under the clock that asks for it.
-            status = UIKit.Balanced(UIKit.Text(Loc.T("Call from the phone's contacts, or with the number keys. The clock keeps running while you talk."), "story-recovery__status"), true);
+            status = UIKit.Balanced(UIKit.Text(Loc.F("Call from Contacts, or press 1 to {0}.", contacts), "story-recovery__status"));
             Root.Add(status);
-            Root.Add(UIKit.Text(risk, "story-recovery__risk"));
             var bar = UIKit.Div("story-recovery__bar");
             gone = UIKit.Div("story-recovery__gone");
             safe = UIKit.Div("story-recovery__safe");
@@ -337,7 +338,10 @@ namespace DontCallMe.UI
             legend.Add(lost);
             legend.Add(left);
             Root.Add(legend);
+            why = UIKit.Balanced(UIKit.Text(intro, "story-recovery__intro"));
+            Root.Add(why);
             calls = UIKit.Div("story-recovery__calls");
+            calls.Hide(true);
             Root.Add(calls);
             done = UIKit.Btn(Loc.T("Done"), () => DoneClicked?.Invoke(), "btn--green");
             Root.Add(done);
@@ -372,6 +376,8 @@ namespace DontCallMe.UI
         /// <param name="tone">"good" (the money stops), "told" (someone knows) or null (nobody there).</param>
         public void AddCall(string who, string outcome, string tone)
         {
+            why.Hide(true);
+            calls.Hide(false);
             calls.Children().FirstOrDefault(c => (string)c.userData == who)?.RemoveFromHierarchy();
             var row = UIKit.Div("story-recovery__call");
             row.userData = who;
@@ -451,11 +457,11 @@ namespace DontCallMe.UI
             box.Add(UIKit.Text(Loc.T("CHAPTER 1 · PAYDAY"), "section"));
             box.Add(UIKit.Text(Loc.T("The scammers know what you did."), "story-card__title"));
             box.Add(UIKit.Balanced(UIKit.Text(Loc.T("Chapter 2 starts on the same morning. The scams will not come back the same way."), "modal__text")));
-            var grid = UIKit.Div("results__grid");
+            var grid = UIKit.Div("story-end__grid");
             foreach (var (label, value, why) in stats)
             {
-                var cell = UIKit.Div("results__cell", "story-end__cell");
-                cell.Add(UIKit.Text(label, "results__label"));
+                var cell = UIKit.Div("story-end__cell");
+                cell.Add(UIKit.Text(label, "story-end__label"));
                 cell.Add(UIKit.Text(value, "story-end__value"));
                 cell.Add(UIKit.Balanced(UIKit.Text(why, "story-end__why")));
                 grid.Add(cell);

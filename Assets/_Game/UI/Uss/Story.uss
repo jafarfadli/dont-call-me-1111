@@ -355,6 +355,7 @@
 
 /* ---------------------------------------------------------------- the recovery stage */
 
+/* Read from the top: the time, what to do, the money, and small below it why (then the calls made so far). */
 .story-recovery {
     position: absolute;
     left: 34px;
@@ -363,22 +364,18 @@
     padding: 26px 32px 38px 30px;
 }
 
-.story-recovery__intro {
-    font-size: 20px;
-    margin: 4px 0 8px 0;
-}
-
 .story-recovery__time {
-    font-size: 76px;
+    font-size: 84px;
+    margin: -8px 0 -4px 0;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
-    -unity-text-align: middle-center;
 }
 
 .story-recovery__time--urgent { color: var(--red); }
 
-.story-recovery__risk {
-    font-size: 18px;
-    color: var(--muted);
+.story-recovery__intro {
+    font-size: 19px;
+    color: var(--ink-soft);
+    margin: 12px 0 0 0;
 }
 
 .story-recovery__bar {
@@ -407,16 +404,15 @@
 }
 
 .story-recovery__lost, .story-recovery__left {
-    font-size: 18px;
+    font-size: 19px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
 .story-recovery__lost { color: var(--red); }
 
 .story-recovery__status {
-    font-size: 20px;
+    font-size: 25px;
     margin: 0 0 14px 0;
-    -unity-text-align: upper-center;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
@@ -573,13 +569,23 @@
     padding: 38px 54px 46px 46px;
 }
 
-.results__cell.story-end__cell {
+.story-end__grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 8px 0;
+}
+
+.story-end__cell {
     width: 33.3%;
     padding: 9px 12px 4px 0;
     border-top-width: 2px;
+    border-color: rgba(26, 22, 32, 0.15);
 }
 
-.story-end__cell > .results__label { font-size: 18px; }
+.story-end__label {
+    font-size: 18px;
+    color: var(--muted);
+}
 
 .story-end__value {
     margin-top: 1px;

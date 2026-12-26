@@ -53,6 +53,8 @@ Shader "DontCallMe/Toon"
         [HideInInspector] _ShadowLift ("Shadow Lift (m)", Float) = 0
         // Skin close to a lamp keeps its colour: the light that falls on it stops here (0: no limit).
         [HideInInspector] _LightLimit ("Light Limit", Float) = 0
+        // How much of a light skin keeps where it is turned away from it or in shadow (0: none, as everything else).
+        [HideInInspector] _ShadeFloor ("Light Kept In Shade", Float) = 0
     }
 
     SubShader
@@ -93,6 +95,7 @@ Shader "DontCallMe/Toon"
             half _PartIds;
             float _ShadowLift;
             half _LightLimit;
+            half _ShadeFloor;
         CBUFFER_END
 
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/SurfaceInput.hlsl"
@@ -172,13 +175,19 @@ Shader "DontCallMe/Toon"
             }
 
             // Band a punctual light: hard edge on N.L, two-step falloff on distance.
-            half PunctualBand(Light light, half3 normalWS)
+            half PunctualBand(Light light, half3 normalWS, out half falloff)
             {
                 half nl = ToonStep(dot(normalWS, light.direction), _LightThreshold, _LightSoftness);
-                half falloff = 0.55h * ToonStep(light.distanceAttenuation, 0.06h, 0.015h)
-                             + 0.45h * ToonStep(light.distanceAttenuation, 0.22h, 0.03h);
+                falloff = 0.55h * ToonStep(light.distanceAttenuation, 0.06h, 0.015h)
+                        + 0.45h * ToonStep(light.distanceAttenuation, 0.22h, 0.03h);
                 half shadow = ToonStep(light.shadowAttenuation, 0.5h, 0.12h);
                 return nl * falloff * shadow;
+            }
+
+            half3 LimitLight(half3 light)
+            {
+                half brightest = max(light.r, max(light.g, light.b));
+                return _LightLimit > 0.0h && brightest > _LightLimit ? light * (_LightLimit / brightest) : light;
             }
 
             half4 ToonFragment(Varyings input, bool isFrontFace : SV_IsFrontFace) : SV_Target
@@ -225,6 +234,8 @@ Shader "DontCallMe/Toon"
                 half mainTerm = mainBand * mainShadow * mainLight.distanceAttenuation;
 
                 half3 direct = mainLight.color * mainTerm;
+                // The same light with nothing in its way.
+                half3 open = mainLight.color * mainLight.distanceAttenuation + _DCM_FillColor.rgb;
                 half directAmount = mainTerm * saturate(Luminance(mainLight.color));
 
                 // Window bounce fill: a shadowless directional band that gives every object a lit and a shade side.
@@ -243,21 +254,22 @@ Shader "DontCallMe/Toon"
                         Light dirLight = GetAdditionalLight(dirIndex, inputData.positionWS, inputData.shadowMask);
                         half band = ToonStep(dot(normalWS, dirLight.direction), _LightThreshold, _LightSoftness);
                         direct += dirLight.color * band;
+                        open += dirLight.color;
                         directAmount = max(directAmount, band * saturate(Luminance(dirLight.color)));
                     }
                     #endif
 
                     LIGHT_LOOP_BEGIN(pixelLightCount)
                         Light light = GetAdditionalLight(lightIndex, shadowAt, inputData.shadowMask);
-                        half band = PunctualBand(light, normalWS);
+                        half falloff;
+                        half band = PunctualBand(light, normalWS, falloff);
                         direct += light.color * band;
+                        open += light.color * falloff;
                         directAmount = max(directAmount, band * saturate(Luminance(light.color)));
                     LIGHT_LOOP_END
                 #endif
 
-                half brightest = max(direct.r, max(direct.g, direct.b));
-                if (_LightLimit > 0.0h && brightest > _LightLimit)
-                    direct *= _LightLimit / brightest;
+                direct = lerp(LimitLight(direct), LimitLight(open), _ShadeFloor);
 
                 half3 color = albedo * (ambient + direct);
 

@@ -44,7 +44,7 @@ Unity 6000.4.11f1, URP, Input System, UI Toolkit (C# builders plus USS). A first
 - `Rendering/`: `MergeStatics` (joins a set's still furniture when it wakes up), `SmoothFrames` (a smaller 3D picture on slow machines), `Highlights`, `Daylight` (each day's light and weather), `RoomPrints` and `DeskPaper` (the room's papers in the game's language). Plan §11.
 - `UI/`: `UIManager` (panels, phone, pause, confirms, `ShowCard`); `Panels/RoomPanels.cs`; `Phone/` (`CommsApps`, `MoneyApps`, `CallViews`, `VideoFeed`, `PhoneController`); `Call/` (transcript, verdict); `Hud/` (HUD, `TutorialCard`, `WayView`, `ThoughtView`, `NotebookView`); `Menus/` (`TitleScreen`, `DaySelectView`, `CaseFilesView`, `CollectionViews`, `HelpCard`, `EndScreen`, `WeekPicture`); `Day/`; `Core/` (`UIKit`, `UISkin`, `GameClock`, `Sfx`, `Markable`, `Pinnable`, `PictureFile`); `Training/TrainingViews.cs` (styles `UI/Uss/Training.uss`); `UITour.cs`; `PlayRobot*.cs` and `RobotFilm.cs` (editor only: the robot below).
 - `Editor/`: `UI/ContentBuilder*.cs` (all game content, one file per case), `UI/UIPipeline.cs` (sprites, fonts, panel and text settings, scene UI; `Interactables` table), `Audio/AudioPipeline.cs`, `Art/RoomArtPipeline.cs`, `Scenes/ScenePipeline.cs`, `Tools/GameCapture.cs`, `Build/WebBuild.cs`, `Build/DesktopBuild.cs`, `Training/TrainingBuilder.cs`, `Story/StoryPipeline.cs` (Story's art, voices and scene; sets from `Tools/ArtGen/blender/story_sets.py`, 3D people from `story_cast.py`, `story_faces.py` and `blender/story_figures.py`, their portraits from `story_people.py`).
-- Shaders (`Assets/_Game/Art/Shaders`): `DCM_Toon` (`_Highlight`; `_PartIds`, `_ShadowLift`, `_LightLimit` for the Story's people) and `DCM_InkComposite` (ink lines, yellow outline).
+- Shaders (`Assets/_Game/Art/Shaders`): `DCM_Toon` (`_Highlight`; `_PartIds`, `_ShadowLift`, `_LightLimit`, `_ShadeFloor` for the Story's people) and `DCM_InkComposite` (ink lines, yellow outline).
 
 ## Content rules (full version: `docs/content-guide.md`)
 
@@ -102,7 +102,7 @@ for a in DontCallMe DontCallMe.Editor; do $U/Resources/Scripting/NetCoreRuntime/
 
 ## State (2026-12-26; history in `docs/history.md`)
 
-- `main` holds everything: the Story (Payday, 3D, with 3D people), one results file per Training session and Story run, the 24 Dec polish pass, and the 26 Dec ones (a first download of 36 MB instead of 130, light and weather per day, press photos, `HelpCard`, `WeekPicture`, any window shape, a room that answers, a notebook that folds). A teammate also pushes to `main`: check `git log origin/main` first.
+- `main` holds everything: the Story (Payday, 3D, with 3D people), one results file per Training session and Story run, the 24 Dec polish pass, and the 26 Dec ones (a first download of 40 MB instead of 130, light and weather per day, press photos, `HelpCard`, `WeekPicture`, any window shape, touch, a room that answers, a guide that says one thing at a time, a notebook that folds). A teammate also pushes to `main`: check `git log origin/main` first.
 - Checked by the play robot (every case, every screen, both languages) and in WebGL builds in headless Chrome (`docs/history.md`).
 - `README.md` is the public repository's front page; its pictures (`docs/images`) are plain files, not LFS.
 - Every Korean line beside its English, for YK to check: the "Korean text check" artifact (claude.ai/artifact/FY7PzNoF8e4y7dur2mknse).

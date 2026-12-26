@@ -206,11 +206,25 @@ namespace DontCallMe.UI
         VisualElement Week()
         {
             var table = UIKit.Div("week-table");
+            if (GameRun.Days.Count > 0)
+                table.Add(WeekHead());
             if (catalog != null)
                 foreach (var day in catalog.days)
                     if (day != null)
                         table.Add(Row(day, GameRun.Get(day.day)));
             return table;
+        }
+
+        /// <summary>What stands under what, over the lines of a week.</summary>
+        public static VisualElement WeekHead()
+        {
+            var head = UIKit.Div("week-head");
+            head.Add(UIKit.Text(Loc.T("CASE"), "week-row__name", "week-head__case"));
+            head.Add(UIKit.Text(Loc.T("IT WAS"), "week-row__truth"));
+            head.Add(UIKit.Text(Loc.T("YOU"), "week-row__did"));
+            head.Add(UIKit.Text(Loc.T("CLUES"), "week-row__clues"));
+            head.Add(UIKit.Div("week-row__mark"));
+            return head;
         }
 
         static VisualElement Row(DayData day, DayRecord record)

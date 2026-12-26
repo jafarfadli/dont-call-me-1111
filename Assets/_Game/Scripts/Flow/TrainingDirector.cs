@@ -578,6 +578,8 @@ namespace DontCallMe.Flow
             float reaction = 0f;
             foreach (var r in records)
             {
+                res.list.Add((r.call.training.title is { Length: > 0 } title ? title : r.call.title, Word(r.outcome),
+                              r.outcome == CallOutcome.Safe || r.outcome == CallOutcome.Checked));
                 switch (r.outcome)
                 {
                     case CallOutcome.Safe:
@@ -644,9 +646,24 @@ namespace DontCallMe.Flow
             // The trainer's sheet: written beside the playtest log at once (outside a browser), handed over by Save results.
             csv = Csv();
             PlaytestLog.SaveText(CsvName, csv, false);
+            // The session is over: one card in the room, without the score sheet beside it or the phone.
+            sheet.Root.Hide(true);
+            ui.PhoneView.Raise(false);
             var card = new ResultsCard(res, Again, Menu, SaveResults);
             ui.ShowCard(card.Root);
         }
+
+        /// <summary>What came of a call, in a word or two.</summary>
+        static string Word(CallOutcome outcome) => outcome switch
+        {
+            CallOutcome.Safe => Loc.T("Safe"),
+            CallOutcome.Checked => Loc.T("Checked"),
+            CallOutcome.Scammed => Loc.T("Scammed"),
+            CallOutcome.FalseAlarm => Loc.T("False alarm"),
+            CallOutcome.Slow => Loc.T("Too slow"),
+            CallOutcome.NoAnswer => Loc.T("No answer"),
+            _ => Loc.T("Called the scammers"),
+        };
 
         string csv;
 

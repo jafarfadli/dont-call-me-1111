@@ -178,9 +178,12 @@
 
 /* the debrief */
 
-/* As wide as fits between the score card and the phone: most quotes keep to one line, and all the red
-   flags of a call show at once. */
-.modal__box.debrief { width: 950px; }
+/* As wide as fits between the score card and the fingers around the phone, and in the middle between them: most
+   quotes keep to one line, and all the red flags of a call show at once. */
+.modal__box.debrief {
+    width: 906px;
+    margin-right: 102px;
+}
 
 .debrief__head {
     flex-direction: row;
@@ -293,52 +296,82 @@
 
 /* the results */
 
-.modal__box.results { width: 840px; }
+.modal__box.results { width: 1000px; }
 
 .results__top {
     flex-direction: row;
     align-items: flex-end;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom-width: 3px;
+    border-color: var(--ink);
+}
+
+.results__safe {
+    font-size: 56px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
 }
 
 .results__score {
-    font-size: 64px;
+    font-size: 32px;
+    margin-bottom: 6px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
-.results__grid {
+/* The calls in their order, each with what came of it. */
+.results__calls {
     flex-direction: row;
-    flex-wrap: wrap;
-    margin: 8px 0;
+    align-items: flex-start;
+    margin: 6px 0 16px 0;
 }
 
-.results__cell {
-    width: 50%;
-    padding: 6px 12px 6px 0;
-    border-top-width: 1px;
-    border-color: rgba(26, 22, 32, 0.15);
+.results__column {
+    flex-grow: 1;
+    flex-basis: 0;
 }
 
-.results__label {
-    font-size: 16px;
-    color: var(--muted);
+.results__column--next { margin-left: 44px; }
+
+.results__call {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 9px 0 7px 0;
+    border-bottom-width: 1px;
+    border-color: rgba(26, 22, 32, 0.2);
 }
 
-.results__value {
-    font-size: 24px;
+.results__n {
+    width: 26px;
+    flex-shrink: 0;
+    font-size: 20px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}
+
+.results__title {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: 19px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.results__outcome {
+    flex-shrink: 0;
+    margin-left: 14px;
+    font-size: 18px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
 .results__weak {
     background-color: rgba(201, 72, 58, 0.16);
     border-radius: 6px;
-    padding: 6px 10px;
-    margin: 6px 0;
-    font-size: 19px;
+    padding: 8px 12px;
+    margin: 10px 0 8px 0;
+    font-size: 20px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
 .results__note {
-    font-size: 17px;
+    font-size: 18px;
     color: var(--red);
-    margin: 4px 0;
+    margin: 6px 0;
 }

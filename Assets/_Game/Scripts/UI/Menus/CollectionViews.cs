@@ -101,7 +101,7 @@ namespace DontCallMe.UI
                 }
                 page.Add(Row(c));
             }
-            page.Add(UIKit.Text(Loc.T("Every case has a twin: the same caller, the same words, the other truth. Play a day again to meet it."), "casebook__note"));
+            page.Add(UIKit.Text(Loc.T("Most cases come in two versions: the same caller and the same words, once a scam and once real. Play a day again to meet the other one."), "casebook__note"));
             return page;
         }
 
@@ -120,7 +120,7 @@ namespace DontCallMe.UI
                     tokens.Add(UIKit.Text("?", "casebook__truth", "casebook__truth--down"));
             }
             row.Add(tokens);
-            string count = c.truths.Count == 1 ? Loc.T(seen > 0 ? "Its only truth, seen" : "One truth") : Loc.F("{0} of {1} truths seen", seen, c.truths.Count);
+            string count = c.truths.Count == 1 ? Loc.T(seen > 0 ? "Seen" : "Not seen yet") : Loc.F("{0} of {1} versions seen", seen, c.truths.Count);
             row.Add(UIKit.Text(count, "casebook__count"));
             return row;
         }

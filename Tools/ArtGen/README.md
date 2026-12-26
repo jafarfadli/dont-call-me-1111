@@ -71,7 +71,7 @@ The Story scene (`Assets/_Game/Scenes/Story.unity`) is generated the same way, i
    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P Tools/ArtGen/blender/story_figures.py -- <key> --export
    ```
    `--preview <folder>` instead of `--export` draws the figure as the game would (`ink_preview.py`: light bands, shadows, ink lines) in a few seconds, without Unity. A body is modelled as a distance field (`sdf.py`: balls, cones and lofted ovals melted together, furrows pressed in for folds) and turned into triangles; `people.py` has what lies on it: hands, locks of hair, collars, straps, pockets. Every piece carries a number in UV1 and the pen draws a line where two numbers meet. **The portraits** in the speech box and the phone stay pixel art: `story_people.py`, with the looks from `Prototypes/Story/tools/portraits.py` (it also still draws the flat figures the scenes used before).
-2. **Textures** — signs, labels, posters, the calendar, the TV's pictures and the city past the bus windows. `atlas_story.py` holds the atlas rectangles shared with the model's UVs. The contacts that are an office (Nuri Bank, 112, 1332) are `ui_art.py story_signs`.
+2. **Textures** — signs, labels, posters, the calendar, the TV's pictures, the city past the bus windows and the screen of Doyun's phone at night (`phone`, a chat of shapes without words). `atlas_story.py` holds the atlas rectangles shared with the model's UVs. The contacts that are an office (Nuri Bank, 112, 1332) are `ui_art.py story_signs`.
    ```
    python3 Tools/ArtGen/tex_story.py
    ```
@@ -79,7 +79,7 @@ The Story scene (`Assets/_Game/Scenes/Story.unity`) is generated the same way, i
    ```
    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P Tools/ArtGen/blender/story_sets.py -- home [--preview <folder>]
    ```
-4. **Unity** — **Tools → Don't Call Me → Story → Run Full Pipeline** (materials from `materials_story.json`, prefabs with their lights, voices, the scene). **Run All, With Portraits and Captures** also imports the sprites; **Capture Views** renders every place to a folder (`DCM_SHOTS`; without it `Temp/StoryShots`, which Unity empties when it quits). Each place's sky, sun and ambient light are in `StoryStage.cs`; its lamps are placed in `StoryPipeline.cs`.
+4. **Unity** — **Tools → Don't Call Me → Story → Run Full Pipeline** (materials from `materials_story.json`, prefabs with their lights, voices, the scene). **Run All, With Portraits and Captures** also imports the sprites; A material whose picture glows names it in `emission_map` (the phone's screen). **Capture Views** renders every place to a folder (`DCM_SHOTS`; without it `Temp/StoryShots`, which Unity empties when it quits). Each place's sky, sun and ambient light are in `StoryStage.cs`; its lamps are placed in `StoryPipeline.cs`.
 
 ## Where to change things
 
@@ -109,7 +109,8 @@ The Story scene (`Assets/_Game/Scenes/Story.unity`) is generated the same way, i
 - A set's still furniture is drawn in a few joined pieces (`MergeStatics`; `DontCallMe/InkShape` for the shadows and ink lines of all of it). The pipelines list the parts; after changing a prefab by hand run **Tools → Don't Call Me → Art → List Still Furniture**. See the technical plan, section 11.
 - The `DCM Ink` renderer feature on `PC_Renderer` draws outlines from depth, normals and a per-material ink id stored in the normals alpha, so every material boundary gets a line.
 - Things the player can use glow: `Interactable.SetHighlight` sets `_Highlight` on the object's renderers (RGB adds warm light, A marks it). A marked object writes a negative ink id, and the ink pass draws a pulsing yellow outline along its silhouette (`_HighlightColor` on `M_InkComposite`).
-- The Story's people use the same shader with four more values: `_PartIds` (an ink line round every numbered piece), `_ShadowLift` (shadows are read a few centimetres in front of the face, so a nose or a fringe does not streak it), `_LightLimit` (skin right under a lamp keeps its colour) and a little light of their own.
+- The Story's people use the same shader with five more values: `_PartIds` (an ink line round every numbered piece), `_ShadowLift` (shadows are read a few centimetres in front of the face, so a nose or a fringe does not streak it), `_LightLimit` (skin right under a lamp keeps its colour), `_ShadeFloor` (how much of the light still reaches a face in shadow: both the shaded and the open light are limited first, then mixed) and a little light of their own.
+- A lamp in the toon shader falls off in two steps. A pool of light that shows on a surface needs a range only a little larger than its distance to it; two lamps of different ranges give two rings (the phone on the quilt).
 - Dust motes (`DontCallMe/SunMote`) sample the sun's shadow map and only glow inside the sunbeam.
 - The palette is retro: dusty blue paint gone yellow under the ceiling, honey vinyl floor, cherry-brown trim, blue gingham bedding, floral curtains, a navy-red-ochre rug. The volume adds a faded print grade (lifted blacks, blue shadows, warm highlights, muted greens, film grain) and the ink is dark brown on aged paper.
 - Late-afternoon sun comes low through the west window, over the bed and onto the floor. Looking out, the neighbour's rooftop is backlit, as it would be.

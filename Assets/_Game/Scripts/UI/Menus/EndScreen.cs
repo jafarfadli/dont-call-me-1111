@@ -476,7 +476,7 @@ namespace DontCallMe.UI
             goodCall = good;
             var stamps = UIKit.Div("end-card__stamps");
             truthStamp = Stamp(Loc.T(scam ? "SCAM" : "REAL"), !scam, -6f);
-            verdictStamp = Stamp(verdict, good, 5f);
+            verdictStamp = Stamp(verdict, good, 5f, true);
             // The spotlight's dark sheet lives in the stamps' row, so it stays on their spot however
             // the screen is laid out; it is drawn over everything before it (the paper, the case's head).
             spot = UIKit.Div("end-spot");
@@ -505,7 +505,8 @@ namespace DontCallMe.UI
             var after = UIKit.Div("end-after");
             var book = variant != null ? CaseBook.Find(catalog, day.day, variant.Scenario) : null;
             if (book != null && book.truths.Count > 1)
-                after.Add(UIKit.Text(Loc.F("Every case has a twin. You have seen {0} of {1} truths of this one.", book.SeenCount, book.truths.Count), "end-twin"));
+                after.Add(UIKit.Text(Loc.T(book.SeenCount < book.truths.Count ? "This case has two versions, a scam and a real call. You have seen one of them."
+                                                                              : "You have seen both versions of this case: the scam and the real call."), "end-twin"));
             var won = TrickCards.Won(catalog, result.newTricks);
             if (won != null)
                 after.Add(won);
@@ -608,13 +609,7 @@ namespace DontCallMe.UI
             int right = 0;
             long lost = 0;
             var table = UIKit.Div("week-table");
-            var head = UIKit.Div("week-head");
-            head.Add(UIKit.Text(Loc.T("CASE"), "week-row__name", "week-head__case"));
-            head.Add(UIKit.Text(Loc.T("IT WAS"), "week-row__truth"));
-            head.Add(UIKit.Text(Loc.T("YOU"), "week-row__did"));
-            head.Add(UIKit.Text(Loc.T("CLUES"), "week-row__clues"));
-            head.Add(UIKit.Div("week-row__mark"));
-            table.Add(head);
+            table.Add(CaseFilesView.WeekHead());
             int i = 0;
             foreach (var r in days)
             {
@@ -658,7 +653,7 @@ namespace DontCallMe.UI
             // What carries over to another week: the truths still face down, the cards still to win.
             var (seenTruths, allTruths) = CaseBook.Count(catalog);
             var (wonCards, allCards) = TrickCards.Count(catalog);
-            card.Add(UIKit.Text(Loc.F("Truths seen {0} of {1}  ·  Trick cards {2} of {3}  ·  both kept for your next week", seenTruths, allTruths, wonCards, allCards), "week-collection"));
+            card.Add(UIKit.Text(Loc.F("Cases seen {0} of {1}  ·  Trick cards {2} of {3}  ·  both kept for your next week", seenTruths, allTruths, wonCards, allCards), "week-collection"));
 
             // Beside the table: how the week is rated, and what it taught.
             var side = UIKit.Div("week-side");
@@ -666,7 +661,9 @@ namespace DontCallMe.UI
             bool good = Rating(right, days.Count, out string rating);
             var verdict = UIKit.Div("week-rating", "paper");
             var stamps = UIKit.Div("end-card__stamps");
-            stamps.Add(Stamp(Loc.T(rating), good, -4f, 900 + 350 * days.Count + 400));
+            var stamp = Stamp(Loc.T(rating), good, -4f, true);
+            stamp.schedule.Execute(() => Slam(stamp)).ExecuteLater(900 + 350 * days.Count + 400);
+            stamps.Add(stamp);
             verdict.Add(stamps);
             verdict.Add(UIKit.Text(right == days.Count ? Loc.T("You read every call right.") : days.Count == 1 ? Loc.T("You misread the call.") : Loc.F("You misread {0} of {1} calls.", days.Count - right, days.Count), "week-rating__note"));
             side.Add(verdict);
@@ -763,19 +760,25 @@ namespace DontCallMe.UI
             return element;
         }
 
-        static VisualElement Stamp(string text, bool good, float angle)
+        /// <summary>
+        /// A rubber stamp. The word on the player's own work is a solid block of ink: it stands apart from the
+        /// truth's outline beside it. (A label with something inside it no longer measures its own text, so the
+        /// block holds the word and the line around it.)
+        /// </summary>
+        static VisualElement Stamp(string text, bool good, float angle, bool solid = false)
         {
-            var stamp = UIKit.Text(text, "stamp", good ? "stamp--green" : "stamp--red");
+            VisualElement stamp = UIKit.Text(text);
             stamp.style.whiteSpace = WhiteSpace.NoWrap;
+            if (solid)
+            {
+                var block = UIKit.Div("stamp--solid");
+                block.Add(stamp);
+                block.Add(UIKit.Div("stamp__line"));
+                stamp = block;
+            }
+            stamp.AddToClassList("stamp");
+            stamp.AddToClassList(good ? "stamp--green" : "stamp--red");
             stamp.style.rotate = new Rotate(angle);
-            return stamp;
-        }
-
-        /// <summary>A stamp that comes down by itself after a delay (the week's rating).</summary>
-        static VisualElement Stamp(string text, bool good, float angle, long delayMs)
-        {
-            var stamp = Stamp(text, good, angle);
-            stamp.schedule.Execute(() => Slam(stamp)).ExecuteLater(delayMs);
             return stamp;
         }
 

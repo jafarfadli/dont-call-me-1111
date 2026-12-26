@@ -97,7 +97,7 @@ namespace DontCallMe.UI
             var (seen, truths) = Truths(cases, n);
             var (won, tricks) = Tricks(day);
             var counts = UIKit.Div("day-pick__counts");
-            counts.Add(UIKit.Text(Loc.F("Truths {0}/{1}", seen, truths), "day-pick__count"));
+            counts.Add(UIKit.Text(Loc.F("Cases {0}/{1}", seen, truths), "day-pick__count"));
             if (tricks > 0)
                 counts.Add(UIKit.Text(Loc.F("Trick cards {0}/{1}", won, tricks), "day-pick__count"));
             body.Add(counts);

@@ -23,7 +23,7 @@
     scale: 1 1;
 }
 
-.room-panel--guided { padding-left: 176px; }
+.room-panel--guided { padding-left: 232px; }
 
 /* Beside the panel's top right corner, a small gap from its edge, so it never covers the page. */
 .close-btn {

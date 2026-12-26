@@ -50,6 +50,7 @@ namespace DontCallMe.Story
         Vector3 from;
         float entered, enterSeconds;
         float leftFor;
+        Vector3? watched;
         // Where the head points against the body, and what it is doing there.
         Vector2 look, lookSpeed, aim;
         float aimFor;
@@ -58,10 +59,12 @@ namespace DontCallMe.Story
         /// <summary>
         /// Comes into the scene. Without <paramref name="comingFrom"/> they were there all along and turn round to
         /// Doyun; with it they walk in from that side, and somebody who kneels here drops to the knees at the end.
+        /// Somebody <paramref name="watching"/> a thing in the room does not know he is looking.
         /// </summary>
-        public void Appear(Vector3 feet, bool instant = false, Vector3? comingFrom = null, float stand = 0f)
+        public void Appear(Vector3 feet, bool instant = false, Vector3? comingFrom = null, float stand = 0f, Vector3? watching = null)
         {
             transform.position = feet;
+            watched = watching;
             gameObject.SetActive(true);
             parts ??= GetComponentsInChildren<Renderer>(true);
             Here = true;
@@ -70,7 +73,7 @@ namespace DontCallMe.Story
             blinkIn = Random.Range(1f, 3f);
             look = lookSpeed = aim = Vector2.zero;
             aimFor = 0f;
-            heading = HeadingToCamera();
+            heading = WantedHeading();
             headingSpeed = 0f;
             from = Vector3.zero;
             entered = 0f;
@@ -161,30 +164,40 @@ namespace DontCallMe.Story
                 aim = away ? new Vector2(Random.Range(9f, 17f) * (Random.value < 0.5f ? -1f : 1f), Random.Range(-3f, 7f)) : rest;
                 aimFor = away ? Random.Range(0.7f, 1.6f) : Random.Range(3.5f, 8f);
             }
-            var to = aim + ToCamera();
+            var to = aim + ToWatched();
             to.x = Mathf.Clamp(to.x, -headTurn, headTurn);
             to.y = Mathf.Clamp(to.y, -14f, 26f);
             look = Vector2.SmoothDamp(look, to, ref lookSpeed, talking ? 0.16f : 0.26f, 400f, Mathf.Max(0.0001f, dt));
         }
 
-        /// <summary>From straight ahead to the camera: right and down as they see it, in degrees.</summary>
-        Vector2 ToCamera()
+        /// <summary>What they turn to: the thing they are watching, else Doyun.</summary>
+        bool Watched(out Vector3 at)
         {
+            at = watched ?? Vector3.zero;
+            if (watched.HasValue)
+                return true;
             var cam = Camera.main;
-            if (cam == null)
+            if (cam != null)
+                at = cam.transform.position;
+            return cam != null;
+        }
+
+        /// <summary>From straight ahead to what they turn to: right and down as they see it, in degrees.</summary>
+        Vector2 ToWatched()
+        {
+            if (!Watched(out var at))
                 return Vector2.zero;
-            var to = cam.transform.position - Face;
+            var to = at - Face;
             float yaw = Mathf.DeltaAngle(heading, Mathf.Atan2(-to.x, -to.z) * Mathf.Rad2Deg);
             float pitch = -Mathf.Atan2(to.y, new Vector2(to.x, to.z).magnitude) * Mathf.Rad2Deg;
             return new Vector2(yaw, pitch * 0.6f);
         }
 
-        float HeadingToCamera()
+        float WantedHeading()
         {
-            var cam = Camera.main;
-            if (cam == null)
+            if (!Watched(out var at))
                 return heading;
-            var away = transform.position - cam.transform.position;
+            var away = transform.position - at;
             return Mathf.Atan2(away.x, away.z) * Mathf.Rad2Deg;
         }
 
@@ -194,7 +207,7 @@ namespace DontCallMe.Story
         public void Place()
         {
             // The camera has moved on: the body turns after it, slower than the head.
-            float wanted = HeadingToCamera();
+            float wanted = WantedHeading();
             if (Here && Mathf.Abs(Mathf.DeltaAngle(heading, wanted)) > 12f || Mathf.Abs(headingSpeed) > 2f)
                 heading = Mathf.SmoothDampAngle(heading, wanted, ref headingSpeed, 0.35f, 220f, Mathf.Max(0.0001f, Time.deltaTime));
 

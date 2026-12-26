@@ -291,6 +291,8 @@ namespace DontCallMe.UI
     /// <summary>What the results at the end of a session show.</summary>
     public class ResultsInfo
     {
+        /// <summary>Every call in its order: what it was, and what came of it.</summary>
+        public readonly List<(string title, string outcome, bool good)> list = new List<(string, string, bool)>();
         public int score;
         public int calls;
         public int safe;
@@ -306,7 +308,9 @@ namespace DontCallMe.UI
         public string weakest;
     }
 
-    /// <summary>The end of a session: the score, how the calls went, the red flags, the weak spot and rule 10.</summary>
+    /// <summary>
+    /// The end of a session: how many calls went well and which ones did not, the red flags, the weak spot and rule 10.
+    /// </summary>
     public class ResultsCard
     {
         public VisualElement Root { get; }
@@ -315,25 +319,37 @@ namespace DontCallMe.UI
         {
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper", "training-card", "results");
+            box.Add(UIKit.Text(Loc.T("TRAINING"), "section"));
             var top = UIKit.Div("results__top");
-            var titles = UIKit.Div("grow");
-            titles.Add(UIKit.Text(Loc.T("TRAINING"), "section"));
-            titles.Add(UIKit.Text(Loc.F("{0} calls done", r.calls), "training-card__title"));
-            top.Add(titles);
-            top.Add(UIKit.Text(r.score.ToString("N0", CultureInfo.InvariantCulture), "results__score"));
+            top.Add(UIKit.Text(Loc.F("{0} of {1} calls safe", r.safe, r.calls), "results__safe"));
+            top.Add(UIKit.Text(Loc.F("{0} points", r.score.ToString("N0", CultureInfo.InvariantCulture)), "results__score"));
             box.Add(top);
 
-            var grid = UIKit.Div("results__grid");
-            grid.Add(Cell(Loc.T("Safe"), Loc.F("{0} of {1}", r.safe, r.calls)));
-            grid.Add(Cell(Loc.T("Scammed"), r.scammed.ToString()));
-            grid.Add(Cell(Loc.T("False alarms"), r.falseAlarms.ToString()));
-            grid.Add(Cell(Loc.T("Too slow"), r.slow.ToString()));
-            string flags = Loc.F("{0} of {1}", r.flagsCaught, r.flagsHeard);
-            if (r.flagsCaught > 0)
-                flags += "  ·  " + Loc.F("{0:0.0} s", r.averageReaction);
-            grid.Add(Cell(Loc.T("Red flags caught"), flags));
-            grid.Add(Cell(Loc.T("Ordinary lines flagged"), r.wrongFlags.ToString()));
-            box.Add(grid);
+            // Read down the first column, then the second.
+            var calls = UIKit.Div("results__calls");
+            int half = (r.list.Count + 1) / 2;
+            VisualElement column = null;
+            for (int i = 0; i < r.list.Count; i++)
+            {
+                if (i % half == 0)
+                {
+                    column = UIKit.Div("results__column", i > 0 ? "results__column--next" : null);
+                    calls.Add(column);
+                }
+                var (title, outcome, good) = r.list[i];
+                var row = UIKit.Div("results__call");
+                row.Add(UIKit.Text((i + 1).ToString(CultureInfo.InvariantCulture), "results__n"));
+                row.Add(UIKit.Text(title, "results__title"));
+                row.Add(UIKit.Text(outcome, "results__outcome", good ? "t-green" : "t-red"));
+                column.Add(row);
+            }
+            box.Add(calls);
+
+            var stats = UIKit.Div("end-card__stats");
+            stats.Add(Stat(Loc.T("Red flags caught"), Loc.F("{0} of {1}", r.flagsCaught, r.flagsHeard)));
+            stats.Add(Stat(Loc.T("Time to flag, on average"), r.flagsCaught > 0 ? Loc.F("{0:0.0} s", r.averageReaction) : "-"));
+            stats.Add(Stat(Loc.T("Ordinary lines flagged"), r.wrongFlags.ToString(CultureInfo.InvariantCulture)));
+            box.Add(stats);
             if (r.calledScammers > 0)
                 box.Add(UIKit.Balanced(UIKit.Text(Loc.F("Callbacks that reached the scammers: {0}. Call a number you already have, from a phone you trust.", r.calledScammers), "results__note")));
             if (r.noAnswer > 0)
@@ -353,12 +369,12 @@ namespace DontCallMe.UI
             Root.Add(box);
         }
 
-        static VisualElement Cell(string label, string value)
+        static VisualElement Stat(string label, string value)
         {
-            var c = UIKit.Div("results__cell");
-            c.Add(UIKit.Text(label, "results__label"));
-            c.Add(UIKit.Text(value, "results__value"));
-            return c;
+            var s = UIKit.Div("end-stat");
+            s.Add(UIKit.Text(label, "end-stat__label"));
+            s.Add(UIKit.Text(value, "end-stat__value"));
+            return s;
         }
     }
 }

@@ -272,6 +272,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_St_Phone
+    second: {fileID: 2100000, guid: 51f7bf942157846ac82678e209759b8e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_St_Quilt
     second: {fileID: 2100000, guid: 2faa1eb822d6949418ddbdaba422e342, type: 2}
   - first:

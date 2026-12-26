@@ -152,7 +152,7 @@ def poster_rect(key):
 def desk_area(fg):
     desk, top_drawer = bf.desk(fg, (0.92, ROOM_Y - 0.285, 0), (0, 0, 0))
     # Pushed back from the desk, leaving room to walk between the two.
-    bf.chair(fg, (0.86, 0.15, 0), (0, 0, 160))
+    bf.chair(fg, (0.86, 0.15, 0), (0, 0, 130))
     items = group("DeskItems", desk, (0, 0, DESK_TOP))
     laptop(items, (0.06, 0.0, 0), 0)
     desk_lamp(items, (-0.43, 0.19, 0), 25)
@@ -222,14 +222,14 @@ def board_and_walls(g):
     board = cork_board(south, "INT_BulletinBoard", (0.17, 0, 1.38), 0.9, 0.66)
     N = lambda k: atlas.region("notes", k)
     pinned(board, [
-        ("Board_Calendar", 0.28, 0.42, (-0.25, -0.02), -1.5, "M_Calendar", (0, 0, 1, 1), "M_Pin_Red"),
-        ("Board_Numbers", 0.2, 0.2, (0.0, 0.16), 2.5, "M_Notes", N("numbers"), "M_Pin_Blue"),
-        ("Board_Notice", 0.2, 0.2, (0.26, 0.15), -2.0, "M_Notes", N("notice"), "M_Pin_Yellow"),
-        ("Board_StickyY", 0.08, 0.08, (-0.01, -0.06), -4.0, "M_Notes", N("sticky_y"), "M_Pin_Red"),
-        ("Board_StickyP", 0.08, 0.08, (0.09, -0.12), 7.0, "M_Notes", N("sticky_p"), "M_Pin_Blue"),
-        ("Board_Ticket", 0.18, 0.09, (0.25, -0.06), -3.0, "M_Notes", N("ticket"), "M_Pin_Green"),
-        ("Board_Strip", 0.055, 0.11, (0.37, -0.17), 4.0, "M_Notes", N("strip"), "M_Pin_Yellow"),
-        ("Board_IDPhoto", 0.036, 0.048, (0.14, 0.0), -6.0, "M_Photos", atlas.region("photos", "id"), "M_Pin_Green"),
+        ("Board_Calendar", 0.28, 0.42, (-0.25, -0.02), -1.5, "M_Calendar", (0, 0, 1, 1), "M_Pin_Red", (-1, 1), 0.85),
+        ("Board_Numbers", 0.215, 0.215, (0.01, 0.155), 2.0, "M_Notes", N("numbers"), "M_Pin_Blue", (0,), 1.0),
+        ("Board_Notice", 0.215, 0.215, (0.265, 0.15), -1.5, "M_Notes", N("notice"), "M_Pin_Yellow", (-1, 1), 0.85),
+        ("Board_StickyY", 0.085, 0.085, (-0.035, -0.09), -4.0, "M_Notes", N("sticky_y"), "M_Pin_Red", (0,), 0.8),
+        ("Board_StickyP", 0.085, 0.085, (0.07, -0.13), 6.0, "M_Notes", N("sticky_p"), "M_Pin_Blue", (0,), 0.8),
+        ("Board_Ticket", 0.18, 0.09, (0.235, -0.045), -3.0, "M_Notes", N("ticket"), "M_Pin_Green", (0.75,), 0.8),
+        ("Board_Strip", 0.062, 0.124, (0.352, -0.17), 4.0, "M_Notes", N("strip"), "M_Pin_Yellow", (0,), 0.6),
+        ("Board_IDPhoto", 0.045, 0.06, (0.2, -0.165), -5.0, "M_Photos", atlas.region("photos", "id"), "M_Pin_Green", (0,), 0.6),
     ])
     clock = group("WallClock", south, (0.7, 0, 1.95))
     r = 0.15

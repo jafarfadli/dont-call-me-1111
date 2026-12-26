@@ -610,7 +610,7 @@ def mom(p):
 def oh(p):
     """Han Doyun! Shift lead, starting Monday."""
     c = 1.462
-    head(p, (0, -0.016, c), jaw=1.13, chin=1.18, neck=0.0545, size=1.12)
+    head(p, (0, -0.016, c), jaw=1.13, chin=1.18, neck=0.0560, size=1.20)
     skull = scalp(p, 0.0045)
     cap(p, skull, ((-0.103, 0.088), (0.0668, 0.095, 0.101)), nape=0.08)
     mop(p, skull, [(16, 24, 82, 114, 0.004, 0.056), (14, 8, 73, 97, 0.009, 0.052)], sweep=30, seed=9, thick=0.009)
@@ -619,14 +619,14 @@ def oh(p):
     f.add(trunk("m", p.chin, wide=0.016, low=-0.60, belly=0.040))
     body = Field((-0.30, -0.32, c - 0.64), (0.30, 0.26, c + 0.03), 0.0048)
     body.add(trunk("m", p.chin, wide=0.016, low=-0.60, belly=0.040))
-    pose = {-1: (vec(-0.172, 0.010, c - 0.100), vec(-0.176, -0.232, c - 0.268), (-0.75, 0.15, -0.9)), 1: (vec(0.172, 0.010, c - 0.100), vec(0.196, -0.228, c - 0.395), (0.75, 0.45, -0.6))}
+    pose = {-1: (vec(-0.172, 0.010, c - 0.100), vec(-0.176, -0.232, c - 0.268), (-0.42, 0.15, -1.0)), 1: (vec(0.172, 0.010, c - 0.100), vec(0.196, -0.228, c - 0.395), (0.42, 0.62, -0.6))}
     hold = {}
     for sd, (shoulder, wrist, pole) in pose.items():
         elbow = bend(shoulder, wrist, 0.285, 0.245, pole)
         hold[sd] = (elbow, wrist)
         n = (sd * 0.056, 0.018, c - 0.052)
-        arm(f, n, shoulder, elbow, wrist, (0.040, 0.0580, 0.0540, 0.0500, 0.0460, 0.0400), ends=0.028)
-        body.add(tube([n, shoulder], [0.040, 0.058], 0.01), 0.03)
+        arm(f, n, shoulder, elbow, wrist, (0.040, 0.0520, 0.0470, 0.0440, 0.0420, 0.0385), ends=0.028)
+        body.add(tube([n, shoulder], [0.040, 0.052], 0.01), 0.03)
     vee = [(0.052, c + 0.03), (0.040, c - 0.050), (0.0, c - 0.128), (-0.040, c - 0.050), (-0.052, c + 0.03)]
     for g in (f, body):
         g.cut(cone((0, 0.010, c - 0.062), (0, 0.010, c + 0.05), 0.0690, 0.0720), 0.003)

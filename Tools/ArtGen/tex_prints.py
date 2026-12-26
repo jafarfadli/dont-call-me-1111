@@ -469,63 +469,67 @@ def notes_image(lang="en"):
     size = atlas.SIZES["notes"][0]
     R = atlas.NOTES
     cv = Canvas(size, size, ss=2, bg=(250, 250, 250))
-    hand = cv.font("Noteworthy.ttc", 26, index=1)
-    hand_s = cv.font("Noteworthy.ttc", 21, index=1)
     marker = cv.font("MarkerFelt.ttc", 30)
-    hand_ko = cv.font(HAND_KO, 31)
-    hand_ko_s = cv.font(HAND_KO, 27)
 
     x0, y0, x1, y1 = R["numbers"]
     lined_paper(cv, x0, y0, x1, y1, hexc("F8F4E8"), hexc("A9C3DA"), 30, hexc("E0A0A0"))
     if ko:
-        cv.text((x0 + 70, y0 + 12), "중요한 번호", cv.font(HAND_KO, 38), RED_PEN)
+        cv.text((x0 + 70, y0 + 42), "중요한 번호", cv.font(HAND_KO, 38), RED_PEN)
         rows = [("경찰", "112"), ("화재 / 구급", "119"), ("보이스피싱 (금감원)", "1332"), ("누리은행", "1599-0000"),
                 ("집주인", "010-5512-3380"), ("엄마", "010-2231-7745"), ("아빠", "010-4418-0902")]
     else:
-        cv.text((x0 + 70, y0 + 18), "IMPORTANT NUMBERS", marker, RED_PEN)
+        cv.text((x0 + 70, y0 + 48), "IMPORTANT NUMBERS", marker, RED_PEN)
         rows = [("Police", "112"), ("Fire / Ambulance", "119"), ("Voice phishing (FSS)", "1332"), ("Nuri Bank", "1599-0000"),
                 ("Landlord", "010-5512-3380"), ("Mom", "010-2231-7745"), ("Dad", "010-4418-0902")]
-    y = y0 + 64
+    # The top of the sheet stays empty: that is where the pin goes. Big letters with a pen gone over twice: it is read
+    # from the middle of the room.
+    y = y0 + 90
+    names, digits = cv.font(HAND_KO, 38) if ko else cv.font("Noteworthy.ttc", 32, index=1), cv.font("Noteworthy.ttc", 32, index=1)
     for a, b in rows:
-        cv.text((x0 + 66, y + 4 if ko else y), a, hand_ko if ko else hand, BLUE_PEN)
-        cv.text((x1 - 14, y), b, hand, BLUE_PEN, anchor="ra")
+        for dx in (0, 1.1):
+            cv.text((x0 + 62 + dx, y + 4 if ko else y), a, names, BLUE_PEN)
+            cv.text((x1 - 16 + dx, y), b, digits, BLUE_PEN, anchor="ra")
         y += 60
-    cv.line([(x0 + 300, y0 + 238), (x1 - 12, y0 + 234)], RED_PEN, 2.2)
+    cv.line([(x0 + 300, y0 + 268), (x1 - 12, y0 + 264)], RED_PEN, 2.2)
 
     x0, y0, x1, y1 = R["notice"]
     cx = (x0 + x1) / 2
     cv.rect(x0, y0, x1, y1, fill=hexc("FBFBF6"))
-    cv.text((cx, y0 + 30), "관리사무소 안내", gothic(cv, 28, True), INK, anchor="ma")
+    # Read from the middle of the room: a coloured head, few words, big. The pins go in the head's corners.
+    ink = hexc("2A2430")
+    cv.rect(x0, y0, x1, y0 + 96, fill=hexc("35566B"))
     if ko:
-        cv.text((cx, y0 + 70), "망원하이츠", cv.font(MYUNGJO, 18), INK, anchor="ma")
-        tb = cv.font(MYUNGJO, 17)
-        lines = ["가스 안전점검:", "10월 14일(수) 10:00 - 17:00", "", "점검원은 절대 돈이나", "금융정보를 요구하지 않습니다.",
-                 "", "수상한 방문자나 전화는", "관리사무소로: 02-555-0192"]
+        cv.text((cx, y0 + 50), "관리사무소 안내", gothic(cv, 42, True), (250, 244, 228), anchor="mm")
+        lines = [("가스 안전점검", 45, True), ("10월 14일(수)  10:00 - 17:00", 35, True), None,
+                 ("점검원은 돈이나 금융정보를", 35, False), ("절대 요구하지 않습니다.", 35, False), None,
+                 ("수상한 방문자나 전화는", 35, False), ("02-555-0192", 42, True)]
     else:
-        cv.text((cx, y0 + 70), "BUILDING NOTICE", cv.font("AmericanTypewriter.ttc", 18), INK, anchor="ma")
-        tb = cv.font("AmericanTypewriter.ttc", 17)
-        lines = ["Gas safety inspection:", "Wed 14 Oct, 10:00 - 17:00", "", "Inspectors never ask for money", "or bank details.",
-                 "", "Strange visitors or calls?", "Call the office: 02-555-0192"]
-    rule(cv, x0 + 48, x1 - 48, y0 + 100, INK, 1.5)
-    y = y0 + 118
+        cv.text((cx, y0 + 50), "BUILDING NOTICE", gothic(cv, 38, True), (250, 244, 228), anchor="mm")
+        lines = [("Gas safety inspection", 43, True), ("Wed 14 Oct, 10:00 - 17:00", 35, True), None,
+                 ("Inspectors never ask for", 35, False), ("money or bank details.", 35, False), None,
+                 ("Strange visitors or calls?", 35, False), ("02-555-0192", 42, True)]
+    y = y0 + 114
     for ln in lines:
-        cv.text((x0 + 48, y), ln, tb, INK)
-        y += 30
-    cv.text((x1 - 48, y0 + 400), "관리사무소" if ko else "Management office", tb, INK, anchor="ra")
-    cv.ellipse(x1 - 90, y0 + 455, 38, 38, outline=hexc("B8453A"), width=3)
-    cv.text((x1 - 90, y0 + 455), "관리", gothic(cv, 20, True), hexc("B8453A"), anchor="mm")
+        if ln is None:
+            y += 18
+            continue
+        text, size, strong = ln
+        cv.text((x0 + 34, y), text, gothic(cv, size, strong), ink)
+        y += size + 13
+    cv.ellipse(x1 - 74, y1 - 62, 42, 42, outline=hexc("B8453A"), width=4)
+    cv.text((x1 - 74, y1 - 62), "관리", gothic(cv, 26, True), hexc("B8453A"), anchor="mm")
 
     x0, y0, x1, y1 = R["sticky_y"]
     cv.rect(x0, y0, x1, y1, fill=hexc("F7E27A"))
-    big, small = (hand_ko, hand_ko_s) if ko else (hand, hand_s)
-    cv.text((x0 + 22, y0 + 40), "휴대폰 요금" if ko else "Phone bill", big, INK)
-    cv.text((x0 + 22, y0 + 80), "20일까지!" if ko else "pay by 20th", big, INK)
-    cv.text((x0 + 22, y0 + 130), "자동이체?" if ko else "auto-pay?", small, RED_PEN)
+    big, small = (cv.font(HAND_KO, 42), cv.font(HAND_KO, 36)) if ko else (cv.font("Noteworthy.ttc", 36, index=1), cv.font("Noteworthy.ttc", 29, index=1))
+    cv.text((x0 + 20, y0 + 60), "휴대폰 요금" if ko else "Phone bill", big, INK)
+    cv.text((x0 + 20, y0 + 112), "20일까지!" if ko else "pay by 20th", big, INK)
+    cv.text((x0 + 20, y0 + 180), "자동이체?" if ko else "auto-pay?", small, RED_PEN)
     x0, y0, x1, y1 = R["sticky_p"]
     cv.rect(x0, y0, x1, y1, fill=hexc("F5B3C2"))
-    cv.text((x0 + 22, y0 + 40), "엄마 생신" if ko else "Mom b-day", big, INK)
-    cv.text((x0 + 22, y0 + 80), "17일!" if ko else "17th!", big, INK)
-    cv.text((x0 + 22, y0 + 124), "전화 + 선물" if ko else "call + gift", small, INK)
+    cv.text((x0 + 20, y0 + 60), "엄마 생신" if ko else "Mom b-day", big, INK)
+    cv.text((x0 + 20, y0 + 112), "17일!" if ko else "17th!", big, INK)
+    cv.text((x0 + 20, y0 + 180), "전화 + 선물" if ko else "call + gift", small, INK)
 
     x0, y0, x1, y1 = R["strip"]
     strip = pp.photo_strip((x1 - x0, y1 - y0))

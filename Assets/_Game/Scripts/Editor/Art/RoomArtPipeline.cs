@@ -68,6 +68,8 @@ namespace DontCallMe.Editor.Art
             public int cull = 2;
             public string emission;
             public float emission_intensity = 1f;
+            // The picture that glows (a screen); without one the whole surface does.
+            public string emission_map;
             public string tint = "#CFE8EC";
             public float tint_alpha = 0.12f;
             public float edge_alpha = 0.35f;
@@ -238,6 +240,7 @@ namespace DontCallMe.Editor.Art
             }
             Color emission = string.IsNullOrEmpty(spec.emission) ? Color.black : Hex(spec.emission) * spec.emission_intensity;
             mat.SetColor("_EmissionColor", emission);
+            mat.SetTexture("_EmissionMap", LoadTexture(spec.emission_map));
             mat.enableInstancing = true;
         }
 

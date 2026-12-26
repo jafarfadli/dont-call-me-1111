@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using DontCallMe.Data;
 using UnityEngine;
@@ -47,12 +48,7 @@ namespace DontCallMe.UI
 
         public HudView(Action onPhone, Action onPause)
         {
-            Root = UIKit.Div();
-            Root.style.position = Position.Absolute;
-            Root.style.left = 0;
-            Root.style.top = 0;
-            Root.style.right = 0;
-            Root.style.bottom = 0;
+            Root = UIKit.Div("hud-root");
             Root.pickingMode = PickingMode.Ignore;
 
             var tag = UIKit.Div("daytag");
@@ -110,6 +106,9 @@ namespace DontCallMe.UI
             Toasts.pickingMode = PickingMode.Ignore;
             Root.Add(Toasts);
         }
+
+        /// <summary>Behind the DAY card there is only the room; the clock and the buttons come back as it fades.</summary>
+        public void SetAway(bool away) => Root.EnableInClassList("hud-root--away", away);
 
         /// <summary>What the keys do here, along the lower edge (the Story has its own: there is no walking).</summary>
         public void SetHints(params string[] keys)
@@ -193,15 +192,40 @@ namespace DontCallMe.UI
         public void KeepClearOfPanel(bool open)
         {
             if (open)
-                foreach (var note in Toasts.Children().ToList())
-                    note.RemoveFromHierarchy();
+                ClearToasts();
             Toasts.EnableInClassList("toasts--low", open);
+        }
+
+        /// <summary>
+        /// The raised phone has the notes' place too: they move aside, to its left. A conversation takes that place as well:
+        /// the notes on screen leave when it starts (what they said is in the phone).
+        /// </summary>
+        public void KeepClearOfPhone(bool up, bool talking)
+        {
+            if (talking && !overTalk)
+                ClearToasts();
+            overTalk = talking;
+            Toasts.EnableInClassList("toasts--beside", up && !talking);
+        }
+
+        bool overTalk;
+
+        void ClearToasts()
+        {
+            waiting.Clear();
+            Toasts.Clear();
         }
 
         /// <summary>Informative text: presses go through it to the room.</summary>
         static void IgnorePointer(VisualElement e) => e.Query().ForEach(c => c.pickingMode = PickingMode.Ignore);
 
-        public void Toast(string icon, string title, string text, Action onClick = null)
+        /// <summary>This many notes at once; another one waits for its turn, so each stays long enough to be read.</summary>
+        const int MostToasts = 2;
+
+        readonly Queue<VisualElement> waiting = new Queue<VisualElement>();
+
+        /// <param name="atOnce">The answer to a click: it does not wait, the oldest note makes way for it.</param>
+        public void Toast(string icon, string title, string text, Action onClick = null, bool atOnce = false)
         {
             // The same note again (a number copied twice): the one on the screen makes way for it.
             string note = title + "\n" + text;
@@ -218,17 +242,36 @@ namespace DontCallMe.UI
                 t.RegisterCallback<ClickEvent>(e =>
                 {
                     onClick();
-                    t.RemoveFromHierarchy();
+                    Leave(t);
                     e.StopPropagation();
                 });
             else
                 t.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
+            if (Toasts.childCount >= MostToasts)
+            {
+                if (!atOnce)
+                {
+                    waiting.Enqueue(t);
+                    return;
+                }
+                Toasts.RemoveAt(Toasts.childCount - 1);
+            }
+            Enter(t);
+        }
+
+        void Enter(VisualElement t)
+        {
             Toasts.Insert(0, t);
             t.schedule.Execute(() => t.AddToClassList("toast--on")).ExecuteLater(20);
             t.schedule.Execute(() => t.RemoveFromClassList("toast--on")).ExecuteLater(4200);
-            t.schedule.Execute(() => t.RemoveFromHierarchy()).ExecuteLater(4600);
-            while (Toasts.childCount > 4)
-                Toasts.RemoveAt(Toasts.childCount - 1);
+            t.schedule.Execute(() => Leave(t)).ExecuteLater(4600);
+        }
+
+        void Leave(VisualElement t)
+        {
+            t.RemoveFromHierarchy();
+            if (waiting.Count > 0 && Toasts.childCount < MostToasts)
+                Enter(waiting.Dequeue());
         }
     }
 

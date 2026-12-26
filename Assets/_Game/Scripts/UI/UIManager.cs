@@ -175,12 +175,13 @@ namespace DontCallMe.UI
                     ClosePanel();
                 PhoneView.Raise(true);
             };
-            root.Add(CallHud.Root);
 
             panelLayer = Layer();
             dim = UIKit.Div("dim");
             dim.pickingMode = PickingMode.Ignore;
             panelLayer.Add(dim);
+            // Who is on the line stays bright while a panel darkens the room.
+            panelLayer.Add(CallHud.Root);
             root.Add(panelLayer);
 
             Transcript = new TranscriptPanel();
@@ -233,7 +234,8 @@ namespace DontCallMe.UI
 
             bool inCall = director != null && director.IsCallActive;
             Transcript.SetVisible(inCall && PhoneView.IsUp);
-            CallHud.Tick(inCall && !PhoneView.IsUp, dt);
+            Hud.KeepClearOfPhone(PhoneView.IsUp, inCall && PhoneView.IsUp);
+            CallHud.Tick(inCall && !PhoneView.IsUp, openPanel != null, dt);
             Hud.Thought.Tick(dt);
             Hud.SetHintsVisible(!PhoneView.IsUp && openPanel == null && card == null && (player == null || !player.IsSeated) && !HideHints);
             Hud.SetButtonsVisible(!PhoneView.IsUp);
@@ -442,7 +444,7 @@ namespace DontCallMe.UI
 
         // ---------------------------------------------------------------- day and case cards
 
-        /// <summary>The black DAY card; <paramref name="onDone"/> runs once it has faded into the room.</summary>
+        /// <summary>The DAY card over the room; <paramref name="onDone"/> runs once it has faded.</summary>
         public DayCardView ShowDayCard(DayData day, string intro, IReadOnlyList<string> extraLines, Action onDone)
         {
             var view = new DayCardView(day, intro, extraLines, () =>
@@ -453,6 +455,8 @@ namespace DontCallMe.UI
             });
             card = view.Root;
             GoWith(view.Close, true);
+            Hud.SetAway(true);
+            view.Closing += () => Hud.SetAway(false);
             overlayLayer.Add(view.Root);
             return view;
         }
@@ -616,6 +620,7 @@ namespace DontCallMe.UI
         void PlaceNotebook()
         {
             Hud?.SetHintsBeside(LeftColumnInUse);
+            openPanel?.Root.EnableInClassList("room-panel--guided", LeftColumnInUse);
             if (NotebookView == null)
                 return;
             float top = 196f;
@@ -624,7 +629,6 @@ namespace DontCallMe.UI
             NotebookView.Root.style.top = top;
             if (!float.IsNaN(root.layout.height) && root.layout.height > top + 120f)
                 NotebookView.Root.style.maxHeight = root.layout.height - top - 20f;
-            openPanel?.Root.EnableInClassList("room-panel--guided", LeftColumnInUse);
         }
 
         // ---------------------------------------------------------------- modals, toasts, endings
@@ -706,7 +710,7 @@ namespace DontCallMe.UI
         public void Toast(string icon, string title, string text) => Hud?.Toast(icon, title, text);
 
         // In the Story CheckFirst is an app and offers what was copied; there is no computer.
-        void OnCopied(Fact f) => Hud?.Toast("ic_copy", Loc.T("Copied"), f.value + Loc.T(Phone.checkFirst ? "  ·  look it up in CheckFirst" : "  ·  paste it on the computer"));
+        void OnCopied(Fact f) => Hud?.Toast("ic_copy", Loc.T("Copied"), f.value + Loc.T(Phone.checkFirst ? "  ·  look it up in CheckFirst" : "  ·  paste it on the computer"), atOnce: true);
 
         /// <summary>Facts worth offering as one-click suggestions: today's case first, then recent copies.</summary>
         public List<Fact> SuggestedFacts(params FactKind[] kinds)

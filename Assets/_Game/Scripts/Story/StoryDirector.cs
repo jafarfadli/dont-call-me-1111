@@ -224,11 +224,11 @@ namespace DontCallMe.Story
             yield return Beat(0, StoryPlace.Home, "eye_morning", "table");
             yield return Say(null, L("Friday. Payday.", "금요일. 월급날."));
             yield return Say("think", L("Mom's pills: morning, noon, night. Dinner money for my brother Siwoo. The rent went out on the first.", "엄마 약은 아침, 점심, 저녁. 동생 시우 저녁값. 월세는 1일에 나갔다."));
-            ev.Look(stage.Mark("door"), 1.3f);
+            ev.Move(stage.Mark("eye_envelope"), stage.Mark("envelope"), 1.7f, 50f);
             yield return Say(null, L("A red envelope has been pushed under the door.", "현관문 아래로 빨간 봉투가 밀려 들어와 있다."));
             yield return Take("PROP_Envelope", L("Pick up the envelope", "봉투를 줍는다"), "envelope");
             yield return Letter(L("Your father borrowed. You pay.\n₩2,000,000 by Sunday.\nWe know your brother's school.", "아버지가 빌렸으면 아들이 갚는 거다.\n일요일까지 200만 원.\n동생 학교가 어딘지 우리도 안다."));
-            ev.Look(stage.Mark("tv"), 1.1f, 50f);
+            ev.Move(stage.Mark("eye_morning"), stage.Mark("tv"), 1.3f, 50f);
             yield return Say("tv", L("...police say scam calls aimed at people in their twenties have doubled this year...", "...경찰에 따르면 20대를 노린 사기 전화가 올해 두 배로 늘었습니다..."));
             yield return Choose((L("Turn it off. No time.", "끈다. 시간 없다."), 0), (L("Keep listening.", "계속 듣는다."), 0));
             if (choice == 1)
@@ -412,7 +412,12 @@ namespace DontCallMe.Story
             }
 
             // ---------------------------------------------------------------- 23:40 night
-            yield return Beat(5, StoryPlace.Night, "eye_night", "night_door", () => music.Stop(2.5f));
+            // From his bed he sees Mom through the door, at the table with her pills.
+            yield return Beat(5, StoryPlace.Night, "eye_night", "night_door", () =>
+            {
+                music.Stop(2.5f);
+                stage.Actor("mom").Appear(stage.Mark("mom_night"), true, watching: stage.Mark("table"));
+            });
             long usable = frozen ? 0 : Balance;
             string left = Loc.Ko ? $"{usable:N0}원" : $"₩{usable:N0}";
             yield return Say(null, frozen
@@ -426,6 +431,9 @@ namespace DontCallMe.Story
                 yield return Say("think", L("Monday at ten, the bank. Hold on until Monday.", "월요일 10시, 은행. 월요일까지만 버티자."));
             if (Flag("cooperated"))
                 yield return Say("think", L("Tomorrow at ten, the station. And Taemin still isn't answering.", "내일 10시, 경찰서. 그리고 태민이는 아직도 전화를 안 받는다."));
+            // The phone lights up beside him.
+            ev.Move(stage.Mark("eye_phone"), stage.Mark("phone_night"), 1.5f, 40f);
+            Leave("mom");
             yield return Message("arin", L("Still on for tomorrow? I can pay this time, you know.", "내일 약속 그대로지? 이번엔 내가 내도 되는데."), "23:41", read: true);
             yield return Choose(
                 (L("Tell her the truth about today.", "오늘 있었던 일을 사실대로 말한다."), -10),
@@ -437,7 +445,10 @@ namespace DontCallMe.Story
                 ? L("Why didn't you say so? Stay where you are. I'm coming over.", "왜 이제 말해. 어디 가지 말고 있어. 내가 갈게.")
                 : L("Then I'm having dessert too. Sleep well, Doyun.", "그럼 나 디저트도 먹는다. 잘 자, 도윤아."), "23:43", read: true);
             yield return Message("seo", L("Mr. Han, I heard you had a hard day. Your father's lenders are difficult people. Call me anytime. I can help.", "한도윤 님, 오늘 힘든 하루였다고 들었어요. 아버님 채권자들이 만만한 사람들이 아니죠. 언제든 연락 주세요. 도와드릴 수 있어요."), "23:44", read: true);
+            // Somebody knows about his day: he looks up at the window.
+            ev.Move(stage.Mark("eye_window"), stage.Mark("night_window"), 1.4f, 46f);
             yield return Say("think", L("Heard? From whom?", "들었다고? 누구한테?"));
+            ev.Move(stage.Mark("eye_phone"), stage.Mark("phone_night"), 1.1f, 40f);
             yield return Message("unknown", L("You did well today, Doyun. Tomorrow will be harder.", "오늘 잘 버텼네, 도윤. 내일은 더 힘들 거야."), "23:46", read: true);
             boxWanted = false;
             yield return new WaitForSeconds(0.7f);
@@ -446,8 +457,9 @@ namespace DontCallMe.Story
             stage.SetChairFallen(true);
             stage.MomDown.SetActive(true);
             music.Play(tenseLoop, null, 4f);
+            ev.Move(stage.Mark("eye_night"), stage.Mark("night_door"), 0.8f, 62f);
             yield return Say(null, L("A thud from the kitchen.", "부엌에서 쿵 하는 소리."));
-            ev.Move(stage.Mark("eye_fall"), stage.FallView, 1.7f);
+            ev.Move(stage.Mark("eye_fall"), stage.FallView, 1.7f, 62f);
             yield return Say(null, L("Mom is on the floor, one hand on her chest.", "엄마가 가슴에 손을 얹은 채 바닥에 쓰러져 있다."));
             if (Flag("toldArin") || chaos < 50)
             {
@@ -928,7 +940,7 @@ namespace DontCallMe.Story
             boxWanted = false;
             bool done = false;
             Log("recovery", def.id);
-            sheet = new RecoverySheet(L("19:00 · On the bus", "19:00 · 버스 안"), def.intro, $"{def.risk}: {FactText.Won(def.atRisk)}");
+            sheet = new RecoverySheet(L("19:00 · On the bus", "19:00 · 버스 안"), def.intro, def.contacts.Count);
             sheet.DoneClicked += () => done = true;
             sheet.SetMoney(def.atRisk, 0, false);
             ui.AddOverlay(sheet.Root);

@@ -171,8 +171,10 @@ namespace DontCallMe.Player
         /// <summary>
         /// True once the current (or last) mouse press turned the view, until the next press.
         /// A click handler checks it on release so the end of a drag does not select anything.
+        /// A press that came in this very frame has turned nothing: a trackpad's tap comes and goes within one.
         /// </summary>
-        public bool PressWasDrag { get; private set; }
+        public bool PressWasDrag => pressTurned && !Pointing.Pressed;
+        bool pressTurned;
 
         /// <summary>Stops walking and looking (for 2D panels).</summary>
         public void SetInputLocked(bool locked)
@@ -251,18 +253,26 @@ namespace DontCallMe.Player
             ShowView(true);
         }
 
-        /// <summary>Stands up and steps back to <paramref name="feet"/>, then walking works again.</summary>
-        public void StandUp(Vector3 feet, float seconds = 0.9f)
+        /// <summary>
+        /// Stands up and steps back to <paramref name="feet"/>, then walking works again. The view turns to
+        /// <paramref name="lookAt"/> on the way, if there is one, until the player turns it.
+        /// </summary>
+        public void StandUp(Vector3 feet, float seconds = 0.9f, Vector3? lookAt = null)
         {
             if (!seated || standing != null)
                 return;
             Sfx.Play(Sfx.Chair, 0.45f);
-            standing = StartCoroutine(Stand(feet, seconds));
+            standing = StartCoroutine(Stand(feet, seconds, lookAt));
         }
 
-        IEnumerator Stand(Vector3 feet, float seconds)
+        IEnumerator Stand(Vector3 feet, float seconds, Vector3? lookAt)
         {
             Vector3 from = transform.position;
+            // As it will be seen from where the eyes end up.
+            Vector3 way = (lookAt ?? Vector3.zero) - feet - pivotRest;
+            float fromYaw = yaw, fromPitch = pitch;
+            float toYaw = fromYaw + Mathf.DeltaAngle(fromYaw, Mathf.Atan2(way.x, way.z) * Mathf.Rad2Deg);
+            float toPitch = -Mathf.Atan2(way.y, new Vector2(way.x, way.z).magnitude) * Mathf.Rad2Deg;
             float t = 0f;
             while (t < 1f)
             {
@@ -270,6 +280,13 @@ namespace DontCallMe.Player
                 float k = t * t * (3f - 2f * t);
                 transform.position = Vector3.Lerp(from, feet, k);
                 heightOffset = Mathf.Lerp(-seatedDrop, 0f, k);
+                if (dragTurning)
+                    lookAt = null;
+                if (lookAt != null)
+                {
+                    yaw = Mathf.Lerp(fromYaw, toYaw, k);
+                    pitch = Mathf.Lerp(fromPitch, toPitch, k);
+                }
                 yield return null;
             }
             seated = false;
@@ -320,7 +337,7 @@ namespace DontCallMe.Player
                 if (dragTravel.magnitude < dragDeadZone)
                     return;
                 dragTurning = true;
-                PressWasDrag = true;
+                pressTurned = true;
                 StopWalking();
                 // The view catches up with the whole way the pointer went, so the drag does not
                 // stick at its start and then jump (the ease spreads it over a few frames).
@@ -364,7 +381,7 @@ namespace DontCallMe.Player
         {
             dragging = true;
             dragTurning = false;
-            PressWasDrag = false;
+            pressTurned = false;
             dragTravel = Vector2.zero;
             dragStartPosition = Pointing.Position;
         }

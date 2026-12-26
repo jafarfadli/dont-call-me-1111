@@ -7,14 +7,19 @@ using UnityEngine.UIElements;
 namespace DontCallMe.UI
 {
     /// <summary>
-    /// The black card that opens a day: DAY 1, the date, time and place, the difficulty in stars, a
+    /// The dark card that opens a day: DAY 1, the date, time and place, the difficulty in stars, a
     /// line of intro (the day's, or the one of the case being played), what is still on Jiwoo's mind
     /// from the days before, and NEW TODAY: what the notebook stops doing for the player today.
-    /// Click, Space, Enter (or wait) to continue; it fades into the room.
+    /// It starts black; then today's room, with its light and weather, comes up behind the words.
+    /// Click, Space or Enter to continue; it fades into the room.
     /// </summary>
     public class DayCardView
     {
         public VisualElement Root { get; }
+
+        /// <summary>The player goes on: the card starts to fade.</summary>
+        public event Action Closing;
+
         Action onDone;
         bool closing;
 
@@ -49,15 +54,19 @@ namespace DontCallMe.UI
                 news.Add(UIKit.BalancedOnce(UIKit.Text(day.newToday, "daycard__new-text")));
                 inner.Add(news);
             }
-            inner.Add(UIKit.Text(Loc.T("click to continue"), "daycard__hint"));
+            var hint = UIKit.Text(Loc.T("click to continue"), "daycard__hint");
+            inner.Add(hint);
             Root.Add(inner);
             Root.RegisterCallback<ClickEvent>(_ => Close());
+            Root.schedule.Execute(() => Root.AddToClassList("daycard--room")).ExecuteLater(700);
             int k = 0;
             foreach (var child in inner.Children())
             {
                 var c = child;
                 c.schedule.Execute(() => c.AddToClassList("daycard--in")).ExecuteLater(250 + 260 * k++);
             }
+            // The card waits for the player, and its last line says so.
+            hint.schedule.Execute(() => hint.ToggleInClassList("daycard__hint--dim")).Every(1000).StartingIn(250 + 260 * k + 1200);
         }
 
         public void Close()
@@ -65,6 +74,7 @@ namespace DontCallMe.UI
             if (closing)
                 return;
             closing = true;
+            Closing?.Invoke();
             Root.AddToClassList("daycard--out");
             Root.schedule.Execute(() =>
             {

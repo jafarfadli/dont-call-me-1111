@@ -53,11 +53,11 @@ def taped(name, parent, w, h, x, z, spin, mat, rect, depth=0.0, corners=4, seed=
         tape("%s_Tape%d" % (name, i), parent, (px, y - 0.002, pz), angle)
 
 
-def pin(name, parent, pos, mat):
+def pin(name, parent, pos, mat, size=1.0):
     """Push pin, head toward local -Y."""
     pg = group(name, parent, pos, (90, 0, 0))
-    cylinder(name + "_Head", 0.009, 0.01, (0, 0, 0.004), mat, pg, verts=12, bev=0.002)
-    cylinder(name + "_Neck", 0.004, 0.006, (0, 0, 0.0), mat, pg, verts=8)
+    cylinder(name + "_Head", 0.009 * size, 0.01, (0, 0, 0.004), mat, pg, verts=12, bev=0.002)
+    cylinder(name + "_Neck", 0.004 * size, 0.006, (0, 0, 0.0), mat, pg, verts=8)
     return pg
 
 
@@ -106,13 +106,18 @@ def cork_board(parent, name, pos, w, h, frame_mat="M_Wood_Light"):
 
 
 def pinned(board, items):
-    """Pin sheets to a cork board: (name, w, h, (x, z), spin, mat, rect, pin material)."""
-    for i, (name, w, h, (x, z), r, mat, rect, pin_mat) in enumerate(items):
+    """
+    Pin sheets to a cork board: (name, w, h, (x, z), spin, mat, rect, pin material, where the pins are, their size).
+    The pins sit on the upper edge, clear of what the sheet says; where: from -1 (left corner) to 1 (right corner).
+    """
+    for i, (name, w, h, (x, z), r, mat, rect, pin_mat, at, size) in enumerate(items):
         y = -0.006 - i * 0.0012
         card(name, board, w, h, (x, y, z), (0, r, 0), mat, rect, bend=0.004 if w > 0.15 else 0.0)
-        px = x + math.sin(math.radians(-r)) * (h / 2 - 0.018)
-        pz = z + h / 2 - 0.018
-        pin(name + "_Pin", board, (px, y - 0.002, pz), pin_mat)
+        ca, sa = math.cos(math.radians(-r)), math.sin(math.radians(-r))
+        up = h / 2 - 0.009 * size + 0.002
+        for k, side in enumerate(at):
+            along = side * (w / 2 - 0.013)
+            pin(name + "_Pin" + (str(k) if k else ""), board, (x + along * ca - up * sa, y - 0.002, z + along * sa + up * ca), pin_mat, size)
 
 
 # ---------------------------------------------------------------- furniture parts

@@ -20,19 +20,22 @@
     top: 0;
     right: 0;
     bottom: 0;
-    background-color: #17121A;
+    background-color: rgb(23, 18, 26);
     align-items: center;
     justify-content: center;
     opacity: 1;
-    transition-property: opacity;
-    transition-duration: 0.85s;
+    transition-property: opacity, background-color;
+    transition-duration: 0.85s, 1.6s;
 }
+
+/* Today's room, dark enough for the words over it. */
+.daycard--room { background-color: rgba(23, 18, 26, 0.76); }
 
 .daycard--out { opacity: 0; }
 
 .daycard__inner {
     align-items: center;
-    width: 1000px;
+    width: 1200px;
 }
 
 .daycard__inner > * {
@@ -49,17 +52,17 @@
 }
 
 .daycard__day {
-    font-size: 150px;
+    font-size: 170px;
     color: #F8EFDA;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
-    letter-spacing: 16px;
+    letter-spacing: 18px;
     -unity-text-outline-width: 2px;
     -unity-text-outline-color: #2B2430;
     text-shadow: 8px 9px 0 #C9483A;
 }
 
 .daycard__tag {
-    font-size: 26px;
+    font-size: 28px;
     color: #F5C23E;
     letter-spacing: 10px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
@@ -67,27 +70,27 @@
 }
 
 .daycard__rule {
-    width: 420px;
+    width: 470px;
     height: 4px;
     background-color: #C9483A;
     margin: 6px 0 22px 0;
 }
 
 .daycard__date {
-    font-size: 44px;
+    font-size: 52px;
     color: #F2E4C4;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
 }
 
 .daycard__place {
-    font-size: 26px;
+    font-size: 30px;
     color: #E6DCCB;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
     margin-top: 8px;
 }
 
 .daycard__level {
-    font-size: 34px;
+    font-size: 40px;
     color: #F5C23E;
     letter-spacing: 8px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
@@ -98,17 +101,17 @@
     flex-direction: row;
     align-items: center;
     margin-top: 34px;
-    max-width: 900px;
-    padding: 12px 18px;
+    max-width: 1060px;
+    padding: 14px 20px;
     border-width: 2px;
     border-color: #F5C23E;
     border-radius: 8px;
-    background-color: rgba(245, 194, 62, 0.08);
+    background-color: rgba(60, 46, 22, 0.86);
 }
 
 .daycard__new-tag {
     flex-shrink: 0;
-    font-size: 18px;
+    font-size: 21px;
     letter-spacing: 3px;
     color: #17121A;
     background-color: #F5C23E;
@@ -120,35 +123,39 @@
 
 .daycard__new-text {
     flex-shrink: 1;
-    font-size: 24px;
+    font-size: 27px;
     color: #F6EEDC;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
 .daycard__intro {
-    font-size: 32px;
+    font-size: 38px;
     color: #F6EEDC;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
     -unity-text-align: middle-center;
-    margin-top: 40px;
-    max-width: 900px;
+    margin-top: 34px;
+    max-width: 1080px;
 }
 
 .daycard__echo {
-    font-size: 28px;
-    color: #F2C790;
+    font-size: 34px;
+    color: #F6EEDC;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
     -unity-text-align: middle-center;
     margin-top: 14px;
-    max-width: 860px;
+    max-width: 1040px;
 }
 
 .daycard__hint {
-    font-size: 20px;
-    color: #E6DCCB;
-    margin-top: 60px;
+    font-size: 24px;
+    color: #F6EEDC;
+    margin-top: 48px;
     letter-spacing: 3px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
+
+/* It breathes: the card waits for a click. */
+.daycard__inner > .daycard__hint--dim { opacity: 0.45; }
 
 /* ---------------------------------------------------------------- CASE OPENED */
 

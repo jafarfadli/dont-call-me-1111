@@ -182,15 +182,9 @@ namespace DontCallMe.Flow
 
             bool shown = false;
             dayCard = ui.ShowDayCard(today, Plan.Intro, Plan.dayCardLines, () => shown = true);
-            float wait = 0f;
-            float readTime = 7f + 2.5f * Plan.dayCardLines.Count + (string.IsNullOrEmpty(today.newToday) ? 0f : 4f);
+            // It stays until the player goes on: reading takes its time, and no click meant for the card lands on the desk.
             while (!shown)
-            {
-                wait += Time.deltaTime;
-                if (wait > readTime)
-                    dayCard.Close();
                 yield return null;
-            }
             dayCard = null;
 
             Current = Phase.Seated;
@@ -323,12 +317,26 @@ namespace DontCallMe.Flow
             PlaytestLog.Log("investigate");
             ui.PhoneView.Raise(false);
             if (player.IsSeated && standSpot != null)
-                player.StandUp(standSpot.position);
+                player.StandUp(standSpot.position, lookAt: Desk());
             ui.Hud.Deadline.Show(true);
             if (music != null && calmLoop != null)
                 music.Play(calmLoop, tenseLoop, 3f);
             if (tutorial == null)
                 ui.Toast("ic_case", Loc.T("Investigate"), Loc.F("The caller is holding. Check the room and your phone before {0}, then press Tab to decide.", conv.caseInfo.deadline));
+        }
+
+        /// <summary>A little above the middle of what lies on the desk: where to look from in front of it.</summary>
+        static Vector3? Desk()
+        {
+            var sum = Vector3.zero;
+            int count = 0;
+            foreach (var it in Interactable.All)
+                if (it.panel == PanelId.Newspaper || it.panel == PanelId.Computer)
+                {
+                    sum += it.WorldBounds.center;
+                    count++;
+                }
+            return count > 0 ? sum / count + Vector3.up * 0.12f : (Vector3?)null;
         }
 
         void Update()

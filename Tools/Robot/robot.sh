@@ -42,7 +42,16 @@ unity=${UNITY:-/Applications/Unity/Hub/Editor/$(sed -n 's/^m_EditorVersion: //p'
 
 [ "$plan" = all ] && plan=home,0,1,2,3,4,training,story:scam,story:real,pauses,files
 
+# Two copies that open at the same moment can leave one of them without its scripts: they open one after the other.
+door=$repo/Builds/Robot/.copies/.opening
+through() { [ "$(cat "$door/who" 2>/dev/null)" != "$name" ] || rm -rf "$door"; }
 mkdir -p "$copy"
+until mkdir "$door" 2>/dev/null; do
+  # A robot that was stopped in the middle of opening leaves the door shut.
+  if [ -n "$(find "$door" -maxdepth 0 -mmin +3 2>/dev/null)" ]; then rm -rf "$door"; else sleep 2; fi
+done
+echo "$name" > "$door/who"
+trap through EXIT
 for d in Library Assets Packages ProjectSettings; do
   if [ ! -d "$copy/$d" ]; then
     cp -Rc "$repo/$d" "$copy/$d"
@@ -55,6 +64,8 @@ sed -i '' "s/^  productName: .*/  productName: DCM Robot $name/" "$copy/ProjectS
 rm -rf "$out"; mkdir -p "$out"
 start=$SECONDS
 status=0
+( until grep -q "StopAssetImportingV2" "$out/unity.log" 2>/dev/null || [ $((SECONDS - start)) -gt 150 ]; do sleep 1; done
+  through ) &
 "$unity" -batchmode -projectPath "$copy" -executeMethod DontCallMe.Editor.Tools.PlayRobotStart.Go \
   -robotOut "$out" -robotLang "$lang" -robotPlan "$plan" -robotSize "${SIZE:-1920x1080}" \
   -robotFps "${FPS:-30}" -robotFfmpeg "$(command -v ffmpeg || echo ffmpeg)" -logFile "$out/unity.log" || status=$?

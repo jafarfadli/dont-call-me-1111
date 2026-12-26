@@ -12,7 +12,7 @@ namespace DontCallMe.Flow
     /// <summary>
     /// Runs one call at a time on the UI templates: the forced incoming call (slide to answer),
     /// voiced lines revealed as they are spoken, decisions with the patience timer and pressure
-    /// lines, the hold (the caller waits on the line while the player investigates and can ask
+    /// lines (a caller who gets no answer goes on with what they want), the hold (the caller waits on the line while the player investigates and can ask
     /// questions), the verdict on the call and the endings. A <see cref="DayDirector"/> drives
     /// the hold's clock.
     /// </summary>
@@ -163,6 +163,7 @@ namespace DontCallMe.Flow
             state = State.Active;
             ui.Transcript.Open(caller, title);
             ui.Transcript.SkipClicked = SkipLine;
+            ui.CallHud.Set(title, caller.number, caller.portrait);
             ui.Transcript.AddSystem(Loc.F("Calling {0}", caller.number));
             running = StartCoroutine(RingOut());
         }
@@ -442,6 +443,28 @@ namespace DontCallMe.Flow
             Cleanup();
         }
 
+        /// <summary>
+        /// Nobody answered the caller in time. Before the ask both replies lead to the same place, so the caller goes on
+        /// there, by way of what either answer would have claimed (Day 3: the parcel is held); an ask that the replies
+        /// answer differently (Training) runs the call out.
+        /// </summary>
+        void LeftUnanswered()
+        {
+            ConvNode a = conv.FindNode(pending.a.next), b = conv.FindNode(pending.b.next);
+            var on = a != null && b != null && a.next == b.next ? conv.FindNode(a.next) : null;
+            ClearDecision();
+            if (on == null)
+            {
+                ui.Transcript.AddSystem(Loc.T("You took too long."), "bad");
+                GoTo(conv.timeoutEndingId);
+                return;
+            }
+            PlaytestLog.Log("no_reply");
+            ui.Transcript.AddSystem(Loc.T("You said nothing."));
+            bool claims = a.lines.Exists(l => !string.IsNullOrEmpty(l.claim) && b.lines.Exists(m => m.claim == l.claim));
+            Run(claims ? a : on);
+        }
+
         void ClearDecision()
         {
             pending = null;
@@ -660,11 +683,7 @@ namespace DontCallMe.Flow
                     Show(Speaker.Caller, p.text, null, caller.portrait, said);
                 }
                 if (patience <= 0f)
-                {
-                    ClearDecision();
-                    ui.Transcript.AddSystem(Loc.T("You took too long."), "bad");
-                    GoTo(conv.timeoutEndingId);
-                }
+                    LeftUnanswered();
                 ui.Pressure.Tick(f, dt);
             }
             else

@@ -28,6 +28,7 @@ namespace DontCallMe.Data
             { "Close this (Esc), then press Tab to raise your phone.", "Close this, then tap the phone in the corner." },
             { "Press Tab to raise your phone and give your verdict.", "Tap the phone in the corner and give your verdict." },
             { "It is across the room: click it to walk over, or walk with WASD.", "It is across the room: click it to walk over." },
+            { "Open your notebook again (N).", "Tap the notebook to open it again." },
             { "Pick a reply: click it, or press 1 or 2.", "Pick a reply: click it." },
             { "click to continue", "tap to continue" },
             // Training's and the Story's cards: the row starts with what to tap (UIKit.KeyRow).
@@ -36,8 +37,7 @@ namespace DontCallMe.Data
             { "Go on. A click does the same.", "To go on." },
             { "Choose. What you choose stays with you.", "An answer, to choose it. What you choose stays with you." },
             { "Your phone: chats, contacts, the bank and CheckFirst.", "In the corner: chats, contacts, the bank and CheckFirst." },
-            { "Call from the phone's contacts, or with the number keys. The clock keeps running while you talk.",
-              "Call from the phone's contacts. The clock keeps running while you talk." },
+            { "Call from Contacts, or press 1 to {0}.", "Call from Contacts." },
         };
     }
 }

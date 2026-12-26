@@ -161,21 +161,33 @@ def desk(parent, pos, rot):
 
 
 def chair(parent, pos, rot):
-    """Rolling desk chair with a round seat."""
+    """Rolling desk chair: a round seat in a grey pan, and a back in a grey shell on a bent bar, well clear of the seat."""
     g = group("DeskChair", parent, pos, rot)
+    metal, seam = "M_Metal_Gray", "M_Plastic_Black"
     for i in range(5):
         a = i * 2 * math.pi / 5
         arm = group("Chair_Leg%d" % i, g, (0, 0, 0.09), (0, 0, math.degrees(a)))
-        box("Chair_LegBar%d" % i, (0.3, 0.04, 0.03), (0.15, 0, 0), "M_Plastic_Black", arm, rot=(0, -4, 0), bev=0.01)
-        sphere("Chair_Caster%d" % i, 0.028, (0.29, 0, -0.058), "M_Plastic_Black", arm, seg=12, rings=6, scale=(1.0, 0.7, 1.0))
-    cylinder("Chair_Hub", 0.04, 0.06, (0, 0, 0.07), "M_Plastic_Black", g, verts=16)
-    cylinder("Chair_Column", 0.025, 0.28, (0, 0, 0.12), "M_Metal_Chrome", g, verts=14)
-    cylinder("Chair_Shroud", 0.034, 0.12, (0, 0, 0.1), "M_Plastic_Black", g, verts=14)
-    box("Chair_Mech", (0.18, 0.2, 0.04), (0, 0, 0.41), "M_Plastic_Black", g, bev=0.01)
-    lathe("Chair_Seat", [(0, 0), (0.2, 0), (0.225, 0.02), (0.23, 0.045), (0.215, 0.07), (0.18, 0.08), (0, 0.082)], (0, 0, 0.43),
+        box("Chair_LegBar%d" % i, (0.3, 0.036, 0.026), (0.15, 0, 0), metal, arm, rot=(0, -4, 0), bev=0.01)
+        cylinder("Chair_CasterStem%d" % i, 0.011, 0.05, (0.284, 0, -0.056), metal, arm, verts=10)
+        sphere("Chair_Caster%d" % i, 0.03, (0.284, 0, -0.06), "M_Plastic_Black", arm, seg=12, rings=6, scale=(1.0, 0.72, 1.0))
+    cylinder("Chair_Hub", 0.04, 0.06, (0, 0, 0.07), metal, g, verts=16)
+    cylinder("Chair_Column", 0.019, 0.28, (0, 0, 0.12), "M_Metal_Chrome", g, verts=14)
+    cylinder("Chair_Shroud", 0.03, 0.12, (0, 0, 0.1), "M_Plastic_Black", g, verts=14)
+    box("Chair_Mech", (0.16, 0.2, 0.035), (0, 0, 0.4), "M_Plastic_Black", g, bev=0.01)
+    lathe("Chair_Pan", [(0, 0), (0.17, 0), (0.212, 0.022), (0.214, 0.032), (0, 0.034)], (0, 0, 0.418), metal, g, segs=36, angle=35)
+    lathe("Chair_Seat", [(0, 0), (0.212, 0), (0.224, 0.014), (0.224, 0.034), (0.206, 0.056), (0.16, 0.066), (0, 0.068)], (0, 0, 0.45),
           "M_Fabric_Navy", g, segs=36, angle=35)
-    cable("Chair_Spine", [(0, 0.12, 0.44), (0, 0.22, 0.46), (0, 0.24, 0.6), (0, 0.23, 0.68)], 0.018, "M_Plastic_Black", g)
-    backrest = cushion("Chair_Back", (0.38, 0.06, 0.26), 0.35, (0, 0.235, 0.8), "M_Fabric_Navy", g, rot=(-8, 0, 0), cuts=4)
+    # The piping round the cushion, and a seam across it.
+    ring = [(math.cos(a) * 0.2255, math.sin(a) * 0.2255, 0.482) for a in [k * math.pi / 18 for k in range(37)]]
+    cable("Chair_Piping", ring, 0.0045, seam, g, res=2, bevel_res=1)
+    cable("Chair_SeatSeam", [(-0.19, 0.0, 0.5125), (-0.1, 0.012, 0.5185), (0.1, 0.012, 0.5185), (0.19, 0.0, 0.5125)], 0.0026, seam, g, res=4, bevel_res=1)
+    for s in (-1, 1):
+        cable("Chair_Spine%d" % s, [(s * 0.035, 0.1, 0.405), (s * 0.035, 0.25, 0.42), (s * 0.035, 0.287, 0.54), (s * 0.035, 0.272, 0.74)], 0.0115, metal, g)
+    back = group("Chair_BackRest", g, (0, 0.255, 0.8), (-8, 0, 0))
+    # The shell behind the cushion shows as a rim all round it, and a plate on the shell holds the spine.
+    cushion("Chair_Shell", (0.41, 0.272, 0.03), 0.0, (0, 0.022, 0), metal, back, rot=(90, 0, 0), cuts=6)
+    box("Chair_ShellPlate", (0.13, 0.016, 0.09), (0, 0.04, -0.035), "M_Plastic_Black", back, bev=0.005)
+    cushion("Chair_Back", (0.375, 0.24, 0.05), 0.3, (0, -0.01, 0), "M_Fabric_Navy", back, rot=(90, 0, 0), cuts=6)
     return g
 
 

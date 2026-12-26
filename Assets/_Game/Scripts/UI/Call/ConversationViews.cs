@@ -460,6 +460,8 @@ namespace DontCallMe.UI
         readonly VisualElement portrait;
         readonly Label name;
         readonly Label line;
+        /// <summary>The same line on one row, as much of it as there is room for.</summary>
+        readonly Label row;
         readonly Label hint;
         readonly DecisionTimer timer;
         string idleHint = "";
@@ -469,7 +471,14 @@ namespace DontCallMe.UI
         /// <summary>How long the banner takes to leave the screen (the transition of .call-hud), before it comes back folded or open.</summary>
         const float Leaves = 0.3f;
         float shown, leaving;
-        bool slim, pending;
+        bool pending;
+
+        /// <summary>
+        /// The whole banner; one row, with the line in place of the hint, while a panel is open under it; or only who is
+        /// holding, once the line has been up for a while.
+        /// </summary>
+        enum Shape { Whole, Row, Slim }
+        Shape shape;
 
         public CallHud()
         {
@@ -479,9 +488,11 @@ namespace DontCallMe.UI
             var text = UIKit.Div("call-hud__text");
             name = UIKit.Text("", "call-hud__name");
             line = UIKit.Balanced(UIKit.Text("", "call-hud__line"));
+            row = UIKit.Text("", "call-hud__row");
             hint = UIKit.Text("", "call-hud__hint");
             text.Add(name);
             text.Add(line);
+            text.Add(row);
             text.Add(hint);
             Root.Add(text);
             timer = new DecisionTimer(true);
@@ -505,7 +516,7 @@ namespace DontCallMe.UI
         {
             name.text = $"{title}  <color=#2E2731>{number}</color>";
             UIKit.SetImage(portrait, UISkin.Tex(portraitId));
-            line.text = "";
+            line.text = row.text = "";
             idleHint = "";
             hint.text = "";
             shown = 0f;
@@ -514,6 +525,7 @@ namespace DontCallMe.UI
         public void SetLine(string text)
         {
             line.text = UIKit.KeepTogether(text);
+            row.text = text;
             shown = 0f;
         }
 
@@ -524,11 +536,12 @@ namespace DontCallMe.UI
         /// Every frame. A line that has been up for a while makes room for the desk: the banner leaves and comes back with
         /// only who is on the line. The next line, or a decision, brings the whole of it back.
         /// </summary>
-        public void Tick(bool on, float dt)
+        /// <param name="crowded">A panel is open, and its top edge is right under the banner's first two lines.</param>
+        public void Tick(bool on, bool crowded, float dt)
         {
             shown = pending || Speaking ? 0f : shown + dt;
-            bool fold = shown > LineStays;
-            if (fold != slim)
+            var want = shown > LineStays ? Shape.Slim : crowded ? Shape.Row : Shape.Whole;
+            if (want != shape)
             {
                 // Out of sight it changes at once.
                 bool up = Root.ClassListContains("call-hud--on");
@@ -536,10 +549,13 @@ namespace DontCallMe.UI
                 on = false;
                 if (leaving <= 0f)
                 {
-                    slim = fold;
-                    Root.EnableInClassList("call-hud--slim", slim);
+                    shape = want;
+                    Root.EnableInClassList("call-hud--slim", shape == Shape.Slim);
+                    Root.EnableInClassList("call-hud--row", shape == Shape.Row);
                 }
             }
+            // The one row says what the caller says; a decision that waits comes first.
+            Root.EnableInClassList("call-hud--waiting", pending || string.IsNullOrEmpty(line.text));
             Root.EnableInClassList("call-hud--on", on);
         }
 

@@ -361,9 +361,27 @@
     padding: 9px 26px 19px 18px;
 }
 
-.call-hud--slim .portrait { width: 46px; height: 46px; }
-.call-hud--slim .call-hud__line { display: none; }
-.call-hud--slim .call-hud__hint { margin-top: 1px; }
+.call-hud--slim .portrait, .call-hud--row .portrait { width: 46px; height: 46px; }
+.call-hud--slim .call-hud__line, .call-hud--row .call-hud__line { display: none; }
+.call-hud--slim .call-hud__hint, .call-hud--row .call-hud__hint { margin-top: 1px; }
+
+/* Over an open panel: the name and one row, the caller's line or, when an answer is waiting, that. */
+.call-hud--row {
+    top: 20px;
+    padding: 9px 26px 19px 18px;
+}
+.call-hud__row {
+    display: none;
+    margin-top: 1px;
+    font-size: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.call-hud--row .call-hud__row { display: flex; }
+.call-hud--row .call-hud__hint { display: none; }
+.call-hud--row.call-hud--waiting .call-hud__row { display: none; }
+.call-hud--row.call-hud--waiting .call-hud__hint { display: flex; }
 
 /* ---------------------------------------------------------------- pressure, toasts, HUD */
 
@@ -384,7 +402,12 @@
     top: 24px;
     width: 440px;
     align-items: flex-end;
+    transition-property: right;
+    transition-duration: 0.3s;
 }
+
+/* Left of the raised phone, not over it. */
+.toasts.toasts--beside { right: 546px; }
 
 /* While a panel is open: its close button has the top right corner. */
 .toasts.toasts--low {
@@ -426,6 +449,18 @@
 }
 
 .toast__text { font-size: 17px; }
+
+.hud-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    transition-property: opacity;
+    transition-duration: 0.6s;
+}
+
+.hud-root--away { opacity: 0; }
 
 .hud {
     position: absolute;
@@ -561,8 +596,8 @@
 
 .thought {
     position: absolute;
-    left: 430px;
-    right: 430px;
+    left: 458px;
+    right: 458px;
     bottom: 84px;
     flex-direction: row;
     justify-content: center;
@@ -614,7 +649,7 @@
     border-radius: 6px;
 }
 
-.controls-hint--beside { left: 430px; }
+.controls-hint--beside { left: 458px; }
 /* Played with a finger (Pointing.ByTouch): no key to press. */
 .by-touch .controls-hint { visibility: hidden; }
 .by-touch .hud-btn__key, .by-touch .skip-btn__key, .by-touch .notebook__key { display: none; }
@@ -662,7 +697,7 @@
 }
 
 /* Right of the notebook's column. */
-.way--left { left: 440px; top: 46%; }
+.way--left { left: 468px; top: 46%; }
 .way--left .way__arrow { rotate: 180deg; }
 .way--left.way--nod .way__arrow { translate: -7px 0; }
 
@@ -775,6 +810,23 @@
 
 .stamp--red { color: var(--red); border-color: var(--red); }
 .stamp--green { color: #3F7F3A; border-color: #3F7F3A; }
+
+/* An inked block with the letters left out: the word on the player's own work, beside the truth's outline. */
+.stamp.stamp--solid { color: #FBF3DF; }
+.stamp--solid.stamp--red { background-color: #C23E31; border-color: #C23E31; }
+.stamp--solid.stamp--green { background-color: #3F7F3A; border-color: #3F7F3A; }
+.stamp--solid.stamp--down { opacity: 1; }
+
+.stamp__line {
+    position: absolute;
+    left: 1px;
+    top: 1px;
+    right: 1px;
+    bottom: 1px;
+    border-width: 2px;
+    border-color: rgba(251, 243, 223, 0.55);
+    border-radius: 5px;
+}
 
 .ending__line {
     font-size: 20px;
@@ -905,7 +957,7 @@
     position: absolute;
     left: 28px;
     top: 196px;
-    width: 380px;
+    width: 408px;
     padding: 12px 18px 16px 18px;
     background-color: #F7E27A;
     border-width: 3px;
@@ -997,7 +1049,7 @@
     position: absolute;
     left: 28px;
     top: 196px;
-    width: 380px;
+    width: 408px;
     background-image: url("project://database/Assets/_Game/UI/Sprites/frame_paper.png");
     -unity-slice-left: 44;
     -unity-slice-top: 44;
@@ -1025,7 +1077,7 @@
 .notebook__label {
     flex-grow: 1;
     margin-left: 10px;
-    font-size: 15px;
+    font-size: 16px;
     letter-spacing: 1px;
     color: var(--muted);
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
@@ -1076,15 +1128,15 @@
 }
 
 .notebook__fact-label {
-    width: 78px;
+    width: 80px;
     flex-shrink: 0;
-    font-size: 17px;
+    font-size: 18px;
     color: var(--muted);
 }
 
 .notebook__fact-value {
     flex-shrink: 1;
-    font-size: 17px;
+    font-size: 18px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
@@ -1134,7 +1186,7 @@
 
 .nb-more__text {
     padding: 2px 12px 3px 12px;
-    font-size: 15px;
+    font-size: 16px;
     color: #F8EFDA;
     background-color: var(--ink);
     border-radius: 6px;
@@ -1158,7 +1210,7 @@
 .nb-more__words {
     flex-grow: 1;
     flex-basis: 0;
-    font-size: 18px;
+    font-size: 19px;
 }
 .nb-more__way {
     margin: 3px 0 0 8px;
@@ -1186,7 +1238,7 @@
 .nb-claim__quote {
     flex-shrink: 1;
     margin-bottom: 3px;
-    font-size: 20px;
+    font-size: 21px;
 }
 
 .nb-claim--loose .nb-claim__quote { color: var(--muted); }
@@ -1210,16 +1262,16 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
 }
 
-/* Stamped: folded up to its words and how much is filed under it, a click away. */
-.nb-claim--done:hover { background-color: rgba(26, 22, 32, 0.06); }
+/* A claim with notes opens and folds with a click; folded, it says how many there are. */
+.nb-claim--folds:hover { background-color: rgba(26, 22, 32, 0.06); }
 
 .nb-claim__more {
-    margin: 4px 0 0 24px;
-    font-size: 16px;
-    color: var(--muted);
+    margin: 3px 0 0 24px;
+    font-size: 17px;
+    color: #4A4150;
 }
 
-.nb-claim--done:hover .nb-claim__more { color: var(--ink); }
+.nb-claim--folds:hover .nb-claim__more { color: var(--ink); }
 
 .nb-claim__stamp {
     position: absolute;
@@ -1235,8 +1287,8 @@
 }
 
 .nb-claim__hint {
-    margin: 6px 0 0 24px;
-    font-size: 17px;
+    margin: 4px 0 0 24px;
+    font-size: 18px;
     color: #264296;
 }
 
@@ -1248,12 +1300,12 @@
     border-color: #264296;
 }
 
-.nb-pin__text { font-size: 17px; }
+.nb-pin__text { font-size: 19px; }
 
 .nb-pin__where {
     margin-top: 2px;
-    font-size: 15px;
-    color: var(--muted);
+    font-size: 17px;
+    color: #4A4150;
 }
 
 .nb-claim__stamps {
@@ -1263,11 +1315,11 @@
 }
 
 .nb-stamp-btn {
-    margin: 0 8px 0 0;
-    padding: 3px 11px 1px 11px;
-    font-size: 18px;
+    margin: 0 10px 0 0;
+    padding: 5px 16px 3px 16px;
+    font-size: 21px;
     letter-spacing: 1px;
-    background-color: rgba(255, 253, 246, 0.6);
+    background-color: #FFFDF6;
     border-width: 2px;
     border-radius: 6px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
@@ -1280,12 +1332,11 @@
 .nb-stamp-btn--true.nb-stamp-btn--on:enabled:hover { background-color: #3F7F3A; color: #FFFFFF; }
 .nb-stamp-btn--false.nb-stamp-btn--on,
 .nb-stamp-btn--false.nb-stamp-btn--on:enabled:hover { background-color: var(--red); color: #FFFFFF; }
-.nb-stamp-btn:disabled { opacity: 0.55; }
 
 .nb-claim__wait {
     flex-shrink: 1;
-    font-size: 15px;
-    color: var(--muted);
+    font-size: 17px;
+    color: #4A4150;
 }
 
 /* A Write day: the player fills the lines by pinning what the caller says. */
@@ -1293,13 +1344,13 @@
 .nb-claim__hint--loose { margin: 2px 0 2px 0; }
 
 .notebook__write {
-    font-size: 17px;
+    font-size: 18px;
     color: #264296;
     margin: 0 0 6px 0;
 }
 
 .notebook__full {
-    font-size: 17px;
+    font-size: 18px;
     color: var(--red);
     margin: 6px 0 0 0;
 }
@@ -1320,8 +1371,8 @@
     flex-shrink: 0;
     margin: 0 0 0 6px;
     padding: 2px 8px 1px 8px;
-    font-size: 15px;
-    color: var(--muted);
+    font-size: 17px;
+    color: #4A4150;
     background-color: rgba(0, 0, 0, 0);
     border-width: 0;
     border-bottom-width: 1px;

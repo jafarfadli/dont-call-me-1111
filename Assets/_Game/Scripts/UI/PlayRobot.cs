@@ -720,6 +720,14 @@ namespace DontCallMe.UI
             {
                 var claim = book.Entries[i].claim;
                 var stamp = claim.truth ? Stamp.True : Stamp.False;
+                // One claim is open at a time: a click on a folded one opens it.
+                if (Claim(i).Q(className: "nb-claim__stamps") == null)
+                {
+                    if (i > 0 && !quick)
+                        Report($"NOT LED ON {part}claim {i + 1} is folded");
+                    Press(Claim(i));
+                    yield return Wait(0.4f);
+                }
                 Press(Claim(i).Q<Button>(className: claim.truth ? "nb-stamp-btn--true" : "nb-stamp-btn--false"));
                 if (book.StampOf(claim.id) != stamp)
                     Report($"NO STAMP {part}{claim.id}");
@@ -732,7 +740,10 @@ namespace DontCallMe.UI
                         page.yMin = strip.worldBound.yMax;
                     else
                         page.yMax = strip.worldBound.yMin;
-                var next = Claim(i + 1).Q(className: "nb-claim__stamps").worldBound;
+                var stamps = Claim(i + 1).Q(className: "nb-claim__stamps");
+                if (stamps == null)
+                    continue;
+                var next = stamps.worldBound;
                 if (next.yMin < page.yMin || next.yMax > page.yMax + 1f)
                     Report($"NOT LED ON {part}claim {i + 2}: {next.yMin:0}-{next.yMax:0} on a page {page.yMin:0}-{page.yMax:0}");
             }
@@ -1066,9 +1077,10 @@ namespace DontCallMe.UI
             if (Root == null)
                 return;
             var screen = Root.panel.visualTree.worldBound;
+            var leaving = BannerMoves() ? Root.Q(className: "call-hud") : null;
             Root.Query<TextElement>().ForEach(t =>
             {
-                if (string.IsNullOrWhiteSpace(t.text) || !Shown(t) || !t.worldBound.Overlaps(screen))
+                if (string.IsNullOrWhiteSpace(t.text) || !Shown(t) || !t.worldBound.Overlaps(screen) || leaving != null && leaving.Contains(t))
                     return;
                 string what = Trouble(t, screen);
                 if (what == null)

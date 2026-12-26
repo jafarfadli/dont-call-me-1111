@@ -60,6 +60,7 @@
     {"name": "M_St_Road", "shader": "backdrop", "texture": "T_St_Road", "color": "#FFFFFF", "brightness": 0.9, "hatch": 0.0},
     {"name": "M_St_Yard", "shader": "backdrop", "texture": "T_St_Yard", "color": "#FFFFFF", "brightness": 1.05, "hatch": 0.0},
     {"name": "M_St_SkyDay", "shader": "backdrop", "texture": "T_St_Sky", "color": "#FFFFFF", "brightness": 1.1, "hatch": 0.0},
-    {"name": "M_St_SkyLate", "shader": "backdrop", "texture": "T_St_Sky", "color": "#FFFFFF", "brightness": 1.1, "hatch": 0.0}
+    {"name": "M_St_SkyLate", "shader": "backdrop", "texture": "T_St_Sky", "color": "#FFFFFF", "brightness": 1.1, "hatch": 0.0},
+    {"name": "M_St_Phone", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Phone", "emission": "#FFFFFF", "emission_intensity": 1.7, "emission_map": "T_St_Phone"}
   ]
 }

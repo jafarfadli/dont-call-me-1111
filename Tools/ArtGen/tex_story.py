@@ -226,12 +226,12 @@ def panel(w, h):
 
 
 def envelope(w, h):
-    base = hexc("AE2F2A")
+    base = hexc("C8362C")
     cv = Canvas(w, h, ss=2, bg=base)
     cv.poly([(0, 0), (w, 0), (w / 2, h * 0.56)], fill=shade(base, 1.12), outline=shade(base, 0.55), width=4)
     cv.rect(2, 2, w - 2, h - 2, outline=shade(base, 0.55), width=5)
-    cv.ellipse(w / 2, h * 0.55, 34, 34, fill=hexc("7E1E1C"), outline=shade(base, 0.45), width=4)
-    cv.text((w / 2, h * 0.84), "한도윤", hand(cv, 56), hexc("F2DDB0"), anchor="mm")
+    cv.ellipse(w / 2, h * 0.5, 34, 34, fill=hexc("7E1E1C"), outline=shade(base, 0.45), width=4)
+    cv.text((w / 2, h * 0.81), "한도윤", hand(cv, 72), hexc("FBE7B8"), anchor="mm")
     return aged(cv.result(), 9, 0.16)
 
 
@@ -465,6 +465,33 @@ def news(w=512, h=288):
 
 # ---------------------------------------------------------------- outside the windows
 
+def phone(w=256, h=512):
+    """Doyun's phone at night, a chat open on it: shapes only, the words are in the box on screen."""
+    cv = Canvas(w, h, ss=2, bg=hexc("223048"))
+
+    def block(x0, y0, x1, y1, colour, r):
+        cv.d.rounded_rectangle([v * cv.ss for v in (x0, y0, x1, y1)], r * cv.ss, fill=hexc(colour))
+    cv.rect(0, 0, w, 62, fill=hexc("31425F"))
+    cv.ellipse(38, 38, 15, 15, fill=hexc("E7B45C"))
+    block(64, 30, 150, 44, "C9D6EA", 6)
+    block(w - 44, 34, w - 20, 40, "8FA3C4", 3)
+
+    def bubble(y, wide, lines, mine):
+        tall = 20 + 17 * lines
+        x0 = w - 16 - wide if mine else 16
+        block(x0, y, x0 + wide, y + tall, "F0C46A" if mine else "DCE6F5", 13)
+        for i in range(lines):
+            short = 0.62 if i == lines - 1 and lines > 1 else 1.0
+            block(x0 + 14, y + 13 + i * 17, x0 + 14 + (wide - 28) * short, y + 20 + i * 17, "8A6A2E" if mine else "5B6C88", 3)
+        return y + tall + 14
+    y = 80
+    for wide, lines, mine in ((128, 1, False), (170, 2, True), (96, 1, True), (182, 3, False), (120, 1, True), (176, 2, False)):
+        y = bubble(y, wide, lines, mine)
+    block(14, h - 46, w - 14, h - 16, "31425F", 14)
+    cv.ellipse(w - 32, h - 31, 9, 9, fill=hexc("E7B45C"))
+    return save(cv.result(), "T_St_Phone")
+
+
 def building(cv, x, w, top, base, wall, rng, lit, night, floor_h=34):
     cv.rect(x, top, x + w, base, fill=wall, outline=INK, width=2.5)
     cv.rect(x, top, x + w, top + 9, fill=shade(wall, 0.8))
@@ -686,7 +713,7 @@ def seat(size=256):
 
 
 WORK = {"signs": signs, "news": news, "city": city, "road": road, "alley_day": lambda: alley(False), "alley_night": lambda: alley(True), "yard": yard,
-        "skies": skies, "tiles": tiles, "wallpaper": wallpaper, "seat": seat}
+        "skies": skies, "tiles": tiles, "wallpaper": wallpaper, "seat": seat, "phone": phone}
 
 
 def run(name):

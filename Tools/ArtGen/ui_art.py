@@ -72,6 +72,11 @@ def paper_fill(w, h, base, seed, grain=0.06, fibres=True):
     return img
 
 
+def flat(w, h, base):
+    """One plain colour, for what the UI stretches: grain in the middle of a 9-slice sprite is drawn out into grey smears."""
+    return Image.new("RGB", (w, h), base)
+
+
 def framed(w, h, fill, radius=14, ink_w=3.5, shadow=(6, 7), seed=0, inner_line=None, wob=0.9, fill_img=None, margin=10):
     """RGBA frame: hard offset shadow, filled rounded rectangle, wobbly ink outline."""
     ss = 3
@@ -89,7 +94,7 @@ def framed(w, h, fill, radius=14, ink_w=3.5, shadow=(6, 7), seed=0, inner_line=N
     mask = Image.new("L", img.size, 0)
     ImageDraw.Draw(mask).polygon(P(rrect(x0, y0, x1, y1, radius)), fill=255)
     if fill_img is None:
-        fill_img = paper_fill(w, h, fill, seed + 5)
+        fill_img = flat(w, h, fill)
     fill_big = fill_img.resize(img.size, Image.BILINEAR).convert("RGBA")
     img.paste(fill_big, (0, 0), mask)
     d = ImageDraw.Draw(img)
@@ -107,9 +112,7 @@ def framed(w, h, fill, radius=14, ink_w=3.5, shadow=(6, 7), seed=0, inner_line=N
 def frames():
     save(framed(160, 160, PAPER, seed=1, inner_line=(7, PAPER_DARK + (255,), 1.5)), "frame_paper", (44, 44, 50, 50))
     save(framed(160, 160, PAPER_LIGHT, radius=10, ink_w=3, shadow=(4, 5), seed=2), "frame_card", (36, 36, 40, 40))
-    blue = framed(160, 160, BLUE, radius=6, ink_w=2.5, shadow=(0, 0), seed=3, margin=4,
-                  fill_img=paper_fill(160, 160, BLUE, 33, grain=0.1, fibres=False))
-    save(blue, "frame_inset_blue", (22, 22, 22, 22))
+    save(framed(160, 160, BLUE, radius=6, ink_w=2.5, shadow=(0, 0), seed=3, margin=4), "frame_inset_blue", (22, 22, 22, 22))
     save(framed(160, 160, hexc("E9DCBD"), radius=6, ink_w=2.5, shadow=(0, 0), seed=4, margin=4), "frame_inset_paper", (22, 22, 22, 22))
     # Transcript frame: thick cream band between two ink lines, like references/UI/refUI1.
     t = framed(200, 200, PAPER, radius=8, ink_w=4, shadow=(7, 8), seed=5, inner_line=(16, INK + (255,), 2.5))
@@ -136,7 +139,7 @@ def button(name, fill, seed, pressed=False, shadow_col=None):
         d.line(P(wobble(base, 0.6, rng, step=3) + [base[0]]), fill=INK + (255,), width=int(3.2 * ss), joint="curve")
     mask = Image.new("L", img.size, 0)
     ImageDraw.Draw(mask).polygon(P(rrect(x0, y0, x1, y1, 12)), fill=255)
-    img.paste(paper_fill(w, h, fill, seed + 3, grain=0.05).resize(img.size).convert("RGBA"), (0, 0), mask)
+    img.paste(flat(*img.size, fill).convert("RGBA"), (0, 0), mask)
     d = ImageDraw.Draw(img)
     hl = rrect(x0 + 6, y0 + 5, x1 - 6, y0 + 16, 5)
     d.polygon(P(hl), fill=mix(fill, (255, 255, 255), 0.3) + (255,))
@@ -146,8 +149,9 @@ def button(name, fill, seed, pressed=False, shadow_col=None):
 
 
 def buttons():
-    for name, col, seed in (("button", PAPER, 11), ("button_green", hexc("7FB06C"), 12), ("button_red", hexc("D6604F"), 13),
-                            ("button_blue", hexc("7F95B5"), 14), ("button_amber", hexc("E9BD5E"), 15)):
+    # The green, red and blue ones carry cream letters: dark enough for 4.5 to 1.
+    for name, col, seed in (("button", PAPER, 11), ("button_green", hexc("3B7B40"), 12), ("button_red", hexc("BF4A39"), 13),
+                            ("button_blue", hexc("48689B"), 14), ("button_amber", hexc("E9BD5E"), 15)):
         button(name, col, seed)
         button(name + "_down", col, seed, pressed=True)
     save(framed(96, 56, hexc("F4E0AE"), radius=16, ink_w=2.5, shadow=(3, 4), seed=16, margin=5), "chip", (22, 20, 24, 24))
@@ -173,7 +177,7 @@ def bubble(name, fill, tail_right, seed):
     d.polygon(P([(x + 4, y + 5) for x, y in shape]), fill=SHADOW)
     mask = Image.new("L", img.size, 0)
     ImageDraw.Draw(mask).polygon(P(shape), fill=255)
-    img.paste(paper_fill(w, h, fill, seed + 2, grain=0.05).resize(img.size).convert("RGBA"), (0, 0), mask)
+    img.paste(flat(*img.size, fill).convert("RGBA"), (0, 0), mask)
     d = ImageDraw.Draw(img)
     outline = wobble(shape, 0.6, rng, step=3)
     d.line(P(outline + [outline[0]]), fill=INK + (255,), width=int(3 * ss), joint="curve")
@@ -1073,7 +1077,8 @@ def spotlight():
 def ink_rings():
     """Jiwoo's ballpoint rings for the case notebook: a loop drawn a little more than once round
     whatever the player circles, wobbling and thinning like a quick hand. Three shapes, so a long
-    line gets a long flat ring and a block a rounder one (the UI picks by the item's shape)."""
+    line gets a long flat ring and a block a rounder one (the UI picks by the item's shape). The loop
+    is squarer than an ellipse: it goes round the corners of a block of text, not through them."""
     ink = (38, 66, 150)
     for name, (w, h), seed in (("ink_ring_wide", (1200, 170), 21), ("ink_ring_mid", (640, 240), 22), ("ink_ring_round", (420, 340), 23)):
         k = 3
@@ -1083,10 +1088,11 @@ def ink_rings():
         rng = np.random.default_rng(seed)
         cx, cy = W / 2, H / 2
         # Room for the wobble and the outward drift, so the stroke never leaves the image.
-        rx, ry = (W / 2 - 10 * k) / 1.07, (H / 2 - 10 * k) / 1.09
+        rx, ry = (W / 2 - 6 * k) / 1.05, (H / 2 - 6 * k) / 1.07
+        square = 2 / {"ink_ring_wide": 5.5, "ink_ring_mid": 4.6, "ink_ring_round": 4.0}[name]
         start = rng.uniform(0.6, 1.2) * math.pi
         turns = 1.12
-        n = 420
+        n = 4000
         phase = rng.uniform(0, 6.28, 3)
         pts = []
         for i in range(n + 1):
@@ -1094,18 +1100,20 @@ def ink_rings():
             a = start + t * turns * 2 * math.pi
             # The loop drifts outward as it goes round, so the end passes outside the start.
             grow = 1.0 - 0.06 + 0.07 * t
-            wob = 1 + 0.025 * math.sin(3 * a + phase[0]) + 0.015 * math.sin(7 * a + phase[1])
-            x = cx + rx * grow * wob * math.cos(a)
-            y = cy + ry * grow * wob * math.sin(a) + 0.04 * ry * math.sin(a * 2 + phase[2])
+            wob = 1 + 0.016 * math.sin(3 * a + phase[0]) + 0.006 * math.sin(5 * a + phase[1])
+            c, s = math.cos(a), math.sin(a)
+            x = cx + rx * grow * wob * math.copysign(abs(c) ** square, c)
+            y = cy + ry * grow * wob * math.copysign(abs(s) ** square, s) + 0.03 * ry * math.sin(a * 2 + phase[2])
             pts.append((x, y, t))
-        for (x0, y0, t0), (x1, y1, _) in zip(pts, pts[1:]):
+        # The pen moves evenly along the loop, however fast the angle does.
+        loop = np.array(pts)
+        way = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(loop[:, :2], axis=0).T))])
+        even = np.linspace(0, way[-1], int(way[-1] / 2))
+        for x, y, t in zip(np.interp(even, way, loop[:, 0]), np.interp(even, way, loop[:, 1]), even / way[-1]):
             # Thin where the pen lands and lifts, heaviest in the middle of the stroke.
-            press = math.sin(math.pi * min(1.0, max(0.0, t0 * 1.05))) ** 0.6
-            width = max(1.0, (2.8 + 3.8 * press) * k)
-            alpha = int(255 * (0.55 + 0.45 * press))
-            d.line([(x0, y0), (x1, y1)], fill=ink + (alpha,), width=int(width))
-            r = width / 2
-            d.ellipse([x1 - r, y1 - r, x1 + r, y1 + r], fill=ink + (alpha,))
+            press = math.sin(math.pi * min(1.0, max(0.0, t * 1.05))) ** 0.6
+            r = max(1.0, (2.8 + 3.8 * press) * k) / 2
+            d.ellipse([x - r, y - r, x + r, y + r], fill=ink + (int(255 * (0.55 + 0.45 * press)),))
         save(img.resize((w, h), Image.LANCZOS), name)
 
 

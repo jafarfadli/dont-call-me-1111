@@ -28,7 +28,7 @@ namespace DontCallMe.Story
         float t = 1f, seconds = 1f;
         // The player's own look on top: where the drag points it, and the eased way there.
         Vector2 drag, shown;
-        bool pressed, dragging;
+        bool pressed, dragging, pressTurned;
         Vector2 travel;
         float shake;
         float time;
@@ -36,8 +36,8 @@ namespace DontCallMe.Story
         /// <summary>Set by the chapter: a press over the UI, or while a panel is up, does not turn the view.</summary>
         public Func<bool> Blocked { get; set; }
 
-        /// <summary>The press just released turned the view, so it is not a click.</summary>
-        public bool PressWasDrag { get; private set; }
+        /// <summary>The press just released turned the view, so it is not a click. (One that begins and ends within a frame turned nothing.)</summary>
+        public bool PressWasDrag => pressTurned && !Pointing.Pressed;
 
         /// <summary>The bus: the eyes shake along with it.</summary>
         public float Rumble { get; set; }
@@ -113,7 +113,7 @@ namespace DontCallMe.Story
             if (held && !pressed)
             {
                 pressed = true;
-                PressWasDrag = false;
+                pressTurned = false;
                 travel = Vector2.zero;
                 dragging = !blocked;
             }
@@ -125,12 +125,12 @@ namespace DontCallMe.Story
             if (!dragging || Time.timeScale <= 0f)
                 return;
             var delta = PointerTravel.Points(Pointing.Delta);
-            if (!PressWasDrag)
+            if (!pressTurned)
             {
                 travel += delta;
                 if (travel.magnitude < DeadZone)
                     return;
-                PressWasDrag = true;
+                pressTurned = true;
                 delta = travel;
             }
             float k = PointerTravel.DegreesPerPoint * GameSettings.LookSensitivity;

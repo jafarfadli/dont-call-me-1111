@@ -208,16 +208,19 @@ namespace DontCallMe.Flow
                     if (notebook.StampOf(claim.id) == Stamp.None && notebook.CanStamp(claim.id))
                     {
                         ui.NotebookView?.Ask(claim.id);
-                        ui.Tutorial.Show(Total - 1, Total, Learned, Loc.T("Now judge each claim in your notebook."), Loc.T("Click TRUE or FALSE under the yellow claim."),
+                        // Folded by the player since the note asked: it opens it by itself only once.
+                        string judge = ui.NotebookView != null && ui.NotebookView.Folded ? "Open your notebook again (N)." : "Click TRUE or FALSE under the yellow claim.";
+                        ui.Tutorial.Show(Total - 1, Total, Learned, Loc.T("Now judge each claim in your notebook."), Loc.T(judge),
                                          Loc.T("One false claim is enough to hang up on her."));
                         return PanelId.None;
                     }
                 ui.NotebookView?.Ask(null);
             }
-            string last = ui.OpenPanelView != null ? "Close this (Esc), then press Tab to raise your phone."
-                        : ui.PhoneView.IsUp ? "Give your verdict under the conversation: send the money, or hang up."
-                                            : "Press Tab to raise your phone and give your verdict.";
-            ui.Tutorial.Show(Total, Total, Learned, Loc.T("You have checked everything."), Loc.T(last));
+            var verdict = day.Plan?.Conversation?.verdict ?? new VerdictInfo();
+            string last = ui.OpenPanelView != null ? Loc.T("Close this (Esc), then press Tab to raise your phone.")
+                        : ui.PhoneView.IsUp ? Loc.F("Give your verdict under the conversation: \"{0}\" or \"{1}\".", verdict.goAlong, verdict.refuse)
+                                            : Loc.T("Press Tab to raise your phone and give your verdict.");
+            ui.Tutorial.Show(Total, Total, Learned, Loc.T("You have checked everything."), last);
             return PanelId.None;
         }
 
