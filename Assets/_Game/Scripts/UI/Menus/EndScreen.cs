@@ -113,6 +113,8 @@ namespace DontCallMe.UI
             var day = result.day;
             var variant = result.variant ?? (day.variants.Count > 0 ? day.variants[0] : null);
             var paper = variant?.Paper(result.outcome);
+            // This morning's paper lies on the desk before it is held up.
+            DeskPaper.Show(paper?.print, this);
             var caption = UIKit.Text(Loc.F("The next morning  ·  {0}", day.nextDateLabel), "end-caption");
             screen.Add(caption);
             var row = UIKit.Div("end-row");

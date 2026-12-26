@@ -103,7 +103,7 @@ namespace DontCallMe.Rendering
             foreach (var part in group.parts)
             {
                 if (part == null || !part.enabled || part.isPartOfStaticBatch || !part.TryGetComponent<MeshFilter>(out var filter) || filter.sharedMesh == null || !filter.sharedMesh.isReadable ||
-                    part.GetComponentInParent<Interactable>(true) != null || part.GetComponentInParent<StoryProp>(true) != null ||
+                    part.GetComponentInParent<Interactable>(true) != null || part.GetComponentInParent<StoryProp>(true) != null || DeskPaper.IsPage(part) ||
                     group.under == transform && IsPutAway(part.transform))
                     continue;
                 var mesh = filter.sharedMesh;

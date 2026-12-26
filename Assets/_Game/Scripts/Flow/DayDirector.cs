@@ -162,6 +162,7 @@ namespace DontCallMe.Flow
             // A little glockenspiel figure in the investigation music's key each time a clue is found.
             clues.Found += _ => Sfx.Play(Sfx.Clue, 0.8f);
             DeskPaper.Show(Plan.room.newspaper.print, this);
+            RoomPrints.ShowCalendar(Plan.room.calendar.image);
             NewsPhoto.Want(Plan.room.newspaper.photo);
             VoicePacks.Want(new[] { Conv });
             GameClock.DayLabel = today.shortLabel;

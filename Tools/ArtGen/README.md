@@ -55,6 +55,7 @@ The UI (UI Toolkit) takes its art from this folder too. It reuses printed art fr
 | The phone and the hand that holds it (palm behind it, fingers and thumb in front) | `ui_art.py` (`phone_frame`, `phone_hand`) |
 | Call buttons, the slider's track, app tiles | `ui_art.py` (`call_buttons`, `icons`) |
 | The photos in the chats | `chat_photos.py` (writes `chat_*.png`) |
+| What is written in the room when the game is in Korean (cork board, wall calendar, laptop, notebook), and the calendar with the moved appointment | `tex_prints.py room` (writes `Assets/StreamingAssets/Room/*.jpg`; `RoomPrints.cs` lays them over the English pictures of the same name) |
 | The newspaper's photos, one per case | `news_photos.py [name…]` (writes `Assets/StreamingAssets/Photos/*.png`, and `news_photo.png` for a paper without a case); then print the desk papers again |
 | The app icons, the web page's logo and favicon | `app_icon.py` (writes `Assets/_Game/UI/Icon` and `Assets/WebGLTemplates/DontCallMe`), then **Build → Set Up Icon and Splash** |
 | The title logo and the title menu's icons (the Start button is the green 9-slice button, scaled up) | `ui_art.py` (`title_logo`, `title_icons`) |

@@ -361,7 +361,7 @@ def calendar(w=768, h=1152):
 
 
 def calendar_image(w=768, h=1152, lang="en", dentist_moved_to=None):
-    """The pharmacy calendar with Jiwoo's notes on it, in English or (lang="ko", for the board close-up) Korean.
+    """The pharmacy calendar with Jiwoo's notes on it, in English or (lang="ko": the room in Korean, the close-up) Korean.
 
     dentist_moved_to: the day Jiwoo moved the dentist to (Day 3's "dentist" case): the 8th is crossed
     out and that day is circled instead."""
@@ -458,7 +458,7 @@ def notes_atlas():
 
 
 def notes_image(lang="en"):
-    """The notes atlas, written in English or (lang="ko", for the board and drawer close-ups) Korean."""
+    """The notes atlas, written in English or (lang="ko": the room in Korean, the drawer's close-up) Korean."""
     ko = lang == "ko"
     size = atlas.SIZES["notes"][0]
     R = atlas.NOTES
@@ -599,7 +599,7 @@ def labels_atlas():
 
 
 def labels_image(lang="en"):
-    """The labels atlas; lang="ko" signs the bank card in Hangul (for the wallet close-up in Korean)."""
+    """The labels atlas; lang="ko" writes the laptop's lock screen, the notebook's label and the bank card's signature in Korean."""
     ko = lang == "ko"
     size = atlas.SIZES["labels"][0]
     R = atlas.LABELS
@@ -631,8 +631,12 @@ def labels_image(lang="en"):
     cv.ellipse(cx, y0 + 74, 34, 34, fill=(228, 220, 206), outline=(250, 246, 238), width=3)
     cv.ellipse(cx, y0 + 66, 12, 12, fill=hexc("6B5B6E"))
     cv.poly([(cx - 20, y0 + 100), (cx - 14, y0 + 84), (cx + 14, y0 + 84), (cx + 20, y0 + 100)], fill=hexc("6B5B6E"))
-    cv.text((cx, y0 + 132), "Kim Jiwoo", cv.font("Arial Rounded Bold.ttf", 30), (240, 236, 228), anchor="mm")
-    cv.text((cx, y0 + 166), "Touch ID or Enter Password", cv.font("Arial.ttf", 18), (220, 226, 236), anchor="mm")
+    if ko:
+        cv.text((cx, y0 + 132), "김지우", gothic(cv, 30, True), (240, 236, 228), anchor="mm")
+        cv.text((cx, y0 + 168), "Touch ID 또는 암호 입력", gothic(cv, 18), (220, 226, 236), anchor="mm")
+    else:
+        cv.text((cx, y0 + 132), "Kim Jiwoo", cv.font("Arial Rounded Bold.ttf", 30), (240, 236, 228), anchor="mm")
+        cv.text((cx, y0 + 166), "Touch ID or Enter Password", cv.font("Arial.ttf", 18), (220, 226, 236), anchor="mm")
 
     x0, y0, x1, y1 = R["thermostat"]
     cv.rect(x0, y0, x1, y1, fill=hexc("E8E4DA"))
@@ -681,8 +685,12 @@ def labels_image(lang="en"):
     x0, y0, x1, y1 = R["rulebook"]
     cv.rect(x0 - 32, y0 - 86, x1 + 32, y1 + 70, fill=hexc("B98D5C"))
     cv.rect(x0, y0, x1, y1, fill=hexc("FBF6E8"), outline=INK, width=2)
-    cv.text(((x0 + x1) / 2, y0 + 26), "RULES", cv.font("Arial Bold.ttf", 16), INK, anchor="mm")
-    cv.text(((x0 + x1) / 2, y0 + 66), "Stay safe", cv.font("Noteworthy.ttc", 26, index=1), BLUE_PEN, anchor="mm")
+    if ko:
+        cv.text(((x0 + x1) / 2, y0 + 26), "안전 수칙", gothic(cv, 17, True), INK, anchor="mm")
+        cv.text(((x0 + x1) / 2, y0 + 66), "조심 또 조심", cv.font(HAND_KO, 34), BLUE_PEN, anchor="mm")
+    else:
+        cv.text(((x0 + x1) / 2, y0 + 26), "RULES", cv.font("Arial Bold.ttf", 16), INK, anchor="mm")
+        cv.text(((x0 + x1) / 2, y0 + 66), "Stay safe", cv.font("Noteworthy.ttc", 26, index=1), BLUE_PEN, anchor="mm")
 
     x0, y0, x1, y1 = R["tissue"]
     cv.rect(x0, y0, x1, y1, fill=hexc("E9D2DA"))
@@ -704,6 +712,22 @@ def labels_image(lang="en"):
     cv.text((x0 + 368, y0 + 102), "COOLWIND", cv.font("Arial Black.ttf", 30), hexc("3E5476"), anchor="mm")
     cv.text((x0 + 368, y0 + 147), "에어컨  INVERTER", gothic(cv, 20, True), hexc("3E5476"), anchor="mm")
     return cv.result()
+
+
+ROOM_GAME = os.path.join(ROOT, "Assets", "StreamingAssets", "Room")                 # fetched when the room is in Korean
+
+
+def room_prints():
+    """What is written in the room, as the JPEGs the game lays over the English pictures (RoomPrints.cs): everything in
+    Korean, and in both languages the calendar on which Jiwoo has moved the dentist."""
+    os.makedirs(ROOM_GAME, exist_ok=True)
+    drawn = []
+    for name, img in (("T_Notes_Atlas_ko", notes_image("ko")), ("T_Labels_Atlas_ko", labels_image("ko")),
+                      ("T_Calendar_ko", calendar_image(lang="ko")), ("T_Calendar_moved", calendar_image(dentist_moved_to=22)),
+                      ("T_Calendar_moved_ko", calendar_image(lang="ko", dentist_moved_to=22))):
+        drawn.append(os.path.join(ROOM_GAME, name + ".jpg"))
+        img.convert("RGB").save(drawn[-1], quality=90, subsampling=0, optimize=True)
+    return drawn
 
 
 # ---------------------------------------------------------------- posters, rug, clock, TV, books, leaves
@@ -771,19 +795,18 @@ def posters_atlas():
     cw, rh = 512 / 6, 110
     for i, dname in enumerate(days):
         cv.text((x0 + cw * i + cw / 2, 140), dname, gothic(cv, 24, True), INK, anchor="mm")
-    classes = {(1, 0): ("Stats", "C8653E"), (3, 0): ("Stats", "C8653E"), (2, 1): ("Korean Lit", "4F6F98"),
-               (4, 1): ("Korean Lit", "4F6F98"), (1, 2): ("Design", "E3B04A"), (5, 3): ("Seminar", "5E8A4E"),
-               (2, 4): ("English", "A8473A"), (4, 3): ("Design", "E3B04A")}
+    classes = {(1, 0): ("통계학", "C8653E"), (3, 0): ("통계학", "C8653E"), (2, 1): ("국문학", "4F6F98"),
+               (4, 1): ("국문학", "4F6F98"), (1, 2): ("디자인", "E3B04A"), (5, 3): ("세미나", "5E8A4E"),
+               (2, 4): ("영어", "A8473A"), (4, 3): ("디자인", "E3B04A")}
     for r in range(6):
-        cv.text((x0 + cw / 2, 200 + r * rh + rh / 2), str(r + 1), gothic(cv, 24, True), INK, anchor="mm")
+        cv.text((x0 + cw / 2, 170 + r * rh + rh / 2), str(r + 1), gothic(cv, 24, True), INK, anchor="mm")
         for c in range(1, 6):
             bx, by = x0 + cw * c + 4, 170 + r * rh + 4
             cv.rect(bx, by, bx + cw - 8, by + rh - 8, outline=mix(INK, (246, 241, 228), 0.6), width=1)
             if (c, r) in classes:
                 name, col = classes[(c, r)]
                 cv.rect(bx + 3, by + 3, bx + cw - 11, by + rh - 11, fill=hexc(col))
-                cv.text((bx + (cw - 8) / 2, by + (rh - 8) / 2), name, cv.font("Noteworthy.ttc", 17, index=1), (250, 246, 236),
-                        anchor="mm")
+                cv.text((bx + (cw - 8) / 2, by + (rh - 8) / 2), name, gothic(cv, 23, True), (250, 246, 236), anchor="mm")
     img = cv.result()
     arr = np.asarray(img).astype(np.float32) * (0.93 + 0.08 * fbm(w, h, 88))[..., None]
     return save(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)), "T_Posters_Atlas")
@@ -1003,10 +1026,10 @@ def backdrop(w=2048, h=1024):
 
 def run():
     return [newspaper(), calendar(), notes_atlas(), photos_atlas(), labels_atlas(), posters_atlas(), rug_round(),
-            clock_face(), tv_screen(), book_spines(), leaves_atlas(), backdrop()]
+            clock_face(), tv_screen(), book_spines(), leaves_atlas(), backdrop()] + room_prints()
 
 
 if __name__ == "__main__":
     import sys
-    for p in (newspapers() if "papers" in sys.argv else run()):
+    for p in (newspapers() if "papers" in sys.argv else room_prints() if "room" in sys.argv else run()):
         print(p)
