@@ -12,6 +12,8 @@ namespace DontCallMe.Flow
         public MarkDef def;
         public string text;
         public string where;
+        /// <summary>The player noted what they saw on a video call, and it is not what was there.</summary>
+        public bool misread;
     }
 
     /// <summary>
@@ -183,7 +185,8 @@ namespace DontCallMe.Flow
         public bool IsMarked(string markId) => filed.Exists(f => f.def.id == markId);
 
         /// <summary>Circles the item, or lets go of it when it is circled already.</summary>
-        public void Toggle(MarkDef mark, string text, string where)
+        /// <param name="misread">What the player saw in it is wrong: it is filed all the same, and finds no clue.</param>
+        public void Toggle(MarkDef mark, string text, string where, bool misread = false)
         {
             if (mark == null)
                 return;
@@ -199,10 +202,11 @@ namespace DontCallMe.Flow
                 Changed?.Invoke();
                 return;
             }
-            var f = new FiledMark { def = mark, text = text, where = where };
+            var f = new FiledMark { def = mark, text = text, where = where, misread = misread };
             filed.Add(f);
-            PlaytestLog.Circle(mark, true);
-            ClueEvents.Raise(ClueEvent.Marked, mark.id);
+            PlaytestLog.Circle(mark, true, misread);
+            if (!misread)
+                ClueEvents.Raise(ClueEvent.Marked, mark.id);
             MarkFiled?.Invoke(f);
             Changed?.Invoke();
         }
@@ -213,16 +217,25 @@ namespace DontCallMe.Flow
         /// <summary>Circled things none of whose claims is in the notebook (not said yet, or not pinned).</summary>
         public List<FiledMark> Loose() => filed.FindAll(f => !HeardAny(f.def));
 
-        /// <summary>The notebook line an item goes under: the first of its claims that is in the notebook.</summary>
-        public NoteEntry EntryFor(MarkDef mark)
+        /// <summary>
+        /// The notebook line that shows an item just circled: the one the player has <paramref name="open"/>, if it goes there;
+        /// else the first of its claims that is still to be judged, or the first in the notebook.
+        /// </summary>
+        public NoteEntry EntryFor(MarkDef mark, NoteEntry open = null)
         {
+            NoteEntry first = null, unjudged = null;
             foreach (string claimId in mark.Claims)
             {
                 var entry = EntryOf(claimId);
-                if (entry != null)
+                if (entry == null)
+                    continue;
+                if (entry == open)
                     return entry;
+                first ??= entry;
+                if (StampOf(claimId) == Stamp.None)
+                    unjudged ??= entry;
             }
-            return null;
+            return unjudged ?? first;
         }
 
         bool HeardAny(MarkDef mark)
@@ -278,6 +291,26 @@ namespace DontCallMe.Flow
         }
 
         public List<string> SavedMarks() => filed.ConvertAll(f => f.def.id);
+
+        /// <summary>For the morning: the claims with a wrong look at the video under them.</summary>
+        public List<string> SavedMisread()
+        {
+            var list = new List<string>();
+            foreach (var f in filed)
+                if (f.misread)
+                    list.AddRange(f.def.Claims);
+            return list;
+        }
+
+        /// <summary>For the morning, on a Write day: the lines the player wrote down, each with the claim it makes, in the notebook's order.</summary>
+        public List<(string claim, string line)> SavedLines()
+        {
+            var list = new List<(string, string)>();
+            foreach (var e in entries)
+                if (e.claim != null && e.lines.Count > 0)
+                    list.Add((e.claim.id, e.lines[0]));
+            return list;
+        }
 
         /// <summary>For the day's record: the claims that were in the notebook at the end.</summary>
         public List<string> SavedNoted() => heard.ConvertAll(c => c.id);

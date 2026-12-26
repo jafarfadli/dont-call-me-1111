@@ -123,7 +123,8 @@ MonoBehaviour:
         Choi, 1F'
     - id: chat_fixed
       claim: hospital
-      also: []
+      also:
+      - account
       place: 4
       key: 'villa|The light is fixed. Rent as always, please: Nuri Bank 110-771-209944.'
     papers:
@@ -296,7 +297,8 @@ MonoBehaviour:
       key: Rent day! 450,000 won to Mr. Choi
     - id: chat_hospital
       claim: hospital
-      also: []
+      also:
+      - account
       place: 4
       key: 'villa|Good morning everyone. I''m going into Mangwon General Hospital
         today for my knee, back next week. My son Hyunwoo will look after the building
@@ -306,7 +308,8 @@ MonoBehaviour:
         - Choi, 1F'
     - id: cal_hospital
       claim: hospital
-      also: []
+      also:
+      - account
       place: 2
       key: Mr. Choi in hospital this week. His son Hyunwoo collects the rent (see
         the residents' chat)
@@ -1344,4 +1347,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Thursday 8 October
-  builtWith: 23
+  builtWith: 24

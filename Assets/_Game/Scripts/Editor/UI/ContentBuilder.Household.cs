@@ -38,6 +38,10 @@ namespace DontCallMe.Editor.UI
         static string Holiday => L("Substitute holiday", "대체공휴일");
         // Yuna's long weekend in Fukuoka (Day 4's case).
         static string YunaLanded => L("Landed in Fukuoka!!", "후쿠오카 도착!!");
+        // What Jiwoo and Yuna ate on Thursday: the plan in their chat, and the bill.
+        static string YunaPlan => L("Tteokbokki after class tomorrow?", "내일 수업 끝나고 떡볶이 ㄱ?");
+        static string TteokbokkiStall => L("Mangwon Market Tteokbokki", "망원시장 떡볶이");
+        const long TteokbokkiBill = 9000;
         static string YunaTripNote => L("Hangul Day · Yuna in Fukuoka till Sun", "한글날 · 유나 일요일까지 후쿠오카");
         static string LandlordGasWarning => L($"Don't send anything! Mapo City Gas never phones for money. The real number is on your bill: {GasOfficialNumber}.\n- Choi, 1F",
                                               $"절대 보내지 마세요! 마포도시가스는 전화로 돈을 요구하지 않아요. 진짜 번호는 고지서에 있는 {GasOfficialNumber}이에요.\n- 1층 최");
@@ -146,7 +150,7 @@ namespace DontCallMe.Editor.UI
             var yuna = Thread("yuna", yunaName, "pt_yuna", false);
             Chat(yuna, 10, 4, "18:55", yunaName, "pt_yuna", L("Tickets done!! Standing A-128 and A-129, 7 Nov", "티켓팅 성공!! 11월 7일 스탠딩 A-128, A-129"));
             Mine(yuna, 4, "19:01", L("I owe you 55,000 won, sending it on payday", "5만 5천 원 월급날 보낼게"));
-            Chat(yuna, 10, 7, "12:14", yunaName, "pt_yuna", L("Tteokbokki after class tomorrow?", "내일 수업 끝나고 떡볶이 ㄱ?"));
+            Chat(yuna, 10, 7, "12:14", yunaName, "pt_yuna", YunaPlan);
             Mine(yuna, 7, "12:20", L("Yes!! 2pm?", "콜!! 2시?"));
             Chat(yuna, 10, 8, "22:40", yunaName, "pt_yuna", L("Flight's at 7 tomorrow!! Fukuoka with my cousin Somin till Sunday. Ramen photos incoming", "내일 7시 비행기!! 사촌 소민이랑 일요일까지 후쿠오카. 라멘 사진 기대해"));
             Mine(yuna, 8, "22:44", L("Jealous!! Bring me back something", "부럽다!! 선물 사 와"));
@@ -213,6 +217,7 @@ namespace DontCallMe.Editor.UI
             Tx(10, 6, "09:03", L("Mangwon Roasters", "망원로스터스"), card, -4500);
             Tx(10, 7, "12:40", L("Hanbit Univ. cafeteria", "한빛대 학생식당"), card, -8900);
             Tx(10, 8, "09:10", L("Mangwon Roasters", "망원로스터스"), card, -4500);
+            Tx(10, 8, "14:36", TteokbokkiStall, card, -TteokbokkiBill);
             NewestFirst(p.bank.transactions);
             p.bank.accounts = new List<BankAccount>
             {

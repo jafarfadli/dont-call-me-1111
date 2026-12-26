@@ -87,11 +87,14 @@ namespace DontCallMe.Flow
         public static void Log(string kind, string target = "", string detail = "") => Write(kind, target, detail);
 
         /// <summary>Something circled for the notebook (or let go of).</summary>
-        public static void Circle(MarkDef mark, bool on)
+        public static void Circle(MarkDef mark, bool on, bool misread = false)
         {
             if (on && firstCircleAt < 0f)
                 firstCircleAt = Time.time;
-            Write(on ? "circle" : "uncircle", mark.id, mark.claim, ("place", mark.place.ToString()));
+            if (mark.place == MarkPlace.Video && on)
+                Write("circle", mark.id, mark.claim, ("place", mark.place.ToString()), ("misread", misread));
+            else
+                Write(on ? "circle" : "uncircle", mark.id, mark.claim, ("place", mark.place.ToString()));
         }
 
         static void OnLook(ClueEvent kind, string target)

@@ -377,11 +377,15 @@ MonoBehaviour:
     accounts:
     - name: "\uB204\uB9AC \uC785\uCD9C\uAE08\uD1B5\uC7A5"
       number: 110-302-558814
-      balance: 1270900
+      balance: 1261900
     - name: "\uB4F1\uB85D\uAE08 \uC801\uAE08"
       number: 110-302-558990
       balance: 3000000
     transactions:
+    - when: "\uC624\uB298 14:36"
+      counterparty: "\uB9DD\uC6D0\uC2DC\uC7A5 \uB5A1\uBCF6\uC774"
+      memo: "\uCCB4\uD06C\uCE74\uB4DC"
+      amount: -9000
     - when: "\uC624\uB298 09:10"
       counterparty: "\uB9DD\uC6D0\uB85C\uC2A4\uD130\uC2A4"
       memo: "\uCCB4\uD06C\uCE74\uB4DC"

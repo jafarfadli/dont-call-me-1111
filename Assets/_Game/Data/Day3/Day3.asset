@@ -112,7 +112,8 @@ MonoBehaviour:
       key: AliStar data leak
     - id: chat_courier
       claim: held
-      also: []
+      also:
+      - account
       place: 4
       key: 'hangang|[Hangang Express] Your overseas parcel HX-5520-1183-KR has cleared
         customs (taxes paid by the seller). Delivery: Fri 9 Oct, 14:00-18:00. Nothing
@@ -303,7 +304,8 @@ MonoBehaviour:
       key: AliStar data leak
     - id: chat_courier
       claim: held
-      also: []
+      also:
+      - account
       place: 4
       key: "hangang|[Hangang Express] Your overseas parcel HX-5520-1183-KR is held
         at Incheon customs: duty and VAT \u20A956,600. Pay by 17:00 today to our
@@ -345,8 +347,8 @@ MonoBehaviour:
 
         "When duty is
         due, we send a notice and call from 1588-5520," said Yoon Seora of the courier''s
-        customs desk. "The account is always a virtual account in our name." "Customers
-        who check that first are doing exactly the right thing."
+        customs desk. "The account is always a virtual account in our name." Customers
+        who check that first, Yoon added, "are doing exactly the right thing."
 
 
         Personal
@@ -1847,4 +1849,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Friday 9 October
-  builtWith: 23
+  builtWith: 24

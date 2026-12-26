@@ -57,6 +57,8 @@ namespace DontCallMe.UI
         VisualElement verdictStamp;
         VisualElement buttons;
         VisualElement spot;
+        /// <summary>What the light is waiting for, written where the stamp will land.</summary>
+        Label asks;
         VisualElement afterRedPen;
         HelpCard help;
         /// <summary>The morning, step by step: when each comes, in milliseconds after the page opened, and how far it has got.</summary>
@@ -166,11 +168,13 @@ namespace DontCallMe.UI
             {
                 Aim(truthStamp, false);
                 spot.AddToClassList("end-spot--on");
+                AskInTheLight(Loc.T("Who really called?"), truthStamp);
                 Sound(Sfx.Suspense);
             });
             // Who really called: the stamp comes down in the light and the headline appears with it.
             At(truthAt, () =>
             {
+                AskInTheLight(null);
                 Slam(truthStamp);
                 Sfx.Play(Sfx.Reveal);
                 headline?.AddToClassList("end-late--in");
@@ -179,11 +183,13 @@ namespace DontCallMe.UI
             At(verdictAt - (long)(Sfx.RollSeconds * 1000f), () =>
             {
                 Aim(verdictStamp, true);
+                AskInTheLight(Loc.T("And your call?"), verdictStamp);
                 Sound(Sfx.Roll);
             });
             // Was the player right.
             At(verdictAt, () =>
             {
+                AskInTheLight(null);
                 Slam(verdictStamp);
                 Sfx.Play(goodCall ? Sfx.RevealGood : Sfx.RevealBad);
             });
@@ -277,6 +283,17 @@ namespace DontCallMe.UI
             }
             var to = stamp.layout.center;
             spot.style.translate = new Translate(to.x - first.x, to.y - first.y);
+        }
+
+        /// <summary>The question a stamp is about to answer, written where it will land; null once it is there.</summary>
+        void AskInTheLight(string question, VisualElement stamp = null)
+        {
+            asks.EnableInClassList("end-ask--in", question != null);
+            if (question == null)
+                return;
+            asks.text = question;
+            asks.style.left = stamp.layout.center.x;
+            asks.style.top = stamp.layout.center.y;
         }
 
         VisualElement BuildRule(DayVariant variant)
@@ -481,7 +498,11 @@ namespace DontCallMe.UI
             // the screen is laid out; it is drawn over everything before it (the paper, the case's head).
             spot = UIKit.Div("end-spot");
             spot.pickingMode = PickingMode.Ignore;
+            asks = UIKit.Text("", "end-ask");
+            asks.style.whiteSpace = WhiteSpace.NoWrap;
+            asks.pickingMode = PickingMode.Ignore;
             stamps.Add(spot);
+            stamps.Add(asks);
             stamps.Add(truthStamp);
             stamps.Add(verdictStamp);
             card.Add(stamps);
@@ -545,7 +566,9 @@ namespace DontCallMe.UI
         /// <summary>
         /// The case notebook gone over by the paper: every claim the caller made, the stamp the player gave it (or
         /// "?"), a tick or a cross for the stamp, and the truth with where it could be seen, in red where the stamp was
-        /// wrong. A claim left without a stamp was not wrong: it gets neither. The lines come in one by one after the verdict.
+        /// wrong. A claim left without a stamp was not wrong: it gets neither. On a Write day it is the player's own page:
+        /// the lines they wrote down, in their order and words, then the claims they never did. The lines come in one by
+        /// one after the verdict.
         /// </summary>
         VisualElement BuildRedPen(ConversationData conv, DayResult result)
         {
@@ -554,17 +577,25 @@ namespace DontCallMe.UI
                 return list;
             // On a Write day the player chose what went into the notebook: say which claims never did.
             bool wrote = result.day != null && result.day.help == NotebookHelp.Write;
-            for (int i = 0; i < conv.claims.Count; i++)
+            var claims = new List<ClaimDef>(conv.claims);
+            int Page(ClaimDef c)
             {
-                var claim = conv.claims[i];
+                int at = result.written.FindIndex(w => w.claim == c.id);
+                return at >= 0 ? at : result.written.Count + conv.claims.IndexOf(c);
+            }
+            claims.Sort((a, b) => Page(a).CompareTo(Page(b)));
+            for (int i = 0; i < claims.Count; i++)
+            {
+                var claim = claims[i];
                 bool missed = wrote && !result.noted.Contains(claim.id);
+                string own = result.written.Find(w => w.claim == claim.id).line;
                 var stamp = CaseNotebook.ParseStamp(result.stamps, claim.id);
                 bool right = stamp == (claim.truth ? Flow.Stamp.True : Flow.Stamp.False);
                 bool open = stamp == Flow.Stamp.None;
                 var line = UIKit.Div("end-clue", "end-claim", right ? "end-clue--found" : "end-clue--missed", right || open ? null : "end-claim--wrong");
                 var top = UIKit.Div("end-claim__top");
-                top.Add(UIKit.Text((i + 1).ToString(), "end-claim__n"));
-                top.Add(UIKit.Text(claim.text, "end-claim__quote"));
+                top.Add(UIKit.Text(missed ? "" : (i + 1).ToString(), "end-claim__n"));
+                top.Add(UIKit.Text(own != null ? NotebookView.Brief("\"" + own + "\"") : claim.text, "end-claim__quote"));
                 var yours = stamp == Flow.Stamp.True ? UIKit.Text(Loc.T("TRUE"), "end-claim__stamp", "end-claim__stamp--true")
                           : stamp == Flow.Stamp.False ? UIKit.Text(Loc.T("FALSE"), "end-claim__stamp", "end-claim__stamp--false")
                           : UIKit.Text("?", "end-claim__stamp");
@@ -574,6 +605,8 @@ namespace DontCallMe.UI
                 var pen = UIKit.Div("end-claim__pen");
                 pen.Add(open ? UIKit.Div("end-clue__open") : UIKit.Icon(right ? "ic_check" : "ic_cross", "end-clue__icon"));
                 string before = missed ? Loc.T("You never wrote this one down.") + " " : open ? Loc.T("You left this one open.") + " " : "";
+                if (result.misread.Contains(claim.id))
+                    before += Loc.T("You misread the video.") + " ";
                 pen.Add(UIKit.Balanced(UIKit.Text(before + claim.note, "end-claim__note")));
                 line.Add(pen);
                 list.Add(line);
@@ -647,7 +680,7 @@ namespace DontCallMe.UI
             }
             card.Add(table);
 
-            long start = StartingSavings(catalog);
+            long start = StartingSavings(catalog, days);
             long end = days.Count > 0 ? days[days.Count - 1].savingsAfter : start;
             var stats = UIKit.Div("end-card__stats", "week-stats");
             stats.Add(Stat(Loc.T("Right calls"), $"{right}/{days.Count}", null));
@@ -657,12 +690,12 @@ namespace DontCallMe.UI
             // What carries over to another week: the truths still face down, the cards still to win.
             var (seenTruths, allTruths) = CaseBook.Count(catalog);
             var (wonCards, allCards) = TrickCards.Count(catalog);
-            card.Add(UIKit.Text(Loc.F("Cases seen {0} of {1}  ·  Trick cards {2} of {3}  ·  both kept for your next week", seenTruths, allTruths, wonCards, allCards), "week-collection"));
+            card.Add(UIKit.Text(Loc.F("Cases seen {0} of {1}  ·  Trick cards {2} of {3}  ·  you keep both when you play another week", seenTruths, allTruths, wonCards, allCards), "week-collection"));
 
             // Beside the table: how the week is rated, and what it taught.
             var side = UIKit.Div("week-side");
             both.Add(side);
-            bool good = Rating(right, days.Count, out string rating);
+            bool good = Rating(right, days, out string rating);
             var verdict = UIKit.Div("week-rating", "paper");
             var stamps = UIKit.Div("end-card__stamps");
             var stamp = Stamp(Loc.T(rating), good, -4f, true);
@@ -710,17 +743,20 @@ namespace DontCallMe.UI
             rules.schedule.Execute(() => rules.AddToClassList("end--in")).ExecuteLater(900 + 350 * days.Count + 900);
         }
 
-        /// <summary>The week's stamp. True for the two good ones.</summary>
-        static bool Rating(int right, int days, out string rating)
+        /// <summary>The week's stamp. True for the good ones. (A demo's short week may have met no scam to be proof against.)</summary>
+        static bool Rating(int right, IReadOnlyList<DayRecord> days, out string rating)
         {
-            rating = right == days && days > 0 ? "SCAM-PROOF" : right >= days - 1 && days > 1 ? "CAREFUL" : "AT RISK";
+            bool met = false;
+            foreach (var r in days)
+                met |= r.scam;
+            rating = right == days.Count && right > 0 ? met ? "SCAM-PROOF" : "WELL JUDGED" : right >= days.Count - 1 && days.Count > 1 ? "CAREFUL" : "AT RISK";
             return rating != "AT RISK";
         }
 
-        static long StartingSavings(DayCatalog catalog)
+        /// <summary>The money on the accounts when the week's first day began.</summary>
+        static long StartingSavings(DayCatalog catalog, IReadOnlyList<DayRecord> days)
         {
-            var first = catalog != null ? catalog.Get(GameRun.FirstDay) ?? catalog.Get(GameRun.FirstDay + 1) : null;
-            var phone = first != null && first.variants.Count > 0 ? first.variants[0].phone : null;
+            var phone = catalog != null && days.Count > 0 ? catalog.Get(days[0].day)?.Variant(days[0].variant)?.phone : null;
             long total = 0;
             if (phone != null)
                 foreach (var a in phone.bank.accounts)

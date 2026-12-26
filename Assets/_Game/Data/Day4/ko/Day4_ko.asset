@@ -103,7 +103,8 @@ MonoBehaviour:
       key: wave
     - id: chat_yuna
       claim: stolen
-      also: []
+      also:
+      - yuna
       place: 4
       key: "yuna|\uB77C\uBA58 \uC904 40\uBD84\uC9F8. \uC774\uAC70 \uB9DE\uC544??"
     - id: call_quiz
@@ -112,6 +113,17 @@ MonoBehaviour:
       place: 8
       key: "\uC9C0\uC6B0\uC57C, \uB098 \uC9C0\uAC11\uB3C4 \uC5C6\uC774 \uC77C\uBCF8\uC5D0
         \uAC07\uD614\uB294\uB370 \uC9C0\uAE08 \uD034\uC988\uB97C \uB0B4?"
+    - id: chat_plan
+      claim: yuna
+      also: []
+      place: 4
+      key: "yuna|\uB0B4\uC77C \uC218\uC5C5 \uB05D\uB098\uACE0 \uB5A1\uBCF6\uC774
+        \u3131?"
+    - id: tx_tteokbokki
+      claim: yuna
+      also: []
+      place: 5
+      key: "\uB9DD\uC6D0\uC2DC\uC7A5 \uB5A1\uBCF6\uC774|-9000"
     - id: chat_landed
       claim: yuna
       also: []
@@ -310,7 +322,8 @@ MonoBehaviour:
       key: wave
     - id: chat_yuna
       claim: stolen
-      also: []
+      also:
+      - yuna
       place: 4
       key: "yuna|\uC9C0\uC6B0\uC57C!! \uD558\uCE74\uD0C0\uC5ED\uC5D0\uC11C \uAC00\uBC29
         \uB0A0\uCE58\uAE30\uB2F9\uD588\uC5B4. \uD3F0, \uC9C0\uAC11, \uCE74\uB4DC
@@ -322,6 +335,17 @@ MonoBehaviour:
       place: 8
       key: "\uC2DC\uC7A5 \uB5A1\uBCF6\uC774. \uB108 \uC5B4\uBB35 \uBA39\uB2E4\uAC00
         \uD600 \uB370\uC5C8\uC796\uC544."
+    - id: chat_plan
+      claim: yuna
+      also: []
+      place: 4
+      key: "yuna|\uB0B4\uC77C \uC218\uC5C5 \uB05D\uB098\uACE0 \uB5A1\uBCF6\uC774
+        \u3131?"
+    - id: tx_tteokbokki
+      claim: yuna
+      also: []
+      place: 5
+      key: "\uB9DD\uC6D0\uC2DC\uC7A5 \uB5A1\uBCF6\uC774|-9000"
     - id: chat_landed
       claim: yuna
       also: []
@@ -1752,4 +1776,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: "10\uC6D4 10\uC77C \uD1A0\uC694\uC77C"
-  builtWith: 23
+  builtWith: 24

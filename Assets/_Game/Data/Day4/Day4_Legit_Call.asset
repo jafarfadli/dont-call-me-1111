@@ -419,9 +419,12 @@ MonoBehaviour:
   video:
     face: vc_yuna
     faked: 0
-    faceNote: Her lips move with her words. The picture is grainy, but her face holds
-      steady.
-    waveNote: Her hand covered her face as it passed. Nothing slid or flickered.
+    lips:
+      real: Her lips move with her words.
+      faked: Her lips keep moving after her voice stops.
+    wave:
+      real: Her hand covered her face as it passed.
+      faked: Her face stayed on top of her hand.
   training:
     kind: 
     title: 

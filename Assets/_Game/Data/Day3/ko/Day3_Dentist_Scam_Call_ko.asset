@@ -33,8 +33,8 @@ MonoBehaviour:
   - id: appointment
     text: "\"\uC624\uB298 18:30 \uC608\uC57D \uB9DE\uC73C\uC2DC\uC8E0.\""
     truth: 0
-    note: "\uAC70\uC9D3. \uADF8\uB0A0 \uC544\uCE68 22\uC77C\uB85C \uC62E\uAE30\uACE0
-      \uB2EC\uB825\uC5D0 \uC801\uC5B4 \uB450\uC5C8\uB2E4."
+    note: "\uAC70\uC9D3. \uB2EC\uB825\uC5D0 \uADF8\uB0A0 \uC544\uCE68 22\uC77C\uB85C
+      \uC62E\uACBC\uB2E4\uACE0 \uC801\uD600 \uC788\uC5C8\uB2E4."
     trick: leaked_list
   - id: deposit
     text: "\"\uC800\uB141 \uC9C4\uB8CC\uB294 \uC608\uC57D\uAE08 3\uB9CC \uC6D0\uC774
@@ -431,8 +431,12 @@ MonoBehaviour:
   video:
     face: 
     faked: 0
-    faceNote: 
-    waveNote: 
+    lips:
+      real: 
+      faked: 
+    wave:
+      real: 
+      faked: 
   training:
     kind: 
     title: 

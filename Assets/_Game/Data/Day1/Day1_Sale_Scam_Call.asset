@@ -410,8 +410,12 @@ MonoBehaviour:
   video:
     face: 
     faked: 0
-    faceNote: 
-    waveNote: 
+    lips:
+      real: 
+      faked: 
+    wave:
+      real: 
+      faked: 
   training:
     kind: 
     title: 

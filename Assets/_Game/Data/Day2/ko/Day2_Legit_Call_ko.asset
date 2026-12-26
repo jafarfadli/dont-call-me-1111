@@ -32,7 +32,7 @@ MonoBehaviour:
     text: "\"\uC544\uBC84\uC9C0\uAC00 \uC624\uB298 \uC544\uCE68 \uC785\uC6D0\uD558\uC168\uC5B4\uC694.\""
     truth: 1
     note: "\uC0AC\uC2E4. 08:10 \uC785\uC8FC\uBBFC \uCC44\uD305\uC5D0 \uC9C1\uC811
-      \uC37C\uACE0, \uB2EC\uB825\uC5D0\uB3C4 \uC801\uC5B4 \uB450\uC5C8\uB2E4."
+      \uC37C\uACE0, \uB2EC\uB825\uC5D0\uB3C4 \uC801\uD600 \uC788\uC5C8\uB2E4."
     trick: emergency
   - id: account
     text: "\"\uC774\uBC88 \uB2EC \uC6D4\uC138\uB294 \uC81C \uACC4\uC88C\uB85C \uBCF4\uB0B4
@@ -461,8 +461,12 @@ MonoBehaviour:
   video:
     face: 
     faked: 0
-    faceNote: 
-    waveNote: 
+    lips:
+      real: 
+      faked: 
+    wave:
+      real: 
+      faked: 
   training:
     kind: 
     title: 

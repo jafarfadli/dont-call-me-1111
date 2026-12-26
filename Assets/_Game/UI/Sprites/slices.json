@@ -190,6 +190,33 @@
    ]
   },
   {
+   "name": "sheet_bill",
+   "border": [
+    66,
+    66,
+    40,
+    40
+   ]
+  },
+  {
+   "name": "sheet_contract",
+   "border": [
+    44,
+    44,
+    50,
+    50
+   ]
+  },
+  {
+   "name": "sheet_slip",
+   "border": [
+    66,
+    66,
+    40,
+    40
+   ]
+  },
+  {
    "name": "slider_track",
    "border": [
     52,

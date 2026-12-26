@@ -981,7 +981,8 @@ def drawer():
     edge = wobble([(rim + 17, h), (rim + 17, rim + 20), (w, rim + 20)], 1.0, rng, step=9.0)
     dusk.poly([(0, h), (0, 0), (w, 0)] + edge[::-1], fill=(30, 14, 22, 92))
 
-    # What gathers in a drawer: a pencil, an eraser, two paper clips.
+    # What gathers in a drawer: a pencil, an eraser, two paper clips, and what a small paper leaves in sight: a ruler,
+    # a roll of tape, two coins and a rubber band.
     things, shade_ = Canvas(w, h, ss=2, mode="RGBA", bg=(0, 0, 0, 0)), Canvas(w, h, ss=2, mode="RGBA", bg=(0, 0, 0, 0))
 
     def turned(pts, cx, cy, deg):
@@ -1018,6 +1019,45 @@ def drawer():
         things.line(q, INK + (255,), 5.6)
         things.line(q, hexc("C3C8D0") + (255,), 2.6)
 
+    # The ruler lies askew: ticks along its upper edge, a longer one every fifth, and a hole at the end.
+    cx, cy, deg = 716, 640, -7
+    piece(rrect(-250, -27, 250, 27, 6), hexc("D9B878"), cx, cy, deg)
+    things.line(turned([(-243, -13), (243, -13)], cx, cy, deg), hexc("E9CE97") + (255,), 5.0, caps=False)
+    for i in range(46):
+        x = -226 + i * 10
+        things.line(turned([(x, -26), (x, -8 if i % 5 == 0 else -16)], cx, cy, deg), hexc("5F3B22") + (255,), 2.0 if i % 5 == 0 else 1.4, caps=False)
+    things.poly(turned([(236 + 6 * math.cos(t), 8 + 6 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 20)], cx, cy, deg), fill=INK + (255,))
+
+    def disc(x, y, r, fill, width=2.8):
+        round_ = [(x + r * math.cos(t), y + r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 48)]
+        things.poly(round_, fill=fill + (255,))
+        things.line(wobble(round_, 0.35, rng, step=6.0), INK + (255,), width)
+
+    # A roll of paper tape, seen from above, with its end sticking out.
+    cx, cy = 1066, 548
+    shade_.ellipse(cx + 6, cy + 8, 54, 54, fill=(30, 14, 22, 120))
+    piece([(-6, -54), (58, -54), (64, -46), (58, -40), (6, -40)], hexc("8FB3A6"), cx, cy, 0, 2.4)
+    disc(cx, cy, 54, hexc("8FB3A6"))
+    for r in (47, 41):
+        things.ellipse(cx, cy, r, r, outline=hexc("6E9488") + (255,), width=1.6)
+    disc(cx, cy, 34, hexc("CFAE7E"))
+    disc(cx, cy, 27, hexc("6B452B"), 2.4)
+    things.poly([(cx + 27 * math.cos(t), cy + 27 * math.sin(t)) for t in np.linspace(2.6, 5.2, 24)] + [(cx + 21 * math.cos(t), cy + 23 * math.sin(t)) for t in np.linspace(5.2, 2.6, 24)],
+                fill=hexc("4A2D1D") + (255,))
+
+    # Two coins, one half over the other.
+    for x, y, r, fill, rim_, mark, worth in ((430, 716, 25, "B9774A", "D49A69", "7E4826", "10"), (466, 694, 29, "C5C9CF", "E4E7EA", "767C86", "500")):
+        shade_.ellipse(x + 4, y + 6, r, r, fill=(30, 14, 22, 120))
+        disc(x, y, r, hexc(fill), 2.6)
+        things.ellipse(x, y, r * 0.8, r * 0.8, outline=hexc(rim_) + (255,), width=1.8)
+        things.text((x, y), worth, things.font("DoHyeon-Regular.ttf", r * 0.86), hexc(mark) + (255,), anchor="mm")
+
+    # A rubber band where it fell.
+    band = [(968 + 50 * math.cos(t) + 7 * math.cos(2 * t + 0.5), 726 + 22 * math.sin(t) + 6 * math.sin(2 * t + 1.1)) for t in np.linspace(0, 2 * math.pi, 60)]
+    shade_.line([(x + 3, y + 4) for x, y in band], (30, 14, 22, 110), 4.4)
+    things.line(band, INK + (255,), 7.0)
+    things.line(band, hexc("C8574A") + (255,), 3.6)
+
     out = cv.result()
     out.alpha_composite(dusk.result())
     out.alpha_composite(shade_.result())
@@ -1045,6 +1085,66 @@ def drawer():
     walls.line(wobble(inner + [inner[0]], 0.6, rng, step=8.0), INK + (255,), 3.6)
     out.alpha_composite(walls.result())
     save(out.convert("RGB"), "drawer_inside")
+
+
+def drawer_papers():
+    """The sheets of the papers in it (DocumentKind): the gas bill and the courier's slip carry their company's colour
+    and mark on a band at the top, the lease a contract's thin double border, and the landlord's seal in red."""
+    def headed(name, colour, mark, seed):
+        w, h, m = 220, 190, 10
+        x0, y0, x1, y1, line = m, m, w - m - 4, h - m - 5, 58
+        ss = 3
+        img = framed(w, h, PAPER_LIGHT, radius=10, ink_w=3, shadow=(4, 5), seed=seed).resize((w * ss, h * ss), Image.LANCZOS)
+        # The band lies inside the sheet's outline, which is drawn over it again.
+        mask = Image.new("L", img.size, 0)
+        ImageDraw.Draw(mask).polygon([(x * ss, y * ss) for x, y in rrect(x0 + 1, y0 + 1, x1 - 1, y1 - 1, 9)], fill=255)
+        ImageDraw.Draw(mask).rectangle([0, line * ss, img.width, img.height], fill=0)
+        img.paste(Image.new("RGBA", img.size, colour + (255,)), (0, 0), mask)
+        d = ImageDraw.Draw(img)
+        rng = np.random.default_rng(seed)
+        rim = wobble(rrect(x0, y0, x1, y1, 10), 0.9, rng, step=3)
+        for pts in (rim + [rim[0]], [(x0, line), (x1, line)]):
+            d.line([(x * ss, y * ss) for x, y in pts], fill=INK + (255,), width=3 * ss, joint="curve")
+        cv = Canvas(w, h, ss=ss, mode="RGBA", bg=(0, 0, 0, 0))
+        mark(cv, 40, 34)
+        img.alpha_composite(cv.img)
+        save(img.resize((w, h), Image.LANCZOS), name, (66, 66, 40, 40))
+
+    def flame(cv, x, y):
+        outer = [(1, -18), (1, -18), (5, -9), (11, -2), (11, 9), (4, 16), (-6, 15), (-12, 7), (-10, -3), (-6, -6), (-4, -2), (-2, -9)]
+        inner = [(1, -5), (1, -5), (6, 3), (5, 11), (0, 13), (-5, 10), (-5, 4)]
+        for pts, fill in ((outer, hexc("FBF4E4")), (inner, hexc("6FA0C8"))):
+            # Corners cut off three times over make a curve; the tip is there twice and stays a tip.
+            for _ in range(3):
+                pts = [(p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k) for p, q in zip(pts, pts[1:] + pts[:1]) for k in (0.25, 0.75)]
+            cv.poly([(x + px, y + py) for px, py in pts], fill=fill + (255,))
+
+    def parcel(cv, x, y):
+        cv.poly(rrect(x - 14, y - 12, x + 14, y + 12, 3), fill=hexc("D9A766") + (255,), outline=INK + (255,), width=2)
+        cv.line([(x - 14, y - 4), (x + 14, y - 4)], INK + (255,), 1.8)
+        cv.rect(x - 3, y - 12, x + 3, y, fill=hexc("F4EAD2") + (255,), outline=INK + (255,), width=1.4)
+
+    headed("sheet_bill", hexc("B8602F"), flame, 21)
+    headed("sheet_slip", hexc("2F4A6E"), parcel, 22)
+
+    w = h = 200
+    sheet = framed(w, h, PAPER_LIGHT, radius=6, ink_w=3, shadow=(4, 5), seed=23)
+    d = ImageDraw.Draw(sheet)
+    for inset, width, tone in ((9, 2, "A98F63"), (14, 1, "C4AE85")):
+        d.rectangle([10 + inset, 10 + inset, w - 15 - inset, h - 16 - inset], outline=hexc(tone) + (255,), width=width)
+    save(sheet, "sheet_contract", (44, 44, 50, 50))
+
+    # A name seal as Korean contracts carry it: the four syllables in a ring, pressed a little unevenly.
+    cv = Canvas(120, 120, ss=4, mode="RGBA", bg=(0, 0, 0, 0))
+    red = hexc("B8453A") + (255,)
+    cv.ellipse(60, 60, 51, 51, outline=red, width=5)
+    font = cv.font("NanumMyeongjo-Bold.ttf", 40)
+    for x, y, c in ((78, 41, "최"), (78, 80, "영"), (42, 41, "식"), (42, 80, "인")):
+        cv.d.text((x * cv.ss, y * cv.ss), c, font=font, fill=red, anchor="mm", stroke_width=int(1.1 * cv.ss), stroke_fill=red)
+    arr = np.asarray(cv.result()).astype(np.float32)
+    press = fbm(120, 120, 29, octaves=((3, 0.6), (11, 0.4)))
+    arr[..., 3] *= np.clip(0.55 + 0.75 * press, 0, 1) * (0.9 + 0.1 * np.random.default_rng(4).random(arr.shape[:2]))
+    save(Image.fromarray(arr.astype(np.uint8), "RGBA").rotate(7, expand=True, resample=Image.BICUBIC), "seal_landlord")
 
 
 # ---------------------------------------------------------------- phone wallpaper
@@ -1135,6 +1235,7 @@ def run():
     video_faces()
     documents()
     drawer()
+    drawer_papers()
     wallpaper()
     menu_glyphs()
     title_icons()

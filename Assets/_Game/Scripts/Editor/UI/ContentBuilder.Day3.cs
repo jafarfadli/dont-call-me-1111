@@ -117,7 +117,8 @@ namespace DontCallMe.Editor.UI
                 MarkLine("slip_line", "courier", SlipTitle, L("Hangang Express has one number for everything, deliveries and customs: 1588-5520.", "한강익스프레스의 배송·통관 문의 번호는 하나입니다: 1588-5520")),
                 MarkCheck("check_number", "courier", scam ? Day3ScamNumber : Day3LegitNumber),
                 MarkNews("news_leak", "courier", L("AliStar data leak", "알리스타 개인정보 유출")),
-                MarkChat("chat_courier", "held", CourierChat, courierSays),
+                // The notice names the account, or says there is nothing to pay.
+                MarkChat("chat_courier", "held", CourierChat, courierSays).Also("account"),
                 MarkNote("cal_parcel", "held", calendarSays),
                 MarkChat("chat_shop", "held", ShopChat, shopSays),
                 MarkCheck("check_account", "account", account),
@@ -344,7 +345,7 @@ namespace DontCallMe.Editor.UI
             {
                 Paper(Outcome.GoAlong, L("Shopping abroad: when the duty is real", "해외직구, 진짜 관세일 때"),
                       L("Couriers say more overseas orders are held for duty, and that customers are right to check before paying.", "택배사들은 관세 보류 택배가 늘고 있다며, 내기 전에 확인하는 것이 옳다고 말한다."),
-                      lead + "\n\n" + desk + L(" \"Customers who check that first are doing exactly the right thing.\"", " 그는 \"이걸 먼저 확인하는 고객이야말로 제대로 하는 것\"이라고 덧붙였다.") + "\n\n" + rule,
+                      lead + "\n\n" + desk + L(" Customers who check that first, Yoon added, \"are doing exactly the right thing.\"", " 그는 \"이걸 먼저 확인하는 고객이야말로 제대로 하는 것\"이라고 덧붙였다.") + "\n\n" + rule,
                       L("The duty was real: the courier's notice, AliStar's message, the official number and the account name all matched.", "관세는 진짜였다. 택배사 알림, 알리스타 메시지, 공식 번호, 예금주 이름이 모두 일치했다.")),
                 Paper(Outcome.Refuse, L("Real duty notices ignored after a wave of scams", "사기 기승에 진짜 관세 안내도 외면"),
                       L("Parcels pile up at Incheon as customers hang up on real customs calls.", "고객들이 진짜 통관 전화마저 끊으면서 인천에 택배가 쌓이고 있다."),

@@ -131,7 +131,7 @@ namespace DontCallMe.Data
     /// <c>_talk</c>, <c>_talk2</c> (the mouth open), <c>_blink</c>, <c>_wave1</c> to <c>_wave3</c> (a hand
     /// passing in front of the face); a faked face also has <c>_fake_wave1</c> to <c>_fake_wave3</c>
     /// (the face drawn over the hand) and <c>_fake_glitch</c>. The face and the wave can be circled
-    /// for the notebook (<see cref="MarkPlace.Video"/>, keys "face" and "wave").
+    /// for the notebook (<see cref="MarkPlace.Video"/>, keys "face" and "wave"); the player says what they see there.
     /// </summary>
     [Serializable]
     public class VideoCall
@@ -139,10 +139,23 @@ namespace DontCallMe.Data
         public string face;
         [Tooltip("Someone else's face put on the caller by software: the lips trail the voice, the edges shimmer, and a hand in front of the face does not cover it.")]
         public bool faked;
-        [Tooltip("What circling the face files in the notebook: what the player sees as the caller talks.")]
-        [TextArea(1, 3)] public string faceNote;
-        [Tooltip("What circling the wave files: what happened when the hand passed in front of the face.")]
-        [TextArea(1, 3)] public string waveNote;
+        [Tooltip("What can be seen as the caller talks: the lips with the voice, or behind it.")]
+        public Sighting lips = new Sighting();
+        [Tooltip("What can be seen when the hand passes in front of the face.")]
+        public Sighting wave = new Sighting();
+    }
+
+    /// <summary>
+    /// Two notes the player can take on something seen on a video call, one for a caller's own face and one for a face put on
+    /// by software. Both are offered; the player looks and picks one, and the notebook files that.
+    /// </summary>
+    [Serializable]
+    public class Sighting
+    {
+        [TextArea(1, 3)] public string real;
+        [TextArea(1, 3)] public string faked;
+
+        public bool IsSet => !string.IsNullOrEmpty(real) && !string.IsNullOrEmpty(faked);
     }
 
     /// <summary>

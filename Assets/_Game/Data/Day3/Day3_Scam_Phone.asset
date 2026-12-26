@@ -377,11 +377,15 @@ MonoBehaviour:
     accounts:
     - name: Nuri Everyday
       number: 110-302-558814
-      balance: 1270900
+      balance: 1261900
     - name: Tuition savings
       number: 110-302-558990
       balance: 3000000
     transactions:
+    - when: Today 14:36
+      counterparty: Mangwon Market Tteokbokki
+      memo: Card
+      amount: -9000
     - when: Today 09:10
       counterparty: Mangwon Roasters
       memo: Card

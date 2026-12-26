@@ -744,14 +744,18 @@
     background-color: rgba(20, 16, 24, 0.76);
 }
 
+.call__info-head { flex-direction: row; align-items: center; }
+.call--video .call__timer { font-size: 18px; margin: 0 0 0 12px; }
+
 /* No outline round small letters: it eats half their weight. The box carries them. */
 .call--video .call__name { font-size: 32px; -unity-text-align: middle-left; -unity-text-outline-width: 0; }
 .call--video .call__label { color: #E6DDEF; }
 
+/* The still of the wave stands low at the left, clear of the face, like the last picture taken in a camera. */
 .video__moments {
     position: absolute;
     left: 10px;
-    top: 150px;
+    bottom: 152px;
 }
 
 .video__moment {
@@ -777,15 +781,100 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
-/* The buttons too, on a dark band from edge to edge: their names have to be readable over any clothes. */
+/* What the player sees on the video, on a slip of notepaper over the foot of the screen: the face stays in sight above it. */
+.sight {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 10px;
+    padding: 12px 12px 8px 12px;
+    background-color: #FFFDF6;
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 10px;
+    opacity: 0;
+    translate: 0 26px;
+    transition-property: opacity, translate;
+    transition-duration: 0.16s;
+    transition-timing-function: ease-out;
+}
+
+.sight--in { opacity: 1; translate: 0 0; }
+
+.sight__top { flex-direction: row; align-items: center; margin-bottom: 6px; }
+.sight__words { flex-grow: 1; flex-shrink: 1; }
+
+.sight__still {
+    width: 102px;
+    height: 136px;
+    margin-right: 14px;
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 6px;
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.sight__title {
+    font-size: 30px;
+    color: #17121A;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
+}
+
+.sight__hint {
+    font-size: 16px;
+    color: #4A4150;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.sight__note {
+    margin: 4px 0;
+    padding: 9px 10px 9px 12px;
+    background-image: none;
+    background-color: #EEF1FA;
+    border-width: 2px;
+    border-left-width: 6px;
+    border-color: #264296;
+    border-radius: 6px;
+    -unity-text-align: middle-left;
+    transition-property: background-color, translate;
+    transition-duration: 0.1s;
+}
+
+.sight__note:hover { background-color: #FFF1B8; translate: 2px 0; }
+
+.sight__text {
+    font-size: 18px;
+    color: #17121A;
+    -unity-text-align: middle-left;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.sight__later {
+    align-self: center;
+    margin: 4px 0 0 0;
+    padding: 4px 14px;
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    font-size: 16px;
+    color: #4A4150;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.sight__later:hover { color: #17121A; background-color: rgba(26, 22, 32, 0.08); }
+
+/* The buttons too, on a dark band from edge to edge: their names have to be readable over any clothes. All three in one
+   row, so that they leave most of the picture alone. */
 .call--video .call__buttons {
     left: 0;
     right: 0;
     bottom: 0;
-    padding: 12px 0 14px 0;
+    padding: 12px 0 22px 0;
     background-color: rgba(20, 16, 24, 0.7);
 }
-.call--video .call__grid { margin-bottom: 4px; }
+.call--video .call__grid { margin-bottom: 0; align-items: flex-end; }
+.call--video .call__small { width: 32%; }
+.call--video .call__hang { width: 34%; }
 .call--video .call__small .call-btn { width: 72px; height: 72px; }
 .call--video .call__small .call-btn > .icon { width: 36px; height: 36px; }
 .call--video .call__hang .call-btn { width: 88px; height: 88px; }

@@ -123,7 +123,8 @@ MonoBehaviour:
       key: "\uC54C\uB9AC\uC2A4\uD0C0 \uAC1C\uC778\uC815\uBCF4 \uC720\uCD9C"
     - id: chat_courier
       claim: held
-      also: []
+      also:
+      - account
       place: 4
       key: "hangang|[\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4] \uD574\uC678 \uD0DD\uBC30
         HX-5520-1183-KR \uD1B5\uAD00 \uC644\uB8CC(\uC138\uAE08\uC740 \uD310\uB9E4\uC790
@@ -345,7 +346,8 @@ MonoBehaviour:
       key: "\uC54C\uB9AC\uC2A4\uD0C0 \uAC1C\uC778\uC815\uBCF4 \uC720\uCD9C"
     - id: chat_courier
       claim: held
-      also: []
+      also:
+      - account
       place: 4
       key: "hangang|[\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4] \uD574\uC678 \uD0DD\uBC30
         HX-5520-1183-KR\uC774 \uC778\uCC9C\uC138\uAD00\uC5D0 \uBCF4\uB958\uB418\uC5C8\uC2B5\uB2C8\uB2E4:
@@ -1998,4 +2000,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: "10\uC6D4 9\uC77C \uAE08\uC694\uC77C"
-  builtWith: 23
+  builtWith: 24

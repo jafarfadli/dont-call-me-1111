@@ -421,10 +421,12 @@ MonoBehaviour:
   video:
     face: vc_yuna
     faked: 1
-    faceNote: Her lips keep moving after her voice stops, and the edges of her face
-      shimmer now and then.
-    waveNote: 'When her hand passed in front of her face, the face stayed on top
-      of the hand: only her fingertips showed above it.'
+    lips:
+      real: Her lips move with her words.
+      faked: Her lips keep moving after her voice stops.
+    wave:
+      real: Her hand covered her face as it passed.
+      faked: Her face stayed on top of her hand.
   training:
     kind: 
     title: 

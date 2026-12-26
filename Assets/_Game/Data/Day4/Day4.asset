@@ -96,7 +96,8 @@ MonoBehaviour:
       key: wave
     - id: chat_yuna
       claim: stolen
-      also: []
+      also:
+      - yuna
       place: 4
       key: yuna|Ramen queue, 40 minutes. Worth it??
     - id: call_quiz
@@ -104,6 +105,16 @@ MonoBehaviour:
       also: []
       place: 8
       key: Jiwoo, I'm stuck in Japan without a wallet and you're giving me a quiz?
+    - id: chat_plan
+      claim: yuna
+      also: []
+      place: 4
+      key: yuna|Tteokbokki after class tomorrow?
+    - id: tx_tteokbokki
+      claim: yuna
+      also: []
+      place: 5
+      key: Mangwon Market Tteokbokki|-9000
     - id: chat_landed
       claim: yuna
       also: []
@@ -277,7 +288,8 @@ MonoBehaviour:
       key: wave
     - id: chat_yuna
       claim: stolen
-      also: []
+      also:
+      - yuna
       place: 4
       key: yuna|Jiwoo!! Someone snatched my bag at Hakata station. Phone, wallet,
         cards, all gone. Writing from the hotel lobby PC. I'll video call you from
@@ -287,6 +299,16 @@ MonoBehaviour:
       also: []
       place: 8
       key: Tteokbokki at the market, and you burned your tongue on the fish cake.
+    - id: chat_plan
+      claim: yuna
+      also: []
+      place: 4
+      key: yuna|Tteokbokki after class tomorrow?
+    - id: tx_tteokbokki
+      claim: yuna
+      also: []
+      place: 5
+      key: Mangwon Market Tteokbokki|-9000
     - id: chat_landed
       claim: yuna
       also: []
@@ -1636,4 +1658,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Saturday 10 October
-  builtWith: 23
+  builtWith: 24

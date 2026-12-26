@@ -245,8 +245,17 @@
     background-image: url("project://database/Assets/_Game/UI/Sprites/button_amber.png");
 }
 
-.doc {
+.drawer__floor {
     flex-grow: 1;
+    flex-shrink: 1;
+}
+
+/* A paper out of the drawer, as tall as what stands on it and no taller than the drawer. */
+.doc {
+    flex-shrink: 1;
+    translate: 0 -16px;
+    rotate: -1deg;
+    opacity: 0;
     background-image: url("project://database/Assets/_Game/UI/Sprites/frame_card.png");
     -unity-slice-left: 36;
     -unity-slice-top: 36;
@@ -255,11 +264,56 @@
     padding: 34px 44px 44px 40px;
 }
 
+.doc--down {
+    translate: 0 0;
+    rotate: 0deg;
+    opacity: 1;
+    transition-property: translate, rotate, opacity;
+    transition-duration: 0.16s;
+    transition-timing-function: ease-out;
+}
+
+.doc__scroll { flex-shrink: 1; }
+
+/* The sheets of drawer_papers() in Tools/ArtGen/ui_art.py: a band with the company's mark on it, or a contract's border. */
+.doc--bill, .doc--stub {
+    -unity-slice-left: 66;
+    -unity-slice-top: 66;
+    -unity-slice-right: 40;
+    -unity-slice-bottom: 40;
+    padding-top: 23px;
+}
+
+.doc--bill { background-image: url("project://database/Assets/_Game/UI/Sprites/sheet_bill.png"); }
+.doc--stub { background-image: url("project://database/Assets/_Game/UI/Sprites/sheet_slip.png"); }
+
+.doc--contract {
+    background-image: url("project://database/Assets/_Game/UI/Sprites/sheet_contract.png");
+    -unity-slice-left: 44;
+    -unity-slice-top: 44;
+    -unity-slice-right: 50;
+    -unity-slice-bottom: 50;
+    padding: 44px 54px 50px 50px;
+}
+
 .doc__issuer {
     font-size: 17px;
     color: var(--muted);
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
     letter-spacing: 1px;
+}
+
+.doc--bill .doc__issuer, .doc--stub .doc__issuer {
+    margin: 0 0 24px 22px;
+    font-size: 18px;
+    color: #FBF4E4;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+/* A receipt is a narrow piece of paper. */
+.doc--receipt {
+    align-self: flex-start;
+    width: 600px;
 }
 
 .doc__title {
@@ -309,6 +363,18 @@
     height: 120px;
     -unity-background-scale-mode: scale-to-fit;
     rotate: -15deg;
+}
+
+.doc--bill .doc__stamp { top: 58px; }
+
+/* The landlord's seal, beside the name. */
+.doc__seal {
+    position: absolute;
+    right: 52px;
+    top: 58px;
+    width: 126px;
+    height: 126px;
+    -unity-background-scale-mode: scale-to-fit;
 }
 
 .doc__image {

@@ -17,8 +17,9 @@ namespace DontCallMe.Editor.UI
     /// <item>Legit: it is Yuna. Her lips match her voice, her hand covers her face as it passes, and
     /// she wrote to Jiwoo from the hotel lobby PC at 15:47 that she would call from Somin's phone.</item>
     /// </list>
-    /// Three clues: the face, the wave (both circled on the video) and Yuna's own chat. The
-    /// computer cannot tell the truths apart: the number and the account are a real Kim Somin's.
+    /// Three clues: the face, the wave (both circled on the video, where the player says what they see)
+    /// and Yuna's own chat. The computer cannot tell the truths apart: the number and the account are a
+    /// real Kim Somin's.
     /// The notebook is empty, as on Day 3: the player writes the claims down.
     /// </summary>
     public static partial class ContentBuilder
@@ -109,9 +110,12 @@ namespace DontCallMe.Editor.UI
             {
                 MarkVideo("video_face", "yuna", "face"),
                 MarkVideo("video_wave", "yuna", "wave"),
-                MarkChat("chat_yuna", "stolen", YunaChat, scam ? YunaRamen : YunaSnatched),
+                // Written in her own chat: it says where her phone is, and so who is not (or who is) on this call.
+                MarkChat("chat_yuna", "stolen", YunaChat, scam ? YunaRamen : YunaSnatched).Also("yuna"),
                 MarkCall("call_quiz", "yuna", scam ? YunaQuizDodge : YunaQuizAnswer),
-                // Decoys: true in both truths, deciding nothing.
+                // Decoys: true in both truths, deciding nothing. (The first two show whether her answer about Thursday is right.)
+                MarkChat("chat_plan", "yuna", YunaChat, YunaPlan),
+                MarkTx("tx_tteokbokki", "yuna", TteokbokkiStall, -TteokbokkiBill),
                 MarkChat("chat_landed", "yuna", YunaChat, YunaLanded),
                 MarkNote("cal_trip", "stolen", YunaTripNote),
                 MarkContact("contact_yuna", "yuna", YunaNumber),
@@ -158,12 +162,17 @@ namespace DontCallMe.Editor.UI
             {
                 face = "vc_yuna",
                 faked = scam,
-                faceNote = scam
-                    ? L("Her lips keep moving after her voice stops, and the edges of her face shimmer now and then.", "목소리가 멈춘 뒤에도 입이 계속 움직이고, 얼굴 가장자리가 가끔 일렁인다.")
-                    : L("Her lips move with her words. The picture is grainy, but her face holds steady.", "입 모양이 말과 맞는다. 화질은 거칠지만 얼굴은 흔들림 없다."),
-                waveNote = scam
-                    ? L("When her hand passed in front of her face, the face stayed on top of the hand: only her fingertips showed above it.", "손이 얼굴 앞을 지나갈 때 얼굴이 손 위에 그대로 떠 있었다. 그 위로 손가락 끝만 보였다.")
-                    : L("Her hand covered her face as it passed. Nothing slid or flickered.", "손이 지나가며 얼굴을 가렸다. 미끄러지거나 깜빡이는 것은 없었다."),
+                // Both are offered, in either truth: the player looks and picks what they see.
+                lips = new Sighting
+                {
+                    real = L("Her lips move with her words.", "입 모양이 말과 맞는다."),
+                    faked = L("Her lips keep moving after her voice stops.", "목소리가 멈춘 뒤에도 입이 움직인다."),
+                },
+                wave = new Sighting
+                {
+                    real = L("Her hand covered her face as it passed.", "손이 지나가며 얼굴을 가렸다."),
+                    faked = L("Her face stayed on top of her hand.", "얼굴이 손 위에 그대로 떠 있었다."),
+                },
             };
             c.claims = new List<ClaimDef>
             {

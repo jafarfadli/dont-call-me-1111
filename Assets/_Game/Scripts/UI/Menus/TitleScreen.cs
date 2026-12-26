@@ -121,7 +121,7 @@ namespace DontCallMe.UI
             var start = new Button(Begin) { focusable = false };
             start.AddToClassList("start-btn");
             start.Add(UIKit.Icon("mi_play", "start-btn__icon"));
-            string label = first < 0 ? Loc.T("Choose a day") : first > GameRun.FirstDay || GameRun.HasProgress ? Loc.T("Continue") : Loc.T("Start");
+            string label = first < 0 ? Loc.T("Choose a day") : first > GameRun.FirstDay ? Loc.T("Continue") : Loc.T("Start");
             start.Add(UIKit.Text(label, "start-btn__text"));
             start.Query().ForEach(e =>
             {

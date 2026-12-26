@@ -105,7 +105,7 @@ namespace DontCallMe.UI
 
             if (open)
             {
-                string label = isNext ? Loc.T(n > GameRun.FirstDay || GameRun.HasProgress ? "Continue" : "Play") : Loc.T(record != null ? "Play again" : "Play");
+                string label = isNext ? Loc.T(n > GameRun.FirstDay ? "Continue" : "Play") : Loc.T(record != null ? "Play again" : "Play");
                 var play = UIKit.Btn(label, () =>
                 {
                     Sfx.Play(Sfx.Click, 0.5f);

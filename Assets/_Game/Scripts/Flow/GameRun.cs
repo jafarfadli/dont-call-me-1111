@@ -112,33 +112,16 @@ namespace DontCallMe.Flow
 
         public static bool HasProgress => State.days.Count > 0;
 
-        /// <summary>The first day not played yet.</summary>
-        public static int NextDay
-        {
-            get
-            {
-                int n = FirstDay;
-                while (Get(n) != null)
-                    n++;
-                return n;
-            }
-        }
+        /// <summary>Where the week goes on: the day after its last finished one. (A demo may have started in the middle.)</summary>
+        public static int NextDay => State.days.Count == 0 ? FirstDay : State.days[State.days.Count - 1].day + 1;
 
         public static DayRecord Get(int day) => State.days.Find(d => d.day == day);
 
-        /// <summary>The finished days before <paramref name="day"/>, in order, as long as none is missing.</summary>
-        public static List<DayRecord> Before(int day)
-        {
-            var list = new List<DayRecord>();
-            for (int n = FirstDay; n < day; n++)
-            {
-                var r = Get(n);
-                if (r == null)
-                    return new List<DayRecord>();
-                list.Add(r);
-            }
-            return list;
-        }
+        /// <summary>
+        /// This week's finished days before <paramref name="day"/>, in order. None is missing, but for a demo's week that
+        /// started in the middle: it knows the days it has.
+        /// </summary>
+        public static List<DayRecord> Before(int day) => State.days.FindAll(r => r.day < day);
 
         public static void NewRun()
         {
@@ -183,7 +166,7 @@ namespace DontCallMe.Flow
         /// <summary>
         /// For showing the game (an incubator booth, a pitch): every day open, whatever was played.
         /// Typed as DEMO on the title screen, kept on this machine (PlayerPrefs "DCM.Demo") until typed again.
-        /// A day started without its earlier days plays without their echoes.
+        /// A week that starts in the middle has no echoes of the days before that.
         /// </summary>
         public static bool Demo
         {

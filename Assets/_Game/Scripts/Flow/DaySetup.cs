@@ -42,7 +42,8 @@ namespace DontCallMe.Flow
         /// week always plays each day's first case (its clues ramp 2, 3, 4) and the one-clue cases
         /// come in later weeks. The truth is random. A run always has at least one legit caller: on
         /// the last day up to <see cref="LegitBy"/> that has a legit variant, if every earlier day
-        /// was a scam, that day is legit.
+        /// was a scam, that day is legit. Nor does it bring legit callers only: a demo's week that skipped
+        /// Day 0 and met no scam so far ends with one.
         /// </summary>
         public static DayVariant Pick(DayData day, List<DayRecord> earlier, DayCatalog catalog, string force = null)
         {
@@ -59,6 +60,8 @@ namespace DontCallMe.Flow
             var pool = day.variants;
             if (day.day <= LegitBy && pool.Exists(v => !v.IsScam) && earlier.Count == day.day - GameRun.FirstDay && earlier.TrueForAll(r => r.scam) && !LegitLater(day, catalog))
                 pool = pool.FindAll(v => !v.IsScam);
+            if (earlier.Count > 1 && earlier.TrueForAll(r => !r.scam) && pool.Exists(v => v.IsScam) && (catalog == null || catalog.Get(day.day + 1) == null))
+                pool = pool.FindAll(v => v.IsScam);
             int least = int.MaxValue;
             foreach (var v in pool)
                 least = Mathf.Min(least, GameRun.TimesPlayed(day.day, v.Scenario));

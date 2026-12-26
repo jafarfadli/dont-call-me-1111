@@ -372,7 +372,8 @@ namespace DontCallMe.Flow
                     var handle = notebook != null && notebook.WritesOwn ? new Label(Loc.T("Circle")) : null;
                     if (handle != null)
                         handle.pickingMode = PickingMode.Position;
-                    Markable.Attach(bubble, ui, MarkPlace.Call, text, "\"" + text + "\"", Loc.T("The call"), handle);
+                    if (Markable.Attach(bubble, ui, MarkPlace.Call, text, "\"" + text + "\"", Loc.T("The call"), handle))
+                        bubble.parent.AddToClassList("line__col--ringed");
                 }
             }
             return bubble;

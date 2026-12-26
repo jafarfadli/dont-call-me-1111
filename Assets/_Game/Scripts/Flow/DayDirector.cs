@@ -255,6 +255,12 @@ namespace DontCallMe.Flow
         {
             var conv = Conv;
             notebook = new CaseNotebook(conv, Plan.variant.marks, Plan.day.help);
+            // A wrong look at the video sounds like a right one: the chime does not judge it.
+            notebook.MarkFiled += f =>
+            {
+                if (f.misread)
+                    Sfx.Play(Sfx.Clue, 0.8f);
+            };
             string who = ui.Phone.FindContact(conv.caller.number)?.name ?? Loc.T("Unknown caller");
             ui.ShowNotebook(notebook, new NotebookView(notebook, Plan.day.day, conv.caseInfo, conv.caller, who, Hints(Plan.variant)));
         }
@@ -454,6 +460,8 @@ namespace DontCallMe.Flow
                 result.stamps.AddRange(notebook.SavedStamps());
                 result.marks.AddRange(notebook.SavedMarks());
                 result.noted.AddRange(notebook.SavedNoted());
+                result.written.AddRange(notebook.SavedLines());
+                result.misread.AddRange(notebook.SavedMisread());
                 // Every false claim stamped FALSE wins the card of its trick.
                 foreach (var claim in Conv.claims)
                     if (!claim.truth && notebook.StampOf(claim.id) == Stamp.False && GameRun.CatchTrick(claim.trick, Plan.day.day, Plan.variant.Scenario))

@@ -133,7 +133,8 @@ MonoBehaviour:
         \uCCAD\uC18C \uB54C \uBD2C\uC694.\n- 1\uCE35 \uCD5C"
     - id: chat_fixed
       claim: hospital
-      also: []
+      also:
+      - account
       place: 4
       key: "villa|\uC804\uB4F1 \uB2E4 \uACE0\uCCE4\uC5B4\uC694. \uC6D4\uC138\uB294
         \uB298 \uBCF4\uB0B4\uB358 \uB204\uB9AC\uC740\uD589 110-771-209944\uB85C \uBD80\uD0C1\uD574\uC694."
@@ -334,7 +335,8 @@ MonoBehaviour:
         \uC6D0"
     - id: chat_hospital
       claim: hospital
-      also: []
+      also:
+      - account
       place: 4
       key: "villa|\uB2E4\uB4E4 \uC88B\uC740 \uC544\uCE68\uC774\uC5D0\uC694. \uBB34\uB98E
         \uB54C\uBB38\uC5D0 \uC624\uB298 \uB9DD\uC6D0\uC885\uD569\uBCD1\uC6D0\uC5D0
@@ -345,7 +347,8 @@ MonoBehaviour:
         \uAC81\uB2C8\uB2E4. \uACE0\uB9C8\uC6CC\uC694!\n- 1\uCE35 \uCD5C"
     - id: cal_hospital
       claim: hospital
-      also: []
+      also:
+      - account
       place: 2
       key: "\uCD5C \uC0AC\uC7A5\uB2D8 \uC774\uBC88 \uC8FC \uC785\uC6D0. \uC6D4\uC138\uB294
         \uC544\uB4E4 \uD604\uC6B0 \uC528\uAC00 \uBC1B\uC74C (\uC785\uC8FC\uBBFC \uCC44\uD305
@@ -1489,4 +1492,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: "10\uC6D4 8\uC77C \uBAA9\uC694\uC77C"
-  builtWith: 23
+  builtWith: 24

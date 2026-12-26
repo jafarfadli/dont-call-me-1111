@@ -97,8 +97,9 @@ namespace DontCallMe.Editor.UI
                 MarkNote("cal_rent", "account", L("Rent day! 450,000 won to Mr. Choi", "월세 내는 날! 최 사장님께 45만 원")),
             };
             v.marks.AddRange(scam
-                ? new[] { MarkChat("chat_fixing", "hospital", VillaChat, fixing), MarkChat("chat_fixed", "hospital", VillaChat, fixedIt) }
-                : new[] { MarkChat("chat_hospital", "hospital", VillaChat, inHospital), MarkNote("cal_hospital", "hospital", hospitalNote) });
+                // What the landlord wrote about the rent settles the new account as well.
+                ? new[] { MarkChat("chat_fixing", "hospital", VillaChat, fixing), MarkChat("chat_fixed", "hospital", VillaChat, fixedIt).Also("account") }
+                : new[] { MarkChat("chat_hospital", "hospital", VillaChat, inHospital).Also("account"), MarkNote("cal_hospital", "hospital", hospitalNote).Also("account") });
             v.clues = scam
                 ? new List<ClueDef>
                 {
@@ -165,7 +166,7 @@ namespace DontCallMe.Editor.UI
                            : L("True. He called from the son's number in your lease, registered to Choi Hyunwoo.", "사실. 계약서에 적힌 아들 번호로, 최현우 명의였다.")).Via(TrickStandIn),
                 Claim("hospital", L("\"Dad went into hospital this morning.\"", "\"아버지가 오늘 아침 입원하셨어요.\""), !scam,
                       scam ? L("False. Mr. Choi was at home fixing the light on the second floor: the residents' chat, 13:40 and 15:52.", "거짓. 최 사장님은 집에서 2층 전등을 고치고 있었다. 입주민 채팅 13:40, 15:52.")
-                           : L("True. He wrote it in the residents' chat at 08:10, and you noted it on the calendar.", "사실. 08:10 입주민 채팅에 직접 썼고, 달력에도 적어 두었다.")).Via(TrickEmergency),
+                           : L("True. He wrote it in the residents' chat at 08:10, and it is on your calendar too.", "사실. 08:10 입주민 채팅에 직접 썼고, 달력에도 적혀 있었다.")).Via(TrickEmergency),
                 Claim("account", L("\"This month the rent goes to my account.\"", "\"이번 달 월세는 제 계좌로 보내 주세요.\""), !scam,
                       scam ? L("False. CheckFirst shows the account belongs to SEO JIYEON, and the landlord never wrote that the account changed.", "거짓. 체크퍼스트에 따르면 계좌 주인은 서지연이고, 집주인은 계좌가 바뀐다고 쓴 적이 없다.")
                            : L("True. The account is in Choi Hyunwoo's name, and his father announced it in writing, as your lease asks.", "사실. 계좌는 최현우 명의이고, 계약서대로 아버지가 글로 알렸다.")).Via(TrickNewAccount),

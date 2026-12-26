@@ -188,9 +188,11 @@ namespace DontCallMe.UI
             }
             tray.Add(tabs);
             var right = UIKit.Div("grow");
+            // Each paper is as large as what stands on it: a slip is a slip, and the drawer's floor shows below it.
+            var floor = UIKit.Div("drawer__floor");
             doc = UIKit.Div("doc");
-            doc.style.flexGrow = 1;
-            right.Add(doc);
+            floor.Add(doc);
+            right.Add(floor);
             var nav = UIKit.Div("doc__nav");
             nav.Add(UIKit.Btn("◀  " + Loc.T("Previous"), () => Show(index - 1)));
             counter = UIKit.Text("", "t-bold");
@@ -212,9 +214,12 @@ namespace DontCallMe.UI
             var d = docs[index];
             ClueEvents.Raise(ClueEvent.DocumentViewed, d.title);
             doc.Clear();
+            // A sheet of its own for a contract, a bill, a slip (.doc--bill and its like).
+            foreach (DocumentKind kind in System.Enum.GetValues(typeof(DocumentKind)))
+                doc.EnableInClassList("doc--" + kind.ToString().ToLowerInvariant(), kind == d.kind);
             var scroll = new ScrollView(ScrollViewMode.Vertical);
             RoomForRings(scroll);
-            scroll.style.flexGrow = 1;
+            scroll.AddToClassList("doc__scroll");
             var c = scroll.contentContainer;
             c.Add(UIKit.Text(d.issuer?.ToUpperInvariant(), "doc__issuer"));
             c.Add(UIKit.Text(d.title, "doc__title"));
@@ -252,15 +257,24 @@ namespace DontCallMe.UI
             }
             doc.Add(scroll);
             if (!string.IsNullOrEmpty(d.stamp))
-            {
-                var stamp = UIKit.Image(UISkin.Tex(d.stamp), "doc__stamp");
-                stamp.pickingMode = PickingMode.Ignore;
-                doc.Add(stamp);
-            }
+                doc.Add(Stamped(d.stamp, "doc__stamp"));
+            if (d.kind == DocumentKind.Contract)
+                doc.Add(Stamped("seal_landlord", "doc__seal"));
+            // Laid down: it settles from a little above, askew.
+            doc.RemoveFromClassList("doc--down");
+            doc.schedule.Execute(() => doc.AddToClassList("doc--down")).ExecuteLater(20);
             counter.text = $"{index + 1} / {docs.Count}";
             for (int k = 0; k < tabButtons.Count; k++)
                 tabButtons[k].EnableInClassList("drawer__tab--on", k == index);
             Sfx.Play(Sfx.Paper, 0.6f);
+        }
+
+        /// <summary>Red ink over the print; a click goes through it.</summary>
+        static VisualElement Stamped(string sprite, string cls)
+        {
+            var stamp = UIKit.Image(UISkin.Tex(sprite), cls);
+            stamp.pickingMode = PickingMode.Ignore;
+            return stamp;
         }
     }
 

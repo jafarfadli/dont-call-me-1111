@@ -55,7 +55,7 @@ namespace DontCallMe.UI
         bool Faked => video.faked;
 
         /// <summary>The wave's telling frame: the hand halfway across the face (covering it, or vanishing behind a pasted one).</summary>
-        public string WaveFrame => video.face + (Faked ? "_fake_wave1" : "_wave1");
+        public string WaveFrame => video.face + (Faked ? "_fake_wave2" : "_wave2");
 
         /// <summary>The caller starts a line that lasts <paramref name="seconds"/>; the lips follow <paramref name="shape"/>, its voice.</summary>
         public void Talk(float seconds, VoiceShape shape = null)

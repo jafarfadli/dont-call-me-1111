@@ -185,6 +185,9 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
 }
 
+/* Under a line that can be circled the time stands clear of the pen's ring. */
+.line__col--ringed > .line__time { margin-top: 17px; }
+
 .system-tag {
     background-color: rgba(248, 239, 218, 0.9);
     border-width: 2px;

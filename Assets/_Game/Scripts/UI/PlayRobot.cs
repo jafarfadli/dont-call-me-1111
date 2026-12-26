@@ -643,16 +643,26 @@ namespace DontCallMe.UI
         /// Circles whatever on the screen can be circled, by a click as the player does, so the notebook quotes it in the game's
         /// words. With a name, a picture of the rings; none of them may be cut off by the edge of its page.
         /// </summary>
-        IEnumerator Circle(string name = null)
+        /// <param name="misread">On a video call: the robot picks the note that is wrong about the face.</param>
+        IEnumerator Circle(string name = null, bool misread = false)
         {
             bool any = false;
             foreach (var item in Root.Query(className: "markable").ToList())
             {
-                if (!Shown(item) || item.ClassListContains("markable--on"))
+                // The face of a video call waits on the lowered phone, where nobody can click it.
+                if (!Shown(item) || item.ClassListContains("markable--on") || !Ui.PhoneView.IsUp && Ui.PhoneView.Root.Contains(item))
                     continue;
                 Press(item.Q(className: "mark-handle") ?? item);
                 any = true;
                 yield return Wait(0.25f);
+                // On a video call the slip asks what the robot sees there.
+                var slip = Root.Q<SightCard>();
+                if (slip == null)
+                    continue;
+                yield return Shot("sight_" + slip.Key, 0.5f);
+                var notes = slip.Query<Button>(className: "sight__note").ToList();
+                Press(notes[Day.Plan.Conversation.video.faked != (misread && slip.Key == "face") ? 1 : 0]);
+                yield return Wait(0.5f);
             }
             if (!any)
                 yield break;
@@ -701,7 +711,8 @@ namespace DontCallMe.UI
         /// </summary>
         IEnumerator FillNotebook(bool quick)
         {
-            yield return Circle();
+            // A quick visit looks at a caller's face too quickly.
+            yield return Circle(misread: quick);
             var book = Ui.Notebook;
             var variant = Day.Plan.variant;
             var talk = variant.conversation;

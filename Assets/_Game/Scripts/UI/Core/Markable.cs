@@ -41,8 +41,13 @@ namespace DontCallMe.UI
         /// A small button inside the item that circles it, when a click on the item itself already
         /// does something else (a caller's line on a Write day pins it). Null: the item is the button.
         /// </param>
+        /// <param name="ask">
+        /// For something the player has to judge by eye: a click asks first what they see, and hands over the way to file
+        /// the answer (its words, and whether they are right). Null: the item is filed as <paramref name="text"/> says.
+        /// </param>
         /// <returns>True when the item can be circled today.</returns>
-        public static bool Attach(VisualElement item, UIManager ui, MarkPlace place, string key, string text, string where, VisualElement handle = null)
+        public static bool Attach(VisualElement item, UIManager ui, MarkPlace place, string key, string text, string where, VisualElement handle = null,
+                                  Action<Action<string, bool>> ask = null)
         {
             var notebook = ui != null ? ui.Notebook : null;
             var mark = notebook?.Find(place, key);
@@ -91,11 +96,19 @@ namespace DontCallMe.UI
             });
             if (item.panel != null)
                 Opened();
-            button.RegisterCallback<ClickEvent>(e =>
+            void File(string said, bool right)
             {
                 bool was = notebook.IsMarked(mark.id);
-                notebook.Toggle(mark, text, where);
+                notebook.Toggle(mark, said, where, !right);
                 Sfx.Play(was ? Sfx.Paper : Sfx.Pen, was ? 0.4f : 0.9f);
+            }
+
+            button.RegisterCallback<ClickEvent>(e =>
+            {
+                if (ask != null && !notebook.IsMarked(mark.id))
+                    ask(File);
+                else
+                    File(text, true);
                 e.StopPropagation();
             });
             Refresh();

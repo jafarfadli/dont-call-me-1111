@@ -100,6 +100,7 @@ namespace DontCallMe.UI
         readonly Label hangLabel;
         readonly VisualElement moments;
         readonly VisualElement buttons;
+        SightCard sight;
         bool hangUpEnabled = true;
 
         public InCallView(PhoneController phone, CallerInfo caller, string title, string statusText = null, VideoCall video = null)
@@ -117,9 +118,27 @@ namespace DontCallMe.UI
                 self.pickingMode = PickingMode.Ignore;
                 call.Add(self);
                 moments = UIKit.Div("video__moments");
-                call.Add(moments);
                 string where = Loc.T("Video call");
-                Markable.Attach(Video.Face, phone.UI, MarkPlace.Video, "face", video.faceNote, where);
+                // What there is to see the player has to say: a click on the face, or on the wave, asks.
+                void Look(VisualElement item, string key, Sighting seen, string hint, string frame) =>
+                    Markable.Attach(item, phone.UI, MarkPlace.Video, key, null, where, ask: file =>
+                    {
+                        bool again = sight != null && sight.Key == key;
+                        CloseSight();
+                        Sfx.Play(Sfx.Paper, 0.5f);
+                        if (again)
+                            return;
+                        VisualElement still = null;
+                        if (frame != null)
+                            UIKit.SetImage(still = UIKit.Div("sight__still"), UISkin.Tex(frame));
+                        sight = new SightCard(key, seen, video.faked, hint, still, (note, right) =>
+                        {
+                            CloseSight();
+                            file(note, right);
+                        }, CloseSight);
+                        call.Add(sight);
+                    });
+                Look(Video.Face, "face", video.lips, Loc.T("Watch the lips while the caller talks."), null);
                 Video.Waved += frame =>
                 {
                     // What the wave showed stays on screen, small, to be circled. The ring goes round
@@ -135,7 +154,7 @@ namespace DontCallMe.UI
                         moment.Add(caption);
                     }
                     moments.Add(moment);
-                    Markable.Attach(still, phone.UI, MarkPlace.Video, "wave", video.waveNote, where);
+                    Look(still, "wave", video.wave, null, frame);
                 };
             }
             else
@@ -144,11 +163,18 @@ namespace DontCallMe.UI
             }
             var info = UIKit.Div("call__info", onVideo ? "call__info--video" : "call__info--active");
             status = UIKit.Text(statusText ?? Loc.T("ON CALL"), "call__label");
-            info.Add(status);
+            timer = UIKit.Text("00:00", "call__timer");
+            // Over a face the box keeps low: the clock stands beside the kind of call.
+            var head = onVideo ? UIKit.Div("call__info-head") : info;
+            if (onVideo)
+                info.Add(head);
+            head.Add(status);
+            if (onVideo)
+                head.Add(timer);
             info.Add(CallArt.Name(title));
             info.Add(UIKit.Text(caller.number, "call__number"));
-            timer = UIKit.Text("00:00", "call__timer");
-            info.Add(timer);
+            if (!onVideo)
+                info.Add(timer);
             call.Add(info);
 
             buttons = UIKit.Div("call__buttons");
@@ -170,8 +196,15 @@ namespace DontCallMe.UI
             hangButton = red;
             hangLabel = UIKit.Text(Loc.T("Hang up"));
             hang.Add(hangLabel);
-            buttons.Add(hang);
+            // Over a face, all three in one row.
+            if (onVideo)
+                grid.Insert(1, hang);
+            else
+                buttons.Add(hang);
             call.Add(buttons);
+            // The wave's still stands on the buttons' band, as the last picture does in a camera.
+            if (onVideo)
+                call.Add(moments);
             Root.Add(call);
         }
 
@@ -191,6 +224,12 @@ namespace DontCallMe.UI
             return box;
         }
 
+        void CloseSight()
+        {
+            sight?.RemoveFromHierarchy();
+            sight = null;
+        }
+
         public void SetTimer(string text) => timer.text = text;
 
         /// <summary>On a case the red button is off while the caller explains: there is nothing to decide yet.</summary>
@@ -208,6 +247,7 @@ namespace DontCallMe.UI
         public void SetEnded()
         {
             SetStatus(Loc.T("CALL ENDED"));
+            CloseSight();
             hangUpEnabled = false;
             hangLabel.text = Loc.T("Hang up");
             buttons.AddToClassList("call__buttons--ended");

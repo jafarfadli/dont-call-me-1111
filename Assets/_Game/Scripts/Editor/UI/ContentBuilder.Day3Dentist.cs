@@ -142,7 +142,7 @@ namespace DontCallMe.Editor.UI
                       scam ? L("False. The name and the number are real, but a leaked booking list is all the caller had, and it didn't say what you're booked in for.", "거짓. 이름과 번호는 진짜지만, 상대가 가진 건 유출된 예약 명단뿐이었다. 명단에는 무슨 진료인지까지는 없었다.")
                            : L("True. Your own note said the clinic would ring that afternoon.", "사실. 오후에 치과에서 전화가 온다고 내가 직접 적어 두었다.")).Via(TrickBorrowedName),
                 Claim("appointment", L("\"Your appointment is today at 18:30.\"", "\"오늘 18:30 예약 맞으시죠.\""), !scam,
-                      scam ? L("False. You had moved it to the 22nd that morning, and written it on the calendar.", "거짓. 그날 아침 22일로 옮기고 달력에 적어 두었다.")
+                      scam ? L("False. Your own calendar says it was moved to the 22nd that morning.", "거짓. 달력에 그날 아침 22일로 옮겼다고 적혀 있었다.")
                            : L("True. The note for that day on your calendar: dentist at 18:30.", "사실. 달력의 그날 메모: 치과 18:30.")).Via(TrickLeakedList),
                 Claim("deposit", L("\"Evening slots need a ₩30,000 deposit.\"", "\"저녁 진료는 예약금 3만 원이 필요해요.\""), !scam,
                       scam ? L("False. There was no appointment that day to hold. The payment company's account never says whose it is.", "거짓. 그날은 예약금을 걸 예약 자체가 없었다. 결제대행사 계좌는 누구 것인지 알려 주지 않는다.")

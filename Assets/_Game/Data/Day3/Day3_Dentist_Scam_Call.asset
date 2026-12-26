@@ -31,8 +31,7 @@ MonoBehaviour:
   - id: appointment
     text: '"Your appointment is today at 18:30."'
     truth: 0
-    note: False. You had moved it to the 22nd that morning, and written it on the
-      calendar.
+    note: False. Your own calendar says it was moved to the 22nd that morning.
     trick: leaked_list
   - id: deposit
     text: "\"Evening slots need a \u20A930,000 deposit.\""
@@ -396,8 +395,12 @@ MonoBehaviour:
   video:
     face: 
     faked: 0
-    faceNote: 
-    waveNote: 
+    lips:
+      real: 
+      faked: 
+    wave:
+      real: 
+      faked: 
   training:
     kind: 
     title: 

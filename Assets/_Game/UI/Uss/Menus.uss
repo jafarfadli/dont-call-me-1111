@@ -1108,7 +1108,7 @@
 .end-after--in { opacity: 1; translate: 0 0; }
 
 .end-twin {
-    font-size: 15px;
+    font-size: 16.5px;
     color: var(--muted);
     margin: 2px 4px;
 }
@@ -1498,6 +1498,23 @@
     opacity: 1;
     scale: 1 1;
 }
+
+/* The question the light waits for, where the stamp comes down: it comes once the light is there. */
+.end-ask {
+    position: absolute;
+    translate: -50% -50%;
+    margin: 0;
+    padding: 0;
+    font-size: 40px;
+    color: #17121A;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.08s;
+}
+
+.end-ask--in { opacity: 1; transition-duration: 0.45s; transition-delay: 0.35s; }
 
 .end-card__head {
     flex-direction: row;

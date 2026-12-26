@@ -129,7 +129,7 @@ namespace DontCallMe.UI
 
             notebook.Changed += Rebuild;
             notebook.EntryAdded += Flash;
-            notebook.MarkFiled += f => Flash(notebook.EntryFor(f.def));
+            notebook.MarkFiled += f => Flash(notebook.EntryFor(f.def, opened));
             notebook.Full += ShowFull;
             Root.RegisterCallback<DetachFromPanelEvent>(_ =>
             {
@@ -321,7 +321,7 @@ namespace DontCallMe.UI
         string Brief(NoteEntry entry)
         {
             if (!brief.TryGetValue(entry, out string words))
-                brief[entry] = words = Short(entry.Quotes[0], Loc.Ko ? 30 : 56);
+                brief[entry] = words = Brief(entry.Quotes[0]);
             return words;
         }
 
@@ -547,10 +547,12 @@ namespace DontCallMe.UI
 
             if (filed.Count > 0)
             {
-                box.AddToClassList("nb-claim--folds");
-                box.RegisterCallback<ClickEvent>(e =>
+                // Folded, it opens wherever it is clicked. Open, only its own words fold it: a click that just misses a stamp does nothing.
+                var fold = folded ? box : top;
+                fold.AddToClassList("nb-claim--folds");
+                fold.RegisterCallback<ClickEvent>(e =>
                 {
-                    if (entry == landing || (e.target as VisualElement)?.GetFirstOfType<Button>() != null)
+                    if (entry == landing)
                         return;
                     opened = folded ? entry : null;
                     Sfx.Play(Sfx.Paper, 0.3f);
@@ -664,6 +666,9 @@ namespace DontCallMe.UI
                 pin.Add(UIKit.Text(f.where, "nb-pin__where"));
             return pin;
         }
+
+        /// <summary>The first words of a caller's line, as the notebook names it when there is little room.</summary>
+        public static string Brief(string quote) => Short(quote, Loc.Ko ? 30 : 56);
 
         /// <summary>What was circled, as one jots it down: of a long piece only the first sentences, about three lines.</summary>
         static string Short(string text) => Short(text, Loc.Ko ? 72 : 135);

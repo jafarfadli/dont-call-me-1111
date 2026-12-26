@@ -113,8 +113,8 @@ namespace DontCallMe.Editor.UI
                 foreach (string f in frames)
                     if (AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/_Game/UI/Sprites/{conv.video.face}{f}.png") == null)
                         Problem($"video frame {conv.video.face}{f} is missing (Tools/ArtGen/ui_art.py video_faces)");
-                if (string.IsNullOrEmpty(conv.video.faceNote) || string.IsNullOrEmpty(conv.video.waveNote))
-                    Problem("a video call without its face and wave notes");
+                if (!conv.video.lips.IsSet || !conv.video.wave.IsSet)
+                    Problem("a video call without its notes on the lips and the wave");
             }
 
             foreach (var m in v.marks)

@@ -31,8 +31,8 @@ MonoBehaviour:
   - id: hospital
     text: '"Dad went into hospital this morning."'
     truth: 1
-    note: True. He wrote it in the residents' chat at 08:10, and you noted it on
-      the calendar.
+    note: True. He wrote it in the residents' chat at 08:10, and it is on your calendar
+      too.
     trick: emergency
   - id: account
     text: '"This month the rent goes to my account."'
@@ -420,8 +420,12 @@ MonoBehaviour:
   video:
     face: 
     faked: 0
-    faceNote: 
-    waveNote: 
+    lips:
+      real: 
+      faked: 
+    wave:
+      real: 
+      faked: 
   training:
     kind: 
     title: 

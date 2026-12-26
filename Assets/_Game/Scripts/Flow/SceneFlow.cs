@@ -21,6 +21,10 @@ namespace DontCallMe.Flow
         public readonly List<string> marks = new List<string>();
         /// <summary>The claims that were in the notebook at the end (on a Write day, the ones the player pinned).</summary>
         public readonly List<string> noted = new List<string>();
+        /// <summary>On a Write day: the lines the player wrote down, each with the claim it makes.</summary>
+        public readonly List<(string claim, string line)> written = new List<(string claim, string line)>();
+        /// <summary>The claims with a wrong look at the video under them.</summary>
+        public readonly List<string> misread = new List<string>();
         /// <summary>Trick cards won today for the first time (TrickDef ids).</summary>
         public readonly List<string> newTricks = new List<string>();
         /// <summary>The day this one opened for good, finished for the first time; -1 when it opened none.</summary>
