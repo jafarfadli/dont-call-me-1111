@@ -35,6 +35,9 @@ namespace DontCallMe.UI
         readonly VisualElement hints;
         readonly VisualElement buttons;
 
+        /// <summary>The guide's arrow to something that is out of the view.</summary>
+        public WayView Way { get; }
+
         public HudView(Action onPhone, Action onPause)
         {
             Root = UIKit.Div();
@@ -79,6 +82,9 @@ namespace DontCallMe.UI
             hud.Add(phone);
             Root.Add(hud);
             buttons = hud;
+
+            Way = new WayView();
+            Root.Add(Way.Root);
 
             prompt = UIKit.Div("prompt");
             prompt.pickingMode = PickingMode.Ignore;
@@ -205,6 +211,59 @@ namespace DontCallMe.UI
             t.schedule.Execute(() => t.RemoveFromHierarchy()).ExecuteLater(4600);
             while (Toasts.childCount > 4)
                 Toasts.RemoveAt(Toasts.childCount - 1);
+        }
+    }
+
+    /// <summary>
+    /// A yellow tab at the edge of the screen with an arrow and what lies that way: the tutorial's next object, while
+    /// it is out of the view. A click turns the view there, so nobody has to know about dragging to find it.
+    /// </summary>
+    public class WayView
+    {
+        public enum Side { Left, Right, Up, Down }
+
+        public VisualElement Root { get; }
+
+        readonly Label text;
+        Side? side;
+        Action go;
+
+        public WayView()
+        {
+            Root = UIKit.Div("way");
+            Root.Add(UIKit.Icon("ic_play", "way__arrow"));
+            text = UIKit.Text("", "way__text");
+            Root.Add(text);
+            Root.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
+            Root.pickingMode = PickingMode.Position;
+            Root.RegisterCallback<ClickEvent>(e =>
+            {
+                Sfx.Play(Sfx.Click, 0.5f);
+                go?.Invoke();
+                e.StopPropagation();
+            });
+            // It nods toward the edge, so the eye finds it.
+            Root.schedule.Execute(() => Root.ToggleInClassList("way--nod")).Every(520);
+            Hide();
+        }
+
+        public void Show(string what, Side where, Action onClick)
+        {
+            text.text = what;
+            go = onClick;
+            if (side != where)
+            {
+                foreach (Side s in Enum.GetValues(typeof(Side)))
+                    Root.EnableInClassList("way--" + s.ToString().ToLowerInvariant(), s == where);
+                side = where;
+            }
+            Root.Hide(false);
+        }
+
+        public void Hide()
+        {
+            Root.Hide(true);
+            go = null;
         }
     }
 

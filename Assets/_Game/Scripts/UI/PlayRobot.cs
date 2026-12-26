@@ -8,6 +8,8 @@ using System.Text;
 using System.Text.RegularExpressions;
 using DontCallMe.Data;
 using DontCallMe.Flow;
+using DontCallMe.Gameplay;
+using DontCallMe.Player;
 using DontCallMe.Story;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -316,6 +318,8 @@ namespace DontCallMe.UI
             yield return Shot("casefile", 2.2f);
             yield return Tap(Key.Enter);
             yield return Shot("standing", 2.4f);
+            if (Day.Plan.day.tutorial)
+                yield return FollowTheArrow();
             if (!quick)
             {
                 // The day's weather, from the middle of the room.
@@ -338,9 +342,24 @@ namespace DontCallMe.UI
                 Calls?.SkipLine();
                 yield return Wait(0.15f);
             }
-            yield return Shot("morning_paper", 2f);
-            yield return Shot("morning_wait", 2.2f);
-            yield return Shot("morning", 9.5f);
+            if (gold)
+            {
+                // Somebody in a hurry: a key for the truth, another for the whole page.
+                yield return Wait(0.8f);
+                yield return Tap(Key.Space);
+                yield return Shot("morning_truth", 1f);
+                yield return Tap(Key.Space);
+                yield return Shot("morning", 1.2f);
+                foreach (var (late, come) in TheMorning)
+                    if (Root.Query(className: late).ToList().Any(e => !e.ClassListContains(come)))
+                        Report($"NOT WHOLE {part}morning: {late}");
+            }
+            else
+            {
+                yield return Shot("morning_paper", 2f);
+                yield return Shot("morning_wait", 2.2f);
+                yield return Shot("morning", 9.5f);
+            }
             NothingScrolls("morning");
             if (day == 0)
                 yield return Help();
@@ -356,6 +375,13 @@ namespace DontCallMe.UI
             else
                 Report($"NO PICTURE {part}week");
         }
+
+        /// <summary>What the next morning holds back, and what each piece has once it has come.</summary>
+        static readonly (string late, string come)[] TheMorning =
+        {
+            ("end-caption", "end--in"), ("end-paper", "end--in"), ("end-card", "end--in"), ("end-rule", "end--in"), ("end-late", "end-late--in"),
+            ("stamp", "stamp--down"), ("end-clue", "end-clue--in"), ("end-after", "end-after--in"),
+        };
 
         /// <summary>The next morning shows its whole page at once: a scroll bar there is a story too long.</summary>
         void NothingScrolls(string at) => Root.Query<ScrollView>().ForEach(s =>
@@ -383,8 +409,7 @@ namespace DontCallMe.UI
                 yield return Wait(0.5f);
                 foreach (string dark in new[] { "fader", "end-spot" })
                     Root.Query(className: dark).ForEach(e => e.style.display = DisplayStyle.None);
-                foreach (var (late, come) in new[] { ("end-caption", "end--in"), ("end-paper", "end--in"), ("end-card", "end--in"), ("end-rule", "end--in"),
-                                                     ("end-late", "end-late--in"), ("stamp", "stamp--down"), ("end-clue", "end-clue--in"), ("end-after", "end-after--in") })
+                foreach (var (late, come) in TheMorning)
                     Root.Query(className: late).ForEach(e => e.AddToClassList(come));
                 yield return Shot("morning_" + outcome, 1.1f);
                 NothingScrolls("morning_" + outcome);
@@ -417,6 +442,27 @@ namespace DontCallMe.UI
         }
 
         // ---------------------------------------------------------------- a day in the room
+
+        /// <summary>The guide's arrow: turned away from the step's object, one click on the arrow has to bring it into view.</summary>
+        IEnumerator FollowTheArrow()
+        {
+            var eyes = FindAnyObjectByType<Interactor>();
+            var player = FindAnyObjectByType<FirstPersonController>();
+            var place = eyes.Spotlight;
+            foreach (var (name, away) in new[] { ("way_back", Vector3.back), ("way_side", Vector3.right), ("way_up", Vector3.up * 2f + Vector3.forward) })
+            {
+                var view = Camera.main.transform;
+                player.TurnTo(view.position + Quaternion.Euler(0f, view.eulerAngles.y, 0f) * away);
+                yield return Shot(name, 2.2f);
+                var arrow = First("way");
+                if (eyes.InView(place) || !Shown(arrow))
+                    Report($"NO ARROW {part}{name}: {place} in view {eyes.InView(place)}");
+                Press(arrow);
+                yield return Wait(2.2f);
+                if (!eyes.InView(place) || Shown(arrow))
+                    Report($"ARROW LOST {part}{name}: {place} in view {eyes.InView(place)}");
+            }
+        }
 
         /// <summary>Every panel in the room, every lookup the computer offers, every app and chat; circles what is worth it on the way.</summary>
         IEnumerator LookAround()
@@ -532,6 +578,13 @@ namespace DontCallMe.UI
                 }
             }
             yield return Shot("asked", 0.8f);
+            // The phone's own red button asks the verdict's question.
+            Press(First("call-btn--red"));
+            yield return Shot("hangup_asked", 0.6f);
+            if (First("verdict__back") == null)
+                Report($"NO QUESTION {part}the phone's red button");
+            Press(First("verdict__back"));
+            yield return Wait(0.3f);
         }
 
         /// <summary>
@@ -557,11 +610,34 @@ namespace DontCallMe.UI
                         Report($"NOT CIRCLED {part}{mark.place}: {mark.key}");
                     book.Toggle(mark, mark.key.Substring(mark.key.IndexOf('|') + 1), NotebookView.PlaceName(mark.place));
                 }
-            foreach (var claim in talk.claims)
-                book.SetStamp(claim.id, claim.truth ? Stamp.True : Stamp.False);
+            yield return Shot("notebook_full", 1.6f);
+            // Stamped with its own buttons, one claim after the other: the page leads on to the next one by itself.
+            var claims = Root.Query(className: "nb-claim").ToList().Where(b => b.Q(className: "nb-claim__stamps") != null).ToList();
+            for (int i = 0; i < claims.Count; i++)
+            {
+                var claim = book.Entries[i].claim;
+                var stamp = claim.truth ? Stamp.True : Stamp.False;
+                Press(Claim(i).Q<Button>(className: claim.truth ? "nb-stamp-btn--true" : "nb-stamp-btn--false"));
+                if (book.StampOf(claim.id) != stamp)
+                    Report($"NO STAMP {part}{claim.id}");
+                if (quick || i + 1 == claims.Count)
+                    continue;
+                yield return Wait(1.6f);
+                var page = Root.Q(className: "notebook__scroll").Q(className: "unity-scroll-view__content-viewport").worldBound;
+                foreach (var strip in Root.Query(className: "nb-more").ToList().Where(Shown))
+                    if (strip.ClassListContains("nb-more--up"))
+                        page.yMin = strip.worldBound.yMax;
+                    else
+                        page.yMax = strip.worldBound.yMin;
+                var next = Claim(i + 1).Q(className: "nb-claim__stamps").worldBound;
+                if (next.yMin < page.yMin || next.yMax > page.yMax + 1f)
+                    Report($"NOT LED ON {part}claim {i + 2}: {next.yMin:0}-{next.yMax:0} on a page {page.yMin:0}-{page.yMax:0}");
+            }
             yield return Shot("notebook", 0.9f);
             Ui.PhoneView.Raise(false);
             yield return Shot("notebook_room", 0.9f);
+            if (!quick)
+                yield return Shot("banner_folded", 9f);
             foreach (var panel in new[] { PanelId.Newspaper, PanelId.Calendar })
             {
                 Ui.OpenPanel(panel);
@@ -570,6 +646,9 @@ namespace DontCallMe.UI
                 yield return Wait(0.3f);
             }
         }
+
+        /// <summary>The notebook's claim with this number, from 0 (a stamp builds the page again).</summary>
+        static VisualElement Claim(int i) => Root.Query(className: "nb-claim").ToList().Where(b => b.Q(className: "nb-claim__stamps") != null).ElementAt(i);
 
         // ---------------------------------------------------------------- Training
 
@@ -811,6 +890,8 @@ namespace DontCallMe.UI
                 AskForLetters();
             yield return null;
             yield return null;
+            for (int i = 0; i < 90 && BannerMoves(); i++)
+                yield return null;
             var room = new Texture2D(width, height, TextureFormat.RGBA32, false);
             var ui = new Texture2D(width, height, TextureFormat.RGBA32, false);
             var cam = Camera.main;
@@ -893,6 +974,13 @@ namespace DontCallMe.UI
                 if (reported.Add(what.Split(' ')[0] + id))
                     Report($"{at}: {what} | {id}");
             });
+        }
+
+        /// <summary>The caller's banner leaves the screen and comes back when it folds: a picture in between shows half of it.</summary>
+        bool BannerMoves()
+        {
+            float y = Root?.Q(className: "call-hud")?.resolvedStyle.translate.y ?? 0f;
+            return y < -1f && y > -179f;
         }
 
         /// <summary>What is wrong with a text as it is laid out now, or null.</summary>

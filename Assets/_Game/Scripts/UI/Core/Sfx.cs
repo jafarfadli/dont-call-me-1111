@@ -192,6 +192,16 @@ namespace DontCallMe.UI
             voice.Play();
         }
 
+        /// <summary>Cuts a sound off where it is (a long one that something has run ahead of).</summary>
+        public static void Stop(string name)
+        {
+            if (instance == null || !instance.sounds.TryGetValue(name, out var s))
+                return;
+            foreach (var v in instance.voices)
+                if (v.isPlaying && s.clips.Contains(v.clip))
+                    v.Stop();
+        }
+
         public static void Loop(string name, float gain = 1f)
         {
             if (instance == null || !instance.Take(name, out var clip, out float level, out _))

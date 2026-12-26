@@ -316,7 +316,7 @@
     top: 26px;
     left: 50%;
     width: 760px;
-    translate: -380px -160px;
+    translate: -50% -180px;
     flex-direction: row;
     align-items: center;
     background-image: url("project://database/Assets/_Game/UI/Sprites/frame_paper.png");
@@ -331,7 +331,7 @@
     transition-timing-function: ease-out-back;
 }
 
-.call-hud--on { translate: -380px 0; }
+.call-hud--on { translate: -50% 0; }
 
 .call-hud .portrait { width: 64px; height: 64px; margin-right: 14px; }
 
@@ -353,6 +353,17 @@
     margin-top: 4px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
+
+/* Some seconds after the caller's last line: only who is holding, so the desk under it can be seen. */
+.call-hud--slim {
+    top: 20px;
+    width: 500px;
+    padding: 9px 26px 19px 18px;
+}
+
+.call-hud--slim .portrait { width: 46px; height: 46px; }
+.call-hud--slim .call-hud__line { display: none; }
+.call-hud--slim .call-hud__hint { margin-top: 1px; }
 
 /* ---------------------------------------------------------------- pressure, toasts, HUD */
 
@@ -560,6 +571,58 @@
     margin-right: 14px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
 }
+
+/* The guide's arrow to something out of the view: a yellow tab like its note, at the edge the thing lies beyond. */
+
+.way {
+    position: absolute;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 18px 12px 14px;
+    background-color: #F7E27A;
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 8px;
+    transition-property: background-color;
+    transition-duration: 0.12s;
+}
+
+.way:hover { background-color: #FFF0A0; }
+
+/* The arrow nods the way it points; the tab stands still for the click. */
+.way__arrow {
+    width: 60px;
+    height: 60px;
+    margin: -14px -12px;
+    flex-shrink: 0;
+    transition-property: translate;
+    transition-duration: 0.45s;
+    transition-timing-function: ease-in-out;
+}
+
+.way__text {
+    margin: 0 10px;
+    font-size: 21px;
+    white-space: nowrap;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+/* Right of the notebook's column. */
+.way--left { left: 440px; top: 46%; }
+.way--left .way__arrow { rotate: 180deg; }
+.way--left.way--nod .way__arrow { translate: -7px 0; }
+
+.way--right { right: 28px; top: 46%; flex-direction: row-reverse; }
+.way--right.way--nod .way__arrow { translate: 7px 0; }
+
+/* Under the caller's banner. */
+.way--up { left: 50%; top: 176px; translate: -50% 0; }
+.way--up .way__arrow { rotate: -90deg; }
+.way--up.way--nod .way__arrow { translate: 0 -7px; }
+
+.way--down { left: 50%; bottom: 96px; translate: -50% 0; }
+.way--down .way__arrow { rotate: 90deg; }
+.way--down.way--nod .way__arrow { translate: 0 7px; }
 
 /* modal confirm */
 
@@ -974,6 +1037,38 @@
 }
 
 .nb-claim--fresh { background-color: rgba(242, 194, 48, 0.45); }
+
+/* The claim the guide asks to judge now. */
+.nb-claim--asked {
+    background-color: rgba(247, 226, 122, 0.75);
+    border-top-color: var(--ink);
+}
+
+/* At the page's edges: a strip with the claim that is scrolled out, one click away. */
+.nb-more {
+    position: absolute;
+    left: 0;
+    right: 14px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    background-color: #EFE3C6;
+    border-color: rgba(26, 22, 32, 0.35);
+}
+
+.nb-more--up { top: 0; border-bottom-width: 2px; }
+.nb-more--down { bottom: 0; border-top-width: 2px; }
+
+.nb-more__text {
+    padding: 2px 12px 3px 12px;
+    font-size: 15px;
+    color: #F8EFDA;
+    background-color: var(--ink);
+    border-radius: 6px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.nb-more:hover .nb-more__text { background-color: #4A3F54; }
 
 .nb-claim__top {
     flex-direction: row;

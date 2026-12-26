@@ -81,7 +81,8 @@ namespace DontCallMe.UI
 
     /// <summary>
     /// The call in progress: portrait, name, call timer, a shortcut to the apps and the red
-    /// hang-up button (off during a case: the verdict ends the call). On a video call the caller's
+    /// hang-up button (on a case it is off until the caller has made the ask, and then it asks
+    /// first, like the verdict's own). On a video call the caller's
     /// face fills the screen (<see cref="VideoFeed"/>) with Jiwoo's own picture in a corner; the face
     /// can be circled for the notebook, and so can the wave once the caller has waved.
     /// </summary>
@@ -189,13 +190,13 @@ namespace DontCallMe.UI
 
         public void SetTimer(string text) => timer.text = text;
 
-        /// <summary>On a case the red button is off: the call ends through the verdict on the call.</summary>
+        /// <summary>On a case the red button is off while the caller explains: there is nothing to decide yet.</summary>
         public void SetHangUpEnabled(bool on)
         {
             hangUpEnabled = on;
             hangButton.EnableInClassList("call-btn--off", !on);
-            hangButton.tooltip = on ? Loc.T("Hang up") : Loc.T("Give your verdict on the call");
-            hangLabel.text = on ? Loc.T("Hang up") : Loc.T("Verdict on the call");
+            hangButton.tooltip = Loc.T(on ? "Hang up" : "Listen first");
+            hangLabel.text = Loc.T(on ? "Hang up" : "Listen first");
         }
 
         public void SetStatus(string text) => status.text = text;

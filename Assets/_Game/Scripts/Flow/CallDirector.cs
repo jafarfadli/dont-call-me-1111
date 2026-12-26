@@ -45,6 +45,8 @@ namespace DontCallMe.Flow
         readonly Queue<ConvLine> sayQueue = new Queue<ConvLine>();
         IncomingCallView incoming;
         InCallView inCall;
+        /// <summary>The verdict on the call, from the moment the caller waits for it.</summary>
+        VerdictPanel verdict;
         Coroutine running;
 
         /// <summary>The caller has made the ask and is holding the line.</summary>
@@ -183,8 +185,15 @@ namespace DontCallMe.Flow
             if (inCall != null)
                 Phone.RemoveScreen(inCall);
             inCall = new InCallView(Phone, who, name, status, video);
-            inCall.HangUpClicked += HangUp;
-            // On a case the call ends through the verdict, not the phone's red button.
+            // On a case the call ends through the verdict: the phone's red button waits for it, then asks the same question.
+            verdict = null;
+            inCall.HangUpClicked += () =>
+            {
+                if (allowHangUp)
+                    HangUp();
+                else
+                    verdict?.AskHangUp();
+            };
             inCall.SetHangUpEnabled(allowHangUp);
             Phone.CallView = inCall;
             Phone.ShowOnly(inCall);
@@ -447,7 +456,11 @@ namespace DontCallMe.Flow
             ShowHoldOptions();
             // A Story call is answered with its replies; there is no verdict to give.
             if (string.IsNullOrEmpty(conv.holdPrompt))
-                ui.Transcript.ShowVerdict(BuildVerdict());
+            {
+                verdict = BuildVerdict();
+                ui.Transcript.ShowVerdict(verdict);
+                inCall?.SetHangUpEnabled(true);
+            }
             HoldStarted?.Invoke();
         }
 

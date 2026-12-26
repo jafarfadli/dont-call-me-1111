@@ -543,7 +543,7 @@
 .call-btn--dark { background-image: url("project://database/Assets/_Game/UI/Sprites/circle_dark.png"); }
 
 /* The phone's red button is off during a case: the verdict is given on the call. */
-.call-btn--off { opacity: 0.6; }
+.call-btn--off { opacity: 0.35; }
 .call-btn--off:hover { scale: 1 1; }
 .call-btn > .icon { width: 40px; height: 40px; }
 

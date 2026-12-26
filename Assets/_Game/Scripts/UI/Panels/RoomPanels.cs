@@ -269,7 +269,9 @@ namespace DontCallMe.UI
         {
             var cal = UI.Room.calendar;
             var wrap = UIKit.Div("calendar");
-            wrap.Add(UIKit.Image(cal.image, "calendar__image"));
+            var month = UIKit.Image(cal.image, "calendar__image");
+            month.Add(Today(cal.today));
+            wrap.Add(month);
             var side = UIKit.Div("calendar__side", "paper");
             side.Add(UIKit.Text(cal.title, "doc__title"));
             side.Add(UIKit.Text(cal.todayLabel, "calendar__today"));
@@ -289,6 +291,23 @@ namespace DontCallMe.UI
             side.Add(scroll);
             wrap.Add(side);
             return wrap;
+        }
+
+        /// <summary>
+        /// Today, gone over with a highlighter on the printed month (October 2026 starts on a Thursday, weeks on Sundays).
+        /// The numbers are the picture's own: calendar_image in Tools/ArtGen/tex_prints.py.
+        /// </summary>
+        static VisualElement Today(int day)
+        {
+            const float Wide = 768f, High = 1152f, Left = 30f, Top = 672f, Column = (Wide - 2f * Left) / 7f, Row = 88f;
+            int at = (int)new System.DateTime(2026, 10, 1).DayOfWeek + day - 1;
+            var mark = UIKit.Div("calendar__mark");
+            mark.pickingMode = PickingMode.Ignore;
+            mark.style.left = Length.Percent((Left + Column * (at % 7)) / Wide * 100f);
+            mark.style.top = Length.Percent((Top + Row * (at / 7)) / High * 100f);
+            mark.style.width = Length.Percent(Column / Wide * 100f);
+            mark.style.height = Length.Percent(Row / High * 100f);
+            return mark;
         }
 
         public override void OnOpen() => Sfx.Play(Sfx.Paper, 0.6f);

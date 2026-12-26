@@ -99,6 +99,13 @@ namespace DontCallMe.UI
             SendShown?.Invoke();
         }
 
+        /// <summary>The phone's red button: the same question as the red choice.</summary>
+        public void AskHangUp()
+        {
+            if (!done)
+                ShowHangUp();
+        }
+
         void ShowHangUp() => Confirm("verdict__head--red", Loc.T("HANG UP?"), Loc.T("You end the call and send nothing."), null,
                                      info.refuse, "btn--red", () => Choose(VerdictKind.Refuse));
 

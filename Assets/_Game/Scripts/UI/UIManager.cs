@@ -227,7 +227,7 @@ namespace DontCallMe.UI
 
             bool inCall = director != null && director.IsCallActive;
             Transcript.SetVisible(inCall && PhoneView.IsUp);
-            CallHud.SetVisible(inCall && !PhoneView.IsUp);
+            CallHud.Tick(inCall && !PhoneView.IsUp, dt);
             Hud.SetHintsVisible(!PhoneView.IsUp && openPanel == null && card == null && (player == null || !player.IsSeated) && !HideHints);
             Hud.SetButtonsVisible(!PhoneView.IsUp);
 

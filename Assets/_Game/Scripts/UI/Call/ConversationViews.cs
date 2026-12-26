@@ -445,6 +445,13 @@ namespace DontCallMe.UI
         readonly DecisionTimer timer;
         string idleHint = "";
 
+        /// <summary>How long the caller's line stays on the banner before it folds to their name and the hint, in seconds.</summary>
+        const float LineStays = 8f;
+        /// <summary>How long the banner takes to leave the screen (the transition of .call-hud), before it comes back folded or open.</summary>
+        const float Leaves = 0.3f;
+        float shown, leaving;
+        bool slim, pending;
+
         public CallHud()
         {
             Root = UIKit.Div("call-hud");
@@ -479,14 +486,41 @@ namespace DontCallMe.UI
             line.text = "";
             idleHint = "";
             hint.text = "";
+            shown = 0f;
         }
 
-        public void SetLine(string text) => line.text = UIKit.KeepTogether(text);
+        public void SetLine(string text)
+        {
+            line.text = UIKit.KeepTogether(text);
+            shown = 0f;
+        }
 
-        public void SetVisible(bool on) => Root.EnableInClassList("call-hud--on", on);
+        /// <summary>
+        /// Every frame. A line that has been up for a while makes room for the desk: the banner leaves and comes back with
+        /// only who is on the line. The next line, or a decision, brings the whole of it back.
+        /// </summary>
+        public void Tick(bool on, float dt)
+        {
+            shown = pending ? 0f : shown + dt;
+            bool fold = shown > LineStays;
+            if (fold != slim)
+            {
+                // Out of sight it changes at once.
+                bool up = Root.ClassListContains("call-hud--on");
+                leaving = !on ? 0f : up ? Leaves : leaving - dt;
+                on = false;
+                if (leaving <= 0f)
+                {
+                    slim = fold;
+                    Root.EnableInClassList("call-hud--slim", slim);
+                }
+            }
+            Root.EnableInClassList("call-hud--on", on);
+        }
 
         public void SetDecision(bool pending, float remaining, float total)
         {
+            this.pending = pending;
             timer.Hide(!pending);
             hint.text = pending ? Loc.T("Decision waiting  ·  press Tab") : idleHint;
             if (pending)

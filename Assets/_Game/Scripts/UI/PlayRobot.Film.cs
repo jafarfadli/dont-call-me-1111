@@ -292,12 +292,13 @@ namespace DontCallMe.UI
                 var stamp = Root.Query(className: "nb-stamp-btn--false").ToList().FirstOrDefault(b => Shown(b) && b.enabledInHierarchy && !b.ClassListContains("nb-stamp-btn--on"));
                 if (stamp == null)
                     break;
-                stamp.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(stamp.parent);
+                // After the first one the notebook leads on to the next claim by itself.
+                if (i == 0)
+                    stamp.GetFirstAncestorOfType<ScrollView>()?.ScrollTo(stamp.parent);
                 yield return Wait(0.3f);
                 yield return Click(stamp);
-                yield return Wait(0.8f);
+                yield return Wait(1.2f);
             }
-            yield return Wait(0.6f);
             yield return Click(Root.Query(className: "option--ask").ToList().Where(Shown).Skip(1).FirstOrDefault());
             Note("question");
             yield return Wait(1f);

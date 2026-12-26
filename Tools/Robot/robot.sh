@@ -25,8 +25,10 @@
 # two names. The pictures and report.txt land in Builds/Robot/<name>; look at them with sheet.py.
 # report.txt lists errors the game logged, buttons and screens that never came, and texts that are cut off (CUT, NO ROOM),
 # off the screen (OFF), spilling out of their frame (SPILLS) or missing a letter (NO LETTER), whose letters are drawn
-# outside their box (DRAWN) or whose words are torn apart at the end of a line (TORN), and marks of a case that no click
-# could circle (NOT CIRCLED). lines.txt has every text of more than one line as it was broken.
+# outside their box (DRAWN) or whose words are torn apart at the end of a line (TORN), marks of a case that no click
+# could circle (NOT CIRCLED), a notebook that does not lead on to the next claim (NOT LED ON), the tutorial's arrow
+# (NO ARROW, ARROW LOST) and a hurried morning with something missing (NOT WHOLE). lines.txt has every text of more than
+# one line as it was broken.
 # Everything is in one function: bash reads it whole before it starts, so editing this file never disturbs a running robot.
 main() {
 set -euo pipefail

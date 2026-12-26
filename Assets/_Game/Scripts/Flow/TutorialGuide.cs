@@ -19,8 +19,8 @@ namespace DontCallMe.Flow
     /// </summary>
     public class TutorialGuide : MonoBehaviour
     {
-        /// <summary>Steps before the clues: look, newspaper, answer, reply, the case card.</summary>
-        const int Lead = 5;
+        /// <summary>Steps before the clues: look, open the newspaper, read it, answer, listen, reply, listen, the case card.</summary>
+        const int Lead = 8;
 
         UIManager ui;
         CallDirector director;
@@ -37,6 +37,8 @@ namespace DontCallMe.Flow
         bool sawDecision;
         bool running;
         string learned;
+        /// <summary>The clue the note is about now.</summary>
+        string about;
 
         /// <summary>The newspaper has been read (opened and closed): the phone may ring.</summary>
         public bool ReadyForCall => paperRead;
@@ -72,6 +74,8 @@ namespace DontCallMe.Flow
                 ui.PanelOpened -= OnPanelOpened;
                 ui.PanelClosed -= OnPanelClosed;
                 ui.Tutorial?.Hide();
+                ui.Hud?.Way.Hide();
+                ui.NotebookView?.Ask(null);
             }
             if (tracker != null)
                 tracker.Found -= OnFound;
@@ -121,20 +125,22 @@ namespace DontCallMe.Flow
                         Show(2, "Every morning's paper warns about the trick going round. Things you can use glow: click the newspaper on the desk.");
                     }
                     else if (!paperRead)
-                        Show(2, "Read today's warning in the box on the right, then close the paper (Esc).");
+                        Show(3, "Read today's warning in the box on the right, then close the paper (Esc).");
                     else
-                        Show(3, "Keep that warning in mind: your phone is about to ring.");
+                        Show(4, "Keep that warning in mind: your phone is about to ring.");
                     break;
                 case DayDirector.Phase.OnCall:
                     if (director.IsRinging)
-                        Show(3, "Your phone is ringing. Drag the green button to the right to answer.");
+                        Show(4, "Your phone is ringing. Drag the green button to the right to answer.");
                     else if (director.HasDecision)
-                        Show(4, "Pick a reply: click it, or press 1 or 2.");
+                        Show(6, "Pick a reply: click it, or press 1 or 2.");
+                    else if (sawDecision)
+                        Show(7, "Listen to what the caller asks you to do.");
                     else
-                        Show(4, sawDecision ? "Listen to what the caller asks you to do." : "Listen. What the caller says appears next to the phone, and each claim goes into your notebook on the left.");
+                        Show(5, "Listen. What the caller says appears next to the phone, and each claim goes into your notebook on the left.");
                     break;
                 case DayDirector.Phase.CaseCard:
-                    Show(5, "This is the case. Her claims are in your notebook: you will check each one. Click Start investigating.");
+                    Show(8, "This is the case. Her claims are in your notebook: you will check each one. Click Start investigating.");
                     break;
                 case DayDirector.Phase.Investigating:
                     spot = Investigate();
@@ -145,6 +151,17 @@ namespace DontCallMe.Flow
             }
             if (interactor != null)
                 interactor.Spotlight = spot;
+            PointTo(spot);
+        }
+
+        /// <summary>While the room can be used and the step's object is out of the view, an arrow at the edge shows the way.</summary>
+        void PointTo(PanelId place)
+        {
+            var way = place == PanelId.None || interactor == null || ui.InputLocked ? null : interactor.WayTo(place);
+            if (way == null)
+                ui.Hud.Way.Hide();
+            else
+                ui.Hud.Way.Show(Loc.T(way.Value.thing.prompt), way.Value.side, () => interactor.Face(way.Value.thing));
         }
 
         /// <summary>The first clue not found yet, with how to get there from where the player is; then the verdict.</summary>
@@ -160,18 +177,32 @@ namespace DontCallMe.Flow
                 if (tracker != null && tracker.IsFound(clue.id))
                     continue;
                 var place = PlaceOf(clue, Marks);
+                // The phone was put down in another app: it comes up on the call again, where the note starts from.
+                if (about != clue.id && place == PanelId.None && !ui.PhoneView.IsUp)
+                    ui.PhoneView.ReturnToCall();
+                about = clue.id;
                 ui.Tutorial.Show(step, Total, learned, Way(place) + clue.guide);
                 return place;
             }
             // Every claim gets a stamp before the verdict.
             var notebook = ui.Notebook;
-            if (notebook != null && notebook.Heard.Count > 0)
+            if (notebook != null)
+            {
+                bool judging = false;
+                foreach (var claim in notebook.Heard)
+                    judging |= notebook.StampOf(claim.id) != Stamp.None;
+                // What the last place showed has been read by then: the notebook gets its room.
+                if (judging)
+                    learned = null;
                 foreach (var claim in notebook.Heard)
                     if (notebook.StampOf(claim.id) == Stamp.None && notebook.CanStamp(claim.id))
                     {
+                        ui.NotebookView?.Ask(claim.id);
                         ui.Tutorial.Show(Total - 1, Total, learned, Loc.T("Now judge each claim in your notebook: click TRUE or FALSE under it. One false claim is enough to hang up."));
                         return PanelId.None;
                     }
+                ui.NotebookView?.Ask(null);
+            }
             string last = ui.OpenPanelView != null ? "You have checked everything. Close this (Esc), then press Tab to raise your phone."
                         : ui.PhoneView.IsUp ? "You have checked everything. Give your verdict under the conversation: send the money, or hang up."
                                             : "You have checked everything. Press Tab to raise your phone and give your verdict.";
@@ -222,10 +253,12 @@ namespace DontCallMe.Flow
                     return open.Id == place ? "" : Loc.T("Close this first (Esc).") + " ";
                 if (ui.PhoneView.IsUp)
                     return Loc.T("Lower the phone first (Tab).") + " ";
-                if (interactor == null || interactor.InReach(place))
+                if (interactor == null)
                     return "";
-                return Loc.T(interactor.InView(place) ? "It is across the room: click it to walk over, or walk with WASD."
-                                                      : "It is behind you: drag to turn around, then click it to walk over.") + " ";
+                // Out of the view: an arrow at the edge points to it (PointTo).
+                if (!interactor.InView(place))
+                    return Loc.T("Follow the arrow: click it, or drag to turn.") + " ";
+                return interactor.InReach(place) ? "" : Loc.T("It is across the room: click it to walk over, or walk with WASD.") + " ";
             }
             if (open != null || !ui.PhoneView.IsUp)
                 return Loc.T("Press Tab to raise your phone.") + " ";

@@ -242,17 +242,15 @@ namespace DontCallMe.UI
                     list.Add(Line(l));
                 box.Add(list);
             }
+            bool firstRule = true;
             foreach (int rule in info.rules)
             {
                 if (!TrainingRules.Valid(rule))
                     continue;
                 var r = UIKit.Div("debrief__rule");
                 r.Add(UIKit.Text(Loc.F("Rule {0}", rule), "debrief__rule-no"));
-                var col = UIKit.Div("grow");
-                col.Add(UIKit.Balanced(UIKit.Text(TrainingRules.Text(rule), "debrief__rule-text")));
-                if (!Loc.Ko)
-                    col.Add(UIKit.Text(TrainingRules.Official(rule), "debrief__rule-ko"));
-                r.Add(col);
+                r.Add(Rule(rule, firstRule));
+                firstRule = false;
                 box.Add(r);
             }
             if (!string.IsNullOrEmpty(info.note))
@@ -265,6 +263,16 @@ namespace DontCallMe.UI
             foot.Add(UIKit.Btn(Loc.T(last ? "See results" : "Next call"), onNext, "btn--green"));
             box.Add(foot);
             Root.Add(box);
+        }
+
+        /// <summary>A rule in the player's language; in English also its official wording and (once a card) whose it is.</summary>
+        public static VisualElement Rule(int rule, bool whose)
+        {
+            var col = UIKit.Div("grow");
+            col.Add(UIKit.Balanced(UIKit.Text(TrainingRules.Text(rule), "debrief__rule-text")));
+            if (!Loc.Ko)
+                col.Add(UIKit.Text((whose ? "Financial Supervisory Service, in Korean: " : "") + TrainingRules.Official(rule), "debrief__rule-ko"));
+            return col;
         }
 
         static string Points(int p) => p > 0 ? "+" + p : p.ToString(CultureInfo.InvariantCulture);
@@ -350,11 +358,7 @@ namespace DontCallMe.UI
                 box.Add(UIKit.Text(Loc.F("Weakest: {0}", r.weakest), "results__weak"));
             var tip = UIKit.Div("debrief__rule");
             tip.Add(UIKit.Text(Loc.F("Rule {0}", 10), "debrief__rule-no"));
-            var col = UIKit.Div("grow");
-            col.Add(UIKit.Balanced(UIKit.Text(TrainingRules.Text(10), "debrief__rule-text")));
-            if (!Loc.Ko)
-                col.Add(UIKit.Text(TrainingRules.Official(10), "debrief__rule-ko"));
-            tip.Add(col);
+            tip.Add(DebriefCard.Rule(10, true));
             box.Add(tip);
             var buttons = UIKit.Div("modal__buttons");
             buttons.Add(UIKit.Btn(Loc.T("Main menu"), menu));

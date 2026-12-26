@@ -338,16 +338,26 @@
     rotate: -1.5deg;
 }
 
+/* Today: the same yellow on the month, on the heading and on today's line. */
+.calendar__mark {
+    position: absolute;
+    background-color: rgba(255, 214, 10, 0.42);
+    border-radius: 10px;
+}
+
 .calendar__side {
     width: 560px;
     height: 760px;
 }
 
 .calendar__today {
+    align-self: flex-start;
     font-size: 24px;
-    color: var(--red);
+    padding: 2px 10px 3px 10px;
+    background-color: #FFE684;
+    border-radius: 6px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
-    margin-bottom: 14px;
+    margin: 0 0 14px -10px;
 }
 
 .calendar__row {
@@ -361,7 +371,7 @@
 .calendar__row--past { opacity: 0.7; }
 
 .calendar__row--today {
-    background-color: rgba(227, 165, 60, 0.35);
+    background-color: #FFE684;
     border-left-width: 6px;
     border-left-color: var(--amber);
 }

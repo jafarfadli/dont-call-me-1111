@@ -17,6 +17,7 @@ namespace DontCallMe.UI
     /// The truth is held back for a few seconds: the paper lands with its headline hidden, the
     /// room goes dark with one spotlight on the spot where the stamp will land, and a drumroll
     /// builds before SCAM or REAL is stamped; a short roll, the verdict, then the lights and the rest.
+    /// A click, Space or Enter runs ahead: first to the truth, then to the whole page.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public class EndScreen : MonoBehaviour
@@ -33,6 +34,8 @@ namespace DontCallMe.UI
         /// <summary>The pause between the truth (SCAM or REAL) and the verdict on the player's call.</summary>
         const long VerdictAfter = 1300;
         const long RestAfter = 650;
+        /// <summary>The sheets are on the page this long before a hurried stamp comes down.</summary>
+        const long SheetsLand = 450;
         /// <summary>The spotlight's dark sheet (a square, in panel pixels; the same in Menus.uss): big enough to cover the screen from any spot.</summary>
         const float SpotSize = 4400f;
         /// <summary>The least space above the page (the padding of .end-screen in Menus.uss).</summary>
@@ -56,6 +59,13 @@ namespace DontCallMe.UI
         VisualElement spot;
         VisualElement afterRedPen;
         HelpCard help;
+        /// <summary>The morning, step by step: when each comes, in milliseconds after the page opened, and how far it has got.</summary>
+        readonly List<(long at, System.Action go)> steps = new List<(long at, System.Action go)>();
+        int step;
+        long clock;
+        long truthAt, wholeAt;
+        /// <summary>Steps are being passed over at once: the sounds on the way are left out.</summary>
+        bool hurried;
         // Something won under the red pen (a trick card, a day opened): it gets the success chime.
         bool wonTricks;
         bool goodCall;
@@ -139,74 +149,115 @@ namespace DontCallMe.UI
             if (music != null)
                 music.Hold();
 
-            long truthAt = SuspenseAt + (long)(Sfx.SuspenseSeconds * 1000f);
+            truthAt = SuspenseAt + (long)(Sfx.SuspenseSeconds * 1000f);
             long verdictAt = truthAt + VerdictAfter;
             long restAt = verdictAt + RestAfter;
 
-            caption.schedule.Execute(() => caption.AddToClassList("end--in")).ExecuteLater(500);
-            news.schedule.Execute(() =>
+            At(500, () => caption.AddToClassList("end--in"));
+            At(PaperAt, () =>
             {
                 news.AddToClassList("end--in");
                 Sfx.Play(Sfx.Paper);
-            }).ExecuteLater(PaperAt);
-            summary.schedule.Execute(() => summary.AddToClassList("end--in")).ExecuteLater(CardAt);
+            });
+            At(CardAt, () => summary.AddToClassList("end--in"));
             // The wait: the room goes dark, one light narrows on the empty spot of the stamp, and a
             // drumroll quickens and swells.
-            spot.schedule.Execute(() =>
+            At(SuspenseAt, () =>
             {
                 Aim(truthStamp, false);
                 spot.AddToClassList("end-spot--on");
-                Sfx.Play(Sfx.Suspense);
-            }).ExecuteLater(SuspenseAt);
+                Sound(Sfx.Suspense);
+            });
             // Who really called: the stamp comes down in the light and the headline appears with it.
-            screen.schedule.Execute(() =>
+            At(truthAt, () =>
             {
                 Slam(truthStamp);
                 Sfx.Play(Sfx.Reveal);
                 headline?.AddToClassList("end-late--in");
-            }).ExecuteLater(truthAt);
+            });
             // The light moves to the second spot and a short roll leads into the verdict.
-            spot.schedule.Execute(() =>
+            At(verdictAt - (long)(Sfx.RollSeconds * 1000f), () =>
             {
                 Aim(verdictStamp, true);
-                Sfx.Play(Sfx.Roll);
-            }).ExecuteLater(verdictAt - (long)(Sfx.RollSeconds * 1000f));
+                Sound(Sfx.Roll);
+            });
             // Was the player right.
-            screen.schedule.Execute(() =>
+            At(verdictAt, () =>
             {
                 Slam(verdictStamp);
                 Sfx.Play(goodCall ? Sfx.RevealGood : Sfx.RevealBad);
-            }).ExecuteLater(verdictAt);
+            });
             // The lights come back up.
-            spot.schedule.Execute(() => spot.RemoveFromClassList("end-spot--on")).ExecuteLater(verdictAt + 300);
+            At(verdictAt + 300, () => spot.RemoveFromClassList("end-spot--on"));
             // The story, the numbers and the buttons, and the morning's music.
-            screen.schedule.Execute(() =>
+            At(restAt, () =>
             {
                 foreach (var e in late)
                     e.AddToClassList("end-late--in");
                 buttons.SetEnabled(true);
                 if (music != null)
                     music.PlayMain(3f);
-            }).ExecuteLater(restAt);
+            });
             for (int i = 0; i < clueLines.Count; i++)
             {
                 var (line, got) = clueLines[i];
-                line.schedule.Execute(() =>
+                At(restAt + 450 + 180 * i, () =>
                 {
                     line.AddToClassList("end-clue--in");
-                    Sfx.Play(got ? Sfx.Pop : Sfx.Tick, 0.5f);
-                }).ExecuteLater(restAt + 450 + 180 * i);
+                    Sound(got ? Sfx.Pop : Sfx.Tick, 0.5f);
+                });
             }
-            long penDone = restAt + 450 + 180 * clueLines.Count;
+            wholeAt = restAt + 450 + 180 * clueLines.Count + 500;
             if (afterRedPen != null)
-                afterRedPen.schedule.Execute(() =>
+                At(wholeAt - 250, () =>
                 {
                     afterRedPen.AddToClassList("end-after--in");
                     if (wonTricks)
                         Sfx.Play(Sfx.Success, 0.8f);
-                }).ExecuteLater(penDone + 250);
-            if (rule != null)
-                rule.schedule.Execute(() => rule.AddToClassList("end--in")).ExecuteLater(penDone + 500);
+                });
+            At(wholeAt, () => rule?.AddToClassList("end--in"));
+            screen.schedule.Execute(t => RunTo(clock + t.deltaTime)).Every(10);
+            screen.RegisterCallback<ClickEvent>(e =>
+            {
+                // A press of a button is that button's.
+                if (!(e.target is VisualElement on) || !buttons.Contains(on))
+                    Hurry();
+            }, TrickleDown.TrickleDown);
+        }
+
+        void At(long ms, System.Action go) => steps.Add((ms, go));
+
+        /// <summary>A sound that leads up to something: left out when the player runs ahead of it.</summary>
+        void Sound(string name, float gain = 1f)
+        {
+            if (!hurried)
+                Sfx.Play(name, gain);
+        }
+
+        void RunTo(long now)
+        {
+            clock = now;
+            while (step < steps.Count && steps[step].at <= clock)
+                steps[step++].go();
+        }
+
+        /// <summary>
+        /// The player has seen a morning before, or does not want to wait: on to the truth, then to the whole page. The
+        /// paper and the card still land before the stamp does.
+        /// </summary>
+        void Hurry()
+        {
+            if (step >= steps.Count || leaving || help != null)
+                return;
+            bool landed = clock > CardAt + SheetsLand;
+            long to = clock >= truthAt ? wholeAt : landed ? truthAt : truthAt - SheetsLand;
+            if (to <= clock)
+                return;
+            Sfx.Stop(Sfx.Suspense);
+            Sfx.Stop(Sfx.Roll);
+            hurried = true;
+            RunTo(to);
+            hurried = false;
         }
 
         /// <summary>
@@ -259,8 +310,13 @@ namespace DontCallMe.UI
 
         void Update()
         {
-            if (help != null && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            var keys = Keyboard.current;
+            if (keys == null)
+                return;
+            if (help != null && keys.escapeKey.wasPressedThisFrame)
                 CloseHelp();
+            else if (keys.spaceKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame)
+                Hurry();
         }
 
         VisualElement BuildPaper(DayData day, EndPaper paper)

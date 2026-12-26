@@ -73,6 +73,36 @@ namespace DontCallMe.Gameplay
             return false;
         }
 
+        /// <summary>
+        /// Which edge of the view the object that opens <paramref name="panel"/> lies beyond, and the object; null when it
+        /// is in view (or not in the room).
+        /// </summary>
+        public (WayView.Side side, Interactable thing)? WayTo(PanelId panel)
+        {
+            if (view == null || InView(panel))
+                return null;
+            foreach (var it in Interactable.All)
+            {
+                if (it.panel != panel || !it.isActiveAndEnabled)
+                    continue;
+                Vector3 to = it.WorldBounds.center - view.transform.position, look = view.transform.forward;
+                float aside = Mathf.DeltaAngle(view.transform.eulerAngles.y, Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg);
+                float half = Mathf.Atan(Mathf.Tan(view.fieldOfView * 0.5f * Mathf.Deg2Rad) * view.aspect) * Mathf.Rad2Deg;
+                // Beside or behind: the shorter way round. Else over or under the picture.
+                if (Mathf.Abs(aside) > half * 0.8f)
+                    return (aside < 0f ? WayView.Side.Left : WayView.Side.Right, it);
+                return (to.normalized.y < look.y ? WayView.Side.Down : WayView.Side.Up, it);
+            }
+            return null;
+        }
+
+        /// <summary>Turns the view to an object, as a drag would.</summary>
+        public void Face(Interactable it)
+        {
+            if (it != null && player != null)
+                player.TurnTo(it.WorldBounds.center);
+        }
+
         bool InReach(Interactable it)
         {
             if (it == null || !it.isActiveAndEnabled)

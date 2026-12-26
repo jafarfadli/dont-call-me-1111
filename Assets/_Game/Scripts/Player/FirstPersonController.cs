@@ -128,6 +128,42 @@ namespace DontCallMe.Player
 
         public void StopWalking() => walkIndex = -1;
 
+        /// <summary>What the view is turning to by itself (<see cref="TurnTo"/>).</summary>
+        Vector3? turningTo;
+
+        /// <summary>Turns the view to a point at a walk's pace. A drag, a walk or a panel takes over.</summary>
+        public void TurnTo(Vector3 point)
+        {
+            StopWalking();
+            turningTo = point;
+        }
+
+        void KeepTurning()
+        {
+            if (turningTo == null)
+                return;
+            if (inputLocked || dragTurning || AutoWalking)
+            {
+                turningTo = null;
+                return;
+            }
+            Vector3 to = turningTo.Value - cameraPivot.position;
+            float aside = Mathf.DeltaAngle(yaw, Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg);
+            float down = Mathf.Clamp(-Mathf.Atan2(to.y, new Vector2(to.x, to.z).magnitude) * Mathf.Rad2Deg, -pitchLimit, pitchLimit) - pitch;
+            // Both arrive together; a small turn takes its time as well.
+            float left = Mathf.Max(Mathf.Abs(aside), Mathf.Abs(down)), step = Mathf.Min(left, walkTurnSpeed * Time.deltaTime);
+            if (left < 0.5f || step <= 0f)
+            {
+                turningTo = left < 0.5f ? null : turningTo;
+                return;
+            }
+            float before = yaw;
+            Turn(new Vector2(aside, -down) * (step / left));
+            // Seated, the view only turns so far.
+            if (seated && Mathf.Approximately(before, yaw) && Mathf.Abs(aside) > 0.5f)
+                turningTo = null;
+        }
+
         /// <summary>Set by the UI: true while the pointer is over a UI element, so a press there never turns the view.</summary>
         public static System.Func<bool> PointerOverUI;
 
@@ -175,6 +211,7 @@ namespace DontCallMe.Player
         {
             if (!inputLocked)
                 Look();
+            KeepTurning();
             Move(!inputLocked && !seated && standing == null);
             ShowView(false);
             HeadBob();

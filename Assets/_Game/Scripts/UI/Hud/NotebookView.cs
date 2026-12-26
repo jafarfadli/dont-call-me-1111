@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using DontCallMe.Data;
 using DontCallMe.Flow;
 using UnityEngine;
@@ -10,7 +11,8 @@ namespace DontCallMe.UI
     /// The case notebook at the left edge, from the moment the phone rings: who is calling; then each
     /// claim as the caller makes it, with a grey "?" until the player stamps it TRUE or FALSE, and
     /// under it what the player circled about it. What they want and by when, and the case's name, are
-    /// written in once the caller has said so (<see cref="OpenCase"/>). N folds it.
+    /// written in once the caller has said so (<see cref="OpenCase"/>). N folds it. A claim that is
+    /// scrolled out of the page is named on a strip at that edge, and a stamp leads on to the next claim.
     /// On a Write day it starts with three empty lines that the player fills by clicking the
     /// caller's lines in the transcript (<see cref="Pinnable"/>).
     /// </summary>
@@ -30,7 +32,16 @@ namespace DontCallMe.UI
         readonly Label full;
         readonly Label foldKey;
         readonly Dictionary<string, List<MarkPlace>> hints;
+        /// <summary>The claims on the page: what each line shows, in order.</summary>
+        readonly List<(NoteEntry entry, VisualElement box)> lines = new List<(NoteEntry entry, VisualElement box)>();
+        readonly More above, below;
         NoteEntry fresh;
+        /// <summary>The claim the guide asks to judge now.</summary>
+        string asked;
+        /// <summary>The line the page is gliding to, and how long it still waits before it moves.</summary>
+        NoteEntry toward;
+        float glideIn;
+        IVisualElementScheduledItem glide;
         IVisualElementScheduledItem fullItem;
 
         public NotebookView(CaseNotebook notebook, int day, CaseInfo info, CallerInfo caller, string callerTitle, Dictionary<string, List<MarkPlace>> hints)
@@ -74,7 +85,17 @@ namespace DontCallMe.UI
             c.Add(full);
             c.Add(UIKit.Balanced(UIKit.Text(Loc.T("One false claim is enough to hang up."), "notebook__rule")));
             body.Add(scroll);
+            above = new More("nb-more--up", "▲", GlideTo);
+            below = new More("nb-more--down", "▼", GlideTo);
+            body.Add(above);
+            body.Add(below);
             Root.Add(body);
+            scroll.verticalScroller.valueChanged += _ => ShowMore();
+            scroll.contentViewport.RegisterCallback<GeometryChangedEvent>(_ => ShowMore());
+            scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(_ => ShowMore());
+            // The player's own scrolling comes first.
+            scroll.RegisterCallback<WheelEvent>(_ => toward = null, TrickleDown.TrickleDown);
+            scroll.verticalScroller.RegisterCallback<PointerDownEvent>(_ => toward = null, TrickleDown.TrickleDown);
 
             notebook.Changed += Rebuild;
             notebook.EntryAdded += Flash;
@@ -129,12 +150,161 @@ namespace DontCallMe.UI
             Sfx.Play(Sfx.Paper, 0.4f);
         }
 
+        /// <summary>The guide asks about this claim (null: about none): its line lights up and comes into view.</summary>
+        public void Ask(string claimId)
+        {
+            if (asked == claimId)
+                return;
+            asked = claimId;
+            foreach (var (entry, box) in lines)
+                box.EnableInClassList("nb-claim--asked", asked != null && entry.claim?.id == asked);
+            if (asked == null)
+                return;
+            if (Folded)
+                SetFolded(false);
+            GlideTo(lines.Find(l => l.entry.claim?.id == asked).entry, 350);
+        }
+
+        // ---------------------------------------------------------------- moving through the page
+
+        void GlideTo(NoteEntry entry) => GlideTo(entry, 0);
+
+        /// <summary>Scrolls to a line in one smooth move, after a moment.</summary>
+        void GlideTo(NoteEntry entry, long afterMs)
+        {
+            if (entry == null)
+                return;
+            toward = entry;
+            glideIn = afterMs / 1000f;
+            glide ??= scroll.schedule.Execute(Glide).Every(10);
+            glide.Resume();
+        }
+
+        void Glide(TimerState timer)
+        {
+            float dt = Mathf.Min(timer.deltaTime / 1000f, 0.05f);
+            if (toward != null && (glideIn -= dt) > 0f)
+                return;
+            var box = lines.Find(l => l.entry == toward).box;
+            float now = scroll.scrollOffset.y, to = toward == null || box == null ? now : Place(box);
+            if (float.IsNaN(to) || Mathf.Abs(to - now) < 0.5f)
+            {
+                toward = null;
+                glide.Pause();
+                return;
+            }
+            scroll.scrollOffset = new Vector2(0f, Mathf.Abs(to - now) < 2f ? to : Mathf.Lerp(now, to, 1f - Mathf.Exp(-9f * dt)));
+        }
+
+        /// <summary>
+        /// Where the page has to stand for the whole line to show, moving it no farther than needed. A line taller than the
+        /// page shows its foot, where the stamps are.
+        /// </summary>
+        float Place(VisualElement box)
+        {
+            // Clear of the strips at the page's edges.
+            const float Edge = 38f;
+            float page = scroll.contentViewport.layout.height, now = scroll.scrollOffset.y;
+            float end = Mathf.Max(0f, scroll.contentContainer.layout.height - page);
+            var (top, bottom) = Span(box);
+            bool tall = bottom - top > page - 2f * Edge;
+            float to = tall || bottom + Edge > now + page ? bottom + Edge - page
+                     : top - Edge < now ? top - Edge : now;
+            // This close to its end the page goes all the way: the rule at its foot is not cut in half.
+            if (end - to < 80f && (tall || top - Edge >= end))
+                to = end;
+            return Mathf.Clamp(to, 0f, end);
+        }
+
+        /// <summary>From where to where a line stands on the page, before scrolling.</summary>
+        (float top, float bottom) Span(VisualElement box)
+        {
+            float top = claimsBox.layout.y + box.layout.y;
+            return (top, top + box.layout.height);
+        }
+
+        /// <summary>The strips at the page's edges: the nearest claim whose stamps are above the page, and the nearest below it.</summary>
+        void ShowMore()
+        {
+            // The strips cover this much of the page; a claim's row of stamps is this far from its foot.
+            const float Strip = 32f, Stamps = 40f;
+            float page = scroll.contentViewport.layout.height, now = scroll.scrollOffset.y;
+            NoteEntry up = null, down = null;
+            if (page > 0f && lines.Count > 0)
+            {
+                float foot = now + page;
+                if (Span(lines[lines.Count - 1].box).bottom > foot + 1f)
+                    foot -= Strip;
+                foreach (var (entry, box) in lines)
+                {
+                    float bottom = Span(box).bottom;
+                    if (bottom - Stamps < now + Strip && now > 0f)
+                        up = entry;
+                    else if (down == null && bottom > foot + 1f)
+                        down = entry;
+                }
+            }
+            above.Set(up, Number(up));
+            below.Set(down, Number(down));
+        }
+
+        int Number(NoteEntry entry) => lines.FindIndex(l => l.entry == entry) + 1;
+
+        /// <summary>A stamp went on: on to the next claim that can be judged and is not yet.</summary>
+        void LeadOn(string claimId)
+        {
+            int at = lines.FindIndex(l => l.entry.claim?.id == claimId);
+            for (int i = 1; i < lines.Count; i++)
+            {
+                var next = lines[(at + i) % lines.Count].entry;
+                if (next.claim == null || !notebook.CanStamp(next.claim.id) || notebook.StampOf(next.claim.id) != Stamp.None)
+                    continue;
+                GlideTo(next, 550);
+                return;
+            }
+        }
+
+        /// <summary>A strip at an edge of the page: which way, and "Claim 1".</summary>
+        class More : VisualElement
+        {
+            readonly Label text;
+            readonly string arrow;
+            NoteEntry entry;
+
+            public More(string edge, string arrow, System.Action<NoteEntry> go)
+            {
+                this.arrow = arrow;
+                AddToClassList("nb-more");
+                AddToClassList(edge);
+                text = UIKit.Text("", "nb-more__text");
+                text.pickingMode = PickingMode.Ignore;
+                Add(text);
+                RegisterCallback<ClickEvent>(e =>
+                {
+                    Sfx.Play(Sfx.Paper, 0.3f);
+                    go(entry);
+                    e.StopPropagation();
+                });
+                Set(null, 0);
+            }
+
+            public void Set(NoteEntry entry, int number)
+            {
+                this.entry = entry;
+                this.Hide(entry == null);
+                if (entry != null)
+                    text.text = arrow + "  " + Loc.F("Claim {0}", number);
+            }
+        }
+
         /// <summary>The line just added or just given evidence pops for a moment.</summary>
         void Flash(NoteEntry entry)
         {
             if (entry == null)
                 return;
             fresh = entry;
+            // A full notebook scrolls: bring the line that just changed into view.
+            GlideTo(entry, 60);
             Root.schedule.Execute(() =>
             {
                 fresh = null;
@@ -146,10 +316,15 @@ namespace DontCallMe.UI
         void Rebuild()
         {
             claimsBox.Clear();
+            lines.Clear();
             var entries = notebook.Entries;
             empty.Hide(entries.Count > 0 || notebook.WritesOwn);
             for (int i = 0; i < entries.Count; i++)
-                claimsBox.Add(Entry(i + 1, entries[i]));
+            {
+                var box = Entry(i + 1, entries[i]);
+                lines.Add((entries[i], box));
+                claimsBox.Add(box);
+            }
             if (notebook.WritesOwn)
                 for (int i = entries.Count; i < CaseNotebook.MaxEntries; i++)
                     claimsBox.Add(Slot(i + 1, i == entries.Count));
@@ -174,17 +349,9 @@ namespace DontCallMe.UI
         VisualElement Entry(int number, NoteEntry entry)
         {
             string claimId = entry.claim?.id;
-            var box = UIKit.Div("nb-claim");
+            var box = UIKit.Div("nb-claim", asked != null && claimId == asked ? "nb-claim--asked" : null);
             if (entry == fresh)
-            {
                 box.AddToClassList("nb-claim--fresh");
-                // A full notebook scrolls: bring the line that just changed into view.
-                box.schedule.Execute(() =>
-                {
-                    if (box.panel != null)
-                        scroll.ScrollTo(box);
-                }).ExecuteLater(60);
-            }
             var top = UIKit.Div("nb-claim__top");
             top.Add(UIKit.Text(number.ToString(), "nb-claim__n"));
             top.Add(UIKit.Balanced(UIKit.Text(entry.text, "nb-claim__quote")));
@@ -263,8 +430,10 @@ namespace DontCallMe.UI
                 Sfx.Play(Sfx.Stamp, 0.7f);
                 // A short phrase after the thump when a stamp goes on (not when it comes off): up for TRUE,
                 // down for FALSE. It follows the player's choice and says nothing about the truth.
-                if (notebook.StampOf(claimId) == stamp)
-                    Sfx.Play(stamp == Stamp.True ? Sfx.StampTrue : Sfx.StampFalse, 0.8f);
+                if (notebook.StampOf(claimId) != stamp)
+                    return;
+                Sfx.Play(stamp == Stamp.True ? Sfx.StampTrue : Sfx.StampFalse, 0.8f);
+                LeadOn(claimId);
             }) { focusable = false, text = Loc.T(stamp == Stamp.True ? "TRUE" : "FALSE") };
             b.AddToClassList("nb-stamp-btn");
             b.AddToClassList(stamp == Stamp.True ? "nb-stamp-btn--true" : "nb-stamp-btn--false");
@@ -276,11 +445,32 @@ namespace DontCallMe.UI
         static VisualElement Filed(FiledMark f)
         {
             var pin = UIKit.Div("nb-pin");
-            pin.Add(UIKit.Text(f.text, "nb-pin__text"));
+            pin.Add(UIKit.Text(Short(f.text), "nb-pin__text"));
             if (!string.IsNullOrEmpty(f.where))
                 pin.Add(UIKit.Text(f.where, "nb-pin__where"));
             return pin;
         }
+
+        /// <summary>What was circled, as one jots it down: of a long piece only the first sentences, about three lines.</summary>
+        static string Short(string text)
+        {
+            int most = Loc.Ko ? 72 : 135;
+            if (string.IsNullOrEmpty(text) || text.Length <= most)
+                return text;
+            int end = 0, space = 0;
+            for (int i = 1; i < most; i++)
+            {
+                if (text[i] != ' ')
+                    continue;
+                space = i;
+                // A sentence ends here, and not only "Mr."
+                if (".?!".IndexOf(text[i - 1]) >= 0 && !Title.IsMatch(text.Substring(0, i)))
+                    end = i;
+            }
+            return text.Substring(0, end > most / 3 ? end : space) + " …";
+        }
+
+        static readonly Regex Title = new Regex(@"\b(Mr|Ms|Mrs|Dr|No)\.$");
 
         /// <summary>A place as the notebook names it.</summary>
         public static string PlaceName(MarkPlace place) => place switch

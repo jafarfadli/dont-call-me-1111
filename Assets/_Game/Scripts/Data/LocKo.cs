@@ -29,6 +29,7 @@ namespace DontCallMe.Data
             { "Caller", "발신자" },
             { "Wants", "요구" },
             { "Listen: what the caller claims goes here.", "잘 들어 보자. 상대의 주장이 여기에 적힌다." },
+            { "Claim {0}", "주장 {0}" },
             { "One false claim is enough to hang up.", "거짓 주장 하나면 끊어도 된다." },
             { "Other notes", "기타 메모" },
             { "TRUE", "사실" },
@@ -104,8 +105,7 @@ namespace DontCallMe.Data
             { "Apps", "앱" },
             { "Speaker", "스피커" },
             { "Hang up", "끊기" },
-            { "Give your verdict on the call", "통화 화면에서 판정하세요" },
-            { "Verdict on the call", "통화 화면에서 판정" },
+            { "Listen first", "먼저 들어 보세요" },
 
             // ---- the verdict
             { "YOUR VERDICT", "나의 판정" },
@@ -349,7 +349,7 @@ namespace DontCallMe.Data
             { "Close this first (Esc).", "먼저 이 창을 닫으세요 (Esc)." },
             { "Lower the phone first (Tab).", "먼저 휴대폰을 내리세요 (Tab)." },
             { "It is across the room: click it to walk over, or walk with WASD.", "방 건너편에 있습니다. 클릭하면 걸어가고, WASD로 걸어가도 됩니다." },
-            { "It is behind you: drag to turn around, then click it to walk over.", "뒤쪽에 있습니다. 드래그해서 돌아본 다음 클릭하면 걸어갑니다." },
+            { "Follow the arrow: click it, or drag to turn.", "화살표 쪽을 보세요. 화살표를 클릭하거나 화면을 끌면 됩니다." },
             { "Press Tab to raise your phone.", "Tab을 눌러 휴대폰을 드세요." },
             { "You have checked everything. Close this (Esc), then press Tab to raise your phone.", "모두 확인했습니다. 이 창을 닫고 (Esc) Tab을 눌러 휴대폰을 드세요." },
             { "You have checked everything. Give your verdict under the conversation: send the money, or hang up.", "모두 확인했습니다. 대화 아래에서 판정을 내리세요. 돈을 보낼지, 전화를 끊을지." },
