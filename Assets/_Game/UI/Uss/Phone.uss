@@ -729,6 +729,7 @@
 }
 
 .call--video .call__name { font-size: 32px; -unity-text-align: middle-left; }
+.call--video .call__label { color: #E6DDEF; }
 .call--video .call__label,
 .call--video .call__number,
 .call--video .call__timer {
@@ -765,7 +766,15 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
-.call--video .call__buttons { bottom: 16px; }
+/* The buttons too: their names have to be readable over any clothes. */
+.call--video .call__buttons {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 10px 0 8px 0;
+    border-radius: 10px;
+    background-color: rgba(20, 16, 24, 0.6);
+}
 .call--video .call__grid { margin-bottom: 4px; }
 .call--video .call__small .call-btn { width: 72px; height: 72px; }
 .call--video .call__small .call-btn > .icon { width: 36px; height: 36px; }

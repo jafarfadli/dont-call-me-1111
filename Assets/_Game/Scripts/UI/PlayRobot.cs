@@ -319,7 +319,9 @@ namespace DontCallMe.UI
             if (!quick)
             {
                 // The day's weather, from the middle of the room.
-                yield return Shot("window", 0f, new Pose(new Vector3(0.1f, 1.5f, 0.55f), Quaternion.LookRotation(new Vector3(-1f, -0.03f, 0.13f))));
+                yield return Shot("window", 0f, new Pose(MidRoom, Quaternion.LookRotation(new Vector3(-1f, -0.03f, 0.13f))));
+                // The papers on the cork board, in the game's language, and the calendar as this day has it.
+                yield return Shot("board", 0f, InFrontOf("INT_BulletinBoard", 0.85f));
                 yield return LookAround();
             }
             yield return AskEverything();
@@ -781,6 +783,22 @@ namespace DontCallMe.UI
         }
 
         // ---------------------------------------------------------------- pictures and checks
+
+        static readonly Vector3 MidRoom = new Vector3(0.1f, 1.5f, 0.55f);
+
+        /// <summary>Where to stand to look straight at something that hangs on a wall.</summary>
+        static Pose? InFrontOf(string thing, float distance)
+        {
+            var parts = GameObject.Find(thing)?.GetComponentsInChildren<Renderer>(true);
+            if (parts == null || parts.Length == 0)
+                return null;
+            var box = parts[0].bounds;
+            foreach (var part in parts)
+                box.Encapsulate(part.bounds);
+            var inwards = MidRoom - box.center;
+            var off = box.extents.x < box.extents.z ? new Vector3(Mathf.Sign(inwards.x), 0f, 0f) : new Vector3(0f, 0f, Mathf.Sign(inwards.z));
+            return new Pose(box.center + off * distance, Quaternion.LookRotation(-off));
+        }
 
         /// <summary>
         /// Waits, then saves the room and the UI over it as the player sees them, and checks the texts.

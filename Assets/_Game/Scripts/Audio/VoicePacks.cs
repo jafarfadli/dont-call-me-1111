@@ -81,7 +81,7 @@ namespace DontCallMe.Audio
                 {
                     fetching.Remove(pack);
                     if (data == null)
-                        // Not to be had now: the next call that needs it asks again.
+                        // Not to be had now: the next line that needs it asks again (WaitFor).
                         wanted.Remove(pack);
                     else if (wanted.Contains(pack))
                         packs[pack] = data;
@@ -96,10 +96,16 @@ namespace DontCallMe.Audio
 
         /// <summary>
         /// Asked every frame by a line that is about to be said: should it wait a little longer for its voice?
-        /// A slow connection holds up a call once, not at every line of it.
+        /// A slow connection holds up a call once, not at every line of it. A pack that was given up is asked for
+        /// again, so a call whose connection comes back gets its voice back.
         /// </summary>
         public static bool WaitFor(VoiceBank.Entry line)
         {
+            if (line != null && !Has(line) && !IsComing(line))
+            {
+                Ask(line);
+                Next();
+            }
             if (!IsComing(line))
                 return false;
             waited.TryGetValue(line.pack, out float so);

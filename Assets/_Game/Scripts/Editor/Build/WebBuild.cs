@@ -71,7 +71,8 @@ namespace DontCallMe.Editor.Build
 
         /// <summary>
         /// The program is a third of what a player downloads before the title. Optimized for size, with the unused parts
-        /// of the engine and of .NET left out, it is 8.7 MB instead of 12.3 and runs as fast as the default.
+        /// of the engine and of .NET left out, it is 8.8 MB instead of 12.3. Optimized for speed it would be 11.5 and draw no
+        /// more frames a second (127 to 135 on the title and in the room either way, headless Chrome on an M4).
         /// </summary>
         static void UseSmallCode()
         {

@@ -54,6 +54,11 @@ status=0
 "$unity" -batchmode -projectPath "$copy" -executeMethod DontCallMe.Editor.Tools.PlayRobotStart.Go \
   -robotOut "$out" -robotLang "$lang" -robotPlan "$plan" -robotSize "${SIZE:-1920x1080}" \
   -robotFps "${FPS:-30}" -robotFfmpeg "$(command -v ffmpeg || echo ffmpeg)" -logFile "$out/unity.log" || status=$?
+# The robot's saves were its own; nobody needs them now.
+company=$(sed -n 's/^  companyName: //p' "$copy/ProjectSettings/ProjectSettings.asset")
+saves="unity.$company.DCM Robot $name"
+defaults delete "$saves" > /dev/null 2>&1 || true
+rm -f "$HOME/Library/Preferences/$saves.plist"
 echo "robot $name: exit $status after $((SECONDS - start)) s, $(ls "$out" | grep -c '\.jpg$' || true) pictures in $out"
 grep -E "error CS|\[PlayRobot\]" "$out/unity.log" | sort -u | head -5 || true
 [ -f "$out/report.txt" ] && cat "$out/report.txt" || echo "no report: see $out/unity.log"

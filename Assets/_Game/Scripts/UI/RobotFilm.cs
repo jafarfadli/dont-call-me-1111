@@ -38,9 +38,13 @@ namespace DontCallMe.UI
         /// <summary>Seconds of film so far.</summary>
         public float Clock => frames / (float)rate;
 
-        /// <summary>Where the mouse is, in the film's pixels from the top left; none is drawn without it.</summary>
+        /// <summary>Where the mouse is, in the film's pixels from the top left; none is drawn without it, nor for one that rests.</summary>
         public Func<Vector2> Pointer;
         Texture2D arrow;
+        Vector2 pointed;
+        float pointedAt;
+        /// <summary>A mouse that has not moved for this many seconds fades out: it would stand in the middle of the picture.</summary>
+        const float PointerRest = 1f, PointerFade = 0.25f;
 
         /// <summary>Starts filming into <paramref name="path"/> (an .mp4); <paramref name="ui"/> is the picture the panels draw into.</summary>
         public static RobotFilm Roll(string path, RenderTexture ui, int framesPerSecond, string ffmpegPath)
@@ -101,10 +105,15 @@ namespace DontCallMe.UI
             if (Pointer != null && arrow != null)
             {
                 var at = Pointer();
-                float size = picture.height / 24f;
+                if (at != pointed)
+                    pointedAt = Clock;
+                pointed = at;
+                float seen = 1f - Mathf.Clamp01((Clock - pointedAt - PointerRest) / PointerFade), size = picture.height / 24f;
                 GL.PushMatrix();
                 GL.LoadPixelMatrix(0, picture.width, picture.height, 0);
-                Graphics.DrawTexture(new Rect(at.x - size * 0.09f, at.y - size * 0.05f, size, size), arrow);
+                // Half grey is this function's white.
+                Graphics.DrawTexture(new Rect(at.x - size * 0.09f, at.y - size * 0.05f, size, size), arrow, new Rect(0f, 0f, 1f, 1f), 0, 0, 0, 0,
+                    new Color(0.5f, 0.5f, 0.5f, 0.5f * seen));
                 GL.PopMatrix();
             }
             frame.ReadPixels(new Rect(0, 0, picture.width, picture.height), 0, 0, false);

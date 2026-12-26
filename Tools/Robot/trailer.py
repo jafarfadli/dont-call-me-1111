@@ -142,7 +142,7 @@ def cut(lang):
         Shot("story", "choose:2:2-4.4", beats=5, view=(FULL, (0.5, 0.58, 1.2))),
         Shot("story", "beat:4+1.9", beats=4, view=(FULL, (0.5, 0.58, 1.2))),
         Shot("story", "recovery:dial:arin>line-0.15", "recovery:dial:arin>said+0.2", view=((0.5, 0.5, 1.0), (0.45, 0.40, 1.25))),
-        Shot("story", "rewind+0.2", beats=7, view=(FULL, (0.5, 0.5, 1.12))),
+        Shot("story", "rewind+1.1", beats=9, view=(FULL, (0.5, 0.5, 1.12))),
         End(7.0),
     ]
 
