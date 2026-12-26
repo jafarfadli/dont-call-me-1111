@@ -24,8 +24,9 @@ namespace DontCallMe.Editor.Story
 {
     /// <summary>
     /// The Story's Unity side: texture settings, materials (Tools/ArtGen/materials_story.json), the four sets
-    /// built by Tools/ArtGen/blender/story_sets.py, their prefabs with lights, the voices packed from
-    /// Prototypes/Story, and the Story scene. Everything is generated: change the scripts and run it again.
+    /// built by Tools/ArtGen/blender/story_sets.py, the people from story_figures.py, their prefabs with lights, the
+    /// voices packed from Prototypes/Story, and the Story scene. Everything is generated: change the scripts and run it
+    /// again.
     /// </summary>
     public static class StoryPipeline
     {
@@ -40,10 +41,17 @@ namespace DontCallMe.Editor.Story
         public const string ScenePath = "Assets/_Game/Scenes/Story.unity";
 
         static readonly string[] Sets = { "Home", "Plant", "Break", "Bus" };
+
+        /// <summary>The people's models: the cast, Mom as she lies on the floor, and the passengers of the night bus.</summary>
+        static readonly string[] People = { "siwoo", "mom", "oh", "taemin", "arin", "mom_down", "riders" };
         static readonly string[] Tiling = { "T_St_City", "T_St_Tiles", "T_St_Wallpaper", "T_St_Seat" };
 
         /// <summary>Parts that move, change or are picked up: never joined with the others (MergeStatics).</summary>
-        static readonly string[] Moving = { "Conveyor_Bottles", "PROP_", "City_", "TV_Screen", "DAY_Chair_South", "NIGHT_Chair_Fallen", "Watch_" };
+        static readonly string[] Moving = { "Conveyor_Bottles", "PROP_", "City_", "TV_Screen", "DAY_Chair_South", "NIGHT_Chair_Fallen", "Watch_", "Passenger_" };
+
+        /// <summary>Where the still face, the shut eyes and the two open mouths lie on a person's picture
+        /// (Tools/ArtGen/story_cast.py, FRAMES).</summary>
+        static readonly Vector2[] FaceFrames = { Vector2.zero, new Vector2(1f / 3f, 0f), new Vector2(2f / 3f, 0f), new Vector2(2f / 3f, -1f / 3f) };
 
         static bool Moves(Transform t) => Moving.Any(m => t.name.StartsWith(m));
 
@@ -82,28 +90,28 @@ namespace DontCallMe.Editor.Story
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 string name = Path.GetFileNameWithoutExtension(path);
-                bool figure = name.StartsWith("T_St_Fig_") || name.StartsWith("T_St_Back_");
+                // The flat pixel people of the first version: nothing in the scene wears them any more.
+                if (name.StartsWith("T_St_Fig_") || name.StartsWith("T_St_Back_"))
+                    continue;
                 bool tiles = Tiling.Contains(name);
                 var importer = (TextureImporter)AssetImporter.GetAtPath(path);
                 importer.textureType = TextureImporterType.Default;
                 importer.sRGBTexture = true;
                 importer.npotScale = TextureImporterNPOTScale.None;
-                importer.alphaSource = figure ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None;
-                importer.alphaIsTransparency = figure;
-                importer.mipMapsPreserveCoverage = figure;
-                importer.alphaTestReferenceValue = 0.5f;
+                importer.alphaSource = TextureImporterAlphaSource.None;
                 importer.wrapMode = tiles ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
                 importer.mipmapEnabled = true;
-                importer.filterMode = figure ? FilterMode.Point : FilterMode.Trilinear;
+                importer.filterMode = FilterMode.Trilinear;
                 importer.anisoLevel = tiles ? 8 : 4;
-                importer.maxTextureSize = 2048;
-                // The cut-outs keep every pixel's exact colour: block compression smears pixel art.
-                importer.textureCompression = figure ? TextureImporterCompression.Uncompressed : TextureImporterCompression.CompressedHQ;
+                // The passengers wear plain colours and are seen from behind.
+                importer.maxTextureSize = name == "T_St_P_riders" ? 512 : 2048;
+                importer.textureCompression = TextureImporterCompression.CompressedHQ;
                 importer.SaveAndReimport();
             }
         }
 
         static string ModelPath(string set) => $"{ModelDir}/SM_St_{set}.fbx";
+        static string PersonPath(string person) => ModelPath("P_" + person);
         static string PrefabPath(string set) => $"{PrefabDir}/PF_St_{set}.prefab";
 
         static Material FindMaterial(string name) =>
@@ -145,12 +153,6 @@ namespace DontCallMe.Editor.Story
                 else
                 {
                     RoomArt.ApplyToon(mat, spec);
-                    if (spec.name.StartsWith("M_St_Fig_"))
-                    {
-                        // The people carry a little light of their own, so a face reads in any of the rooms.
-                        mat.SetTexture("_EmissionMap", mat.GetTexture("_BaseMap"));
-                        mat.SetColor("_EmissionColor", new Color(0.4f, 0.4f, 0.4f));
-                    }
                     do
                         id--;
                     while (taken.Contains(id) && id > 5);
@@ -164,8 +166,47 @@ namespace DontCallMe.Editor.Story
                 }
                 EditorUtility.SetDirty(mat);
             }
+            BuildPeopleMaterials(toon);
             AssetDatabase.SaveAssets();
             Debug.Log($"[StoryPipeline] {list.materials.Length} materials; the lowest outline id is {id} ({taken.Count} are the bedroom's)");
+        }
+
+        /// <summary>
+        /// The people's: one picture each (Tools/ArtGen/story_faces.py), worn by the body, the face and the hair, which
+        /// differ in how far out they read shadows. The pieces are told apart by the numbers in UV1.
+        /// </summary>
+        static void BuildPeopleMaterials(Shader toon)
+        {
+            foreach (string name in People.SelectMany(p => RoomArt.MaterialNames(PersonPath(p))).Distinct())
+            {
+                string path = $"{MaterialDir}/{name}.mat";
+                var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+                if (mat == null)
+                {
+                    mat = new Material(toon);
+                    AssetDatabase.CreateAsset(mat, path);
+                }
+                // M_St_P_<picture>_<part>
+                string[] words = name.Split('_');
+                string part = words.Length > 4 ? words[4] : "Body";
+                var picture = AssetDatabase.LoadAssetAtPath<Texture2D>($"{TextureDir}/T_St_P_{words[3]}.png");
+                mat.shader = toon;
+                mat.SetTexture("_BaseMap", picture);
+                mat.SetFloat("_HatchStrength", 0f);
+                mat.SetFloat("_DetailStrength", 0f);
+                mat.SetFloat("_LightThreshold", 0f);
+                mat.SetFloat("_LightSoftness", 0.03f);
+                mat.SetFloat("_Cull", (float)CullMode.Back);
+                mat.SetFloat("_PartIds", 1f);
+                mat.SetFloat("_InkId", 40f / 127f);
+                mat.SetFloat("_ShadowLift", part == "Face" ? 0.12f : part == "Hair" ? 0.05f : 0.004f);
+                mat.SetFloat("_LightLimit", 1.25f);
+                // A little light of their own, so a face reads in any of the rooms.
+                mat.SetTexture("_EmissionMap", picture);
+                mat.SetColor("_EmissionColor", Color.white * (part == "Face" ? 0.28f : 0.14f));
+                mat.enableInstancing = true;
+                EditorUtility.SetDirty(mat);
+            }
         }
 
         [MenuItem("Tools/Don't Call Me/Story/3. Import Sets")]
@@ -173,6 +214,8 @@ namespace DontCallMe.Editor.Story
         {
             foreach (string set in Sets)
                 RoomArt.ImportModel(ModelPath(set), FindMaterial);
+            foreach (string person in People)
+                RoomArt.ImportModel(PersonPath(person), FindMaterial);
         }
 
         [MenuItem("Tools/Don't Call Me/Story/4. Build Set Prefabs")]
@@ -261,34 +304,42 @@ namespace DontCallMe.Editor.Story
             }
         }
 
-        static Mesh quad;
-
-        static GameObject Cutout(string name, Transform parent, string material, float width, float height)
+        /// <summary>
+        /// A person's model inside an object of its own (the imported root keeps the turn from Blender's axes), casting
+        /// and taking shadows like everything else in the room.
+        /// </summary>
+        static GameObject Person(string person, Transform parent)
         {
-            if (quad == null)
-                quad = Resources.GetBuiltinResource<Mesh>("Quad.fbx");
-            var go = new GameObject(name);
+            var go = new GameObject("Person_" + person);
             go.transform.SetParent(parent, false);
-            go.transform.localScale = new Vector3(width, height, 1f);
-            go.AddComponent<MeshFilter>().sharedMesh = quad;
-            var r = go.AddComponent<MeshRenderer>();
-            r.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>($"{MaterialDir}/{material}.mat");
-            r.lightProbeUsage = LightProbeUsage.Off;
-            r.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            var model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(PersonPath(person)));
+            model.transform.SetParent(go.transform, false);
+            foreach (var r in go.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                r.shadowCastingMode = ShadowCastingMode.On;
+                r.receiveShadows = true;
+                r.lightProbeUsage = LightProbeUsage.Off;
+                r.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            }
             return go;
         }
 
-        /// <summary>Three people on the bus, seen from behind.</summary>
+        /// <summary>Three people on the bus, seen from behind, in the seats marked for them.</summary>
         static void AddPassengers(Transform bus)
         {
+            // Made upright in the world first: the bus's own root keeps the turn from Blender's axes.
+            var all = Person("riders", null);
+            PrefabUtility.UnpackPrefabInstance(all.transform.GetChild(0).gameObject, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             foreach (string key in new[] { "a", "b", "c" })
             {
                 var mark = bus.GetComponentsInChildren<Transform>(true).First(t => t.name == "MARK_pass_" + key);
-                var p = Cutout("Passenger_" + key, bus, "M_St_Back_" + key, 0.6f, 0.75f);
-                // A quad is seen from behind its forward axis; they look to the front of the bus.
-                p.transform.rotation = Quaternion.LookRotation(Vector3.right, Vector3.up);
-                p.transform.position = mark.position + Vector3.up * 0.3f;
+                var p = all.GetComponentsInChildren<Transform>(true).First(t => t.name == "Rider_" + key);
+                p.name = "Passenger_" + key;
+                // They sit with their backs to the seat and look to the front of the bus.
+                p.SetPositionAndRotation(new Vector3(mark.position.x, 0f, mark.position.z), Quaternion.Euler(0f, -90f, 0f) * p.rotation);
+                p.SetParent(bus, true);
             }
+            Object.DestroyImmediate(all);
         }
 
         static void MakeProp(GameObject go)
@@ -408,23 +459,33 @@ namespace DontCallMe.Editor.Story
 
             var cast = new GameObject("Cast");
             var actors = new List<StoryActor>();
-            foreach (var (key, face) in new[] { ("siwoo", 1.42f), ("mom", 1.36f), ("oh", 1.5f), ("taemin", 1.52f), ("arin", 1.0f) })
+            foreach (string key in new[] { "siwoo", "mom", "oh", "taemin", "arin" })
             {
                 var go = new GameObject("Actor_" + key);
                 go.transform.SetParent(cast.transform);
-                var body = Cutout("Body", go.transform, "M_St_Fig_" + key, 0.8f, 1.85f);
-                // The feet stand about two pixels above the picture's lower edge.
-                body.transform.localPosition = new Vector3(0f, 0.925f - 0.025f, 0f);
+                var model = Person(key, go.transform);
+                var head = model.GetComponentsInChildren<Transform>(true).First(t => t.name == "Head");
                 var actor = go.AddComponent<StoryActor>();
                 var so = new SerializedObject(actor);
                 so.FindProperty("key").stringValue = key;
-                so.FindProperty("body").objectReferenceValue = body.GetComponent<Renderer>();
-                so.FindProperty("faceHeight").floatValue = face;
+                so.FindProperty("model").objectReferenceValue = model.transform;
+                so.FindProperty("head").objectReferenceValue = head;
+                so.FindProperty("headAhead").quaternionValue = head.rotation;
+                so.FindProperty("face").objectReferenceValue = model.GetComponentsInChildren<Renderer>(true).First(r => r.name == "Face");
+                so.FindProperty("faceHeight").floatValue = head.position.y + 0.06f;
+                var frames = so.FindProperty("frames");
+                frames.arraySize = FaceFrames.Length;
+                for (int i = 0; i < FaceFrames.Length; i++)
+                    frames.GetArrayElementAtIndex(i).vector2Value = FaceFrames[i];
+                // Long hair would go through the shoulders, and she keeps an eye on Mom.
+                so.FindProperty("headTurn").floatValue = key == "arin" ? 14f : key == "mom" ? 24f : 30f;
+                so.FindProperty("rest").vector2Value = key == "arin" ? new Vector2(5f, 15f) : Vector2.zero;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 go.SetActive(false);
                 actors.Add(actor);
             }
-            var down = Cutout("Mom_Down", cast.transform, "M_St_Fig_mom_down", 1.6f, 0.9f);
+            var down = Person("mom_down", cast.transform);
+            down.name = "Mom_Down";
             down.SetActive(false);
 
             sso.FindProperty("sun").objectReferenceValue = sun;
@@ -438,12 +499,10 @@ namespace DontCallMe.Editor.Story
             sso.FindProperty("momDown").objectReferenceValue = down;
             sso.ApplyModifiedPropertiesWithoutUndo();
 
-            // Mom lies between the camera and the door, on the floor, tipped a little toward the player, and
-            // far enough from the shoe cabinet that her feet stay in front of it.
+            // Mom lies on the floor across the way to the door, her head just out of the table's shadow and her feet
+            // short of the shoe cabinet.
             stage.Prepare();
-            var toward = stage.Mark("eye_fall") - stage.Mark("mom_down");
-            toward.y = 0f;
-            down.transform.SetPositionAndRotation(stage.Mark("mom_down") + toward.normalized * 0.3f + new Vector3(0f, 0.1f, 0f), Quaternion.Euler(72f, 78f, 0f));
+            down.transform.SetPositionAndRotation(stage.Mark("mom_down"), Quaternion.Euler(0f, 30f, 0f));
 
             BuildUi(stage);
             stage.Go(StoryPlace.Home);
@@ -543,7 +602,7 @@ namespace DontCallMe.Editor.Story
             foreach (var s in shots)
             {
                 stage.Go(s.place);
-                var target = s.target == "@bedside" ? Vector3.zero : s.target == "@down" ? stage.MomDown.transform.position : s.target.StartsWith("#") ? stage.Find(s.target.Substring(1)).position : s.target == "@" ? Vector3.zero : stage.Mark(s.target);
+                var target = s.target == "@bedside" ? Vector3.zero : s.target == "@down" ? stage.FallView : s.target.StartsWith("#") ? stage.Find(s.target.Substring(1)).position : s.target == "@" ? Vector3.zero : stage.Mark(s.target);
                 if (s.actor != null && s.actor.Contains("down"))
                 {
                     stage.MomDown.SetActive(true);
@@ -556,6 +615,8 @@ namespace DontCallMe.Editor.Story
                 if (s.target == "@bedside")
                     target = stage.BedsideView;
                 stage.View.Cut(stage.Mark(s.eye), target, s.target == "@bedside" ? 66f : 62f);
+                // Again, now that the camera is there for them to turn to.
+                actor?.Appear(stage.Mark(s.at), true);
                 stage.Tick(0.016f);
                 Shoot(stage.View.Camera, Path.Combine(folder, s.name + ".png"));
             }

@@ -376,7 +376,7 @@ namespace DontCallMe.Story
                 intro = L("The money is leaving the account you sent it to, a bit at a time. Stop it, and don't carry this alone.", "보낸 돈이 그 계좌에서 조금씩 빠져나가고 있다. 막아라. 그리고 혼자 짊어지지 마라."),
                 risk = L("Leaving their account", "그 계좌에서 빠져나가는 중"),
             };
-            r.contacts.Add(R("bank", BankName, Bank, "av_st_bank", RecoveryEffect.Stop, L("asked for a payment stop. Bring the police certificate within three business days.", "지급정지 요청. 확인원은 3영업일 안에."), "bank agent",
+            r.contacts.Add(R("bank", BankName, Bank, "av_st_bank", RecoveryEffect.Stop, L("asked for a payment stop. Bring the police certificate within three business days.", "지급정지 요청. 경찰 확인원은 3영업일 안에 내야 한다."), "bank agent",
                 Says("Nuri Bank fraud desk. I'm requesting a payment stop on the account you sent to, now.", "누리은행 사고신고센터입니다. 송금하신 계좌에 지금 바로 지급정지 요청하겠습니다."),
                 Says("Report it to the police too, and bring us the certificate within three business days.", "경찰에도 신고하시고, 사건사고사실확인원을 3영업일 안에 가져와 주세요.")));
             r.contacts.Add(R("police", PoliceName, Police, "av_st_police", RecoveryEffect.Stop, L("report filed, and the bank told to freeze that account.", "신고 접수, 은행에 지급정지 요청."), "police 112",
@@ -399,7 +399,7 @@ namespace DontCallMe.Story
             var r = new RecoveryDef
             {
                 id = "mom", drains = false, seconds = 120f, atRisk = MomSavings,
-                intro = L("Mom is at the bank's ATMs, about to transfer the money for her heart operation. Stop her in time.", "엄마가 은행 ATM 앞에서 심장 수술비로 모아 둔 돈을 이체하려고 한다. 그 전에 막아라."),
+                intro = L("Mom is at the bank's ATMs, about to transfer the money for her heart operation. Stop her in time.", "엄마가 심장 수술비로 모아 둔 돈을 은행 ATM에서 이체하려고 한다. 그 전에 막아라."),
                 risk = L("Mom's savings", "엄마의 예금"),
             };
             r.contacts.Add(R("mom", Name("mom"), Mom, "pt_st_mom", RecoveryEffect.None, L("busy. Someone is keeping her on the line.", "통화 중. 누군가 전화를 못 끊게 하고 있다."), "network message",

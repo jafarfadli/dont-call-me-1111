@@ -232,7 +232,7 @@ namespace DontCallMe.Story
             {
                 flags["news"] = true;
                 stage.SetTv(1);
-                yield return Say("tv", L("...no one, not the police, not the prosecutors, not the financial regulator, will ever ask you to move your money to a \"safe account\" over the phone.", "...경찰도, 검찰도, 금융감독원도 전화로 '안전계좌'로 돈을 옮기라고 요구하지 않습니다."));
+                yield return Say("tv", L("...no one, not the police, not the prosecutors, not the financial regulator, will ever ask you to move your money to a \"safe account\" over the phone.", "...경찰도, 검찰도, 금융감독원도 전화해서 돈을 '안전계좌'로 옮기라고 요구하지 않습니다."));
             }
             else
             {
@@ -240,7 +240,7 @@ namespace DontCallMe.Story
                 Sfx.Play(Sfx.MouseClick, 0.7f);
                 yield return Say("think", L("Warnings are for people with time.", "경고는 시간 있는 사람들 얘기다."));
             }
-            Enter("siwoo", "siwoo");
+            Enter("siwoo", "siwoo", "door");
             yield return Say("siwoo", L("Hyung. The school trip money is due Monday. Eighty thousand.", "형. 수학여행비 월요일까지래. 8만 원."));
             yield return Choose(
                 (L("\"I'll handle it. Don't you worry about money.\"", "\"형이 알아서 할게. 넌 돈 걱정하지 마.\""), 5),
@@ -256,7 +256,8 @@ namespace DontCallMe.Story
             Deposit(StoryContent.Salary, L("Salary · Joint Yolk Department Fruit", "급여 · 조인트 요크 디파트먼트 프루트"), "09:00");
             yield return new WaitForSeconds(0.9f);
             yield return Say("think", L("My salary is in. ₩2,450,000. By Sunday, two million of it is theirs.", "월급이 들어왔다. 245만 원. 일요일이면 그중 200만 원은 그 사람들 몫이다."));
-            Enter("oh", "oh");
+            // Both come over from the side of the vending machine.
+            Enter("oh", "oh", "vending");
             yield return Say("oh", L("Han Doyun! Shift lead, starting Monday. Three years on Line 2 without a single bad batch. You earned it.", "한도윤! 월요일부터 조장이다. 2라인에서 3년 동안 불량 한 번 없었잖아. 네가 해낸 거야."));
             yield return Say("doyun", L("Thank you, Manager Oh.", "감사합니다, 반장님."));
             Enter("taemin", "taemin");
@@ -269,8 +270,8 @@ namespace DontCallMe.Story
             ev.Move(stage.Mark("eye_vending"), stage.Mark("taemin_vending") + (taemin.Face - taemin.transform.position), 1.9f);
             taemin.Leave();
             Leave("oh");
-            yield return new WaitForSeconds(0.8f);
-            taemin.Appear(stage.Mark("taemin_vending"));
+            yield return new WaitForSeconds(1.05f);
+            taemin.Appear(stage.Mark("taemin_vending"), comingFrom: Vector3.Lerp(stage.Mark("taemin_vending"), stage.Mark("taemin"), 0.3f));
             yield return Say(null, L("At the vending machine, Taemin lowers his voice.", "자판기 앞에서 태민이 목소리를 낮춘다."));
             yield return Say("taemin", L("Can I ask you something weird? My bank froze my account. Some mix-up with my ID.", "좀 이상한 부탁 해도 돼? 은행이 내 계좌를 막았어. 신분증 쪽에 뭐가 꼬였대."));
             yield return Say("taemin", L("A client's paying me three million today for a logo job. Can it go into your account? I'll take it out tomorrow, in cash. Dinner's on me.", "오늘 로고 작업비 300만 원이 들어오거든. 네 계좌로 받아도 될까? 내일 현금으로 찾아갈게. 밥은 내가 살게."));
@@ -442,14 +443,14 @@ namespace DontCallMe.Story
             stage.MomDown.SetActive(true);
             music.Play(tenseLoop, null, 4f);
             yield return Say(null, L("A thud from the kitchen.", "부엌에서 쿵 하는 소리."));
-            ev.Move(stage.Mark("eye_fall"), stage.MomDown.transform.position, 1.7f);
+            ev.Move(stage.Mark("eye_fall"), stage.FallView, 1.7f);
             yield return Say(null, L("Mom is on the floor, one hand on her chest.", "엄마가 가슴에 손을 얹은 채 바닥에 쓰러져 있다."));
             if (Flag("toldArin") || chaos < 50)
             {
                 yield return Say(null, Flag("toldArin")
                     ? L("The front door opens. Arin read your message and came straight over.", "현관문이 열린다. 메시지를 읽고 바로 달려온 아린이다.")
                     : L("The front door opens. It's Arin. She had a feeling something was wrong.", "현관문이 열린다. 아린이다. 왠지 걱정돼서 와 봤다고 한다."));
-                stage.Actor("arin").Appear(stage.Mark("arin"));
+                stage.Actor("arin").Appear(stage.Mark("arin"), comingFrom: Vector3.Lerp(stage.Mark("arin"), stage.Mark("door"), 0.9f), stand: 0.42f);
                 stage.View.Look(stage.BedsideView, 1.1f, 66f);
                 yield return Say("arin", L("I've got her. Hold her hand. I'm calling 119.", "내가 볼게. 손 잡아 드려. 119 부를게."));
                 yield return Say(null, L("You are not alone in the room. That is the only thing tonight that is not falling apart.", "방 안에 혼자가 아니다. 오늘 밤 무너지지 않은 건 그것 하나뿐이다."));
@@ -539,10 +540,14 @@ namespace DontCallMe.Story
             _ => Sfx.RoomTone,
         };
 
-        void Enter(string who, string mark)
+        /// <summary>Brings somebody in and turns to them.</summary>
+        /// <param name="from">The mark they come walking from; without one they stood there and turn round.</param>
+        void Enter(string who, string mark, string from = null)
         {
             var actor = stage.Actor(who);
-            actor.Appear(stage.Mark(mark));
+            var feet = stage.Mark(mark);
+            // No farther than is needed to come in from outside the picture.
+            actor.Appear(feet, comingFrom: from == null ? null : feet + Vector3.ClampMagnitude(stage.Mark(from) - feet, 1.7f));
             stage.View.Look(actor.Face, 0.9f, 56f);
         }
 
@@ -774,7 +779,7 @@ namespace DontCallMe.Story
             if (chaosTold)
                 return;
             chaosTold = true;
-            bar.Explain(L("Chaos: how far this day slips out of Doyun's hands. Lies and losses push it up. Honesty brings it down.", "혼돈: 오늘 하루가 도윤의 손에서 얼마나 벗어났는지. 거짓말과 손해는 올리고, 솔직함은 내린다."));
+            bar.Explain(L("Chaos: how far this day slips out of Doyun's hands. Lies and losses push it up. Honesty brings it down.", "혼돈: 오늘 하루가 도윤의 손에서 얼마나 벗어났는지. 거짓말하거나 손해를 보면 오르고, 솔직하면 내려간다."));
         }
 
         bool chaosTold;
@@ -1045,7 +1050,7 @@ namespace DontCallMe.Story
             {
                 (L("Chaos", "혼돈"), $"{chaos} / 100", Flag("toldArin")
                     ? L("You told Arin the truth, and she came.", "아린에게 사실대로 말했고, 아린이 와 주었다.")
-                    : chaos < 50 ? L("Under 50, Arin sensed something and came.", "50보다 낮아서 아린이 걱정돼 와 주었다.")
+                    : chaos < 50 ? L("Under 50, Arin sensed something and came.", "50보다 낮아서 아린이 낌새를 채고 와 주었다.")
                                  : L("At 50 or more, with Arin told nothing, no one came.", "50 이상인데 아린에게 말하지도 않아서 아무도 오지 않았다.")),
                 (L("Money you can use", "쓸 수 있는 돈"), frozen ? L("Frozen", "지급정지") : FactText.Won(Balance), frozen
                     ? L("Stolen money came in. A bank freezes any account it reaches.", "사기 피해금이 들어온 계좌는 은행이 바로 막는다.")
@@ -1055,7 +1060,7 @@ namespace DontCallMe.Story
                 (L("12:30, the loan call", "12:30 대출 전화"), real
                     ? Flag("booked") ? L("The real bank: booked", "진짜 은행: 예약함") : L("The real bank: hung up", "진짜 은행: 끊음")
                     : Flag("paidLoan") ? L("A scam: you paid", "사기: 돈을 보냄") : L("A scam: you hung up", "사기: 끊음"), real
-                    ? L("1599-0000 is the bank's own number, it knew your inquiry and it asked for no money.", "1599-0000은 은행 대표번호다. 내 문의를 알고 있었고 돈을 요구하지 않았다.")
+                    ? L("1599-0000 is the bank's own number, it knew your inquiry and it asked for no money.", "1599-0000은 은행 대표번호다. 상담원은 내 문의를 알고 있었고 돈도 요구하지 않았다.")
                     : L("A three-day-old 070 number, and a repayment into a person's account. No bank works that way.", "개통 3일 된 070 번호에, 개인 계좌로 갚으라는 말. 그런 은행은 없다.")),
                 (L("16:50, the police call", "16:50 경찰 전화"), lent
                     ? Flag("cooperated") ? L("The real police: you'll go", "진짜 경찰: 가기로 함") : L("The real police: you dodged", "진짜 경찰: 피함")

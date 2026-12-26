@@ -106,8 +106,8 @@ namespace DontCallMe.UI
                 panels.targetTexture = uiPicture;
                 panels.clearColor = true;
                 panels.colorClearValue = Color.clear;
-                if (RobotFilm.Current != null || monkey)
-                    PointAtPanels(panels);
+                // The window of a batch run has another size than the picture.
+                PointAtPanels(panels);
             }
             KeepMonkey();
         }

@@ -46,6 +46,13 @@ Shader "DontCallMe/Toon"
         // Parts joined into one mesh (MergeStatics) bring each corner's place and normal in its own
         // object in UV2 and UV3, for the ink detail that follows the object.
         [HideInInspector] _DetailBaked ("Object Position In UV2 And UV3", Float) = 0
+        // The Story's people are few meshes of many pieces (a collar, a tie, each lock of hair): UV1 brings the piece's
+        // number, which counts on from the ink id, so the pen draws a line between them.
+        [HideInInspector] _PartIds ("Ink Id Per Piece In UV1", Float) = 0
+        // Shadows are read this far out along the surface, clear of a nose or a fringe that would streak the face.
+        [HideInInspector] _ShadowLift ("Shadow Lift (m)", Float) = 0
+        // Skin close to a lamp keeps its colour: the light that falls on it stops here (0: no limit).
+        [HideInInspector] _LightLimit ("Light Limit", Float) = 0
     }
 
     SubShader
@@ -83,6 +90,9 @@ Shader "DontCallMe/Toon"
             half _InkId;
             half4 _Highlight;
             half _DetailBaked;
+            half _PartIds;
+            float _ShadowLift;
+            half _LightLimit;
         CBUFFER_END
 
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/SurfaceInput.hlsl"
@@ -194,7 +204,8 @@ Shader "DontCallMe/Toon"
                 inputData.normalWS = normalWS;
                 inputData.viewDirectionWS = viewDirWS;
                 inputData.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(input.positionCS);
-                inputData.shadowCoord = TransformWorldToShadowCoord(input.positionWS);
+                float3 shadowAt = input.positionWS + normalWS * _ShadowLift;
+                inputData.shadowCoord = TransformWorldToShadowCoord(shadowAt);
                 inputData.shadowMask = half4(1, 1, 1, 1);
 
                 // Contact shadows: banded SSAO so they read as flat inked shapes.
@@ -237,12 +248,16 @@ Shader "DontCallMe/Toon"
                     #endif
 
                     LIGHT_LOOP_BEGIN(pixelLightCount)
-                        Light light = GetAdditionalLight(lightIndex, inputData.positionWS, inputData.shadowMask);
+                        Light light = GetAdditionalLight(lightIndex, shadowAt, inputData.shadowMask);
                         half band = PunctualBand(light, normalWS);
                         direct += light.color * band;
                         directAmount = max(directAmount, band * saturate(Luminance(light.color)));
                     LIGHT_LOOP_END
                 #endif
+
+                half brightest = max(direct.r, max(direct.g, direct.b));
+                if (_LightLimit > 0.0h && brightest > _LightLimit)
+                    direct *= _LightLimit / brightest;
 
                 half3 color = albedo * (ambient + direct);
 
@@ -332,6 +347,7 @@ Shader "DontCallMe/Toon"
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
                 float2 texcoord : TEXCOORD0;
+                float2 piece : TEXCOORD1;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -340,6 +356,7 @@ Shader "DontCallMe/Toon"
                 float4 positionCS : SV_POSITION;
                 float2 uv : TEXCOORD0;
                 half3 normalWS : TEXCOORD1;
+                nointerpolation half inkId : TEXCOORD2;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
                 UNITY_VERTEX_OUTPUT_STEREO
             };
@@ -353,6 +370,7 @@ Shader "DontCallMe/Toon"
                 output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.uv = TRANSFORM_TEX(input.texcoord, _BaseMap);
+                output.inkId = _InkId + (_PartIds > 0.5h ? input.piece.x / 127.0 : 0.0);
                 return output;
             }
 
@@ -365,7 +383,7 @@ Shader "DontCallMe/Toon"
                 half3 normalWS = normalize(input.normalWS) * (isFrontFace ? 1.0h : -1.0h);
                 // Alpha carries the material's ink id; the ink pass outlines id changes. A negative
                 // id marks a highlighted object (one step further, so id 0 can be marked too).
-                return half4(normalWS, _Highlight.a > 0.001h ? -(_InkId + 1.0h / 127.0h) : _InkId);
+                return half4(normalWS, _Highlight.a > 0.001h ? -(input.inkId + 1.0h / 127.0h) : input.inkId);
             }
             ENDHLSL
         }

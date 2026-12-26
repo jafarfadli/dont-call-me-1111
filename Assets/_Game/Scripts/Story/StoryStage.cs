@@ -112,6 +112,8 @@ namespace DontCallMe.Story
         Transform bottles;
         Vector3 bottlesHome;
         Renderer[] city;
+        readonly List<(Transform t, Quaternion rotation)> passengers = new List<(Transform, Quaternion)>();
+        float breath;
         Renderer tv;
         Transform secondHand, minuteHand, hourHand;
         float line = 1f;
@@ -163,6 +165,9 @@ namespace DontCallMe.Story
                     sides.Add(Find(side).GetComponent<Renderer>());
             city = sides.ToArray();
             tv = Find("TV_Screen")?.GetComponent<Renderer>();
+            foreach (string key in new[] { "a", "b", "c" })
+                if (Find("Passenger_" + key) != null)
+                    passengers.Add((Find("Passenger_" + key), Find("Passenger_" + key).rotation));
             secondHand = Find("Watch_Second");
             minuteHand = Find("Watch_Minute");
             hourHand = Find("Watch_Hour");
@@ -171,6 +176,9 @@ namespace DontCallMe.Story
         /// <summary>The kitchen at the end: Mom on the floor and Arin kneeling behind her, both in the picture
         /// above the text box.</summary>
         public Vector3 BedsideView => Vector3.Lerp(MomDown.transform.position, Actor("arin").Face, 0.42f);
+
+        /// <summary>Mom on the floor: her face and her hands.</summary>
+        public Vector3 FallView => MomDown.transform.position + new Vector3(0f, 0.1f, 0f);
 
         public Transform Find(string name) => named.TryGetValue(name, out var t) ? t : null;
 
@@ -293,15 +301,33 @@ namespace DontCallMe.Story
             }
             if (secondHand != null && home.activeInHierarchy)
                 TickWatch(dt);
+            if (momDown != null && momDown.activeSelf)
+            {
+                // She breathes, faintly.
+                breath += dt;
+                momDown.transform.localScale = new Vector3(1f, 1f + 0.012f * Mathf.Max(0f, Mathf.Sin(breath * 1.5f)), 1f);
+            }
         }
 
         float busTravel;
+        float busTime;
+        float busLean;
         float busNow = 1f;
 
         void TickBus(float dt)
         {
+            float before = busNow;
             busNow = Mathf.MoveTowards(busNow, BusSpeed, dt * 0.5f);
             busTravel += dt * busNow;
+            // The passengers rock with the road, and lean when the bus slows down.
+            busTime += dt;
+            busLean = Mathf.Lerp(busLean, dt > 0f ? Mathf.Clamp((before - busNow) / dt, -0.5f, 0.5f) * 6f : 0f, 1f - Mathf.Exp(-4f * dt));
+            for (int i = 0; i < passengers.Count; i++)
+            {
+                float roll = (Mathf.PerlinNoise(busTime * 0.8f, 5.1f + i * 3f) - 0.5f) * 3.2f * busNow;
+                float nod = (Mathf.PerlinNoise(busTime * 1.1f, 1.7f + i * 3f) - 0.5f) * 1.8f * busNow;
+                passengers[i].t.rotation = Quaternion.AngleAxis(roll, Vector3.right) * Quaternion.AngleAxis(-busLean - nod, Vector3.forward) * passengers[i].rotation;
+            }
             for (int i = 0; i < city.Length; i++)
             {
                 // The two sides face each other, so one scrolls the other way.

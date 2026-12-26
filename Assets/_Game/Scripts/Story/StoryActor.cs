@@ -3,114 +3,249 @@ using UnityEngine;
 namespace DontCallMe.Story
 {
     /// <summary>
-    /// A person in the Story's rooms: a pixel-art cut-out standing on the floor that keeps turning to the
-    /// camera, blinks, and moves the mouth while its line is written out. The picture has three frames side
-    /// by side: still, talking, blinking (Tools/ArtGen/story_people.py).
+    /// A person in the Story's rooms (Tools/ArtGen/blender/story_figures.py). They stand where the chapter puts them,
+    /// turned to Doyun: they breathe, blink, glance aside, follow him with the head, and move the mouth while their
+    /// line is written out. The face is a picture with four frames: still, eyes shut, two of talking.
     /// </summary>
     public class StoryActor : MonoBehaviour
     {
         [SerializeField] string key;
-        [SerializeField] Renderer body;
+        [Tooltip("The whole model; it walks, breathes and sways inside this object, which stays on its mark.")]
+        [SerializeField] Transform model;
+        [Tooltip("An empty at the top of the neck, with the face and the hair under it.")]
+        [SerializeField] Transform head;
+        [Tooltip("The head's rotation when it looks straight ahead (the model brings Blender's axes).")]
+        [SerializeField] Quaternion headAhead = Quaternion.identity;
+        [SerializeField] Renderer face;
         [Tooltip("How high the face is, for the camera.")]
         [SerializeField] float faceHeight = 1.42f;
+        [Tooltip("Where the still face, the shut eyes and the two open mouths lie on the picture.")]
+        [SerializeField] Vector2[] frames = new Vector2[4];
+        [Tooltip("How far the head turns from the body, in degrees.")]
+        [SerializeField] float headTurn = 28f;
+        [Tooltip("Where the eyes rest while someone else speaks: right and down, in degrees (Arin watches over Mom).")]
+        [SerializeField] Vector2 rest;
 
         static readonly int BaseMapSt = Shader.PropertyToID("_BaseMap_ST");
-        const float TurnSeconds = 0.28f;
+        const float WalkSpeed = 1.65f;
+        const float TurnSeconds = 0.75f;
+        const int Still = 0, Shut = 1, Open = 2, Wide = 3;
 
         public string Key => key;
         public bool Here { get; private set; }
         public Vector3 Face => transform.position + Vector3.up * faceHeight;
 
         MaterialPropertyBlock block;
-        float turn;
-        float blinkIn = 2f;
-        float mouth;
-        bool talking;
+        Renderer[] parts;
         int frame = -1;
+        float time;
+        float blinkIn = 2f;
+        bool talking;
+        float mouthIn;
+        int mouth;
+        // Coming in: how far there is to walk, and the seconds since.
+        Vector3 from;
+        float entered, enterSeconds;
+        float leftFor;
+        // Where the head points against the body, and what it is doing there.
+        Vector2 look, lookSpeed, aim;
+        float aimFor;
+        float heading, headingSpeed;
 
-        /// <summary>Comes into the scene: the cut-out swings round to face the camera.</summary>
-        public void Appear(Vector3 feet, bool instant = false)
+        /// <summary>
+        /// Comes into the scene. Without <paramref name="comingFrom"/> they were there all along and turn round to
+        /// Doyun; with it they walk in from that side, and somebody who kneels here drops to the knees at the end.
+        /// </summary>
+        public void Appear(Vector3 feet, bool instant = false, Vector3? comingFrom = null, float stand = 0f)
         {
             transform.position = feet;
             gameObject.SetActive(true);
-            if (!Here)
-                turn = 0f;
+            parts ??= GetComponentsInChildren<Renderer>(true);
             Here = true;
-            if (instant)
-                turn = 1f;
+            leftFor = 0f;
+            time = Random.Range(0f, 20f);
             blinkIn = Random.Range(1f, 3f);
+            look = lookSpeed = aim = Vector2.zero;
+            aimFor = 0f;
+            heading = HeadingToCamera();
+            headingSpeed = 0f;
+            from = Vector3.zero;
+            entered = 0f;
+            enterSeconds = 0f;
+            if (!instant)
+            {
+                if (comingFrom.HasValue)
+                {
+                    from = comingFrom.Value - feet;
+                    from.y = 0f;
+                }
+                enterSeconds = Mathf.Max(TurnSeconds, 0.25f + from.magnitude / WalkSpeed);
+                from.y = stand;
+            }
+            frame = -1;
+            Show(Still);
             Place();
-            Show(0);
         }
 
+        /// <summary>Goes out of the scene, unseen: they stay until the camera has turned away from them.</summary>
         public void Leave(bool instant = false)
         {
             Here = false;
             talking = false;
+            leftFor = 0f;
             if (instant || !gameObject.activeSelf)
-            {
-                turn = 0f;
                 gameObject.SetActive(false);
-            }
         }
 
         /// <summary>The mouth moves while the line is being written out.</summary>
         public void Talk(bool on)
         {
             talking = on;
-            mouth = 0f;
+            mouthIn = 0f;
+            mouth = Still;
+            // Whoever speaks looks at him.
+            aimFor = on ? 0f : Random.Range(0.6f, 1.4f);
+            if (on)
+                aim = Vector2.zero;
         }
 
         void LateUpdate()
         {
             float dt = Time.deltaTime;
-            turn = Mathf.MoveTowards(turn, Here ? 1f : 0f, dt / TurnSeconds);
-            if (!Here && turn <= 0f)
+            time += dt;
+            if (!Here)
             {
-                gameObject.SetActive(false);
-                return;
+                leftFor += dt;
+                if (!Seen() || leftFor > 3f)
+                {
+                    gameObject.SetActive(false);
+                    return;
+                }
             }
+            entered += dt;
+            Look(dt);
             Place();
-            blinkIn -= dt;
-            if (blinkIn < -0.12f)
-                blinkIn = Random.Range(1.8f, 4.6f);
-            if (blinkIn < 0f && !talking)
-            {
-                Show(2);
-                return;
-            }
-            if (!talking)
-            {
-                Show(0);
-                return;
-            }
-            mouth += dt;
-            Show(Mathf.Repeat(mouth, 0.26f) < 0.14f ? 1 : 0);
+            Mouth(dt);
         }
 
-        /// <summary>Faces the camera, less the part of the swing still to go.</summary>
-        public void Place()
+        bool Seen()
         {
             var cam = Camera.main;
             if (cam == null)
-                return;
-            Vector3 away = transform.position - cam.transform.position;
-            away.y = 0f;
-            if (away.sqrMagnitude < 0.0001f)
-                return;
-            float k = 1f - (1f - turn) * (1f - turn);
-            transform.rotation = Quaternion.LookRotation(away.normalized, Vector3.up) * Quaternion.Euler(0f, (1f - k) * 88f, 0f);
+                return false;
+            var planes = GeometryUtility.CalculateFrustumPlanes(cam);
+            foreach (var r in parts)
+                if (GeometryUtility.TestPlanesAABB(planes, r.bounds))
+                    return true;
+            return false;
+        }
+
+        // ---------------------------------------------------------------- the head
+
+        /// <summary>The head follows Doyun; while nobody listens to them they glance about.</summary>
+        void Look(float dt)
+        {
+            aimFor -= dt;
+            if (aimFor <= 0f && !talking)
+            {
+                bool away = aim == rest && rest == Vector2.zero;
+                aim = away ? new Vector2(Random.Range(9f, 17f) * (Random.value < 0.5f ? -1f : 1f), Random.Range(-3f, 7f)) : rest;
+                aimFor = away ? Random.Range(0.7f, 1.6f) : Random.Range(3.5f, 8f);
+            }
+            var to = aim + ToCamera();
+            to.x = Mathf.Clamp(to.x, -headTurn, headTurn);
+            to.y = Mathf.Clamp(to.y, -14f, 26f);
+            look = Vector2.SmoothDamp(look, to, ref lookSpeed, talking ? 0.16f : 0.26f, 400f, Mathf.Max(0.0001f, dt));
+        }
+
+        /// <summary>From straight ahead to the camera: right and down as they see it, in degrees.</summary>
+        Vector2 ToCamera()
+        {
+            var cam = Camera.main;
+            if (cam == null)
+                return Vector2.zero;
+            var to = cam.transform.position - Face;
+            float yaw = Mathf.DeltaAngle(heading, Mathf.Atan2(-to.x, -to.z) * Mathf.Rad2Deg);
+            float pitch = -Mathf.Atan2(to.y, new Vector2(to.x, to.z).magnitude) * Mathf.Rad2Deg;
+            return new Vector2(yaw, pitch * 0.6f);
+        }
+
+        float HeadingToCamera()
+        {
+            var cam = Camera.main;
+            if (cam == null)
+                return heading;
+            var away = transform.position - cam.transform.position;
+            return Mathf.Atan2(away.x, away.z) * Mathf.Rad2Deg;
+        }
+
+        // ---------------------------------------------------------------- the body
+
+        /// <summary>Puts the body and the head where this moment has them.</summary>
+        public void Place()
+        {
+            // The camera has moved on: the body turns after it, slower than the head.
+            float wanted = HeadingToCamera();
+            if (Here && Mathf.Abs(Mathf.DeltaAngle(heading, wanted)) > 12f || Mathf.Abs(headingSpeed) > 2f)
+                heading = Mathf.SmoothDampAngle(heading, wanted, ref headingSpeed, 0.35f, 220f, Mathf.Max(0.0001f, Time.deltaTime));
+
+            float walk = enterSeconds > 0f ? Mathf.Clamp01(entered / enterSeconds) : 1f;
+            float left = 1f - walk;
+            var flat = new Vector3(from.x, 0f, from.z);
+            float way = flat.magnitude;
+            // An even pace that settles in the last steps.
+            var place = flat * (left * (way > 0f ? Mathf.Lerp(1f, left, walk) : 0f));
+            // Kneeling somebody comes in upright and goes down at the end.
+            place.y = from.y * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 0.95f, walk)));
+            float stride = Mathf.Clamp01(left * 4f) * (way > 0.3f ? 1f : 0f);
+            place.y -= Mathf.Abs(Mathf.Sin(entered * WalkSpeed * 4.2f)) * 0.026f * stride;
+            // Turned the way they walk, or to what they were doing, until they face him.
+            float turned = 0f;
+            if (walk < 1f)
+            {
+                float at = way > 0.3f ? Mathf.DeltaAngle(heading, Mathf.Atan2(flat.x, flat.z) * Mathf.Rad2Deg) * 0.72f : 104f * (heading > 0f ? 1f : -1f);
+                turned = at * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(way > 0.3f ? 0.35f : 0f, 1f, walk)));
+            }
+
+            float breath = Mathf.Sin(time * 1.7f);
+            float sway = Mathf.Sin(time * 0.53f) + 0.6f * Mathf.Sin(time * 0.91f + 1.3f);
+            transform.rotation = Quaternion.identity;
+            model.localPosition = place;
+            model.localRotation = Quaternion.Euler(0f, heading + turned + sway * 0.7f, sway * 0.22f + Mathf.Sin(entered * WalkSpeed * 4.2f) * 1.3f * stride);
+            model.localScale = new Vector3(1f + breath * 0.0012f, 1f + breath * 0.0022f, 1f + breath * 0.0030f);
+            float nod = talking ? 2.2f * Mathf.Sin(time * 6.1f) * Mathf.PerlinNoise(time * 1.4f, 0.7f) + 1.2f : 0f;
+            head.rotation = model.rotation * Quaternion.Euler(-look.y - nod, look.x - turned * 0.35f, sway * 0.5f) * headAhead;
+        }
+
+        // ---------------------------------------------------------------- the face
+
+        void Mouth(float dt)
+        {
+            blinkIn -= dt;
+            if (blinkIn < -0.11f)
+                blinkIn = Random.Range(1.8f, 4.6f);
+            if (talking)
+            {
+                mouthIn -= dt;
+                if (mouthIn <= 0f)
+                {
+                    // Syllables: open, wider, now and then shut.
+                    mouth = mouth == Still ? (Random.value < 0.6f ? Open : Wide) : Random.value < 0.45f ? Still : mouth == Open ? Wide : Open;
+                    mouthIn = Random.Range(0.07f, 0.13f);
+                }
+            }
+            Show(blinkIn < 0f && (!talking || mouth == Still) ? Shut : talking ? mouth : Still);
         }
 
         void Show(int f)
         {
-            if (f == frame || body == null)
+            if (f == frame || face == null)
                 return;
             frame = f;
             block ??= new MaterialPropertyBlock();
-            body.GetPropertyBlock(block);
-            block.SetVector(BaseMapSt, new Vector4(1f / 3f, 1f, f / 3f, 0f));
-            body.SetPropertyBlock(block);
+            face.GetPropertyBlock(block);
+            block.SetVector(BaseMapSt, new Vector4(1f, 1f, frames[f].x, frames[f].y));
+            face.SetPropertyBlock(block);
         }
 
         void OnEnable() => frame = -1;

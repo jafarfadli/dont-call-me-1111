@@ -60,15 +60,6 @@
     {"name": "M_St_Road", "shader": "backdrop", "texture": "T_St_Road", "color": "#FFFFFF", "brightness": 0.9, "hatch": 0.0},
     {"name": "M_St_Yard", "shader": "backdrop", "texture": "T_St_Yard", "color": "#FFFFFF", "brightness": 1.05, "hatch": 0.0},
     {"name": "M_St_SkyDay", "shader": "backdrop", "texture": "T_St_Sky", "color": "#FFFFFF", "brightness": 1.1, "hatch": 0.0},
-    {"name": "M_St_SkyLate", "shader": "backdrop", "texture": "T_St_Sky", "color": "#FFFFFF", "brightness": 1.1, "hatch": 0.0},
-    {"name": "M_St_Fig_siwoo", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Fig_siwoo", "alpha_clip": true, "cull": 0, "light_threshold": -1.0},
-    {"name": "M_St_Fig_mom", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Fig_mom", "alpha_clip": true, "cull": 0, "light_threshold": -1.0},
-    {"name": "M_St_Fig_mom_down", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Fig_mom_down", "alpha_clip": true, "cull": 0, "light_threshold": -1.0},
-    {"name": "M_St_Fig_oh", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Fig_oh", "alpha_clip": true, "cull": 0, "light_threshold": -1.0},
-    {"name": "M_St_Fig_taemin", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Fig_taemin", "alpha_clip": true, "cull": 0, "light_threshold": -1.0},
-    {"name": "M_St_Fig_arin", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Fig_arin", "alpha_clip": true, "cull": 0, "light_threshold": -1.0},
-    {"name": "M_St_Back_a", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Back_a", "alpha_clip": true, "cull": 0, "light_threshold": -1.0},
-    {"name": "M_St_Back_b", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Back_b", "alpha_clip": true, "cull": 0, "light_threshold": -1.0},
-    {"name": "M_St_Back_c", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Back_c", "alpha_clip": true, "cull": 0, "light_threshold": -1.0}
+    {"name": "M_St_SkyLate", "shader": "backdrop", "texture": "T_St_Sky", "color": "#FFFFFF", "brightness": 1.1, "hatch": 0.0}
   ]
 }
