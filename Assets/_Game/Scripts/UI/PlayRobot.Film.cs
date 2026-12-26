@@ -336,6 +336,10 @@ namespace DontCallMe.UI
             player.WalkToward(new Vector3(-1.93f, 1.5f, 0.85f));
             yield return null;
             yield return Until(() => !player.AutoWalking, 8f, "the window");
+            // On her way she still looked down, as at the desk: up now, to the rain.
+            var eyes = Camera.main.transform;
+            player.TurnTo(eyes.position + Quaternion.Euler(0f, eyes.eulerAngles.y, 0f) * Vector3.forward * 2f);
+            yield return Wait(0.7f);
             Note("window");
             yield return Wait(6f);
             Cut("rain");

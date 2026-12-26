@@ -3,7 +3,7 @@
 Shared by the models (blender/story_figures.py) and their pictures (story_faces.py), so both agree on what is where.
 Nothing here needs Blender or PIL.
 
-Every person wears one picture, SIZE pixels square:
+Every person wears one picture, laid out on SIZE pixels square (story_faces.py saves it larger):
 
     +--------+--------+--------+
     | face 0 | face 1 | face 2 |    face: still, eyes shut, two ways of talking; seen from the front

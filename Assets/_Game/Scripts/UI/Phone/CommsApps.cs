@@ -263,12 +263,17 @@ namespace DontCallMe.UI
         /// <summary>The phone's screen with this chat on it as it is now, to look at only: nothing counts as read or opened.</summary>
         public VisualElement Picture(string chatId) => PhoneController.Picture(new ThreadScreen(this, Thread(chatId)));
 
-        /// <summary>A message that came in before the day started and hasn't been read.</summary>
+        /// <summary>A message in it hasn't been read: one from before the day started, or one that came while another screen was open.</summary>
         public void MarkUnread(string chatId)
         {
+            if (open != null && open.ChatId == chatId)
+                return;
             unread.TryGetValue(chatId, out int n);
             unread[chatId] = n + 1;
         }
+
+        /// <summary>Read somewhere else than in the chat (the Story's box).</summary>
+        public void MarkRead(string chatId) => unread.Remove(chatId);
 
         /// <summary>A thread from someone new, before their first message (the Story's unknown number).</summary>
         public void AddThread(ChatThread thread)

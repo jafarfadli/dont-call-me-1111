@@ -373,8 +373,9 @@ def home(root):
     east = wall_face("FrontDoor", root, (X, 0, 0), "east")
     fy = -(front[0] + front[1]) / 2          # local x on the east wall is -world y
     fw = front[1] - front[0]
+    # The head reaches a hair below the leaf's top: a gap there is a bright dash of sky over the door.
     frame_parts = [box("Front_JambL", (0.05, 0.14, 2.07), (fy - fw / 2 + 0.025, 0.05, 0.945), "M_Metal_Gray", east), box("Front_JambR", (0.05, 0.14, 2.07), (fy + fw / 2 - 0.025, 0.05, 0.945), "M_Metal_Gray", east),
-                   box("Front_Head", (fw, 0.14, 0.05), (fy, 0.05, 1.955), "M_Metal_Gray", east), box("Front_Sill", (fw, 0.14, 0.03), (fy, 0.05, -0.075), "M_Metal_Gray", east)]
+                   box("Front_Head", (fw, 0.14, 0.066), (fy, 0.05, 1.947), "M_Metal_Gray", east), box("Front_Sill", (fw, 0.14, 0.03), (fy, 0.05, -0.075), "M_Metal_Gray", east)]
     join("Front_Frame", frame_parts)
     box("Front_Leaf", (fw - 0.1, 0.045, 1.98), (fy, 0.06, 0.93), "M_St_FrontDoor", east, bev=0.006)
     box("Front_Lock", (0.07, 0.03, 0.19), (fy - fw / 2 + 0.13, 0.03, 1.02), "M_Plastic_Black", east, bev=0.01)
@@ -701,7 +702,7 @@ def break_room(root):
     box("Lockers_Box", (0.4, 0.3, 0.22), (0.9, -0.24, 2.01), "M_Kraft", ew, rot=(0, 0, 8), bev=0.006)
     # The door to the line, west.
     we = wall_face("BreakDoor", root, (-X, -0.775, 0), "west")
-    join("BDoor_Frame", [box("BDoor_L", (0.05, 0.14, 2.04), (-0.425, 0.06, 1.02), "M_St_Beam", we), box("BDoor_R", (0.05, 0.14, 2.04), (0.425, 0.06, 1.02), "M_St_Beam", we), box("BDoor_T", (0.9, 0.14, 0.05), (0, 0.06, 2.02), "M_St_Beam", we)])
+    join("BDoor_Frame", [box("BDoor_L", (0.05, 0.14, 2.04), (-0.425, 0.06, 1.02), "M_St_Beam", we), box("BDoor_R", (0.05, 0.14, 2.04), (0.425, 0.06, 1.02), "M_St_Beam", we), box("BDoor_T", (0.9, 0.14, 0.066), (0, 0.06, 2.012), "M_St_Beam", we)])
     box("BDoor_Leaf", (0.8, 0.045, 1.98), (0, 0.06, 1.0), "M_St_PlantWallLow", we, bev=0.006)
     box("BDoor_Pane", (0.22, 0.05, 0.6), (0.18, 0.06, 1.5), "M_Window_Dark", we, bev=0.004)
     cable("BDoor_Handle", [(0.33, 0.03, 1.0), (0.33, -0.03, 1.0), (0.22, -0.03, 1.0)], 0.011, "M_Metal_Chrome", we, res=3)

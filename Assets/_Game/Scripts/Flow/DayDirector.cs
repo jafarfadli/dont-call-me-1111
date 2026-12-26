@@ -205,6 +205,7 @@ namespace DontCallMe.Flow
                 }
                 yield return new WaitForSeconds(1.8f);
                 GameClock.Running = true;
+                yield return Reading();
             }
             else
             {

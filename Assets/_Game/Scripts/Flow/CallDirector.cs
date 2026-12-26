@@ -695,6 +695,9 @@ namespace DontCallMe.Flow
                 StopCoroutine(running);
             running = null;
             VoicePlayer.Stop();
+            // Cut off in the middle of a line: the lips and the level meter stop with the voice.
+            inCall?.Video?.Hush();
+            ui.Transcript.FinishLine();
             // Hung up while an outgoing call was still ringing.
             Sfx.StopLoop();
             ui.Transcript.SetTyping(false, null);

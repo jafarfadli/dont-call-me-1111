@@ -76,6 +76,9 @@ namespace DontCallMe.UI
         /// <summary>A card of another mode is up (Training's start, debrief and results): it holds the keys and the room.</summary>
         public bool CardOpen => card != null;
 
+        /// <summary>Seconds in which a card that just came up takes no key: the press was meant for what was there before.</summary>
+        public const float CardMoment = 0.6f;
+
         /// <summary>The Story hides the hints while there is nothing to do but wait.</summary>
         public bool HideHints { get; set; }
 
@@ -238,7 +241,8 @@ namespace DontCallMe.UI
             CallHud.Tick(inCall && !PhoneView.IsUp, openPanel != null, dt);
             Hud.Thought.Tick(dt);
             Hud.SetHintsVisible(!PhoneView.IsUp && openPanel == null && card == null && (player == null || !player.IsSeated) && !HideHints);
-            Hud.SetButtonsVisible(!PhoneView.IsUp);
+            // Nor beside a card, which waits for its own buttons: Tab does nothing there.
+            Hud.SetButtonsVisible(!PhoneView.IsUp && card == null);
 
             PlaceNotebook();
 
@@ -296,7 +300,7 @@ namespace DontCallMe.UI
             }
 
             bool back = backAction != null && backAction.action.WasPressedThisFrame();
-            if (!back && Pointing.RightReleased && (PhoneView.IsUp || openPanel != null))
+            if (!back && Pointing.RightReleased && card == null && (PhoneView.IsUp || openPanel != null))
                 back = true;
             if (back)
                 Back();
@@ -353,6 +357,12 @@ namespace DontCallMe.UI
             }
             if (endingCard != null)
                 return;
+            // Behind a card the phone stays as it is.
+            if (card != null)
+            {
+                SetPaused(true);
+                return;
+            }
             if (PhoneView.IsUp && !PhoneView.Locked)
             {
                 PhoneView.Back();
@@ -469,7 +479,7 @@ namespace DontCallMe.UI
         {
             cardGo = go;
             cardGoOnSpace = space;
-            cardGoFrom = Time.unscaledTime + 0.6f;
+            cardGoFrom = Time.unscaledTime + CardMoment;
         }
 
         /// <summary>The CASE OPENED file; <paramref name="onStart"/> runs when the player starts investigating.</summary>

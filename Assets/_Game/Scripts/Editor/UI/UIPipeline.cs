@@ -215,12 +215,15 @@ namespace DontCallMe.Editor.UI
             }
             skin.textures = AssetDatabase.FindAssets("t:Texture2D", new[] { SpriteDir })
                 .Select(g => AssetDatabase.LoadAssetAtPath<Texture2D>(AssetDatabase.GUIDToAssetPath(g)))
-                .Where(t => t != null)
+                .Where(t => t != null && !Retired.Contains(t.name))
                 .OrderBy(t => t.name)
                 .ToList();
             EditorUtility.SetDirty(skin);
             AssetDatabase.SaveAssets();
         }
+
+        /// <summary>Sprites nothing shows any more: still in the project, not in the game.</summary>
+        static readonly HashSet<string> Retired = new() { "ink_ring_wide", "ink_ring_mid", "ink_ring_round", "tile_wood" };
 
         /// <summary>
         /// The default text settings, except that Korean wraps between words (어절) as Korean text

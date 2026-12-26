@@ -793,7 +793,13 @@ namespace DontCallMe.Story
             Report("message:" + thread);
             yield return new WaitForSeconds(0.7f);
             if (read)
+            {
+                // Taken up at the buzz, the phone hides the box: its badge says where the message is.
+                if (ui.PhoneView.IsUp)
+                    chats.MarkUnread(thread);
                 yield return Say(thread, body, true);
+                chats.MarkRead(thread);
+            }
         }
 
         /// <summary>Doyun writes back; read out in the box like the night's messages.</summary>

@@ -111,6 +111,7 @@ namespace DontCallMe.Flow
         bool callbackEnded;
         bool callbackWanted;
         bool advance;
+        float advanceFrom;
         int picked = -1;
         int score;
         /// <summary>The app the player installed for a caller, if any: it answers every later call back to an official number.</summary>
@@ -562,6 +563,8 @@ namespace DontCallMe.Flow
             if (r.intercepted)
                 info.note = Loc.F("The app you installed on call {0} sent your call to the scammers. Once a caller has had you install an app, call back from someone else's phone.", installedOnCall);
             advance = false;
+            // Space flags on the call that just ended: a press meant for its last line does not close the card unread.
+            advanceFrom = Time.unscaledTime + UIManager.CardMoment;
             var card = new DebriefCard(info, () => advance = true);
             ui.ShowCard(card.Root);
             float left = Mathf.Clamp(ReadingTime(info), seconds, seconds + DebriefMore);
@@ -784,7 +787,7 @@ namespace DontCallMe.Flow
             {
                 case Phase.Starting:
                 case Phase.Debrief:
-                    if (go)
+                    if (go && Time.unscaledTime > advanceFrom)
                         advance = true;
                     break;
                 case Phase.Picking:

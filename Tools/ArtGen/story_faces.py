@@ -16,6 +16,10 @@ import story_cast as cast
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Assets", "_Game", "Art", "Story", "Textures")
 SS = 4
+# The picture is put together FINE times as large as story_cast.py lays it out and saved PIXELS square: a power of two,
+# because Unity leaves any other size with mipmaps uncompressed (12 MB of memory a person instead of 5, in a browser 3).
+FINE = 2
+PIXELS = 2048
 INK = (38, 30, 38)
 
 
@@ -101,7 +105,7 @@ class Sheet:
         self.d = ImageDraw.Draw(self.img)
 
     def done(self):
-        return self.img.resize(self.px, Image.LANCZOS)
+        return self.img.resize((self.px[0] * FINE, self.px[1] * FINE), Image.LANCZOS)
 
 
 # ---------------------------------------------------------------- faces
@@ -289,7 +293,7 @@ def strands(key):
             a, b = r.uniform(0.02, 0.2), r.uniform(0.7, 0.96)
             pts = [(x + math.sin(k / 3.0 + j) * each * 0.03, (a + (b - a) * k / 12) * h * 2) for k in range(13)]
             d.line(pts, fill=dark, width=3)
-    return img.resize((w, h), Image.LANCZOS)
+    return img.resize((w * FINE, h * FINE), Image.LANCZOS)
 
 
 def garment(key, name, colours):
@@ -446,18 +450,22 @@ GARMENTS = {("siwoo", "shirt"): siwoo_shirt, ("mom", "cardigan"): mom_cardigan, 
 def picture(key):
     look = cast.CAST[key]
     colours = {n: rgb(h) for n, h in look["colours"].items()}
-    img = Image.new("RGB", (cast.SIZE, cast.SIZE), colours["skin"])
+    img = Image.new("RGB", (cast.SIZE * FINE, cast.SIZE * FINE), colours["skin"])
+
+    def put(piece, x, y):
+        img.paste(piece, (x * FINE, y * FINE))
+
     for i, (c, r) in enumerate(cast.FRAMES):
         if not look.get("faceless"):
-            img.paste(face(key, i), (c * cast.TILE, r * cast.TILE))
+            put(face(key, i), c * cast.TILE, r * cast.TILE)
     for name, g in look["clothes"].items():
-        img.paste(garment(key, name, colours), (cast.CLOTHES[0] + g["px"][0], cast.CLOTHES[1] + g["px"][1]))
-    img.paste(strands(key), cast.STRANDS[:2])
+        put(garment(key, name, colours), cast.CLOTHES[0] + g["px"][0], cast.CLOTHES[1] + g["px"][1])
+    put(strands(key), *cast.STRANDS[:2])
     d = ImageDraw.Draw(img)
     for i, c in enumerate(colours.values()):
         x, y = cast.CELLS[0] + i % cast.CELL_COLUMNS * cast.CELL, cast.CELLS[1] + i // cast.CELL_COLUMNS * cast.CELL
-        d.rectangle([x, y, x + cast.CELL - 1, y + cast.CELL - 1], fill=c)
-    return img
+        d.rectangle([x * FINE, y * FINE, (x + cast.CELL) * FINE - 1, (y + cast.CELL) * FINE - 1], fill=c)
+    return img.resize((PIXELS, PIXELS), Image.LANCZOS)
 
 
 if __name__ == "__main__":

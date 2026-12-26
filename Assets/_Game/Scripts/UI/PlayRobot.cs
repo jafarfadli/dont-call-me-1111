@@ -29,7 +29,8 @@ namespace DontCallMe.UI
     /// everywhere), "training", "story:scam" and "story:real" (the loan call's truth; ":others" at the end gives the other
     /// answers), a day as "2:brother_scam:red" (case and verdict: "gold"
     /// sends the money; ":quick" at the end skips the panels), or every case of a day as "2" (the verdicts take turns);
-    /// "film:…" films a scene instead (PlayRobot.Film.cs), and "monkey:…" presses anything (PlayRobot.Monkey.cs).
+    /// "film:…" films a scene instead (PlayRobot.Film.cs), "store" takes the pieces of the store's pictures
+    /// (PlayRobot.Store.cs), and "monkey:…" presses anything (PlayRobot.Monkey.cs).
     /// </summary>
     public partial class PlayRobot : MonoBehaviour
     {
@@ -176,6 +177,9 @@ namespace DontCallMe.UI
                         break;
                     case "film":
                         yield return Film(a[1], a.Contains("music"));
+                        break;
+                    case "store":
+                        yield return Store();
                         break;
                     case "monkey":
                         yield return Monkey(a[1], a.Length > 2 ? float.Parse(a[2]) : 240f, a.Length > 3 ? int.Parse(a[3]) : 1);
@@ -1100,7 +1104,7 @@ namespace DontCallMe.UI
             var leaving = BannerMoves() ? Root.Q(className: "call-hud") : null;
             Root.Query<TextElement>().ForEach(t =>
             {
-                if (string.IsNullOrWhiteSpace(t.text) || !Shown(t) || !t.worldBound.Overlaps(screen) || leaving != null && leaving.Contains(t))
+                if (string.IsNullOrWhiteSpace(t.text) || !Shown(t) || !t.worldBound.Overlaps(screen) || leaving != null && leaving.Contains(t) || NoteMoves(t))
                     return;
                 string what = Trouble(t, screen);
                 if (what == null)
@@ -1109,6 +1113,15 @@ namespace DontCallMe.UI
                 if (reported.Add(what.Split(' ')[0] + id))
                     Report($"{at}: {what} | {id}");
             });
+        }
+
+        /// <summary>A text in one of the corner's notes that is sliding in or out.</summary>
+        static bool NoteMoves(VisualElement e)
+        {
+            for (; e != null; e = e.parent)
+                if (e.ClassListContains("toast"))
+                    return !e.ClassListContains("toast--on") || Mathf.Abs(e.resolvedStyle.translate.x) > 1f;
+            return false;
         }
 
         /// <summary>The caller's banner leaves the screen and comes back when it folds: a picture in between shows half of it.</summary>
