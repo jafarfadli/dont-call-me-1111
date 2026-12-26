@@ -89,12 +89,33 @@
     margin-top: 8px;
 }
 
+.daycard__shade {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1560px;
+    height: 1040px;
+    translate: -50% -50%;
+}
+
+.daycard__hard {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.daycard__hard-tag {
+    font-size: 26px;
+    color: #E6DCCB;
+    margin-right: 14px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
 .daycard__level {
     font-size: 40px;
     color: #F5C23E;
     letter-spacing: 8px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
-    margin-top: 14px;
 }
 
 .daycard__new {
@@ -129,7 +150,7 @@
 }
 
 .daycard__intro {
-    font-size: 38px;
+    font-size: 41px;
     color: #F6EEDC;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
     -unity-text-align: middle-center;
@@ -138,7 +159,7 @@
 }
 
 .daycard__echo {
-    font-size: 34px;
+    font-size: 38px;
     color: #F6EEDC;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
     -unity-text-align: middle-center;
@@ -474,12 +495,6 @@
     width: 36px;
     height: 36px;
     margin-right: 16px;
-}
-
-.btn--green .menu-btn__icon,
-.btn--red .menu-btn__icon,
-.btn--blue .menu-btn__icon {
-    -unity-background-image-tint-color: #FBF4E4;
 }
 
 .menu-btn__text {

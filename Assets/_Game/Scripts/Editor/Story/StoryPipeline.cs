@@ -45,10 +45,10 @@ namespace DontCallMe.Editor.Story
 
         /// <summary>The people's models: the cast, Mom as she lies on the floor, and the passengers of the night bus.</summary>
         static readonly string[] People = { "siwoo", "mom", "oh", "taemin", "arin", "mom_down", "riders" };
-        static readonly string[] Tiling = { "T_St_City", "T_St_Tiles", "T_St_Wallpaper", "T_St_Seat" };
+        static readonly string[] Tiling = { "T_St_City", "T_St_Tiles", "T_St_Wallpaper", "T_St_Seat", "T_St_Quilt" };
 
         /// <summary>Parts that move, change or are picked up: never joined with the others (MergeStatics).</summary>
-        static readonly string[] Moving = { "Conveyor_Bottles", "PROP_", "City_", "TV_Screen", "DAY_Chair_South", "NIGHT_Chair_Fallen", "Watch_", "Passenger_" };
+        static readonly string[] Moving = { "Conveyor_Bottles", "PROP_", "City_", "TV_Screen", "DAY_Chair_South", "NIGHT_Chair_Fallen", "NIGHT_Phone", "Watch_", "Passenger_" };
 
         /// <summary>Where the still face, the shut eyes and the two open mouths lie on a person's picture
         /// (Tools/ArtGen/story_cast.py, FRAMES).</summary>
@@ -204,9 +204,8 @@ namespace DontCallMe.Editor.Story
                 mat.SetFloat("_LightLimit", part == "Face" ? 0.92f : 1.25f);
                 // The neck, under the chin, is the face's skin and stays close to it.
                 mat.SetFloat("_ShadeFloor", part == "Face" ? 0.5f : 0f);
-                // A little light of their own, so a face reads in any of the rooms.
-                mat.SetTexture("_EmissionMap", picture);
-                mat.SetColor("_EmissionColor", Color.white * (part == "Face" ? 0.26f : 0.14f));
+                mat.SetTexture("_EmissionMap", null);
+                mat.SetColor("_EmissionColor", Color.black);
                 mat.enableInstancing = true;
                 EditorUtility.SetDirty(mat);
             }
@@ -241,6 +240,8 @@ namespace DontCallMe.Editor.Story
                         GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, moving ? 0 : StaticEditorFlags.BatchingStatic);
                     }
                     AddLights(set, instance.transform);
+                    if (set == "Home")
+                        AddSnow(instance.transform);
                     if (set == "Bus")
                         AddPassengers(instance.transform);
                     foreach (var t in instance.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("PROP_")).ToList())
@@ -304,9 +305,11 @@ namespace DontCallMe.Editor.Story
                     own.FindProperty("m_Shadows.m_Resolution").intValue = 2048;
                     own.ApplyModifiedPropertiesWithoutUndo();
                     Point(root, "NIGHT_LampGlow", new Vector3(0.27f, 0.42f, 1.75f), warm, 0.22f, 4.5f);
-                    // The phone on Doyun's quilt: a small pool of light, and a weaker one around it.
-                    Point(root, "NIGHT_PhoneLight", new Vector3(-3.6f, -0.8f, 0.3f), new Color(0.62f, 0.8f, 1f), 0.6f, 0.2f);
-                    Point(root, "NIGHT_PhoneGlow", new Vector3(-3.6f, -0.8f, 0.3f), new Color(0.5f, 0.66f, 1f), 0.42f, 0.32f);
+                    // The phone on Doyun's quilt: a small pool of light, and a weaker one around it. They go with it
+                    // when he picks it up.
+                    var phone = root.GetComponentsInChildren<Transform>(true).First(t => t.name == "NIGHT_Phone");
+                    Point(phone, "NIGHT_PhoneLight", new Vector3(-3.6f, -0.8f, 0.3f), new Color(0.62f, 0.8f, 1f), 0.6f, 0.2f);
+                    Point(phone, "NIGHT_PhoneGlow", new Vector3(-3.6f, -0.8f, 0.3f), new Color(0.5f, 0.66f, 1f), 0.42f, 0.32f);
                     break;
                 case "Plant":
                     Point(root, "LATE_TubeLight", new Vector3(0.7f, 0f, 3.1f), white, 1.6f, 6f);
@@ -315,6 +318,48 @@ namespace DontCallMe.Editor.Story
                     for (int i = 0; i < 3; i++)
                         Point(root, "Bus_Light" + i, new Vector3(-0.6f + i * 2.4f, 0f, 2.02f), new Color(1f, 0.95f, 0.84f), 1.25f, 3.6f);
                     break;
+            }
+        }
+
+        /// <summary>The snow of the night, between the two windows of the flat and what they look out on.</summary>
+        static void AddSnow(Transform root)
+        {
+            // The middle of the window, from Blender: the brothers' looks south, the kitchen's north.
+            foreach (var (window, x, y, z, outward) in new[] { ("Room", -2.95f, 1.425f, -1.75f, -1f), ("Kitchen", -0.36f, 1.53f, 1.75f, 1f) })
+            {
+                Sheet(window + "_Near", new Vector3(x, y, z + outward * 0.22f), new Vector2(1.7f, 1.5f), 0.15f, 0.0085f, 0.25f, 0.42f, 0.95f);
+                Sheet(window + "_Middle", new Vector3(x, y, z + outward * 0.5f), new Vector2(2.2f, 1.9f), 0.12f, 0.0066f, 0.21f, 0.5f, 0.85f);
+                Sheet(window + "_Far", new Vector3(x, y, z + outward * 0.85f), new Vector2(2.6f, 1.95f), 0.1f, 0.0052f, 0.17f, 0.55f, 0.7f);
+            }
+
+            void Sheet(string name, Vector3 at, Vector2 size, float cell, float radius, float speed, float amount, float alpha)
+            {
+                string depth = name.Substring(name.IndexOf('_') + 1);
+                string path = $"{MaterialDir}/M_St_Snow{depth}.mat";
+                var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+                if (mat == null)
+                {
+                    mat = new Material(Shader.Find("DontCallMe/Snow"));
+                    AssetDatabase.CreateAsset(mat, path);
+                }
+                mat.SetColor("_BaseColor", new Color(0.9f, 0.94f, 1f, alpha));
+                mat.SetFloat("_Cell", cell);
+                mat.SetFloat("_Radius", radius);
+                mat.SetFloat("_Speed", speed);
+                mat.SetFloat("_Amount", amount);
+                EditorUtility.SetDirty(mat);
+                var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
+                go.name = "NIGHT_Snow" + name;
+                Object.DestroyImmediate(go.GetComponent<Collider>());
+                go.transform.SetPositionAndRotation(at, Quaternion.identity);
+                go.transform.localScale = new Vector3(size.x, size.y, 1f);
+                go.transform.SetParent(root, true);
+                var r = go.GetComponent<MeshRenderer>();
+                r.sharedMaterial = mat;
+                r.shadowCastingMode = ShadowCastingMode.Off;
+                r.receiveShadows = false;
+                r.lightProbeUsage = LightProbeUsage.Off;
+                r.reflectionProbeUsage = ReflectionProbeUsage.Off;
             }
         }
 
@@ -632,7 +677,7 @@ namespace DontCallMe.Editor.Story
                 actor?.Appear(stage.Mark(s.at), true, watching: watching);
                 if (s.target == "@bedside")
                     target = stage.BedsideView;
-                float fov = s.target switch { "@bedside" => 66f, "@" => StoryCamera.PersonFov, "envelope" => 50f, "phone_night" => 40f, "night_window" => 46f, _ => 62f };
+                float fov = s.target switch { "@bedside" => 66f, "@" => StoryCamera.PersonFov, "envelope" => 50f, "phone_night" => StoryDirector.QuiltFov, "night_window" => 46f, _ => 62f };
                 stage.View.Cut(stage.Mark(s.eye), target, fov);
                 // Again, now that the camera is there for them to turn to.
                 actor?.Appear(stage.Mark(s.at), true, watching: watching);

@@ -22,6 +22,8 @@ namespace DontCallMe.Story
         const float DeadlineSeconds = 150f;
         const float DeadlineFrom = 16 * 60 + 50, DeadlineAt = 17 * 60;
         const string LoanKey = "DCM.StoryLoan";
+        /// <summary>How close the eyes look at the phone on the quilt, in degrees from top to bottom.</summary>
+        public const float QuiltFov = 25f;
 
         [SerializeField] UIManager ui;
         [SerializeField] CallDirector director;
@@ -58,6 +60,8 @@ namespace DontCallMe.Story
         bool frozen;
         float startedAt;
         int asked;
+        // What the evening's words come back to; not in the results.
+        bool talkTonight, siwooRan;
         readonly Dictionary<string, object> flags = new Dictionary<string, object>();
         readonly Dictionary<string, object> answers = new Dictionary<string, object>();
         readonly List<object> choices = new List<object>();
@@ -70,6 +74,8 @@ namespace DontCallMe.Story
         bool lockedBefore;
         int choice = -1;
         StoryActor speaking;
+        /// <summary>The phone on the quilt, while the night's messages come in.</summary>
+        NightPhone quilt;
         ConvEnding ended;
         /// <summary>The caller's lines heard to the end in this call: Doyun's thoughts after it use only those.</summary>
         int heard;
@@ -248,6 +254,7 @@ namespace DontCallMe.Story
             yield return Choose(
                 (L("\"I'll handle it. Don't you worry about money.\"", "\"형이 알아서 할게. 넌 돈 걱정하지 마.\""), 5),
                 (L("\"Money's tight this month. Let's talk tonight, all of us.\"", "\"이번 달은 빠듯해. 오늘 밤에 다 같이 얘기하자.\""), -5));
+            talkTonight = choice == 1;
             yield return Say("siwoo", choice == 0 ? L("...You always say that.", "…형은 맨날 그렇게 말하더라.") : L("Okay. I can skip it, you know.", "응. 나 안 가도 돼, 진짜로."));
             Enter("mom", "mom");
             yield return Say("mom", L("Doyun-ah... did you eat? Take something with you.", "도윤아… 밥은 먹었니? 뭐라도 챙겨 가."));
@@ -417,6 +424,8 @@ namespace DontCallMe.Story
             {
                 music.Stop(2.5f);
                 stage.Actor("mom").Appear(stage.Mark("mom_night"), true, watching: stage.Mark("table"));
+                quilt = NightPhone.On(stage, ui);
+                quilt.Show("arin");
             });
             long usable = frozen ? 0 : Balance;
             string left = Loc.Ko ? $"{usable:N0}원" : $"₩{usable:N0}";
@@ -425,6 +434,10 @@ namespace DontCallMe.Story
                 : usable >= 2000000
                     ? L($"{left} left. Enough for Mr. Gu, and not much after that.", $"남은 돈 {left}. 구 실장한테 줄 돈은 된다. 주고 나면 얼마 안 남는다.")
                     : L($"{left} left. Short of the ₩2,000,000 due on Sunday.", $"남은 돈 {left}. 일요일까지 줘야 할 200만 원에는 모자란다."));
+            if (talkTonight)
+                yield return Say(null, L("We were going to talk tonight, all of us. Nobody brought it up.", "오늘 밤에 다 같이 얘기하기로 했는데, 아무도 먼저 꺼내지 않았다."));
+            if (siwooRan)
+                yield return Say(null, L("Siwoo ran all the way to the bank. He hasn't said a word since.", "시우는 은행까지 뛰어갔다 왔다. 그 뒤로 한마디도 안 한다."));
             if (Flag("momLost"))
                 yield return Say(null, L("In the kitchen, Mom is crying quietly, so Siwoo won't hear.", "부엌에서 엄마가 시우 깰까 봐 소리 죽여 울고 있다."));
             if (Flag("booked"))
@@ -432,7 +445,7 @@ namespace DontCallMe.Story
             if (Flag("cooperated"))
                 yield return Say("think", L("Tomorrow at ten, the station. And Taemin still isn't answering.", "내일 10시, 경찰서. 그리고 태민이는 아직도 전화를 안 받는다."));
             // The phone lights up beside him.
-            ev.Move(stage.Mark("eye_phone"), stage.Mark("phone_night"), 1.5f, 40f);
+            ev.Move(stage.Mark("eye_phone"), stage.Mark("phone_night"), 1.5f, QuiltFov);
             Leave("mom");
             yield return Message("arin", L("Still on for tomorrow? I can pay this time, you know.", "내일 약속 그대로지? 이번엔 내가 내도 되는데."), "23:41", read: true);
             yield return Choose(
@@ -448,7 +461,8 @@ namespace DontCallMe.Story
             // Somebody knows about his day: he looks up at the window.
             ev.Move(stage.Mark("eye_window"), stage.Mark("night_window"), 1.4f, 46f);
             yield return Say("think", L("Heard? From whom?", "들었다고? 누구한테?"));
-            ev.Move(stage.Mark("eye_phone"), stage.Mark("phone_night"), 1.1f, 40f);
+            yield return Say(null, L("Outside, it has started to snow. The alley is empty.", "창밖에 눈이 내리기 시작했다. 골목에는 아무도 없다."));
+            ev.Move(stage.Mark("eye_phone"), stage.Mark("phone_night"), 1.1f, QuiltFov);
             yield return Message("unknown", L("You did well today, Doyun. Tomorrow will be harder.", "오늘 잘 버텼네, 도윤. 내일은 더 힘들 거야."), "23:46", read: true);
             boxWanted = false;
             yield return new WaitForSeconds(0.7f);
@@ -772,6 +786,8 @@ namespace DontCallMe.Story
             if (thread == "unknown")
                 chats.AddThread(new ChatThread { id = thread, title = L("Unknown", "알 수 없음"), avatar = "pt_unknown", messages = new List<ChatMessage>() });
             chats.Append(thread, new ChatMessage { sender = chats.Thread(thread).title, when = Loc.Today + " " + time, text = body }, read);
+            if (read)
+                quilt.Show(thread);
             Sfx.Play(Sfx.Buzz, 0.8f);
             Log("message", $"{thread}: {(body.Length > 40 ? body.Substring(0, 40) : body)}");
             Report("message:" + thread);
@@ -785,6 +801,7 @@ namespace DontCallMe.Story
         {
             Clock(time);
             chats.Append(thread, new ChatMessage { when = Loc.Today + " " + time, text = body, outgoing = true }, true);
+            quilt.Show(thread);
             Sfx.Play(Sfx.Type, 0.7f);
             Log("reply", $"{thread}: {(body.Length > 40 ? body.Substring(0, 40) : body)}");
             Report("message:reply");
@@ -952,10 +969,17 @@ namespace DontCallMe.Story
             ui.PhoneView.OpenApp<ContactsApp>();
             Report("recovery:" + def.id);
             music.SetTension(0.8f);
+            // Time to read what this is about; whoever picks up the phone sooner starts the clock.
+            float reading = 6f;
             float left = def.seconds, chunk = 0f, clock = GameClock.Minutes;
             while (true)
             {
                 float dt = Time.deltaTime;
+                if (reading > 0f)
+                {
+                    reading = director.IsBusy ? 0f : reading - dt;
+                    dt = 0f;
+                }
                 left -= dt;
                 clock += dt / 60f;
                 GameClock.Set(clock);
@@ -1028,6 +1052,7 @@ namespace DontCallMe.Story
             var lines = dialled.call.nodes[0].lines;
             if (line != lines[lines.Count - 1])
                 return;
+            siwooRan |= dialled.key == "siwoo";
             sheet.AddCall(dialled.contact.name, dialled.outcome, dialled.effect == RecoveryEffect.Stop ? "good" : dialled.effect == RecoveryEffect.Tell ? "told" : null);
             if (dialled.effect == RecoveryEffect.Stop && !stopped)
             {

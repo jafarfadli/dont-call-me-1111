@@ -74,22 +74,7 @@ namespace DontCallMe.UI
             this.content = UIKit.Div("phone__content");
             screen.Add(this.content);
 
-            var status = UIKit.Div("status");
-            status.pickingMode = PickingMode.Ignore;
-            statusTime = UIKit.Text("16:20", "status__time");
-            status.Add(statusTime);
-            var bars = UIKit.Div("status__bars");
-            for (int i = 0; i < 4; i++)
-            {
-                var b = UIKit.Div("status__bar");
-                b.style.height = 5 + i * 3.5f;
-                bars.Add(b);
-            }
-            status.Add(bars);
-            var battery = UIKit.Div("status__battery");
-            battery.Add(UIKit.Div("status__battery-level"));
-            status.Add(battery);
-            screen.Add(status);
+            screen.Add(StatusBar(out statusTime));
 
             returnBar = UIKit.Div("return-bar");
             returnLabel = UIKit.Text(Loc.T("Return to call"), "return-bar__label");
@@ -134,6 +119,44 @@ namespace DontCallMe.UI
             stack.Add(Home);
             this.content.Add(Home.Root);
             UpdateChrome();
+        }
+
+        static VisualElement StatusBar(out Label time)
+        {
+            var status = UIKit.Div("status");
+            status.pickingMode = PickingMode.Ignore;
+            time = UIKit.Text(GameClock.Now, "status__time");
+            status.Add(time);
+            var bars = UIKit.Div("status__bars");
+            for (int i = 0; i < 4; i++)
+            {
+                var b = UIKit.Div("status__bar");
+                b.style.height = 5 + i * 3.5f;
+                bars.Add(b);
+            }
+            status.Add(bars);
+            var battery = UIKit.Div("status__battery");
+            battery.Add(UIKit.Div("status__battery-level"));
+            status.Add(battery);
+            return status;
+        }
+
+        /// <summary>The size of the phone's screen (.phone and .phone__screen in Phone.uss).</summary>
+        public const int ScreenWidth = 365, ScreenHeight = 802;
+
+        /// <summary>The phone's whole screen with an app's screen on it, to be drawn (ViewPicture), not pressed.</summary>
+        public static VisualElement Picture(PhoneScreen shown)
+        {
+            var view = UIKit.Div("phone__screen", "phone__screen--picture");
+            view.EnableInClassList("phone--light", shown.LightStatus);
+            var holder = UIKit.Div("phone__content");
+            holder.Add(shown.Root);
+            view.Add(holder);
+            view.Add(StatusBar(out _));
+            var bar = UIKit.Div("home-bar");
+            bar.Add(UIKit.Div("home-bar__pill"));
+            view.Add(bar);
+            return view;
         }
 
         public PhoneScreen Top => stack.Count > 0 ? stack[stack.Count - 1] : null;

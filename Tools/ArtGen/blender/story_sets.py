@@ -159,60 +159,53 @@ def watch(parent, pos, rot_z):
     return g
 
 
-def surface_of(thing):
-    """How high a soft thing is under a point of the room (the floor beside it: 0)."""
+def surface_of(*things):
+    """How high the bedding is under a point of the room (the floor beside it: 0)."""
     bpy.context.view_layer.update()
-    ob = thing.evaluated_get(bpy.context.evaluated_depsgraph_get())
-    back = ob.matrix_world.inverted()
+    dg = bpy.context.evaluated_depsgraph_get()
+    soft = [(ob, ob.matrix_world.inverted()) for ob in (thing.evaluated_get(dg) for thing in things)]
 
     def top(x, y):
-        a = back @ Vector((x, y, 1.0))
-        hit, p, _, _ = ob.ray_cast(a, ((back @ Vector((x, y, 0.0))) - a).normalized())
-        return (ob.matrix_world @ p).z if hit else 0.0
+        high = 0.0
+        for ob, back in soft:
+            a = back @ Vector((x, y, 1.0))
+            hit, p, _, _ = ob.ray_cast(a, ((back @ Vector((x, y, 0.0))) - a).normalized())
+            if hit:
+                high = max(high, (ob.matrix_world @ p).z)
+        return high
     return top
 
 
-def stitches(parent, quilt, name, step=0.24, dash=0.024, gap=0.016, r=0.0016):
-    """The seams of a quilt, in diamonds: a dark running stitch that follows its puffs."""
-    top = surface_of(quilt)
-    w, d = quilt.dimensions.x * 0.45, quilt.dimensions.y * 0.45
-    made = []
-    for lean in (-1, 1):
-        way = Vector((lean * math.cos(math.radians(52)), math.sin(math.radians(52)), 0))
-        side = Vector((-way.y, way.x, 0))
-        for k in range(-6, 7):
-            along = -1.0
-            while along < 1.0:
-                a, b = side * (k * step) + way * along, side * (k * step) + way * (along + dash)
-                along += dash + gap
-                if max(abs(a.x), abs(b.x)) > w or max(abs(a.y), abs(b.y)) > d:
-                    continue
-                pts = []
-                for q in (a, b):
-                    p = quilt.matrix_world @ q
-                    pts.append((p.x, p.y, top(p.x, p.y) + 0.0006))
-                # A thread: a thin box laid from hole to hole.
-                a3, b3 = Vector(pts[0]), Vector(pts[1])
-                line = b3 - a3
-                made.append(box("Stitch%d" % len(made), (r * 2, line.length, r), tuple((a3 + b3) / 2), "M_St_WatchStrap", parent, rot=tuple(math.degrees(v) for v in line.to_track_quat('Y', 'Z').to_euler()), bev=0))
-    return join(name, made)
-
-
-def night_phone(parent, quilt, at, turn):
-    """Doyun's phone on the quilt beside him, lit by a chat, its charger's cable running off to the wall."""
-    top = surface_of(quilt)
+def laid(name, parent, top, at, turn, lift=0.004):
+    """A group for something flat that lies on the bedding: turned to its slope there, and by `turn` degrees."""
     x, y = at
     d = 0.05
     slope = Vector((-(top(x + d, y) - top(x - d, y)) / (2 * d), -(top(x, y + d) - top(x, y - d)) / (2 * d), 1.0)).normalized()
     lie = slope.rotation_difference(Vector((0, 0, 1))).inverted().to_matrix() @ Matrix.Rotation(math.radians(turn), 3, 'Z')
-    g = group("NIGHT_Phone", parent, (x, y, top(x, y) + 0.004), tuple(math.degrees(a) for a in lie.to_euler()))
+    return group(name, parent, (x, y, top(x, y) + lift), tuple(math.degrees(a) for a in lie.to_euler())), lie
+
+
+def night_phone(parent, top, at, turn):
+    """Doyun's phone on the quilt beside him, lit by a chat, its charger's cable running off to the desk. (In the game
+    its screen shows the chat itself: NightPhone.)"""
+    x, y = at
+    g, lie = laid("NIGHT_Phone", parent, top, at, turn)
     box("Phone_Body", (0.08, 0.166, 0.009), (0, 0, 0.0045), "M_Plastic_Black", g, bev=0.004, segs=3)
     flat("Phone_Screen", g, 0.073, 0.157, (0, 0, 0.0093), 0, "M_St_Phone", (0, 0, 1, 1))
     down = lie @ Vector((0, -1, 0))
-    start = Vector((x, y, 0)) + down * 0.084
-    line = [(start.x, start.y), (start.x + down.x * 0.05, start.y - 0.02), (start.x + 0.05, start.y - 0.16), (start.x - 0.02, start.y - 0.34), (start.x + 0.06, start.y - 0.52)]
+    line = [(x + down.x * 0.084, y + down.y * 0.084), (x + down.x * 0.12, y + down.y * 0.12 + 0.012), (x + 0.16, y + 0.12), (x + 0.21, y + 0.34), (x + 0.3, y + 0.56),
+            (x + 0.44, y + 0.74), (x + 0.62, y + 1.02)]
     cable("NIGHT_PhoneCable", [(a, b, top(a, b) + (0.0085 if i == 0 else 0.004)) for i, (a, b) in enumerate(line)], 0.0026, "M_Paper_White", parent, res=10)
     return g
+
+
+def night_letter(parent, top):
+    """The lenders' red envelope, opened, and what was in it: beside the phone, where he can't stop reading it."""
+    sheet, _ = laid("NIGHT_Letter", parent, top, (-3.625, -0.985), 95, 0.005)
+    flat("Letter_Sheet", sheet, 0.2, 0.2 / atlas_story.aspect("letter"), (0, 0, 0), 0, "M_St_SignsPaper", S("letter"), thickness=0.0012)
+    env, _ = laid("NIGHT_Envelope", parent, top, (-3.525, -1.015), 80, 0.009)
+    box("NightEnvelope_Body", (0.2, 0.112, 0.003), (0, 0, 0.0015), "M_Cover_Red", env, bev=0.001)
+    flat("NightEnvelope_Face", env, 0.196, 0.109, (0, 0, 0.0034), 0, "M_St_Signs", S("envelope"))
 
 
 def home(root):
@@ -245,19 +238,20 @@ def home(root):
     join("Home_Skirting", sk)
 
     # Windows: the kitchen's over the sink, the brothers' on the south wall.
-    def small_window(name, parent, w, h):
+    def small_window(name, parent, w, h, glass="M_Glass"):
         parts = [box(name + "_L", (0.04, 0.09, h), (-w / 2 + 0.02, 0, 0), "M_PVC", parent), box(name + "_R", (0.04, 0.09, h), (w / 2 - 0.02, 0, 0), "M_PVC", parent),
                  box(name + "_T", (w, 0.09, 0.04), (0, 0, h / 2 - 0.02), "M_PVC", parent), box(name + "_B", (w, 0.09, 0.04), (0, 0, -h / 2 + 0.02), "M_PVC", parent),
                  box(name + "_M", (0.045, 0.05, h), (0, -0.01, 0), "M_PVC", parent)]
         join(name + "_Frame", parts)
-        box(name + "_Glass", (w - 0.06, 0.004, h - 0.06), (0, 0.01, 0), "M_Glass", parent, bev=0)
+        box(name + "_Glass", (w - 0.06, 0.004, h - 0.06), (0, 0.01, 0), glass, parent, bev=0)
         box(name + "_Sill", (w + 0.06, 0.08, 0.02), (0, -0.07, -h / 2 - 0.01), "M_Stone_Sill", parent, bev=0.004)
         for tag, mat in (("DAY", "M_St_AlleyDay"), ("NIGHT", "M_St_AlleyNight")):
             view = plane("%s_%s" % (tag, name), 2.6, 1.95, (0.1, 1.0, 0.1), mat, parent, rot=(90, 0, 0))
             uv_job(view, "planar_local", rect=(0, 0, 1, 1))
     small_window("KitchenView", wall_face("KitchenWindow", root, ((window[0] + window[1]) / 2, Y + T / 2, (window[2] + window[3]) / 2), "north"),
                  window[1] - window[0], window[3] - window[2])
-    small_window("RoomView", wall_face("RoomWindow", root, (-2.95, -Y - T / 2, 1.425), "south"), 0.9, 0.85)
+    # Seen at night only: hardly a gleam on it.
+    small_window("RoomView", wall_face("RoomWindow", root, (-2.95, -Y - T / 2, 1.425), "south"), 0.9, 0.85, "M_St_GlassNight")
 
     # The sink run on the north wall.
     k = group("KitchenRun", root)
@@ -369,7 +363,8 @@ def home(root):
     dining_chair("Chair_West", root, (-0.52, 0.5, 0), (0, 0, 98))
     dining_chair("Chair_East", root, (1.02, 0.42, 0), (0, 0, -90))
     dining_chair("DAY_Chair_South", root, (0.42, -0.04, 0), (0, 0, 176))
-    dining_chair("NIGHT_Chair_Fallen", root, (0.82, -0.16, 0.2), (-90, 0, 20))
+    # On its side between the table and Mom, clear of the table's leg and of her hand.
+    dining_chair("NIGHT_Chair_Fallen", root, (0.27, -0.09, 0.2), (0, 90, 176))
     lamp = group("TableLamp", root, (0.27, 0.42, H))
     cable("TableLamp_Cord", [(0, 0, 0), (0, 0, -0.32)], 0.004, "M_Cable", lamp, res=2)
     lathe("TableLamp_Shade", [(0.03, 0), (0.16, -0.1), (0.165, -0.115), (0.155, -0.112), (0.03, -0.012)], (0, 0, -0.32), "M_Plastic_Teal", lamp, segs=30, angle=35)
@@ -422,10 +417,12 @@ def home(root):
     join("Slide_Casing", casing)
     rm = group("BrothersRoom", root)
     box("Yo_Doyun", (1.0, 1.9, 0.07), (-3.72, -0.62, 0.035), "M_St_Yo", rm, bev=0.03, segs=3)
-    cushion("Yo_Quilt", (1.02, 1.2, 0.1), 0.25, (-3.7, -0.92, 0.11), "M_St_Quilt", rm, rot=(0, 0, 4), cuts=6)
+    quilt = cushion("Yo_Quilt", (1.02, 1.2, 0.1), 0.25, (-3.7, -0.92, 0.11), "M_St_QuiltPrint", rm, rot=(0, 0, 4), cuts=6)
+    uv_job(quilt, "box", scale=1 / 0.42)
     cushion("Yo_Pillow", (0.5, 0.3, 0.1), 0.35, (-3.74, 0.18, 0.12), "M_Pillow", rm, rot=(0, 0, -6))
-    stitches(rm, bpy.data.objects["Yo_Quilt"], "Yo_Stitches")
-    night_phone(rm, bpy.data.objects["Yo_Quilt"], (-3.6, -0.8), 97)
+    bed = surface_of(quilt, bpy.data.objects["Yo_Doyun"])
+    night_phone(rm, bed, (-3.6, -0.8), 97)
+    night_letter(rm, bed)
     ld = group("LowDesk", rm, (-2.72, 0.42, 0))
     box("LowDesk_Top", (0.9, 0.44, 0.03), (0, 0, 0.34), "M_Wood_Pine", ld, bev=0.006)
     for a in (-1, 1):
@@ -448,9 +445,9 @@ def home(root):
 
     for n, p in {"eye_morning": (-1.0, -0.72, 1.55), "door": (1.45, -0.88, 0.3), "tv": (-1.42, 1.32, 0.86), "table": (0.27, 0.42, 0.8),
                  "siwoo": (0.72, -0.62, 0), "mom": (0.42, 0.98, 0), "eye_night": (-2.74, -0.98, 1.0), "night_door": (-1.2, -0.76, 1.06), "eye_window": (-3.16, -0.5, 1.14),
-                 "eye_fall": (-1.0, -0.62, 1.42), "mom_down": (0.25, -0.80, 0.0), "arin": (0.74, -0.68, 0), "eye_watch": (-0.22, 0.0, 1.02),
+                 "eye_fall": (-1.0, -0.62, 1.42), "mom_down": (0.25, -0.80, 0.0), "arin": (0.88, -0.70, 0), "eye_watch": (-0.22, 0.0, 1.02),
                  "eye_shoes": (0.55, -0.86, 1.2), "window": (-0.36, 1.7, 1.55), "eye_envelope": (0.26, -0.78, 1.12), "envelope": (1.27, -0.86, -0.09),
-                 "mom_night": (-0.05, -0.2, 0), "eye_phone": (-3.33, -0.76, 0.76), "phone_night": (-3.54, -0.8, 0.17), "night_window": (-2.95, -1.7, 1.4)}.items():
+                 "mom_night": (-0.05, -0.2, 0), "eye_phone": (-3.34, -0.86, 0.78), "phone_night": (-3.565, -0.86, 0.17), "night_window": (-2.95, -1.7, 1.4)}.items():
         mark(root, n, p)
 
 

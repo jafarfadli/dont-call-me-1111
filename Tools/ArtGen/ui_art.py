@@ -475,8 +475,8 @@ def menu_glyphs():
         cv.poly(rrect(x - 20, y - 26, x - 6, y + 26, 4), fill=K)
         cv.poly(rrect(x + 6, y - 26, x + 20, y + 26, 4), fill=K)
 
-    def play(cv, x, y):
-        cv.poly([(x - 16, y - 26), (x + 24, y), (x - 16, y + 26)], fill=K)
+    def play(cv, x, y, ink=K):
+        cv.poly([(x - 16, y - 26), (x + 24, y), (x - 16, y + 26)], fill=ink)
 
     def gear(cv, x, y):
         teeth = []
@@ -488,10 +488,10 @@ def menu_glyphs():
         cv.poly(teeth, fill=K)
         cv.ellipse(x, y, 10, 10, fill=P)
 
-    def exit_door(cv, x, y):
-        cv.line([(x - 4, y - 28), (x - 26, y - 28), (x - 26, y + 28), (x - 4, y + 28)], K, 6)
-        cv.line([(x - 12, y), (x + 26, y)], K, 6)
-        cv.line([(x + 14, y - 12), (x + 26, y), (x + 14, y + 12)], K, 6)
+    def exit_door(cv, x, y, ink=K):
+        cv.line([(x - 4, y - 28), (x - 26, y - 28), (x - 26, y + 28), (x - 4, y + 28)], ink, 6)
+        cv.line([(x - 12, y), (x + 26, y)], ink, 6)
+        cv.line([(x + 14, y - 12), (x + 26, y), (x + 14, y + 12)], ink, 6)
 
     def check(cv, x, y):
         cv.line([(x - 24, y + 2), (x - 8, y + 20), (x + 26, y - 20)], G, 10)
@@ -530,6 +530,9 @@ def menu_glyphs():
                      ("ic_pause", pause), ("ic_play", play), ("ic_gear", gear), ("ic_exit", exit_door), ("ic_check", check),
                      ("ic_cross", cross), ("ic_case", case), ("ic_globe", globe), ("ic_screen", screen), ("ic_save", save_picture)):
         glyph(name, fn)
+    # The same in the colour of the words, for the green, red and blue buttons (PauseMenuView.MenuButton).
+    glyph("ic_play_light", lambda cv, x, y: play(cv, x, y, P))
+    glyph("ic_exit_light", lambda cv, x, y: exit_door(cv, x, y, P))
 
 
 def title_icons():

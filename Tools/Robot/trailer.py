@@ -137,11 +137,14 @@ def cut(lang):
         Shot("video", "wave+0.6", beats=8, view=((0.60, 0.52, 1.25), (0.815, 0.45, 2.15))),
         Card([t("EIGHT CALLS", "전화 여덟 통"), t("BACK TO BACK", "쉬지 않고")], 3),
         Shot("training", "line:1-0.1", beats=6, view=((0.5, 0.45, 1.0), (0.34, 0.36, 1.4))),
-        # The Story: his brother needs money, the money is gone, Arin comes, and the day starts again.
+        # The Story: his brother needs money, the money is gone, Arin comes, Mom sits up late, somebody has been watching, and
+        # the day starts again.
         Card([t("ONE PAYDAY", "끝나지 않는"), t("OVER AND OVER", "월급날")], 3),
         Shot("story", "choose:2:2-4.4", beats=5, view=(FULL, (0.5, 0.58, 1.2))),
         Shot("story", "beat:4+1.9", beats=4, view=(FULL, (0.5, 0.58, 1.2))),
         Shot("story", "recovery:dial:arin>line-0.15", "recovery:dial:arin>said+0.2", view=((0.5, 0.5, 1.0), (0.45, 0.40, 1.25))),
+        Shot("story", "beat:5+1.9", beats=5, view=(FULL, (0.56, 0.46, 1.18))),
+        Shot("story", "message:unknown+0.2", beats=7, view=((0.5, 0.52, 1.05), (0.47, 0.60, 1.35))),
         Shot("story", "rewind+1.1", beats=9, view=(FULL, (0.5, 0.5, 1.12))),
         End(7.0),
     ]

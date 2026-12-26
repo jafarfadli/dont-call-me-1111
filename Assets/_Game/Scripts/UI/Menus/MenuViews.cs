@@ -300,7 +300,9 @@ namespace DontCallMe.UI
         public static Button MenuButton(string icon, string text, Action onClick, string cls)
         {
             var b = UIKit.Btn("", onClick, "menu-btn", cls);
-            b.Add(UIKit.Icon(icon, "menu-btn__icon"));
+            // On a coloured button an ink icon has a light twin, the colour of the words.
+            string light = icon + "_light";
+            b.Add(UIKit.Icon(cls != null && UISkin.Tex(light) != null ? light : icon, "menu-btn__icon"));
             b.Add(UIKit.Text(text, "menu-btn__text"));
             return b;
         }

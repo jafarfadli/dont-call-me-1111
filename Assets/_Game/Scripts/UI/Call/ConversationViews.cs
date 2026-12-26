@@ -68,6 +68,8 @@ namespace DontCallMe.UI
 
         public bool HasDecision => pickHandler != null;
         public bool HasQuestions => askHandler != null && holdQuestions != null && holdQuestions.Count > 0;
+        /// <summary>The holding caller can be asked (even when every question has been): nothing is being answered.</summary>
+        public bool TakesQuestions => askHandler != null;
 
         public TranscriptPanel()
         {
@@ -489,6 +491,7 @@ namespace DontCallMe.UI
             name = UIKit.Text("", "call-hud__name");
             line = UIKit.Balanced(UIKit.Text("", "call-hud__line"));
             row = UIKit.Text("", "call-hud__row");
+            row.style.whiteSpace = WhiteSpace.NoWrap;
             hint = UIKit.Text("", "call-hud__hint");
             text.Add(name);
             text.Add(line);
@@ -527,6 +530,23 @@ namespace DontCallMe.UI
             line.text = UIKit.KeepTogether(text);
             row.text = text;
             shown = 0f;
+            FitRow();
+        }
+
+        /// <summary>
+        /// Over an open panel the banner has one row, so it is as wide as the caller's line needs: at most up to the
+        /// clock and the deadline in the corner.
+        /// </summary>
+        void FitRow()
+        {
+            const float Around = 122f, Least = 560f, Most = 1110f;
+            if (shape != Shape.Row)
+            {
+                Root.style.width = StyleKeyword.Null;
+                return;
+            }
+            float words = row.MeasureTextSize(row.text, 0f, VisualElement.MeasureMode.Undefined, 0f, VisualElement.MeasureMode.Undefined).x;
+            Root.style.width = Mathf.Clamp(Mathf.Ceil(words) + Around, Least, Most);
         }
 
         /// <summary>A line is being said: its words stay up until it is over, however long it takes.</summary>
@@ -552,6 +572,7 @@ namespace DontCallMe.UI
                     shape = want;
                     Root.EnableInClassList("call-hud--slim", shape == Shape.Slim);
                     Root.EnableInClassList("call-hud--row", shape == Shape.Row);
+                    FitRow();
                 }
             }
             // The one row says what the caller says; a decision that waits comes first.

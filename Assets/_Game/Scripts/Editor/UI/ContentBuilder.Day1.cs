@@ -85,8 +85,8 @@ namespace DontCallMe.Editor.UI
             d.day = 1;
             d.help = NotebookHelp.Hints;
             d.level = 1;
-            d.newToday = L("Nothing glows any more. The notebook still says where to look; what to circle there is up to you.",
-                           "이제 아무것도 빛나지 않는다. 어디를 볼지는 노트가 알려 주지만, 무엇에 동그라미를 칠지는 직접 찾아야 한다.");
+            d.newToday = L("What to circle is no longer marked. The notebook still says where to look; finding it there is up to you.",
+                           "이제 동그라미 칠 것이 미리 표시되지 않는다. 어디를 볼지는 노트가 알려 주지만, 무엇에 동그라미를 칠지는 직접 찾아야 한다.");
             d.dateLabel = DateLabel(today);
             d.shortLabel = ShortLabel(1, today);
             d.weekday = WeekdayLabel(today);
@@ -144,7 +144,7 @@ namespace DontCallMe.Editor.UI
                       L("\"Protection team\" scam calls hit Mangwon", "망원동에 '보호팀' 사기 전화 기승"),
                       L("Callers posing as Nuri Bank staff asked residents to move their savings to a stranger's account.", "누리은행 직원을 사칭한 전화가 주민들에게 남의 계좌로 예금을 옮기라고 요구했다."),
                       lead + "\n\n" + L("Several residents hung up. Police say the \"protected account\", Nuri Bank 110-900-551207, belongs to a woman in her thirties who was paid to lend it to a scam ring, and ask anyone called by 070-8844-2019 to report it to 112 or the fraud hotline 1332.",
-                                        "여러 주민이 전화를 끊었다. 경찰에 따르면 '보호계좌'인 누리은행 110-900-551207은 돈을 받고 사기 조직에 계좌를 빌려준 30대 여성의 명의다. 경찰은 070-8844-2019로 전화를 받은 사람은 112나 금융감독원 1332에 신고해 달라고 당부했다.") + "\n\n" + bankQuote,
+                                        "여러 주민이 전화를 끊었다. 경찰에 따르면 '보호계좌'인 누리은행 110-900-551207은 돈을 받고 사기 조직에 계좌를 빌려준 30대 여성의 명의다. 경찰은 070-8844-2019번에서 걸려 온 전화를 받은 사람은 112나 금융감독원 1332에 신고해 달라고 당부했다.") + "\n\n" + bankQuote,
                       L("You hung up and kept your money. The account was a stranger's and the number was no bank's.", "전화를 끊고 돈을 지켰다. 계좌는 모르는 사람 것이었고, 번호도 은행 번호가 아니었다.")),
                 Paper(Outcome.GoAlong,
                       L("1.2 million won gone in minutes", "120만 원, 몇 분 만에 사라져"),
@@ -156,7 +156,7 @@ namespace DontCallMe.Editor.UI
                       L("\"Protection team\" calls continue in Mapo", "마포 '보호팀' 전화 계속돼"),
                       L("Residents kept their money, but few reported the number.", "주민들은 돈을 지켰지만 신고는 적었다."),
                       lead + "\n\n" + L("Most residents simply let the deadline pass. Police say the ring kept calling into the evening and ask anyone called by 070-8844-2019 to report it to 112 or the fraud hotline 1332.",
-                                        "대부분의 주민은 마감 시간이 지나가도록 내버려 뒀다. 경찰은 조직이 저녁까지 전화를 계속 걸었다며, 070-8844-2019로 전화를 받은 사람은 112나 1332에 신고해 달라고 당부했다.") + "\n\n" + bankQuote,
+                                        "대부분의 주민은 마감 시간이 지나가도록 내버려 뒀다. 경찰은 조직이 저녁까지 전화를 계속 걸었다며, 070-8844-2019번에서 걸려 온 전화를 받은 사람은 112나 1332에 신고해 달라고 당부했다.") + "\n\n" + bankQuote,
                       L("Nothing was sent, but you ran out of time. Check the account and the number, then hang up yourself.", "돈은 보내지 않았지만 시간을 넘겼다. 계좌와 번호를 조회한 뒤 직접 끊었어야 했다.")),
             };
         }

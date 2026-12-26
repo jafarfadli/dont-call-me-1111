@@ -86,15 +86,15 @@
 }
 
 .story-state__label {
-    font-size: 15px;
+    font-size: 17px;
     color: var(--muted);
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
 }
 
-.story-money { min-width: 150px; margin-right: 18px; }
+.story-money { min-width: 162px; margin-right: 18px; }
 
 .story-money__value {
-    font-size: 24px;
+    font-size: 25px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 

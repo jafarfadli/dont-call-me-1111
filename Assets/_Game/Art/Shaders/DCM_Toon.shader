@@ -115,6 +115,8 @@ Shader "DontCallMe/Toon"
             #pragma fragment ToonFragment
 
             #pragma shader_feature_local _ALPHATEST_ON
+            // What glows by itself (a lamp's bulb, an LED, a screen): SampleEmission is nothing without it.
+            #pragma shader_feature_local_fragment _EMISSION
 
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS

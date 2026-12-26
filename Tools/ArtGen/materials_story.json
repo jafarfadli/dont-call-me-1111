@@ -2,8 +2,8 @@
   "materials": [
     {"name": "M_St_Signs", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Signs", "glint": 0.12, "glint_size": 0.04},
     {"name": "M_St_SignsPaper", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Signs", "cull": 0},
-    {"name": "M_St_News", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_News", "emission": "#FFFFFF", "emission_intensity": 0.3},
-    {"name": "M_St_BusLed", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Signs", "emission": "#FF9A3A", "emission_intensity": 0.12},
+    {"name": "M_St_News", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_News", "emission": "#FFFFFF", "emission_intensity": 0.5, "emission_map": "T_St_News"},
+    {"name": "M_St_BusLed", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Signs", "emission": "#FFFFFF", "emission_intensity": 0.7, "emission_map": "T_St_Signs"},
     {"name": "M_St_Wallpaper", "color": "#FFFFFF", "hatch": 0.2, "texture": "T_St_Wallpaper"},
     {"name": "M_St_Tiles", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Tiles", "glint": 0.2, "glint_size": 0.05},
     {"name": "M_St_Seat", "color": "#FFFFFF", "hatch": 0.08, "texture": "T_St_Seat"},
@@ -61,6 +61,8 @@
     {"name": "M_St_Yard", "shader": "backdrop", "texture": "T_St_Yard", "color": "#FFFFFF", "brightness": 1.05, "hatch": 0.0},
     {"name": "M_St_SkyDay", "shader": "backdrop", "texture": "T_St_Sky", "color": "#FFFFFF", "brightness": 1.1, "hatch": 0.0},
     {"name": "M_St_SkyLate", "shader": "backdrop", "texture": "T_St_Sky", "color": "#FFFFFF", "brightness": 1.1, "hatch": 0.0},
-    {"name": "M_St_Phone", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Phone", "emission": "#FFFFFF", "emission_intensity": 1.7, "emission_map": "T_St_Phone"}
+    {"name": "M_St_Phone", "color": "#FFFFFF", "hatch": 0.0, "texture": "T_St_Phone", "emission": "#FFFFFF", "emission_intensity": 1.7, "emission_map": "T_St_Phone"},
+    {"name": "M_St_QuiltPrint", "color": "#FFFFFF", "hatch": 0.12, "texture": "T_St_Quilt", "detail": "T_Ink_Fabric", "detail_mode": 1, "detail_scale": 5.0, "detail_strength": 0.8},
+    {"name": "M_St_GlassNight", "color": "#FFFFFF", "hatch": 0.0, "shader": "glass", "tint": "#2A3450", "tint_alpha": 0.1, "edge_alpha": 0.2, "streak_alpha": 0.07, "streak_frequency": 1.6}
   ]
 }

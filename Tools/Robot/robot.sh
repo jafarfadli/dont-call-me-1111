@@ -27,10 +27,10 @@
 # report.txt lists errors the game logged, buttons and screens that never came, and texts that are cut off (CUT, NO ROOM),
 # off the screen (OFF), spilling out of their frame (SPILLS) or missing a letter (NO LETTER), whose letters are drawn
 # outside their box (DRAWN) or whose words are torn apart at the end of a line (TORN), marks of a case that no click
-# could circle (NOT CIRCLED), a notebook that does not lead on to the next claim (NOT LED ON), the tutorial's arrow
-# (NO ARROW, ARROW LOST), a hurried morning with something missing (NOT WHOLE), and something Jiwoo has words for that is
-# not in the room, or that the pointer finds from nowhere (NO THING, HIDDEN THING). lines.txt has every text of more than
-# one line as it was broken.
+# could circle (NOT CIRCLED), a pen's ring that the edge of its page cuts off (RING CUT), a notebook that does not lead
+# on to the next claim (NOT LED ON), the tutorial's arrow (NO ARROW, ARROW LOST), a hurried morning with something missing
+# (NOT WHOLE), and something Jiwoo has words for that is not in the room, or that the pointer finds from nowhere (NO
+# THING, HIDDEN THING). lines.txt has every text of more than one line as it was broken.
 # Everything is in one function: bash reads it whole before it starts, so editing this file never disturbs a running robot.
 main() {
 set -euo pipefail

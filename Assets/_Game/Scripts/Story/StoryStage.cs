@@ -88,6 +88,9 @@ namespace DontCallMe.Story
         static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
 
+        /// <summary>How much of the TV's picture is its own light, on top of the room's.</summary>
+        const float TvGlow = 0.5f;
+
         [SerializeField] GameObject home;
         [SerializeField] GameObject plant;
         [SerializeField] GameObject breakRoom;
@@ -267,7 +270,7 @@ namespace DontCallMe.Story
             tv.GetPropertyBlock(block);
             block.SetVector(BaseMapSt, new Vector4(0.5f, 1f, tvFrame * 0.5f, 0f));
             block.SetColor(BaseColor, tvOn ? Color.white : new Color(0.06f, 0.07f, 0.09f));
-            block.SetColor(EmissionColor, tvOn ? new Color(0.3f, 0.3f, 0.3f) : Color.black);
+            block.SetColor(EmissionColor, tvOn ? new Color(TvGlow, TvGlow, TvGlow) : Color.black);
             tv.SetPropertyBlock(block);
         }
 
@@ -294,7 +297,7 @@ namespace DontCallMe.Story
             {
                 // An old set: the picture flickers a little.
                 tvTime += dt;
-                float glow = 0.3f + 0.05f * Mathf.PerlinNoise(tvTime * 9f, 0.5f);
+                float glow = TvGlow + 0.08f * (Mathf.PerlinNoise(tvTime * 9f, 0.5f) - 0.5f);
                 tv.GetPropertyBlock(block);
                 block.SetColor(EmissionColor, new Color(glow, glow, glow));
                 tv.SetPropertyBlock(block);

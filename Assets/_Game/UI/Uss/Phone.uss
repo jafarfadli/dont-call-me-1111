@@ -55,6 +55,9 @@
 /* App screens are light: the strip behind the status bar matches them. */
 .phone__screen.phone--light { background-color: var(--paper); }
 
+/* Drawn into a picture of its own size: the phone on the quilt in the Story's night. */
+.phone__screen--picture { left: 0; top: 0; right: 0; bottom: 0; border-radius: 0; }
+
 .phone__frame {
     position: absolute;
     left: 0;
@@ -401,6 +404,12 @@
     padding: 14px 6px;
 }
 
+/* What can be circled on a contact's card. */
+.detail__who {
+    padding: 4px 6px 8px 6px;
+    margin-bottom: 14px;
+}
+
 .detail__big {
     font-size: 28px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
@@ -409,7 +418,8 @@
 
 /* On a contact's card, while a caller is on the line. */
 .detail__line.detail__busy {
-    margin-top: 18px;
+    /* Clear of the fingertips at the edge. */
+    margin: 18px 18px 0 18px;
     color: var(--muted);
 }
 

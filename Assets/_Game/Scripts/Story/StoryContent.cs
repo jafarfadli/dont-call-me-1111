@@ -400,7 +400,7 @@ namespace DontCallMe.Story
             var r = new RecoveryDef
             {
                 id = "mom", drains = false, seconds = 120f, atRisk = MomSavings,
-                intro = L("Mom is at the bank's ATMs, about to transfer the money for her heart operation. Stop her in time.", "엄마가 심장 수술비로 모아 둔 돈을 은행 ATM에서 이체하려고 한다. 그 전에 막아라."),
+                intro = L("A caller has Mom at the bank's ATMs, about to send him the money for her heart operation. Stop her in time.", "엄마가 전화 속 남자가 시키는 대로 은행 ATM에서 심장 수술비를 보내려고 한다. 그 전에 막아라."),
             };
             r.contacts.Add(R("mom", Name("mom"), Mom, "pt_st_mom", RecoveryEffect.None, L("busy. Someone is keeping her on the line.", "통화 중. 누군가 전화를 못 끊게 하고 있다."), "network message",
                 Says("The number you are calling is busy.", "통화 중이어서 연결할 수 없습니다.")));

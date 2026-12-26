@@ -44,18 +44,19 @@ namespace DontCallMe.UI
         /// <see cref="Text"/> does it by itself; this is for a text that is set later. Only for text that is shown, never
         /// for a value that is compared.
         /// </summary>
-        public static string KeepTogether(string text)
+        /// <param name="wide">The box has room for a bank and its account number on one line (a chat's bubble has not).</param>
+        public static string KeepTogether(string text, bool wide = false)
         {
             if (string.IsNullOrEmpty(text) || text.IndexOf(' ') < 0 || text.Contains("<nobr>"))
                 return text;
-            text = Grouped(text);
+            text = Grouped(text, wide);
             return text.IndexOf('\n') < 0 ? KeepEnd(text) : string.Join("\n", Array.ConvertAll(text.Split('\n'), KeepEnd));
         }
 
         /// <summary>The same without its end: for the first part of a text.</summary>
-        public static string Grouped(string text)
+        public static string Grouped(string text, bool wide = false)
         {
-            text = Groups.Replace(text, "<nobr>$0</nobr>");
+            text = (wide ? WideGroups : Groups).Replace(text, "<nobr>$0</nobr>");
             return Leaning.Replace(text, m => m.Groups[1].Success ? $"<nobr>{m.Groups[1]}{m.Groups[2]}</nobr>" : m.Value);
         }
 
@@ -123,6 +124,10 @@ namespace DontCallMe.UI
             @"|(?<=이번 |다음 |지난 )(?:달|주|날|번)[에은의도]?|(?<=[는은던] )날(?:이[야다]|이에요|인|은|에는?)?)(?![가-힣])" +
             @"|(?<![^\s""'(])" + LeansOn + @" [가-힣]{1,5}(?![가-힣])" +
             @"|[^\s<>]+(?= · ))(?: ·(?= ))?");
+
+        // The same, and a bank with the account's number ("Nuri Bank 110-900-551207").
+        static readonly Regex WideGroups = new Regex(
+            @"(?:\b[A-Z][a-z]+(?: Bank)?|(?<![^\s""'(])[가-힣]{2,6}) \d+(?:-\d+)+(?!\d)(?: ·(?= ))?|" + Groups);
 
         // The end of a sentence that another one follows.
         static readonly Regex Stop = new Regex(@"(?<!\b(?:Mrs?|Ms|Dr|[ap]\.m))[.!?…][""')]*(?:</nobr>)? +");
@@ -283,6 +288,9 @@ namespace DontCallMe.UI
         static readonly HashSet<string> HoldNext = new HashSet<string>("a an the to of on in at by for and or but with from as if go we you i he she they it my your his her our their 안 못 더 한 두 세 석 몇 새 가짜 진짜".Split(' '));
         static readonly HashSet<string> HoldBefore = new HashSet<string>("뒤 뒤에 뒤에도 전 전에 전까지 때 적 수 것 치 않은 않는 낸 온 원 원을 원이".Split(' '));
         static readonly HashSet<string> GoodStart = new HashSet<string>("and or but that who when while after as through".Split(' '));
+
+        /// <summary>A word that wants the next one ("a", "to", "한"): neither a line nor a shortened text ends in it.</summary>
+        public static bool Leans(string word) => HoldNext.Contains(Plain(word).ToLowerInvariant());
 
         /// <summary>
         /// The text with a line break where it reads best among the places that leave both lines room: lines of about the

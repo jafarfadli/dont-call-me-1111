@@ -72,11 +72,12 @@ CAST = {
     # His girlfriend: long hair with a fringe, a camel sweater; on her knees beside Mom, 119 on the line.
     "arin": dict(
         height=1.64,
-        colours=dict(skin="E9C1A0", hair="43302A", sweater="C99E6E", rib="B4895C", jeans="4E607E", socks="E8E0D0", phone="22242C", glass="3A4150", nail="D98C84"),
+        colours=dict(skin="E9C1A0", hair="43302A", sweater="C99E6E", rib="B4895C", jeans="4E607E", socks="E8E0D0", phone="E9E2D2", glass="3A4150", nail="D98C84"),
         clothes=dict(sweater=dict(colour="sweater", px=(0, 0, 1024, 1024), window=(-0.32, 0.22, 0.64, 0.64))),
         shine=0.16,
-        face=dict(eye=(30, 100.5), eye_w=31, eye_h=13.4, tilt=1.8, iris=7.2, lash=3.1, fold=2.8, brow_y=119, brow_w=(2.0, 2.8, 2.1, 0.7), brow_arch=2.6, worry=3.4,
-                  nose_y=72.5, nose_w=5.6, mouth_y=47.5, mouth_w=13.5, smile=-0.4, lip="C9736B", blush=0.34),
+        # She is only seen beside Mom on the floor: her brows are drawn up in the middle and her mouth is tight.
+        face=dict(eye=(30, 100.5), eye_w=31, eye_h=14.4, tilt=1.0, iris=7.0, lash=3.1, fold=2.8, brow_y=117.5, brow_in=11.5, brow_w=(3.4, 3.8, 2.8, 0.9), brow_arch=1.2, worry=8.4,
+                  frown=1.0, nose_y=72.5, nose_w=5.6, mouth_y=47.0, mouth_w=13.0, smile=-3.4, lip="C9736B", blush=0.34),
     ),
     # Three passengers on the night bus, seen from behind; each has one of the strands.
     "riders": dict(

@@ -699,6 +699,70 @@ def wallpaper(size=512):
     return save(multiply(img, 1.0 - 0.08 * fbm(size, size, 21)), "T_St_Wallpaper")
 
 
+def quilt(size=1024):
+    """The brothers' winter quilt: a printed peony in every other diamond of its quilting, a sprig in the ones
+    between. Tiles both ways; one tile is 0.42 m."""
+    base, seam, line = hexc("8E5A5E"), hexc("5E3A42"), hexc("55323A")
+    cv = Canvas(size, size, ss=2, bg=base)
+    half = size / 4                     # half a diamond, corner to corner
+    # The cloth sinks in towards its seams.
+    for width, tone in ((58, 0.965), (34, 0.925), (14, 0.87)):
+        for k in range(-2, 4):
+            for lean in (-1, 1):
+                x = k * 2 * half
+                cv.line([(x, 0), (x + lean * size, size)], shade(base, tone), width, caps=False)
+
+    def leaf(x, y, long, turn, tone="74785C"):
+        c, s = math.cos(turn), math.sin(turn)
+        side = [(t_, 0.27 * math.sin(math.pi * t_ ** 0.8)) for t_ in (0, 0.12, 0.28, 0.45, 0.62, 0.8, 0.92, 1)]
+        shape = side + [(a, -b) for a, b in side[-2:0:-1]]
+        cv.poly([(x + (a * c - b * s) * long, y + (a * s + b * c) * long) for a, b in shape], fill=hexc(tone), outline=line, width=3)
+        cv.line([(x + 0.12 * long * c, y + 0.12 * long * s), (x + 0.86 * long * c, y + 0.86 * long * s)], shade(hexc(tone), 0.72), 2.6)
+
+    def ring(x, y, r, n, turn, tone, long, wide):
+        for k in range(n):
+            a = turn + k * 2 * math.pi / n
+            cv.ellipse(x + math.cos(a) * r, y + math.sin(a) * r, long, wide, fill=hexc(tone), outline=line, width=3, rot=a)
+            cv.line([(x + math.cos(a) * r * 0.75, y + math.sin(a) * r * 0.75), (x + math.cos(a) * (r + long * 0.55), y + math.sin(a) * (r + long * 0.55))],
+                    shade(hexc(tone), 0.86), 3)
+
+    def peony(x, y, turn):
+        for k in range(3):
+            a = turn + 0.5 + k * 2 * math.pi / 3
+            for d in (-0.32, 0.32):
+                leaf(x + math.cos(a) * 60, y + math.sin(a) * 60, 116, a + d)
+        ring(x, y, 78, 9, turn, "B47B7A", 44, 36)
+        ring(x, y, 50, 7, turn + 0.3, "C9958C", 36, 29)
+        ring(x, y, 25, 5, turn + 0.1, "DDB6A4", 23, 19)
+        cv.ellipse(x, y, 13, 13, fill=hexc("D2A552"), outline=line, width=3)
+        for k in range(6):
+            cv.dot(x + math.cos(turn + k) * 7, y + math.sin(turn + k) * 7, 2.2, line)
+
+    def sprig(x, y, turn):
+        c, s = math.cos(turn), math.sin(turn)
+        cv.line([(x - c * 74, y - s * 74), (x + c * 20, y + s * 20)], line, 4)
+        for at, d in ((-52, 0.8), (-34, -0.8), (-14, 0.75)):
+            leaf(x + c * at, y + s * at, 50, turn + d, "7E8062")
+        ring(x + c * 42, y + s * 42, 20, 5, turn, "C9958C", 17, 14)
+        cv.ellipse(x + c * 42, y + s * 42, 9, 9, fill=hexc("D2A552"), outline=line, width=2.6)
+
+    for i in range(-1, 5):
+        for j in range(-1, 5):
+            if (i + j) % 2 == 0:
+                continue
+            # The same flower on both sides of the tile's edge.
+            turn = ((i % 4) * 3 + (j % 4) * 5) * 0.7
+            (peony if i % 2 == 0 else sprig)(i * half, j * half, turn)
+    # The quilting itself, sewn over the print.
+    step = size / 40
+    for k in range(-2, 4):
+        for lean in (-1, 1):
+            for n in range(40):
+                x, y = k * 2 * half + lean * n * step, n * step
+                cv.line([(x, y), (x + lean * step * 0.6, y + step * 0.6)], seam, 4.2)
+    return save(multiply(cv.result(), 1.0 - 0.1 * fbm(size, size, 33)), "T_St_Quilt")
+
+
 def seat(size=256):
     """The bus seats' cloth. Tiles both ways."""
     rng = np.random.default_rng(2)
@@ -713,7 +777,7 @@ def seat(size=256):
 
 
 WORK = {"signs": signs, "news": news, "city": city, "road": road, "alley_day": lambda: alley(False), "alley_night": lambda: alley(True), "yard": yard,
-        "skies": skies, "tiles": tiles, "wallpaper": wallpaper, "seat": seat, "phone": phone}
+        "skies": skies, "tiles": tiles, "wallpaper": wallpaper, "seat": seat, "quilt": quilt, "phone": phone}
 
 
 def run(name):

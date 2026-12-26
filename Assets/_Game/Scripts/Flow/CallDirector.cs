@@ -48,6 +48,10 @@ namespace DontCallMe.Flow
         /// <summary>The verdict on the call, from the moment the caller waits for it.</summary>
         VerdictPanel verdict;
         Coroutine running;
+        /// <summary>The caller fills the wait with a line of their own (<see cref="Say"/>): a question may cut it short.</summary>
+        bool filling;
+        /// <summary>The question that cut it short, put as soon as the caller has stopped.</summary>
+        ConvQuestion next;
 
         /// <summary>The caller has made the ask and is holding the line.</summary>
         public event Action HoldStarted;
@@ -208,6 +212,8 @@ namespace DontCallMe.Flow
             asked.Clear();
             sayQueue.Clear();
             onHold = false;
+            filling = false;
+            next = null;
         }
 
         // ---------------------------------------------------------------- playback
@@ -474,9 +480,25 @@ namespace DontCallMe.Flow
 
         // ---------------------------------------------------------------- the hold
 
+        /// <summary>
+        /// The day shows its case card once the caller has asked: the questions and the verdict come up after it, with
+        /// <see cref="OpenHold"/>, so nobody is offered a choice that a card then covers.
+        /// </summary>
+        public bool CaseCardFirst { get; set; }
+
         void EnterHold()
         {
             onHold = true;
+            if (!CaseCardFirst)
+                OpenHold();
+            HoldStarted?.Invoke();
+        }
+
+        /// <summary>Offers the questions and the verdict.</summary>
+        public void OpenHold()
+        {
+            if (!OnHold)
+                return;
             ShowHoldOptions();
             // A Story call is answered with its replies; there is no verdict to give.
             if (string.IsNullOrEmpty(conv.holdPrompt))
@@ -485,7 +507,6 @@ namespace DontCallMe.Flow
                 ui.Transcript.ShowVerdict(verdict);
                 inCall?.SetHangUpEnabled(true);
             }
-            HoldStarted?.Invoke();
         }
 
         // ---------------------------------------------------------------- the verdict
@@ -503,7 +524,13 @@ namespace DontCallMe.Flow
             {
                 string bank = string.IsNullOrEmpty(t.bank) ? "" : t.bank + " ";
                 if (string.IsNullOrEmpty(detail))
-                    detail = Loc.F("{0} to {1}{2}", FactText.Won(t.amount), bank, t.target);
+                {
+                    // On two lines the amount stands on the first and where it goes on the second.
+                    string won = FactText.Won(t.amount);
+                    detail = Loc.F("{0} to {1}{2}", won, bank, t.target);
+                    if (detail.StartsWith(won + " "))
+                        detail = $"{won} <nobr>{detail.Substring(won.Length + 1)}</nobr>";
+                }
                 string holder = ui.Directory.FindAccount(t.target)?.holder;
                 sendTitle = Loc.F("SEND {0}?", FactText.Won(t.amount));
                 sendTo = string.IsNullOrEmpty(holder) ? Loc.F("To {0}{1}", bank, t.target) : Loc.F("To {0}  ·  {1}{2}", holder, bank, t.target);
@@ -566,10 +593,10 @@ namespace DontCallMe.Flow
             ui.CallHud.SetIdleHint(Loc.T(string.IsNullOrEmpty(conv.holdPrompt) ? "Holding the line  ·  Tab to ask or decide" : "Waiting for your answer  ·  Tab"));
         }
 
-        /// <summary>Put one of the conversation's questions to the holding caller.</summary>
+        /// <summary>Put one of the conversation's questions to the holding caller, who breaks off whatever they were filling the wait with.</summary>
         public void Ask(ConvQuestion question)
         {
-            if (!OnHold || running != null || question == null || asked.Contains(question))
+            if (!OnHold || running != null && !filling || question == null || asked.Contains(question))
                 return;
             asked.Add(question);
             // The Story logs its replies itself: they are choices, not questions.
@@ -577,7 +604,15 @@ namespace DontCallMe.Flow
                 PlaytestLog.Log("ask", question.label);
             Asked?.Invoke(question);
             ui.Transcript.ShowHold(title, null, null, conv.holdPrompt);
-            running = StartCoroutine(AskRoutine(question));
+            if (filling)
+            {
+                next = question;
+                skip = true;
+            }
+            else
+            {
+                running = StartCoroutine(AskRoutine(question));
+            }
         }
 
         IEnumerator AskRoutine(ConvQuestion question)
@@ -611,9 +646,13 @@ namespace DontCallMe.Flow
 
         IEnumerator SayRoutine()
         {
-            ui.Transcript.ShowHold(title, null, null, conv.holdPrompt);
-            while (sayQueue.Count > 0 && OnHold)
+            filling = true;
+            // The questions stay up meanwhile: a click or a key on its way to one of them is not lost.
+            if (!ui.Transcript.TakesQuestions)
+                ShowHoldOptions();
+            while (sayQueue.Count > 0 && OnHold && next == null)
                 yield return PlayLine(sayQueue.Dequeue(), caller.portrait, voice);
+            filling = false;
             running = null;
             AfterHoldSpeech();
         }
@@ -622,10 +661,20 @@ namespace DontCallMe.Flow
         {
             if (!OnHold)
                 return;
-            if (sayQueue.Count > 0)
+            if (next != null)
+            {
+                var question = next;
+                next = null;
+                running = StartCoroutine(AskRoutine(question));
+            }
+            else if (sayQueue.Count > 0)
+            {
                 running = StartCoroutine(SayRoutine());
-            else
+            }
+            else if (!ui.Transcript.TakesQuestions)
+            {
                 ShowHoldOptions();
+            }
         }
 
         /// <summary>The caller's deadline passed with no decision.</summary>
@@ -651,6 +700,8 @@ namespace DontCallMe.Flow
             ui.Transcript.SetTyping(false, null);
             SetSkippable(false);
             onHold = false;
+            filling = false;
+            next = null;
             sayQueue.Clear();
         }
 

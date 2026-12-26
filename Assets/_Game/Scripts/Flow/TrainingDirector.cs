@@ -34,13 +34,20 @@ namespace DontCallMe.Flow
         public const int FalseAlarmPoints = -100;
         public const int SlowPoints = -100;
 
+        /// <summary>What a call that went wrong weighs against missed red flags when the results name the weak spot.</summary>
+        const int WrongCall = 100;
+
         /// <summary>How long after a line ends a flag still counts as on time.</summary>
         const float FlagGrace = 1.5f;
         /// <summary>How long the phone rings before the call opens by itself.</summary>
         const float RingSeconds = 1.6f;
-        /// <summary>How long the debrief waits before the next call: the pace picks up in the second half.</summary>
+        /// <summary>
+        /// How long the debrief waits before the next call: the pace picks up in the second half, and a debrief
+        /// with a lot to read waits up to <see cref="DebriefMore"/> longer.
+        /// </summary>
         const float DebriefSeconds = 15f;
         const float DebriefSecondsLater = 10f;
+        const float DebriefMore = 10f;
 
         /// <summary>
         /// How a call went. Checked: an official number called back settled it. CalledScammers: the number the
@@ -531,6 +538,7 @@ namespace DontCallMe.Flow
                 title = string.IsNullOrEmpty(t.title) ? r.call.title : t.title,
                 outcome = OutcomeText(r),
                 good = r.outcome == CallOutcome.Safe || r.outcome == CallOutcome.Checked,
+                outcomePoints = r.points,
                 points = r.Total,
                 instead = t.instead,
                 last = last,
@@ -556,7 +564,7 @@ namespace DontCallMe.Flow
             advance = false;
             var card = new DebriefCard(info, () => advance = true);
             ui.ShowCard(card.Root);
-            float left = seconds;
+            float left = Mathf.Clamp(ReadingTime(info), seconds, seconds + DebriefMore);
             while (!advance && left > 0f)
             {
                 card.SetCountdown(Mathf.CeilToInt(left));
@@ -564,6 +572,17 @@ namespace DontCallMe.Flow
                 yield return null;
             }
             ui.CloseCard(card.Root);
+        }
+
+        /// <summary>Seconds to run through a debrief at a brisk pace.</summary>
+        static float ReadingTime(DebriefInfo info)
+        {
+            int letters = info.title.Length + info.outcome.Length + (info.instead ?? "").Length + (info.note ?? "").Length;
+            foreach (var l in info.lines)
+                letters += l.text.Length + (l.why ?? "").Length;
+            foreach (int rule in info.rules)
+                letters += TrainingRules.Text(rule).Length;
+            return letters / (Loc.Ko ? 14f : 35f);
         }
 
         // ---------------------------------------------------------------- the end
@@ -574,7 +593,9 @@ namespace DontCallMe.Flow
             Report("results:" + score.ToString(CultureInfo.InvariantCulture));
             music?.SetTension(0f);
             var res = new ResultsInfo { score = score, calls = records.Count };
+            // The weak spot: the kind of the calls that went wrong, or of the most red flags missed when none did.
             var weight = new Dictionary<string, int>();
+            var worst = new Dictionary<string, (int weight, CallRecord call)>();
             float reaction = 0f;
             foreach (var r in records)
             {
@@ -624,23 +645,30 @@ namespace DontCallMe.Flow
                         res.wrongFlags++;
                     }
                 }
-                // A call that went wrong weighs more than a missed flag.
+                // One call that went wrong weighs more than all the flags missed in the others.
                 bool wrongCall = r.outcome != CallOutcome.Safe && r.outcome != CallOutcome.Checked;
                 string kind = r.call.training.kind;
-                int w = (wrongCall ? 3 : 0) + missed;
+                int w = (wrongCall ? WrongCall : 0) + missed;
                 if (w > 0 && !string.IsNullOrEmpty(kind))
+                {
                     weight[kind] = (weight.TryGetValue(kind, out int before) ? before : 0) + w;
+                    if (!worst.TryGetValue(kind, out var most) || w > most.weight)
+                        worst[kind] = (w, r);
+                }
             }
             res.averageReaction = res.flagsCaught > 0 ? reaction / res.flagsCaught : 0f;
-            int most = 0;
+            int heaviest = 0;
             foreach (var kv in weight)
             {
-                if (kv.Value > most)
+                if (kv.Value > heaviest)
                 {
-                    most = kv.Value;
+                    heaviest = kv.Value;
                     res.weakest = kv.Key;
                 }
             }
+            res.weakestFailed = heaviest >= WrongCall;
+            if (res.weakest != null && worst[res.weakest].call.call.training.rules.Count > 0)
+                res.weakestRule = worst[res.weakest].call.call.training.rules[0];
             PlaytestLog.Log("training_end", score.ToString(CultureInfo.InvariantCulture),
                             $"safe {res.safe}/{res.calls} scammed {res.scammed} false {res.falseAlarms} slow {res.slow} called-scammers {res.calledScammers} no-answer {res.noAnswer} flags {res.flagsCaught}/{res.flagsHeard} wrong {res.wrongFlags} reaction {res.averageReaction:0.00}");
             // The trainer's sheet: written beside the playtest log at once (outside a browser), handed over by Save results.

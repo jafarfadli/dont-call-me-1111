@@ -3,8 +3,7 @@ namespace DontCallMe.Data
     /// <summary>
     /// The ten rules for avoiding voice phishing that the Financial Services Commission and the Financial
     /// Supervisory Service published on 10 February 2026 ("보이스피싱 피해예방 10계명"). Every Training call
-    /// is built on them. The Korean is the official wording; in English the debrief shows it under the
-    /// translation.
+    /// is built on them. The Korean is the official wording, the English a translation.
     /// </summary>
     public static class TrainingRules
     {
@@ -42,8 +41,5 @@ namespace DontCallMe.Data
 
         /// <summary>The rule in the current language.</summary>
         public static string Text(int rule) => !Valid(rule) ? "" : Loc.Ko ? Korean[rule - 1] : English[rule - 1];
-
-        /// <summary>The official Korean wording (shown under the English).</summary>
-        public static string Official(int rule) => Valid(rule) ? Korean[rule - 1] : "";
     }
 }

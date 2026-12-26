@@ -52,6 +52,16 @@ namespace DontCallMe.UI
         public virtual bool Back() => false;
 
         protected RoomContent Content => UI.Room;
+
+        /// <summary>
+        /// A page with things to circle: the ink ring reaches past the item, so the page shows a strip more on either side
+        /// (.ring-room) and never scrolls sideways for it.
+        /// </summary>
+        protected static void RoomForRings(ScrollView page)
+        {
+            page.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            page.AddToClassList("ring-room");
+        }
     }
 
     // ==================================================================== newspaper
@@ -70,8 +80,7 @@ namespace DontCallMe.UI
             var n = UI.Room.newspaper;
             var sheet = UIKit.Div("news");
             var scroll = new ScrollView(ScrollViewMode.Vertical);
-            // An ink ring reaches past the item it circles: never a sideways scroll for it.
-            scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            RoomForRings(scroll);
             scroll.AddToClassList("news__scroll");
             var c = scroll.contentContainer;
 
@@ -204,8 +213,7 @@ namespace DontCallMe.UI
             ClueEvents.Raise(ClueEvent.DocumentViewed, d.title);
             doc.Clear();
             var scroll = new ScrollView(ScrollViewMode.Vertical);
-            // An ink ring reaches past the item it circles: never a sideways scroll for it.
-            scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            RoomForRings(scroll);
             scroll.style.flexGrow = 1;
             var c = scroll.contentContainer;
             c.Add(UIKit.Text(d.issuer?.ToUpperInvariant(), "doc__issuer"));
@@ -279,8 +287,7 @@ namespace DontCallMe.UI
             side.Add(UIKit.Text(cal.todayLabel, "calendar__today"));
             side.Add(UIKit.Text(Loc.T("WRITTEN ON IT"), "section"));
             var scroll = new ScrollView(ScrollViewMode.Vertical);
-            // An ink ring reaches past the item it circles: never a sideways scroll for it.
-            scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            RoomForRings(scroll);
             scroll.style.flexGrow = 1;
             foreach (var entry in cal.entries)
             {

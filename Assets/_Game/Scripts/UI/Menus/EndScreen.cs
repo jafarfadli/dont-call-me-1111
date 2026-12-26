@@ -489,10 +489,14 @@ namespace DontCallMe.UI
                 card.Add(Late(UIKit.Balanced(UIKit.Text(paper.verdictNote, "end-card__note"), true)));
 
             var stats = UIKit.Div("end-card__stats");
+            // The money the caller asked for and what became of it; the week's page has the balance.
+            long asked = conv?.actions.Find(a => a.kind == ActionKind.Transfer)?.amount ?? 0;
             if (result.moneyDelta < 0)
                 stats.Add(Stat(Loc.T(scam ? "Lost" : "Paid"), FactText.Won(result.moneyDelta), scam ? "amount-out" : null));
+            else if (asked > 0)
+                stats.Add(Stat(Loc.T(scam ? "Kept" : "Not sent"), FactText.Won(asked), scam ? "amount-in" : null));
             else
-                stats.Add(Stat(Loc.T("Savings kept"), FactText.Won(result.savingsAfter), "amount-in"));
+                stats.Add(Stat(Loc.T("Savings"), FactText.Won(result.savingsAfter), null));
             stats.Add(Stat(Loc.T("Decided at"), result.decidedAt ?? "--:--", null));
             stats.Add(Stat(Loc.T("Time taken"), Loc.F("{0} min", Mathf.Max(1, result.minutesTaken)), null));
             card.Add(Late(stats));

@@ -247,6 +247,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_St_GlassNight
+    second: {fileID: 2100000, guid: 3eb9b3e3fea9348f684fd984babb9fef, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_St_Hands
     second: {fileID: 2100000, guid: e95bc2b68c4b54977a98b87dce85f213, type: 2}
   - first:
@@ -279,6 +284,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: M_St_Quilt
     second: {fileID: 2100000, guid: 2faa1eb822d6949418ddbdaba422e342, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_St_QuiltPrint
+    second: {fileID: 2100000, guid: cbc15a679cce54f5bab7e702ddaba192, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

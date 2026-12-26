@@ -126,6 +126,60 @@ namespace DontCallMe.UI
         }
     }
 
+    /// <summary>A soft dark patch behind words that lie over a picture: full in the middle, nothing at its edge.</summary>
+    public class SoftShade : VisualElement
+    {
+        const int Around = 56, Rings = 12;
+        /// <summary>How far out of the middle it is still full.</summary>
+        const float Core = 0.3f;
+        readonly Color32 ink;
+
+        public SoftShade(Color32 ink, string className)
+        {
+            this.ink = ink;
+            AddToClassList(className);
+            pickingMode = PickingMode.Ignore;
+            generateVisualContent += Paint;
+        }
+
+        void Paint(MeshGenerationContext context)
+        {
+            var box = contentRect;
+            if (!(box.width > 4f) || !(box.height > 4f))
+                return;
+            var mesh = context.Allocate(1 + Around * Rings, Around * 3 + Around * (Rings - 1) * 6);
+            void Put(float k, float angle)
+            {
+                var tint = ink;
+                float fade = Mathf.InverseLerp(Core, 1f, k);
+                tint.a = (byte)(ink.a * (1f - fade * fade * (3f - 2f * fade)));
+                var at = box.center + new Vector2(Mathf.Cos(angle) * box.width, Mathf.Sin(angle) * box.height) * (0.5f * k);
+                mesh.SetNextVertex(new Vertex { position = new Vector3(at.x, at.y, Vertex.nearZ), tint = tint });
+            }
+            Put(0f, 0f);
+            for (int r = 1; r <= Rings; r++)
+                for (int i = 0; i < Around; i++)
+                    Put(r / (float)Rings, i * Mathf.PI * 2f / Around);
+            for (int i = 0; i < Around; i++)
+            {
+                int next = (i + 1) % Around;
+                mesh.SetNextIndex(0);
+                mesh.SetNextIndex((ushort)(1 + i));
+                mesh.SetNextIndex((ushort)(1 + next));
+                for (int r = 0; r < Rings - 1; r++)
+                {
+                    int a = 1 + r * Around + i, b = 1 + r * Around + next, c = a + Around, d = b + Around;
+                    mesh.SetNextIndex((ushort)a);
+                    mesh.SetNextIndex((ushort)c);
+                    mesh.SetNextIndex((ushort)d);
+                    mesh.SetNextIndex((ushort)a);
+                    mesh.SetNextIndex((ushort)d);
+                    mesh.SetNextIndex((ushort)b);
+                }
+            }
+        }
+    }
+
     /// <summary>
     /// Slide to answer. The knob follows the pointer and springs back unless it reaches the end;
     /// there is no other way to answer, and no decline.

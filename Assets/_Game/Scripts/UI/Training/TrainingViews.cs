@@ -177,6 +177,9 @@ namespace DontCallMe.UI
         public string title;
         public string outcome;
         public bool good;
+        /// <summary>Points for how the call ended; the flags have theirs on each line.</summary>
+        public int outcomePoints;
+        /// <summary>The whole call's: its end and its flags.</summary>
         public int points;
         public readonly List<DebriefLine> lines = new List<DebriefLine>();
         public readonly List<int> rules = new List<int>();
@@ -187,8 +190,9 @@ namespace DontCallMe.UI
     }
 
     /// <summary>
-    /// The card after each call: the truth stamped, what the player did and its points, every red flag said
-    /// (caught with its time, or missed), the ordinary lines flagged, the rules and what to do instead.
+    /// The card after each call: the truth stamped, what the player did and its points, the whole call's points,
+    /// every red flag said (caught with its time, or missed), the ordinary lines flagged, the rules and what to
+    /// do instead.
     /// </summary>
     public class DebriefCard
     {
@@ -212,8 +216,13 @@ namespace DontCallMe.UI
             head.Add(stamp);
             var titles = UIKit.Div("grow");
             titles.Add(UIKit.Text(info.title, "training-card__title"));
-            titles.Add(UIKit.Text(info.outcome + "  ·  " + Points(info.points), "debrief__outcome", info.good ? "t-green" : "t-red"));
+            titles.Add(UIKit.Text(info.outcomePoints != 0 ? info.outcome + "  ·  " + Points(info.outcomePoints) : info.outcome,
+                                  "debrief__outcome", info.good ? "t-green" : "t-red"));
             head.Add(titles);
+            var total = UIKit.Div("debrief__total");
+            total.Add(UIKit.Text(Loc.T("This call"), "debrief__total-label"));
+            total.Add(UIKit.Text(Points(info.points), "debrief__total-value"));
+            head.Add(total);
             box.Add(head);
 
             if (info.lines.Count > 0)
@@ -226,17 +235,11 @@ namespace DontCallMe.UI
                     list.Add(Line(l));
                 box.Add(list);
             }
-            bool firstRule = true;
+            if (info.rules.Exists(TrainingRules.Valid))
+                box.Add(UIKit.Text(Loc.T("THE FINANCIAL SUPERVISORY SERVICE'S RULES"), "section", "debrief__whose"));
             foreach (int rule in info.rules)
-            {
-                if (!TrainingRules.Valid(rule))
-                    continue;
-                var r = UIKit.Div("debrief__rule");
-                r.Add(UIKit.Text(Loc.F("Rule {0}", rule), "debrief__rule-no"));
-                r.Add(Rule(rule, firstRule));
-                firstRule = false;
-                box.Add(r);
-            }
+                if (TrainingRules.Valid(rule))
+                    box.Add(Rule(rule));
             if (!string.IsNullOrEmpty(info.note))
                 box.Add(UIKit.Balanced(UIKit.Text(info.note, "debrief__note")));
             if (!string.IsNullOrEmpty(info.instead))
@@ -249,14 +252,17 @@ namespace DontCallMe.UI
             Root.Add(box);
         }
 
-        /// <summary>A rule in the player's language; in English also its official wording and (once a card) whose it is.</summary>
-        public static VisualElement Rule(int rule, bool whose)
+        /// <summary>One of the ten rules, with a line about it when it needs one.</summary>
+        public static VisualElement Rule(int rule, string about = null)
         {
+            var row = UIKit.Div("debrief__rule");
+            row.Add(UIKit.Text(Loc.F("Rule {0}", rule), "debrief__rule-no"));
             var col = UIKit.Div("grow");
             col.Add(UIKit.Balanced(UIKit.Text(TrainingRules.Text(rule), "debrief__rule-text")));
-            if (!Loc.Ko)
-                col.Add(UIKit.Text((whose ? "Financial Supervisory Service, in Korean: " : "") + TrainingRules.Official(rule), "debrief__rule-ko"));
-            return col;
+            if (!string.IsNullOrEmpty(about))
+                col.Add(UIKit.Balanced(UIKit.Text(about, "debrief__rule-about")));
+            row.Add(col);
+            return row;
         }
 
         static string Points(int p) => p > 0 ? "+" + p : p.ToString(CultureInfo.InvariantCulture);
@@ -305,11 +311,17 @@ namespace DontCallMe.UI
         public int flagsHeard;
         public int wrongFlags;
         public float averageReaction;
+        /// <summary>The kind of call to practise (none: nothing went wrong and no red flag was missed).</summary>
         public string weakest;
+        /// <summary>Calls of that kind went wrong; false when only red flags were missed in them.</summary>
+        public bool weakestFailed;
+        /// <summary>The rule against that kind (0: none).</summary>
+        public int weakestRule;
     }
 
     /// <summary>
-    /// The end of a session: how many calls went well and which ones did not, the red flags, the weak spot and rule 10.
+    /// The end of a session: how many calls went well and which ones did not, the red flags, the weak spot with its
+    /// rule, and what to do before the next real call (rule 10).
     /// </summary>
     public class ResultsCard
     {
@@ -355,11 +367,15 @@ namespace DontCallMe.UI
             if (r.noAnswer > 0)
                 box.Add(UIKit.Text(Loc.F("Callbacks nobody answered: {0}. Try another number you already have.", r.noAnswer), "results__note"));
             if (!string.IsNullOrEmpty(r.weakest))
-                box.Add(UIKit.Text(Loc.F("Weakest: {0}", r.weakest), "results__weak"));
-            var tip = UIKit.Div("debrief__rule");
-            tip.Add(UIKit.Text(Loc.F("Rule {0}", 10), "debrief__rule-no"));
-            tip.Add(DebriefCard.Rule(10, true));
-            box.Add(tip);
+            {
+                var weak = UIKit.Div("results__weak");
+                weak.Add(UIKit.Text(Loc.F(r.weakestFailed ? "Weakest: {0}" : "Most red flags missed: {0}", r.weakest), "results__weak-kind"));
+                if (TrainingRules.Valid(r.weakestRule))
+                    weak.Add(UIKit.Balanced(UIKit.Text(Loc.F("Rule {0}", r.weakestRule) + "  ·  " + TrainingRules.Text(r.weakestRule), "results__weak-rule")));
+                box.Add(weak);
+            }
+            box.Add(UIKit.Text(Loc.T("BEFORE THE NEXT REAL CALL"), "section", "debrief__whose"));
+            box.Add(DebriefCard.Rule(10, Loc.T("It blocks new loans and accounts in your name. Sign up at your bank or in its app.")));
             var buttons = UIKit.Div("modal__buttons");
             buttons.Add(UIKit.Btn(Loc.T("Main menu"), menu));
             if (save != null)

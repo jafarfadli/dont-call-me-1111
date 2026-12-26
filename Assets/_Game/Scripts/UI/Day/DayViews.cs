@@ -27,6 +27,8 @@ namespace DontCallMe.UI
         {
             this.onDone = onDone;
             Root = UIKit.Div("daycard");
+            // The room comes up behind the words: darker right behind them.
+            Root.Add(new SoftShade(new Color32(18, 13, 21, 225), "daycard__shade"));
             var inner = UIKit.Div("daycard__inner");
             inner.Add(UIKit.Text($"DAY {day.day}", "daycard__day"));
             if (day.tutorial)
@@ -38,9 +40,10 @@ namespace DontCallMe.UI
             {
                 // How hard today is: filled stars out of DayData.TopLevel.
                 int top = Mathf.Max(DayData.TopLevel, day.level);
-                var stars = UIKit.Text(new string('★', day.level) + new string('☆', top - day.level), "daycard__level");
-                stars.tooltip = Loc.F("Difficulty {0} of {1}", day.level, top);
-                inner.Add(stars);
+                var hard = UIKit.Div("daycard__hard");
+                hard.Add(UIKit.Text(Loc.T("Difficulty"), "daycard__hard-tag"));
+                hard.Add(UIKit.Text(new string('★', day.level) + new string('☆', top - day.level), "daycard__level"));
+                inner.Add(hard);
             }
             if (!string.IsNullOrEmpty(intro))
                 inner.Add(UIKit.Balanced(UIKit.Text(intro, "daycard__intro"), true));

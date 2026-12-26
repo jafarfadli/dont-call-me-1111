@@ -52,9 +52,9 @@ namespace DontCallMe.UI
             item.AddToClassList("markable");
             item.EnableInClassList("markable--glow", notebook.help == NotebookHelp.Guided);
             button.tooltip = Loc.T("Click to circle it for your notebook");
-            var ring = UIKit.Div("ink-ring");
-            ring.pickingMode = PickingMode.Ignore;
+            var ring = new InkRing(mark.id);
             item.Add(ring);
+            bool circled = notebook.IsMarked(mark.id);
             if (handle != null)
             {
                 handle.AddToClassList("mark-handle");
@@ -65,6 +65,12 @@ namespace DontCallMe.UI
             {
                 bool on = notebook.IsMarked(mark.id);
                 item.EnableInClassList("markable--on", on);
+                // Circled just now: the pen goes round. Off again, the ring is only a hint under the pointer.
+                if (on && !circled)
+                    ring.Draw();
+                else if (on != circled)
+                    ring.Show();
+                circled = on;
                 button.tooltip = Loc.T(on ? "Circled. Click again to remove the circle" : "Click to circle it for your notebook");
                 if (handle is Label label)
                     label.text = Loc.T(on ? "Circled" : "Circle");
@@ -85,14 +91,6 @@ namespace DontCallMe.UI
             });
             if (item.panel != null)
                 Opened();
-            // A long line gets a long flat ring, a block a rounder one.
-            item.RegisterCallback<GeometryChangedEvent>(e =>
-            {
-                float aspect = e.newRect.height > 1f ? e.newRect.width / e.newRect.height : 4f;
-                ring.EnableInClassList("ink-ring--wide", aspect >= 5f);
-                ring.EnableInClassList("ink-ring--mid", aspect >= 2f && aspect < 5f);
-                ring.EnableInClassList("ink-ring--round", aspect < 2f);
-            });
             button.RegisterCallback<ClickEvent>(e =>
             {
                 bool was = notebook.IsMarked(mark.id);

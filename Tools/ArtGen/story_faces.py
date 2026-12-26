@@ -109,7 +109,7 @@ class Sheet:
 FACE = dict(
     eye=(31.0, 103.5), eye_w=29.0, eye_h=11.0, tilt=2.6, iris=6.3, iris_colour="35261F", lash=2.5, fold=0.0, lid=0.0,
     brow_y=121.5, brow_w=(3.8, 4.6, 3.2, 1.0), brow_arch=3.4, brow_in=14.0, brow_out=50.0, brow_tilt=0.0, brow_colour=None,
-    nose_y=73.5, nose_w=7.0, mouth_y=48.5, mouth_w=17.0, smile=1.6, lip=None, blush=0.22, age=0, stubble=0.0, moustache=None, worry=0.0)
+    nose_y=73.5, nose_w=7.0, mouth_y=48.5, mouth_w=17.0, smile=1.6, lip=None, blush=0.22, age=0, stubble=0.0, moustache=None, worry=0.0, frown=0.0)
 
 
 def face(key, frame):
@@ -135,6 +135,11 @@ def face(key, frame):
     for sd in (-1, 1):
         eye(s, f, sd, skin, hair, line, shut=frame == 1)
         brow(s, f, sd, hair)
+        if f["frown"]:
+            # Between the brows, and over their raised inner ends.
+            y = f["brow_y"]
+            s.line([(sd * 3.6, y - 5.5), (sd * 4.6, y - 0.5), (sd * 4.0, y + 4.5)], 1.3, line, alpha=0.75 * f["frown"])
+            s.line([(sd * 5.0, y + f["worry"] + 6.5), (sd * 13.0, y + f["worry"] + 7.6), (sd * 22.0, y + f["worry"] + 5.4)], 1.0, line, alpha=0.5 * f["frown"])
 
     # Nose: the shadow under the tip and one side of the bridge.
     ny, nw = f["nose_y"], f["nose_w"]

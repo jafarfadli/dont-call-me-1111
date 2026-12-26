@@ -63,6 +63,9 @@ namespace DontCallMe.Flow
         /// <summary>The longest the tutorial day's call waits for the player to read the newspaper.</summary>
         const float TutorialWait = 75f;
 
+        /// <summary>The longest the phone waits for a player who is reading, in seconds.</summary>
+        const float ReadingTime = 60f;
+
         void Awake()
         {
             if (ui == null)
@@ -151,6 +154,7 @@ namespace DontCallMe.Flow
             if (director != null)
             {
                 director.showEndingCard = true;
+                director.CaseCardFirst = false;
                 director.ExternalPressure = -1f;
             }
             if (ui != null && ui.Hud != null)
@@ -214,12 +218,35 @@ namespace DontCallMe.Flow
                     Notify(echo);
                 }
                 yield return new WaitForSeconds(Mathf.Max(2.5f, today.ringDelay - waited * 0.5f));
+                yield return Reading();
             }
 
             Current = Phase.OnCall;
             rangAt = GameClock.Minutes;
             OpenNotebook();
+            director.CaseCardFirst = true;
             director.StartCall(Conv);
+        }
+
+        /// <summary>
+        /// A player who has opened the newspaper before the call is not torn away from it: the phone and the clock wait until
+        /// it is closed, but not for ever.
+        /// </summary>
+        IEnumerator Reading()
+        {
+            const float Moment = 0.8f;
+            float reading = 0f, closed = Moment;
+            while (true)
+            {
+                bool open = ui.OpenPanelView != null && reading < ReadingTime;
+                // A moment after the last one is closed: whoever goes from the newspaper to the drawer is still reading.
+                if (!open && closed >= Moment)
+                    yield break;
+                GameClock.Running = !open;
+                closed = open ? 0f : closed + Time.deltaTime;
+                reading += open ? Time.deltaTime : 0f;
+                yield return null;
+            }
         }
 
         /// <summary>The case notebook goes up with the call: its claims arrive as the caller says them.</summary>
@@ -305,6 +332,7 @@ namespace DontCallMe.Flow
             ui.ShowCaseCard(Plan.day.day, conv.caseInfo, conv.caller, who, () => go = true);
             while (!go)
                 yield return null;
+            director.OpenHold();
             ui.NotebookView?.OpenCase();
             // The next morning's paper has a photo of this case.
             if (Plan.variant.papers.Count > 0)

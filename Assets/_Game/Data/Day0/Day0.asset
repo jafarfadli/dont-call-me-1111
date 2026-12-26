@@ -92,7 +92,7 @@ MonoBehaviour:
       topic: 'Claim 2: what does your bank say?'
       go: 
       why: Your bank app shows what really left your account.
-      guide: Circle the payment to Mapo City Gas.
+      guide: Which payment settles it? Circle it.
       circle: 
       when:
       - kind: 7
@@ -118,7 +118,7 @@ MonoBehaviour:
       topic: 'Claim 3: would an office call today?'
       go: Click the calendar on the board by the door.
       why: It shows what day it is.
-      guide: Circle today's note.
+      guide: What day is it today? Circle it.
       circle: 
       when:
       - kind: 7
@@ -131,7 +131,7 @@ MonoBehaviour:
       go: 
       why: They write to you themselves.
       guide: Open the residents' chat.
-      circle: Circle what the landlord wrote.
+      circle: Who knows better than she does? Circle what they wrote.
       when:
       - kind: 7
         target: chat_landlord
@@ -272,4 +272,4 @@ MonoBehaviour:
     ruleSource: Seoul Daily, 6 Oct
   echoes: []
   nextDateLabel: Tuesday 6 October
-  builtWith: 21
+  builtWith: 23

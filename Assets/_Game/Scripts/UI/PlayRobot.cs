@@ -553,7 +553,7 @@ namespace DontCallMe.UI
         {
             Ui.OpenPanel(PanelId.Newspaper);
             yield return Shot("newspaper", 0.9f);
-            yield return Circle();
+            yield return Circle("newspaper");
             Ui.OpenPanel(PanelId.Drawer);
             yield return Wait(0.5f);
             int papers = Root.Query(className: "drawer__tab").ToList().Count;
@@ -561,11 +561,11 @@ namespace DontCallMe.UI
             {
                 Press(Root.Query(className: "drawer__tab").ToList()[i]);
                 yield return Shot("drawer" + i, 0.5f);
-                yield return Circle();
+                yield return Circle("drawer" + i);
             }
             Ui.OpenPanel(PanelId.Calendar);
             yield return Shot("calendar", 0.8f);
-            yield return Circle();
+            yield return Circle("calendar");
             Ui.OpenPanel(PanelId.Computer);
             yield return Shot("computer", 0.8f);
             yield return LookUp("number");
@@ -583,7 +583,7 @@ namespace DontCallMe.UI
                 row.Q<TextField>().value = mark.key;
                 Press(row.Q<Button>(className: "btn--blue"));
                 yield return Shot("typed", 1.2f);
-                yield return Circle();
+                yield return Circle("typed");
             }
             Ui.ClosePanel();
             var phone = Ui.PhoneView;
@@ -597,13 +597,13 @@ namespace DontCallMe.UI
             {
                 Press(Root.Query(className: "list-row").ToList().FirstOrDefault(r => Shown(r) && Plain(r.Q<Label>(className: "list-row__subtitle")?.text) == mark.key));
                 yield return Shot("contact", 0.6f);
-                yield return Circle();
+                yield return Circle("contact");
                 phone.Back();
                 yield return Wait(0.3f);
             }
             phone.OpenApp<BankApp>();
             yield return Shot("bank", 0.6f);
-            yield return Circle();
+            yield return Circle("bank");
             phone.OpenApp<ChatsApp>();
             yield return Shot("chats", 0.6f);
             foreach (var chat in Ui.Phone.chats.ToList())
@@ -613,7 +613,7 @@ namespace DontCallMe.UI
                     continue;
                 phone.Push(thread);
                 yield return Shot("chat_" + chat.id, 0.6f);
-                yield return Circle();
+                yield return Circle("chat_" + chat.id);
                 phone.Back();
                 yield return Wait(0.3f);
             }
@@ -631,20 +631,40 @@ namespace DontCallMe.UI
             {
                 Press(Chips()[i]);
                 yield return Shot(what + i, 1.2f);
-                yield return Circle();
+                yield return Circle(what + i);
             }
         }
 
-        /// <summary>Circles whatever on the screen can be circled, by a click as the player does, so the notebook quotes it in the game's words.</summary>
-        IEnumerator Circle()
+        /// <summary>
+        /// Circles whatever on the screen can be circled, by a click as the player does, so the notebook quotes it in the game's
+        /// words. With a name, a picture of the rings; none of them may be cut off by the edge of its page.
+        /// </summary>
+        IEnumerator Circle(string name = null)
         {
+            bool any = false;
             foreach (var item in Root.Query(className: "markable").ToList())
             {
                 if (!Shown(item) || item.ClassListContains("markable--on"))
                     continue;
                 Press(item.Q(className: "mark-handle") ?? item);
+                any = true;
                 yield return Wait(0.25f);
             }
+            if (!any)
+                yield break;
+            yield return Wait(0.5f);
+            foreach (var ring in Root.Query<InkRing>().ToList().Where(Shown))
+            {
+                var page = ring.GetFirstAncestorOfType<ScrollView>()?.contentViewport;
+                if (page == null || !ring.worldBound.Overlaps(page.worldBound))
+                    continue;
+                var ink = ring.LocalToWorld(ring.Inked);
+                float cut = Mathf.Max(page.worldBound.xMin - ink.xMin, ink.xMax - page.worldBound.xMax);
+                if (cut > 1f)
+                    Report($"RING CUT {part}{name}: by {cut:0} | {PathOf(ring.parent)}");
+            }
+            if (name != null)
+                yield return Shot("ringed_" + name, 0f);
         }
 
         IEnumerator AskEverything()

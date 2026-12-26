@@ -789,9 +789,11 @@ def arin(p):
     f.add(trunk("f", p.chin + vec(0, 0.018, 0), wide=0.013, low=-0.520))
     body = Field((-0.28, -0.24, c - 0.56), (0.28, 0.26, c + 0.06), 0.0048)
     body.add(trunk("f", p.chin + vec(0, 0.018, 0), wide=0.013, low=-0.520))
-    phone = vec(-0.106, -0.040, c + 0.052)
-    up = unit((0, -0.55, 0.83))
-    pose = {-1: (vec(-0.146, 0.012, c - 0.100), phone - up * 0.088 + vec(-0.014, 0.006, 0), (-0.55, -0.55, -0.9)), 1: (vec(0.146, 0.012, c - 0.106), vec(0.120, -0.285, c - 0.420), (0.9, 0.5, 0.15))}
+    # The phone lies along her cheek, so its back is seen from in front.
+    along = turn("z", 30)
+    phone = vec(-0.108, -0.046, c + 0.052)
+    up = along @ unit((0, -0.55, 0.83))
+    pose = {-1: (vec(-0.146, 0.012, c - 0.100), phone - up * 0.088 + along @ vec(-0.014, 0.006, 0), (-0.55, -0.55, -0.9)), 1: (vec(0.146, 0.012, c - 0.106), vec(0.120, -0.285, c - 0.420), (0.9, 0.5, 0.15))}
     hold = {}
     for sd, (shoulder, wrist, pole) in pose.items():
         elbow = bend(shoulder, wrist, *((0.240, 0.236) if sd < 0 else (0.262, 0.228)), pole)
@@ -811,7 +813,7 @@ def arin(p):
         way = unit(wrist - elbow)
         cuff(p, wrist, way, 0.0335, "rib", long=0.082)
     e, w = hold[-1]
-    give_hand(p, w + unit(w - e) * 0.008, up, (1, 0, 0), "r", e, scale=0.88, slim=0.88, curl=(34, 40, 26), fan=4, thumb=((0.60, 0.45, 0.66), (0.86, 0.40, 0.30), (0.94, 0.32, 0.05)), triangles=900)
+    give_hand(p, w + unit(w - e) * 0.008, up, along @ vec(1, 0, 0), "r", e, scale=0.88, slim=0.88, curl=(34, 40, 26), fan=4, thumb=((0.60, 0.45, 0.66), (0.86, 0.40, 0.30), (0.94, 0.32, 0.05)), triangles=900)
     e, w = hold[1]
     give_hand(p, w + unit(w - e) * 0.016, (-0.10, -0.80, -0.58), (0, 0.58, -0.80), "l", e, scale=0.88, slim=0.88, curl=(14, 20, 12), fan=6, triangles=900)
     g = brick((0, 0, 0), (0.0085, 0.071, 0.148), 0.003)
@@ -819,7 +821,7 @@ def arin(p):
     q.add(g)
     ob = q.object("Phone", 260)
     shade(ob, None, 40)
-    lean = turn("x", 33.5)
+    lean = along @ turn("x", 33.5)
     ob.data.transform(Matrix([[*lean[r], float(phone[r])] for r in range(3)] + [[0, 0, 0, 1]]))
     p.flat(ob, "phone")
 

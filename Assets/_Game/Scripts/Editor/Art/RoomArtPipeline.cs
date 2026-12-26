@@ -241,6 +241,7 @@ namespace DontCallMe.Editor.Art
             Color emission = string.IsNullOrEmpty(spec.emission) ? Color.black : Hex(spec.emission) * spec.emission_intensity;
             mat.SetColor("_EmissionColor", emission);
             mat.SetTexture("_EmissionMap", LoadTexture(spec.emission_map));
+            CoreUtils.SetKeyword(mat, "_EMISSION", emission.maxColorComponent > 0f);
             mat.enableInstancing = true;
         }
 
@@ -725,6 +726,7 @@ namespace DontCallMe.Editor.Art
             var mat = RenderingMaterial(name, "DontCallMe/Toon");
             mat.SetColor("_BaseColor", color);
             mat.SetColor("_EmissionColor", color * strength);
+            mat.EnableKeyword("_EMISSION");
             mat.SetFloat("_HatchStrength", 0f);
             mat.SetFloat("_DetailStrength", 0f);
             return mat;

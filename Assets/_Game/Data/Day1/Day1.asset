@@ -24,8 +24,8 @@ MonoBehaviour:
   ringDelay: 7
   help: 1
   level: 1
-  newToday: Nothing glows any more. The notebook still says where to look; what to
-    circle there is up to you.
+  newToday: What to circle is no longer marked. The notebook still says where to
+    look; finding it there is up to you.
   variants:
   - id: scam
     scenario: protected
@@ -819,4 +819,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Wednesday 7 October
-  builtWith: 21
+  builtWith: 23

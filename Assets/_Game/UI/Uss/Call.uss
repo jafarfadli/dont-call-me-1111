@@ -879,9 +879,9 @@
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    min-height: 84px;
+    min-height: 92px;
     margin: 0 4px;
-    padding: 8px 12px 16px 12px;
+    padding: 12px 12px 19px 12px;
 }
 
 .verdict-btn__icon {
@@ -1147,7 +1147,8 @@
 }
 
 .notebook__rule {
-    font-size: 23px;
+    font-size: 26px;
+    color: #17121A;
     margin-top: 10px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
 }
@@ -1439,29 +1440,35 @@
 
 .markable.markable:hover { background-color: rgba(242, 194, 48, 0.34); }
 .markable.markable--glow { background-color: rgba(242, 194, 48, 0.2); }
-.markable:hover > .ink-ring { opacity: 0.3; scale: 0.96 0.96; }
-.markable--glow > .ink-ring { opacity: 0.22; scale: 0.96 0.96; }
+.markable:hover > .ink-ring { opacity: 0.3; }
+.markable--glow > .ink-ring { opacity: 0.22; }
 
+/* The ring itself is drawn by InkRing.cs, a little outside the item. */
 .ink-ring {
     position: absolute;
-    left: -14px;
-    top: -10px;
-    right: -14px;
-    bottom: -10px;
-    background-image: url("project://database/Assets/_Game/UI/Sprites/ink_ring_mid.png");
-    -unity-background-scale-mode: stretch-to-fill;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
     opacity: 0;
-    scale: 0.88 0.88;
-    transition-property: opacity, scale;
+    transition-property: opacity;
     transition-duration: 0.18s;
 }
 
-.ink-ring--wide { background-image: url("project://database/Assets/_Game/UI/Sprites/ink_ring_wide.png"); }
-.ink-ring--round { background-image: url("project://database/Assets/_Game/UI/Sprites/ink_ring_round.png"); }
+/* Rows and items one under the other: the pen stays off the words above and below. */
+.news__item > .ink-ring { top: 8px; bottom: 5px; }
+.doc__item > .ink-ring { top: 3px; bottom: 3px; }
+.doc__field > .ink-ring,
+.calendar__row > .ink-ring,
+.list-row > .ink-ring { top: 4px; bottom: 4px; }
 
-/* Circled: the full ring, whatever the pointer does (this rule outweighs the faint ones above). */
+/* A page with things to circle shows a strip more on either side: a scroll box cuts off what is outside it. */
+.ring-room { margin: 0 -20px; }
+.ring-room .unity-scroll-view__content-container { padding: 0 20px; }
+
+/* Circled: the full ring, whatever the pointer does (this rule outweighs the faint ones above). The pen draws it on. */
 .markable.markable--on > .ink-ring,
 .markable.markable--on:hover > .ink-ring {
     opacity: 1;
-    scale: 1 1;
+    transition-duration: 0s;
 }

@@ -75,20 +75,23 @@ namespace DontCallMe.UI
         {
             var s = new PhoneScreen(Phone, c.name, "#D9853B");
             var d = UIKit.Div("detail");
+            // The contact itself is what can be circled, not the button and the note under it.
+            var who = UIKit.Div("detail__who");
+            d.Add(who);
             var p = UIKit.Portrait(c.portrait, "portrait--round");
             p.style.width = 150;
             p.style.height = 150;
             p.style.borderTopLeftRadius = p.style.borderTopRightRadius = p.style.borderBottomLeftRadius = p.style.borderBottomRightRadius = 75;
             p.style.alignSelf = Align.Center;
-            d.Add(p);
-            d.Add(UIKit.Text(c.name, "detail__big"));
+            who.Add(p);
+            who.Add(UIKit.Text(c.name, "detail__big"));
             var chips = UIKit.Div("chip-row");
             chips.style.justifyContent = Justify.Center;
             chips.Add(UIKit.Chip(c.number, FactKind.Phone));
-            d.Add(chips);
+            who.Add(chips);
             if (!string.IsNullOrEmpty(c.memo))
-                d.Add(UIKit.Text(c.memo, "detail__line", "t-center"));
-            Markable.Attach(d, Phone.UI, MarkPlace.Contacts, c.number, $"{c.name} · {c.number}" + (string.IsNullOrEmpty(c.memo) ? "" : $" ({c.memo})"), Loc.T("Contacts"));
+                who.Add(UIKit.Text(c.memo, "detail__line", "t-center"));
+            Markable.Attach(who, Phone.UI, MarkPlace.Contacts, c.number, $"{c.name} · {c.number}" + (string.IsNullOrEmpty(c.memo) ? "" : $" ({c.memo})"), Loc.T("Contacts"));
             var chat = Data.chats.Find(t => t.title == c.name);
             if (chat != null)
             {
@@ -98,7 +101,7 @@ namespace DontCallMe.UI
                 d.Add(actions);
             }
             if (Phone.UI.CaseCallActive)
-                d.Add(UIKit.Text(Loc.T("You can't ring anyone while a caller is on the line."), "detail__line", "t-center", "detail__busy"));
+                d.Add(UIKit.Balanced(UIKit.Text(Loc.T("You can't ring anyone while a caller is on the line."), "detail__line", "t-center", "detail__busy")));
             s.Content.Add(d);
             return s;
         }
@@ -256,6 +259,9 @@ namespace DontCallMe.UI
             open = new ThreadScreen(this, thread);
             return open;
         }
+
+        /// <summary>The phone's screen with this chat on it as it is now, to look at only: nothing counts as read or opened.</summary>
+        public VisualElement Picture(string chatId) => PhoneController.Picture(new ThreadScreen(this, Thread(chatId)));
 
         /// <summary>A message that came in before the day started and hasn't been read.</summary>
         public void MarkUnread(string chatId)

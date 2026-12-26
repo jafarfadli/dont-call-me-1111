@@ -79,7 +79,7 @@ The Story scene (`Assets/_Game/Scenes/Story.unity`) is generated the same way, i
    ```
    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P Tools/ArtGen/blender/story_sets.py -- home [--preview <folder>]
    ```
-4. **Unity** — **Tools → Don't Call Me → Story → Run Full Pipeline** (materials from `materials_story.json`, prefabs with their lights, voices, the scene). **Run All, With Portraits and Captures** also imports the sprites; A material whose picture glows names it in `emission_map` (the phone's screen). **Capture Views** renders every place to a folder (`DCM_SHOTS`; without it `Temp/StoryShots`, which Unity empties when it quits). Each place's sky, sun and ambient light are in `StoryStage.cs`; its lamps are placed in `StoryPipeline.cs`.
+4. **Unity** — **Tools → Don't Call Me → Story → Run Full Pipeline** (materials from `materials_story.json`, prefabs with their lights, voices, the scene). **Run All, With Portraits and Captures** also imports the sprites; A material gives light of its own only when it has an `emission` (the pipeline then sets the shader's keyword `_EMISSION`; without it the colour is ignored); one whose picture glows names it in `emission_map` (the phone's screen, the TV, the bus's sign). **Capture Views** renders every place to a folder (`DCM_SHOTS`; without it `Temp/StoryShots`, which Unity empties when it quits). Each place's sky, sun and ambient light are in `StoryStage.cs`; its lamps are placed in `StoryPipeline.cs`.
 
 ## Where to change things
 

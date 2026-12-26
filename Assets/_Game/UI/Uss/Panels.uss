@@ -272,7 +272,7 @@
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    padding: 8px 0;
+    padding: 11px 0;
     border-bottom-width: 1px;
     border-color: rgba(43, 36, 48, 0.25);
 }
@@ -297,7 +297,8 @@
     font-size: 20px;
 }
 
-.doc__item { margin-bottom: 7px; }
+/* Far enough apart for a ring round one line without striking out the next. */
+.doc__item { margin-bottom: 13px; }
 
 /* The picture leans 8 degrees to the right; a stamp put down by hand leans to the left. */
 .doc__stamp {

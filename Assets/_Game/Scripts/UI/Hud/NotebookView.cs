@@ -170,7 +170,7 @@ namespace DontCallMe.UI
         {
             var row = UIKit.Div("notebook__fact");
             row.Add(UIKit.Text(label, "notebook__fact-label"));
-            row.Add(UIKit.Text(value, "notebook__fact-value"));
+            row.Add(UIKit.Text(UIKit.KeepTogether(value, wide: true), "notebook__fact-value"));
             return row;
         }
 
@@ -659,7 +659,7 @@ namespace DontCallMe.UI
         static VisualElement Filed(FiledMark f)
         {
             var pin = UIKit.Div("nb-pin");
-            pin.Add(UIKit.Text(Short(f.text), "nb-pin__text"));
+            pin.Add(UIKit.Text(UIKit.KeepTogether(Short(f.text), wide: true), "nb-pin__text"));
             if (!string.IsNullOrEmpty(f.where))
                 pin.Add(UIKit.Text(f.where, "nb-pin__where"));
             return pin;
@@ -683,8 +683,14 @@ namespace DontCallMe.UI
                     end = i;
             }
             string kept = text.Substring(0, end > most / 3 ? end : space);
-            // The dots stay with the last word, and what is quoted stays in its quotes.
             int last = kept.LastIndexOf(' ') + 1;
+            // It does not stop at "to a …": such words go with what comes after them.
+            while (last > most / 2 && UIKit.Leans(kept.Substring(last)))
+            {
+                kept = kept.Substring(0, last - 1);
+                last = kept.LastIndexOf(' ') + 1;
+            }
+            // The dots stay with the last word, and what is quoted stays in its quotes.
             string close = kept.Split('"').Length % 2 == 0 ? "\"" : "";
             return $"{UIKit.Grouped(kept.Substring(0, last))}<nobr>{kept.Substring(last)} …{close}</nobr>";
         }

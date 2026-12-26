@@ -310,13 +310,13 @@ namespace DontCallMe.Editor.UI
                             "월세 내는 날인 수요일, 망원동의 한 집주인 아들을 자칭한 남성이 세입자들에게 전화를 걸었다. 그는 아버지가 입원했다며 이번 달 월세를 오후 5시 전까지 새 계좌로 보내 달라고 했다.");
             string landlord = L("The real landlord, Choi Youngsik, 71, was not in hospital: he spent the afternoon at home, fixing the light on the second floor. \"My son's number is in every lease,\" he said. \"And the rent account only changes when I write it down.\"",
                                 "진짜 집주인 최영식(71) 씨는 입원하지 않았다. 그는 오후 내내 집에서 2층 전등을 고치고 있었다. 최 씨는 \"아들 번호는 모든 계약서에 적혀 있다\"며 \"월세 계좌는 내가 글로 써서 알릴 때만 바뀐다\"고 말했다.");
-            string report = L("Police ask anyone called by 010-4127-8830 to report it to 112.", "경찰은 010-4127-8830으로 전화를 받은 사람은 112에 신고해 달라고 당부했다.");
+            string report = L("Police ask anyone called by 010-4127-8830 to report it to 112.", "경찰은 010-4127-8830번에서 걸려 온 전화를 받은 사람은 112에 신고해 달라고 당부했다.");
             return new List<EndPaper>
             {
                 Paper(Outcome.Refuse, L("Fake \"landlord's son\" calls tenants on rent day", "월세 내는 날 걸려 온 '가짜 집주인 아들' 전화"),
                       L("The landlord was at home all along. Tenants who checked their lease kept their rent.", "집주인은 내내 집에 있었다. 계약서를 확인한 세입자들은 월세를 지켰다."),
                       lead + "\n\n" + landlord + "\n\n" + L("Police say the account the caller gave, Hanbit Bank 620-118-449027, belongs to a woman who sold her account online. Anyone called by 010-4127-8830 should report it to 112.",
-                                                           "경찰에 따르면 남성이 불러 준 한빛은행 620-118-449027은 온라인에서 통장을 판 여성의 명의다. 010-4127-8830으로 전화를 받은 사람은 112에 신고해 달라고 경찰은 당부했다."),
+                                                           "경찰에 따르면 남성이 불러 준 한빛은행 620-118-449027은 온라인에서 통장을 판 여성의 명의다. 010-4127-8830번에서 걸려 온 전화를 받은 사람은 112에 신고해 달라고 경찰은 당부했다."),
                       L("You hung up and kept the rent. The lease had the son's real number, and the chat showed Mr. Choi at home.", "전화를 끊고 월세를 지켰다. 계약서에는 아들의 진짜 번호가 있었고, 채팅방은 최 사장님이 집에 있다는 걸 보여 줬다.")),
                 Paper(Outcome.GoAlong, L("Tenant loses a month's rent to a fake landlord's son", "세입자, 가짜 집주인 아들에게 한 달 치 월세 날려"),
                       L("450,000 won went to a stranger's account. The landlord never asked for it.", "45만 원이 모르는 사람 계좌로 들어갔다. 집주인은 그런 요청을 한 적이 없다."),
