@@ -86,6 +86,9 @@
 
 .training-keys--card .training-key { margin: 7px 0; }
 .training-keys--card .training-key__label { font-size: 20px; }
+/* What to tap instead of a key is a word or two: the rows of a card still start at one line. */
+.by-touch .training-keys--card .training-key__cap { min-width: 112px; }
+.by-touch .training-btn__key { display: none; }
 
 .training-sheet__buttons {
     flex-direction: row;
@@ -155,7 +158,12 @@
     margin: 2px 0 10px 0;
 }
 
-.btn.training-number { margin: 6px 0; }
+.btn.training-number {
+    min-height: 84px;
+    margin: 6px 0;
+    padding-top: 12px;
+    padding-bottom: 20px;
+}
 
 .training-number__number {
     font-size: 26px;

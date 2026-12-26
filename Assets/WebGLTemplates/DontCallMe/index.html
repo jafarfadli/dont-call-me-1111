@@ -20,7 +20,7 @@
       #loading-track { box-sizing: border-box; width: min(36vw, 60vh, 420px); margin-top: 5vh; height: 18px; border: 3px solid #F4EAD2; border-radius: 10px; padding: 2px; }
       #loading-fill { height: 100%; width: 0; background: #C9483A; border-radius: 5px; transition: width 0.25s ease-out; }
       #loading-tip { margin-top: 2.6vh; max-width: 80%; min-height: 1.4em; opacity: 0.85; }
-      /* A word instead of the bar: on a phone, in a browser that cannot draw the game, or when it did not start. */
+      /* A word instead of the bar: on a phone, in a browser that cannot draw the game, when it did not start or stopped. */
       #word { display: none; max-width: min(84%, 28em); margin-top: 4vh; padding: 14px 18px 16px; background: #F3E8CF; color: #17121A;
               border: 3px solid #17121A; border-radius: 12px; box-shadow: 4px 5px 0 #0C0A0E; }
       #word b { display: block; font-size: 1.15em; margin-bottom: 4px; }
@@ -29,6 +29,10 @@
       #word button { display: block; margin: 12px auto 0; padding: 9px 16px; font: inherit; color: #F4EAD2; background: #C9483A; border: 3px solid #17121A; border-radius: 9px; cursor: pointer; }
       #loading.word #word { display: block; }
       #loading.word #loading-track, #loading.word #loading-tip { display: none; }
+      /* A tablet held upright would show a sliver of the game: it is made for a screen on its side. */
+      #turn { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; background: #17141C; color: #F4EAD2;
+              font: 700 20px/1.4 "Helvetica Neue", Arial, sans-serif; text-align: center; }
+      @media (orientation: portrait) and (hover: none) and (pointer: coarse) { #turn { display: flex; } }
       @keyframes ring { 0%, 22%, 100% { transform: none; } 2%, 6%, 10%, 14%, 18% { transform: translateX(-3px) rotate(-0.5deg); } 4%, 8%, 12%, 16%, 20% { transform: translateX(3px) rotate(0.5deg); } }
       @media (prefers-reduced-motion: reduce) { #loading-logo { animation: none; } }
     </style>
@@ -41,6 +45,7 @@
       <div id="loading-tip"></div>
       <div id="word"><b></b><span></span><small></small><button type="button"></button></div>
     </div>
+    <div id="turn"></div>
     <script src="Build/{{{ LOADER_FILENAME }}}"></script>
     <script>
       var loading = document.querySelector("#loading");
@@ -60,6 +65,58 @@
       }
 
       function again() { location.reload(); }
+
+      // The game was running and cannot go on: the picture would stay black or still, with nothing to say why.
+      var game = null;
+      function stopped(head, detail) {
+        if (!game) return;
+        var over = game;
+        game = null;
+        sounds = [];
+        try { over.Quit().catch(function () {}); } catch (e) { }
+        if (document.fullscreenElement) document.exitFullscreen();
+        loading.style.display = "";
+        loading.classList.remove("done");
+        say(head, ko ? "다시 열면 이어서 할 수 있습니다. 끝낸 날까지는 저장되어 있습니다." : "Open it again to go on. The days you have finished are saved.",
+            ko ? "다시 열기" : "Open it again", again, detail);
+      }
+
+      // After a tap a browser plays the mouse as well, for pages that know no fingers: the game would hear every tap twice.
+      document.querySelector("#unity-canvas").addEventListener("touchend", function (e) { e.preventDefault(); }, { passive: false });
+
+      // The browser took the picture away (the graphics driver was reset, or its memory ran out). Unity cannot get it back.
+      document.querySelector("#unity-canvas").addEventListener("webglcontextlost", function () {
+        stopped(ko ? "브라우저에서 게임 화면이 꺼졌습니다." : "The browser lost the game's picture.");
+      });
+
+      // The sound wakes up when a finger leaves the glass: Unity asks for it when the finger lands, which Safari does not take
+      // for the player's wish. It comes back this way after a locked screen or a phone call, too.
+      var sounds = [];
+      ["AudioContext", "webkitAudioContext"].forEach(function (name) {
+        var Real = window[name];
+        if (!Real) return;
+        window[name] = function (options) {
+          var sound = options ? new Real(options) : new Real();
+          sounds.push(sound);
+          return sound;
+        };
+        window[name].prototype = Real.prototype;
+      });
+      ["touchend", "pointerup"].forEach(function (type) {
+        window.addEventListener(type, function () {
+          sounds.forEach(function (sound) {
+            if (sound.state !== "running" && sound.state !== "closed") sound.resume().catch(function () {});
+          });
+        }, true);
+      });
+
+      // What stops the program for good. The game's own loop hands on the error itself, and has ended with it; the page's
+      // errors come as a text, and most of them (a browser extension's, say) only go to the console.
+      function onError(message) {
+        if (typeof message !== "string" || /RuntimeError|abort\(|unreachable|out of memory|could not allocate|Cannot enlarge memory|Invalid (typed )?array (buffer )?length/i.test(message))
+          stopped(ko ? "게임이 멈췄습니다." : "The game has stopped.", String(message).split("\n")[0].slice(0, 160));
+        return true;
+      }
 
       // Asked before the download: without WebGL 2 there would be nothing to see after it.
       function canDraw() {
@@ -96,12 +153,14 @@
           companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
           productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
           productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+          errorHandler: onError,
         }, function (progress) {
           fill.style.width = Math.round(progress * 100) + "%";
-        }).then(function () {
+        }).then(function (instance) {
+          game = instance;
           // The game's own fade-in starts from black: the picture gives way to it.
           loading.classList.add("done");
-          setTimeout(function () { loading.style.display = "none"; }, 600);
+          setTimeout(function () { if (game) loading.style.display = "none"; }, 600);
         }).catch(function (message) {
           say(ko ? "게임을 열지 못했습니다." : "The game could not start.",
               ko ? "인터넷 연결을 확인하고 다시 시도해 주세요." : "Please check the connection and try again.",
@@ -109,11 +168,14 @@
         });
       }
 
-      // A device with nothing but a touch screen: say so before the download, and let whoever wants to go on.
-      if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
-        say(ko ? "컴퓨터에서 열어 주세요." : "Please open this on a computer.",
-            ko ? "마우스와 키보드로 하는 게임이라 휴대폰에서는 제대로 할 수 없습니다."
-               : "The game is played with a mouse and a keyboard, so it does not work well on a phone.",
+      document.querySelector("#turn").textContent = ko ? "화면을 가로로 돌려 주세요." : "Please turn the screen on its side.";
+
+      // A phone: its screen is too small for the game's print. Say so before the download, and let whoever wants to go on.
+      // On a tablet the game can be played with a finger.
+      if (window.matchMedia("(hover: none) and (pointer: coarse)").matches && Math.min(screen.width, screen.height) < 700) {
+        say(ko ? "컴퓨터나 태블릿에서 열어 주세요." : "Please open this on a computer or a tablet.",
+            ko ? "신문, 메시지, 계좌를 읽어 가며 하는 게임이라 휴대폰 화면에서는 글자가 너무 작습니다."
+               : "You will be reading newspapers, messages and accounts, and on a phone the print is too small.",
             ko ? "그래도 열기" : "Open it anyway", start);
       } else {
         start();

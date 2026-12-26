@@ -26,6 +26,18 @@ namespace DontCallMe.UI
         }
 
         /// <summary>
+        /// A line of a card's keys: the key and what it does. Somebody who plays with a finger has no keys and reads
+        /// what to tap instead (an English key of LocKo.cs; what the label says to them is in LocFinger.cs).
+        /// </summary>
+        public static VisualElement KeyRow(string key, string tap, string label)
+        {
+            var row = Div("training-key");
+            row.Add(Text(Loc.ByFinger ? Loc.T(tap) : key, "training-key__cap"));
+            row.Add(Text(label, "training-key__label"));
+            return row;
+        }
+
+        /// <summary>
         /// The text with what belongs together kept on one line: every number, amount, date, name and "Mr." (<see cref="Groups"/>),
         /// and the last words of a longer paragraph, so that its last line is not one lonely word.
         /// <see cref="Text"/> does it by itself; this is for a text that is set later. Only for text that is shown, never

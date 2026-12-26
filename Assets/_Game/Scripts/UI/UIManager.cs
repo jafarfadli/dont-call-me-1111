@@ -109,6 +109,8 @@ namespace DontCallMe.UI
         void Awake()
         {
             UISkin.Current = skin;
+            // The first card is built before the first Update.
+            Loc.ByFinger = Pointing.ByTouch;
             if (voices != null)
                 VoiceBank.Current = voices;
             // A day brings its own evidence (already cloned); otherwise use the scene's content.
@@ -224,6 +226,9 @@ namespace DontCallMe.UI
             PhoneView.Tick(dt);
             HandleInput();
             PutPhoneAwayOnRoomPress();
+            // Keys mean nothing to a finger: their caps leave the screen, and texts name none.
+            Loc.ByFinger = Pointing.ByTouch;
+            root.EnableInClassList("by-touch", Loc.ByFinger);
 
             bool inCall = director != null && director.IsCallActive;
             Transcript.SetVisible(inCall && PhoneView.IsUp);
@@ -254,11 +259,10 @@ namespace DontCallMe.UI
         /// </summary>
         void PutPhoneAwayOnRoomPress()
         {
-            var mouse = Mouse.current;
-            if (mouse == null || !PhoneView.IsUp || PhoneView.Locked || openPanel != null || modal != null || endingCard != null ||
+            if (!PhoneView.IsUp || PhoneView.Locked || openPanel != null || modal != null || endingCard != null ||
                 card != null || Paused)
                 return;
-            if (!mouse.leftButton.wasPressedThisFrame && !mouse.rightButton.wasPressedThisFrame)
+            if (!Pointing.Pressed && !Pointing.RightPressed)
                 return;
             if (!IsPointerOverUI())
                 PhoneView.Raise(false);
@@ -289,7 +293,7 @@ namespace DontCallMe.UI
             }
 
             bool back = backAction != null && backAction.action.WasPressedThisFrame();
-            if (!back && Mouse.current != null && Mouse.current.rightButton.wasReleasedThisFrame && (PhoneView.IsUp || openPanel != null))
+            if (!back && Pointing.RightReleased && (PhoneView.IsUp || openPanel != null))
                 back = true;
             if (back)
                 Back();
@@ -568,6 +572,22 @@ namespace DontCallMe.UI
             PanelClosed?.Invoke(p.Id);
         }
 
+        /// <summary>
+        /// A click on the dimmed room around the panel closes it. The phone button, the caller's banner and the pause
+        /// button can still be seen there: one click does what it would without the panel.
+        /// </summary>
+        public void ClickBesidePanel(Vector2 at)
+        {
+            if (Hud.PauseAt(at))
+            {
+                SetPaused(true);
+                return;
+            }
+            ClosePanel();
+            if (Hud.PhoneAt(at) || CallHud.IsAt(at))
+                PhoneView.Raise(true);
+        }
+
         // ---------------------------------------------------------------- the case notebook
 
         /// <summary>Puts today's notebook at the left edge (the day director calls this when the call comes in).</summary>
@@ -719,9 +739,9 @@ namespace DontCallMe.UI
 
         public bool IsPointerOverUI()
         {
-            if (root?.panel == null || Mouse.current == null)
+            if (root?.panel == null || !Pointing.Here)
                 return false;
-            var p = Mouse.current.position.ReadValue();
+            var p = Pointing.Position;
             var panelPos = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(p.x, Screen.height - p.y));
             var picked = root.panel.Pick(panelPos);
             return picked != null && picked != root && IsSeen(picked);
@@ -749,6 +769,10 @@ namespace DontCallMe.UI
         }
 
         public void HidePrompt() => Hud?.HidePrompt();
+
+        /// <summary>The prompt itself is at this point of the screen.</summary>
+        public bool IsOnPrompt(Vector2 screenPosition) =>
+            root?.panel != null && Hud.PromptAt(RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(screenPosition.x, Screen.height - screenPosition.y)));
 
         /// <summary>Jiwoo thinks something about a thing in the room.</summary>
         public void Think(string words)

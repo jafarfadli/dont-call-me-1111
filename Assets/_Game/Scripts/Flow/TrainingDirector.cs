@@ -507,6 +507,7 @@ namespace DontCallMe.Flow
                 CallOutcome.Safe => Loc.T("You refused: safe"),
                 CallOutcome.Scammed => Loc.T("You did what the scammer asked"),
                 CallOutcome.FalseAlarm => Loc.T("You hung up on a real call: a false alarm"),
+                CallOutcome.Slow when !r.call.isScam => Loc.T("Too slow: the caller gave up"),
                 CallOutcome.Slow => Loc.T("Too slow: the caller kept pushing"),
                 CallOutcome.Checked when r.calledBack == null => Loc.T("You chose to check first: safe"),
                 CallOutcome.Checked => Loc.F("You called back {0}: checked", r.calledBack.number),

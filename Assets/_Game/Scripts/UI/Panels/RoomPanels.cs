@@ -37,7 +37,7 @@ namespace DontCallMe.UI
             Root.RegisterCallback<ClickEvent>(e =>
             {
                 if (e.target == Root)
-                    ui.ClosePanel();
+                    ui.ClickBesidePanel(e.position);
             });
         }
 

@@ -615,6 +615,9 @@
 }
 
 .controls-hint--beside { left: 430px; }
+/* Played with a finger (Pointing.ByTouch): no key to press. */
+.by-touch .controls-hint { visibility: hidden; }
+.by-touch .hud-btn__key, .by-touch .skip-btn__key, .by-touch .notebook__key { display: none; }
 
 .controls-hint Label {
     font-size: 16px;

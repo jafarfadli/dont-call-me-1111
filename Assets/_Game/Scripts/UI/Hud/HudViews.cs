@@ -37,6 +37,7 @@ namespace DontCallMe.UI
         readonly Label promptText;
         readonly VisualElement hints;
         readonly VisualElement buttons;
+        readonly VisualElement phone;
 
         /// <summary>The guide's arrow to something that is out of the view.</summary>
         public WayView Way { get; }
@@ -79,7 +80,7 @@ namespace DontCallMe.UI
             Root.Add(hints);
 
             var hud = UIKit.Div("hud");
-            var phone = UIKit.IconBtn("ic_phone", onPhone, "hud-btn");
+            phone = UIKit.IconBtn("ic_phone", onPhone, "hud-btn");
             phone.tooltip = Loc.T("Phone (Tab)");
             phone.Add(UIKit.Text("Tab", "hud-btn__key"));
             badge = UIKit.Text("", "badge");
@@ -147,6 +148,10 @@ namespace DontCallMe.UI
         /// <summary>The phone button steps aside while the phone is in Jiwoo's hand (Tab, Esc or a click on the room lowers it).</summary>
         public void SetButtonsVisible(bool on) => buttons.Hide(!on);
 
+        /// <summary>The phone button, or the pause button, is at this place (a room panel lies over them, and passes its clicks on).</summary>
+        public bool PhoneAt(Vector2 at) => buttons.resolvedStyle.display != DisplayStyle.None && phone.worldBound.Contains(at);
+        public bool PauseAt(Vector2 at) => pause.resolvedStyle.display != DisplayStyle.None && pause.worldBound.Contains(at);
+
         /// <summary>
         /// What a click on the object under the cursor does: open it, walk over and open it (out of
         /// reach), or nothing yet (out of reach while the player cannot walk, seated at the desk).
@@ -169,6 +174,9 @@ namespace DontCallMe.UI
         }
 
         public void HidePrompt() => prompt.Hide(true);
+
+        /// <summary>The prompt is at this place (it is not a button: presses go through it to the room).</summary>
+        public bool PromptAt(Vector2 at) => prompt.resolvedStyle.display != DisplayStyle.None && prompt.worldBound.Contains(at);
 
         /// <summary>A short shake: the click did nothing because the object is too far.</summary>
         public void NudgePrompt()

@@ -51,7 +51,11 @@ namespace DontCallMe.Data
         /// <summary>The text in the current language; the English text is the key.</summary>
         public static string T(string en)
         {
-            if (string.IsNullOrEmpty(en) || !Ko)
+            if (string.IsNullOrEmpty(en))
+                return en;
+            if (ByFinger && FingerText.TryGetValue(en, out string finger))
+                en = finger;
+            if (!Ko)
                 return en;
             if (KoText.TryGetValue(en, out string ko))
                 return ko;

@@ -93,6 +93,7 @@ namespace DontCallMe.Player
         Vector2 dragTravel;
         Vector2 dragStartPosition;
         int skipDeltaFrames;
+        bool cursorLocked;
 
         public bool InputLocked => inputLocked;
         public bool IsSeated => seated;
@@ -326,8 +327,9 @@ namespace DontCallMe.Player
                 Turn(dragTravel * DragDegreesPerPoint);
                 // Hide and pin the cursor so the drag never stops at the screen edge.
                 // Locking recentres the cursor, so ignore the jump that follows.
-                if (LockCursorOnDrag)
+                if (LockCursorOnDrag && !Pointing.ByTouch)
                 {
+                    cursorLocked = true;
                     Cursor.lockState = CursorLockMode.Locked;
                     Cursor.visible = false;
                     skipDeltaFrames = 2;
@@ -364,16 +366,16 @@ namespace DontCallMe.Player
             dragTurning = false;
             PressWasDrag = false;
             dragTravel = Vector2.zero;
-            dragStartPosition = Pointer.current != null ? Pointer.current.position.ReadValue() : Vector2.zero;
+            dragStartPosition = Pointing.Position;
         }
 
         void EndDrag()
         {
-            bool wasTurning = dragTurning;
             dragging = false;
             dragTurning = false;
-            if (!wasTurning || !LockCursorOnDrag)
+            if (!cursorLocked)
                 return;
+            cursorLocked = false;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             // Put the cursor back where the drag started instead of the screen centre.

@@ -42,8 +42,8 @@ namespace DontCallMe.UI
             Root.Add(flags);
 
             var keys = UIKit.Div("training-keys");
-            keys.Add(Key("Space", Loc.T("Flag the line being said")));
-            keys.Add(Key("1  2", Loc.T("Answer what the caller asks")));
+            keys.Add(UIKit.KeyRow("Space", "Tap", Loc.T("Flag the line being said")));
+            keys.Add(UIKit.KeyRow("1  2", "Tap", Loc.T("Answer what the caller asks")));
             Root.Add(keys);
 
             var buttons = UIKit.Div("training-sheet__buttons");
@@ -56,14 +56,6 @@ namespace DontCallMe.UI
             SetScore(0);
             SetFlags(0);
             SetCallActive(false);
-        }
-
-        static VisualElement Key(string key, string label)
-        {
-            var row = UIKit.Div("training-key");
-            row.Add(UIKit.Text(key, "training-key__cap"));
-            row.Add(UIKit.Text(label, "training-key__label"));
-            return row;
         }
 
         static Button Button(string key, string label, Action onClick, string kind)
@@ -119,23 +111,15 @@ namespace DontCallMe.UI
             box.Add(UIKit.Text(Loc.F("{0} calls back to back", calls), "training-card__title"));
             box.Add(UIKit.Balanced(UIKit.Text(Loc.T("Some are scams and some are real. Catch the red flags while the caller is still talking, and refuse what a scammer asks for."), "modal__text")));
             var keys = UIKit.Div("training-keys", "training-keys--card");
-            keys.Add(Key("Space", Loc.T("Flag the line being said, or click it. The sooner, the more points.")));
-            keys.Add(Key("1  2", Loc.T("Answer what the caller asks before the timer runs out.")));
-            keys.Add(Key("C", Loc.T("Hang up and call back a number you choose.")));
-            keys.Add(Key("H", Loc.T("Hang up at any moment.")));
+            keys.Add(UIKit.KeyRow("Space", "Tap", Loc.T("Flag the line being said, or click it. The sooner, the more points.")));
+            keys.Add(UIKit.KeyRow("1  2", "Tap", Loc.T("Answer what the caller asks before the timer runs out.")));
+            keys.Add(UIKit.KeyRow("C", "Call back", Loc.T("Hang up and call back a number you choose.")));
+            keys.Add(UIKit.KeyRow("H", "Hang up", Loc.T("Hang up at any moment.")));
             box.Add(keys);
             var buttons = UIKit.Div("modal__buttons");
             buttons.Add(UIKit.Btn(Loc.T("Start"), onStart, "btn--green"));
             box.Add(buttons);
             Root.Add(box);
-        }
-
-        static VisualElement Key(string key, string label)
-        {
-            var row = UIKit.Div("training-key");
-            row.Add(UIKit.Text(key, "training-key__cap"));
-            row.Add(UIKit.Text(label, "training-key__label"));
-            return row;
         }
     }
 

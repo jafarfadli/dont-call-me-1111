@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using DontCallMe.Audio;
 using DontCallMe.Data;
 using DontCallMe.Flow;
+using DontCallMe.Player;
 using DontCallMe.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -226,7 +227,7 @@ namespace DontCallMe.Story
             ev.Look(stage.Mark("door"), 1.3f);
             yield return Say(null, L("A red envelope has been pushed under the door.", "현관문 아래로 빨간 봉투가 밀려 들어와 있다."));
             yield return Take("PROP_Envelope", L("Pick up the envelope", "봉투를 줍는다"), "envelope");
-            yield return Letter(L("Your father borrowed. You pay.\n₩2,000,000 by Sunday.\nWe know where your brother goes to school.", "아버지가 빌렸으면 아들이 갚는 거다.\n일요일까지 200만 원.\n동생 학교가 어딘지 우리도 안다."));
+            yield return Letter(L("Your father borrowed. You pay.\n₩2,000,000 by Sunday.\nWe know your brother's school.", "아버지가 빌렸으면 아들이 갚는 거다.\n일요일까지 200만 원.\n동생 학교가 어딘지 우리도 안다."));
             ev.Look(stage.Mark("tv"), 1.1f, 50f);
             yield return Say("tv", L("...police say scam calls aimed at people in their twenties have doubled this year...", "...경찰에 따르면 20대를 노린 사기 전화가 올해 두 배로 늘었습니다..."));
             yield return Choose((L("Turn it off. No time.", "끈다. 시간 없다."), 0), (L("Keep listening.", "계속 듣는다."), 0));
@@ -675,11 +676,14 @@ namespace DontCallMe.Story
             while (true)
             {
                 bool over = false;
-                if (Free && Mouse.current != null)
+                if (Free)
                 {
-                    var at = Mouse.current.position.ReadValue();
-                    over = !ui.IsPointerOverUI() && prop.Under(stage.View.Camera.ScreenPointToRay(at));
-                    if (over)
+                    var at = Pointing.Position;
+                    bool room = Pointing.Here && !ui.IsPointerOverUI();
+                    bool onThing = room && prop.Under(stage.View.Camera.ScreenPointToRay(at));
+                    // The words beside the thing take it too: a thing on the floor is small under a finger.
+                    over = onThing || room && ui.IsOnPrompt(at);
+                    if (onThing)
                         ui.ShowPrompt(prompt, at);
                     else
                         ShowPromptAt(prompt, t.position);
@@ -863,7 +867,7 @@ namespace DontCallMe.Story
                     music.SetTension(deadline ? 0.6f : 0.5f);
                     ShowNote(hint);
                 }
-                if (note != null && !(ui.PhoneView.Top is InCallView))
+                if (note != null && (!ui.Transcript.HasQuestions || !(ui.PhoneView.Top is InCallView)))
                     ShowNote(null);
                 if (waiting && deadline && director.OnHold)
                 {
@@ -1185,8 +1189,7 @@ namespace DontCallMe.Story
             if (box == null)
                 return;
             box.SetVisible(boxWanted && !ui.PhoneView.IsUp && !director.IsBusy && !ui.CardOpen);
-            var mouse = Mouse.current;
-            if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+            if (Pointing.Pressed)
                 pressOnRoom = Free && !lockedBefore && !ui.IsPointerOverUI();
             if (Free)
             {
@@ -1194,7 +1197,7 @@ namespace DontCallMe.Story
                 {
                     pressed = pressedByKey = true;
                 }
-                else if (mouse != null && mouse.leftButton.wasReleasedThisFrame && pressOnRoom && !stage.View.PressWasDrag)
+                else if (Pointing.Released && pressOnRoom && !stage.View.PressWasDrag)
                 {
                     pressed = true;
                     pressedByKey = false;

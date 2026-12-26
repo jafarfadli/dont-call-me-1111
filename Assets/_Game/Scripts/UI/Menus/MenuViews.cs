@@ -36,7 +36,7 @@ namespace DontCallMe.UI
             Root.Add(Row("ic_voice", Loc.T("Voices"), GameSettings.Voice, 0f, 1f, v => GameSettings.Voice = v, Percent));
             Root.Add(Row("ic_mouse", Loc.T("Look sensitivity"), GameSettings.LookSensitivity, GameSettings.MinLook, GameSettings.MaxLook,
                          v => GameSettings.LookSensitivity = v, v => $"{v:0.0}×"));
-            Root.Add(UIKit.Text(Loc.T("Drag with the mouse to look around. Higher turns the view faster."), "settings__note"));
+            Root.Add(UIKit.Text(Loc.T("Drag to look around. Higher turns the view faster."), "settings__note"));
             if (FullScreen.Available)
                 Root.Add(ScreenRow());
             var buttons = UIKit.Div("modal__buttons", "settings__buttons");

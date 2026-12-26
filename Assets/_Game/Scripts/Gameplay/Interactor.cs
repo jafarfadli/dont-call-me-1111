@@ -172,7 +172,7 @@ namespace DontCallMe.Gameplay
                         ui.NudgePrompt();
                 }
             }
-            Vector2 pointer = Mouse.current != null ? Mouse.current.position.ReadValue() : -Vector2.one;
+            Vector2 pointer = Pointing.Position;
             // Out of the window it points at nothing, though it still has a place.
             bool inside = pointer.x >= 0f && pointer.y >= 0f && pointer.x <= Screen.width && pointer.y <= Screen.height;
             if (!usable || !inside || ui.IsPointerOverUI())
@@ -189,12 +189,12 @@ namespace DontCallMe.Gameplay
                     Sfx.Play(Sfx.Hover, 0.6f);
                 // The same test as a click's (the nearest point of the object, not where the ray hit it).
                 hoveredFar = hovered != null && distance > reach && !InReach(hovered);
-                bool click = Mouse.current.leftButton.wasReleasedThisFrame && (player == null || !player.PressWasDrag);
+                bool click = Pointing.Released && (player == null || !player.PressWasDrag);
                 bool key = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
                 if (hovered == null)
                 {
                     // Not while a button is down: the view may be turning.
-                    bool pressed = Mouse.current.leftButton.isPressed || Mouse.current.rightButton.isPressed;
+                    bool pressed = Pointing.Held;
                     if (pressed)
                         Things?.Leave();
                     var thing = pressed || Things == null ? null : Things.Point(ray, click || key);

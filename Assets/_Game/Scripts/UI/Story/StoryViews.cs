@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using DontCallMe.Data;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -366,11 +367,13 @@ namespace DontCallMe.UI
             status.EnableInClassList("story-recovery__status--bad", tone == "bad");
         }
 
-        /// <summary>A call that has been made: who, and what came of it.</summary>
+        /// <summary>A call that has been made: who, and what came of it. Somebody called again moves to the end of the list.</summary>
         /// <param name="tone">"good" (the money stops), "told" (someone knows) or null (nobody there).</param>
         public void AddCall(string who, string outcome, string tone)
         {
+            calls.Children().FirstOrDefault(c => (string)c.userData == who)?.RemoveFromHierarchy();
             var row = UIKit.Div("story-recovery__call");
+            row.userData = who;
             row.Add(UIKit.Div("story-recovery__dot", tone != null ? "story-recovery__dot--" + tone : null));
             row.Add(UIKit.Text($"<b>{who}</b>  {outcome}", "story-recovery__outcome"));
             calls.Add(row);
@@ -418,10 +421,10 @@ namespace DontCallMe.UI
             box.Add(UIKit.Text(Loc.T("Payday"), "story-card__title"));
             box.Add(UIKit.Balanced(UIKit.Text(Loc.T("Doyun is 25 and the only one bringing money home. Today is payday."), "modal__text")));
             var keys = UIKit.Div("training-keys", "training-keys--card");
-            keys.Add(Key(Loc.T("Space"), Loc.T("Go on. A click does the same.")));
-            keys.Add(Key("1 - 4", Loc.T("Choose. What you choose stays with you.")));
-            keys.Add(Key("Tab", Loc.T("Your phone: chats, contacts, the bank and CheckFirst.")));
-            keys.Add(Key(Loc.T("Drag"), Loc.T("Look around.")));
+            keys.Add(UIKit.KeyRow(Loc.T("Space"), "Tap", Loc.T("Go on. A click does the same.")));
+            keys.Add(UIKit.KeyRow("1 - 4", "Tap", Loc.T("Choose. What you choose stays with you.")));
+            keys.Add(UIKit.KeyRow("Tab", "Your phone", Loc.T("Your phone: chats, contacts, the bank and CheckFirst.")));
+            keys.Add(UIKit.KeyRow(Loc.T("Drag"), "Drag", Loc.T("Look around.")));
             box.Add(keys);
             box.Add(UIKit.Text(Loc.T("About 15 minutes, with sound."), "story-card__note"));
             var buttons = UIKit.Div("modal__buttons");
@@ -429,14 +432,6 @@ namespace DontCallMe.UI
             buttons.Add(UIKit.Btn(Loc.T("Start"), onStart, "btn--green"));
             box.Add(buttons);
             Root.Add(box);
-        }
-
-        static VisualElement Key(string key, string label)
-        {
-            var row = UIKit.Div("training-key");
-            row.Add(UIKit.Text(key, "training-key__cap"));
-            row.Add(UIKit.Text(label, "training-key__label"));
-            return row;
         }
     }
 

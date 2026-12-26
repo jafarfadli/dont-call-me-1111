@@ -498,6 +498,9 @@ namespace DontCallMe.UI
         /// <summary>The player clicked the HUD: bring the phone back up.</summary>
         public event Action Clicked;
 
+        /// <summary>The banner is on the screen, at this place.</summary>
+        public bool IsAt(Vector2 at) => Root.ClassListContains("call-hud--on") && Root.worldBound.Contains(at);
+
         public void Set(string title, string number, string portraitId)
         {
             name.text = $"{title}  <color=#2E2731>{number}</color>";
