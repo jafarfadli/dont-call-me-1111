@@ -8,7 +8,7 @@ namespace DontCallMe.Gameplay
 {
     /// <summary>
     /// The clock over the cork board tells the time: the day's own (<see cref="GameClock"/>) while a day is played, and
-    /// the player's wherever else the room is shown. The second hand always goes by the real seconds.
+    /// the player's wherever else the room is shown. The second hand ticks once a second and stops with a paused day.
     /// </summary>
     public class WallClock : MonoBehaviour
     {
@@ -64,7 +64,7 @@ namespace DontCallMe.Gameplay
             float minutes = dayTime ? GameClock.Minutes : (float)DateTime.Now.TimeOfDay.TotalMinutes;
             Turn(hour, minutes * 0.5f);
             Turn(minute, minutes * 6f);
-            Turn(second, DateTime.Now.Second * 6f);
+            Turn(second, (dayTime ? Mathf.FloorToInt(Time.time) % 60 : DateTime.Now.Second) * 6f);
         }
 
         /// <summary>Seen from the room, clockwise.</summary>

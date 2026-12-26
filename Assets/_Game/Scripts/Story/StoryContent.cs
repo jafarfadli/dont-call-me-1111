@@ -363,8 +363,8 @@ namespace DontCallMe.Story
         };
 
         static string BankName => L("Nuri Bank", "누리은행");
-        static string PoliceName => L("Police 112", "경찰 112");
-        static string FssName => L("Fraud hotline 1332", "금융감독원 1332");
+        static string PoliceName => L("Police", "경찰");
+        static string FssName => L("Fraud hotline", "금융감독원");
         static string Knows => L("knows now, and is on the way.", "이제 안다. 오는 중.");
 
         /// <summary>The player's own money, leaving the account it was sent to.</summary>

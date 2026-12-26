@@ -148,9 +148,14 @@ def leaf(name, field, top, low, thick, lift, across=5):
     for t in np.linspace(0, 1, across):
         row = top + (low - top) * t
         if 0 < t < 1:
-            for _ in range(3):
-                under = np.clip(lift - field.at(row), 0, 0.03)
-                row = row + field.normals(row, 3.0) * under[:, None]
+            # Where the straight sheet would lie inside the body it is lifted out, the points of a row all much the same
+            # way: each along its own normal, they would crowd together and the sheet fold over itself.
+            for _ in range(4):
+                up = field.normals(row, 3.0)
+                for _ in range(6):
+                    up[1:-1] = (up[:-2] + up[1:-1] * 2 + up[2:]) / 4
+                up /= np.maximum(np.linalg.norm(up, axis=1, keepdims=True), 1e-9)
+                row = row + up * np.clip(lift - field.at(row), 0, 0.03)[:, None]
         rows.append(row)
     grid = np.stack(rows)                                  # across x along
     along, over = np.gradient(grid, axis=1), np.gradient(grid, axis=0)

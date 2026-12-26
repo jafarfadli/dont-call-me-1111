@@ -80,8 +80,9 @@ def printed(name, parent, key, w, pos, rot=(0, 0, 0), mat="M_St_Signs", board=0.
 def wall_clock(name, parent, pos, hour, minute, r=0.15):
     g = group(name, parent, pos)
     cylinder(name + "_Case", r + 0.012, 0.035, (0, -0.018, 0), "M_Plastic_Blue", g, rot=(90, 0, 0), verts=32, anchor="center", bev=0.006)
-    face = plane(name + "_Face", 2 * r, 2 * r, (0, -0.037, 0), "M_ClockFace", g, rot=(90, 0, 0))
-    uv_job(face, "planar_local", rect=(0, 0, 1, 1))
+    # A disc, like the bedroom's: a square sheet gets an ink line round its corners.
+    face = cylinder(name + "_Face", r, 0.001, (0, -0.037, 0), "M_ClockFace", g, rot=(90, 0, 0), verts=48, anchor="center")
+    uv_job(face, "planar", axis="Z", rect=(0, 0, 1, 1))
     for key, ang, ln, w in (("Hour", (hour % 12 + minute / 60) * 30, r * 0.5, 0.012), ("Minute", minute * 6, r * 0.76, 0.008)):
         a = math.radians(ang)
         box(name + "_" + key, (w, 0.004, ln), (math.sin(a) * ln / 2, -0.041, math.cos(a) * ln / 2), "M_Plastic_Black", g, rot=(0, ang, 0), bev=0)
@@ -325,9 +326,10 @@ def home(root):
     join("Front_Frame", frame_parts)
     box("Front_Leaf", (fw - 0.1, 0.045, 1.98), (fy, 0.06, 0.93), "M_St_FrontDoor", east, bev=0.006)
     box("Front_Lock", (0.07, 0.03, 0.19), (fy - fw / 2 + 0.13, 0.03, 1.02), "M_Plastic_Black", east, bev=0.01)
-    cable("Front_Handle", [(fy - fw / 2 + 0.13, 0.03, 0.86), (fy - fw / 2 + 0.13, -0.02, 0.86), (fy - fw / 2 + 0.24, -0.02, 0.86)], 0.011, "M_Metal_Chrome", east, res=3)
+    # Low enough to be behind Arin's head at night, and not a bright bar on top of it.
+    cable("Front_Handle", [(fy - fw / 2 + 0.13, 0.03, 0.775), (fy - fw / 2 + 0.13, -0.02, 0.775), (fy - fw / 2 + 0.24, -0.02, 0.775)], 0.011, "M_Metal_Chrome", east, res=3)
     cylinder("Front_Peep", 0.012, 0.01, (fy, 0.034, 1.42), "M_Metal_Chrome", east, rot=(90, 0, 0), verts=14, anchor="center")
-    box("Front_MailFlap", (0.24, 0.01, 0.07), (fy, 0.034, 0.36), "M_Metal_Gray", east, bev=0.004)
+    box("Front_MailFlap", (0.24, 0.01, 0.07), (fy, 0.034, 0.14), "M_Metal_Gray", east, bev=0.004)
     socket("Home_Socket", east, 0.1, 0.3)
     printed("Home_Calendar", east, "calendar", 0.36, (-0.28, -0.004, 1.52), (0, 0, 0), "M_St_Signs")
     box("Home_CalendarBar", (0.37, 0.012, 0.016), (-0.28, -0.006, 1.773), "M_Plastic_Red", east, bev=0.003)

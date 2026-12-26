@@ -368,14 +368,19 @@ def ring(name, points, r, voxel=0.0025, triangles=600):
 
 # ---------------------------------------------------------------- arms, hands, clothes
 
-def arm(f, neck, shoulder, elbow, wrist, radii, k=0.022, folds=True, ends=0.0):
+def arm(f, neck, shoulder, elbow, wrist, radii, k=0.022, folds=True, ends=0.0, crook=None):
     """A sleeve joined to the trunk. radii: at the neck, the shoulder, the middle of the upper arm, the elbow, the middle
-    of the forearm, the wrist. ends: how far before the wrist it stops, cut square, full over a knitted cuff."""
+    of the forearm, the wrist. ends: how far before the wrist it stops, cut square, full over a knitted cuff.
+    crook: how softly the two halves of a folded arm run into each other (a small number draws a line between them)."""
     s, e, w = vec(shoulder), vec(elbow), vec(wrist)
     f.add(tube([neck, s], radii[:2], 0.01), 0.03)
     if ends:
         radii = (*radii[:-1], max(radii[-1], radii[-2] * 0.99))
-    f.add(tube([s, s + (e - s) * 0.5, e, e + (w - e) * 0.5, w], radii[1:], 0.02), k)
+    if crook is None:
+        f.add(tube([s, s + (e - s) * 0.5, e, e + (w - e) * 0.5, w], radii[1:], 0.02), k)
+    else:
+        f.add(tube([s, s + (e - s) * 0.5, e], radii[1:4], 0.02), k)
+        f.add(tube([e, e + (w - e) * 0.5, w], radii[3:], 0.02), crook)
     if ends:
         # A ball's bite: its rim is where the sleeve ends, the hollow in it hides the top of the cuff.
         way, r, bite = unit(w - e), radii[-1], radii[-1] + 0.012
@@ -419,7 +424,7 @@ def collar(p, chest, neck, radii, colour, spread=0.046, drop=0.050, stand=0.020,
         low = spline([c + vec(sd * spread, -ry - 0.030, -drop), c + vec(sd * (rx + 0.018), -ry * 0.62 - 0.012, -drop * 0.52), c + vec(sd * (rx + 0.024), ry * 0.05, -drop * 0.24),
                       c + vec(sd * (rx * 0.72 + 0.016), ry * 0.72 + 0.014, -drop * 0.10), c + vec(0, ry + 0.017, -drop * 0.05)], 19)
         low, out = cling(chest, low, lift, 3.0)
-        p.flat(leaf("Collar", chest, top, low, 0.0034, lift + 0.0015), colour)
+        p.flat(leaf("Collar", chest, top, low, 0.0034, lift + 0.0015, 9), colour)
 
 
 def tie(p, chest, top, low, colour, wide=0.036):
@@ -636,7 +641,7 @@ def oh(p):
     p.flat(ob, "inner")
     for z in (c - 0.066, c - 0.100):
         button(p, inner, 0.0, z, "zip", 0.0045)
-    collar(p, body, (0, 0.010, c - 0.040), (0.066, 0.064), "trim", spread=0.064, drop=0.064, stand=0.020, meet=0.030)
+    collar(p, body, (0, 0.010, c - 0.040), (0.066, 0.064), "trim", spread=0.064, drop=0.064, stand=0.020, meet=0.030, lift=0.0065)
     for sd in (-1, 1):
         ob = band("Tape", body, [(sd * 0.012, -0.16, c - 0.262), (sd * 0.07, -0.15, c - 0.262), (sd * 0.13, -0.11, c - 0.262), (sd * 0.172, -0.03, c - 0.262)], 0.030, 0.0022, 0.0006, 16)
         p.flat(ob, "stripe", part=31)
@@ -681,13 +686,16 @@ def taemin(p):
     f.add(trunk("m", p.chin, low=-0.520, wide=0.004))
     body = Field((-0.30, -0.24, 0.96), (0.30, 0.24, c + 0.04), 0.0046)
     body.add(trunk("m", p.chin, low=-0.520, wide=0.004))
-    pose = {-1: (vec(-0.166, 0.012, c - 0.098), vec(-0.226, -0.060, c - 0.600), (-0.3, 1, 0)), 1: (vec(0.166, 0.006, c - 0.082), vec(0.122, 0.030, c + 0.012), (1, -0.50, -0.25))}
+    pose = {-1: (vec(-0.166, 0.012, c - 0.098), vec(-0.226, -0.060, c - 0.600), (-0.3, 1, 0)), 1: (vec(0.166, 0.006, c - 0.086), vec(0.122, 0.034, c + 0.026), (1, -0.42, 0.10))}
     hold = {}
     for sd, (shoulder, wrist, pole) in pose.items():
         elbow = bend(shoulder, wrist, *((0.290, 0.250) if sd < 0 else (0.266, 0.268)), pole)
         hold[sd] = (elbow, wrist)
         n = (sd * 0.054, 0.018, c - 0.050)
-        arm(f, n, shoulder, elbow, wrist, (0.037, 0.0520, 0.0480, 0.0440, 0.0400, 0.0335))
+        if sd < 0:
+            arm(f, n, shoulder, elbow, wrist, (0.037, 0.0520, 0.0480, 0.0440, 0.0400, 0.0335))
+        else:
+            arm(f, n, shoulder, elbow, wrist, (0.037, 0.0520, 0.0470, 0.0380, 0.0400, 0.0335), folds=False, crook=0.003)
         body.add(tube([n, shoulder], [0.037, 0.052], 0.01), 0.03)
     f.cut(cone((0, 0.012, c - 0.060), (0, 0.012, c + 0.05), 0.0640, 0.0670), 0.003)
     f.cut(prism([(0.050, c + 0.03), (0.034, c - 0.050), (0.0, c - 0.104), (-0.034, c - 0.050), (-0.050, c + 0.03)], -0.30, 0.0), 0.002)
