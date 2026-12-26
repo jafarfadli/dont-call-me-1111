@@ -34,6 +34,8 @@ namespace DontCallMe.Story
         public string key;
         public Contact contact;
         public RecoveryEffect effect;
+        /// <summary>What came of the call, for the sheet's list, after the contact's name.</summary>
+        public string outcome;
         public ConversationData call;
     }
 
@@ -203,8 +205,8 @@ namespace DontCallMe.Story
                     note = L("Personal account, opened yesterday", "개인 계좌 · 어제 개설"),
                     reports = new List<string>
                     {
-                        L("Called a \"safe account\"", "\"안전계좌\"라고 함"), L("Said it was the FSS", "금융감독원이라고 함"), L("Said it was the police", "경찰이라고 함"),
-                        L("The money was gone in minutes", "몇 분 만에 돈이 빠져나감"), L("The FSS has no such account", "금융감독원에 그런 계좌는 없음"),
+                        L("Called a \"safe account\"", "\"안전계좌\"라고 함"), L("Said it was the Financial Supervisory Service", "금융감독원이라고 함"), L("Said it was the police", "경찰이라고 함"),
+                        L("The money was gone in minutes", "몇 분 만에 돈이 빠져나감"), L("The Financial Supervisory Service has no such account", "금융감독원에 그런 계좌는 없음"),
                     },
                 },
             };
@@ -353,16 +355,17 @@ namespace DontCallMe.Story
 
         // ---------------------------------------------------------------- the recovery stage
 
-        static RecoveryContact R(string key, string name, string number, string portrait, RecoveryEffect effect, string voice, params ConvLine[] lines) => new RecoveryContact
+        static RecoveryContact R(string key, string name, string number, string portrait, RecoveryEffect effect, string outcome, string voice, params ConvLine[] lines) => new RecoveryContact
         {
-            key = key, effect = effect,
+            key = key, effect = effect, outcome = outcome,
             contact = new Contact { name = name, number = number, portrait = portrait },
             call = Call("recovery_" + key, name, number, portrait, V(voice), null, new List<ConvLine>(lines)),
         };
 
         static string BankName => L("Nuri Bank", "누리은행");
         static string PoliceName => L("Police 112", "경찰 112");
-        static string FssName => L("FSS 1332", "금융감독원 1332");
+        static string FssName => L("Fraud hotline 1332", "금융감독원 1332");
+        static string Knows => L("knows now, and is on the way.", "이제 안다. 오는 중.");
 
         /// <summary>The player's own money, leaving the account it was sent to.</summary>
         public static RecoveryDef MoneyRecovery(long sent)
@@ -373,19 +376,19 @@ namespace DontCallMe.Story
                 intro = L("The money is leaving the account you sent it to, a bit at a time. Stop it, and don't carry this alone.", "보낸 돈이 그 계좌에서 조금씩 빠져나가고 있다. 막아라. 그리고 혼자 짊어지지 마라."),
                 risk = L("Leaving their account", "그 계좌에서 빠져나가는 중"),
             };
-            r.contacts.Add(R("bank", BankName, Bank, "av_st_bank", RecoveryEffect.Stop, "bank agent",
+            r.contacts.Add(R("bank", BankName, Bank, "av_st_bank", RecoveryEffect.Stop, L("asked for a payment stop. Bring the police certificate within three business days.", "지급정지 요청. 확인원은 3영업일 안에."), "bank agent",
                 Says("Nuri Bank fraud desk. I'm requesting a payment stop on the account you sent to, now.", "누리은행 사고신고센터입니다. 송금하신 계좌에 지금 바로 지급정지 요청하겠습니다."),
                 Says("Report it to the police too, and bring us the certificate within three business days.", "경찰에도 신고하시고, 사건사고사실확인원을 3영업일 안에 가져와 주세요.")));
-            r.contacts.Add(R("police", PoliceName, Police, "av_st_police", RecoveryEffect.Stop, "police 112",
+            r.contacts.Add(R("police", PoliceName, Police, "av_st_police", RecoveryEffect.Stop, L("report filed, and the bank told to freeze that account.", "신고 접수, 은행에 지급정지 요청."), "police 112",
                 Says("Police. We've logged your report and asked the bank to freeze that account.", "경찰입니다. 신고 접수했고, 은행에 그 계좌 지급정지를 요청했습니다."),
                 Says("Come to the station for the certificate.", "확인원은 경찰서에 오셔서 받으세요.")));
-            r.contacts.Add(R("fss", FssName, Fss, "av_st_fss", RecoveryEffect.Stop, "FSS 1332",
+            r.contacts.Add(R("fss", FssName, Fss, "av_st_fss", RecoveryEffect.Stop, L("asked for a payment stop.", "지급정지 요청."), "FSS 1332",
                 Says("Financial Supervisory Service. I've requested a payment stop on that account.", "금융감독원입니다. 그 계좌에 지급정지를 요청했습니다.")));
-            r.contacts.Add(R("arin", Name("arin"), Arin, "pt_st_arin", RecoveryEffect.Tell, "arin",
+            r.contacts.Add(R("arin", Name("arin"), Arin, "pt_st_arin", RecoveryEffect.Tell, Knows, "arin",
                 Says("Doyun? How much? Okay. Breathe. I'm coming over.", "도윤아? 얼마나? 알았어. 숨 쉬어. 내가 갈게.")));
-            r.contacts.Add(R("mom", Name("mom"), Mom, "pt_st_mom", RecoveryEffect.Tell, "mom",
+            r.contacts.Add(R("mom", Name("mom"), Mom, "pt_st_mom", RecoveryEffect.Tell, L("knows now. \"It's only money. Come home.\"", "이제 안다. \"돈은 또 벌면 돼. 집에 와.\""), "mom",
                 Says("Oh, Doyun... It's only money. Come home.", "아이고, 도윤아… 돈은 또 벌면 돼. 집에 와.")));
-            r.contacts.Add(R("taemin", Name("taemin"), Taemin, "pt_st_taemin", RecoveryEffect.None, "network message",
+            r.contacts.Add(R("taemin", Name("taemin"), Taemin, "pt_st_taemin", RecoveryEffect.None, L("switched off.", "전화기가 꺼져 있다."), "network message",
                 Says("The phone you are calling is switched off.", "전화기가 꺼져 있어 연결할 수 없습니다.")));
             return r;
         }
@@ -396,18 +399,18 @@ namespace DontCallMe.Story
             var r = new RecoveryDef
             {
                 id = "mom", drains = false, seconds = 120f, atRisk = MomSavings,
-                intro = L("Mom is at the bank's ATMs, about to transfer her heart-surgery savings. Stop her in time.", "엄마가 은행 ATM 앞에서 심장 수술비로 모아 둔 돈을 이체하려고 한다. 그 전에 막아라."),
+                intro = L("Mom is at the bank's ATMs, about to transfer the money for her heart operation. Stop her in time.", "엄마가 은행 ATM 앞에서 심장 수술비로 모아 둔 돈을 이체하려고 한다. 그 전에 막아라."),
                 risk = L("Mom's savings", "엄마의 예금"),
             };
-            r.contacts.Add(R("mom", Name("mom"), Mom, "pt_st_mom", RecoveryEffect.None, "network message",
+            r.contacts.Add(R("mom", Name("mom"), Mom, "pt_st_mom", RecoveryEffect.None, L("busy. Someone is keeping her on the line.", "통화 중. 누군가 전화를 못 끊게 하고 있다."), "network message",
                 Says("The number you are calling is busy.", "통화 중이어서 연결할 수 없습니다.")));
-            r.contacts.Add(R("siwoo", Name("siwoo"), Siwoo, "pt_st_siwoo", RecoveryEffect.Tell, "siwoo",
+            r.contacts.Add(R("siwoo", Name("siwoo"), Siwoo, "pt_st_siwoo", RecoveryEffect.Tell, L("is running to the bank.", "은행으로 뛰어가는 중."), "siwoo",
                 Says("Hyung? Mom? The bank is right by school. I'm running there now!", "형? 엄마가? 은행 학교 바로 앞이야. 지금 뛰어갈게!")));
-            r.contacts.Add(R("bank", BankName, Bank, "av_st_bank", RecoveryEffect.Stop, "bank agent",
+            r.contacts.Add(R("bank", BankName, Bank, "av_st_bank", RecoveryEffect.Stop, L("will hold her transfer at the branch.", "지점에서 이체를 막는다."), "bank agent",
                 Says("Nuri Bank. I've flagged your mother's account. The branch will hold any transfer to a new account.", "누리은행입니다. 어머님 계좌에 표시해 뒀습니다. 지점에서 새 계좌로 가는 이체를 막을 거예요.")));
-            r.contacts.Add(R("police", PoliceName, Police, "av_st_police", RecoveryEffect.Stop, "police 112",
+            r.contacts.Add(R("police", PoliceName, Police, "av_st_police", RecoveryEffect.Stop, L("officers are on their way to the branch.", "경찰관이 지점으로 출동했다."), "police 112",
                 Says("Police. Officers are on their way to the branch. Keep trying her phone.", "경찰입니다. 경찰관이 지점으로 출동했습니다. 어머님께 계속 전화해 보세요.")));
-            r.contacts.Add(R("arin", Name("arin"), Arin, "pt_st_arin", RecoveryEffect.Tell, "arin",
+            r.contacts.Add(R("arin", Name("arin"), Arin, "pt_st_arin", RecoveryEffect.Tell, Knows, "arin",
                 Says("Your mom? Call the bank, now! I'm coming.", "어머님이? 지금 당장 은행에 전화해! 나도 갈게.")));
             return r;
         }

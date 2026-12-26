@@ -128,6 +128,27 @@
 
 .story-chaos--high .story-chaos__fill { background-color: var(--red); }
 
+/* By how much the money or the chaos has just changed. */
+.story-change {
+    position: absolute;
+    left: 0;
+    top: 60px;
+    padding: 1px 10px 2px 10px;
+    font-size: 18px;
+    white-space: nowrap;
+    color: #FFF8EA;
+    border-radius: 11px;
+    opacity: 0;
+    translate: 0 -8px;
+    transition-property: opacity, translate;
+    transition-duration: 0.25s;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.story-change--on { opacity: 1; translate: 0 0; }
+.story-change--good { background-color: #2F6B2A; }
+.story-change--bad { background-color: #A8332A; }
+
 /* The bank's and the chats' notes come in under the money. */
 .toasts.toasts--story { top: 104px; }
 
@@ -400,6 +421,30 @@
 .story-recovery__status--good { color: #2F6B2A; }
 .story-recovery__status--bad { color: var(--red); }
 
+/* The calls made so far, each with what came of it. */
+.story-recovery__calls { margin-bottom: 10px; }
+
+.story-recovery__call {
+    flex-direction: row;
+    padding: 5px 0;
+    border-top-width: 1px;
+    border-color: rgba(26, 22, 32, 0.25);
+}
+
+.story-recovery__dot {
+    width: 12px;
+    height: 12px;
+    margin: 6px 9px 0 0;
+    border-radius: 6px;
+    flex-shrink: 0;
+    background-color: rgba(26, 22, 32, 0.35);
+}
+
+.story-recovery__dot--good { background-color: var(--green); }
+.story-recovery__dot--told { background-color: var(--amber); }
+
+.story-recovery__outcome { flex-shrink: 1; font-size: 17px; }
+
 /* ---------------------------------------------------------------- the phone's additions */
 
 .call-chip {
@@ -530,6 +575,12 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
+.story-end__why {
+    margin: 1px 22px 10px 0;
+    font-size: 16px;
+    color: var(--muted);
+}
+
 .story-end__question { margin-top: 8px; }
 
 .story-end__ask {
@@ -565,7 +616,7 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
 }
 
-/* The note before the first call. */
+/* The note while the first caller waits, and the one that says what the chaos is. */
 
 .story-note {
     position: absolute;
@@ -579,6 +630,19 @@
     border-radius: 6px;
     rotate: -1deg;
 }
+
+.story-note--chaos {
+    left: auto;
+    right: 28px;
+    top: 112px;
+    width: 440px;
+    rotate: 1deg;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.4s;
+}
+
+.story-note--in { opacity: 1; }
 
 .story-note__text {
     font-size: 21px;

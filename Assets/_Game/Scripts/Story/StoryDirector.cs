@@ -220,7 +220,7 @@ namespace DontCallMe.Story
             // ---------------------------------------------------------------- 06:40 home
             yield return Beat(0, StoryPlace.Home, "eye_morning", "table");
             yield return Say(null, L("Friday. Payday.", "금요일. 월급날."));
-            yield return Say("think", L("Mom's pills: morning, noon, night. Siwoo's dinner money. The rent went out on the first.", "엄마 약은 아침, 점심, 저녁. 시우 저녁값. 월세는 1일에 나갔다."));
+            yield return Say("think", L("Mom's pills: morning, noon, night. Dinner money for my brother Siwoo. The rent went out on the first.", "엄마 약은 아침, 점심, 저녁. 동생 시우 저녁값. 월세는 1일에 나갔다."));
             ev.Look(stage.Mark("door"), 1.3f);
             yield return Say(null, L("A red envelope has been pushed under the door.", "현관문 아래로 빨간 봉투가 밀려 들어와 있다."));
             yield return Take("PROP_Envelope", L("Pick up the envelope", "봉투를 줍는다"), "envelope");
@@ -232,7 +232,7 @@ namespace DontCallMe.Story
             {
                 flags["news"] = true;
                 stage.SetTv(1);
-                yield return Say("tv", L("...no one, not the police, not the prosecutors, not the FSS, will ever ask you to move your money to a \"safe account\" over the phone.", "...경찰도, 검찰도, 금융감독원도 전화로 '안전계좌'로 돈을 옮기라고 요구하지 않습니다."));
+                yield return Say("tv", L("...no one, not the police, not the prosecutors, not the financial regulator, will ever ask you to move your money to a \"safe account\" over the phone.", "...경찰도, 검찰도, 금융감독원도 전화로 '안전계좌'로 돈을 옮기라고 요구하지 않습니다."));
             }
             else
             {
@@ -249,11 +249,13 @@ namespace DontCallMe.Story
             Enter("mom", "mom");
             yield return Say("mom", L("Doyun-ah... did you eat? Take something with you.", "도윤아… 밥은 먹었니? 뭐라도 챙겨 가."));
             yield return Say("doyun", L("I'll eat at work, Mom. Take your pills.", "회사에서 먹을게요, 엄마. 약 꼭 드세요."));
+            yield return Say("think", L("She has put away ₩4,200,000 for her heart operation. She thinks I don't know.", "엄마는 심장 수술비로 420만 원을 모아 뒀다. 내가 모르는 줄 안다."));
 
             // ---------------------------------------------------------------- 09:10 the plant
             yield return Beat(1, StoryPlace.Plant, "eye_plant", "line", () => music.Play(dayLoop, null, 1.5f));
             Deposit(StoryContent.Salary, L("Salary · Joint Yolk Department Fruit", "급여 · 조인트 요크 디파트먼트 프루트"), "09:00");
             yield return new WaitForSeconds(0.9f);
+            yield return Say("think", L("My salary is in. ₩2,450,000. By Sunday, two million of it is theirs.", "월급이 들어왔다. 245만 원. 일요일이면 그중 200만 원은 그 사람들 몫이다."));
             Enter("oh", "oh");
             yield return Say("oh", L("Han Doyun! Shift lead, starting Monday. Three years on Line 2 without a single bad batch. You earned it.", "한도윤! 월요일부터 조장이다. 2라인에서 3년 동안 불량 한 번 없었잖아. 네가 해낸 거야."));
             yield return Say("doyun", L("Thank you, Manager Oh.", "감사합니다, 반장님."));
@@ -297,12 +299,10 @@ namespace DontCallMe.Story
             yield return Message("mom", L("Doyun, Taemin's mother called yesterday and asked about your father's debt. I told her how much it was. She was so kind about it. Is that all right?", "도윤아, 어제 태민이 엄마가 전화해서 아버지 빚 얘기를 묻더라. 얼마인지 말해 줬어. 참 다정하게 들어 주더라. 괜찮은 거지?"), "12:31");
             if (Flag("loanReal"))
                 (ui.Phone.bank.notices ??= new List<string>()).Add(L("13 Nov · We received your refinancing inquiry. An adviser at the Guro branch will call you.", "11월 13일 · 대환대출 문의가 접수되었습니다. 구로지점 상담사가 연락드리겠습니다."));
-            yield return new WaitForSeconds(1.2f);
-            ShowNote(L("A call is coming. While the caller waits, you can check the phone: chats, contacts, the bank, CheckFirst.", "전화가 온다. 상대가 기다리는 동안 휴대폰을 확인할 수 있다. 채팅, 연락처, 은행, 체크퍼스트."));
-            yield return new WaitForSeconds(1.2f);
+            yield return new WaitForSeconds(2f);
             bool real = Flag("loanReal");
-            yield return Call(real ? StoryContent.LoanRealCall() : StoryContent.LoanScamCall());
-            ShowNote(null);
+            yield return Call(real ? StoryContent.LoanRealCall() : StoryContent.LoanScamCall(), hint:
+                              L("The caller is waiting. Before you answer, press Apps and look things up: chats, contacts, the bank, CheckFirst.", "상대가 기다린다. 대답하기 전에 '앱'을 눌러 확인해 보자. 채팅, 연락처, 은행, 체크퍼스트."));
             if (real)
             {
                 if (result == "book")
@@ -427,6 +427,10 @@ namespace DontCallMe.Story
                 (L("\"Of course. My treat.\"", "\"당연하지. 내가 살게.\""), 10));
             if (choice == 0)
                 flags["toldArin"] = true;
+            yield return Reply("arin", choice == 0 ? Truth() : L("Of course. My treat.", "당연하지. 내가 살게."), "23:42");
+            yield return Message("arin", choice == 0
+                ? L("Why didn't you say so? Stay where you are. I'm coming over.", "왜 이제 말해. 어디 가지 말고 있어. 내가 갈게.")
+                : L("Then I'm having dessert too. Sleep well, Doyun.", "그럼 나 디저트도 먹는다. 잘 자, 도윤아."), "23:43", read: true);
             yield return Message("seo", L("Mr. Han, I heard you had a hard day. Your father's lenders are difficult people. Call me anytime. I can help.", "한도윤 님, 오늘 힘든 하루였다고 들었어요. 아버님 채권자들이 만만한 사람들이 아니죠. 언제든 연락 주세요. 도와드릴 수 있어요."), "23:44", read: true);
             yield return Say("think", L("Heard? From whom?", "들었다고? 누구한테?"));
             yield return Message("unknown", L("You did well today, Doyun. Tomorrow will be harder.", "오늘 잘 버텼네, 도윤. 내일은 더 힘들 거야."), "23:46", read: true);
@@ -470,6 +474,25 @@ namespace DontCallMe.Story
             End();
         }
 
+        /// <summary>What Doyun writes to Arin when he tells her about the day: what went wrong in it, or what hangs over him when nothing did.</summary>
+        string Truth()
+        {
+            var said = new List<string> { L("Honestly, I'm not okay.", "솔직히 나 안 괜찮아.") };
+            if (Flag("paidLoan"))
+                said.Add(L("I sent ₩1,500,000 to a scammer at lunch.", "점심때 사기꾼한테 150만 원을 보냈어."));
+            if (Flag("movedSavings"))
+                said.Add(L("A fake detective got everything in my account.", "가짜 형사한테 속아서 통장에 있던 돈을 다 옮겼어."));
+            if (scammed > 0 && recovered > 0)
+                said.Add(lost > 0 ? L("The bank stopped some of it.", "은행이 일부는 막아 줬어.") : L("The bank stopped it just in time.", "은행이 겨우 막아 줬어."));
+            if (Flag("lent"))
+                said.Add(L("I lent Taemin my account, and now it's frozen.", "태민이한테 계좌를 빌려줬는데 지급정지됐어."));
+            if (Flag("momLost"))
+                said.Add(L("And Mom lost her operation money to a caller.", "엄마도 전화에 속아서 수술비를 잃었어."));
+            if (said.Count == 1)
+                said.Add(L("Dad's lenders want ₩2,000,000 by Sunday, and liars kept calling all day.", "일요일까지 아버지 빚 200만 원을 갚아야 하는데, 하루 종일 거짓말하는 전화만 왔어."));
+            return string.Join(" ", said);
+        }
+
         // ================================================================ the verbs
 
         // ---------------------------------------------------------------- places and people
@@ -491,6 +514,7 @@ namespace DontCallMe.Story
             card.SetShown(true);
             yield return new WaitForSeconds(0.5f);
             Clock(time);
+            bar.DropNote();
             bar.SetBeat(index);
             stage.Go(place);
             stage.View.Cut(stage.Mark(eye), stage.Mark(target));
@@ -711,14 +735,27 @@ namespace DontCallMe.Story
                 yield return Say(thread, body, true);
         }
 
+        /// <summary>Doyun writes back; read out in the box like the night's messages.</summary>
+        IEnumerator Reply(string thread, string body, string time)
+        {
+            Clock(time);
+            chats.Append(thread, new ChatMessage { when = Loc.Today + " " + time, text = body, outgoing = true }, true);
+            Sfx.Play(Sfx.Type, 0.7f);
+            Log("reply", $"{thread}: {(body.Length > 40 ? body.Substring(0, 40) : body)}");
+            Report("message:reply");
+            yield return Say("doyun", body, true);
+        }
+
         long Balance => bank.Main.balance;
 
-        void ShowMoney() => bar.SetMoney(Balance, frozen);
+        /// <param name="change">What has just come in or gone out: shown beside the balance for a moment.</param>
+        void ShowMoney(long change = 0) => bar.SetMoney(Balance, frozen, change);
 
         void Deposit(long amount, string from, string at)
         {
             bank.Deposit(amount, from, null, at);
-            ShowMoney();
+            Sfx.Play(Sfx.Success, 0.5f);
+            ShowMoney(amount);
         }
 
         void Pay(long amount, string holder, string bankName, string account)
@@ -726,15 +763,21 @@ namespace DontCallMe.Story
             bank.RecordTransfer(holder, bankName, account, amount);
             scammed += amount;
             Log("paid", $"{amount} {holder} · {bankName}");
-            ShowMoney();
+            ShowMoney(-amount);
         }
 
         void Chaos(int change, string why)
         {
             chaos = Mathf.Clamp(chaos + change, 0, 100);
             Log("chaos", $"{(change > 0 ? "+" : "")}{change} {why}");
-            bar.SetChaos(chaos, true);
+            bar.SetChaos(chaos, true, change);
+            if (chaosTold)
+                return;
+            chaosTold = true;
+            bar.Explain(L("Chaos: how far this day slips out of Doyun's hands. Lies and losses push it up. Honesty brings it down.", "혼돈: 오늘 하루가 도윤의 손에서 얼마나 벗어났는지. 거짓말과 손해는 올리고, 솔직함은 내린다."));
         }
+
+        bool chaosTold;
 
         // ---------------------------------------------------------------- calls
 
@@ -754,7 +797,8 @@ namespace DontCallMe.Story
         /// How it ended (a reply's id, "hangup", "timeout" or "heard") is in <see cref="result"/>.
         /// </summary>
         /// <param name="deadline">The caller goes at 17:00: the clock runs from 16:50 while they wait.</param>
-        IEnumerator Call(ConversationData call, bool deadline = false)
+        /// <param name="hint">A note from when the caller waits until the player opens an app or answers.</param>
+        IEnumerator Call(ConversationData call, bool deadline = false, string hint = null)
         {
             string id = call.name;
             boxWanted = false;
@@ -789,7 +833,10 @@ namespace DontCallMe.Story
                     Report("call:ask:" + id);
                     ui.Hud.Deadline.Show(deadline);
                     music.SetTension(deadline ? 0.6f : 0.5f);
+                    ShowNote(hint);
                 }
+                if (note != null && !(ui.PhoneView.Top is InCallView))
+                    ShowNote(null);
                 if (waiting && deadline && director.OnHold)
                 {
                     left = Mathf.Max(0f, left - Time.deltaTime);
@@ -808,6 +855,7 @@ namespace DontCallMe.Story
                 }
                 yield return null;
             }
+            ShowNote(null);
             ui.Hud.Deadline.Show(false);
             director.ExternalPressure = -1f;
             result = ended.timedOut ? "timeout" : ended.id;
@@ -935,6 +983,7 @@ namespace DontCallMe.Story
             var lines = dialled.call.nodes[0].lines;
             if (line != lines[lines.Count - 1])
                 return;
+            sheet.AddCall(dialled.contact.name, dialled.outcome, dialled.effect == RecoveryEffect.Stop ? "good" : dialled.effect == RecoveryEffect.Tell ? "told" : null);
             if (dialled.effect == RecoveryEffect.Stop && !stopped)
             {
                 stopped = true;
@@ -991,20 +1040,32 @@ namespace DontCallMe.Story
             Log("end");
             bool real = Flag("loanReal"), lent = Flag("lent");
             TakeLoanTurn(real);
-            var stats = new List<(string, string)>
+            // How it went, and why: what the chaos did, and what gave each caller away.
+            var stats = new List<(string, string, string)>
             {
-                (L("Chaos", "혼돈"), $"{chaos} / 100"),
-                (L("Money you can use", "쓸 수 있는 돈"), frozen ? L("Frozen", "지급정지") : FactText.Won(Balance)),
-                (L("Taemin's favor", "태민의 부탁"), lent ? L("You lent your account", "계좌를 빌려줬다") : L("You said no", "거절했다")),
+                (L("Chaos", "혼돈"), $"{chaos} / 100", Flag("toldArin")
+                    ? L("You told Arin the truth, and she came.", "아린에게 사실대로 말했고, 아린이 와 주었다.")
+                    : chaos < 50 ? L("Under 50, Arin sensed something and came.", "50보다 낮아서 아린이 걱정돼 와 주었다.")
+                                 : L("At 50 or more, with Arin told nothing, no one came.", "50 이상인데 아린에게 말하지도 않아서 아무도 오지 않았다.")),
+                (L("Money you can use", "쓸 수 있는 돈"), frozen ? L("Frozen", "지급정지") : FactText.Won(Balance), frozen
+                    ? L("Stolen money came in. A bank freezes any account it reaches.", "사기 피해금이 들어온 계좌는 은행이 바로 막는다.")
+                    : L("₩2,000,000 is due on Sunday.", "일요일까지 200만 원을 줘야 한다.")),
+                (L("Taemin's favor", "태민의 부탁"), lent ? L("You lent your account", "계좌를 빌려줬다") : L("You said no", "거절했다"),
+                    L("Lending an account is a crime, even to a friend.", "친구에게라도 계좌를 빌려주는 건 불법이다.")),
                 (L("12:30, the loan call", "12:30 대출 전화"), real
                     ? Flag("booked") ? L("The real bank: booked", "진짜 은행: 예약함") : L("The real bank: hung up", "진짜 은행: 끊음")
-                    : Flag("paidLoan") ? L("A scam: you paid", "사기: 돈을 보냄") : L("A scam: you hung up", "사기: 끊음")),
+                    : Flag("paidLoan") ? L("A scam: you paid", "사기: 돈을 보냄") : L("A scam: you hung up", "사기: 끊음"), real
+                    ? L("1599-0000 is the bank's own number, it knew your inquiry and it asked for no money.", "1599-0000은 은행 대표번호다. 내 문의를 알고 있었고 돈을 요구하지 않았다.")
+                    : L("A three-day-old 070 number, and a repayment into a person's account. No bank works that way.", "개통 3일 된 070 번호에, 개인 계좌로 갚으라는 말. 그런 은행은 없다.")),
                 (L("16:50, the police call", "16:50 경찰 전화"), lent
                     ? Flag("cooperated") ? L("The real police: you'll go", "진짜 경찰: 가기로 함") : L("The real police: you dodged", "진짜 경찰: 피함")
-                    : Flag("movedSavings") ? L("A fake: you moved your savings", "가짜: 예금을 옮김") : L("A fake: you hung up", "가짜: 끊음")),
+                    : Flag("movedSavings") ? L("A fake: you moved your savings", "가짜: 예금을 옮김") : L("A fake: you hung up", "가짜: 끊음"), lent
+                    ? L("The station's own line. The detective asked for nothing by phone, only to come in.", "경찰서 번호였고, 전화로는 아무것도 요구하지 않고 직접 오라고만 했다.")
+                    : L("Real police never have you move money or keep a secret from your family.", "진짜 경찰은 돈을 옮기라고도, 가족에게 숨기라고도 하지 않는다.")),
                 (L("19:00, the money", "19:00 돈"), Flag("momLost") ? L("Mom's savings are gone", "엄마의 예금을 잃음")
                     : flags.ContainsKey("saved") ? recovered > 0
-                        ? L($"Stopped {FactText.Won(recovered)}", $"{FactText.Won(recovered)} 막음") : L($"Lost {FactText.Won(lost)}", $"{FactText.Won(lost)} 잃음") : L("Mom's savings are safe", "엄마의 예금을 지킴")),
+                        ? L($"Stopped {FactText.Won(recovered)}", $"{FactText.Won(recovered)} 막음") : L($"Lost {FactText.Won(lost)}", $"{FactText.Won(lost)} 잃음") : L("Mom's savings are safe", "엄마의 예금을 지킴"),
+                    L("The bank, 112 and 1332 can stop a payment. The first minutes count.", "은행, 112, 1332가 송금을 막을 수 있다. 처음 몇 분이 중요하다.")),
             };
             minutes = Mathf.Round((Time.realtimeSinceStartup - startedAt) / 6f) / 10f;
             var card = new StoryEndCard(stats, Answer, () => SaveResults(true), Again, ToMenu);

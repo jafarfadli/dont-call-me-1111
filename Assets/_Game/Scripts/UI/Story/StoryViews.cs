@@ -20,6 +20,7 @@ namespace DontCallMe.UI
         readonly Label moneyValue;
         readonly VisualElement chaos;
         readonly VisualElement chaosFill;
+        VisualElement note;
 
         public StoryBar(IReadOnlyList<(string time, string label)> beats)
         {
@@ -63,15 +64,18 @@ namespace DontCallMe.UI
             }
         }
 
-        public void SetMoney(long balance, bool frozen)
+        /// <param name="change">What has just come in or gone out (0: nothing).</param>
+        public void SetMoney(long balance, bool frozen, long change = 0)
         {
             moneyLabel.text = frozen ? Loc.T("Nuri Bank · frozen") : Loc.T("Nuri Bank");
             moneyValue.text = FactText.Won(balance);
             money.EnableInClassList("story-money--frozen", frozen);
+            if (change != 0)
+                Changed(money, (change > 0 ? "+" : "-") + FactText.Won(Math.Abs(change)), change > 0);
         }
 
         /// <param name="bump">It just changed: the meter jumps.</param>
-        public void SetChaos(int value, bool bump)
+        public void SetChaos(int value, bool bump, int change = 0)
         {
             chaosFill.style.width = Length.Percent(value);
             chaos.EnableInClassList("story-chaos--high", value >= 50);
@@ -79,6 +83,39 @@ namespace DontCallMe.UI
                 return;
             chaos.AddToClassList("story-chaos--bump");
             chaos.schedule.Execute(() => chaos.RemoveFromClassList("story-chaos--bump")).ExecuteLater(220);
+            if (change != 0)
+                Changed(chaos, (change > 0 ? "+" : "") + change, change < 0);
+        }
+
+        /// <summary>By how much a number changed: a small tag under it for as long as it takes to notice.</summary>
+        static void Changed(VisualElement under, string text, bool good)
+        {
+            under.Q(className: "story-change")?.RemoveFromHierarchy();
+            var tag = UIKit.Text(text, "story-change", good ? "story-change--good" : "story-change--bad");
+            tag.pickingMode = PickingMode.Ignore;
+            under.Add(tag);
+            tag.schedule.Execute(() => tag.AddToClassList("story-change--on")).ExecuteLater(30);
+            tag.schedule.Execute(() => tag.RemoveFromClassList("story-change--on")).ExecuteLater(3000);
+            tag.schedule.Execute(tag.RemoveFromHierarchy).ExecuteLater(3400);
+        }
+
+        /// <summary>What the meter means, on a note under it, the first time it moves.</summary>
+        public void Explain(string text)
+        {
+            note = UIKit.Div("story-note", "story-note--chaos");
+            note.Add(UIKit.Balanced(UIKit.Text(text, "story-note__text")));
+            note.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
+            Root.Add(note);
+            note.schedule.Execute(() => note.AddToClassList("story-note--in")).ExecuteLater(500);
+            note.schedule.Execute(() => note.RemoveFromClassList("story-note--in")).ExecuteLater(11000);
+            note.schedule.Execute(DropNote).ExecuteLater(11600);
+        }
+
+        /// <summary>Takes the note away: the day goes on, and the phone's notices come up in its place.</summary>
+        public void DropNote()
+        {
+            note?.RemoveFromHierarchy();
+            note = null;
         }
     }
 
@@ -243,6 +280,7 @@ namespace DontCallMe.UI
         readonly Label lost;
         readonly Label left;
         readonly Label status;
+        readonly VisualElement calls;
         readonly Button done;
 
         public RecoverySheet(string title, string intro, string risk)
@@ -267,6 +305,8 @@ namespace DontCallMe.UI
             Root.Add(legend);
             status = UIKit.Balanced(UIKit.Text(Loc.T("Call from the phone's contacts, or with the number keys. The clock keeps running while you talk."), "story-recovery__status"));
             Root.Add(status);
+            calls = UIKit.Div("story-recovery__calls");
+            Root.Add(calls);
             done = UIKit.Btn(Loc.T("Done"), () => DoneClicked?.Invoke(), "btn--green");
             done.SetEnabled(false);
             Root.Add(done);
@@ -294,6 +334,16 @@ namespace DontCallMe.UI
             status.text = UIKit.KeepTogether(text);
             status.EnableInClassList("story-recovery__status--good", tone == "good");
             status.EnableInClassList("story-recovery__status--bad", tone == "bad");
+        }
+
+        /// <summary>A call that has been made: who, and what came of it.</summary>
+        /// <param name="tone">"good" (the money stops), "told" (someone knows) or null (nobody there).</param>
+        public void AddCall(string who, string outcome, string tone)
+        {
+            var row = UIKit.Div("story-recovery__call");
+            row.Add(UIKit.Div("story-recovery__dot", tone != null ? "story-recovery__dot--" + tone : null));
+            row.Add(UIKit.Text($"<b>{who}</b>  {outcome}", "story-recovery__outcome"));
+            calls.Add(row);
         }
 
         public void SetDone(bool on) => done.SetEnabled(on);
@@ -365,8 +415,9 @@ namespace DontCallMe.UI
     {
         public VisualElement Root { get; }
 
+        /// <param name="stats">How the day went: each with what it was, how it ended and why.</param>
         /// <param name="answer">Called with "chapter2", "suspect" or "notes" and the answer as shown.</param>
-        public StoryEndCard(IReadOnlyList<(string label, string value)> stats, Action<string, string> answer, Action save, Action again, Action menu)
+        public StoryEndCard(IReadOnlyList<(string label, string value, string why)> stats, Action<string, string> answer, Action save, Action again, Action menu)
         {
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper", "story-card", "story-end");
@@ -374,11 +425,12 @@ namespace DontCallMe.UI
             box.Add(UIKit.Text(Loc.T("The scammers know what you did."), "story-card__title"));
             box.Add(UIKit.Balanced(UIKit.Text(Loc.T("Chapter 2 starts on the same morning. The scams will not come back the same way."), "modal__text")));
             var grid = UIKit.Div("results__grid");
-            foreach (var (label, value) in stats)
+            foreach (var (label, value, why) in stats)
             {
                 var cell = UIKit.Div("results__cell", "story-end__cell");
                 cell.Add(UIKit.Text(label, "results__label"));
                 cell.Add(UIKit.Text(value, "story-end__value"));
+                cell.Add(UIKit.Balanced(UIKit.Text(why, "story-end__why")));
                 grid.Add(cell);
             }
             box.Add(grid);
@@ -390,6 +442,7 @@ namespace DontCallMe.UI
             notes.textEdition.placeholder = Loc.T("Anything confusing, or anything you loved? (optional)");
             notes.RegisterValueChangedCallback(e => answer("notes", e.newValue));
             box.Add(notes);
+            box.Add(UIKit.Text(Loc.T("\"Save results\" writes your choices and answers to a file for the people who make this game. Nothing is sent by itself."), "story-card__note"));
             var buttons = UIKit.Div("modal__buttons");
             buttons.Add(UIKit.Btn(Loc.T("Main menu"), menu));
             buttons.Add(UIKit.Btn(Loc.T("Save results"), save, "btn--blue"));
