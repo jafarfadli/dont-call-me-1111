@@ -118,14 +118,17 @@
     transition-duration: 0.08s;
 }
 
-/* Unity's default theme paints a grey box behind a button under the pointer, pressed or disabled; the drawn
-   buttons have none. (Its rules count two states, so these do too.) */
+/* Unity's default theme paints a grey box behind a button under the pointer, pressed or disabled, and greys its
+   border; the drawn buttons have neither. (Its rules count two states, so these do too.) A button with a border or
+   a colour of its own (the skip button, the notebook's stamps, the slip on the video call) says both again for
+   :enabled:hover and :enabled:active. The same goes for the sliders' groove and knob and for a text field's border. */
 .btn:enabled:hover,
 .btn:enabled:active,
 .btn:enabled:focus,
 .start-btn:enabled:hover,
 .start-btn:enabled:active,
-.nb-unpin:enabled:hover {
+.nb-unpin:enabled:hover,
+.nb-unpin:enabled:active {
     background-color: rgba(0, 0, 0, 0);
 }
 

@@ -502,6 +502,11 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
 }
 
+/* Blue like the pen while something can be typed in it. */
+.pcheck__field:enabled:hover > .unity-text-field__input { border-color: var(--ink); }
+.pcheck__field:enabled:focus > .unity-text-field__input,
+.pcheck__field > .unity-text-field__input:enabled:focus { border-color: #264296; }
+
 .pcheck__card {
     margin: 6px 2px;
     padding: 12px 14px;
@@ -642,6 +647,10 @@
     color: var(--ink);
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
 }
+
+.story-end__notes:enabled:hover > .unity-text-field__input { border-color: var(--ink); }
+.story-end__notes:enabled:focus > .unity-text-field__input,
+.story-end__notes > .unity-text-field__input:enabled:focus { border-color: #264296; }
 
 /* The note while the first caller waits, and the one that says what the chaos is. */
 

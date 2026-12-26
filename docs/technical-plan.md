@@ -509,7 +509,9 @@ Assets/_Game/
     Fonts/      OFL fonts with their licences, generated font assets
     Sprites/    Generated 9-slice frames, icons, portraits, document images, the phone and the hand,
                 call buttons, status icons, app tiles, the title logo and the menu icons
-    Uss/        Theme.uss plus Phone, Panels, Call and Menus style sheets
+    Uss/        Theme.uss plus Phone, Panels, Call, Menus, Training and Story style sheets (a real Button, Slider or
+                TextField with colours of its own repeats them for :enabled:hover, :enabled:active and :enabled:focus,
+                or Unity's default theme repaints them)
     Settings/   Panel settings, text settings, theme style sheet, UISkin (every UI texture by name)
   Audio/
     Music/      Generated loops (Tools/Audio/music.py)

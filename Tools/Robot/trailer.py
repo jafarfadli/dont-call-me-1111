@@ -135,6 +135,8 @@ def cut(lang):
         Shot("video", "line:0-0.1", "said:0+0.05", view=((0.5, 0.48, 1.0), (0.61, 0.40, 1.45))),
         Card([t("IS THAT", "정말"), t("REALLY HER?", "유나일까?")], 3),
         Shot("video", "wave+0.6", beats=8, view=((0.60, 0.52, 1.25), (0.815, 0.45, 2.15))),
+        # The player looks closely, and says what is there.
+        Shot("video", "sight+0.35", beats=5, view=((0.80, 0.55, 1.75), (0.815, 0.60, 2.0))),
         Card([t("EIGHT CALLS", "전화 여덟 통"), t("BACK TO BACK", "쉬지 않고")], 3),
         Shot("training", "line:1-0.1", beats=6, view=((0.5, 0.45, 1.0), (0.34, 0.36, 1.4))),
         # The Story: his brother needs money, the money is gone, Arin comes, Mom sits up late, it snows, somebody has been

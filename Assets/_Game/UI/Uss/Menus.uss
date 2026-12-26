@@ -558,7 +558,9 @@
     height: 34px;
 }
 
-.dcm-slider .unity-base-slider__tracker {
+.dcm-slider .unity-base-slider__tracker,
+.dcm-slider .unity-base-slider__tracker:enabled:hover,
+.dcm-slider .unity-base-slider__tracker:enabled:focus {
     height: 14px;
     margin-top: -7px;
     background-color: #E3D3B2;
@@ -578,8 +580,10 @@
     border-radius: 15px;
 }
 
-.dcm-slider .unity-base-slider__dragger:hover {
+.dcm-slider .unity-base-slider__dragger:enabled:hover,
+.dcm-slider .unity-base-slider__dragger:enabled:active {
     background-color: #F0BB59;
+    border-color: var(--ink);
 }
 
 .dcm-slider .unity-base-slider__dragger-border {

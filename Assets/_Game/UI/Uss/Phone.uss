@@ -840,7 +840,8 @@
     transition-duration: 0.1s;
 }
 
-.sight__note:hover { background-color: #FFF1B8; translate: 2px 0; }
+.sight__note:enabled:hover { background-color: #FFF1B8; border-color: #264296; translate: 2px 0; }
+.sight__note:enabled:active { background-color: #FFE48A; border-color: #264296; translate: 2px 0; }
 
 .sight__text {
     font-size: 18px;
@@ -861,7 +862,7 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
 }
 
-.sight__later:hover { color: #17121A; background-color: rgba(26, 22, 32, 0.08); }
+.sight__later:enabled:hover, .sight__later:enabled:active { color: #17121A; background-color: rgba(26, 22, 32, 0.08); }
 
 /* The buttons too, on a dark band from edge to edge: their names have to be readable over any clothes. All three in one
    row, so that they leave most of the picture alone. */

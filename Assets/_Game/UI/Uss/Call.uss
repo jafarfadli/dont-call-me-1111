@@ -65,7 +65,8 @@
 
 .skip-btn--on { display: flex; }
 
-.skip-btn:enabled:hover { background-color: #FFF7E4; }
+.skip-btn:enabled:hover { background-color: #FFF7E4; border-color: var(--ink); }
+.skip-btn:enabled:active { background-color: #F0E2C2; border-color: var(--ink); }
 
 .skip-btn__text {
     font-size: 19px;
@@ -1329,13 +1330,22 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
 }
 
-.nb-stamp-btn:enabled:hover { background-color: #FFFFFF; }
-.nb-stamp-btn--true { color: #3F7F3A; border-color: #3F7F3A; }
-.nb-stamp-btn--false { color: var(--red); border-color: var(--red); }
+.nb-stamp-btn--true,
+.nb-stamp-btn--true:enabled:hover,
+.nb-stamp-btn--true:enabled:active { color: #3F7F3A; border-color: #3F7F3A; }
+.nb-stamp-btn--false,
+.nb-stamp-btn--false:enabled:hover,
+.nb-stamp-btn--false:enabled:active { color: var(--red); border-color: var(--red); }
+.nb-stamp-btn--true:enabled:hover { background-color: #E7F1E0; }
+.nb-stamp-btn--true:enabled:active { background-color: #CFE3C4; }
+.nb-stamp-btn--false:enabled:hover { background-color: #FBE7E0; }
+.nb-stamp-btn--false:enabled:active { background-color: #F3CDC2; }
 .nb-stamp-btn--true.nb-stamp-btn--on,
-.nb-stamp-btn--true.nb-stamp-btn--on:enabled:hover { background-color: #3F7F3A; color: #FFFFFF; }
+.nb-stamp-btn--true.nb-stamp-btn--on:enabled:hover,
+.nb-stamp-btn--true.nb-stamp-btn--on:enabled:active { background-color: #3F7F3A; color: #FFFFFF; }
 .nb-stamp-btn--false.nb-stamp-btn--on,
-.nb-stamp-btn--false.nb-stamp-btn--on:enabled:hover { background-color: var(--red); color: #FFFFFF; }
+.nb-stamp-btn--false.nb-stamp-btn--on:enabled:hover,
+.nb-stamp-btn--false.nb-stamp-btn--on:enabled:active { background-color: var(--red); color: #FFFFFF; }
 
 .nb-claim__wait {
     flex-shrink: 1;
@@ -1384,7 +1394,8 @@
     border-radius: 0;
 }
 
-.nb-unpin:hover { color: var(--ink); border-color: var(--ink); }
+.nb-unpin:enabled:hover,
+.nb-unpin:enabled:active { color: var(--ink); border-color: var(--ink); }
 
 /* Caller lines in the transcript, on a Write day. */
 

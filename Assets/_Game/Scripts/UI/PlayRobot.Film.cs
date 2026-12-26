@@ -361,7 +361,14 @@ namespace DontCallMe.UI
             Note("wave");
             yield return Wait(1f);
             yield return Until(() => Calls.OnHold && Ui.Transcript.HasQuestions, 25f, "the answer");
+            yield return Wait(1f);
+            // What was that? The robot looks at the still and writes down what it sees.
+            yield return Click(Root.Q(className: "video__still"));
+            Note("sight");
             yield return Wait(1.5f);
+            yield return Click(Root.Query<Button>(className: "sight__note").ToList().Skip(1).FirstOrDefault(), 0.4f);
+            Note("seen");
+            yield return Wait(2.5f);
             Cut("video");
         }
 
