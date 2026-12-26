@@ -104,7 +104,7 @@ namespace DontCallMe.UI
             header.Add(rec);
             Root.Add(header);
 
-            log = UIKit.StaysAtEnd(new ScrollView(ScrollViewMode.Vertical));
+            log = UIKit.StaysAtEnd(UIKit.SteadyWidth(new ScrollView(ScrollViewMode.Vertical)));
             log.AddToClassList("transcript__log");
             log.contentContainer.AddToClassList("transcript__content");
             log.horizontalScrollerVisibility = ScrollerVisibility.Hidden;

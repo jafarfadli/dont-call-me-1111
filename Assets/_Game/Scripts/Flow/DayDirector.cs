@@ -57,6 +57,8 @@ namespace DontCallMe.Flow
         bool subscribed;
         float decidedMinutes = -1f;
         string decidedAt;
+        /// <summary>The caller's deadline passed before the player had decided.</summary>
+        bool tooLate;
         TutorialGuide tutorial;
         DayCardView dayCard;
 
@@ -414,7 +416,9 @@ namespace DontCallMe.Flow
 
             if (left <= 0f)
             {
+                tooLate = true;
                 StopInvestigation();
+                ui.Hud.Deadline.Over();
                 director.Timeout();
             }
         }
@@ -428,7 +432,8 @@ namespace DontCallMe.Flow
                 decidedAt = GameClock.Now;
             }
             Current = Phase.Ending;
-            ui.Hud.Deadline.Show(false);
+            if (!tooLate)
+                ui.Hud.Deadline.Show(false);
             director.ExternalPressure = -1f;
             music?.SetTension(0f);
         }

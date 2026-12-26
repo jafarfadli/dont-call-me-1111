@@ -101,7 +101,7 @@ namespace DontCallMe.UI
                 }
                 page.Add(Row(c));
             }
-            page.Add(UIKit.Text(Loc.T("Most cases come in two versions: the same caller and the same words, once a scam and once real. Play a day again to meet the other one."), "casebook__note"));
+            page.Add(UIKit.Balanced(UIKit.Text(Loc.T("Most cases come in two versions: the same caller and the same words, once a scam and once real. Play a day again to meet the other one."), "casebook__note")));
             return page;
         }
 
@@ -173,9 +173,9 @@ namespace DontCallMe.UI
                 return card;
             }
             card.Add(UIKit.Text(t.name, "trick-card__name"));
-            card.Add(UIKit.Text(t.how, "trick-card__how"));
+            card.Add(UIKit.Balanced(UIKit.Text(t.how, "trick-card__how")));
             card.Add(UIKit.Text(Loc.T("THE TELL"), "trick-card__label"));
-            card.Add(UIKit.Text(t.tell, "trick-card__tell"));
+            card.Add(UIKit.Balanced(UIKit.Text(t.tell, "trick-card__tell")));
             var found = CaseBook.Find(catalog, caught.day, caught.scenario);
             card.Add(UIKit.Text(found != null ? Loc.F("Caught on Day {0}  ·  {1}", caught.day, found.Title) : Loc.F("Caught on Day {0}", caught.day), "trick-card__caught"));
             return card;

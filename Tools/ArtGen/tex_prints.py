@@ -23,6 +23,7 @@ RED_PEN = hexc("C23B32")
 GOTHIC = "AppleSDGothicNeo.ttc"   # index 0 regular, 6 bold
 MYUNGJO = "AppleMyungjo.ttf"
 HAND_KO = "Gaegu-Bold.ttf"   # Korean handwriting, from the game's fonts
+POSTER_KO = "DoHyeon-Regular.ttf"   # Korean posters' large letters, from the game's fonts
 
 
 def paper_tone(img, seed, amount=0.08):
@@ -95,23 +96,48 @@ def gothic(cv, size, bold=False):
 # ---------------------------------------------------------------- newspaper
 
 # Where a headline may break. A line should not end in the first group ("the / rent", "안 / 내면"), nor start with the
-# second ("한 / 뒤에도"); it starts well with the third.
-HOLD_NEXT = set("a an the to of on in at by for and or but with from as if go we you i he she they it my your his her our their 안 못 더 한 두 세 석 몇 새 가짜 진짜".split())
-HOLD_BEFORE = set("뒤 뒤에 뒤에도 전 전에 전까지 때 적 수 것 치 않은 않는 낸 온 원 원을 원이".split())
+# second ("한 / 뒤에도", "신청해 / 준"); it starts well with the third.
+HOLD_NEXT = set(("a an the to of on in at by for and or but with from as if go we you i he she they it my your his her our their "
+                 "before after until into about than no not "
+                 "안 못 더 한 두 세 석 몇 새 가짜 진짜 이 그 저 제 내 네 첫 다른 모든 어느 무슨 어떤 아무 여러 이런 그런 저런").split())
+HOLD_BEFORE = set((
+    "뒤 뒤에 뒤에도 전 전에 전까지 때 적 수 것 치 않은 않는 낸 온 원 원을 원이 "
+    "준 준다 줄 주는 주신 주고 줘 줬다 줬어 줬어요 주었다 주세요 달라 달라는 달라고 드릴게요 드려요 드립니다 본 볼 봐 봐요 보세요 보자 보라 본다 봤다 두었다 뒀다 둔 두자 두세요 "
+    "있다 있는 있던 있고 있었다 있어요 있습니다 있음 없다 없는 없던 없고 없었다 없어요 없습니다 않다 않고 않았다 않아요 않습니다 싶다 싶은 싶으면 "
+    "한다 했다 하라 하라고 하는 하세요 합니다 했어요 된다 된 됐다 돼요 됩니다 때문에 때문인데 위해 위한 통해 대해 대한 따라 따르면 덕분에 동안 이후 사이 사이에 "
+    "것이다 것은 것을 것이 것도 것인지는 겁니다 거야 거예요 게 뿐 뿐이다 씨 씨는 씨가").split())
+# A verb that waits for another one ("may / call you").
+HELPING = set("is are was were be been has have had will can could would should must may might".split())
 GOOD_START = set("and or but that who when while after as through".split())
+
+
+# In Korean a line ends well after a place, a time, a person and a verb that goes on ("-고", "-면"), badly between an object
+# and its verb or a describing word and its noun ("Tab을 / 눌러", "받는 / 택시").
+GOES_ON = re.compile(r"(?:에게|에서|에|으로|(?<![신사광경창최재])고|(?<![약지찰청인부문고])서|며|(?<![화라정측반장])면|지만|는데|니까|도록|\))$")
+WANTS = re.compile(r"(?:[을를]|(?:하|되|있|없|받|않|싶|찾|묻|믿|맞|모르|보내|나오|부르|(?<!아)내)는|[한된던]|적힌|실린|받은|찍힌|만든)$")
 
 
 def break_cost(before, after):
     """How badly a headline reads when it breaks between these words: the lower, the more a reader would pause there.
-    The game's own headlines break by the same rules (UIKit.BreakCost)."""
+    The game's own texts break by the same rules (UIKit.BreakCost); only there, a name stays whole too: a headline
+    printed here is in capitals."""
     last, first = before[-1], after[0].lower()
     cost = 0.0
-    if re.search(r"[.?!][\"')]*$", last):
+    ends = re.compile(r"(?<!\bmr)(?<!\bmrs)(?<!\bms)(?<!\bdr)(?<!\b[ap]\.m)[.?!][\"')]*$", re.I)
+    if ends.search(last):
         cost -= 0.55
     elif re.search(r"[,:;][\"')]*$", last):
         cost -= 0.35
-    elif re.search(r"(에게|에서|에|면)$", last):
-        cost -= 0.1
+    else:
+        if GOES_ON.search(last):
+            cost -= 0.1
+        elif WANTS.search(last):
+            cost += 0.1
+        # The first word of a sentence left behind at the end of a line, or its last one alone at the start of the next.
+        if len(before) > 1 and ends.search(before[-2]):
+            cost += 0.25
+        if len(after) > 1 and ends.search(first):
+            cost += 0.2
     waiting = ""
     for word in before:
         if word[0] in "\"'" and not waiting:
@@ -122,6 +148,8 @@ def break_cost(before, after):
         cost += 0.5                      # in the middle of a quotation
     if last.lower() in HOLD_NEXT:
         cost += 0.2
+    elif last.lower() in HELPING:
+        cost += 0.1
     if first in HOLD_BEFORE:
         cost += 0.2
     if first in GOOD_START:
@@ -643,10 +671,10 @@ def labels_image(lang="en"):
     cv.poly([(cx - 20, y0 + 100), (cx - 14, y0 + 84), (cx + 14, y0 + 84), (cx + 20, y0 + 100)], fill=hexc("6B5B6E"))
     if ko:
         cv.text((cx, y0 + 132), "김지우", gothic(cv, 30, True), (240, 236, 228), anchor="mm")
-        cv.text((cx, y0 + 168), "Touch ID 또는 암호 입력", gothic(cv, 18), (220, 226, 236), anchor="mm")
+        cv.text((cx, y0 + 168), "지문 또는 암호 입력", gothic(cv, 18), (220, 226, 236), anchor="mm")
     else:
         cv.text((cx, y0 + 132), "Kim Jiwoo", cv.font("Arial Rounded Bold.ttf", 30), (240, 236, 228), anchor="mm")
-        cv.text((cx, y0 + 166), "Touch ID or Enter Password", cv.font("Arial.ttf", 18), (220, 226, 236), anchor="mm")
+        cv.text((cx, y0 + 166), "Fingerprint or password", cv.font("Arial.ttf", 18), (220, 226, 236), anchor="mm")
 
     x0, y0, x1, y1 = R["thermostat"]
     cv.rect(x0, y0, x1, y1, fill=hexc("E8E4DA"))
@@ -733,6 +761,7 @@ def room_prints():
     os.makedirs(ROOM_GAME, exist_ok=True)
     drawn = []
     for name, img in (("T_Notes_Atlas_ko", notes_image("ko")), ("T_Labels_Atlas_ko", labels_image("ko")),
+                      ("T_Posters_Atlas_ko", posters_image("ko")),
                       ("T_Calendar_ko", calendar_image(lang="ko")), ("T_Calendar_moved", calendar_image(dentist_moved_to=22)),
                       ("T_Calendar_moved_ko", calendar_image(lang="ko", dentist_moved_to=22))):
         drawn.append(os.path.join(ROOM_GAME, name + ".jpg"))
@@ -743,7 +772,13 @@ def room_prints():
 # ---------------------------------------------------------------- posters, rug, clock, TV, books, leaves
 
 def posters_atlas():
-    """Four fictional posters, 512 x 1024 each (layout: atlas.POSTERS)."""
+    return save(posters_image(), "T_Posters_Atlas")
+
+
+def posters_image(lang="en"):
+    """Three fictional posters and Jiwoo's timetable, 512 x 1024 each (layout: atlas.POSTERS). The posters say the same in
+    both languages, the player's own in large letters."""
+    korean = lang == "ko"
     w, h = atlas.SIZES["posters"]
     cv = Canvas(w, h, ss=2, bg=(240, 236, 228))
     rng = np.random.default_rng(8)
@@ -755,11 +790,18 @@ def posters_atlas():
         cv.line([(x0 + 60 + k * 45, 120), (x0 + 40 + k * 45, 560)], hexc("3E5476"), 5)
     cv.poly([(x0 + 150, 330), (x0 + 256, 200), (x0 + 362, 330)], fill=hexc("2F3A52"), outline=INK, width=3)
     cv.line([(x0 + 256, 330), (x0 + 256, 470), (x0 + 236, 490)], INK, 8)
-    cv.text((x0 + 256, 640), "THE RAINY", cv.font("DIN Condensed Bold.ttf", 96), hexc("2F3A52"), anchor="mm")
-    cv.text((x0 + 256, 730), "SEASONS", cv.font("DIN Condensed Bold.ttf", 96), hexc("2F3A52"), anchor="mm")
-    cv.text((x0 + 256, 820), "LIVE IN HONGDAE", cv.font("Arial Black.ttf", 30), hexc("C8453A"), anchor="mm")
-    cv.text((x0 + 256, 870), "2026.11.07  SAT  19:00  ·  ROLLING HALL", cv.font("Arial Bold.ttf", 16), INK, anchor="mm")
-    cv.text((x0 + 256, 920), "비 오는 계절 단독 공연", gothic(cv, 22, True), INK, anchor="mm")
+    if korean:
+        cv.text((x0 + 256, 636), "비 오는", cv.font(POSTER_KO, 104), hexc("2F3A52"), anchor="mm")
+        cv.text((x0 + 256, 736), "계절", cv.font(POSTER_KO, 104), hexc("2F3A52"), anchor="mm")
+        cv.text((x0 + 256, 826), "홍대 단독 공연", gothic(cv, 32, True), hexc("C8453A"), anchor="mm")
+        cv.text((x0 + 256, 874), "2026. 11. 7. 토  19:00  ·  파도홀", gothic(cv, 19, True), INK, anchor="mm")
+        cv.text((x0 + 256, 922), "THE RAINY SEASONS", cv.font("DIN Condensed Bold.ttf", 30), INK, anchor="mm")
+    else:
+        cv.text((x0 + 256, 640), "THE RAINY", cv.font("DIN Condensed Bold.ttf", 96), hexc("2F3A52"), anchor="mm")
+        cv.text((x0 + 256, 730), "SEASONS", cv.font("DIN Condensed Bold.ttf", 96), hexc("2F3A52"), anchor="mm")
+        cv.text((x0 + 256, 820), "LIVE IN HONGDAE", cv.font("Arial Black.ttf", 30), hexc("C8453A"), anchor="mm")
+        cv.text((x0 + 256, 870), "2026.11.07  SAT  19:00  ·  PADO HALL", cv.font("Arial Bold.ttf", 16), INK, anchor="mm")
+        cv.text((x0 + 256, 920), "비 오는 계절 단독 공연", gothic(cv, 22, True), INK, anchor="mm")
     # 2: retro movie poster
     x0 = 512
     for i in range(24):
@@ -778,10 +820,16 @@ def posters_atlas():
     cv.rect(x0 + 235, 700, x0 + 285, 716, fill=hexc("F2ECDD"), outline=INK, width=2)
     for wx in (x0 + 185, x0 + 335):
         cv.ellipse(wx, 800, 24, 24, fill=INK)
-    cv.text((x0 + 256, 120), "MIDNIGHT", cv.font("DIN Condensed Bold.ttf", 110), hexc("F2ECDD"), anchor="mm")
-    cv.text((x0 + 256, 225), "TAXI", cv.font("DIN Condensed Bold.ttf", 110), hexc("E3B04A"), anchor="mm")
-    cv.text((x0 + 256, 300), "심야택시", gothic(cv, 40, True), hexc("F2ECDD"), anchor="mm")
-    cv.text((x0 + 256, 930), "IN THEATRES THIS WINTER", cv.font("Arial Bold.ttf", 20), hexc("F2ECDD"), anchor="mm")
+    if korean:
+        cv.text((x0 + 256, 112), "심야", cv.font(POSTER_KO, 118), hexc("F2ECDD"), anchor="mm")
+        cv.text((x0 + 256, 222), "택시", cv.font(POSTER_KO, 118), hexc("E3B04A"), anchor="mm")
+        cv.text((x0 + 256, 302), "MIDNIGHT TAXI", cv.font("DIN Condensed Bold.ttf", 40), hexc("F2ECDD"), anchor="mm")
+        cv.text((x0 + 256, 930), "올겨울 극장 개봉", gothic(cv, 26, True), hexc("F2ECDD"), anchor="mm")
+    else:
+        cv.text((x0 + 256, 120), "MIDNIGHT", cv.font("DIN Condensed Bold.ttf", 110), hexc("F2ECDD"), anchor="mm")
+        cv.text((x0 + 256, 225), "TAXI", cv.font("DIN Condensed Bold.ttf", 110), hexc("E3B04A"), anchor="mm")
+        cv.text((x0 + 256, 300), "심야택시", gothic(cv, 40, True), hexc("F2ECDD"), anchor="mm")
+        cv.text((x0 + 256, 930), "IN THEATRES THIS WINTER", cv.font("Arial Bold.ttf", 20), hexc("F2ECDD"), anchor="mm")
     # 3: Jeju travel poster
     x0 = 1024
     cv.rect(x0, 0, x0 + 512, h, fill=hexc("A9C4D4"))
@@ -795,31 +843,40 @@ def posters_atlas():
     for k in range(5):
         cv.ellipse(x0 + 80 + k * 90, 880, 34, 30, fill=hexc("E8883A"), outline=INK, width=2)
         cv.ellipse(x0 + 90 + k * 90, 852, 12, 6, fill=hexc("5E8A4E"), rot=-0.5)
-    cv.text((x0 + 256, 110), "JEJU", cv.font("Arial Black.ttf", 110), hexc("2F3A52"), anchor="mm")
-    cv.text((x0 + 256, 960), "제주 · ISLAND OF WIND", gothic(cv, 28, True), hexc("F2ECDD"), anchor="mm")
+    if korean:
+        cv.text((x0 + 256, 116), "제주", cv.font(POSTER_KO, 138), hexc("2F3A52"), anchor="mm")
+        cv.text((x0 + 256, 960), "JEJU · 바람의 섬", gothic(cv, 30, True), hexc("F2ECDD"), anchor="mm")
+    else:
+        cv.text((x0 + 256, 110), "JEJU", cv.font("Arial Black.ttf", 110), hexc("2F3A52"), anchor="mm")
+        cv.text((x0 + 256, 960), "제주 · ISLAND OF WIND", gothic(cv, 28, True), hexc("F2ECDD"), anchor="mm")
     # 4: class timetable
     x0 = 1536
     cv.rect(x0, 0, x0 + 512, h, fill=hexc("F6F1E4"))
-    cv.text((x0 + 256, 70), "2026 2학기 시간표", gothic(cv, 40, True), INK, anchor="mm")
-    days = ["", "월", "화", "수", "목", "금"]
-    cw, rh = 512 / 6, 110
-    for i, dname in enumerate(days):
-        cv.text((x0 + cw * i + cw / 2, 140), dname, gothic(cv, 24, True), INK, anchor="mm")
-    classes = {(1, 0): ("통계학", "C8653E"), (3, 0): ("통계학", "C8653E"), (2, 1): ("국문학", "4F6F98"),
-               (4, 1): ("국문학", "4F6F98"), (1, 2): ("디자인", "E3B04A"), (5, 3): ("세미나", "5E8A4E"),
-               (2, 4): ("영어", "A8473A"), (4, 3): ("디자인", "E3B04A")}
+    cv.text((x0 + 256, 70), "2026 2학기 시간표" if korean else "FALL 2026 TIMETABLE",
+            gothic(cv, 40, True) if korean else cv.font("DIN Condensed Bold.ttf", 54), INK, anchor="mm")
+    # The hours in a narrow column, the five days in the rest.
+    left, cw, rh = x0 + 58, 86, 110
+    for i, dname in enumerate("월 화 수 목 금".split() if korean else "MON TUE WED THU FRI".split()):
+        cv.text((left + cw * i + cw / 2, 140), dname, gothic(cv, 24, True) if korean else cv.font("DIN Condensed Bold.ttf", 30),
+                INK, anchor="mm")
+    subjects = {"stats": ("통계학", "STATS", "C8653E"), "lit": ("국문학", "LIT", "4F6F98"), "design": ("디자인", "DESIGN", "E3B04A"),
+                "seminar": ("세미나", "SEMINAR", "5E8A4E"), "english": ("영어", "ENGLISH", "A8473A")}
+    classes = {(0, 0): "stats", (2, 0): "stats", (1, 1): "lit", (3, 1): "lit", (0, 2): "design", (3, 3): "design",
+               (4, 3): "seminar", (1, 4): "english"}
     for r in range(6):
-        cv.text((x0 + cw / 2, 170 + r * rh + rh / 2), str(r + 1), gothic(cv, 24, True), INK, anchor="mm")
-        for c in range(1, 6):
-            bx, by = x0 + cw * c + 4, 170 + r * rh + 4
+        cv.text((x0 + 34, 170 + r * rh + rh / 2), str(r + 1), gothic(cv, 24, True), INK, anchor="mm")
+        for c in range(5):
+            bx, by = left + cw * c + 4, 170 + r * rh + 4
             cv.rect(bx, by, bx + cw - 8, by + rh - 8, outline=mix(INK, (246, 241, 228), 0.6), width=1)
             if (c, r) in classes:
-                name, col = classes[(c, r)]
+                name, english, col = subjects[classes[(c, r)]]
                 cv.rect(bx + 3, by + 3, bx + cw - 11, by + rh - 11, fill=hexc(col))
-                cv.text((bx + (cw - 8) / 2, by + (rh - 8) / 2), name, gothic(cv, 23, True), (250, 246, 236), anchor="mm")
+                cv.text((bx + (cw - 8) / 2, by + (rh - 8) / 2), name if korean else english,
+                        gothic(cv, 23, True) if korean else cv.font("DIN Condensed Bold.ttf", 25),
+                        INK if col == "E3B04A" else (250, 246, 236), anchor="mm")
     img = cv.result()
     arr = np.asarray(img).astype(np.float32) * (0.93 + 0.08 * fbm(w, h, 88))[..., None]
-    return save(Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)), "T_Posters_Atlas")
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 
 
 def rug_round(size=1024):

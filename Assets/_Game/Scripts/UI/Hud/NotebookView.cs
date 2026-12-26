@@ -95,7 +95,7 @@ namespace DontCallMe.UI
             facts.Add(Fact(Loc.T("Caller"), $"{callerTitle}\n{caller.number}"));
             c.Add(facts);
             if (notebook.WritesOwn)
-                c.Add(UIKit.Text(Loc.T("Write down what the caller claims: click their lines in the transcript."), "notebook__write"));
+                c.Add(UIKit.Balanced(UIKit.Text(Loc.T("Write down what the caller claims: click their lines in the transcript."), "notebook__write")));
             claimsBox = UIKit.Div("notebook__claims");
             c.Add(claimsBox);
             empty = UIKit.Text(Loc.T("Listen: what the caller claims goes here."), "notebook__empty");
@@ -170,7 +170,7 @@ namespace DontCallMe.UI
         {
             var row = UIKit.Div("notebook__fact");
             row.Add(UIKit.Text(label, "notebook__fact-label"));
-            row.Add(UIKit.Text(UIKit.KeepTogether(value, wide: true), "notebook__fact-value"));
+            row.Add(UIKit.Balanced(UIKit.Text(UIKit.KeepTogether(value, wide: true), "notebook__fact-value")));
             return row;
         }
 
@@ -442,7 +442,7 @@ namespace DontCallMe.UI
                 {
                     quoted = quote;
                     room = words.layout.width;
-                    words.text = UIKit.KeepTogether(quote);
+                    words.text = room > 1f ? UIKit.Broken(words, UIKit.KeepTogether(quote)) : UIKit.KeepTogether(quote);
                     high = room > 1f ? words.MeasureTextSize(words.text, room, MeasureMode.Exactly, 0f, MeasureMode.Undefined).y : 0f;
                 }
                 return Mathf.Max(24f, high) + 10f;
@@ -501,7 +501,7 @@ namespace DontCallMe.UI
                 box.Add(UIKit.Text(Loc.T("Other notes"), "nb-claim__quote"));
                 // On other days the caller has yet to say it; here the player has yet to write it down.
                 if (notebook.WritesOwn)
-                    box.Add(UIKit.Text(Loc.T("What did the caller say about this? Write that line down."), "nb-claim__hint", "nb-claim__hint--loose"));
+                    box.Add(UIKit.Balanced(UIKit.Text(Loc.T("What did the caller say about this? Write that line down."), "nb-claim__hint", "nb-claim__hint--loose")));
                 foreach (var f in loose)
                     box.Add(Filed(f));
                 claimsBox.Add(box);
@@ -577,7 +577,7 @@ namespace DontCallMe.UI
                 var names = new List<string>();
                 foreach (var p in places)
                     names.Add($"<nobr>{PlaceName(p)}</nobr>");
-                box.Add(UIKit.Text(Loc.T("Check: ") + string.Join(", ", names), "nb-claim__hint"));
+                box.Add(UIKit.Balanced(UIKit.Text(Loc.T("Check: ") + string.Join(", ", names), "nb-claim__hint")));
             }
 
             foreach (var f in filed)
@@ -615,7 +615,7 @@ namespace DontCallMe.UI
             var box = UIKit.Div("nb-claim", "nb-slot");
             var top = UIKit.Div("nb-claim__top");
             top.Add(UIKit.Text(number.ToString(), "nb-claim__n"));
-            top.Add(UIKit.Text(next ? Loc.T("Click a line the caller says to write it here.") : " ", "nb-slot__text"));
+            top.Add(UIKit.Balanced(UIKit.Text(next ? Loc.T("Click a line the caller says to write it here.") : " ", "nb-slot__text")));
             box.Add(top);
             box.Add(UIKit.Div("nb-slot__line"));
             return box;
@@ -661,9 +661,9 @@ namespace DontCallMe.UI
         static VisualElement Filed(FiledMark f)
         {
             var pin = UIKit.Div("nb-pin");
-            pin.Add(UIKit.Text(UIKit.KeepTogether(Short(f.text), wide: true), "nb-pin__text"));
+            pin.Add(UIKit.Balanced(UIKit.Text(UIKit.KeepTogether(Short(f.text), wide: true), "nb-pin__text")));
             if (!string.IsNullOrEmpty(f.where))
-                pin.Add(UIKit.Text(f.where, "nb-pin__where"));
+                pin.Add(UIKit.Balanced(UIKit.Text(f.where, "nb-pin__where")));
             return pin;
         }
 

@@ -337,8 +337,12 @@
     margin-left: 12px;
     font-size: 21px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
-    color: var(--red);
+    color: #B53A2C;
 }
+
+/* Darker as the ground gets redder: it is needed most when it would be read least. */
+.deadline--amber .deadline__left { color: #A8321F; }
+.deadline--red .deadline__left { color: #8E2318; }
 
 .deadline__bar {
     height: 14px;
@@ -956,7 +960,7 @@
 .btn.files-log--next { margin-left: 22px; }
 
 .btn.files-log:hover { color: var(--ink); border-color: var(--ink); scale: 1 1; }
-.btn.files-log:active { background-image: none; translate: 0 0; }
+.btn.files-log:active { background-image: none; translate: 0 0; color: var(--ink); border-color: var(--ink); }
 
 .casebook__day {
     font-size: 16px;
@@ -1237,11 +1241,11 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
-.day-pick__head {
+.day-pick__rank {
     flex-direction: row;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    margin-top: -4px;
 }
 
 .day-pick__new {
@@ -1269,7 +1273,6 @@
     font-size: 26px;
     letter-spacing: 6px;
     color: #A86A08;
-    margin-top: -4px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
@@ -1686,7 +1689,7 @@
     translate: 0 30px;
     transition-property: opacity, translate;
     transition-duration: 0.4s;
-    padding: 14px 20px 18px 20px;
+    padding: 14px 20px 16px 20px;
     background-color: #E9F0DA;
     border-width: 2px;
     border-color: var(--ink);
@@ -1714,7 +1717,7 @@
     margin-top: 2px;
 }
 
-.end-rule__foot { flex-direction: row; justify-content: space-between; align-items: center; }
+.end-rule__foot { flex-direction: row; justify-content: space-between; align-items: center; margin-top: 5px; }
 
 .btn.files-log.end-rule__help { font-size: 16px; padding: 2px 4px; margin: 0; color: #2C6628; border-color: #2C6628; }
 .btn.files-log.end-rule__help:hover { color: var(--ink); border-color: var(--ink); }

@@ -213,6 +213,17 @@ namespace DontCallMe.UI
                 Root.style.scale = StyleKeyword.Null;
             }
         }
+
+        /// <summary>The deadline has passed: the box says so, with its bar run out, instead of leaving without a word.</summary>
+        public void Over()
+        {
+            left.text = Loc.T("Time's up");
+            fill.style.width = 0f;
+            Root.RemoveFromClassList("deadline--amber");
+            Root.AddToClassList("deadline--red");
+            Root.style.scale = StyleKeyword.Null;
+            Show(true);
+        }
     }
 
     /// <summary>A black screen over everything, for scene changes.</summary>

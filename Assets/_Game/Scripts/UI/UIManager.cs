@@ -752,15 +752,25 @@ namespace DontCallMe.UI
 
         // ---------------------------------------------------------------- pointer, prompt
 
+        /// <summary>
+        /// Something of the interface that can be seen and clicked is under the pointer. All that lies there is asked, not
+        /// only what is on top: a click so quick that the button is up again in the same frame has already been answered by
+        /// then, perhaps with something that is still fading in over the place where it was.
+        /// </summary>
         public bool IsPointerOverUI()
         {
             if (root?.panel == null || !Pointing.Here)
                 return false;
             var p = Pointing.Position;
-            var panelPos = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(p.x, Screen.height - p.y));
-            var picked = root.panel.Pick(panelPos);
-            return picked != null && picked != root && IsSeen(picked);
+            underPointer.Clear();
+            root.panel.PickAll(RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(p.x, Screen.height - p.y)), underPointer);
+            foreach (var e in underPointer)
+                if (e != root && IsSeen(e))
+                    return true;
+            return false;
         }
+
+        readonly List<VisualElement> underPointer = new();
 
         /// <summary>
         /// False for an element that is faded out (its own or an ancestor's opacity is near zero):

@@ -120,7 +120,8 @@
 }
 
 .transcript__content {
-    padding: 9px 12px 3px 10px;
+    /* On the right the strip of the scroll bar too (.scroll--steady). */
+    padding: 9px 28px 3px 10px;
 }
 
 .line {
@@ -1456,6 +1457,13 @@
 .markable.markable--glow { background-color: rgba(242, 194, 48, 0.2); }
 .markable:hover > .ink-ring { opacity: 0.3; }
 .markable--glow > .ink-ring { opacity: 0.22; }
+
+/* On the video call the picture itself is what has to be looked at, and the pointer is still on it while the slip asks what
+   is there: the pen's faint ring, no colour over the lips. */
+.video__face.markable.markable:hover,
+.video__still.markable.markable:hover { background-color: rgba(0, 0, 0, 0); }
+.video__face:hover > .ink-ring,
+.video__still:hover > .ink-ring { opacity: 0.55; }
 
 /* The ring itself is drawn by InkRing.cs, a little outside the item. */
 .ink-ring {

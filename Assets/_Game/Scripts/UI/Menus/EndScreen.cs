@@ -518,7 +518,7 @@ namespace DontCallMe.UI
                 stats.Add(Stat(Loc.T(scam ? "Kept" : "Not sent"), FactText.Won(asked), scam ? "amount-in" : null));
             else
                 stats.Add(Stat(Loc.T("Savings"), FactText.Won(result.savingsAfter), null));
-            stats.Add(Stat(Loc.T("Decided at"), result.decidedAt ?? "--:--", null));
+            stats.Add(Stat(Loc.T(result.outcome == Outcome.Timeout ? "Time ran out" : "Decided at"), result.decidedAt ?? "--:--", null));
             stats.Add(Stat(Loc.T("Time taken"), Loc.F("{0} min", Mathf.Max(1, result.minutesTaken)), null));
             card.Add(Late(stats));
 

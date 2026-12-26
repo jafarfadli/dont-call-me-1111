@@ -90,7 +90,7 @@ namespace DontCallMe.UI
             chips.Add(UIKit.Chip(c.number, FactKind.Phone));
             who.Add(chips);
             if (!string.IsNullOrEmpty(c.memo))
-                who.Add(UIKit.Text(c.memo, "detail__line", "t-center"));
+                who.Add(UIKit.Balanced(UIKit.Text(c.memo, "detail__line", "t-center"), centred: true));
             Markable.Attach(who, Phone.UI, MarkPlace.Contacts, c.number, $"{c.name} · {c.number}" + (string.IsNullOrEmpty(c.memo) ? "" : $" ({c.memo})"), Loc.T("Contacts"));
             var chat = Data.chats.Find(t => t.title == c.name);
             if (chat != null)
@@ -101,7 +101,7 @@ namespace DontCallMe.UI
                 d.Add(actions);
             }
             if (Phone.UI.CaseCallActive)
-                d.Add(UIKit.Balanced(UIKit.Text(Loc.T("You can't ring anyone while a caller is on the line."), "detail__line", "t-center", "detail__busy")));
+                d.Add(UIKit.Balanced(UIKit.Text(Loc.T("You can't ring anyone while a caller is on the line."), "detail__line", "t-center", "detail__busy"), centred: true));
             s.Content.Add(d);
             return s;
         }
@@ -136,7 +136,7 @@ namespace DontCallMe.UI
             if (!string.IsNullOrEmpty(text))
             {
                 var bubble = UIKit.Div("msg__bubble");
-                bubble.Add(UIKit.Text(text));
+                bubble.Add(UIKit.BalancedOnce(UIKit.Text(text)));
                 if (facts != null && facts.Count > 0)
                 {
                     var chips = UIKit.Div("chip-row");
@@ -199,16 +199,13 @@ namespace DontCallMe.UI
                 if (last != null)
                     top.Add(UIKit.Text(ListTime(last.when), "list-row__meta"));
                 text.Add(top);
-                text.Add(UIKit.Text(snippet, "list-row__subtitle"));
-                row.Add(text);
+                // Under the time, so that the name keeps the whole row.
+                var below = UIKit.Div("list-row__top");
+                below.Add(UIKit.Text(snippet, "list-row__subtitle"));
                 if (n > 0)
-                {
-                    var badge = UIKit.Text(n.ToString(), "badge");
-                    badge.style.position = Position.Relative;
-                    badge.style.right = 0;
-                    badge.style.top = 0;
-                    row.Add(badge);
-                }
+                    below.Add(UIKit.Text(n.ToString(), "badge", "badge--row"));
+                text.Add(below);
+                row.Add(text);
                 row.RegisterCallback<ClickEvent>(e =>
                 {
                     Sfx.Play(Sfx.Click, 0.5f);
@@ -329,6 +326,7 @@ namespace DontCallMe.UI
             {
                 this.app = app;
                 this.thread = thread;
+                UIKit.StaysAtEnd(UIKit.SteadyWidth(Body));
                 foreach (var m in thread.messages)
                     AddMessage(m, false);
                 UIKit.ScrollToEnd(Body);

@@ -93,7 +93,7 @@ namespace DontCallMe.UI
                 foreach (var t in data.transactions)
                     TxRow(t, Content, app.Phone.UI);
                 if (!app.Data.checkFirst)
-                    Content.Add(UIKit.Text(Loc.T("Transfers show the recipient's name before you confirm."), "t-muted", "t-center"));
+                    Content.Add(UIKit.Balanced(UIKit.Text(Loc.T("Transfers show the recipient's name before you confirm."), "t-muted", "t-center"), centred: true));
             }
 
             static bool IsToday(string when) =>

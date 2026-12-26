@@ -134,7 +134,7 @@ namespace DontCallMe.Editor.UI
 
         static List<EndPaper> Day1Stories()
         {
-            string lead = L("A caller calling himself \"Manager Jeon\" of Nuri Bank's \"account protection team\" phoned residents of Mangwon-dong yesterday afternoon. He warned them that their accounts had been accessed from Busan and asked them to move their savings to a \"protected account\" before a 5 p.m. \"security reset\".",
+            string lead = L("A man who gave his name as \"Manager Jeon\" of Nuri Bank's \"account protection team\" phoned residents of Mangwon-dong yesterday afternoon. He warned them that their accounts had been accessed from Busan and asked them to move their savings to a \"protected account\" before a 5 p.m. \"security reset\".",
                             "화요일 오후 누리은행 '계좌보호팀' '전 과장'을 자칭한 남성이 망원동 주민들에게 전화를 걸었다. 그는 부산에서 누군가 계좌에 접속했다며 오후 5시 '보안 초기화' 전까지 예금을 '보호계좌'로 옮기라고 요구했다.");
             string bankQuote = L("\"There is no such thing as a protected account,\" said Song Eunji of Nuri Bank's customer centre. \"Look up whose account it is before you send anything. If it's a person's name, stop and hang up.\"",
                                  "누리은행 고객센터 송은지 씨는 \"보호계좌라는 것은 없다\"며 \"돈을 보내기 전에 누구 계좌인지 조회하라. 개인 이름이라면 멈추고 전화를 끊어라\"고 말했다.");

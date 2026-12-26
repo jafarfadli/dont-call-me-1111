@@ -686,7 +686,10 @@ namespace DontCallMe.Flow
             PlaytestLog.Log("timeout");
             StopSpeech();
             ClearDecision();
-            ui.Transcript.AddSystem(Loc.F("It's {0}. Time's up.", GameClock.Now), "bad");
+            string over = Loc.F("It's {0}. Time's up.", GameClock.Now);
+            ui.Transcript.AddSystem(over, "bad");
+            // The player may be in the room, with the phone down.
+            ui.CallHud.SetIdleHint(over);
             GoTo(conv.timeoutEndingId);
         }
 

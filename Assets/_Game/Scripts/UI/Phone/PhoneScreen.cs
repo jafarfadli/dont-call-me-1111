@@ -40,7 +40,7 @@ namespace DontCallMe.UI
                     a.style.backgroundColor = Hex(accent);
                     bar.Add(a);
                 }
-                bar.Add(UIKit.Text(title, "screen__title"));
+                bar.Add(UIKit.OneLine(UIKit.Text(title, "screen__title")));
                 Root.Add(bar);
                 Header = bar;
             }

@@ -768,7 +768,7 @@ namespace DontCallMe.Story
             if (text == null)
                 return;
             note = UIKit.Div("story-note");
-            note.Add(UIKit.Text(text, "story-note__text"));
+            note.Add(UIKit.Balanced(UIKit.Text(text, "story-note__text")));
             note.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
             note.pickingMode = PickingMode.Ignore;
             ui.AddOverlay(note);
@@ -1126,7 +1126,7 @@ namespace DontCallMe.Story
                 (L("Money you can use", "쓸 수 있는 돈"), frozen ? L("Frozen", "지급정지") : FactText.Won(Balance), frozen
                     ? L("Stolen money came in. A bank freezes any account it reaches.", "사기 피해금이 들어온 계좌는 은행이 바로 막는다.")
                     : L("₩2,000,000 is due on Sunday.", "일요일까지 200만 원을 줘야 한다.")),
-                (L("Taemin's favor", "태민의 부탁"), lent ? L("You lent your account", "계좌를 빌려줬다") : L("You said no", "거절했다"),
+                (L("Taemin's favour", "태민의 부탁"), lent ? L("You lent your account", "계좌를 빌려줬다") : L("You said no", "거절했다"),
                     L("Lending an account is a crime, even to a friend.", "친구에게라도 계좌를 빌려주는 건 불법이다.")),
                 (L("12:30, the loan call", "12:30 대출 전화"), real
                     ? Flag("booked") ? L("The real bank: booked", "진짜 은행: 예약함") : L("The real bank: hung up", "진짜 은행: 끊음")

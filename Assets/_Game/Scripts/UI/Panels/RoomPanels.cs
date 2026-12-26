@@ -243,7 +243,7 @@ namespace DontCallMe.UI
                 {
                     // In a box of its own: a label cannot hold the ink ring.
                     var l = UIKit.Div("doc__item");
-                    l.Add(UIKit.Text(line, "doc__line"));
+                    l.Add(UIKit.Balanced(UIKit.Text(line, "doc__line")));
                     Markable.Attach(l, UI, MarkPlace.Drawer, $"{d.title}|{line}", line, where);
                     body.Add(l);
                 }
@@ -307,7 +307,7 @@ namespace DontCallMe.UI
             {
                 var row = UIKit.Div("calendar__row", entry.day == cal.today ? "calendar__row--today" : entry.day < cal.today ? "calendar__row--past" : null);
                 row.Add(UIKit.Text(entry.label, "calendar__date"));
-                row.Add(UIKit.Text(entry.text, "calendar__note"));
+                row.Add(UIKit.Balanced(UIKit.Text(entry.text, "calendar__note")));
                 Markable.Attach(row, UI, MarkPlace.Calendar, entry.text, $"{entry.label}: {entry.text}", Loc.T("Calendar"));
                 scroll.contentContainer.Add(row);
             }

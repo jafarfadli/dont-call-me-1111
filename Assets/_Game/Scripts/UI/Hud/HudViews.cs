@@ -423,7 +423,7 @@ namespace DontCallMe.UI
             learnedRow = UIKit.Div("tutorial__learned");
             learnedRow.Add(UIKit.Icon("ic_check", "tutorial__learned-icon"));
             learned = new Line("tutorial__learned-text");
-            learnedRow.Add(learned.label);
+            learnedRow.Add(UIKit.Balanced(learned.label));
             learnedRow.Hide(true);
             Root.Add(learnedRow);
             topic = new Line("tutorial__topic");

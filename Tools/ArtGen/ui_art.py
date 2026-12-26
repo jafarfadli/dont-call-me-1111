@@ -376,7 +376,8 @@ def icons():
     def g_talk(cv, cx, cy):
         cv.ellipse(cx, cy - 4, 34, 27, fill=hexc("3A2E22") + (255,))
         cv.poly([(cx - 14, cy + 16), (cx - 22, cy + 32), (cx + 2, cy + 20)], fill=hexc("3A2E22") + (255,))
-        cv.text((cx, cy - 4), "TALK", cv.font("Arial Black.ttf", 15), hexc("F4D24A") + (255,), anchor="mm")
+        for k in (-1, 0, 1):
+            cv.ellipse(cx + k * 16, cy - 4, 5, 5, fill=hexc("F4D24A") + (255,))
 
     def g_bank(cv, cx, cy):
         cv.poly([(cx - 34, cy - 10), (cx, cy - 34), (cx + 34, cy - 10)], fill=W)

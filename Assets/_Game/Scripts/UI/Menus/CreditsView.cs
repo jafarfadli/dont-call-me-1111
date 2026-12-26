@@ -24,7 +24,7 @@ namespace DontCallMe.UI
             Root.Add(Row(Loc.T("Fonts"), Loc.T("Do Hyeon, Nanum Gothic, Nanum Myeongjo, Gaegu, DM Serif Display, Crimson Text (SIL Open Font License)")));
             Root.Add(Row(Loc.T("Engine"), Loc.T("Made with Unity")));
             var note = UIKit.Div("credits__note");
-            note.Add(UIKit.Text(Loc.T("Every person, company, account and phone number in this game is made up. Only 112 (police), 119 (fire and ambulance) and 1332 (financial fraud) are real."), "credits__note-text"));
+            note.Add(UIKit.Balanced(UIKit.Text(Loc.T("Every person, company, account and phone number in this game is made up. Only 112 (police), 119 (fire and ambulance) and 1332 (financial fraud) are real."), "credits__note-text")));
             note.Add(UIKit.Text(Loc.T("If a real call worries you: hang up, then call the number you already know."), "credits__note-text", "credits__note-text--strong"));
             Root.Add(note);
             var buttons = UIKit.Div("modal__buttons");
@@ -36,7 +36,7 @@ namespace DontCallMe.UI
         {
             var row = UIKit.Div("credits__row");
             row.Add(UIKit.Text(label, "credits__label"));
-            row.Add(UIKit.Text(value, "credits__value", big ? "credits__value--big" : null));
+            row.Add(UIKit.Balanced(UIKit.Text(value, "credits__value", big ? "credits__value--big" : null)));
             return row;
         }
     }

@@ -7,14 +7,14 @@ namespace DontCallMe.Rendering
 {
     /// <summary>
     /// What is written in the room, in the player's language: the papers on the cork board, the wall calendar, the
-    /// laptop's lock screen. The scenes hold these pictures in English. In Korean the same pictures in Korean are
-    /// fetched, once, and take their place in every scene; so does the calendar of a day on which Jiwoo has moved an
-    /// appointment. They are drawn by Tools/ArtGen/tex_prints.py (room_prints).
+    /// timetable and the posters, the laptop's lock screen. The scenes hold these pictures in English. In Korean the
+    /// same pictures in Korean are fetched, once, and take their place in every scene; so does the calendar of a day on
+    /// which Jiwoo has moved an appointment. They are drawn by Tools/ArtGen/tex_prints.py (room_prints).
     /// </summary>
     public static class RoomPrints
     {
         const string Calendar = "T_Calendar";
-        static readonly string[] Pictures = { "T_Notes_Atlas", "T_Labels_Atlas", Calendar };
+        static readonly string[] Pictures = { "T_Notes_Atlas", "T_Labels_Atlas", "T_Posters_Atlas", Calendar };
         static readonly int BaseMap = Shader.PropertyToID("_BaseMap");
 
         /// <summary>Every print asked for so far; null until it arrives.</summary>

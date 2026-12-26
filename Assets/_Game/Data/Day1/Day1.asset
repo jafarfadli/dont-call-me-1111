@@ -118,7 +118,7 @@ MonoBehaviour:
       headline: '"Protection team" scam calls hit Mangwon'
       subhead: Callers posing as Nuri Bank staff asked residents to move their savings
         to a stranger's account.
-      body: 'A caller calling himself "Manager Jeon" of Nuri Bank''s "account protection
+      body: 'A man who gave his name as "Manager Jeon" of Nuri Bank''s "account protection
         team" phoned residents of Mangwon-dong yesterday afternoon. He warned them
         that their accounts had been accessed from Busan and asked them to move their
         savings to a "protected account" before a 5 p.m. "security reset".
@@ -143,7 +143,7 @@ MonoBehaviour:
     - outcome: 0
       headline: 1.2 million won gone in minutes
       subhead: A Mangwon student sent her savings to a fake bank "protected account".
-      body: 'A caller calling himself "Manager Jeon" of Nuri Bank''s "account protection
+      body: 'A man who gave his name as "Manager Jeon" of Nuri Bank''s "account protection
         team" phoned residents of Mangwon-dong yesterday afternoon. He warned them
         that their accounts had been accessed from Busan and asked them to move their
         savings to a "protected account" before a 5 p.m. "security reset".
@@ -168,7 +168,7 @@ MonoBehaviour:
     - outcome: 3
       headline: '"Protection team" calls continue in Mapo'
       subhead: Residents kept their money, but few reported the number.
-      body: 'A caller calling himself "Manager Jeon" of Nuri Bank''s "account protection
+      body: 'A man who gave his name as "Manager Jeon" of Nuri Bank''s "account protection
         team" phoned residents of Mangwon-dong yesterday afternoon. He warned them
         that their accounts had been accessed from Busan and asked them to move their
         savings to a "protected account" before a 5 p.m. "security reset".
@@ -819,4 +819,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Wednesday 7 October
-  builtWith: 24
+  builtWith: 25

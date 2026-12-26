@@ -295,6 +295,15 @@
     background-color: rgba(43, 36, 48, 0.9);
 }
 
+/* The bar has a strip of its own whether it is there or not (UIKit.SteadyWidth): bubbles, broken once for the room
+   they get, keep that room when it comes. The content's padding keeps the strip free, 16px more than on its left. */
+.scroll--steady .unity-scroller--vertical {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
 /* ---------------------------------------------------------------- misc */
 
 .row { flex-direction: row; align-items: center; }

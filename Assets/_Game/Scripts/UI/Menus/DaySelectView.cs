@@ -58,14 +58,13 @@ namespace DontCallMe.UI
             page.Add(top);
 
             var body = UIKit.Div("day-pick__body");
-            var title = UIKit.Div("day-pick__head");
-            title.Add(UIKit.Text($"DAY {n}", "day-pick__day"));
+            body.Add(UIKit.Text($"DAY {n}", "day-pick__day"));
+            // The mark of a new day stands at the end of the stars' line, so the lines of all pages stay level.
+            var rank = UIKit.Div("day-pick__rank");
+            rank.Add(UIKit.Text(new string('★', day.level) + new string('☆', Math.Max(0, DayData.TopLevel - day.level)), "day-pick__level"));
             if (fresh && n > GameRun.FirstDay)
-                title.Add(UIKit.Text(Loc.T("NEW"), "day-pick__new"));
-            body.Add(title);
-            var stars = UIKit.Text(new string('★', day.level) + new string('☆', Math.Max(0, DayData.TopLevel - day.level)), "day-pick__level");
-            stars.tooltip = Loc.F("Difficulty {0} of {1}", day.level, DayData.TopLevel);
-            body.Add(stars);
+                rank.Add(UIKit.Text(Loc.T("NEW"), "day-pick__new"));
+            body.Add(rank);
             body.Add(UIKit.Text(HelpName(day), "day-pick__help"));
 
             // This week: how it went, or why it is still closed.

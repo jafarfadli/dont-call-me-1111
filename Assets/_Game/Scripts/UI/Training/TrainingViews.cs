@@ -351,7 +351,7 @@ namespace DontCallMe.UI
                 var (title, outcome, good) = r.list[i];
                 var row = UIKit.Div("results__call");
                 row.Add(UIKit.Text((i + 1).ToString(CultureInfo.InvariantCulture), "results__n"));
-                row.Add(UIKit.Text(title, "results__title"));
+                row.Add(UIKit.Balanced(UIKit.Text(title, "results__title")));
                 row.Add(UIKit.Text(outcome, "results__outcome", good ? "t-green" : "t-red"));
                 column.Add(row);
             }
