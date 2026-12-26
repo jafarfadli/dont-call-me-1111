@@ -85,6 +85,10 @@
    "gain": 1.218
   },
   {
+   "name": "purr",
+   "gain": 2.117
+  },
+  {
    "name": "plant_floor",
    "gain": 0.666
   },

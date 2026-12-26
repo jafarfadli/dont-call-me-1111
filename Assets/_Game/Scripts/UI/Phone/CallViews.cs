@@ -191,12 +191,12 @@ namespace DontCallMe.UI
         public void SetTimer(string text) => timer.text = text;
 
         /// <summary>On a case the red button is off while the caller explains: there is nothing to decide yet.</summary>
-        public void SetHangUpEnabled(bool on)
+        /// <param name="listen">Off, it asks to listen first; without that (the decision is made and the caller is saying goodbye) it is only off.</param>
+        public void SetHangUpEnabled(bool on, bool listen = true)
         {
             hangUpEnabled = on;
             hangButton.EnableInClassList("call-btn--off", !on);
-            hangButton.tooltip = Loc.T(on ? "Hang up" : "Listen first");
-            hangLabel.text = Loc.T(on ? "Hang up" : "Listen first");
+            hangButton.tooltip = hangLabel.text = Loc.T(on || !listen ? "Hang up" : "Listen first");
         }
 
         public void SetStatus(string text) => status.text = text;

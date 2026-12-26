@@ -1529,6 +1529,17 @@
 
 .end-clue__icon { width: 26px; height: 26px; margin-right: 10px; }
 
+/* A claim left without a stamp: neither right nor wrong. */
+.end-clue__open {
+    width: 16px;
+    height: 16px;
+    margin: 4px 15px 0 5px;
+    flex-shrink: 0;
+    border-width: 3px;
+    border-radius: 8px;
+    border-color: var(--red);
+}
+
 .end-clue__text {
     font-size: 18px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");

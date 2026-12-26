@@ -151,15 +151,15 @@ def hand_with_phone(w, h, screen):
 
 
 def transfer(w, h):
-    """The bank's last screen before a transfer: whose account it is."""
+    """The bank's last screen before a transfer: whose account it is. A name and an amount no case has: this photo is on Day 1's paper."""
     def screen(cv):
         cv.rect(0, 0, 365, 802, fill=g(244))
         cv.rect(0, 0, 365, 92, fill=g(70))
         cv.text((182, 62), "이체 확인", gothic(cv, 34), g(248), anchor="mm")
         cv.text((182, 152), "받는 분", gothic(cv, 32), g(80), anchor="mm")
-        cv.text((182, 220), "정미란", gothic(cv, 84, 16), g(14), anchor="mm")
+        cv.text((182, 220), "나은주", gothic(cv, 84, 16), g(14), anchor="mm")
         cv.rect(28, 282, 337, 286, fill=g(150))
-        cv.text((182, 330), "1,200,000원", gothic(cv, 52, 16), g(24), anchor="mm")
+        cv.text((182, 330), "350,000원", gothic(cv, 52, 16), g(24), anchor="mm")
         cv.poly(rounded(28, 400, 337, 474, 14), g(60))
         cv.text((182, 438), "보내기", gothic(cv, 42), g(248), anchor="mm")
         cv.poly(rounded(28, 516, 337, 640, 14), g(214))

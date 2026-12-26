@@ -50,6 +50,7 @@ namespace DontCallMe.UI
         bool shown;
         float speakingLeft;
         Label revealLabel;
+        VisualElement revealChips;
         string revealText;
         int revealed;
         IVisualElementScheduledItem revealItem;
@@ -184,6 +185,12 @@ namespace DontCallMe.UI
                     foreach (var f in facts)
                         chips.Add(UIKit.Chip(f));
                     bubble.Add(chips);
+                    // They keep their place, and come up once the caller has said them.
+                    if (label == revealLabel)
+                    {
+                        chips.style.visibility = Visibility.Hidden;
+                        revealChips = chips;
+                    }
                 }
                 col.Add(bubble);
                 said = bubble;
@@ -256,6 +263,9 @@ namespace DontCallMe.UI
             if (revealLabel != null)
                 revealLabel.text = revealText;
             revealLabel = null;
+            if (revealChips != null)
+                revealChips.style.visibility = StyleKeyword.Null;
+            revealChips = null;
         }
 
         void AnimateVoice(TimerState timer)
@@ -495,13 +505,16 @@ namespace DontCallMe.UI
             shown = 0f;
         }
 
+        /// <summary>A line is being said: its words stay up until it is over, however long it takes.</summary>
+        public bool Speaking { get; set; }
+
         /// <summary>
         /// Every frame. A line that has been up for a while makes room for the desk: the banner leaves and comes back with
         /// only who is on the line. The next line, or a decision, brings the whole of it back.
         /// </summary>
         public void Tick(bool on, float dt)
         {
-            shown = pending ? 0f : shown + dt;
+            shown = pending || Speaking ? 0f : shown + dt;
             bool fold = shown > LineStays;
             if (fold != slim)
             {

@@ -204,7 +204,7 @@ namespace DontCallMe.Editor.UI
                 Hold("ask",
                     Caller(L("The total is ₩56,600. Once it's paid, the monitor is released and delivered tomorrow.", "총 5만 6,600원이에요. 납부되면 바로 통관되고 내일 배송됩니다."),
                            L("The total is fifty six thousand, six hundred won. Once it's paid, the monitor is released and delivered tomorrow.", "총 오만 육천육백 원이에요. 납부되면 바로 통관되고 내일 배송됩니다."),
-                           F(FactKind.Amount, "56,600")),
+                           F(FactKind.Amount, "56,600")).Says("held"),
                     Caller(L($"Please pay it into our customs account: {bank} {account}.", $"관세 계좌로 납부해 주세요. {bank} {account}입니다."),
                            L($"Please pay it into our customs account. {bank}, {accountSpoken}.", $"관세 계좌로 납부해 주세요. {bank}, {accountSpoken}입니다."),
                            F(FactKind.Account, account)).Says("account"),
@@ -234,23 +234,23 @@ namespace DontCallMe.Editor.UI
             {
                 Q(L("Ask whose name is on the account", "누구 명의 계좌인지 묻기"), L("Whose name is on that account?", "그 계좌는 누구 명의예요?"), null,
                   scam
-                      ? Caller(L("KR Customs Clearance. We handle customs for Hangang Express.", "케이알통관이에요. 한강익스프레스 통관 업무를 대행하고 있어요."))
-                      : Caller(L("It's a virtual account in the name Hangang Express, customs. It's in the notice we sent you this morning.", "한강익스프레스 관세 명의의 가상계좌예요. 오늘 아침에 보내 드린 알림에도 똑같이 나와 있어요."))),
+                      ? Caller(L("KR Customs Clearance. We handle customs for Hangang Express.", "케이알통관이에요. 한강익스프레스 통관 업무를 대행하고 있어요.")).Says("account")
+                      : Caller(L("It's a virtual account in the name Hangang Express, customs. It's in the notice we sent you this morning.", "한강익스프레스 관세 명의의 가상계좌예요. 오늘 아침에 보내 드린 알림에도 똑같이 나와 있어요.")).Says("account")),
                 Q(L("Ask why you owe duty", "왜 관세를 내야 하는지 묻기"), L("Why do I have to pay duty?", "왜 관세를 내야 해요?"), null,
                   Caller(L("Orders over a hundred and fifty dollars pay duty and VAT when they arrive, unless the seller collected it.", "150달러가 넘는 주문은 도착할 때 관세와 부가세를 내셔야 해요. 판매자가 미리 받은 경우만 빼고요."),
-                         L(null, "백오십 달러가 넘는 주문은 도착할 때 관세와 부가세를 내셔야 해요. 판매자가 미리 받은 경우만 빼고요."))),
+                         L(null, "백오십 달러가 넘는 주문은 도착할 때 관세와 부가세를 내셔야 해요. 판매자가 미리 받은 경우만 빼고요.")).Says("held")),
                 Q(L("Ask about the notice Hangang Express sent you", "한강익스프레스가 보낸 알림에 대해 묻기"), L("What about the notice you sent me this morning?", "오늘 아침에 보내 주신 알림은요?"), null,
                   scam
-                      ? Caller(L("Please ignore the automatic notice, Miss Kim. Customs changed your parcel's status after it went out.", "자동 알림은 무시해 주세요, 고객님. 알림이 나간 뒤에 세관에서 상태가 바뀌었어요."))
-                      : Caller(L("It says the same as I'm telling you now: held at customs, the amount and the account. Please check it.", "지금 말씀드린 그대로 적혀 있어요. 세관 보류, 금액, 계좌까지요. 확인해 보세요."))),
+                      ? Caller(L("Please ignore the automatic notice, Miss Kim. Customs changed your parcel's status after it went out.", "자동 알림은 무시해 주세요, 고객님. 알림이 나간 뒤에 세관에서 상태가 바뀌었어요.")).Says("held")
+                      : Caller(L("It says the same as I'm telling you now: held at customs, the amount and the account. Please check it.", "지금 말씀드린 그대로 적혀 있어요. 세관 보류, 금액, 계좌까지요. 확인해 보세요.")).Says("held")),
                 Q(L("Ask for a number to call back", "다시 걸 번호 묻기"), L("What number can I call you back on?", "제가 다시 걸려면 어느 번호로 하면 돼요?"), null,
                   scam
                       ? Caller(L("This line: 1588-5502. Ask for the customs desk.", "지금 이 번호요. 1588-5502로 거셔서 통관팀 찾으시면 돼요."),
                                L("This line. One five eight eight, five five zero two. Ask for the customs desk.", "지금 이 번호요. 일오팔팔, 오오공이로 거셔서 통관팀 찾으시면 돼요."),
-                               F(FactKind.Phone, Day3ScamNumber, L("Call back", "회신 번호")))
+                               F(FactKind.Phone, Day3ScamNumber, L("Call back", "회신 번호"))).Says("courier")
                       : Caller(L("Our customer centre, 1588-5520. It's the number I'm calling from. Ask for the customs desk.", "고객센터 1588-5520이요. 지금 거는 번호예요. 통관팀 찾으시면 돼요."),
                                L("Our customer centre, one five eight eight, five five two zero. It's the number I'm calling from. Ask for the customs desk.", "고객센터 일오팔팔, 오오이공이요. 지금 거는 번호예요. 통관팀 찾으시면 돼요."),
-                               F(FactKind.Phone, Day3LegitNumber, L("Call back", "회신 번호")))),
+                               F(FactKind.Phone, Day3LegitNumber, L("Call back", "회신 번호"))).Says("courier")),
             };
             c.beats = new List<PressureBeat>
             {

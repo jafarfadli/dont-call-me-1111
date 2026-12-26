@@ -6,8 +6,11 @@ using UnityEngine.UIElements;
 
 namespace DontCallMe.UI
 {
-    /// <summary>How far the object under the cursor is: in reach, a walk away, or out of reach for now.</summary>
-    public enum PromptReach { Near, Walk, TooFar }
+    /// <summary>
+    /// How far the object under the cursor is: in reach, a walk away, or out of reach for now. A Thing is only looked at
+    /// (RoomThings): its name, from anywhere.
+    /// </summary>
+    public enum PromptReach { Near, Walk, TooFar, Thing }
 
     /// <summary>
     /// Always-on HUD: day and clock tag with the pause button, control hints, the phone button with the
@@ -37,6 +40,9 @@ namespace DontCallMe.UI
 
         /// <summary>The guide's arrow to something that is out of the view.</summary>
         public WayView Way { get; }
+
+        /// <summary>What Jiwoo thinks of something in the room.</summary>
+        public ThoughtView Thought { get; }
 
         public HudView(Action onPhone, Action onPause)
         {
@@ -82,6 +88,9 @@ namespace DontCallMe.UI
             hud.Add(phone);
             Root.Add(hud);
             buttons = hud;
+
+            Thought = new ThoughtView();
+            Root.Add(Thought.Root);
 
             Way = new WayView();
             Root.Add(Way.Root);
@@ -145,14 +154,15 @@ namespace DontCallMe.UI
         public void ShowPrompt(string text, Vector2 panelPosition, PromptReach reach = PromptReach.Near)
         {
             promptKey.text = Loc.T("Click");
-            promptKey.Hide(reach == PromptReach.TooFar);
+            promptKey.Hide(reach is PromptReach.TooFar or PromptReach.Thing);
             promptText.text = reach switch
             {
                 PromptReach.Walk => Loc.F("{0} (walk over)", text),
                 PromptReach.TooFar => Loc.F("{0}: too far", text),
                 _ => text,
             };
-            prompt.EnableInClassList("prompt--far", reach != PromptReach.Near);
+            prompt.EnableInClassList("prompt--far", reach is PromptReach.Walk or PromptReach.TooFar);
+            prompt.EnableInClassList("prompt--thing", reach == PromptReach.Thing);
             prompt.style.left = panelPosition.x + 26;
             prompt.style.top = panelPosition.y + 20;
             prompt.Hide(false);
@@ -211,6 +221,55 @@ namespace DontCallMe.UI
             t.schedule.Execute(() => t.RemoveFromHierarchy()).ExecuteLater(4600);
             while (Toasts.childCount > 4)
                 Toasts.RemoveAt(Toasts.childCount - 1);
+        }
+    }
+
+    /// <summary>
+    /// What Jiwoo thinks of something in the room: a strip of paper at the lower edge, for as long as it takes to read.
+    /// It never takes the pointer.
+    /// </summary>
+    public class ThoughtView
+    {
+        public VisualElement Root { get; }
+
+        /// <summary>The words on the strip, as they were given; null once it is gone.</summary>
+        public string Words { get; private set; }
+
+        readonly VisualElement strip;
+        Label text;
+        float left;
+
+        public ThoughtView()
+        {
+            Root = UIKit.Div("thought");
+            strip = UIKit.Div("thought__strip");
+            strip.Add(UIKit.Portrait("pt_jiwoo", "thought__portrait"));
+            Root.Add(strip);
+            Root.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
+        }
+
+        public void Say(string words)
+        {
+            // A new label for new words: the strip shrinks around it, so it is broken into lines once.
+            text?.RemoveFromHierarchy();
+            text = UIKit.BalancedOnce(UIKit.Text(UIKit.KeepTogether(words), "thought__text"));
+            text.pickingMode = PickingMode.Ignore;
+            strip.Add(text);
+            Words = words;
+            left = Mathf.Max(2.6f, 1.6f + words.Length * (Loc.Ko ? 0.1f : 0.055f));
+            Root.AddToClassList("thought--on");
+        }
+
+        public void Hide()
+        {
+            Words = null;
+            Root.RemoveFromClassList("thought--on");
+        }
+
+        public void Tick(float dt)
+        {
+            if (Words != null && (left -= dt) <= 0f)
+                Hide();
         }
     }
 

@@ -189,7 +189,7 @@ namespace DontCallMe.Editor.UI
                 Node("okay", "ask",
                     Caller(L("I'm fine, just shaky. Somin is right here with me.", "난 괜찮아, 좀 떨릴 뿐이야. 소민이가 옆에 있어."))),
                 Node("why", "ask",
-                    Caller(L("So you can see it's really me! Everyone says there are scams everywhere.", "진짜 나인 거 보라고! 요즘 사기가 그렇게 많다잖아."))),
+                    Caller(L("So you can see it's really me! Everyone says there are scams everywhere.", "진짜 나인 거 보라고! 요즘 사기가 그렇게 많다잖아.")).Says("yuna")),
                 Hold("ask",
                     Caller(L("The hotel wants both nights paid by five or they give the room away, and I booked with the card that was in my bag.", "호텔에서 5시까지 이틀 치를 안 내면 방을 다른 사람한테 준대. 예약한 카드가 가방에 있었거든."),
                            L("The hotel wants both nights paid by five or they give the room away, and I booked with the card that was in my bag.", "호텔에서 다섯 시까지 이틀 치를 안 내면 방을 다른 사람한테 준대. 예약한 카드가 가방에 있었거든.")),

@@ -52,6 +52,8 @@ namespace DontCallMe.UI
         public const string RoomTone = "room_tone";
         /// <summary>Rain at the bedroom window, instead of the room's tone (Daylight.Rains).</summary>
         public const string Rain = "rain";
+        /// <summary>The cat, petted.</summary>
+        public const string Purr = "purr";
         // The Story's: its places' beds, and the fall in the kitchen.
         public const string PlantFloor = "plant_floor";
         public const string PlantWall = "plant_wall";

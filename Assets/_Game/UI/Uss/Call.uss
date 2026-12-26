@@ -553,6 +553,57 @@
     translate: 8px 0;
 }
 
+/* The name of something that is no evidence: smaller than what can be used. */
+.prompt--thing { padding: 4px 16px 9px 14px; }
+.prompt--thing .prompt__text { font-size: 17px; }
+
+/* What Jiwoo thinks of it: a strip of paper over the key hints, between the notebook and the phone button. */
+
+.thought {
+    position: absolute;
+    left: 430px;
+    right: 430px;
+    bottom: 84px;
+    flex-direction: row;
+    justify-content: center;
+    opacity: 0;
+    translate: 0 14px;
+    transition-property: opacity, translate;
+    transition-duration: 0.2s;
+}
+
+.thought--on {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.thought__strip {
+    flex-direction: row;
+    align-items: center;
+    max-width: 900px;
+    background-image: url("project://database/Assets/_Game/UI/Sprites/frame_paper.png");
+    -unity-slice-left: 44;
+    -unity-slice-top: 44;
+    -unity-slice-right: 50;
+    -unity-slice-bottom: 50;
+    -unity-slice-scale: 0.6px;
+    padding: 12px 34px 22px 16px;
+}
+
+.portrait.thought__portrait {
+    width: 62px;
+    height: 62px;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+
+.thought__text {
+    flex-shrink: 1;
+    font-size: 29px;
+    color: #2F3F5C;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
+}
+
 .controls-hint {
     position: absolute;
     left: 28px;
@@ -1082,25 +1133,45 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
 }
 
+.nb-claim__words { flex-grow: 1; flex-basis: 0; }
+
 .nb-claim__quote {
     flex-shrink: 1;
+    margin-bottom: 3px;
     font-size: 18px;
 }
 
 .nb-claim--loose .nb-claim__quote { color: var(--muted); }
 
+/* Where the stamp will go: an empty place on the paper, not a button. */
 .nb-claim__unknown {
     position: absolute;
-    right: 6px;
+    right: 8px;
     top: 9px;
-    font-size: 24px;
-    padding: 0 12px;
-    color: var(--muted);
-    border-width: 3px;
-    border-color: var(--muted);
-    border-radius: 8px;
+    width: 58px;
+    height: 28px;
+    padding: 2px 0 0 0;
+    font-size: 18px;
+    -unity-text-align: middle-center;
+    color: rgba(26, 22, 32, 0.4);
+    background-color: rgba(26, 22, 32, 0.05);
+    border-width: 1px;
+    border-color: rgba(26, 22, 32, 0.22);
+    border-radius: 6px;
+    rotate: -8deg;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
 }
+
+/* Stamped: folded up to its words and how much is filed under it, a click away. */
+.nb-claim--done:hover { background-color: rgba(26, 22, 32, 0.06); }
+
+.nb-claim__more {
+    margin: 4px 0 0 24px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.nb-claim--done:hover .nb-claim__more { color: var(--ink); }
 
 .nb-claim__stamp {
     position: absolute;
@@ -1171,7 +1242,7 @@
 
 /* A Write day: the player fills the lines by pinning what the caller says. */
 
-.nb-claim__wait--below { margin: 4px 0 0 24px; }
+.nb-claim__hint--loose { margin: 2px 0 2px 0; }
 
 .notebook__write {
     font-size: 15px;

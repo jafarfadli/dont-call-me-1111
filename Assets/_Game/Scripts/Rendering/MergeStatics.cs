@@ -15,7 +15,8 @@ namespace DontCallMe.Rendering
     /// name, place in the hierarchy) stays, and so does the picture: outline ids belong to materials, and ink
     /// detail that follows an object's own axes is carried along in the mesh (_DetailBaked in DCM_Toon).
     /// The art pipelines list the parts; whatever turns out to be usable (<see cref="Interactable"/>,
-    /// <see cref="StoryProp"/>) is left out, since it lights up and may move.
+    /// <see cref="StoryProp"/>) is left out, since it lights up and may move, and so are the parts of the cat and the
+    /// clock that move by themselves.
     /// </summary>
     public class MergeStatics : MonoBehaviour
     {
@@ -103,6 +104,7 @@ namespace DontCallMe.Rendering
             foreach (var part in group.parts)
             {
                 if (part == null || !part.enabled || part.isPartOfStaticBatch || !part.TryGetComponent<MeshFilter>(out var filter) || filter.sharedMesh == null || !filter.sharedMesh.isReadable ||
+                    RoomCat.Moves(part.name) || WallClock.Moves(part.name) ||
                     part.GetComponentInParent<Interactable>(true) != null || part.GetComponentInParent<StoryProp>(true) != null || DeskPaper.IsPage(part) ||
                     group.under == transform && IsPutAway(part.transform))
                     continue;

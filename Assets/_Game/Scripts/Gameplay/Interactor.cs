@@ -14,7 +14,7 @@ namespace DontCallMe.Gameplay
     /// walks over (the cork board is by the door, the rest on the desk). Clicks that ended a view
     /// drag, and clicks on the UI, are ignored. While the room can be used, every interactable
     /// wears a pulsing outline; the one under the cursor (and the one a tutorial step points at)
-    /// also lights up.
+    /// also lights up. Everything else in the room is only looked at: <see cref="Things"/>.
     /// </summary>
     public class Interactor : MonoBehaviour
     {
@@ -37,6 +37,8 @@ namespace DontCallMe.Gameplay
 
         Interactable hovered;
         bool hoveredFar;
+        /// <summary>The prompt shows the name of something that is no evidence.</summary>
+        bool naming;
         // Clicked from too far: the player walks over and it opens on arrival.
         Interactable walkingTo;
         readonly RaycastHit[] hits = new RaycastHit[16];
@@ -45,6 +47,9 @@ namespace DontCallMe.Gameplay
         public PanelId Spotlight { get; set; }
 
         public Interactable Hovered => hovered;
+
+        /// <summary>What there is to look at besides the evidence (a day's room has it; Training does not).</summary>
+        public RoomThings Things { get; set; }
 
         /// <summary>Whether the object that opens <paramref name="panel"/> is close enough to use from where the player stands.</summary>
         public bool InReach(PanelId panel)
@@ -167,13 +172,15 @@ namespace DontCallMe.Gameplay
                         ui.NudgePrompt();
                 }
             }
-            if (!usable || Mouse.current == null || ui.IsPointerOverUI())
+            Vector2 pointer = Mouse.current != null ? Mouse.current.position.ReadValue() : -Vector2.one;
+            // Out of the window it points at nothing, though it still has a place.
+            bool inside = pointer.x >= 0f && pointer.y >= 0f && pointer.x <= Screen.width && pointer.y <= Screen.height;
+            if (!usable || !inside || ui.IsPointerOverUI())
             {
                 Clear();
             }
             else
             {
-                Vector2 pointer = Mouse.current.position.ReadValue();
                 var ray = view.ScreenPointToRay(pointer);
                 var was = hovered;
                 hovered = Nearest(ray, out float distance);
@@ -182,16 +189,26 @@ namespace DontCallMe.Gameplay
                     Sfx.Play(Sfx.Hover, 0.6f);
                 // The same test as a click's (the nearest point of the object, not where the ray hit it).
                 hoveredFar = hovered != null && distance > reach && !InReach(hovered);
+                bool click = Mouse.current.leftButton.wasReleasedThisFrame && (player == null || !player.PressWasDrag);
+                bool key = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
                 if (hovered == null)
                 {
-                    ui.HidePrompt();
+                    // Not while a button is down: the view may be turning.
+                    bool pressed = Mouse.current.leftButton.isPressed || Mouse.current.rightButton.isPressed;
+                    if (pressed)
+                        Things?.Leave();
+                    var thing = pressed || Things == null ? null : Things.Point(ray, click || key);
+                    naming = thing != null;
+                    if (naming)
+                        ui.ShowPrompt(thing.Name, pointer, PromptReach.Thing);
+                    else
+                        ui.HidePrompt();
                 }
                 else
                 {
+                    Things?.Leave();
                     bool canWalk = player != null && player.CanWalk;
                     ui.ShowPrompt(Loc.T(hovered.prompt), pointer, !hoveredFar ? PromptReach.Near : canWalk ? PromptReach.Walk : PromptReach.TooFar);
-                    bool click = Mouse.current.leftButton.wasReleasedThisFrame && (player == null || !player.PressWasDrag);
-                    bool key = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
                     // An opened panel covers the room from this frame on.
                     if ((click || key) && Use(hovered))
                         usable = false;
@@ -271,10 +288,11 @@ namespace DontCallMe.Gameplay
 
         void Clear()
         {
-            if (hovered == null)
+            Things?.Leave();
+            if (hovered == null && !naming)
                 return;
             hovered = null;
-            hoveredFar = false;
+            hoveredFar = naming = false;
             ui.HidePrompt();
         }
     }

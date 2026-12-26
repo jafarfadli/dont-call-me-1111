@@ -172,7 +172,7 @@ MonoBehaviour:
         label: 
       deliver: []
       pauseAfter: 0.4
-      claim: 
+      claim: deposit
       act: 
       voice: 
       redFlag: 
@@ -277,7 +277,7 @@ MonoBehaviour:
       facts: []
       deliver: []
       pauseAfter: 0.4
-      claim: 
+      claim: appointment
       act: 
       voice: 
       redFlag: 
@@ -309,7 +309,7 @@ MonoBehaviour:
       facts: []
       deliver: []
       pauseAfter: 0.4
-      claim: 
+      claim: deposit
       act: 
       voice: 
       redFlag: 
@@ -325,7 +325,7 @@ MonoBehaviour:
       facts: []
       deliver: []
       pauseAfter: 0.4
-      claim: 
+      claim: deposit
       act: 
       voice: 
       redFlag: 

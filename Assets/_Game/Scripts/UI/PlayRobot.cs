@@ -25,8 +25,9 @@ namespace DontCallMe.UI
     /// logs. It runs in batchmode in a copy of the project, both made by Tools/Robot/robot.sh: the copy has a
     /// name of its own and so its own saves, which the robot wipes first. Anywhere else it does nothing.
     /// The plan is a list of parts: "home", "files" (the title with every day open), "papers" (the paper after every case and
-    /// verdict), "pauses" (the pause menu and its questions everywhere), "training", "story:scam" and "story:real" (the loan
-    /// call's truth; ":others" at the end gives the other answers), a day as "2:brother_scam:red" (case and verdict: "gold"
+    /// verdict), "things:2" (everything Jiwoo has words for in Day 2's room), "pauses" (the pause menu and its questions
+    /// everywhere), "training", "story:scam" and "story:real" (the loan call's truth; ":others" at the end gives the other
+    /// answers), a day as "2:brother_scam:red" (case and verdict: "gold"
     /// sends the money; ":quick" at the end skips the panels), or every case of a day as "2" (the verdicts take turns);
     /// "film:…" films a scene instead (PlayRobot.Film.cs), and "monkey:…" presses anything (PlayRobot.Monkey.cs).
     /// </summary>
@@ -65,6 +66,10 @@ namespace DontCallMe.UI
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             if (Keyboard.current == null)
                 InputSystem.AddDevice<Keyboard>();
+            // The pointer stays out of the picture, unless a film or the monkey moves it.
+            if (Mouse.current == null)
+                InputSystem.AddDevice<Mouse>();
+            InputSystem.QueueStateEvent(Mouse.current, new MouseState { position = -Vector2.one * 100f });
             var go = new GameObject("PlayRobot");
             DontDestroyOnLoad(go);
             go.AddComponent<PlayRobot>();
@@ -156,6 +161,9 @@ namespace DontCallMe.UI
                         break;
                     case "papers":
                         yield return Papers();
+                        break;
+                    case "things":
+                        yield return RoomOnly(int.Parse(a[1]));
                         break;
                     case "pauses":
                         yield return Pauses();
@@ -326,6 +334,7 @@ namespace DontCallMe.UI
                 yield return Shot("window", 0f, new Pose(MidRoom, Quaternion.LookRotation(new Vector3(-1f, -0.03f, 0.13f))));
                 // The papers on the cork board, in the game's language, and the calendar as this day has it.
                 yield return Shot("board", 0f, InFrontOf("INT_BulletinBoard", 0.85f));
+                yield return Things(new[] { "cat", "clock", RoomWords.All[(day * 5 + 3) % RoomWords.All.Count].id });
                 yield return LookAround();
             }
             yield return AskEverything();
@@ -464,6 +473,78 @@ namespace DontCallMe.UI
             }
         }
 
+        /// <summary>A day's room without its case: every thing in it, every word Jiwoo has for it.</summary>
+        IEnumerator RoomOnly(int day)
+        {
+            SceneFlow.PlayDay(day);
+            yield return null;
+            yield return Until(() => Ui != null && Day != null && Day.Plan != null && Day.Plan.day.day == day, 20f, "the room");
+            yield return Wait(1f);
+            yield return Tap(Key.Space);
+            yield return Wait(2f);
+            Day.Cancel();
+            yield return Wait(1f);
+            yield return Things(null);
+        }
+
+        /// <summary>
+        /// Everything Jiwoo has words for: it is in the room, it can be pointed at from somewhere, and each of the day's
+        /// lines fits its strip of paper. Pictures of the things in <paramref name="pictures"/>, or of every line (null).
+        /// </summary>
+        IEnumerator Things(string[] pictures)
+        {
+            var things = FindAnyObjectByType<RoomThings>();
+            var strip = Ui.Hud.Thought;
+            foreach (var thing in RoomWords.All)
+            {
+                var boxes = things.BoxesOf(thing);
+                if (boxes.Count == 0)
+                {
+                    Report($"NO THING {part}{thing.id}");
+                    continue;
+                }
+                var seen = Seen(things, thing, boxes);
+                if (seen == null)
+                    Report($"HIDDEN THING {part}{thing.id}");
+                string first = null;
+                for (int i = 0; i < 8; i++)
+                {
+                    things.Say(thing);
+                    if (strip.Words == first)
+                        break;
+                    first ??= strip.Words;
+                    bool picture = pictures == null || i == 0 && pictures.Contains(thing.id);
+                    yield return Wait(picture ? 0.5f : 0.25f);
+                    if (picture)
+                        yield return Shot($"thing_{thing.id}{i}", 0f, seen);
+                    else
+                        CheckTexts($"{part}thing_{thing.id}");
+                }
+            }
+            strip.Hide();
+            yield return Wait(0.3f);
+        }
+
+        /// <summary>
+        /// Somewhere to stand, among a few places in the room, from where the pointer finds the thing, looking at it;
+        /// null when it finds it from none of them.
+        /// </summary>
+        static Pose? Seen(RoomThings things, RoomWords.Thing thing, List<Bounds> boxes)
+        {
+            foreach (var from in new[] { MidRoom, new Vector3(-0.6f, 1.5f, 0.2f), new Vector3(0.8f, 1.5f, -0.6f), new Vector3(0.8f, 1.5f, 1.4f), new Vector3(-0.8f, 1.5f, 1.4f), new Vector3(-0.8f, 1.5f, -0.9f) })
+                foreach (var box in boxes)
+                    for (int i = 0; i < 27; i++)
+                    {
+                        var at = box.center + Vector3.Scale(box.extents * 0.7f, new Vector3((i + 1) % 3 - 1, (i / 3 + 1) % 3 - 1, (i / 9 + 1) % 3 - 1));
+                        if (things.Under(new Ray(from, (at - from).normalized)) != thing)
+                            continue;
+                        var look = (at - from).normalized;
+                        float away = Mathf.Clamp(box.extents.magnitude * 3f, 0.9f, 2.4f);
+                        return new Pose(Vector3.Distance(from, at) > away ? at - look * away : from, Quaternion.LookRotation(look));
+                    }
+            return null;
+        }
+
         /// <summary>Every panel in the room, every lookup the computer offers, every app and chat; circles what is worth it on the way.</summary>
         IEnumerator LookAround()
         {
@@ -598,11 +679,17 @@ namespace DontCallMe.UI
             var variant = Day.Plan.variant;
             var talk = variant.conversation;
             if (book.WritesOwn)
+            {
                 foreach (var claim in talk.claims)
                 {
                     string line = talk.nodes.SelectMany(n => n.lines).FirstOrDefault(l => l.claim == claim.id)?.text;
                     book.TogglePin(line ?? claim.text, claim.id);
                 }
+                // The caller makes the same claim again when asked: the answer joins the line that is there.
+                var again = talk.questions.SelectMany(q => q.answer).FirstOrDefault(l => !string.IsNullOrEmpty(l.claim));
+                if (again != null && (!book.TogglePin(again.text, again.claim) || book.Entries.Count != talk.claims.Count))
+                    Report($"NOT JOINED {part}{again.claim}: {again.text}");
+            }
             foreach (var mark in variant.marks)
                 if (!book.IsMarked(mark.id))
                 {
@@ -612,7 +699,7 @@ namespace DontCallMe.UI
                 }
             yield return Shot("notebook_full", 1.6f);
             // Stamped with its own buttons, one claim after the other: the page leads on to the next one by itself.
-            var claims = Root.Query(className: "nb-claim").ToList().Where(b => b.Q(className: "nb-claim__stamps") != null).ToList();
+            var claims = Root.Query(className: "nb-claim--entry").ToList();
             for (int i = 0; i < claims.Count; i++)
             {
                 var claim = book.Entries[i].claim;
@@ -648,7 +735,7 @@ namespace DontCallMe.UI
         }
 
         /// <summary>The notebook's claim with this number, from 0 (a stamp builds the page again).</summary>
-        static VisualElement Claim(int i) => Root.Query(className: "nb-claim").ToList().Where(b => b.Q(className: "nb-claim__stamps") != null).ElementAt(i);
+        static VisualElement Claim(int i) => Root.Query(className: "nb-claim--entry").ToList()[i];
 
         // ---------------------------------------------------------------- Training
 

@@ -326,6 +326,7 @@ namespace DontCallMe.Flow
             inLine = on;
             skip = false;
             ui.Transcript.SetSkippable(on);
+            ui.CallHud.Speaking = on;
         }
 
         void SetTyping(bool on, string portrait) => ui.Transcript.SetTyping(on, portrait);
@@ -712,6 +713,7 @@ namespace DontCallMe.Flow
             state = State.Ending;
             pending = null;
             onHold = false;
+            inCall?.SetHangUpEnabled(false, listen: false);
             sayQueue.Clear();
             ui.Transcript.ShowIdle();
             if (running != null)

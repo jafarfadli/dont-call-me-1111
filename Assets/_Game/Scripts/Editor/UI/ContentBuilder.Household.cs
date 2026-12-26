@@ -283,9 +283,9 @@ namespace DontCallMe.Editor.UI
                     {
                         L("5 Oct · \"Nuri Bank 'account protection team'. Wanted my savings moved.\"", "10월 5일 · \"누리은행 '계좌보호팀'. 예금을 옮기라고 함\""),
                         L("5 Oct · \"Knew the last digits of my account. Very convincing.\"", "10월 5일 · \"계좌 끝자리까지 알고 있어서 깜빡 속을 뻔\""),
-                        L("4 Oct · \"Manager Jeon. Told me to stay on the line and not tell anyone.\"", "10월 4일 · \"전 과장. 전화 끊지 말고 아무한테도 말하지 말래요\""),
-                        L("3 Oct · \"Protected account 110-900-551207, someone else's name on it.\"", "10월 3일 · \"보호계좌 110-900-551207, 다른 사람 명의\""),
-                        L("2 Oct · \"Said someone logged in from Busan.\"", "10월 2일 · \"부산에서 누가 로그인했다고 함\""),
+                        L("4 Oct · \"Told me to stay on the line and not tell anyone.\"", "10월 4일 · \"전화 끊지 말고 아무한테도 말하지 말래요\""),
+                        L("3 Oct · \"Second call this week. Another name, the same story.\"", "10월 3일 · \"이번 주만 두 번째. 이름만 바꾸고 같은 얘기\""),
+                        L("2 Oct · \"Hung up on me when I said I'd ring the bank myself.\"", "10월 2일 · \"은행에 직접 확인해 본다니까 끊어 버림\""),
                         L("1 Oct · \"Scam. Hung up.\"", "10월 1일 · \"사기. 끊었음\""),
                         L("30 Sep · \"Bank impersonation.\"", "9월 30일 · \"은행 사칭\""),
                     },

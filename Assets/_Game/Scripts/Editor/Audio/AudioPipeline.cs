@@ -138,6 +138,7 @@ namespace DontCallMe.Editor.Audio
             ("hover", Sfx.Hover, 0.3f, 0.06f),
             ("room_tone", Sfx.RoomTone, 0.5f, 0f),
             ("rain_window", Sfx.Rain, 0.5f, 0f),
+            ("purr", Sfx.Purr, 0.6f, 0.02f),
             ("plant_floor", Sfx.PlantFloor, 0.5f, 0f),
             ("plant_wall", Sfx.PlantWall, 0.5f, 0f),
             ("bus_ride", Sfx.BusRide, 0.5f, 0f),

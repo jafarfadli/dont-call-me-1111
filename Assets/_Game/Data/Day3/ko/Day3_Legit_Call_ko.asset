@@ -188,7 +188,7 @@ MonoBehaviour:
         label: 
       deliver: []
       pauseAfter: 0.4
-      claim: 
+      claim: held
       act: 
       voice: 
       redFlag: 
@@ -334,7 +334,7 @@ MonoBehaviour:
       facts: []
       deliver: []
       pauseAfter: 0.4
-      claim: 
+      claim: account
       act: 
       voice: 
       redFlag: 
@@ -354,7 +354,7 @@ MonoBehaviour:
       facts: []
       deliver: []
       pauseAfter: 0.4
-      claim: 
+      claim: held
       act: 
       voice: 
       redFlag: 
@@ -372,7 +372,7 @@ MonoBehaviour:
       facts: []
       deliver: []
       pauseAfter: 0.4
-      claim: 
+      claim: held
       act: 
       voice: 
       redFlag: 
@@ -394,7 +394,7 @@ MonoBehaviour:
         label: "\uD68C\uC2E0 \uBC88\uD638"
       deliver: []
       pauseAfter: 0.4
-      claim: 
+      claim: courier
       act: 
       voice: 
       redFlag: 

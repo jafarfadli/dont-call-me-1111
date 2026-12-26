@@ -22,10 +22,10 @@ namespace DontCallMe.Flow
     public class NoteEntry
     {
         public ClaimDef claim;
-        /// <summary>The caller's line as pinned (empty for a claim written in by the notebook).</summary>
-        public string line;
-        /// <summary>As the notebook shows it.</summary>
-        public string text;
+        /// <summary>The caller's lines as pinned: one, or more when the caller made the same claim again. Empty for a claim written in by the notebook.</summary>
+        public readonly List<string> lines = new List<string>();
+        /// <summary>As the notebook shows it: the pinned lines in quotes, or the claim's own words.</summary>
+        public List<string> Quotes => lines.Count == 0 ? new List<string> { claim.text } : lines.ConvertAll(l => "\"" + l + "\"");
     }
 
     /// <summary>
@@ -83,7 +83,7 @@ namespace DontCallMe.Flow
             if (claim == null || heard.Contains(claim))
                 return;
             heard.Add(claim);
-            var entry = new NoteEntry { claim = claim, line = "", text = claim.text };
+            var entry = new NoteEntry { claim = claim };
             entries.Add(entry);
             EntryAdded?.Invoke(entry);
             Changed?.Invoke();
@@ -97,47 +97,67 @@ namespace DontCallMe.Flow
         /// <summary>The notebook line of a claim, or null.</summary>
         public NoteEntry EntryOf(string claimId) => entries.Find(e => e.claim != null && e.claim.id == claimId);
 
-        public bool IsPinned(string line) => !string.IsNullOrEmpty(line) && entries.Exists(e => e.line == line);
+        public bool IsPinned(string line) => !string.IsNullOrEmpty(line) && entries.Exists(e => e.lines.Contains(line));
 
         /// <summary>
         /// On a Write day: pins a caller's line (<paramref name="claimId"/> is the claim it makes, or
-        /// empty), or takes it out when it is pinned already. Taking a claim out drops its stamp; what
-        /// was circled for it stays, under "Other notes".
+        /// empty), or takes it out when it is pinned already. A line that makes a claim the notebook has
+        /// already joins it. Taking a claim out drops its stamp; what was circled for it stays, under
+        /// "Other notes".
         /// </summary>
         /// <returns>False when nothing changed (not a Write day, or the notebook is full).</returns>
         public bool TogglePin(string line, string claimId)
         {
             if (!WritesOwn || string.IsNullOrEmpty(line))
                 return false;
-            int i = entries.FindIndex(e => e.line == line);
-            if (i >= 0)
+            var old = entries.Find(e => e.lines.Contains(line));
+            if (old != null)
             {
-                var old = entries[i];
-                entries.RemoveAt(i);
-                PlaytestLog.Log("unpin", old.claim?.id ?? "", line);
-                if (old.claim != null && !entries.Exists(e => e.claim == old.claim))
-                {
-                    heard.Remove(old.claim);
-                    stamps.Remove(old.claim.id);
-                }
+                Unpin(old, line);
                 Changed?.Invoke();
                 return true;
             }
-            if (entries.Count >= MaxEntries)
-            {
-                PlaytestLog.Log("pin_full", claimId ?? "", line);
-                Full?.Invoke();
-                return false;
-            }
             var claim = conversation != null && !string.IsNullOrEmpty(claimId) ? conversation.FindClaim(claimId) : null;
-            var entry = new NoteEntry { claim = claim, line = line, text = "\"" + line + "\"" };
-            entries.Add(entry);
+            var entry = claim != null ? EntryOf(claim.id) : null;
+            if (entry == null)
+            {
+                if (entries.Count >= MaxEntries)
+                {
+                    PlaytestLog.Log("pin_full", claimId ?? "", line);
+                    Full?.Invoke();
+                    return false;
+                }
+                entry = new NoteEntry { claim = claim };
+                entries.Add(entry);
+                if (claim != null)
+                    heard.Add(claim);
+            }
+            entry.lines.Add(line);
             PlaytestLog.Log("pin", claim?.id ?? "", line);
-            if (claim != null && !heard.Contains(claim))
-                heard.Add(claim);
             EntryAdded?.Invoke(entry);
             Changed?.Invoke();
             return true;
+        }
+
+        /// <summary>On a Write day: takes a numbered line out of the notebook, with everything pinned to it.</summary>
+        public void TakeOut(NoteEntry entry)
+        {
+            foreach (string line in entry.lines.ToArray())
+                Unpin(entry, line);
+            Changed?.Invoke();
+        }
+
+        void Unpin(NoteEntry entry, string line)
+        {
+            entry.lines.Remove(line);
+            PlaytestLog.Log("unpin", entry.claim?.id ?? "", line);
+            if (entry.lines.Count > 0)
+                return;
+            entries.Remove(entry);
+            if (entry.claim == null)
+                return;
+            heard.Remove(entry.claim);
+            stamps.Remove(entry.claim.id);
         }
 
         // ---------------------------------------------------------------- marks

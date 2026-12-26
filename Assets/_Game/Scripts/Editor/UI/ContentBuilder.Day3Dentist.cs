@@ -168,7 +168,7 @@ namespace DontCallMe.Editor.UI
                            F(FactKind.Amount, "30,000")).Says("deposit"),
                     Caller(L($"Please send it to our payment account: Nuri Bank {DentistAccount}.", $"결제 계좌로 보내 주세요. 누리은행 {DentistAccount}입니다."),
                            L($"Please send it to our payment account. Nuri Bank, {DentistAccountSpoken}.", $"결제 계좌로 보내 주세요. 누리은행 {DentistAccountSpoken}입니다."),
-                           F(FactKind.Account, DentistAccount)),
+                           F(FactKind.Account, DentistAccount)).Says("deposit"),
                     Caller(L("At five we release every slot that isn't confirmed. I'll hold while you send it.", "5시가 되면 확정 안 된 예약은 다른 분께 넘어가요. 보내시는 동안 기다릴게요."),
                            L(null, "다섯 시가 되면 확정 안 된 예약은 다른 분께 넘어가요. 보내시는 동안 기다릴게요."))),
             };
@@ -194,17 +194,17 @@ namespace DontCallMe.Editor.UI
             {
                 Q(L("Ask which day and time she has you down for", "예약 날짜와 시간을 다시 묻기"), L("Which day and time do you have me down for?", "제 예약이 며칠 몇 시로 돼 있어요?"), null,
                   Caller(L("Today, Thursday the eighth, at half past six.", "오늘, 8일 목요일 저녁 6시 30분이요."),
-                         L(null, "오늘, 팔 일 목요일 저녁 여섯 시 삼십 분이요."))),
+                         L(null, "오늘, 팔 일 목요일 저녁 여섯 시 삼십 분이요.")).Says("appointment")),
                 Q(L("Ask what the appointment is for", "무슨 진료인지 묻기"), L("What am I booked in for?", "제가 무슨 진료로 예약했죠?"), null,
                   scam
                       ? Caller(BookingWrong)
                       : Caller(BookingRight,
                                L("Your lower-right wisdom tooth, with Dr. Jang. You booked it on the twenty eighth.", "오른쪽 아래 사랑니 발치요, 장 원장님 진료고요. 이십팔 일에 예약하셨어요."))),
                 Q(L("Ask whose name is on the account", "누구 명의 계좌인지 묻기"), L("Whose name is on that account?", "그 계좌는 누구 명의예요?"), null,
-                  Caller(L("It's a virtual account from our payment company, Gaon Pay. It's issued for your booking.", "결제대행사 가온페이의 가상계좌예요. 고객님 예약 건으로 발급된 거고요."))),
+                  Caller(L("It's a virtual account from our payment company, Gaon Pay. It's issued for your booking.", "결제대행사 가온페이의 가상계좌예요. 고객님 예약 건으로 발급된 거고요.")).Says("deposit")),
                 Q(L("Offer to pay at the desk tonight", "이따 가서 내겠다고 하기"), L("Can't I just pay at the desk tonight?", "이따 가서 데스크에서 내면 안 돼요?"), null,
                   Caller(L("I'm afraid not for evening slots, Ms. Kim. Too many people didn't turn up, so it has to be before five.", "저녁 진료는 안 돼요, 고객님. 안 오시는 분이 너무 많아서 5시 전에 받고 있어요."),
-                         L(null, "저녁 진료는 안 돼요, 고객님. 안 오시는 분이 너무 많아서 다섯 시 전에 받고 있어요."))),
+                         L(null, "저녁 진료는 안 돼요, 고객님. 안 오시는 분이 너무 많아서 다섯 시 전에 받고 있어요.")).Says("deposit")),
             };
             c.beats = new List<PressureBeat>
             {

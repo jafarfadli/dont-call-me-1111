@@ -35,6 +35,10 @@ namespace DontCallMe.Data
             { "TRUE", "사실" },
             { "FALSE", "거짓" },
             { "Check: ", "확인할 곳: " },
+            { "Nothing here you can check.", "확인할 수 있는 말이 아니다." },
+            { "What did the caller say about this? Write that line down.", "상대가 이것에 대해 뭐라고 했을까? 그 말을 적어 두자." },
+            { "1 note", "메모 1개" },
+            { "{0} notes", "메모 {0}개" },
             { "Circle something first", "먼저 관련된 것에 동그라미를 쳐야 한다" },
             { "Click to circle it for your notebook", "클릭해서 동그라미 치고 노트에 적기" },
             { "Circled. Click again to remove the circle", "동그라미 침. 다시 클릭하면 지운다" },
@@ -47,6 +51,8 @@ namespace DontCallMe.Data
             { "In your notebook. Click again to take it out", "노트에 적음. 다시 클릭하면 뺀다" },
             { "Click to write it in your notebook", "클릭해서 노트에 적기" },
             { "You never wrote this one down.", "이 주장은 노트에 적지 않았다." },
+            { "You left this one open.", "이 주장은 판정하지 않았다." },
+            { "You can't ring anyone while a caller is on the line.", "통화 중에는 다른 곳에 전화를 걸 수 없다." },
             { "NEW TODAY", "오늘부터" },
             // ---- case files: cases and trick cards
             { "This week", "이번 주" },
@@ -331,6 +337,7 @@ namespace DontCallMe.Data
             { "Look at the calendar", "달력 보기" },
             { "Use the computer", "컴퓨터 사용하기" },
             { "  ·  paste it on the computer", "  ·  컴퓨터에서 붙여 넣으세요" },
+            { "  ·  look it up in CheckFirst", "  ·  체크퍼스트에서 조회해 보세요" },
 
             // ---- the phone's apps
             { "Chats", "채팅" },
@@ -407,6 +414,8 @@ namespace DontCallMe.Data
             { "The app you installed on call {0} sent your call to the scammers. Once a caller has had you install an app, call back from someone else's phone.",
               "{0}번째 전화에서 설치한 앱이 전화를 사기범에게 돌렸습니다. 상대의 말대로 앱을 설치했다면, 다른 사람의 폰으로 다시 거세요." },
             { "Save results", "결과 저장" },
+            { "\"Save results\" writes your choices and answers to a file for the people who make this game. Nothing is sent by itself.",
+              "'결과 저장'을 누르면 선택과 답변이 파일로 저장됩니다. 게임을 만드는 사람들에게 주는 파일이며, 저절로 보내지지 않습니다." },
             { "You chose to check first: safe", "먼저 확인하기로 했습니다: 안전" },
             { "Weakest: {0}", "가장 약한 유형: {0}" },
             { "You dealt with a real call", "진짜 전화에 잘 대응했습니다" },

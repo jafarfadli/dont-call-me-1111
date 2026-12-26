@@ -9,10 +9,11 @@ namespace DontCallMe.UI
 {
     /// <summary>
     /// The case notebook at the left edge, from the moment the phone rings: who is calling; then each
-    /// claim as the caller makes it, with a grey "?" until the player stamps it TRUE or FALSE, and
-    /// under it what the player circled about it. What they want and by when, and the case's name, are
-    /// written in once the caller has said so (<see cref="OpenCase"/>). N folds it. A claim that is
-    /// scrolled out of the page is named on a strip at that edge, and a stamp leads on to the next claim.
+    /// claim as the caller makes it, with an empty place until the player stamps it TRUE or FALSE, and
+    /// under it what the player circled about it. What they want, and the case's name, are
+    /// written in once the caller has said so (<see cref="OpenCase"/>). N folds it. A stamped claim folds
+    /// up to its words and its stamp (a click opens it again), and the page moves on to the next one; a
+    /// claim that is scrolled out of the page is named on a strip at that edge.
     /// On a Write day it starts with three empty lines that the player fills by clicking the
     /// caller's lines in the transcript (<see cref="Pinnable"/>).
     /// </summary>
@@ -36,6 +37,10 @@ namespace DontCallMe.UI
         readonly List<(NoteEntry entry, VisualElement box)> lines = new List<(NoteEntry entry, VisualElement box)>();
         readonly More above, below;
         NoteEntry fresh;
+        /// <summary>A stamped claim the player has opened again, or that has just been given something.</summary>
+        NoteEntry opened;
+        /// <summary>The claim stamped a moment ago: it stays open until the stamp has landed.</summary>
+        NoteEntry landing;
         /// <summary>The claim the guide asks to judge now.</summary>
         string asked;
         /// <summary>The line the page is gliding to, and how long it still waits before it moves.</summary>
@@ -116,8 +121,8 @@ namespace DontCallMe.UI
             if (title.text == info.caseTitle)
                 return;
             title.text = info.caseTitle;
+            // By when is on the clock right above the notebook.
             facts.Add(Fact(Loc.T("Wants"), info.ask));
-            facts.Add(Fact(Loc.T("Deadline"), info.deadline));
             facts.AddToClassList("notebook__facts--fresh");
             facts.schedule.Execute(() => facts.RemoveFromClassList("notebook__facts--fresh")).ExecuteLater(1400);
         }
@@ -302,7 +307,7 @@ namespace DontCallMe.UI
         {
             if (entry == null)
                 return;
-            fresh = entry;
+            fresh = opened = entry;
             // A full notebook scrolls: bring the line that just changed into view.
             GlideTo(entry, 60);
             Root.schedule.Execute(() =>
@@ -335,6 +340,9 @@ namespace DontCallMe.UI
             {
                 var box = UIKit.Div("nb-claim", "nb-claim--loose");
                 box.Add(UIKit.Text(Loc.T("Other notes"), "nb-claim__quote"));
+                // On other days the caller has yet to say it; here the player has yet to write it down.
+                if (notebook.WritesOwn)
+                    box.Add(UIKit.Text(Loc.T("What did the caller say about this? Write that line down."), "nb-claim__hint", "nb-claim__hint--loose"));
                 foreach (var f in loose)
                     box.Add(Filed(f));
                 claimsBox.Add(box);
@@ -342,28 +350,61 @@ namespace DontCallMe.UI
         }
 
         /// <summary>
-        /// One numbered line: the claim (or the pinned line), its stamp or "?", where to check it on
-        /// easier days, what was circled for it and the stamp buttons. A pinned line that claims
-        /// nothing checkable looks the same; nothing will ever be filed under it.
+        /// One numbered line: the claim (or the pinned line), its stamp or an empty place for it, where to check it on
+        /// easier days, what was circled for it and the stamp buttons. Stamped, it folds up to its words and how much is
+        /// filed under it. A pinned line that claims nothing checkable says so at once.
         /// </summary>
         VisualElement Entry(int number, NoteEntry entry)
         {
             string claimId = entry.claim?.id;
-            var box = UIKit.Div("nb-claim", asked != null && claimId == asked ? "nb-claim--asked" : null);
+            var stamp = claimId != null ? notebook.StampOf(claimId) : Stamp.None;
+            bool folded = stamp != Stamp.None && entry != opened && entry != landing;
+            var box = UIKit.Div("nb-claim", "nb-claim--entry", asked != null && claimId == asked ? "nb-claim--asked" : null);
             if (entry == fresh)
                 box.AddToClassList("nb-claim--fresh");
             var top = UIKit.Div("nb-claim__top");
             top.Add(UIKit.Text(number.ToString(), "nb-claim__n"));
-            top.Add(UIKit.Balanced(UIKit.Text(entry.text, "nb-claim__quote")));
+            var words = UIKit.Div("nb-claim__words");
+            foreach (string quote in entry.Quotes)
+            {
+                words.Add(UIKit.Balanced(UIKit.Text(folded ? Short(quote, Loc.Ko ? 30 : 56) : quote, "nb-claim__quote")));
+                if (folded)
+                    break;
+            }
+            top.Add(words);
             box.Add(top);
 
-            var stamp = claimId != null ? notebook.StampOf(claimId) : Stamp.None;
-            var mark = stamp == Stamp.True ? UIKit.Text(Loc.T("TRUE"), "stamp", "stamp--green", "stamp--down", "nb-claim__stamp")
-                     : stamp == Stamp.False ? UIKit.Text(Loc.T("FALSE"), "stamp", "stamp--red", "stamp--down", "nb-claim__stamp")
-                     : UIKit.Text("?", "nb-claim__unknown");
-            mark.pickingMode = PickingMode.Ignore;
-            mark.style.whiteSpace = WhiteSpace.NoWrap;
-            box.Add(mark);
+            if (claimId != null)
+            {
+                var mark = stamp == Stamp.True ? UIKit.Text(Loc.T("TRUE"), "stamp", "stamp--green", "stamp--down", "nb-claim__stamp")
+                         : stamp == Stamp.False ? UIKit.Text(Loc.T("FALSE"), "stamp", "stamp--red", "stamp--down", "nb-claim__stamp")
+                         : UIKit.Text("?", "nb-claim__unknown");
+                mark.pickingMode = PickingMode.Ignore;
+                mark.style.whiteSpace = WhiteSpace.NoWrap;
+                box.Add(mark);
+            }
+
+            var filed = claimId != null ? notebook.FiledUnder(claimId) : new List<FiledMark>();
+            if (stamp != Stamp.None)
+            {
+                box.AddToClassList("nb-claim--done");
+                box.RegisterCallback<ClickEvent>(e =>
+                {
+                    if (entry == landing || (e.target as VisualElement)?.GetFirstOfType<Button>() != null)
+                        return;
+                    opened = folded ? entry : null;
+                    Sfx.Play(Sfx.Paper, 0.3f);
+                    Rebuild();
+                    if (folded)
+                        GlideTo(entry, 30);
+                    e.StopPropagation();
+                });
+            }
+            if (folded)
+            {
+                box.Add(UIKit.Text("▼  " + (filed.Count == 1 ? Loc.T("1 note") : Loc.F("{0} notes", filed.Count)), "nb-claim__more"));
+                return box;
+            }
 
             bool hinted = notebook.help == NotebookHelp.Guided || notebook.help == NotebookHelp.Hints;
             if (hinted && claimId != null && hints.TryGetValue(claimId, out var places) && places.Count > 0)
@@ -374,38 +415,30 @@ namespace DontCallMe.UI
                 box.Add(UIKit.Text(Loc.T("Check: ") + string.Join(", ", names), "nb-claim__hint"));
             }
 
-            if (claimId != null)
-                foreach (var f in notebook.FiledUnder(claimId))
-                    box.Add(Filed(f));
+            foreach (var f in filed)
+                box.Add(Filed(f));
 
             var row = UIKit.Div("nb-claim__stamps");
             bool can = claimId != null && notebook.CanStamp(claimId);
-            row.Add(StampButton(claimId, Stamp.True, can));
-            row.Add(StampButton(claimId, Stamp.False, can));
-            var wait = can ? null : UIKit.Text(Loc.T("Circle something first"), "nb-claim__wait");
-            if (!notebook.WritesOwn)
+            if (can || !notebook.WritesOwn)
             {
-                if (wait != null)
-                    row.Add(wait);
-                box.Add(row);
-                return box;
+                row.Add(StampButton(entry, Stamp.True, can));
+                row.Add(StampButton(entry, Stamp.False, can));
             }
-            // A Write day: Take out at the end of the row, so the waiting note gets a line of its own.
+            if (!can)
+                row.Add(UIKit.Text(Loc.T(claimId == null ? "Nothing here you can check." : "Circle something first"), "nb-claim__wait"));
+            box.Add(row);
+            if (!notebook.WritesOwn)
+                return box;
             var unpin = new Button(() =>
             {
-                notebook.TogglePin(entry.line, null);
+                notebook.TakeOut(entry);
                 Sfx.Play(Sfx.Paper, 0.4f);
             }) { focusable = false, text = Loc.T("Take out") };
             unpin.AddToClassList("nb-unpin");
             unpin.tooltip = Loc.T("Take this line out of your notebook");
             row.Add(UIKit.Div("grow"));
             row.Add(unpin);
-            box.Add(row);
-            if (wait != null)
-            {
-                wait.AddToClassList("nb-claim__wait--below");
-                box.Add(wait);
-            }
             return box;
         }
 
@@ -421,18 +454,32 @@ namespace DontCallMe.UI
             return box;
         }
 
-        Button StampButton(string claimId, Stamp stamp, bool enabled)
+        Button StampButton(NoteEntry entry, Stamp stamp, bool enabled)
         {
+            string claimId = entry.claim?.id;
             bool on = claimId != null && notebook.StampOf(claimId) == stamp;
             var b = new Button(() =>
             {
+                landing = entry;
                 notebook.SetStamp(claimId, stamp);
                 Sfx.Play(Sfx.Stamp, 0.7f);
                 // A short phrase after the thump when a stamp goes on (not when it comes off): up for TRUE,
                 // down for FALSE. It follows the player's choice and says nothing about the truth.
                 if (notebook.StampOf(claimId) != stamp)
+                {
+                    landing = null;
                     return;
+                }
                 Sfx.Play(stamp == Stamp.True ? Sfx.StampTrue : Sfx.StampFalse, 0.8f);
+                Root.schedule.Execute(() =>
+                {
+                    if (landing != entry)
+                        return;
+                    landing = null;
+                    if (opened == entry)
+                        opened = null;
+                    Rebuild();
+                }).ExecuteLater(520);
                 LeadOn(claimId);
             }) { focusable = false, text = Loc.T(stamp == Stamp.True ? "TRUE" : "FALSE") };
             b.AddToClassList("nb-stamp-btn");
@@ -452,9 +499,10 @@ namespace DontCallMe.UI
         }
 
         /// <summary>What was circled, as one jots it down: of a long piece only the first sentences, about three lines.</summary>
-        static string Short(string text)
+        static string Short(string text) => Short(text, Loc.Ko ? 72 : 135);
+
+        static string Short(string text, int most)
         {
-            int most = Loc.Ko ? 72 : 135;
             if (string.IsNullOrEmpty(text) || text.Length <= most)
                 return text;
             int end = 0, space = 0;
@@ -467,7 +515,11 @@ namespace DontCallMe.UI
                 if (".?!".IndexOf(text[i - 1]) >= 0 && !Title.IsMatch(text.Substring(0, i)))
                     end = i;
             }
-            return text.Substring(0, end > most / 3 ? end : space) + " …";
+            string kept = text.Substring(0, end > most / 3 ? end : space);
+            // The dots stay with the last word, and what is quoted stays in its quotes.
+            int last = kept.LastIndexOf(' ') + 1;
+            string close = kept.Split('"').Length % 2 == 0 ? "\"" : "";
+            return $"{kept.Substring(0, last)}<nobr>{kept.Substring(last)} …{close}</nobr>";
         }
 
         static readonly Regex Title = new Regex(@"\b(Mr|Ms|Mrs|Dr|No)\.$");

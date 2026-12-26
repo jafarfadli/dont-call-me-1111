@@ -127,7 +127,7 @@ MonoBehaviour:
       facts: []
       deliver: []
       pauseAfter: 0.4
-      claim: 
+      claim: yuna
       act: 
       voice: 
       redFlag: 

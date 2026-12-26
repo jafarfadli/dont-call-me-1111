@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using DontCallMe.Audio;
 using DontCallMe.Data;
+using DontCallMe.Gameplay;
 using DontCallMe.Player;
 using DontCallMe.Rendering;
 using DontCallMe.UI;
@@ -91,6 +92,12 @@ namespace DontCallMe.Flow
                 light.Set(number);
             // The room's own quiet (the flat, the street beyond the window), or the rain at the window.
             Sfx.Ambience(Daylight.Rains(number) ? Sfx.Rain : Sfx.RoomTone, 0.8f);
+            var pointer = FindAnyObjectByType<Interactor>();
+            if (pointer != null)
+            {
+                pointer.Things = gameObject.AddComponent<RoomThings>();
+                pointer.Things.Begin(ui, number);
+            }
             if (autoStart)
                 Begin();
         }

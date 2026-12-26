@@ -228,6 +228,7 @@ namespace DontCallMe.UI
             bool inCall = director != null && director.IsCallActive;
             Transcript.SetVisible(inCall && PhoneView.IsUp);
             CallHud.Tick(inCall && !PhoneView.IsUp, dt);
+            Hud.Thought.Tick(dt);
             Hud.SetHintsVisible(!PhoneView.IsUp && openPanel == null && card == null && (player == null || !player.IsSeated) && !HideHints);
             Hud.SetButtonsVisible(!PhoneView.IsUp);
 
@@ -240,7 +241,10 @@ namespace DontCallMe.UI
                 if (player != null)
                     player.SetInputLocked(locked);
                 if (locked)
+                {
                     Hud.HidePrompt();
+                    Hud.Thought.Hide();
+                }
             }
         }
 
@@ -681,7 +685,7 @@ namespace DontCallMe.UI
         public void Toast(string icon, string title, string text) => Hud?.Toast(icon, title, text);
 
         // In the Story CheckFirst is an app and offers what was copied; there is no computer.
-        void OnCopied(Fact f) => Hud?.Toast("ic_copy", Loc.T("Copied"), Phone.checkFirst ? f.value : f.value + Loc.T("  ·  paste it on the computer"));
+        void OnCopied(Fact f) => Hud?.Toast("ic_copy", Loc.T("Copied"), f.value + Loc.T(Phone.checkFirst ? "  ·  look it up in CheckFirst" : "  ·  paste it on the computer"));
 
         /// <summary>Facts worth offering as one-click suggestions: today's case first, then recent copies.</summary>
         public List<Fact> SuggestedFacts(params FactKind[] kinds)
@@ -745,6 +749,13 @@ namespace DontCallMe.UI
         }
 
         public void HidePrompt() => Hud?.HidePrompt();
+
+        /// <summary>Jiwoo thinks something about a thing in the room.</summary>
+        public void Think(string words)
+        {
+            if (built && !InputLocked)
+                Hud.Thought.Say(words);
+        }
 
         /// <summary>A click that could not reach its object: the prompt shakes.</summary>
         public void NudgePrompt() => Hud?.NudgePrompt();

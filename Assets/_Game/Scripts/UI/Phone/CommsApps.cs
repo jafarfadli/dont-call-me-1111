@@ -97,6 +97,8 @@ namespace DontCallMe.UI
                 actions.Add(UIKit.Btn(Loc.T("Open chat"), () => Phone.Push(Phone.App<ChatsApp>().OpenThread(chat.id)), "btn--blue"));
                 d.Add(actions);
             }
+            if (Phone.UI.CaseCallActive)
+                d.Add(UIKit.Text(Loc.T("You can't ring anyone while a caller is on the line."), "detail__line", "t-center", "detail__busy"));
             s.Content.Add(d);
             return s;
         }

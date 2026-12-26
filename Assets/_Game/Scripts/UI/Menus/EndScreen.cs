@@ -219,8 +219,8 @@ namespace DontCallMe.UI
             screen.schedule.Execute(t => RunTo(clock + t.deltaTime)).Every(10);
             screen.RegisterCallback<ClickEvent>(e =>
             {
-                // A press of a button is that button's.
-                if (!(e.target is VisualElement on) || !buttons.Contains(on))
+                // A press of a button is that button's, once it is there.
+                if (!buttons.enabledSelf || !(e.target is VisualElement on) || !buttons.Contains(on))
                     Hurry();
             }, TrickleDown.TrickleDown);
         }
@@ -237,7 +237,7 @@ namespace DontCallMe.UI
         void RunTo(long now)
         {
             clock = now;
-            while (step < steps.Count && steps[step].at <= clock)
+            while (!leaving && step < steps.Count && steps[step].at <= clock)
                 steps[step++].go();
         }
 
@@ -296,7 +296,8 @@ namespace DontCallMe.UI
         /// <summary>What to do after a real scam, over the morning.</summary>
         void OpenHelp()
         {
-            if (help != null || leaving)
+            // Its link is on the page before the page shows it: until then a click only hurries the morning.
+            if (help != null || leaving || step < steps.Count)
                 return;
             help = new HelpCard(CloseHelp);
             root.Add(help.Root);
@@ -538,8 +539,8 @@ namespace DontCallMe.UI
 
         /// <summary>
         /// The case notebook gone over in red ink: every claim the caller made, the stamp the player
-        /// gave it (or "?"), a red tick or cross, and the truth with where it could be seen. The lines
-        /// come in one by one after the verdict.
+        /// gave it (or "?"), a tick or a cross for the stamp, and the truth with where it could be seen. A
+        /// claim left without a stamp was not wrong: it gets neither. The lines come in one by one after the verdict.
         /// </summary>
         VisualElement BuildRedPen(ConversationData conv, DayResult result)
         {
@@ -565,8 +566,10 @@ namespace DontCallMe.UI
                 top.Add(yours);
                 line.Add(top);
                 var pen = UIKit.Div("end-claim__pen");
-                pen.Add(UIKit.Icon(right ? "ic_check" : "ic_cross", "end-clue__icon"));
-                pen.Add(UIKit.Balanced(UIKit.Text(missed ? Loc.T("You never wrote this one down.") + " " + claim.note : claim.note, "end-claim__note")));
+                bool open = stamp == Flow.Stamp.None;
+                pen.Add(open ? UIKit.Div("end-clue__open") : UIKit.Icon(right ? "ic_check" : "ic_cross", "end-clue__icon"));
+                string before = missed ? Loc.T("You never wrote this one down.") + " " : open ? Loc.T("You left this one open.") + " " : "";
+                pen.Add(UIKit.Balanced(UIKit.Text(before + claim.note, "end-claim__note")));
                 line.Add(pen);
                 list.Add(line);
                 clueLines.Add((line, right));
@@ -589,6 +592,8 @@ namespace DontCallMe.UI
         {
             var catalog = DayCatalog.Load();
             var days = GameRun.Days;
+            // The morning may still be writing its last lines.
+            step = steps.Count;
             screen.Clear();
             Sfx.Play(Sfx.Paper);
 

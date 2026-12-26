@@ -10,6 +10,7 @@
 #            2:brother_scam:red   one case (the variant's id) and its verdict: gold sends the money, red hangs up
 #                          (":quick" at the end skips the tour of every panel and app)
 #            papers        the paper after every case and verdict: the next morning, and on the desk the day after
+#            things:2      everything Jiwoo has words for in Day 2's room, and every line about it
 #            pauses        the pause menu in a day, in Training and in the Story: its questions, a new language, the way out
 #            training      the eight calls
 #            story:scam, story:real   the chapter, with either loan call (":others" at the end gives the other answers)
@@ -27,7 +28,8 @@
 # off the screen (OFF), spilling out of their frame (SPILLS) or missing a letter (NO LETTER), whose letters are drawn
 # outside their box (DRAWN) or whose words are torn apart at the end of a line (TORN), marks of a case that no click
 # could circle (NOT CIRCLED), a notebook that does not lead on to the next claim (NOT LED ON), the tutorial's arrow
-# (NO ARROW, ARROW LOST) and a hurried morning with something missing (NOT WHOLE). lines.txt has every text of more than
+# (NO ARROW, ARROW LOST), a hurried morning with something missing (NOT WHOLE), and something Jiwoo has words for that is
+# not in the room, or that the pointer finds from nowhere (NO THING, HIDDEN THING). lines.txt has every text of more than
 # one line as it was broken.
 # Everything is in one function: bash reads it whole before it starts, so editing this file never disturbs a running robot.
 main() {

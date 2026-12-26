@@ -407,6 +407,12 @@
     -unity-text-align: middle-center;
 }
 
+/* On a contact's card, while a caller is on the line. */
+.detail__line.detail__busy {
+    margin-top: 18px;
+    color: var(--muted);
+}
+
 .detail__line {
     font-size: 18px;
     margin: 4px 0;
