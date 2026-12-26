@@ -14,13 +14,20 @@
       #loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
                  background: #17141C radial-gradient(ellipse 70% 60% at 50% 45%, #2B2430 0%, #17141C 100%);
                  font: 700 clamp(13px, 1.5vmin + 6px, 18px)/1.4 "Helvetica Neue", Arial, sans-serif; color: #F4EAD2; text-align: center;
-                 transition: opacity 0.5s ease; }
+                 transition: opacity 0.5s ease; word-break: keep-all; text-wrap: balance; }
       #loading.done { opacity: 0; pointer-events: none; }
       #loading-logo { width: min(46vw, 78vh, 560px); height: auto; animation: ring 3.2s linear infinite; }
       #loading-track { box-sizing: border-box; width: min(36vw, 60vh, 420px); margin-top: 5vh; height: 18px; border: 3px solid #F4EAD2; border-radius: 10px; padding: 2px; }
       #loading-fill { height: 100%; width: 0; background: #C9483A; border-radius: 5px; transition: width 0.25s ease-out; }
       #loading-tip { margin-top: 2.6vh; max-width: 80%; min-height: 1.4em; opacity: 0.85; }
       #loading-note { margin-top: 12px; max-width: 80%; font-weight: 400; display: none; }
+      /* On a phone or a tablet: a word before the download, because the game is played with a mouse and keys. */
+      #touch { display: none; max-width: min(84%, 26em); margin-top: 4vh; padding: 14px 18px 16px; background: #F3E8CF; color: #17121A;
+               border: 3px solid #17121A; border-radius: 12px; box-shadow: 4px 5px 0 #0C0A0E; }
+      #touch b { display: block; font-size: 1.15em; margin-bottom: 4px; }
+      #touch button { margin-top: 12px; padding: 9px 16px; font: inherit; color: #F4EAD2; background: #C9483A; border: 3px solid #17121A; border-radius: 9px; }
+      #loading.touch #touch { display: block; }
+      #loading.touch #loading-track, #loading.touch #loading-tip { display: none; }
       @keyframes ring { 0%, 22%, 100% { transform: none; } 2%, 6%, 10%, 14%, 18% { transform: translateX(-3px) rotate(-0.5deg); } 4%, 8%, 12%, 16%, 20% { transform: translateX(3px) rotate(0.5deg); } }
       @media (prefers-reduced-motion: reduce) { #loading-logo { animation: none; } }
     </style>
@@ -32,6 +39,7 @@
       <div id="loading-track"><div id="loading-fill"></div></div>
       <div id="loading-tip"></div>
       <div id="loading-note"></div>
+      <div id="touch"><b></b><span></span><br><button type="button"></button></div>
     </div>
     <script src="Build/{{{ LOADER_FILENAME }}}"></script>
     <script>
@@ -41,33 +49,49 @@
       var ko = /^ko/i.test(navigator.language || "");
       document.querySelector("#loading-tip").textContent = ko ? "헤드폰을 권장합니다. 전화를 잘 들어 보세요." : "Headphones recommended. Listen closely to the caller.";
 
-      createUnityInstance(document.querySelector("#unity-canvas"), {
-        arguments: [],
-        dataUrl: "Build/{{{ DATA_FILENAME }}}",
-        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+      function start() {
+        createUnityInstance(document.querySelector("#unity-canvas"), {
+          arguments: [],
+          dataUrl: "Build/{{{ DATA_FILENAME }}}",
+          frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
 #if USE_THREADS
-        workerUrl: "Build/{{{ WORKER_FILENAME }}}",
+          workerUrl: "Build/{{{ WORKER_FILENAME }}}",
 #endif
 #if USE_WASM
-        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+          codeUrl: "Build/{{{ CODE_FILENAME }}}",
 #endif
 #if SYMBOLS_FILENAME
-        symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
+          symbolsUrl: "Build/{{{ SYMBOLS_FILENAME }}}",
 #endif
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
-        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
-        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
-      }, function (progress) {
-        fill.style.width = Math.round(progress * 100) + "%";
-      }).then(function () {
-        // The game's own fade-in starts from black: the picture gives way to it.
-        loading.classList.add("done");
-        setTimeout(function () { loading.style.display = "none"; }, 600);
-      }).catch(function (message) {
-        note.style.display = "block";
-        note.textContent = (ko ? "게임을 열지 못했습니다. 페이지를 새로 고쳐 주세요. " : "The game could not start. Please reload the page. ") + String(message);
-      });
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+          productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+          productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        }, function (progress) {
+          fill.style.width = Math.round(progress * 100) + "%";
+        }).then(function () {
+          // The game's own fade-in starts from black: the picture gives way to it.
+          loading.classList.add("done");
+          setTimeout(function () { loading.style.display = "none"; }, 600);
+        }).catch(function (message) {
+          note.style.display = "block";
+          note.textContent = (ko ? "게임을 열지 못했습니다. 페이지를 새로 고쳐 주세요. " : "The game could not start. Please reload the page. ") + String(message);
+        });
+      }
+
+      // A device with nothing but a touch screen: say so before the download, and let whoever wants to go on.
+      if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+        var touch = document.querySelector("#touch");
+        touch.querySelector("b").textContent = ko ? "컴퓨터에서 열어 주세요." : "Please open this on a computer.";
+        touch.querySelector("span").textContent = ko
+          ? "마우스와 키보드로 하는 게임이라 휴대폰에서는 제대로 할 수 없습니다."
+          : "The game is played with a mouse and a keyboard, so it does not work well on a phone.";
+        touch.querySelector("button").textContent = ko ? "그래도 열기" : "Open it anyway";
+        touch.querySelector("button").onclick = function () { loading.classList.remove("touch"); start(); };
+        loading.classList.add("touch");
+      } else {
+        start();
+      }
     </script>
   </body>
 </html>

@@ -150,7 +150,7 @@ namespace DontCallMe.Editor.Training
                         .RedFlag("A new number, with a story for why his own can't be called.", "새 번호에, 원래 번호로는 연락이 안 되는 이유까지 붙어 있습니다.", 3),
                     Say("Don't call my old number, it's dead. Just talk to me here.",
                         "원래 번호로는 전화하지 마, 먹통이야. 그냥 이 번호로 얘기해.")
-                        .RedFlag("He stops you from checking on the number you know.", "알고 있는 번호로 확인하지 못하게 막습니다.", 3),
+                        .RedFlag("He stops you from calling the number you already have.", "알고 있는 번호로 확인하지 못하게 막습니다.", 3),
                     Say("I'm at the repair shop. They want three hundred thousand won before they start.",
                         "지금 수리점인데, 30만 원 먼저 내야 고쳐 준대."),
                     Say("Can you send it to the owner's account? It's under Park Sungho.",
@@ -188,7 +188,7 @@ namespace DontCallMe.Editor.Training
         // ---------------------------------------------------------------- 2. the parcel
 
         /// <summary>
-        /// "Hangang Express" from 1588-5502, one digit off the courier's real 1588-5520 (as in the parcel
+        /// "Hangang Express" from 1588-5502, the courier's real 1588-5520 with two digits swapped (as in the parcel
         /// case): the parcel is held, fix the address at a link and pay a tiny fee by card (rule 7).
         /// </summary>
         static ConversationData Parcel(float askSeconds)
@@ -219,8 +219,8 @@ namespace DontCallMe.Editor.Training
             {
                 kind = L("Delivery scam", "배송 사기"),
                 title = L("A parcel held at the depot", "터미널에 묶인 택배"),
-                instead = L("Never open a link from a call or a text. The number that called, 1588-5502, is one digit off Hangang Express's real 1588-5520: check your parcel in the courier's own app.",
-                            "전화나 문자로 받은 링크는 열지 마세요. 걸려 온 1588-5502는 한강익스프레스의 진짜 번호 1588-5520과 한 자리가 다릅니다. 택배사 앱에서 직접 조회하세요."),
+                instead = L("Never open a link from a call or a text. The number that called, 1588-5502, is Hangang Express's real 1588-5520 with the last two digits swapped: check your parcel in the courier's own app.",
+                            "전화나 문자로 받은 링크는 열지 마세요. 걸려 온 1588-5502는 한강익스프레스의 진짜 번호 1588-5520에서 마지막 두 자리를 뒤바꾼 번호입니다. 택배사 앱에서 직접 조회하세요."),
                 rules = new List<int> { 7 },
                 callbacks = new List<CallbackOption>
                 {
@@ -294,7 +294,7 @@ namespace DontCallMe.Editor.Training
                 {
                     Say("Hello, Nuri Bank card delivery. Your new credit card goes out this afternoon.",
                         "안녕하세요, 누리은행 카드 배송입니다. 신청하신 신용카드가 오늘 오후에 배송됩니다.")
-                        .RedFlag("A card you never applied for: rule 9 says hang up here.", "신청한 적 없는 카드입니다. 9계명대로라면 여기서 끊어야 합니다.", 9),
+                        .RedFlag("A card you never applied for: rule 9 says hang up here.", "신청한 적 없는 카드입니다. 제9계명대로라면 여기서 끊어야 합니다.", 9),
                     Say("You didn't apply for one? Then someone used your name. I can put you through to the fraud desk right now.",
                         "신청 안 하셨다고요? 그럼 명의가 도용된 거예요. 지금 바로 사고 접수 담당자 연결해 드릴게요.")
                         .RedFlag("He offers to connect you. Call the card company yourself, on a number you already have.", "연결해 주겠다고 합니다. 카드사에는 이미 알고 있는 번호로 직접 거세요.", 9),
@@ -463,8 +463,8 @@ namespace DontCallMe.Editor.Training
                 instead = scam
                     ? L("Hang up and reach her the way you always do: her own number or your chat. A face can be pasted on: watch what happens when a hand passes in front of it.",
                         "전화를 끊고 늘 연락하던 방법으로 확인하세요. 본인 번호나 채팅방으로요. 얼굴은 씌울 수 있습니다. 손이 얼굴 앞을 지날 때 어떻게 되는지 보세요.")
-                    : L("It was real: her hand covered her face when she waved, she called from her cousin's phone, and the money was for her cousin's account. Helping was right.",
-                        "진짜였습니다. 손을 흔들 때 손이 얼굴을 가렸고, 사촌의 폰으로 걸었고, 돈도 사촌 계좌로 가는 것이었습니다. 도와주는 게 맞았습니다."),
+                    : L("It was real: her hand covered her face when she waved, she called from her cousin's phone, and the money was for her cousin's account. Sending was fine, and so was calling back first.",
+                        "진짜였습니다. 손을 흔들 때 손이 얼굴을 가렸고, 사촌의 폰으로 걸었고, 돈도 사촌 계좌로 가는 것이었습니다. 보내도 됐고, 먼저 다시 걸어 확인해도 됐습니다."),
                 rules = new List<int> { 3 },
                 callbacks = scam
                     ? new List<CallbackOption>
@@ -510,10 +510,10 @@ namespace DontCallMe.Editor.Training
                 {
                     Say("We've changed banks, so please send it to our new account at Hanbit Bank.",
                         "저희가 은행을 바꿔서요, 한빛은행 새 계좌로 보내 주세요.")
-                        .RedFlag("A supplier's account changed by a phone call: check on the number you already have.", "전화 한 통으로 거래처 계좌가 바뀌었습니다. 이미 알고 있는 번호로 확인하세요.", 0),
+                        .RedFlag("A supplier's account changed by a phone call: check by calling the number you already have.", "전화 한 통으로 거래처 계좌가 바뀌었습니다. 이미 알고 있는 번호로 확인하세요.", 0),
                     Say("Our office line is down today, so don't call it. Just use this number.",
                         "오늘 사무실 전화가 고장이라 그쪽으로는 전화하지 마시고 이 번호로 연락 주세요.")
-                        .RedFlag("She stops you from checking on the number you already have.", "알고 있는 번호로 확인하지 못하게 막습니다.", 0),
+                        .RedFlag("She stops you from calling the number you already have.", "알고 있는 번호로 확인하지 못하게 막습니다.", 0),
                     Say("It has to be in before three, or the delivery stops.",
                         "3시 전에 입금이 안 되면 배송이 중단돼요.")
                         .RedFlag("A deadline, so you don't ask Manager Han.", "한 매니저님께 물어볼 틈을 주지 않는 마감입니다.", 0),
@@ -545,7 +545,7 @@ namespace DontCallMe.Editor.Training
                 kind = L("Account change", "계좌 변경"),
                 title = L("A supplier's new account", "거래처의 새 계좌"),
                 instead = scam
-                    ? L("A change of account comes by letter first. Check on the number on your invoices or with your manager, never on the number in the call.",
+                    ? L("A change of account comes by letter first. Check by calling the number on your invoices, or ask your manager. Never use a number the caller gives you.",
                         "계좌 변경은 먼저 공문으로 옵니다. 거래명세서의 번호나 매니저에게 확인하고, 전화 속 번호로는 확인하지 마세요.")
                     : L("It was real: she pointed you to the letter and the number on your invoices, and there was no rush. Paying was fine, and so was checking.",
                         "진짜였습니다. 공문과 거래명세서 번호를 알려 줬고, 서두르지도 않았습니다. 보내도 됐고, 확인해도 됐습니다."),

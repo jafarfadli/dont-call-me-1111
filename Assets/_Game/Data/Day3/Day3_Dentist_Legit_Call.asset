@@ -25,13 +25,12 @@ MonoBehaviour:
   - id: clinic
     text: '"I''m Moon Jihye, from Saebom Dental."'
     truth: 1
-    note: True. Your own note said the clinic would ring this afternoon, and she
-      knew your booking.
+    note: True. Your own note said the clinic would ring that afternoon.
     trick: borrowed_name
   - id: appointment
     text: '"Your appointment is today at 18:30."'
     truth: 1
-    note: 'True. Today''s note on your calendar: dentist at 18:30.'
+    note: 'True. The note for that day on your calendar: dentist at 18:30.'
     trick: leaked_list
   - id: deposit
     text: "\"Evening slots need a \u20A930,000 deposit.\""

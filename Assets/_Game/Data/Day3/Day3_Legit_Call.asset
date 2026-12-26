@@ -239,7 +239,7 @@ MonoBehaviour:
     timedOut: 0
     moneyDelta: 0
     lines: []
-    consequence: The duty wasn't paid by five. The monitor went back to Incheon,
+    consequence: The duty wasn't paid by five. The monitor goes back to the seller,
       and the return shipping comes out of your refund.
   - id: timeout
     verdict: 1
@@ -257,7 +257,7 @@ MonoBehaviour:
       voice: 
       redFlag: 
       rule: 0
-    consequence: Five o'clock passed. The monitor went back to Incheon.
+    consequence: Five o'clock passed. The monitor goes back to the seller.
   - id: go_along
     verdict: 0
     timedOut: 0

@@ -366,8 +366,8 @@ namespace DontCallMe.UI
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper", "story-card", "story-end");
             box.Add(UIKit.Text(Loc.T("CHAPTER 1 · PAYDAY"), "section"));
-            box.Add(UIKit.Text(Loc.T("The ring knows what you did."), "story-card__title"));
-            box.Add(UIKit.Text(Loc.T("Chapter 2 starts on the same morning. The scam you stopped will not come back the same way."), "modal__text"));
+            box.Add(UIKit.Text(Loc.T("The scammers know what you did."), "story-card__title"));
+            box.Add(UIKit.Text(Loc.T("Chapter 2 starts on the same morning. The scams will not come back the same way."), "modal__text"));
             var grid = UIKit.Div("results__grid");
             foreach (var (label, value) in stats)
             {

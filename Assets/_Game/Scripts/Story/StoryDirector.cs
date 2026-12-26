@@ -70,6 +70,8 @@ namespace DontCallMe.Story
         int choice = -1;
         StoryActor speaking;
         ConvEnding ended;
+        /// <summary>The caller's lines heard to the end in this call: Doyun's thoughts after it use only those.</summary>
+        int heard;
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         [System.Runtime.InteropServices.DllImport("__Internal")]
@@ -105,6 +107,7 @@ namespace DontCallMe.Story
             bank = ui.PhoneView.App<BankApp>();
             chats = ui.PhoneView.App<ChatsApp>();
             PlaytestLog.NoDay();
+            VoicePacks.Want(StoryContent.Calls());
             // What was copied in Jiwoo's days means nothing on Doyun's phone, nor the other way round (OnDestroy).
             Clipboard.History.Clear();
             director.showEndingCard = false;
@@ -216,7 +219,7 @@ namespace DontCallMe.Story
             // ---------------------------------------------------------------- 06:40 home
             yield return Beat(0, StoryPlace.Home, "eye_morning", "table");
             yield return Say(null, L("Friday. Payday.", "금요일. 월급날."));
-            yield return Say("think", L("Mom's pills: morning, noon, night. Siwoo's lunch money. The rent went out on the first.", "엄마 약은 아침, 점심, 저녁. 시우 점심값. 월세는 1일에 나갔다."));
+            yield return Say("think", L("Mom's pills: morning, noon, night. Siwoo's dinner money. The rent went out on the first.", "엄마 약은 아침, 점심, 저녁. 시우 저녁값. 월세는 1일에 나갔다."));
             ev.Look(stage.Mark("door"), 1.3f);
             yield return Say(null, L("A red envelope has been pushed under the door.", "현관문 아래로 빨간 봉투가 밀려 들어와 있다."));
             yield return Take("PROP_Envelope", L("Pick up the envelope", "봉투를 줍는다"), "envelope");
@@ -228,7 +231,7 @@ namespace DontCallMe.Story
             {
                 flags["news"] = true;
                 stage.SetTv(1);
-                yield return Say("tv", L("...no one, not the police, not the prosecutors, not the FSS, will ever ask you to move your money to a \"safe account\" over the phone.", "...경찰도, 검찰도, 금융감독원도 전화로 '안전계좌'에 돈을 옮기라고 하지 않습니다."));
+                yield return Say("tv", L("...no one, not the police, not the prosecutors, not the FSS, will ever ask you to move your money to a \"safe account\" over the phone.", "...경찰도, 검찰도, 금융감독원도 전화로 '안전계좌'로 돈을 옮기라고 요구하지 않습니다."));
             }
             else
             {
@@ -267,7 +270,7 @@ namespace DontCallMe.Story
             taemin.Appear(stage.Mark("taemin_vending"));
             yield return Say(null, L("At the vending machine, Taemin lowers his voice.", "자판기 앞에서 태민이 목소리를 낮춘다."));
             yield return Say("taemin", L("Can I ask you something weird? My bank froze my account. Some mix-up with my ID.", "좀 이상한 부탁 해도 돼? 은행이 내 계좌를 막았어. 신분증 쪽에 뭐가 꼬였대."));
-            yield return Say("taemin", L("A client's paying me three million tonight for a logo job. Can it go into your account? I'll take it out tomorrow, in cash. Dinner's on me.", "오늘 밤에 로고 작업비 300만 원이 들어오거든. 네 계좌로 받아도 될까? 내일 현금으로 찾아갈게. 밥은 내가 살게."));
+            yield return Say("taemin", L("A client's paying me three million today for a logo job. Can it go into your account? I'll take it out tomorrow, in cash. Dinner's on me.", "오늘 로고 작업비 300만 원이 들어오거든. 네 계좌로 받아도 될까? 내일 현금으로 찾아갈게. 밥은 내가 살게."));
             var lend = (L("Lend him your account.", "계좌를 빌려준다."), 0);
             var no = (L("\"Sorry. I can't do that.\"", "\"미안. 그건 안 돼.\""), 0);
             yield return Choose(lend, no, (L("\"Who's the client?\"", "\"클라이언트가 누군데?\""), 0));
@@ -322,10 +325,12 @@ namespace DontCallMe.Story
             {
                 Chaos(-10, "refused the scam");
             }
-            if (!real)
-                yield return Say("think", L("Thirty-eight million. Exactly. How did a stranger know that?", "3,800만 원. 정확히. 모르는 사람이 그걸 어떻게 알았지?"));
-            else if (result == "book")
+            if (result == "book")
                 yield return Say("think", L("Monday at ten. Maybe this is the way out.", "월요일 10시. 어쩌면 이게 빠져나갈 길일지도."));
+            else if (heard < (real ? 3 : 2))
+                yield return Say("think", L("A loan adviser, out of nowhere. Everyone is a scammer these days.", "갑자기 대출 상담 전화라니. 요즘은 다 사기꾼이다."));
+            else if (!real)
+                yield return Say("think", L("Thirty-eight million. Exactly. How did a stranger know that?", "3,800만 원. 정확히. 모르는 사람이 그걸 어떻게 알았지?"));
             else
                 yield return Say("think", L("A bank calling about Dad's debt. Everyone is a scammer these days.", "아버지 빚 얘기를 하는 은행 전화라니. 요즘은 다 사기꾼이다."));
 
@@ -353,7 +358,9 @@ namespace DontCallMe.Story
                     flags["dodged"] = true;
                     Chaos(10, result == "timeout" ? "let the detective go" : "hung up on the police");
                 }
-                yield return Say("think", L("Seventy-one. Her money is sitting in my account.", "일흔한 살. 그분 돈이 내 계좌에 있다."));
+                yield return Say("think", heard >= 2
+                    ? L("Seventy-one. Her money is sitting in my account.", "일흔한 살. 그분 돈이 내 계좌에 있다.")
+                    : L("Three million that isn't mine. Whose money is it?", "내 돈이 아닌 300만 원. 대체 누구 돈이지?"));
             }
             else
             {
@@ -367,8 +374,10 @@ namespace DontCallMe.Story
                 else
                 {
                     Chaos(-10, "hung up on the fake police");
-                    yield return Say("think", Flag("news")
-                        ? L("\"No one will ever ask you to move your money.\" The news said it this morning.", "\"전화로 돈을 옮기라고 하지 않습니다.\" 아침 뉴스에서 그랬다.")
+                    yield return Say("think", heard < 4
+                        ? L("A detective, on a number I don't know? If it's real, the station can tell me.", "모르는 번호로 전화한 형사? 진짜인지는 경찰서에 물어보면 알겠지.")
+                        : Flag("news")
+                        ? L("\"No one will ever ask you to move your money.\" The news said it this morning.", "\"전화로 돈을 옮기라고 요구하지 않습니다.\" 아침 뉴스에서 그랬다.")
                         : L("A detective who wants my savings moved. Since when do the police need my money?", "내 예금을 옮기라는 형사라니. 경찰이 언제부터 내 돈이 필요했지?"));
                 }
             }
@@ -403,15 +412,15 @@ namespace DontCallMe.Story
             yield return Say(null, frozen
                 ? L("The account is frozen. ₩2,000,000 is due on Sunday, and there is nothing to pay it with.", "계좌는 막혔다. 일요일까지 200만 원인데, 낼 돈이 없다.")
                 : usable >= 2000000
-                    ? L($"{left} left. Enough for Mr. Gu. Nothing for anything else.", $"남은 돈 {left}. 구 실장 몫은 된다. 다른 건 아무것도 안 된다.")
-                    : L($"{left} left. Short of the ₩2,000,000 due on Sunday.", $"남은 돈 {left}. 일요일까지 200만 원이 모자란다."));
+                    ? L($"{left} left. Enough for Mr. Gu, and not much after that.", $"남은 돈 {left}. 구 실장한테 줄 돈은 된다. 주고 나면 얼마 안 남는다.")
+                    : L($"{left} left. Short of the ₩2,000,000 due on Sunday.", $"남은 돈 {left}. 일요일까지 줘야 할 200만 원에는 모자란다."));
             if (Flag("momLost"))
-                yield return Say(null, L("In the kitchen, Mom is crying quietly, so Siwoo won't hear.", "부엌에서 엄마가 시우가 깨지 않게 소리 죽여 울고 있다."));
+                yield return Say(null, L("In the kitchen, Mom is crying quietly, so Siwoo won't hear.", "부엌에서 엄마가 시우 깰까 봐 소리 죽여 울고 있다."));
             if (Flag("booked"))
                 yield return Say("think", L("Monday at ten, the bank. Hold on until Monday.", "월요일 10시, 은행. 월요일까지만 버티자."));
             if (Flag("cooperated"))
                 yield return Say("think", L("Tomorrow at ten, the station. And Taemin still isn't answering.", "내일 10시, 경찰서. 그리고 태민이는 아직도 전화를 안 받는다."));
-            yield return Message("arin", L("Still on for tomorrow? I can pay this time, you know.", "내일 그대로지? 이번엔 내가 내도 돼, 알지?"), "23:41", read: true);
+            yield return Message("arin", L("Still on for tomorrow? I can pay this time, you know.", "내일 약속 그대로지? 이번엔 내가 내도 되는데."), "23:41", read: true);
             yield return Choose(
                 (L("Tell her the truth about today.", "오늘 있었던 일을 사실대로 말한다."), -10),
                 (L("\"Of course. My treat.\"", "\"당연하지. 내가 살게.\""), 10));
@@ -432,6 +441,9 @@ namespace DontCallMe.Story
             yield return Say(null, L("Mom is on the floor, one hand on her chest.", "엄마가 가슴에 손을 얹은 채 바닥에 쓰러져 있다."));
             if (Flag("toldArin") || chaos < 50)
             {
+                yield return Say(null, Flag("toldArin")
+                    ? L("The front door opens. Arin read your message and came straight over.", "현관문이 열린다. 메시지를 읽고 바로 달려온 아린이다.")
+                    : L("The front door opens. It's Arin. She had a feeling something was wrong.", "현관문이 열린다. 아린이다. 왠지 걱정돼서 와 봤다고 한다."));
                 stage.Actor("arin").Appear(stage.Mark("arin"));
                 stage.View.Look(stage.BedsideView, 1.1f, 66f);
                 yield return Say("arin", L("I've got her. Hold her hand. I'm calling 119.", "내가 볼게. 손 잡아 드려. 119 부를게."));
@@ -746,6 +758,7 @@ namespace DontCallMe.Story
             string id = call.name;
             boxWanted = false;
             ended = null;
+            heard = 0;
             inCallScript = true;
             Log("call", id);
             music.SetTension(Mathf.Max(0.35f, deadline ? 0.5f : 0f));
@@ -914,6 +927,8 @@ namespace DontCallMe.Story
         /// <summary>What a call does counts once it has been said, not when it is dialled.</summary>
         void OnLineDone(ConvLine line)
         {
+            if (line.speaker == Speaker.Caller)
+                heard++;
             if (recovery == null || dialled == null)
                 return;
             var lines = dialled.call.nodes[0].lines;
@@ -934,7 +949,7 @@ namespace DontCallMe.Story
                 Sfx.Play(Sfx.Clue, 0.6f);
                 Log("told", dialled.key);
                 if (!stopped)
-                    sheet.SetStatus(L("Someone knows now. The money is still leaving.", "이제 혼자가 아니다. 하지만 돈은 아직 위험하다."));
+                    sheet.SetStatus(L("Someone knows now. But the money is still at risk.", "이제 혼자가 아니다. 하지만 돈은 아직 위험하다."));
             }
         }
 

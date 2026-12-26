@@ -142,7 +142,7 @@ namespace DontCallMe.UI
         readonly VisualElement tabs;
         readonly ScrollView body;
 
-        public CaseFilesView(Action onBack, Action onNewWeek)
+        public CaseFilesView(Action onBack, Action onNewWeek, Action onHelp)
         {
             Root = UIKit.Div("menu-card", "paper", "case-files");
             var head = UIKit.Div("pause__head");
@@ -169,6 +169,7 @@ namespace DontCallMe.UI
             var log = UIKit.Btn(Loc.T("Save playtest log"), PlaytestLog.Export, "files-log");
             log.tooltip = Loc.T("What you did each day, for the people testing the game");
             buttons.Add(log);
+            buttons.Add(HelpCard.Link(onHelp, "files-log--next"));
             buttons.Add(UIKit.Div("grow"));
             buttons.Add(UIKit.Btn(Loc.T("New week"), onNewWeek));
             buttons.Add(UIKit.Btn(Loc.T("Back"), onBack, "btn--blue"));

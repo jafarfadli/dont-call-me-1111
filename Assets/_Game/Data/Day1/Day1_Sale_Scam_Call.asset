@@ -31,7 +31,7 @@ MonoBehaviour:
   - id: sent
     text: "\"I sent you \u20A9600,000 by mistake.\""
     truth: 0
-    note: False. Your bank history shows no deposit today, and your balance never
+    note: False. Your bank history showed no deposit that day, and your balance never
       moved.
     trick: extra_zero
   nodes:

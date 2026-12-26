@@ -94,6 +94,7 @@ namespace DontCallMe.Flow
         {
             if (IsBusy || data == null || ui == null)
                 return;
+            VoicePacks.Also(data);
             conv = data;
             caller = data.caller;
             voice = data.caller.voice;
@@ -137,6 +138,7 @@ namespace DontCallMe.Flow
         {
             if (IsBusy || data == null || ui == null)
                 return;
+            VoicePacks.Also(data);
             conv = data;
             caller = data.caller;
             voice = data.caller.voice;
@@ -215,17 +217,26 @@ namespace DontCallMe.Flow
         }
 
         /// <summary>
-        /// One line. A voiced caller line plays its clip and its text is revealed while it is spoken;
-        /// without a clip the caller "types" for a moment first. <see cref="SkipLine"/> shows the
+        /// One line. A voiced caller line is heard and its text is revealed while it is spoken;
+        /// without a voice the caller "types" for a moment first. <see cref="SkipLine"/> shows the
         /// whole line at once, stops its voice and moves on.
         /// </summary>
         IEnumerator PlayLine(ConvLine line, string portrait, string voiceId)
         {
             bool fromCaller = line.speaker == Speaker.Caller;
             // A passed-on call: someone else says this line in their own voice.
-            var clip = fromCaller ? VoiceBank.Lookup(string.IsNullOrEmpty(line.voice) ? voiceId : line.voice, line.Spoken) : null;
+            var sound = fromCaller ? VoiceBank.Lookup(string.IsNullOrEmpty(line.voice) ? voiceId : line.voice, line.Spoken) : null;
             SetSkippable(true);
-            if (fromCaller && clip == null)
+            if (VoicePacks.WaitFor(sound))
+            {
+                // A slow connection: the caller "types" until the voice is here, or for so long.
+                SetTyping(true, portrait);
+                do
+                    yield return null;
+                while (!skip && VoicePacks.WaitFor(sound));
+                SetTyping(false, portrait);
+            }
+            else if (fromCaller && !VoicePacks.Has(sound))
             {
                 SetTyping(true, portrait);
                 yield return Wait(Mathf.Clamp(line.text.Length / 32f, 0.7f, 2.4f));
@@ -238,7 +249,7 @@ namespace DontCallMe.Flow
             // A second call beeps in on the line (a system line acting "call waiting").
             if (line.speaker == Speaker.System && line.act == "callwaiting")
                 Sfx.Play(Sfx.Buzz, 0.9f);
-            float speaking = skip ? 0f : VoicePlayer.Play(clip);
+            float speaking = skip ? 0f : VoicePlayer.Play(sound);
             var face = fromCaller ? inCall?.Video : null;
             if (face != null)
             {
@@ -619,8 +630,7 @@ namespace DontCallMe.Flow
                     if (firedPressure.Contains(p) || f > p.atPatience)
                         continue;
                     firedPressure.Add(p);
-                    var clip = VoiceBank.Lookup(voice, string.IsNullOrEmpty(p.spoken) ? p.text : p.spoken);
-                    float said = VoicePlayer.Play(clip);
+                    float said = VoicePlayer.Play(VoiceBank.Lookup(voice, string.IsNullOrEmpty(p.spoken) ? p.text : p.spoken));
                     inCall?.Video?.Talk(said > 0f ? said : Mathf.Clamp(p.text.Length / 15f, 1f, 6f));
                     Show(Speaker.Caller, p.text, null, caller.portrait, said);
                 }

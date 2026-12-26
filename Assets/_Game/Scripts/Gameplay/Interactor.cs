@@ -1,3 +1,4 @@
+using DontCallMe.Data;
 using DontCallMe.Player;
 using DontCallMe.UI;
 using UnityEngine;
@@ -158,7 +159,7 @@ namespace DontCallMe.Gameplay
                 else
                 {
                     bool canWalk = player != null && player.CanWalk;
-                    ui.ShowPrompt(hovered.prompt, pointer, !hoveredFar ? PromptReach.Near : canWalk ? PromptReach.Walk : PromptReach.TooFar);
+                    ui.ShowPrompt(Loc.T(hovered.prompt), pointer, !hoveredFar ? PromptReach.Near : canWalk ? PromptReach.Walk : PromptReach.TooFar);
                     bool click = Mouse.current.leftButton.wasReleasedThisFrame && (player == null || !player.PressWasDrag);
                     bool key = Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
                     // An opened panel covers the room from this frame on.

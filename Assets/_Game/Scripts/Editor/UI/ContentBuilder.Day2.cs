@@ -60,14 +60,11 @@ namespace DontCallMe.Editor.UI
             string bank = scam ? HanbitBank : NuriBank;
 
             // ---- the paper on the desk (its front page is yesterday's case once Day 1 is played)
+            FrontPage(room, Day1Papers().Find(p => p.outcome == Outcome.Refuse));
             var n = room.newspaper;
-            var fallback = Day1Papers().Find(p => p.outcome == Outcome.Refuse);
-            n.headline = fallback.headline;
-            n.subhead = fallback.subhead;
-            n.body = new List<string>(fallback.body.Split(new[] { "\n\n" }, System.StringSplitOptions.RemoveEmptyEntries));
-            n.warningTitle = L("RENT DAY: CHECK THE NEW ACCOUNT", "월세 날: 새 계좌를 확인하라");
+            n.warningTitle = L("RENT DAY: CHECK THE NEW ACCOUNT", "월세 내는 날: 새 계좌를 확인하라");
             n.warningText = L("Tenants across Mapo report calls about a \"new rent account\" around rent day. Not every bad account has reports yet, so check who is behind it: is the account in the name of your landlord or someone your lease names? Is the caller's number in your lease?",
-                              "마포 곳곳에서 월세 날 무렵 '새 월세 계좌'를 안내하는 전화가 잇따르고 있다. 나쁜 계좌라고 다 신고가 있는 건 아니다. 누구 계좌인지 확인하라. 예금주가 집주인이나 계약서에 적힌 사람인가? 발신 번호가 계약서에 있는가?");
+                              "마포 곳곳에서 월세 내는 날 무렵 '새 월세 계좌'를 안내하는 전화가 잇따르고 있다. 사기 계좌라고 모두 신고되어 있는 것은 아니다. 누구 계좌인지 확인하라. 예금주가 집주인이나 계약서에 적힌 사람인가? 발신 번호가 계약서에 있는가?");
             n.local = Day2Local();
 
             // ---- the truth: in the residents' chat, on the calendar and in what CheckFirst knows
@@ -97,7 +94,7 @@ namespace DontCallMe.Editor.UI
                 MarkField("lease_account", "account", LeaseTitle, L("Rent account", "월세 계좌")),
                 MarkLine("lease_terms", "account", LeaseTitle, L("1. The rent account changes only with a written notice from the landlord.", "1. 월세 계좌는 임대인의 서면 통지로만 변경한다.")),
                 MarkCheck("check_account", "account", account),
-                MarkNote("cal_rent", "account", L("Rent day! 450,000 won to Mr. Choi", "월세 날! 최 사장님께 45만 원")),
+                MarkNote("cal_rent", "account", L("Rent day! 450,000 won to Mr. Choi", "월세 내는 날! 최 사장님께 45만 원")),
             };
             v.marks.AddRange(scam
                 ? new[] { MarkChat("chat_fixing", "hospital", VillaChat, fixing), MarkChat("chat_fixed", "hospital", VillaChat, fixedIt) }
@@ -127,7 +124,7 @@ namespace DontCallMe.Editor.UI
                          L("Chats → Mangwon Heights residents, or the calendar by the door", "채팅 → 망원하이츠 입주민, 또는 문 옆 달력"),
                          Circled("chat_hospital"), Circled("cal_hospital")),
                 };
-            v.papers = scam ? Day2ScamPapers() : Day2LegitPapers();
+            v.papers = Day2Papers(scam);
             v.ruleTitle = scam ? L("A new rent account? Check the lease", "새 월세 계좌? 계약서를 확인하라") : L("Checking works both ways", "확인은 양쪽 모두를 위한 것");
             v.rule = scam
                 ? L("No reports doesn't mean safe. Check the caller's number and the account holder's name against your lease, and ask the landlord's own chat.",
@@ -296,34 +293,37 @@ namespace DontCallMe.Editor.UI
         // ================================================================ the next morning
 
         // What the residents' chat and the calendar said on Wednesday; the next days show it too.
-        static string RentFixing => L("Thank you all for keeping the stairs so clean! I'm fixing the light on the second floor now. See you at the water tank cleaning tomorrow. – Choi, 1F",
-                                      "계단 깨끗하게 써 주셔서 다들 고마워요! 지금 2층 전등 고치는 중이에요. 내일 물탱크 청소 때 봬요. - 1층 최");
+        static string RentFixing => L("Thank you all for keeping the stairs so clean! I'm fixing the light on the second floor now. See you at the water tank cleaning tomorrow.\n- Choi, 1F",
+                                      "계단 깨끗하게 써 주셔서 다들 고마워요! 지금 2층 전등 고치는 중이에요. 내일 물탱크 청소 때 봬요.\n- 1층 최");
         static string RentFixed => L("The light is fixed. Rent as always, please: Nuri Bank 110-771-209944.", "전등 다 고쳤어요. 월세는 늘 보내던 누리은행 110-771-209944로 부탁해요.");
-        static string RentInHospital => L("Good morning everyone. I'm going into Severance Hospital today for my knee, back next week. My son Hyunwoo will look after the building and collect this month's rent: Nuri Bank 110-771-202358 (Choi Hyunwoo). He'll call you today. Thank you! – Choi, 1F",
-                                          "다들 좋은 아침이에요. 무릎 때문에 오늘 세브란스에 입원해서 다음 주에 돌아옵니다. 그동안 아들 현우가 건물을 봐주고 이번 달 월세도 받을 거예요: 누리은행 110-771-202358 (최현우). 오늘 중으로 연락드릴 겁니다. 고마워요! - 1층 최");
+        static string RentInHospital => L("Good morning everyone. I'm going into Mangwon General Hospital today for my knee, back next week. My son Hyunwoo will look after the building and collect this month's rent: Nuri Bank 110-771-202358 (Choi Hyunwoo). He'll call you today. Thank you!\n- Choi, 1F",
+                                          "다들 좋은 아침이에요. 무릎 때문에 오늘 망원종합병원에 입원해서 다음 주에 돌아옵니다. 그동안 아들 현우가 건물을 봐주고 이번 달 월세도 받을 거예요: 누리은행 110-771-202358 (최현우). 오늘 중으로 연락드릴 겁니다. 고마워요!\n- 1층 최");
         static string RentGetWell => L("Get well soon, Mr. Choi!", "사장님 빨리 쾌차하세요!");
         static string RentHospitalNote => L("Mr. Choi in hospital this week. His son Hyunwoo collects the rent (see the residents' chat)", "최 사장님 이번 주 입원. 월세는 아들 현우 씨가 받음 (입주민 채팅 참고)");
+
+        static List<EndPaper> Day2Papers(bool scam) =>
+            WithPhoto("villas", L("A villa in Mangwon-dong. Most tenants here pay by bank transfer.", "망원동의 한 빌라. 이곳 세입자들은 대부분 계좌이체로 월세를 낸다."), scam ? Day2ScamPapers() : Day2LegitPapers());
 
         static List<EndPaper> Day2ScamPapers()
         {
             string lead = L("A man claiming to be the son of a Mangwon-dong landlord phoned tenants on rent day yesterday. His father was in hospital, he said, and this month's rent should go to a new account before 5 p.m.",
-                            "어제 월세 날, 망원동의 한 집주인 아들을 자칭한 남성이 세입자들에게 전화를 걸었다. 그는 아버지가 입원했다며 이번 달 월세를 오후 5시 전까지 새 계좌로 보내 달라고 했다.");
+                            "월세 내는 날인 수요일, 망원동의 한 집주인 아들을 자칭한 남성이 세입자들에게 전화를 걸었다. 그는 아버지가 입원했다며 이번 달 월세를 오후 5시 전까지 새 계좌로 보내 달라고 했다.");
             string landlord = L("The real landlord, Choi Youngsik, 71, was not in hospital: he spent the afternoon at home, fixing the light on the second floor. \"My son's number is in every lease,\" he said. \"And the rent account only changes when I write it down.\"",
                                 "진짜 집주인 최영식(71) 씨는 입원하지 않았다. 그는 오후 내내 집에서 2층 전등을 고치고 있었다. 최 씨는 \"아들 번호는 모든 계약서에 적혀 있다\"며 \"월세 계좌는 내가 글로 써서 알릴 때만 바뀐다\"고 말했다.");
             string report = L("Police ask anyone called by 010-4127-8830 to report it to 112.", "경찰은 010-4127-8830으로 전화를 받은 사람은 112에 신고해 달라고 당부했다.");
             return new List<EndPaper>
             {
-                Paper(Outcome.Refuse, L("Fake \"landlord's son\" calls tenants on rent day", "월세 날 '가짜 집주인 아들' 전화"),
+                Paper(Outcome.Refuse, L("Fake \"landlord's son\" calls tenants on rent day", "월세 내는 날 걸려 온 '가짜 집주인 아들' 전화"),
                       L("The landlord was at home all along. Tenants who checked their lease kept their rent.", "집주인은 내내 집에 있었다. 계약서를 확인한 세입자들은 월세를 지켰다."),
-                      lead + "\n\n" + landlord + "\n\n" + L("Police say the account the caller gave, Hanbit Bank 620-118-449027, belongs to a woman who sold her bank book online. Anyone called by 010-4127-8830 should report it to 112.",
+                      lead + "\n\n" + landlord + "\n\n" + L("Police say the account the caller gave, Hanbit Bank 620-118-449027, belongs to a woman who sold her account online. Anyone called by 010-4127-8830 should report it to 112.",
                                                            "경찰에 따르면 남성이 불러 준 한빛은행 620-118-449027은 온라인에서 통장을 판 여성의 명의다. 010-4127-8830으로 전화를 받은 사람은 112에 신고해 달라고 경찰은 당부했다."),
                       L("You hung up and kept the rent. The lease had the son's real number, and the chat showed Mr. Choi at home.", "전화를 끊고 월세를 지켰다. 계약서에는 아들의 진짜 번호가 있었고, 채팅방은 최 사장님이 집에 있다는 걸 보여 줬다.")),
                 Paper(Outcome.GoAlong, L("Tenant loses a month's rent to a fake landlord's son", "세입자, 가짜 집주인 아들에게 한 달 치 월세 날려"),
                       L("450,000 won went to a stranger's account. The landlord never asked for it.", "45만 원이 모르는 사람 계좌로 들어갔다. 집주인은 그런 요청을 한 적이 없다."),
-                      lead + "\n\n" + L("A 22-year-old student sent 450,000 won to Hanbit Bank 620-118-449027. The account belongs to a woman who sold her bank book online; the money was withdrawn within minutes.",
+                      lead + "\n\n" + L("A 22-year-old student sent 450,000 won to Hanbit Bank 620-118-449027. The account belongs to a woman who sold her account online; the money was withdrawn within minutes.",
                                         "22세 대학생 한 명이 한빛은행 620-118-449027로 45만 원을 보냈다. 이 계좌는 온라인에서 통장을 판 여성의 명의로, 돈은 몇 분 만에 인출됐다.") + "\n\n" + landlord + "\n\n" + report,
                       L("The account was in SEO JIYEON's name, and the caller's number wasn't the one in your lease.", "계좌는 '서지연' 명의였고, 발신 번호는 계약서의 번호가 아니었다.")),
-                Paper(Outcome.Timeout, L("Rent-day calls: \"pay my new account\"", "월세 날 전화: '새 계좌로 보내 주세요'"),
+                Paper(Outcome.Timeout, L("Rent-day calls: \"pay my new account\"", "월세 내는 날 전화: '새 계좌로 보내 주세요'"),
                       L("Tenants in Mangwon kept their rent, but few reported the calls.", "망원동 세입자들은 월세를 지켰지만 신고는 적었다."),
                       lead + "\n\n" + L("Most tenants let the call run on until the caller gave up. ", "대부분의 세입자는 상대가 포기할 때까지 전화를 붙들고만 있었다. ") + landlord + "\n\n" + report,
                       L("Nothing was sent, but you never decided. The lease and the residents' chat had the answer.", "돈은 보내지 않았지만 결정도 내리지 못했다. 답은 계약서와 입주민 채팅방에 있었다.")),
@@ -332,26 +332,26 @@ namespace DontCallMe.Editor.UI
 
         static List<EndPaper> Day2LegitPapers()
         {
-            string lead = L("Choi Youngsik, 71, who owns Mangwon Heights on Poeun-ro, had knee surgery at Severance Hospital yesterday. While he recovers, his son Choi Hyunwoo is collecting the rent, and found out how hard that can be.",
-                            "포은로 망원하이츠의 건물주 최영식(71) 씨가 어제 세브란스병원에서 무릎 수술을 받았다. 그가 회복하는 동안 아들 최현우 씨가 월세를 걷고 있는데, 이게 생각보다 쉽지 않았다.");
-            string advice = L("The Seoul Housing Centre says tenants are right to check a new rent account against the lease, the landlord's own message and the name on the account. \"Checking works both ways,\" a spokesperson said. \"When they all match, the change is real.\"",
-                              "서울주거포털은 세입자가 새 월세 계좌를 계약서, 집주인이 직접 쓴 글, 예금주 이름과 대조하는 것이 옳다고 말한다. 관계자는 \"확인은 양쪽 모두를 위한 것\"이라며 \"모두 일치하면 변경은 진짜\"라고 말했다.");
+            string lead = L("Choi Youngsik, 71, who owns Mangwon Heights on Poeun-ro, had knee surgery at Mangwon General Hospital yesterday. While he recovers, his son Choi Hyunwoo is collecting the rent, and found out how hard that can be.",
+                            "포은로 망원하이츠의 건물주 최영식(71) 씨가 수요일 망원종합병원에서 무릎 수술을 받았다. 그가 회복하는 동안 아들 최현우 씨가 월세를 대신 걷고 있지만, 생각만큼 쉽지 않았다.");
+            string advice = L("The Mapo Consumer Centre says tenants are right to check a new rent account against the lease, the landlord's own message and the name on the account. \"Checking works both ways,\" a spokesperson said. \"When they all match, the change is real.\"",
+                              "마포소비자센터는 세입자가 새 월세 계좌를 계약서, 집주인이 직접 쓴 글, 예금주 이름과 대조하는 것이 옳다고 말한다. 관계자는 \"확인은 양쪽 모두를 위한 것\"이라며 \"모두 일치하면 변경은 진짜\"라고 말했다.");
             return new List<EndPaper>
             {
                 Paper(Outcome.GoAlong, L("A son keeps the building running", "아버지 대신 건물을 지키는 아들"),
-                      L("While Mangwon Heights' landlord recovers from surgery, his son collects the rent, after a message to every tenant.", "망원하이츠 집주인이 수술 후 회복하는 동안, 아들이 채팅방 공지를 거쳐 월세를 걷고 있다."),
+                      L("While Mangwon Heights' landlord recovers from surgery, his son collects the rent, after a message to every tenant.", "망원하이츠 집주인이 수술 후 회복하는 동안, 모든 세입자에게 공지한 뒤 아들이 월세를 대신 걷고 있다."),
                       lead + "\n\n" + L("\"Dad wrote the new account in the residents' chat before he went in,\" Hyunwoo said. \"Some tenants checked everything before paying, which I was glad to see.\"",
                                         "현우 씨는 \"아버지가 입원하시기 전에 입주민 채팅방에 새 계좌를 올리셨다\"며 \"모든 걸 확인하고 보내 준 세입자도 있었는데, 그게 오히려 반가웠다\"고 말했다.") + "\n\n" + advice,
-                      L("The change was real, and you checked it: the number in your lease, the name on the account and the landlord's own message all matched.", "변경은 진짜였고, 당신은 확인했다. 계약서의 번호, 예금주 이름, 집주인이 직접 쓴 글이 모두 일치했다.")),
+                      L("The change was real: the number in your lease, the name on the account and the landlord's own message all matched.", "변경은 진짜였다. 계약서의 번호, 예금주 이름, 집주인이 직접 쓴 글이 모두 일치했다.")),
                 Paper(Outcome.Refuse, L("When the real call sounds like a scam", "진짜 전화가 사기처럼 들릴 때"),
-                      L("A landlord's son says half the tenants hung up on him on rent day.", "집주인 아들 \"월세 날 세입자 절반이 전화를 끊었다\""),
+                      L("A landlord's son says half the tenants hung up on him on rent day.", "집주인 아들 \"월세 내는 날 세입자 절반이 전화를 끊었다\""),
                       lead + "\n\n" + L("\"After all the scam calls, I understand,\" Hyunwoo said. \"But Dad wrote the new account in the chat that morning, and my number is in every lease. It was all there.\"",
                                         "현우 씨는 \"사기 전화가 하도 많으니 이해한다\"면서도 \"아버지가 그날 아침 채팅방에 새 계좌를 올리셨고, 제 번호는 모든 계약서에 있다. 다 거기 있었다\"고 말했다.") + "\n\n" + advice,
                       L("This one was real. The number in your lease, the landlord's own message and the name on the account all matched.", "이번엔 진짜였다. 계약서의 번호, 집주인이 직접 쓴 글, 예금주 이름이 모두 일치했다.")),
-                Paper(Outcome.Timeout, L("Rent day, hospital day", "월세 날, 입원한 날"),
-                      L("A landlord's son waited on the line for tenants who never decided.", "집주인 아들은 끝내 결정하지 못한 세입자를 전화로 기다렸다."),
+                Paper(Outcome.Timeout, L("Rent day, hospital day", "월세 내는 날, 입원한 날"),
+                      L("A landlord's son waited on the line for tenants who never decided.", "집주인 아들은 전화를 끊지 않고 기다렸지만, 세입자들은 끝내 결정하지 못했다."),
                       lead + "\n\n" + L("\"I waited on the phone for ages,\" Hyunwoo said. \"The chat message and the lease had everything they needed.\"",
-                                        "현우 씨는 \"한참을 전화로 기다렸다\"며 \"채팅방 글과 계약서에 필요한 건 다 있었다\"고 말했다.") + "\n\n" + advice,
+                                        "현우 씨는 \"전화를 끊지 않고 한참을 기다렸다\"며 \"채팅방 글과 계약서에 필요한 건 다 있었다\"고 말했다.") + "\n\n" + advice,
                       L("The change was real, and the evidence was in the lease, the chat and the account's name. Deciding in time matters too.", "변경은 진짜였고, 증거는 계약서와 채팅방, 예금주 이름에 있었다. 제때 결정하는 것도 중요하다.")),
             };
         }

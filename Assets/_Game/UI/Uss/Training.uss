@@ -169,7 +169,9 @@
 
 /* the debrief */
 
-.modal__box.debrief { width: 900px; }
+/* As wide as fits between the score card and the phone: most quotes keep to one line, and all the red
+   flags of a call show at once. */
+.modal__box.debrief { width: 950px; }
 
 .debrief__head {
     flex-direction: row;
@@ -189,7 +191,7 @@
 
 .debrief__lines {
     margin: 6px 0 8px 0;
-    max-height: 400px;
+    max-height: 480px;
     flex-shrink: 1;
 }
 
@@ -202,7 +204,7 @@
 }
 
 .debrief__tag {
-    width: 128px;
+    width: 116px;
     flex-shrink: 0;
     font-size: 16px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
@@ -236,8 +238,8 @@
     align-items: flex-start;
     border-left-width: 4px;
     border-color: var(--red);
-    padding: 4px 0 4px 12px;
-    margin: 8px 0;
+    padding: 2px 0 2px 12px;
+    margin: 5px 0;
 }
 
 .debrief__rule-no {

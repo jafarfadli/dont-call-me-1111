@@ -1,3 +1,4 @@
+using DontCallMe.Rendering;
 using UnityEngine;
 
 namespace DontCallMe.Story
@@ -22,6 +23,8 @@ namespace DontCallMe.Story
                 hit.enabled = false;
         }
 
+        void OnDisable() => Highlights.Wear(this, false);
+
         /// <summary>Whether it can be taken now (outlined, and in the way of the cursor's ray).</summary>
         public void Offer(bool on)
         {
@@ -32,6 +35,7 @@ namespace DontCallMe.Story
 
         public void Wash(bool outline, bool hover)
         {
+            Highlights.Wear(this, outline);
             renderers ??= GetComponentsInChildren<Renderer>(true);
             block ??= new MaterialPropertyBlock();
             var colour = Glow * (hover ? 0.22f : outline ? 0.07f + 0.05f * Mathf.Sin(Time.time * 3.4f) : 0f);

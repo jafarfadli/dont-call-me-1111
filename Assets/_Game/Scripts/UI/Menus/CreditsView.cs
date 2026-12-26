@@ -20,7 +20,7 @@ namespace DontCallMe.UI
             Root.Add(UIKit.Div("rule"));
             Root.Add(Row(Loc.T("Made by"), "Don't Call Me Team  ·  JF  ·  DT  ·  YK  ·  JH", true));
             Root.Add(Row(Loc.T("Voices and music"), Loc.T("Made with ElevenLabs")));
-            Root.Add(Row(Loc.T("Sound effects"), Loc.T("ElevenLabs, Kenney (kenney.nl), and from Freesound: C-V, deleted_user_2104797, guidofm, OwlStorm, swidmark, Vrymaa (all CC0)")));
+            Root.Add(Row(Loc.T("Sound effects"), Loc.T("ElevenLabs, Kenney (kenney.nl), and from Freesound: C-V, deleted_user_2104797, guidofm, OwlStorm, silencyo, swidmark, Vrymaa (all CC0)")));
             Root.Add(Row(Loc.T("Fonts"), Loc.T("Do Hyeon, Nanum Gothic, Nanum Myeongjo, Gaegu, DM Serif Display, Crimson Text (SIL Open Font License)")));
             Root.Add(Row(Loc.T("Engine"), Loc.T("Made with Unity")));
             var note = UIKit.Div("credits__note");

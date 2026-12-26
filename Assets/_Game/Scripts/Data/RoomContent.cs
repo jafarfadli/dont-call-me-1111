@@ -22,13 +22,14 @@ namespace DontCallMe.Data
         public string price = "1,000 won";
         public string headline;
         public string subhead;
-        public Texture2D photo;
+        [Tooltip("The press photo's name in StreamingAssets/Photos; empty shows the paper's standing one, a hand with a phone.")]
+        public string photo;
         public string caption;
         [TextArea(3, 10)] public List<string> body = new List<string>();
         public string warningTitle;
         [TextArea(2, 6)] public string warningText;
-        [Tooltip("The printed front page on the desk prop for this issue; empty keeps the room's own texture.")]
-        public Texture2D print;
+        [Tooltip("The printed front page on the desk prop for this issue, by its name in StreamingAssets/Papers; empty keeps the room's own texture.")]
+        public string print;
         public List<NewsItem> local = new List<NewsItem>();
         public List<NewsItem> ads = new List<NewsItem>();
     }

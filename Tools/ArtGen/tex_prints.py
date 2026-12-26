@@ -5,13 +5,16 @@ import datetime
 import json
 import math
 import os
+import re
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 from PIL import Image
 
 import atlas
+import news_photos
 import pixel_people as pp
-from texlib import OUT, INK, Canvas, fbm, halftone, hexc, mix, multiply, save, shade, wobble
+from texlib import OUT, INK, ROOT, Canvas, fbm, hexc, mix, multiply, save, shade, wobble
 
 PAPER = hexc("EEE5CF")
 NEWS_INK = (42, 38, 44)
@@ -91,50 +94,63 @@ def gothic(cv, size, bold=False):
 
 # ---------------------------------------------------------------- newspaper
 
-def phone_transfer_photo(w, h):
-    """Grey photo for the front page: a hand holding a phone on the transfer confirmation screen."""
-    cv = Canvas(w, h, ss=2, bg=(200, 200, 200))
-    for i in range(12):
-        cv.rect(0, h * i / 12, w, h * (i + 1) / 12 + 1, fill=(212 - i * 7,) * 3)
-    cv.poly([(0, h * 0.72), (w, h * 0.6), (w, h), (0, h)], fill=(118, 118, 118))
-    hand, edge = (150, 150, 150), (40, 40, 40)
-    px0, py0, px1, py1 = w * 0.38, h * 0.08, w * 0.66, h * 0.98
-    cv.poly([(px1 - 10, h), (px1 + w * 0.02, h * 0.62), (px1 + w * 0.12, h * 0.55), (px1 + w * 0.2, h * 0.7), (w * 0.9, h)],
-            fill=hand, outline=edge, width=3)
-    cv.rect(px0, py0, px1, py1, fill=(34, 34, 34), outline=(12, 12, 12), width=3)
-    sx0, sy0, sx1 = px0 + 10, py0 + 22, px1 - 10
-    cv.rect(sx0, sy0, sx1, py1 - 22, fill=(238, 238, 238))
-    cx = (sx0 + sx1) / 2
-    cv.text((cx, sy0 + 40), "받는 분", gothic(cv, 18), (80, 80, 80), anchor="mm")
-    cv.text((cx, sy0 + 82), "정미란", gothic(cv, 40, True), (20, 20, 20), anchor="mm")
-    cv.text((cx, sy0 + 126), "1,200,000원", gothic(cv, 22, True), (40, 40, 40), anchor="mm")
-    cv.rect(sx0 + 20, sy0 + 170, sx1 - 20, sy0 + 214, fill=(110, 110, 110))
-    cv.text((cx, sy0 + 192), "보내기", gothic(cv, 22, True), (240, 240, 240), anchor="mm")
-    for fx, fy in ((px0 - 4, h * 0.5), (px0 - 8, h * 0.62), (px0 - 6, h * 0.74)):
-        cv.ellipse(fx, fy, w * 0.035, h * 0.045, fill=hand, outline=edge, width=2)
-    cv.poly([(px1 + w * 0.12, h * 0.55), (px1 - w * 0.02, h * 0.42), (px1 - w * 0.05, h * 0.46), (px1 + w * 0.05, h * 0.6)],
-            fill=hand, outline=edge, width=2)
-    return cv.result()
+# Where a headline may break. A line should not end in the first group ("the / rent", "안 / 내면"), nor start with the
+# second ("한 / 뒤에도"); it starts well with the third.
+HOLD_NEXT = set("a an the to of on in at by for and or but with from as if go we you i he she they it my your his her our their 안 못 더 한 두 세 석 몇 새 가짜 진짜".split())
+HOLD_BEFORE = set("뒤 뒤에 뒤에도 때 적 수 것 치 않은 않는 낸 온 원 원을 원이".split())
+GOOD_START = set("and or but that who when while after as through".split())
+
+
+def break_cost(before, after):
+    """How badly a headline reads when it breaks between these words: the lower, the more a reader would pause there.
+    The game's own headlines break by the same rules (UIKit.BreakCost)."""
+    last, first = before[-1], after[0].lower()
+    cost = 0.0
+    if re.search(r"[,:;.?!][\"')]*$", last):
+        cost -= 0.35
+    elif re.search(r"(에게|에서|에|면)$", last):
+        cost -= 0.1
+    waiting = ""
+    for word in before:
+        if word[0] in "\"'" and not waiting:
+            waiting, word = word[0], word[1:]
+        if waiting and waiting in word:
+            waiting = ""
+    if waiting:
+        cost += 0.5                      # in the middle of a quotation
+    if last.lower() in HOLD_NEXT:
+        cost += 0.2
+    if first in HOLD_BEFORE:
+        cost += 0.2
+    if first in GOOD_START:
+        cost -= 0.1
+    if re.search(r"\d[만천억]*$", last) and re.match(r"(원|won$)", first):
+        cost += 9.0                      # "54만 / 원을", "540,000 / won"
+    return cost
 
 
 def headline_lines(cv, text, width, size=112, smallest=56, korean=False):
-    """The prop's headline over at most two balanced lines (in capitals in English), shrinking the type until it fits.
-    A break after a comma wins when both lines fit, so "120만 원, 몇 분 만에" never splits "몇 분"."""
+    """The prop's headline over at most two lines (in capitals in English), in the largest type that lets it break well."""
+    def font(s):
+        return cv.font(GOTHIC, s, index=16) if korean else cv.font("DIN Condensed Bold.ttf", s)
+
     words = (text if korean else text.upper()).split()
-    while True:
-        font = cv.font(GOTHIC, size, index=16) if korean else cv.font("DIN Condensed Bold.ttf", size)
-        if cv.text_width(" ".join(words), font) <= width and len(words) < 3:
-            return [" ".join(words)], font
-        best = None
-        for k in range(1, len(words)):
-            a, b = " ".join(words[:k]), " ".join(words[k:])
-            wide = max(cv.text_width(a, font), cv.text_width(b, font))
-            rank = (not (a.endswith(",") and wide <= width), wide)
-            if best is None or rank < best[0]:
-                best = (rank, [a, b])
-        if best is not None and best[0][1] <= width or size <= smallest:
-            return (best[1] if best else [" ".join(words)]), font
-        size -= 4
+    full = font(size)
+    if len(words) < 3 and cv.text_width(" ".join(words), full) <= width:
+        return [" ".join(words)], full
+    ways = []
+    for k in range(1, len(words)):
+        a, b = " ".join(words[:k]), " ".join(words[k:])
+        wa, wb = cv.text_width(a, full), cv.text_width(b, full)
+        fits = min(1.0, width / max(wa, wb))
+        ways.append((break_cost(words[:k], words[k:]) + abs(wa - wb) / width * 0.5 + (1 - fits) * 1.2, fits, [a, b]))
+    if not ways:
+        return [" ".join(words)], font(max(smallest, int(size * min(1.0, width / cv.text_width(text, full)))))
+    _, fits, lines = min(ways, key=lambda w: w[0])
+    size = max(smallest, int(size * fits))
+    while size > smallest and max(cv.text_width(l, font(size)) for l in lines) > width:
+        size -= 1
+    return lines, font(size)
 
 
 KO_FILLER = ("경찰은 최근 은행 직원과 검찰을 사칭한 전화가 잇따르고 있다며 주의를 당부했다 사기범들은 고객의 이름과 계좌 끝자리까지 "
@@ -142,10 +158,22 @@ KO_FILLER = ("경찰은 최근 은행 직원과 검찰을 사칭한 전화가 �
              "즉시 은행과 112에 신고해야 지급정지가 가능하다 관리사무소는 승강기와 출입구에 안내문을 붙이기로 했다").split()
 
 
+# What the paper says under "Weather", by the day in October: the game's light and rain follow it (Rendering/Daylight.cs).
+WEATHER = {
+    5: ("Sunny, 23°C, mild evening", "맑음, 23°C, 포근한 저녁"),
+    6: ("Clear, 21°C, rain after midnight", "맑음, 21°C, 자정 넘어 비"),
+    7: ("Rain all day, 16°C", "하루 종일 비, 16°C"),
+    8: ("Clear and windy, 17°C", "맑고 바람 많음, 17°C"),
+    9: ("Sunny, 20°C, cold after dark", "맑음, 20°C, 저녁에 쌀쌀"),
+}
+
+
 def newspaper(w=1024, h=1400, headline=None, subhead="Fake \"bank staff\" ask for transfers. Check whose account it is.",
-              date_en="TUESDAY, OCTOBER 6, 2026", date_ko="2026년 10월 6일 화요일", issue="제 12,408호", name="T_Newspaper", out_w=None, lang="en"):
+              date_en="TUESDAY, OCTOBER 6, 2026", date_ko="2026년 10월 6일 화요일", issue="제 12,408호", name="T_Newspaper", out_w=None, lang="en",
+              photo="transfer", caption=None):
     """The folded Seoul Daily on the desk. Day 1's English issue by default; newspapers() prints the later issues and the Korean ones."""
     ko = lang == "ko"
+    weather = WEATHER[int(re.search(r"월 (\d+)일", date_ko).group(1))]
     cv = Canvas(w, h, ss=2, bg=PAPER)
     m = 40
     size = 80
@@ -154,7 +182,9 @@ def newspaper(w=1024, h=1400, headline=None, subhead="Fake \"bank staff\" ask fo
         while cv.text_width("서울데일리", title) > w * 0.5:
             size -= 2
             title = cv.font(MYUNGJO, size)
-        cv.text((w / 2, m + 46), "서울데일리", title, NEWS_INK, anchor="mm")
+        # Hangul sits high in its line: centred by its ink, between the rules.
+        ink = cv.d.textbbox((0, 0), "서울데일리", font=title, anchor="mm")
+        cv.text((w / 2, m + 54 - (ink[1] + ink[3]) / 2 / cv.ss), "서울데일리", title, NEWS_INK, anchor="mm")
         cv.text((m + 10, m + 46), "SEOUL DAILY", cv.font("Georgia Bold.ttf", 22), NEWS_INK, anchor="lm")
     else:
         title = cv.font("Georgia Bold.ttf", size)
@@ -196,12 +226,16 @@ def newspaper(w=1024, h=1400, headline=None, subhead="Fake \"bank staff\" ask fo
         cv.text((m, m + 382 - (len(sub_lines[:2]) - 1) * 14 + k * 28), line, sub, NEWS_INK)
 
     px0, py0, pw, ph = m, m + 430, 600, 400
-    photo = halftone(phone_transfer_photo(pw, ph), cell=4, dark=NEWS_INK, light=PAPER)
-    cv.img.paste(photo.resize((pw * 2, ph * 2), Image.LANCZOS), (px0 * 2, py0 * 2))
+    cv.img.paste(news_photos.printed(photo, pw * 2, ph * 2, cell=8), (px0 * 2, py0 * 2))
     cv.rect(px0, py0, px0 + pw, py0 + ph, outline=NEWS_INK, width=1.5)
-    cap = gothic(cv, 15) if ko else cv.font("Georgia Italic.ttf", 15)
-    cv.text((px0, py0 + ph + 8), "송금 화면에는 돈을 실제로 받는 사람이 나온다. 사진: 서울데일리" if ko else
-            "The transfer screen shows who really gets the money. Photo: Seoul Daily", cap, NEWS_INK)
+    if not caption:
+        caption = ("송금 화면에는 돈을 실제로 받는 사람이 나온다. 사진: 서울데일리" if ko else
+                   "The transfer screen shows who really gets the money. Photo: Seoul Daily")
+    size = 15
+    cap = lambda s: gothic(cv, s) if ko else cv.font("Georgia Italic.ttf", s)
+    while cv.text_width(caption, cap(size)) > pw and size > 11:
+        size -= 0.5
+    cv.text((px0, py0 + ph + 8), caption, cap(size), NEWS_INK)
     body = gothic(cv, 15) if ko else cv.font("Times.ttc", 15)
     vocab = KO_FILLER if ko else FILLER
     col_w = (pw - 20) / 2
@@ -213,12 +247,12 @@ def newspaper(w=1024, h=1400, headline=None, subhead="Fake \"bank staff\" ask fo
     cv.text((sx + 14, py0 + 12), "오늘의 기사" if ko else "INSIDE TODAY", gothic(cv, 26, True) if ko else cv.font("DIN Condensed Bold.ttf", 30), NEWS_INK)
     if ko:
         items = [("가스 점검", "점검원은 돈을 받지 않는다"), ("가짜 검사 전화", "'안전계좌'는 없다"), ("택배 문자", "결제 링크 주소를 확인하라"),
-                 ("지하철 요금", "기본요금 1,550원 유지"), ("날씨", "맑음, 21°C, 습한 저녁")]
+                 ("지하철 요금", "기본요금 1,550원 유지"), ("날씨", weather[1])]
         it_h, it_b = gothic(cv, 19, True), gothic(cv, 15)
     else:
         items = [("Gas inspection", "Inspectors never ask for money"), ("Fake prosecutors", "There is no such thing as a safe account"),
                  ("Parcel texts", "Check a payment link's address"), ("Subway fares", "Base fare stays at 1,550 won"),
-                 ("Weather", "Clear, 21°C, humid evening")]
+                 ("Weather", weather[0])]
         it_h, it_b = cv.font("Georgia Bold.ttf", 19), cv.font("Georgia.ttf", 15)
     yy = py0 + 58
     for a, b in items:
@@ -249,19 +283,37 @@ def newspaper(w=1024, h=1400, headline=None, subhead="Fake \"bank staff\" ask fo
     img = paper_tone(cv.result(), 111, 0.07)
     if out_w:
         img = img.resize((out_w, int(h * out_w / w)), Image.LANCZOS)
-    return save(img, name)
+    return save(img, name) if name else img
 
 
 PAPERS_JSON = os.path.join(os.path.dirname(__file__), "papers.json")
+PAPERS_GAME = os.path.join(ROOT, "Assets", "StreamingAssets", "Papers")            # the game fetches one a day
+
+
+def issue(p):
+    """One entry of papers.json, printed as the JPEG the game fetches."""
+    img = newspaper(headline=p["headline"], subhead=p["subhead"], date_en=p["dateEn"], date_ko=p["dateKo"], issue=p["issue"],
+                    name=None, out_w=768, lang=p.get("lang", "en"), photo=p.get("photo") or "transfer", caption=p.get("caption"))
+    path = os.path.join(PAPERS_GAME, p["name"] + ".jpg")
+    img.convert("RGB").save(path, quality=88, subsampling=0, optimize=True)
+    return path
 
 
 def newspapers():
-    """The later issues on the desk, one per front page Unity lists in papers.json (Content → Build Days)."""
+    """The later issues on the desk, one per front page Unity lists in papers.json (Content → Build Days); prints it no
+    longer lists go away."""
     with open(PAPERS_JSON, encoding="utf-8") as f:
         issues = json.load(f)
-    os.makedirs(os.path.join(OUT, "Papers"), exist_ok=True)
-    return [newspaper(headline=p["headline"], subhead=p["subhead"], date_en=p["dateEn"], date_ko=p["dateKo"], issue=p["issue"],
-                      name="Papers/" + p["name"], out_w=768, lang=p.get("lang", "en")) for p in issues]
+    os.makedirs(PAPERS_GAME, exist_ok=True)
+    with ProcessPoolExecutor(4) as pool:
+        drawn = list(pool.map(issue, issues))
+    for old in os.listdir(PAPERS_GAME):
+        path = os.path.join(PAPERS_GAME, old)
+        if old.endswith(".jpg") and path not in drawn:
+            os.remove(path)
+            if os.path.exists(path + ".meta"):
+                os.remove(path + ".meta")
+    return drawn
 
 
 # ---------------------------------------------------------------- calendar

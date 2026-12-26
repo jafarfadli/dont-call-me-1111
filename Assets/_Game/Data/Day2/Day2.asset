@@ -104,9 +104,11 @@ MonoBehaviour:
       claim: hospital
       also: []
       place: 4
-      key: "villa|Thank you all for keeping the stairs so clean! I'm fixing the light
-        on the second floor now. See you at the water tank cleaning tomorrow. \u2013
-        Choi, 1F"
+      key: 'villa|Thank you all for keeping the stairs so clean! I''m fixing the
+        light on the second floor now. See you at the water tank cleaning tomorrow.
+
+        -
+        Choi, 1F'
     - id: chat_fixed
       claim: hospital
       also: []
@@ -130,11 +132,14 @@ MonoBehaviour:
 
         Police
         say the account the caller gave, Hanbit Bank 620-118-449027, belongs to a
-        woman who sold her bank book online. Anyone called by 010-4127-8830 should
+        woman who sold her account online. Anyone called by 010-4127-8830 should
         report it to 112.'
       verdictNote: You hung up and kept the rent. The lease had the son's real number,
         and the chat showed Mr. Choi at home.
-      print: {fileID: 2800000, guid: 8687e732fe83540049be292512a0ee15, type: 3}
+      photo: villas
+      photoCaption: 'A villa in Mangwon-dong. Most tenants here pay by bank transfer.
+        Photo: Seoul Daily'
+      print: T_Paper_D2_scam_Refuse
     - outcome: 0
       headline: Tenant loses a month's rent to a fake landlord's son
       subhead: 450,000 won went to a stranger's account. The landlord never asked
@@ -146,7 +151,7 @@ MonoBehaviour:
 
         A 22-year-old student
         sent 450,000 won to Hanbit Bank 620-118-449027. The account belongs to a
-        woman who sold her bank book online; the money was withdrawn within minutes.
+        woman who sold her account online; the money was withdrawn within minutes.
 
 
         The
@@ -159,7 +164,10 @@ MonoBehaviour:
         ask anyone called by 010-4127-8830 to report it to 112.'
       verdictNote: The account was in SEO JIYEON's name, and the caller's number
         wasn't the one in your lease.
-      print: {fileID: 2800000, guid: 49aa448867e3f4df6b1d012b0cc41ae8, type: 3}
+      photo: villas
+      photoCaption: 'A villa in Mangwon-dong. Most tenants here pay by bank transfer.
+        Photo: Seoul Daily'
+      print: T_Paper_D2_scam_GoAlong
     - outcome: 3
       headline: 'Rent-day calls: "pay my new account"'
       subhead: Tenants in Mangwon kept their rent, but few reported the calls.
@@ -179,7 +187,10 @@ MonoBehaviour:
         anyone called by 010-4127-8830 to report it to 112.'
       verdictNote: Nothing was sent, but you never decided. The lease and the residents'
         chat had the answer.
-      print: {fileID: 2800000, guid: 021adfc04d8a5413a9a5da5672b99158, type: 3}
+      photo: villas
+      photoCaption: 'A villa in Mangwon-dong. Most tenants here pay by bank transfer.
+        Photo: Seoul Daily'
+      print: T_Paper_D2_scam_Timeout
     ruleTitle: A new rent account? Check the lease
     rule: No reports doesn't mean safe. Check the caller's number and the account
       holder's name against your lease, and ask the landlord's own chat.
@@ -263,10 +274,12 @@ MonoBehaviour:
       claim: hospital
       also: []
       place: 4
-      key: "villa|Good morning everyone. I'm going into Severance Hospital today
-        for my knee, back next week. My son Hyunwoo will look after the building
-        and collect this month's rent: Nuri Bank 110-771-202358 (Choi Hyunwoo). He'll
-        call you today. Thank you! \u2013 Choi, 1F"
+      key: 'villa|Good morning everyone. I''m going into Mangwon General Hospital
+        today for my knee, back next week. My son Hyunwoo will look after the building
+        and collect this month''s rent: Nuri Bank 110-771-202358 (Choi Hyunwoo).
+        He''ll call you today. Thank you!
+
+        - Choi, 1F'
     - id: cal_hospital
       claim: hospital
       also: []
@@ -279,7 +292,7 @@ MonoBehaviour:
       subhead: While Mangwon Heights' landlord recovers from surgery, his son collects
         the rent, after a message to every tenant.
       body: 'Choi Youngsik, 71, who owns Mangwon Heights on Poeun-ro, had knee surgery
-        at Severance Hospital yesterday. While he recovers, his son Choi Hyunwoo
+        at Mangwon General Hospital yesterday. While he recovers, his son Choi Hyunwoo
         is collecting the rent, and found out how hard that can be.
 
 
@@ -289,18 +302,21 @@ MonoBehaviour:
         see."
 
 
-        The Seoul Housing Centre says tenants are right to check
+        The Mapo Consumer Centre says tenants are right to check
         a new rent account against the lease, the landlord''s own message and the
         name on the account. "Checking works both ways," a spokesperson said. "When
         they all match, the change is real."'
-      verdictNote: 'The change was real, and you checked it: the number in your lease,
-        the name on the account and the landlord''s own message all matched.'
-      print: {fileID: 2800000, guid: a365c11f6902c42c18a9663ba26ef4ca, type: 3}
+      verdictNote: 'The change was real: the number in your lease, the name on the
+        account and the landlord''s own message all matched.'
+      photo: villas
+      photoCaption: 'A villa in Mangwon-dong. Most tenants here pay by bank transfer.
+        Photo: Seoul Daily'
+      print: T_Paper_D2_legit_GoAlong
     - outcome: 1
       headline: When the real call sounds like a scam
       subhead: A landlord's son says half the tenants hung up on him on rent day.
       body: 'Choi Youngsik, 71, who owns Mangwon Heights on Poeun-ro, had knee surgery
-        at Severance Hospital yesterday. While he recovers, his son Choi Hyunwoo
+        at Mangwon General Hospital yesterday. While he recovers, his son Choi Hyunwoo
         is collecting the rent, and found out how hard that can be.
 
 
@@ -310,18 +326,21 @@ MonoBehaviour:
 
 
         The
-        Seoul Housing Centre says tenants are right to check a new rent account against
+        Mapo Consumer Centre says tenants are right to check a new rent account against
         the lease, the landlord''s own message and the name on the account. "Checking
         works both ways," a spokesperson said. "When they all match, the change is
         real."'
       verdictNote: This one was real. The number in your lease, the landlord's own
         message and the name on the account all matched.
-      print: {fileID: 2800000, guid: f7f0d9c1827c9442887c7e9ac6bd2de8, type: 3}
+      photo: villas
+      photoCaption: 'A villa in Mangwon-dong. Most tenants here pay by bank transfer.
+        Photo: Seoul Daily'
+      print: T_Paper_D2_legit_Refuse
     - outcome: 3
       headline: Rent day, hospital day
       subhead: A landlord's son waited on the line for tenants who never decided.
       body: 'Choi Youngsik, 71, who owns Mangwon Heights on Poeun-ro, had knee surgery
-        at Severance Hospital yesterday. While he recovers, his son Choi Hyunwoo
+        at Mangwon General Hospital yesterday. While he recovers, his son Choi Hyunwoo
         is collecting the rent, and found out how hard that can be.
 
 
@@ -330,13 +349,16 @@ MonoBehaviour:
         had everything they needed."
 
 
-        The Seoul Housing Centre says tenants
+        The Mapo Consumer Centre says tenants
         are right to check a new rent account against the lease, the landlord''s
         own message and the name on the account. "Checking works both ways," a spokesperson
         said. "When they all match, the change is real."'
       verdictNote: The change was real, and the evidence was in the lease, the chat
         and the account's name. Deciding in time matters too.
-      print: {fileID: 2800000, guid: 69bd3651b164a42cb9b7db7ba31a28db, type: 3}
+      photo: villas
+      photoCaption: 'A villa in Mangwon-dong. Most tenants here pay by bank transfer.
+        Photo: Seoul Daily'
+      print: T_Paper_D2_legit_Timeout
     ruleTitle: Checking works both ways
     rule: When the number in your lease, the landlord's own message and the name
       on the account all match, the change is real. Check, then act.
@@ -397,8 +419,8 @@ MonoBehaviour:
     papers:
     - outcome: 1
       headline: '"Noona, my phone broke": copied voices call families'
-      subhead: The number was new, the voice familiar. The real brothers were in
-        class.
+      subhead: The number was new, the voice familiar. The real brothers' phones
+        were fine.
       body: '"Noona, it''s me. I broke my phone." Students and parents across Mapo
         took that call on Wednesday, from a number they did not know and in a voice
         they did. The caller needed a screen repair paid before 5 p.m., into a "roommate''s"
@@ -415,7 +437,10 @@ MonoBehaviour:
         "One line in the chat you already share usually settles it."'
       verdictNote: 'You hung up. Mom had just written in the family chat: the real
         Minjun was texting from the library.'
-      print: {fileID: 2800000, guid: e76593b89d2ef4a99ac6edb58bdd42f1, type: 3}
+      photo: broken_phone
+      photoCaption: 'A phone with a broken screen, at a repair shop in Mapo. Photo:
+        Seoul Daily'
+      print: T_Paper_D2_brother_scam_Refuse
     - outcome: 0
       headline: 280,000 won for a phone that was never broken
       subhead: A Mangwon student paid for her "brother's" repair. He was in the library.
@@ -437,7 +462,10 @@ MonoBehaviour:
         line in the chat you already share usually settles it."'
       verdictNote: 'The family chat had the answer: at 15:52 Mom wrote that Minjun
         had just texted her from his own phone.'
-      print: {fileID: 2800000, guid: 935d28f0463fb4af5a99563f77c2eee8, type: 3}
+      photo: broken_phone
+      photoCaption: 'A phone with a broken screen, at a repair shop in Mapo. Photo:
+        Seoul Daily'
+      print: T_Paper_D2_brother_scam_GoAlong
     - outcome: 3
       headline: The voice was his. The call was not.
       subhead: Families in Mapo were phoned by copied voices on Wednesday.
@@ -457,7 +485,10 @@ MonoBehaviour:
         "One line in the chat you already share usually settles it."'
       verdictNote: Nothing was sent, but you never decided. One look at the family
         chat would have told you.
-      print: {fileID: 2800000, guid: bdd5152f2de914af6a9e1d6f6bf87cc3, type: 3}
+      photo: broken_phone
+      photoCaption: 'A phone with a broken screen, at a repair shop in Mapo. Photo:
+        Seoul Daily'
+      print: T_Paper_D2_brother_scam_Timeout
     ruleTitle: Ask another family member
     rule: Family asking for money from a strange number? A voice can be copied and
       a lookup can come back clean. Ask someone else in the family, in the chat you
@@ -535,9 +566,12 @@ MonoBehaviour:
         advise families to agree on one place to check: the chat they already share.
         "If someone else in the family confirms it there, the strange number is explained,"
         an officer said.'
-      verdictNote: 'It really was Minjun, and you checked: Mom''s message in the
-        family chat explained the strange number.'
-      print: {fileID: 2800000, guid: f218e64379a7b4631a550fc3da85ba3c, type: 3}
+      verdictNote: 'It really was Minjun: Mom''s message in the family chat explained
+        the strange number.'
+      photo: broken_phone
+      photoCaption: 'A phone with a broken screen, at a repair shop in Mapo. Photo:
+        Seoul Daily'
+      print: T_Paper_D2_brother_legit_GoAlong
     - outcome: 1
       headline: '"She hung up on me": when the real brother calls'
       subhead: A student with a broken phone could not convince his own sister.
@@ -557,7 +591,10 @@ MonoBehaviour:
         it there, the strange number is explained," an officer said.'
       verdictNote: 'This one was real: Mom had written in the family chat that he
         was calling from his roommate''s phone.'
-      print: {fileID: 2800000, guid: 1ec8a9b56b11344beb4d71fa5e4c9a7a, type: 3}
+      photo: broken_phone
+      photoCaption: 'A phone with a broken screen, at a repair shop in Mapo. Photo:
+        Seoul Daily'
+      print: T_Paper_D2_brother_legit_Refuse
     - outcome: 3
       headline: The repair desk closed at five
       subhead: A student waited on the line for a sister who never decided.
@@ -577,7 +614,10 @@ MonoBehaviour:
         an officer said.'
       verdictNote: It really was Minjun, and the answer was in the family chat. Deciding
         in time matters too.
-      print: {fileID: 2800000, guid: 43e0b6bdc121b4542b1cadabc04b09ff, type: 3}
+      photo: broken_phone
+      photoCaption: 'A phone with a broken screen, at a repair shop in Mapo. Photo:
+        Seoul Daily'
+      print: T_Paper_D2_brother_legit_Timeout
     ruleTitle: Someone else in the family can vouch
     rule: 'The same check clears a real call: when another family member confirms
       it in your own chat, the strange number is explained. Check, then help.'
@@ -969,7 +1009,7 @@ MonoBehaviour:
     notify: 1
   - afterDay: 1
     scenario: sale
-    truth: 0
+    truth: 2
     outcomes: 15
     kind: 4
     from: 
@@ -977,7 +1017,7 @@ MonoBehaviour:
     avatar: 
     when: Sat 10
     title: 
-    text: Monitor buyer comes at 11:00 (Neighbour Market, 60,000 won paid ahead)
+    text: Monitor buyer comes at 11:00 (Neighbour Market, 60,000 won to be paid ahead)
     amount: 0
     outgoing: 0
     photoCaption: 
@@ -1264,4 +1304,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Thursday 8 October
-  builtWith: 17
+  builtWith: 18

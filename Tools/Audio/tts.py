@@ -2,8 +2,9 @@
 
 Input : Tools/Audio/voice_lines.json, written by Unity (Tools → Don't Call Me → Audio → Export Voice Lines):
         [{"voice": "Daniel", "text": "Hello, is this Kim Jiwoo? ..."}, ...]
-Output: Assets/_Game/Audio/Voices/<voice>/<hash>.wav  (22.05 kHz mono)
-        Assets/_Game/Audio/Voices/manifest.json         [{"voice", "text", "file"}]  → Unity's VoiceBank
+Output: Tools/Audio/Voices/<voice>/<hash>.wav  (22.05 kHz mono)
+        Tools/Audio/Voices/manifest.json         [{"voice", "text", "file"}]
+        Unity packs these for the game (Audio → Pack Voices): one compressed file per voice in StreamingAssets/Voices.
 
 A caller whose voice is in ELEVEN is spoken by that ElevenLabs voice (needs ELEVENLABS_API_KEY in the
 environment when a line has to be rendered; clips already made need no key). Any other voice goes through `say`.
@@ -30,7 +31,7 @@ import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 LINES = os.path.join(os.path.dirname(__file__), "voice_lines.json")
-OUT = os.path.join(ROOT, "Assets", "_Game", "Audio", "Voices")
+OUT = os.path.join(ROOT, "Tools", "Audio", "Voices")
 SR = 22050
 
 # Words per minute per voice: the scammer talks a little fast, officials a little slower.
@@ -312,8 +313,6 @@ def main():
             path = os.path.join(folder, name)
             if name.endswith(".wav") and path not in used:
                 os.remove(path)
-                if os.path.exists(path + ".meta"):
-                    os.remove(path + ".meta")
                 removed += 1
     print(f"{made} generated, {kept} kept, {removed} removed, {len(manifest)} in {os.path.relpath(OUT, ROOT)}/manifest.json")
 

@@ -1,0 +1,3262 @@
+[
+ {
+  "voice": "Samantha",
+  "text": "Hello, is this Kim Jiwoo at Mangwon Heights three oh two? This is Team Leader Baek from the billing team at Mapo City Gas.",
+  "file": "Tools/Audio/Voices/Samantha/baf0d48c8e7c.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "Your September gas bill, eighteen thousand, four hundred and twenty won, has not been paid. The gas to your unit will be shut off at five o'clock today.",
+  "file": "Tools/Audio/Voices/Samantha/e2e6f256b91a.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "Ma'am? Can you hear me?",
+  "file": "Tools/Audio/Voices/Samantha/93a3add97eb7.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "The auto-payment failed, ma'am. It happens when a bank updates its system.",
+  "file": "Tools/Audio/Voices/Samantha/e53e0ad7e1c9.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "The shut-off is automatic, ma'am. The system doesn't take holidays.",
+  "file": "Tools/Audio/Voices/Samantha/c23ec70a2380.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "To stop it, please transfer eighteen thousand, four hundred and twenty won to our collection account. Hanbit Bank, six two zero, three three nine, one zero four seven seven two.",
+  "file": "Tools/Audio/Voices/Samantha/3afb50fa57e0.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "As soon as it arrives, I'll cancel the shut-off. I'll stay on the line while you send it.",
+  "file": "Tools/Audio/Voices/Samantha/745648f6cee9.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "It's our collection officer's, Han Sungmin. On a holiday, payments go through his account.",
+  "file": "Tools/Audio/Voices/Samantha/180f7b9cabef.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "The centre is closed today, ma'am, so I'm calling from my work mobile.",
+  "file": "Tools/Audio/Voices/Samantha/e13093c51f74.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "Of course, ma'am, but please be quick. The shut-off order is already in the system.",
+  "file": "Tools/Audio/Voices/Samantha/ceacda3f27c2.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "Ma'am? Are you still there?",
+  "file": "Tools/Audio/Voices/Samantha/596af3392980.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "I'm still holding, ma'am. The shut-off is set for five.",
+  "file": "Tools/Audio/Voices/Samantha/0b8027ecb174.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "One hour left, ma'am. After that I can't stop it.",
+  "file": "Tools/Audio/Voices/Samantha/b19cd21f38cb.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "Twenty minutes. Please send it now.",
+  "file": "Tools/Audio/Voices/Samantha/d807259571a2.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "Five minutes, ma'am!",
+  "file": "Tools/Audio/Voices/Samantha/b122cd1a0cae.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "It's five o'clock, ma'am.",
+  "file": "Tools/Audio/Voices/Samantha/2a7501b4fa86.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "Fine. Don't blame us when the gas goes off.",
+  "file": "Tools/Audio/Voices/Samantha/204d0fb17206.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "Thank you, ma'am. I've cancelled the shut-off.",
+  "file": "Tools/Audio/Voices/Samantha/d157d9fa34dd.wav"
+ },
+ {
+  "voice": "Samantha",
+  "text": "Enjoy the rest of your holiday.",
+  "file": "Tools/Audio/Voices/Samantha/5a3290be0eab.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "여보세요, 망원하이츠 삼백이 호 김지우 고객님 맞으시죠? 마포도시가스 요금팀 백 팀장입니다.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/29760ac21e95.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "구월 가스 요금 만 팔천사백이십 원이 미납 상태입니다. 오늘 오후 다섯 시에 댁의 가스 공급이 차단될 예정이에요.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/d72f6c85c48c.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "고객님? 들리세요?",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/bb99b80cc923.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "자동이체가 실패했습니다, 고객님. 은행 전산 점검 때 종종 그래요.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/ee64efbc88b2.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "차단은 자동으로 진행됩니다, 고객님. 전산은 공휴일에도 돌아가거든요.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/d5ddc0c0f449.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "차단을 막으려면 수납 계좌로 만 팔천사백이십 원을 이체해 주세요. 한빛은행, 육이공, 삼삼구, 일공사칠칠이입니다.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/eda55ca033bb.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "입금이 확인되는 대로 차단을 취소해 드릴게요. 보내시는 동안 기다리겠습니다.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/02a1d6929cd4.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "수납 담당자 한성민 명의입니다. 공휴일에는 담당자 계좌로 받고 있어요.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/1b34877b50c2.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "오늘은 고객센터가 쉬는 날이라 업무용 휴대폰으로 연락드렸어요.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/15ac0ae14445.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "네, 확인하세요. 하지만 서둘러 주셔야 해요. 차단 접수가 이미 들어가 있어서요.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/918ad0bf2746.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "고객님? 듣고 계세요?",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/ddb38006996a.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "아직 기다리고 있습니다. 차단은 다섯 시로 잡혀 있어요.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/8ed56151ea71.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "한 시간 남았습니다. 그 뒤엔 저도 막을 수 없어요.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/30458df0349c.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "이십 분 남았어요. 지금 보내 주세요.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/6c43fb48e572.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "오 분 남았습니다!",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/ab8eea0994e9.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "다섯 시가 됐습니다, 고객님.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/aefbecbff433.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "알겠습니다. 가스가 끊겨도 저희 탓은 하지 마세요.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/e5a070e95c29.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "감사합니다, 고객님. 차단은 취소해 드렸어요.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/94df2b5d45f3.wav"
+ },
+ {
+  "voice": "Sandy (Korean (South Korea))",
+  "text": "남은 연휴 잘 보내세요.",
+  "file": "Tools/Audio/Voices/SandyKoreanSouthKorea/401081dda2af.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "Hello, is this Kim Jiwoo? This is Manager Jeon from Nuri Bank's account protection team.",
+  "file": "Tools/Audio/Voices/Daniel/c02b9fe86c37.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "Twenty minutes ago, someone logged into your account from an unregistered device in Busan.",
+  "file": "Tools/Audio/Voices/Daniel/66450743a836.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "Miss Kim? Are you still there? This is urgent.",
+  "file": "Tools/Audio/Voices/Daniel/af3b634af0a9.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "That's exactly why I'm calling. A fraud ring is emptying accounts in Mapo today, and yours is on their list.",
+  "file": "Tools/Audio/Voices/Daniel/c73c5d7f5904.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "I have your account ending in eight, eight, one, four on my screen, Miss Kim.",
+  "file": "Tools/Audio/Voices/Daniel/98496fc8e5c5.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "We're the protection team, not the call centre, so we call from our direct line.",
+  "file": "Tools/Audio/Voices/Daniel/e8bb12f1713b.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "To keep your savings safe, we'll move them to a protected account until the security reset at five o'clock.",
+  "file": "Tools/Audio/Voices/Daniel/1762935cc5db.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "Please transfer one million, two hundred thousand won to the protected account. Nuri Bank, one one zero, nine zero zero, five five one two zero seven.",
+  "file": "Tools/Audio/Voices/Daniel/63d98216ccaf.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "Stay on the line and don't tell anyone. The fraud ring may be watching your messages.",
+  "file": "Tools/Audio/Voices/Daniel/eed27cb589dc.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "I'll hold while you open your bank app. It has to be done before five.",
+  "file": "Tools/Audio/Voices/Daniel/2555c2f61d7f.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "The call centre can't see protection cases, Miss Kim. If you hang up, the case closes and the fraud ring gets your money.",
+  "file": "Tools/Audio/Voices/Daniel/55139ab5a866.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "Please, just stay with me.",
+  "file": "Tools/Audio/Voices/Daniel/01e45247a33f.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "It's registered to our security officer, Jeong Miran. Protection accounts are always in an officer's name.",
+  "file": "Tools/Audio/Voices/Daniel/b3c1dc131994.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "It's our team's direct line, Miss Kim. Every bank uses internet lines for calls like this.",
+  "file": "Tools/Audio/Voices/Daniel/08625e0de91c.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "Miss Kim? Are you still there? Please don't put me on hold for long.",
+  "file": "Tools/Audio/Voices/Daniel/5e5537f56140.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "I've opened a protection case for you, Miss Kim, so this is official. Please finish the transfer.",
+  "file": "Tools/Audio/Voices/Daniel/b98c7522ee6c.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "The fraud ring just tried to log in again. We need that transfer now, Miss Kim.",
+  "file": "Tools/Audio/Voices/Daniel/60646a7ec13b.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "Seven minutes. After the reset I can't protect anything.",
+  "file": "Tools/Audio/Voices/Daniel/787b7b42e525.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "Three minutes! Please, transfer it now!",
+  "file": "Tools/Audio/Voices/Daniel/3b1f61f12e57.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "Miss Kim? It's five o'clock.",
+  "file": "Tools/Audio/Voices/Daniel/4100e2891770.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "Fine. Your account will be frozen. Don't call us when it's empty.",
+  "file": "Tools/Audio/Voices/Daniel/45ff7322f341.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "Thank you, Miss Kim. Your money is safe with us now.",
+  "file": "Tools/Audio/Voices/Daniel/0a39d32944aa.wav"
+ },
+ {
+  "voice": "Daniel",
+  "text": "Don't tell anyone until tomorrow's reset.",
+  "file": "Tools/Audio/Voices/Daniel/037ac4f39c1d.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Hello, is this the student in three oh two, Mangwon Heights? This is Oh Sangchul, the manager of the Seoul Daily's Mapo branch.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/557ef6573d0c.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Your father took out the paper for you in March and paid up to September. From October, the fee hasn't been paid.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/6ef9e4441cfe.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Hello? Student? Are you there?",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/e97288321549.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Eighteen thousand won a month. Most readers pay three months at a time.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/b2e91f444bfa.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "I tried him this morning and he didn't pick up. And the paper comes to your door, student.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/543e084841f7.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "We don't collect at the door any more. From this month it's by bank transfer, and I'm phoning every reader myself this week.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/d6a007485bbc.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "October to December comes to fifty four thousand won. Please send it to Nuri Bank, one one zero, four five seven, eight zero three three one two. The account is in my name, Oh Sangchul.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/facf25feda77.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "I close the branch's books at five. Whoever hasn't paid by then comes off tomorrow's delivery list.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/817e47380e28.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "I'll stay on the line while you send it.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/51b556118328.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Mine. Oh Sangchul. A branch is its manager's own business, student, so the account is in my name.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/893c1a7f563b.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Head office changed it from October. It's in this morning's paper, in the box on the front page.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/46873c06981a.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "This mobile, student. It's the number printed in today's notice. zero one zero, eight two six five, three three one seven.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/c7ff3a68c826.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Of course. But I close the books at five, and starting again later means a new sign-up.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/185bc78884fe.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Student? Still there? Take your time, but I do close at five.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/95ce827b7f57.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "I have forty more readers to call today. Has it gone through?",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/740729ca0fde.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Twelve minutes, student. I'd hate to stop the paper your father chose for you.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/e899948bf8a3.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Six minutes, student.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/87e2d6192a5e.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Three minutes. Shall I take you off the list, then?",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/79e5480a49b8.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Student? It's five, I have to close the books. Call me when you've decided.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/469c5efc583c.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "It's in. Thank you! The paper will be at your door at six, as always.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/37b703a9ffab.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Head office changed it from October. It was in the paper last week.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/e5c7b05c48fa.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "This mobile, student. The office line was cut when the branch moved. zero one zero, eight two six five, three three one seven.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/f9dd1d713c33.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "It's five. I'm taking you off the list.",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/79aad5a42c75.wav"
+ },
+ {
+  "voice": "Grandpa (English (US))",
+  "text": "Received. Thank you, student. Keep reading!",
+  "file": "Tools/Audio/Voices/GrandpaEnglishUS/a1779239cd5d.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "Hello, is this Jiwoo, with the monitor on Neighbour Market? It's Bae Sujin, the buyer.",
+  "file": "Tools/Audio/Voices/Tessa/30d8c34a1cd8.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "I'm so sorry, I've done something stupid. I just paid you, and my finger slipped: one zero too many.",
+  "file": "Tools/Audio/Voices/Tessa/5424f631ae2e.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "Hello? Can you hear me?",
+  "file": "Tools/Audio/Voices/Tessa/7bd3fa5bf18b.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "Six hundred thousand won instead of sixty thousand.",
+  "file": "Tools/Audio/Voices/Tessa/56c17517cc94.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "It went out at seven past four. Six hundred thousand won instead of sixty thousand.",
+  "file": "Tools/Audio/Voices/Tessa/2a0911704fcd.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "So you have five hundred and forty thousand won of mine. Could you please send it back?",
+  "file": "Tools/Audio/Voices/Tessa/d6d3e0ca5306.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "My account is Hanbit Bank, six two zero, four eight one, two zero seven three five six, in my name, Bae Sujin.",
+  "file": "Tools/Audio/Voices/Tessa/0f401f0ca791.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "It's my rent money. My landlord wants it by five today, and my bank says a reversal takes two weeks.",
+  "file": "Tools/Audio/Voices/Tessa/d56084373409.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "I'll stay on the line. I'm really sorry about this.",
+  "file": "Tools/Audio/Voices/Tessa/e58f816e275a.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "Of course, please do. It should be right at the top, under my name.",
+  "file": "Tools/Audio/Voices/Tessa/4b8ed00ddf2b.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "They said a wrong-transfer claim takes up to two weeks, and only if you agree. My rent is due today.",
+  "file": "Tools/Audio/Voices/Tessa/3209eb5cb35e.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "Mine, Bae Sujin. The same name the payment came from.",
+  "file": "Tools/Audio/Voices/Tessa/de8be9414237.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "I wish I could wait. My landlord won't. Please, it's only my own money I'm asking for.",
+  "file": "Tools/Audio/Voices/Tessa/1afcbd0d9147.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "Jiwoo? Have you found it? It was at seven past four.",
+  "file": "Tools/Audio/Voices/Tessa/ef0c35d73150.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "I feel terrible bothering you. I just can't be late with the rent again.",
+  "file": "Tools/Audio/Voices/Tessa/c59450e9b61c.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "My landlord just texted me. Could you send it now, please?",
+  "file": "Tools/Audio/Voices/Tessa/d301910c7a36.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "Seven minutes. Please, Jiwoo.",
+  "file": "Tools/Audio/Voices/Tessa/08d0441e7dc2.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "Three minutes! Please just send it back!",
+  "file": "Tools/Audio/Voices/Tessa/a662850ee848.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "It's five. I'll have to ask my bank, then. Two weeks...",
+  "file": "Tools/Audio/Voices/Tessa/e7cca8fb8f10.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "It's here! Thank you so much. I'll bring you a coffee on Saturday.",
+  "file": "Tools/Audio/Voices/Tessa/de6dd4e09edb.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "Please do, but it can take a while to show up between banks. It has left my account, I promise.",
+  "file": "Tools/Audio/Voices/Tessa/032e737c0773.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "Forget it. I'll report you to the market.",
+  "file": "Tools/Audio/Voices/Tessa/1ba9503ea9de.wav"
+ },
+ {
+  "voice": "Tessa",
+  "text": "Oh, thank you. You're a lifesaver. See you on Saturday!",
+  "file": "Tools/Audio/Voices/Tessa/9c73c4e29917.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "여보세요, 김지우 씨 되시죠? 누리은행 계좌보호팀 전 과장입니다.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/21f4cf487e3e.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "20분 전에 부산에서 등록되지 않은 기기로 고객님 계좌에 로그인한 기록이 있습니다.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/5a46fad938ab.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "김지우 씨? 듣고 계세요? 급한 일입니다.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/5ab8e71314d0.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "그래서 전화드린 겁니다. 오늘 마포에서 사기 조직이 계좌를 털고 있는데, 고객님 계좌가 그 명단에 있어요.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/7133da308e83.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "지금 제 화면에 끝자리 팔팔일사인 고객님 계좌가 떠 있습니다.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/1aecba98900e.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "저희는 고객센터가 아니라 보호팀이라 직통 번호로 연락드립니다.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/5812f84061f9.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "고객님 예금을 지키기 위해 다섯 시 보안 초기화 때까지 보호계좌로 옮겨 두겠습니다.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/63230b562ed9.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "보호계좌로 백이십만 원을 이체해 주세요. 누리은행, 일일공, 구공공, 오오일이공칠입니다.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/aa18a9b9c955.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "전화 끊지 마시고 아무에게도 말하지 마세요. 사기 조직이 고객님 메시지를 보고 있을 수도 있습니다.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/21d04155378a.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "은행 앱 여시는 동안 기다리겠습니다. 다섯 시 전에 끝내야 합니다.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/d457ab47cb26.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "고객센터에서는 보호 사건 내용을 볼 수 없습니다. 전화를 끊으시면 사건이 종료되고 사기 조직이 돈을 가져갑니다.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/3fd4a26968f7.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "제발 저랑 통화를 유지해 주세요.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/2e2990dc19fb.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "저희 보안 담당자 정미란 명의로 되어 있습니다. 보호계좌는 항상 담당 직원 명의로 개설돼요.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/d572b4b547ee.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "저희 팀 직통 번호입니다. 은행들은 이런 전화에 다 인터넷전화를 써요.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/0b349d411405.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "김지우 씨? 계세요? 너무 오래 기다리게 하지 마세요.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/6f9f6d178cf3.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "고객님 앞으로 보호 사건을 접수해 뒀습니다. 공식 절차예요. 이체를 마무리해 주세요.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/6e0b6bcd4884.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "방금 사기 조직이 또 로그인을 시도했습니다. 지금 바로 이체하셔야 해요.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/ecb0b73cd1c5.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "칠 분 남았습니다. 초기화되면 저도 아무것도 지켜 드릴 수 없어요.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/38de676443e9.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "삼 분 남았어요! 제발 지금 이체하세요!",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/a8b5b5814bdd.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "김지우 씨? 다섯 시입니다.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/7f6057a5b066.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "좋습니다. 계좌가 동결될 겁니다. 텅 비어도 저희한테 연락하지 마세요.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/37e5b9c570e4.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "감사합니다, 김지우 씨. 이제 고객님 돈은 안전합니다.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/548d8ea2113b.wav"
+ },
+ {
+  "voice": "Rocko (Korean (South Korea))",
+  "text": "내일 초기화 전까지는 아무에게도 말하지 마세요.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/a9e64e3379de.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "여보세요, 망원하이츠 삼백이 호 학생 맞지요? 서울데일리 마포지국장 오상철입니다.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/1795d996db58.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "삼월에 아버님이 학생 앞으로 신문을 신청하시면서 구월분까지 내셨어요. 시월부터는 구독료가 안 들어왔고요.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/0157578f30be.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "여보세요? 학생? 듣고 있어요?",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/a74bc2464762.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "한 달에 만 팔천 원이에요. 보통 석 달 치를 한 번에들 내세요.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/e888df032c5b.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "아침에 아버님께 전화드렸는데 안 받으시더라고요. 그리고 신문은 학생 집으로 들어가잖아요.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/c9db58fd46a6.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "이제 방문 수금은 안 해요. 이번 달부터는 계좌이체로 받고, 이번 주에 제가 독자분들께 일일이 전화드리고 있어요.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/7ab693b94dfb.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "시월부터 십이월까지 오만 사천 원이에요. 누리은행 일일공, 사오칠, 팔공삼삼일이로 보내 주세요. 예금주는 저, 오상철입니다.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/9ab05147293c.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "지국 장부를 다섯 시에 마감해요. 그때까지 안 들어온 집은 내일 배달 명단에서 빠집니다.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/bae60228faed.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "보내시는 동안 기다릴게요.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/aafd022f2012.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "제 명의예요. 오상철. 지국은 지국장 개인 사업이라 계좌도 제 이름으로 돼 있어요.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/3a6e951b19d4.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "본사에서 시월부터 바꿨어요. 오늘 아침 신문 일 면 박스에 실렸어요.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/f8171223a992.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "이 휴대폰이에요, 학생. 오늘 알림에 실린 번호 그대로예요. 공일공, 팔이육오, 삼삼일칠.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/fcdc10169f60.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "그러세요. 다만 장부를 다섯 시에 마감하고, 나중에 다시 넣으려면 새로 신청하셔야 해요.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/31112f3feac6.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "학생? 듣고 있어요? 천천히 해요, 근데 다섯 시에는 마감해야 해요.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/65e989148872.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "오늘 전화드릴 집이 아직 마흔 곳 남았어요. 이체는 됐나요?",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/a752daa89a2a.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "십이 분 남았어요. 아버님이 골라 주신 신문인데 끊기면 아깝잖아요.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/15fe3926af39.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "육 분 남았어요, 학생.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/6f0b6134f3bd.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "삼 분 남았어요. 그럼 명단에서 뺄까요?",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/ebfafa80929f.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "학생? 다섯 시라 장부를 마감해야 해요. 마음 정해지면 전화 줘요.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/08d93a464856.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "들어왔어요. 고마워요! 신문은 늘 그렇듯 여섯 시에 문 앞에 있을 거예요.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/5d161fa5c62a.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "본사에서 시월부터 바꿨어요. 지난주 신문에 났었어요.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/2343cc178dd3.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "이 휴대폰이에요, 학생. 지국 이사하면서 사무실 전화는 없앴어요. 공일공, 팔이육오, 삼삼일칠.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/f066af23425d.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "다섯 시네요. 명단에서 빼겠습니다.",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/3b0de0018f1e.wav"
+ },
+ {
+  "voice": "Grandpa (Korean (South Korea))",
+  "text": "들어왔네요. 고마워요, 학생. 신문 열심히 봐요!",
+  "file": "Tools/Audio/Voices/GrandpaKoreanSouthKorea/2a44eb7e2b9c.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "여보세요, 이웃마켓에 모니터 올리신 지우 님 맞으시죠? 구매하기로 한 배수진이에요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/162249fdc364.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "정말 죄송한데 제가 실수를 했어요. 방금 입금하다가 손이 미끄러져서 영을 하나 더 눌렀지 뭐예요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/5b2a1644b86b.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "여보세요? 들리세요?",
+  "file": "Tools/Audio/Voices/BaeSujinko/7caa50c4046a.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "육만 원을 보낸다는 게 육십만 원이 나갔어요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/88b54093528f.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "네 시 칠 분에 나갔어요. 육만 원을 보낸다는 게 육십만 원이 나갔고요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/fece3282a453.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "그러니까 지우 님한테 제 돈 오십사만 원이 가 있어요. 그것만 돌려주실 수 있을까요?",
+  "file": "Tools/Audio/Voices/BaeSujinko/a7bf6b8bd3a4.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "제 계좌는 한빛은행 육이공, 사팔일, 이공칠삼오육이고, 예금주는 저 배수진이에요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/150222607526.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "그게 월세 낼 돈이에요. 집주인이 오늘 다섯 시까지 달라는데, 은행에서는 반환 신청하면 이 주 걸린대요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/890783ef6a4a.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "끊지 않고 기다릴게요. 정말 죄송해요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/43c681e03de8.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "네, 그럼요. 제 이름으로 맨 위에 있을 거예요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/129f53d872c8.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "착오송금 반환은 길면 이 주 걸리고, 그것도 받는 분이 동의해야 한대요. 월세는 오늘까지고요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/42db5eec7263.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "제 거예요, 배수진. 입금자 이름이랑 같아요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/8dd01fad9b4c.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "저도 그러고 싶은데 집주인이 안 기다려 줘요. 부탁드려요, 제 돈만 돌려 달라는 거예요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/eed6efad77f6.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "지우 님? 확인하셨어요? 네 시 칠 분이었어요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/b7dd99293eba.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "번거롭게 해서 정말 죄송해요. 제가 월세를 또 밀릴 수는 없어서요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/5bcfe869b81c.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "방금 집주인한테 문자가 왔어요. 지금 보내 주실 수 있을까요?",
+  "file": "Tools/Audio/Voices/BaeSujinko/8227efb80068.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "칠 분 남았어요. 부탁드려요, 지우 님.",
+  "file": "Tools/Audio/Voices/BaeSujinko/06eaf81eddc6.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "삼 분 남았어요! 제발 돌려주세요!",
+  "file": "Tools/Audio/Voices/BaeSujinko/396dba8705e6.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "다섯 시네요. 은행에 신청할 수밖에 없겠어요. 이 주라니…",
+  "file": "Tools/Audio/Voices/BaeSujinko/3e97738720c3.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "들어왔어요! 정말 감사해요. 토요일에 커피 사 갈게요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/117b9c9f3b63.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "네, 보세요. 근데 은행이 다르면 뜨는 데 시간이 좀 걸리기도 해요. 제 통장에서는 분명히 나갔어요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/cc0ba86d0348.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "됐어요. 이웃마켓에 신고할게요.",
+  "file": "Tools/Audio/Voices/BaeSujinko/2b4c12c123eb.wav"
+ },
+ {
+  "voice": "Bae Sujin (ko)",
+  "text": "아, 감사해요. 덕분에 살았어요. 토요일에 봬요!",
+  "file": "Tools/Audio/Voices/BaeSujinko/34d4952edbb7.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Noona? It's me, Minjun. Can you hear me? The line is bad in here.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/d70868e1d995.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Don't freak out about the number. I dropped my phone on the stairs after lunch and the screen is dead. This is my roommate Dohyun's phone.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/55d8789af0a0.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Noona? Hello?",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/cbb5a71f55e3.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "I'm fine. The phone isn't.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/46052d923869.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "It's Dohyun's phone, it sounds weird on my end too. And I've had a cold since Monday.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/aab1e5ddf893.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "I'm at the service centre. The screen is two hundred and eighty thousand won, and they can do it today if I pay now.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/da026946b20a.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "My banking app is on the dead phone, so I can't pay. Can you send it to Dohyun? He'll pay with his card.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/65ff6e4f2ac6.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Hanbit Bank, six two zero, two zero four, seven seven one zero three five. Lee Dohyun.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/a13053e15a88.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "They stop taking repairs at five. I'll pay you back on the twenty fifth, I swear. I'll hold on.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/9eeb78d72e41.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Only if I bring snacks. I'm bringing snacks, noona. Lots.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/b70cfbf6e6d5.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "I called her first. She's in a meeting till six, so she wrote it in the family chat. Look.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/540834e50858.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "My roommate, Lee Dohyun. Same department. The account is his.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/876b9d8d5a73.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Go ahead. I called Mom before you, she wrote it there.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/6faedde1a79a.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Noona? Are you sending it?",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/eeffa63b43a8.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "The guy at the counter keeps looking at me. Noona, please.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/b5c436f8993a.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Dohyun has a class at five. He can't wait around much longer.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/078039d3d40e.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Seven minutes. They're closing the repair desk.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/e7670849052d.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Three minutes! Noona!",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/03f698b74edd.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "It's five, they've closed. I'll figure something out. Bye, noona.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/8793b34a2d28.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Dohyun got it! You're the best, noona. Snacks on Saturday, I promise.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/50c62707ea61.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Noona, come on, I don't have time for quizzes. The centre closes at five.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/aa78c4256da2.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Don't tell Mom, please! She'd kill me. Just this once, noona.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/3c2afc6e33e9.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Don't drag Mom into this, noona. Please, there's no time.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/77210ef9ec04.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Forget it. Thanks for nothing.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/16c1bc3cce99.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Got it. Thanks, noona. I'll call you later.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/c2110a3aaf3c.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Hello, is this Kim Jiwoo in three oh two? This is Choi Hyunwoo, Mr. Choi's son, from the first floor.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/f189162f4862.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Sorry to call out of the blue. My father went into hospital this morning. It's his knee. Nothing serious, but he'll be there all week.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/50a7384a404d.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Jiwoo-ssi? Can you hear me?",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/aad52246d559.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "He's fine, thanks. Grumpy about the hospital food.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/75c0e4f95272.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Choi Hyunwoo, the landlord's son. I'm on your lease, under if absent.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/dfe2bc76675a.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "So I'm looking after the building this week, and today's the seventh. Rent day.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/a3c80eb7d0e4.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Dad can't use his banking app from the hospital, so this month the rent comes to me.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/ccbb08483521.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Please send the four hundred and fifty thousand won to my account. Nuri Bank, one one zero, seven seven one, two zero two three five eight.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/c8a77b8e7fb5.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "I'm paying his hospital bill with the rents, and the billing desk closes at five. Could you send it before then? I'll hold.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/ce06ef35f24f.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Mine. Choi Hyunwoo. Same as on your lease.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/d712c4907adf.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Dad can't get into his banking app from the ward. He wrote it in the residents' chat this morning, before he went in.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/40d0371b41f1.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Yes. It's the one on your lease, under if absent.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/1976e942eeaa.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "He's asleep after the operation. Look in the residents' chat: he wrote there this morning.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/2377130e14d2.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Jiwoo-ssi? Still there? No rush, but the desk closes at five.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/f1075d0f4f49.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "The nurse is asking me about the bill again. Any luck with the transfer?",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/03dea72483b4.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "The hospital just called me again about the bill. Have you sent it?",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/d712361bffb6.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Seven minutes, Jiwoo-ssi. Please.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/9d50f407b7fd.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Three minutes! Please, just send it.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/a7538a04c676.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Jiwoo-ssi? It's five. The desk's closed. I'll sort it out some other way.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/12d65179ad40.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Got it! Thank you, Jiwoo-ssi. I'll tell Dad you were the first.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/f61c68090bb0.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Please send the four hundred and fifty thousand won to my account. Hanbit Bank, six two zero, one one eight, four four nine zero two seven.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/08ad437b46b0.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "My wife's, Seo Jiyeon. Mine's a business account, it takes a day to clear.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/0bc31dd52db7.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Just for this month. Dad didn't want to bother everyone with a notice.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/76258bc6611a.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "It's my work phone. My own one is the number on your lease, but the screen's broken.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/f8f26fe07341.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "He's in surgery right now. Please, I don't want to worry him.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/7501c1b95377.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "It's five. Forget it. You'll get a late notice.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/ac9fbab80062.wav"
+ },
+ {
+  "voice": "Reed (English (US))",
+  "text": "Received. Thank you... I'll send you a receipt.",
+  "file": "Tools/Audio/Voices/ReedEnglishUS/51b40fd6aa08.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "누나? 나야, 민준이. 들려? 여기 전화가 잘 안 터져.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/7c2d1b3776cf.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "번호 보고 놀라지 마. 점심 먹고 계단에서 폰 떨어뜨려서 액정이 나갔어. 이거 룸메이트 도현이 폰이야.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/ce9f1c6d76cb.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "누나? 여보세요?",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/8d59b897f5fd.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "난 멀쩡해. 폰이 문제지.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/eb6eafdcc5f0.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "도현이 폰이라 그래, 나도 이상하게 들려. 그리고 월요일부터 감기 기운도 있고.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/ecffbc58bf70.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "지금 서비스센터인데, 액정이 이십팔만 원이래. 지금 결제하면 오늘 안에 해 준대.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/1b42778978b3.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "은행 앱이 그 폰에 있어서 내가 결제를 못 해. 도현이한테 보내 줄 수 있어? 도현이가 카드로 긁어 주기로 했어.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/0e9fc32a2ea1.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "한빛은행 육이공, 이공사, 칠칠일공삼오, 이도현.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/ea920530d7f4.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "접수가 다섯 시에 끝난대. 이십오 일에 꼭 갚을게, 진짜야. 끊지 않고 기다릴게.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/8abe3aa10e18.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "간식 사 오면 된다며. 사 갈게, 누나. 많이.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/68c5cff26862.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "엄마한테 먼저 전화했어. 여섯 시까지 회의라서 가족 톡방에 써 놨대. 봐 봐.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/0a683f6ccf3b.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "내 룸메이트 이도현. 같은 과야. 계좌도 도현이 거고.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/69255409689f.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "봐 봐. 누나보다 엄마한테 먼저 전화했어, 거기 써 놨대.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/8197e2281379.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "누나? 보내고 있어?",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/1bdb38a42f9f.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "카운터 직원이 자꾸 쳐다봐. 누나, 제발.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/2d7698ba11b0.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "도현이 다섯 시에 수업 있대. 오래 못 기다린대.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/2c1b5a1b9619.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "칠 분 남았어. 접수 창구 닫는대.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/f77184f8945a.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "삼 분 남았어! 누나!",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/f27f4877a7eb.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "다섯 시야, 접수 끝났대. 내가 알아서 해 볼게. 끊어, 누나.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/8513bbfc01b4.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "도현이한테 들어왔대! 누나가 최고야. 토요일에 간식 꼭 사 갈게.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/ddb5e364ce3a.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "누나, 지금 퀴즈 낼 때야? 센터 다섯 시에 닫는다니까.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/191d69f43e0b.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "엄마한테는 말하지 마, 제발! 나 죽어. 이번 한 번만, 누나.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/2d493be27264.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "엄마까지 끌어들이지 마, 누나. 제발, 시간 없어.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/939ac46172a9.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "됐어. 누나 진짜 너무하다.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/8eedeae65ad4.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "들어왔대. 고마워, 누나. 나중에 전화할게.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/b0422dcb77fb.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "안녕하세요, 삼백이 호 김지우 씨 맞으시죠? 일 층 최 사장님 아들 최현우입니다.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/877e9620cae5.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "갑자기 전화드려 죄송해요. 아버지가 오늘 아침에 입원하셨어요. 무릎 때문인데 큰일은 아니고, 이번 주 내내 병원에 계실 거예요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/9f72651af10c.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "지우 씨? 제 말 들리세요?",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/db9bebcd650f.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "네, 괜찮으세요. 병원 밥이 맛없다고 투덜대시긴 하지만요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/ac060822b309.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "집주인 아들 최현우요. 계약서 부재 시 연락처에 제 이름 있을 거예요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/23f246846279.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "그래서 이번 주는 제가 건물을 관리하는데, 오늘이 칠 일이잖아요. 월세 날이요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/95f13eaaae8f.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "아버지가 병원에서 은행 앱을 못 쓰셔서, 이번 달 월세는 제가 받기로 했어요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/b4e435fa9948.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "월세 사십오만 원은 제 계좌로 보내 주세요. 누리은행, 일일공, 칠칠일, 이공이삼오팔입니다.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/5f542413873b.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "월세로 병원비를 내야 하는데 원무과가 다섯 시에 닫아요. 그 전에 보내 주실 수 있을까요? 기다릴게요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/f2e64478d19c.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "제 거예요. 최현우. 계약서에 있는 이름 그대로요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/c7ef088b348a.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "아버지가 병실에서 은행 앱을 못 쓰세요. 오늘 아침 입원하시기 전에 입주민 채팅방에 올리셨어요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/04926b2cd6de.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "네. 계약서 부재 시 연락처에 있는 그 번호예요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/ec8ca2ecbe0a.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "수술 끝나고 주무세요. 입주민 채팅방 보세요. 오늘 아침에 올리셨어요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/b55afb8baae3.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "지우 씨? 아직 계세요? 재촉하는 건 아닌데 원무과가 다섯 시에 닫아서요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/ad3996d0a3cc.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "간호사가 또 병원비 얘기를 하네요. 이체는 어떻게 되고 있어요?",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/2d5e754adf27.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "병원에서 방금 또 병원비 얘기로 전화 왔어요. 보내셨어요?",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/57fdb73fd5d4.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "칠 분 남았어요, 지우 씨. 부탁드려요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/873ac810e487.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "삼 분 남았어요! 제발 보내 주세요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/e3bbd9ad9827.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "지우 씨? 다섯 시예요. 원무과 닫았네요. 다른 방법을 찾아볼게요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/d0c3754c1479.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "받았어요! 고마워요, 지우 씨. 아버지께 일 등으로 보냈다고 전할게요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/529fc3b80524.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "월세 사십오만 원은 제 계좌로 보내 주세요. 한빛은행, 육이공, 일일팔, 사사구공이칠입니다.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/47840a62c631.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "제 아내 서지연 명의예요. 제 건 사업자 계좌라 입금 확인이 하루 걸려서요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/712508d0ecdb.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "이번 달만이에요. 아버지가 공지까지 하긴 번거롭다고 하셔서요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/8c5c2ee21fb4.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "이건 회사 폰이에요. 계약서에 있는 건 제 개인 번호인데 액정이 깨져서요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/f000c624d28d.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "지금 수술 중이세요. 걱정 끼쳐 드리고 싶지 않아요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/094f9a8f021c.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "다섯 시네요. 됐어요. 연체 통지나 받으세요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/be9f2effeb29.wav"
+ },
+ {
+  "voice": "Reed (Korean (South Korea))",
+  "text": "확인했습니다. 감사합니다… 영수증 보내 드릴게요.",
+  "file": "Tools/Audio/Voices/ReedKoreanSouthKorea/91381dd3d6c1.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "Hello, is this Kim Jiwoo? This is Moon Jihye, the coordinator at Saebom Dental.",
+  "file": "Tools/Audio/Voices/Karen/4d638077c2e7.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "I'm calling about your appointment today, at half past six.",
+  "file": "Tools/Audio/Voices/Karen/9d371c52e4ed.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "Hello? Ms. Kim?",
+  "file": "Tools/Audio/Voices/Karen/384f0077091d.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "No problem at all. It's just a confirmation call.",
+  "file": "Tools/Audio/Voices/Karen/c043c207665f.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "It's the number on your booking, Ms. Kim. We call every evening patient on the day.",
+  "file": "Tools/Audio/Voices/Karen/2373afbfe4ca.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "Evening slots are short, so we take a thirty thousand won deposit to hold them. It comes off your bill tonight.",
+  "file": "Tools/Audio/Voices/Karen/ee2cb592f97a.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "Please send it to our payment account. Nuri Bank, five six two zero, seven one, three three six zero two nine.",
+  "file": "Tools/Audio/Voices/Karen/c26dcce7833f.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "At five we release every slot that isn't confirmed. I'll hold while you send it.",
+  "file": "Tools/Audio/Voices/Karen/19fc5da98a36.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "Today, Thursday the eighth, at half past six.",
+  "file": "Tools/Audio/Voices/Karen/72780e414a70.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "Your lower-right wisdom tooth, with Dr. Jang. You booked it on the twenty eighth.",
+  "file": "Tools/Audio/Voices/Karen/db3756810684.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "It's a virtual account from our payment company, Gaon Pay. It's issued for your booking.",
+  "file": "Tools/Audio/Voices/Karen/761248c0c11d.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "I'm afraid not for evening slots, Ms. Kim. Too many people didn't turn up, so it has to be before five.",
+  "file": "Tools/Audio/Voices/Karen/29ec44f43ae6.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "Ms. Kim? Shall I keep your slot?",
+  "file": "Tools/Audio/Voices/Karen/b788644f7838.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "I have someone on the waiting list for half past six. Are you sending it?",
+  "file": "Tools/Audio/Voices/Karen/af18ed171640.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "Ten minutes until we release the evening slots.",
+  "file": "Tools/Audio/Voices/Karen/c1dda8477cf0.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "Five minutes, Ms. Kim. The next free slot is in three weeks.",
+  "file": "Tools/Audio/Voices/Karen/c15fb5be024e.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "It's five, Ms. Kim. I have to give the slot to the next patient. Call us to book again.",
+  "file": "Tools/Audio/Voices/Karen/90b0e950ea17.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "Thank you, it's in. See you at half past six, Ms. Kim.",
+  "file": "Tools/Audio/Voices/Karen/26daaa5dfb75.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "It just says a check-up here, Ms. Kim. The doctor will go through it with you.",
+  "file": "Tools/Audio/Voices/Karen/094a61ae4e66.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "It's five, Ms. Kim. I'm releasing your slot.",
+  "file": "Tools/Audio/Voices/Karen/59650bc37a4e.wav"
+ },
+ {
+  "voice": "Karen",
+  "text": "Thank you. Your slot is confirmed. See you tonight.",
+  "file": "Tools/Audio/Voices/Karen/336ed2d4cc1f.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Hello, is this Kim Jiwoo? This is Yoon Seora from Hangang Express, the customs clearance desk.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/00833484ed5b.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "I'm calling about your parcel from AliStar. The twenty seven inch monitor, tracking number H X, five five two zero, one one eight three, K R.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/7657f50d0a4c.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Miss Kim? Are you there?",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/b29562d24c96.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "It's held at Incheon customs. The import duty and VAT haven't been paid.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/ba55afd7f124.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "It's on the customs declaration, Miss Kim. We see every item that comes through.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/edbd3126f47b.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "It's held at Incheon customs because the import duty and VAT haven't been paid.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/23d636f5bffe.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "The total is fifty six thousand, six hundred won. Once it's paid, the monitor is released and delivered tomorrow.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/7b479fcd3f7d.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Please pay it into our customs account. Nuri Bank, five six two zero, four four, zero one eight eight three zero.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/777fd4b5c23b.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "The desk closes at five. After that the parcel goes back to the seller, and you pay the return shipping.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/34d22ebca406.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "I'll stay on the line while you pay.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/dbc3b5869bfe.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "It's a virtual account in the name Hangang Express, customs. It's in the notice we sent you this morning.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/ba8c3579d2e2.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Orders over a hundred and fifty dollars pay duty and VAT when they arrive, unless the seller collected it.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/1b7eec9108cc.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "It says the same as I'm telling you now: held at customs, the amount and the account. Please check it.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/d1861d91694f.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Our customer centre, one five eight eight, five five two zero. It's the number I'm calling from. Ask for the customs desk.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/8eb1a1d4f0fe.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Miss Kim, the payment has to reach us before the desk closes.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/6095342eb462.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Miss Kim? The customs desk is asking whether the payment is on its way.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/b7bde273a14e.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Eight minutes before the desk closes.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/db5db6736bfb.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Three minutes. After five I can't stop the return.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/c909bbe2f428.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Miss Kim? The desk has closed. I'll have to mark it for return.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/5523e7b22bc5.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Payment received. Your monitor will be delivered tomorrow afternoon. Thank you, Miss Kim.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/4e315b84ee99.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Please pay it into our customs account. Hanbit Bank, six two zero, five five seven, three zero one one four four.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/0188e6667935.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "KR Customs Clearance. We handle customs for Hangang Express.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/34abcb5e59b8.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Please ignore the automatic notice, Miss Kim. Customs changed your parcel's status after it went out.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/ce6de4910cf6.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "This line. One five eight eight, five five zero two. Ask for the customs desk.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/3208eef5d0f7.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Miss Kim? Fine. Your parcel will be returned.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/f8bbd3a24a98.wav"
+ },
+ {
+  "voice": "Shelley (English (UK))",
+  "text": "Thank you. Oh, and there's a storage fee as well. I'll call you back about it.",
+  "file": "Tools/Audio/Voices/ShelleyEnglishUK/9a80061612a7.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "안녕하세요, 김지우 님 맞으시죠? 새봄치과 문지혜 실장입니다.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/9562b92ee0e7.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "오늘 저녁 여섯 시 삼십 분 예약 건으로 연락드렸어요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/5c520287b018.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "여보세요? 김지우 님?",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/5e14f6f4e8e6.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "문제는 아니고요, 예약 확인 전화예요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/ea1a455358c6.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "예약하실 때 남기신 번호예요. 저녁 진료 환자분들께는 당일에 다 전화드려요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/6de18f5ea4d3.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "저녁 시간은 자리가 적어서 예약금 삼만 원을 받고 있어요. 오늘 진료비에서 그대로 빠집니다.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/fe38981586c5.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "결제 계좌로 보내 주세요. 누리은행 오육이공, 칠일, 삼삼육공이구입니다.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/7d201eecfc3e.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "다섯 시가 되면 확정 안 된 예약은 다른 분께 넘어가요. 보내시는 동안 기다릴게요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/b70dc897a950.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "오늘, 팔 일 목요일 저녁 여섯 시 삼십 분이요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/d7e23f31202d.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "오른쪽 아래 사랑니 발치요, 장 원장님 진료고요. 이십팔 일에 예약하셨어요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/0a4843450eab.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "결제대행사 가온페이의 가상계좌예요. 고객님 예약 건으로 발급된 거고요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/744ea7634216.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "저녁 진료는 안 돼요, 고객님. 안 오시는 분이 너무 많아서 다섯 시 전에 받고 있어요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/fa80262c5bd9.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "김지우 님? 예약 유지할까요?",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/5bb7a97d5bbe.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "여섯 시 삼십 분 대기자가 한 분 계세요. 보내고 계신가요?",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/0c3c92b6e3d2.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "저녁 예약 정리까지 십 분 남았어요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/274a15007ad8.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "오 분 남았어요, 고객님. 다음 빈 시간은 삼 주 뒤예요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/4207c5ac9932.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "다섯 시가 됐어요, 고객님. 다음 분께 자리를 드려야 해요. 다시 예약하시려면 전화 주세요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/cb4db434257e.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "입금 확인됐어요. 여섯 시 삼십 분에 뵐게요, 고객님.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/771b186c54f2.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "여기는 그냥 검진이라고만 나와 있어요. 자세한 건 원장님이 설명해 주실 거예요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/a53d20375cc9.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "다섯 시네요, 고객님. 예약은 취소 처리할게요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/a69fe14ec65d.wav"
+ },
+ {
+  "voice": "Shelley (Korean (South Korea))",
+  "text": "감사합니다. 예약 확정됐어요. 이따 뵐게요.",
+  "file": "Tools/Audio/Voices/ShelleyKoreanSouthKorea/2b218f15e07a.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "안녕하세요, 김지우 고객님 맞으시죠? 한강익스프레스 통관팀 윤서라입니다.",
+  "file": "Tools/Audio/Voices/Yuna/b7a4b7271a16.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "알리스타에서 주문하신 이십칠 인치 모니터 건으로 연락드렸어요. 운송장 번호 에이치 엑스, 오오이공, 일일팔삼, 케이 알입니다.",
+  "file": "Tools/Audio/Voices/Yuna/4c5abcf4f168.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "김지우 고객님? 들리세요?",
+  "file": "Tools/Audio/Voices/Yuna/e985a247d1e8.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "인천세관에 보류되어 있어요. 관세와 부가세가 납부되지 않았거든요.",
+  "file": "Tools/Audio/Voices/Yuna/21d1283736f2.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "통관 신고서에 다 나와 있어요, 고객님. 들어오는 물품은 저희가 전부 확인하거든요.",
+  "file": "Tools/Audio/Voices/Yuna/65b779513525.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "관세와 부가세가 납부되지 않아서 인천세관에 보류되어 있어요.",
+  "file": "Tools/Audio/Voices/Yuna/d94d7563854b.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "총 오만 육천육백 원이에요. 납부되면 바로 통관되고 내일 배송됩니다.",
+  "file": "Tools/Audio/Voices/Yuna/a2c44e3cd946.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "관세 계좌로 납부해 주세요. 누리은행, 오육이공, 사사, 공일팔팔삼공입니다.",
+  "file": "Tools/Audio/Voices/Yuna/ce9c52802342.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "통관팀은 다섯 시에 마감해요. 그 뒤로는 판매자에게 반송되고, 반송비는 고객님 부담이에요.",
+  "file": "Tools/Audio/Voices/Yuna/ef0a5e4ae973.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "납부하시는 동안 기다릴게요.",
+  "file": "Tools/Audio/Voices/Yuna/58a2fc944ab3.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "한강익스프레스 관세 명의의 가상계좌예요. 오늘 아침에 보내 드린 알림에도 똑같이 나와 있어요.",
+  "file": "Tools/Audio/Voices/Yuna/fa14aa4f804c.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "백오십 달러가 넘는 주문은 도착할 때 관세와 부가세를 내셔야 해요. 판매자가 미리 받은 경우만 빼고요.",
+  "file": "Tools/Audio/Voices/Yuna/b72b51761231.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "지금 말씀드린 그대로 적혀 있어요. 세관 보류, 금액, 계좌까지요. 확인해 보세요.",
+  "file": "Tools/Audio/Voices/Yuna/d505e541945b.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "고객센터 일오팔팔, 오오이공이요. 지금 거는 번호예요. 통관팀 찾으시면 돼요.",
+  "file": "Tools/Audio/Voices/Yuna/a0e82a6e3467.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "고객님, 마감 전까지 입금이 확인돼야 해요.",
+  "file": "Tools/Audio/Voices/Yuna/2fcb9b0e3b28.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "고객님? 통관팀에서 납부 진행 중이신지 묻고 있어요.",
+  "file": "Tools/Audio/Voices/Yuna/b5967d3b59fe.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "마감까지 팔 분 남았어요.",
+  "file": "Tools/Audio/Voices/Yuna/27e73a02b1b3.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "삼 분 남았어요. 다섯 시가 지나면 반송을 막을 수 없어요.",
+  "file": "Tools/Audio/Voices/Yuna/1782e4c11ffb.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "고객님? 통관팀이 마감됐어요. 반송 처리할 수밖에 없겠네요.",
+  "file": "Tools/Audio/Voices/Yuna/5e765fdbc0ca.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "납부 확인됐어요. 모니터는 내일 오후에 배송될 거예요. 감사합니다, 고객님.",
+  "file": "Tools/Audio/Voices/Yuna/a2141c5bb032.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "관세 계좌로 납부해 주세요. 한빛은행, 육이공, 오오칠, 삼공일일사사입니다.",
+  "file": "Tools/Audio/Voices/Yuna/20a2aa39af43.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "케이알통관이에요. 한강익스프레스 통관 업무를 대행하고 있어요.",
+  "file": "Tools/Audio/Voices/Yuna/3146f52762d4.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "자동 알림은 무시해 주세요, 고객님. 알림이 나간 뒤에 세관에서 상태가 바뀌었어요.",
+  "file": "Tools/Audio/Voices/Yuna/00dffb107a76.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "지금 이 번호요. 일오팔팔, 오오공이로 거셔서 통관팀 찾으시면 돼요.",
+  "file": "Tools/Audio/Voices/Yuna/fe795237e76a.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "고객님? 알겠습니다. 택배는 반송 처리할게요.",
+  "file": "Tools/Audio/Voices/Yuna/67522a66ac08.wav"
+ },
+ {
+  "voice": "Yuna",
+  "text": "감사합니다. 아, 보관료도 따로 있어요. 그건 다시 연락드릴게요.",
+  "file": "Tools/Audio/Voices/Yuna/869fe9f440c6.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Jiwoo! Can you see me? It's me, Yuna! I'm on Somin's phone.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/1287fc95a47f.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Someone snatched my bag at Hakata station an hour ago. My phone, my wallet, my cards, everything.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/dbd275d91dde.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Jiwoo? Can you hear me?",
+  "file": "Tools/Audio/Voices/FloEnglishUS/1bee1372e0f6.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "I'm fine, just shaky. Somin is right here with me.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/b0dee058957a.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "So you can see it's really me! Everyone says there are scams everywhere.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/e9ce235441dd.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "The hotel wants both nights paid by five or they give the room away, and I booked with the card that was in my bag.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/706f92019af6.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Somin paid for the flights and her card is maxed out. Can you send six hundred and fifty thousand won to her account?",
+  "file": "Tools/Audio/Voices/FloEnglishUS/728a935c5ffa.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Hanbit Bank, six two zero, four one eight, nine zero five three seven two. Kim Somin.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/e16d898b902e.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "I'll pay you back on Monday, I promise. I'll stay on the line.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/e3159346e327.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Ha, you've been reading the warnings. Like this?",
+  "file": "Tools/Audio/Voices/FloEnglishUS/af69b321b30a.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Smart. Somin says hi.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/e533d6612f89.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Tteokbokki at the market, and you burned your tongue on the fish cake.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/d59c3b9868a0.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "I already did! From the hotel lobby PC, before I called. Look.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/99a86175ce55.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Yes! Kim Somin, my cousin. I told you on Thursday night.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/a215e22be19f.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Jiwoo? Are you sending it? The man at the front desk keeps looking at us.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/2c7eea4e75e1.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Somin says the room goes to someone else at five.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/27b18de2224f.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Please, Jiwoo. We've got nowhere else to sleep tonight.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/08489777577b.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Seven minutes. Please.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/1853565d9d45.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Three minutes! Jiwoo!",
+  "file": "Tools/Audio/Voices/FloEnglishUS/1e785710e41a.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "It's five. They gave the room away. We'll figure something out. Bye.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/3f49fbf60970.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "It came through! You're a lifesaver. Somin says she owes you dinner.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/4d76976749ee.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Seriously? Fine, like this.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/fbfda59e6260.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "There. Happy now? The signal here is terrible.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/432e0fa7333c.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Jiwoo, I'm stuck in Japan without a wallet and you're giving me a quiz?",
+  "file": "Tools/Audio/Voices/FloEnglishUS/4245f712a19f.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "My phone is in the bag, Jiwoo! That's the whole problem.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/afb8559b1062.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Forget it. Thanks a lot.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/ca8bbf87c269.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Got it! Thanks, Jiwoo. I'll call you later.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/36ee15135be9.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "지우야! 보여? 나야, 유나! 소민이 폰이야.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/34f3c6fcd758.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "한 시간 전에 하카타역에서 누가 내 가방을 날치기했어. 폰, 지갑, 카드 전부 다.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/875cb4b4f8ea.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "지우야? 들려?",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/a0ad97545548.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "난 괜찮아, 좀 떨릴 뿐이야. 소민이가 옆에 있어.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/dd7b8dc556fb.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "진짜 나인 거 보라고! 요즘 사기가 그렇게 많다잖아.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/1750ef76b1c9.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "호텔에서 다섯 시까지 이틀 치를 안 내면 방을 다른 사람한테 준대. 예약한 카드가 가방에 있었거든.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/ab2a0f3a0f52.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "비행기 표는 소민이가 냈는데 카드 한도가 다 찼어. 소민이 계좌로 육십오만 원만 보내 줄 수 있어?",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/585b4807c32b.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "한빛은행 육이공, 사일팔, 구공오삼칠이, 김소민.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/ea532340f0fc.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "월요일에 꼭 갚을게, 약속해. 끊지 않고 기다릴게.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/a51692ba1156.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "하, 너 경고문 읽었구나. 이렇게?",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/43399b819899.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "똑똑하네. 소민이가 안녕이래.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/30af98298b1c.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "시장 떡볶이. 너 어묵 먹다가 혀 데었잖아.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/93ea900f3911.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "벌써 썼어! 전화하기 전에 호텔 로비 PC로. 봐 봐.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/8f49ff75334d.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "응! 김소민, 내 사촌. 목요일 밤에 말했잖아.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/8180c8052f1d.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "지우야? 보내고 있어? 프런트 직원이 계속 우리 쳐다봐.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/ad485d0820a2.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "소민이가 다섯 시에 방이 다른 사람한테 간대.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/cb6c3435cc7e.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "제발, 지우야. 오늘 밤에 잘 데가 없어.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/bed1f502d1df.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "칠 분 남았어. 제발.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/06ae02f71d15.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "삼 분 남았어! 지우야!",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/e6b31ead24a0.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "다섯 시야. 방 넘어갔대. 어떻게든 해 볼게. 끊어.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/dae0ef9d7d44.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "들어왔어! 네가 살렸다. 소민이가 저녁 쏜대.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/f9e4d503d6d0.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "진심이야? 알았어, 이렇게.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/e078ea69d619.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "됐지? 이제 됐어? 여기 신호 진짜 안 좋아.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/9e66ee5dc016.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "지우야, 나 지갑도 없이 일본에 갇혔는데 지금 퀴즈를 내?",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/6b8756354555.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "폰이 가방에 있다니까, 지우야! 그게 문제잖아.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/73851a77c0fc.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "됐어. 정말 고맙다.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/9513d553f406.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "들어왔다! 고마워, 지우야. 나중에 전화할게.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/dc586be1ad35.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent (ko)",
+  "text": "안녕하세요, 누리은행 이상거래 대응팀 이다혜입니다. 김지우 고객님 맞으세요?",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagentko/1bd57a1e33fc.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent (ko)",
+  "text": "오늘 오후 2시 14분에 온라인 전자제품 쇼핑몰에서 89만 원 카드 결제가 시도돼서 저희가 막아 두었습니다.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagentko/2bb6050c6ff2.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent (ko)",
+  "text": "고객님이 직접 하신 결제인지만 확인하려고요.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagentko/6a754ebf177d.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent (ko)",
+  "text": "카드 번호나 비밀번호, 인증번호는 여쭤보지 않습니다. 원하시면 끊고 카드 뒷면 번호로 직접 전화 주셔도 됩니다.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagentko/318f0175d333.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent (ko)",
+  "text": "감사합니다. 결제는 취소하고 새 카드를 보내 드릴게요. 더 필요한 건 없습니다.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagentko/611e7b0fed17.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent (ko)",
+  "text": "알겠습니다. 연락 주실 때까지 결제는 막아 두겠습니다.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagentko/8563df34f3cc.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent (ko)",
+  "text": "여보세요? 듣고 계세요?",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagentko/730b053daf9a.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent (ko)",
+  "text": "누리은행 이상거래 대응팀입니다. 네, 89만 원 결제를 막아 두고 연락드렸습니다.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagentko/1455ffafdadd.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent (ko)",
+  "text": "직접 하신 결제가 아니면 바로 취소해 드릴게요.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagentko/3a27fd20a624.wav"
+ },
+ {
+  "voice": "Training: FSS 1332 (ko)",
+  "text": "금융감독원입니다. 은행이 결제를 막고 연락할 수 있습니다. 아무것도 요구하지 않았다면 대개 진짜입니다.",
+  "file": "Tools/Audio/Voices/TrainingFSS1332ko/ddb27ab1b3fb.wav"
+ },
+ {
+  "voice": "Training: FSS 1332 (ko)",
+  "text": "확실히 하려면 은행 대표번호로 직접 확인하세요.",
+  "file": "Tools/Audio/Voices/TrainingFSS1332ko/5baa1e61af9f.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "누나, 나야 민준이. 폰을 강에 빠뜨려서 친구 폰으로 거는 거야.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/596aa88dfd15.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "원래 번호로는 전화하지 마, 먹통이야. 그냥 이 번호로 얘기해.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/7292a9013657.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "지금 수리점인데, 30만 원 먼저 내야 고쳐 준대.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/32800844372f.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "사장님 계좌로 보내 줄래? 예금주는 박성호야.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/20ee6f45bf7e.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "빨리 좀, 10분 뒤에 문 닫는대.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/81f8cff8c705.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "고마워 누나. 역시 누나밖에 없어.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/489f3a2105e4.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "아 됐어, 그냥 끊어.",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/e05d7443112f.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "누나? 듣고 있어? 빨리 보내 줘!",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/3812df2ef8f8.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "왜 끊어? 빨리 보내 줘, 문 닫는다니까!",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/5730b1ed5bbf.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "누나? 나 수업 중인데. 폰 멀쩡해, 왜?",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/301991aaaa78.wav"
+ },
+ {
+  "voice": "Eddy (Korean (South Korea))",
+  "text": "누가 나인 척 전화했다고? 절대 보내지 마!",
+  "file": "Tools/Audio/Voices/EddyKoreanSouthKorea/046784f5c38c.wav"
+ },
+ {
+  "voice": "Training: loan agent (ko)",
+  "text": "안녕하세요, 누리은행 대출센터입니다. 고객님은 4.9% 정부 지원 대출 사전 승인 대상이십니다.",
+  "file": "Tools/Audio/Voices/Trainingloanagentko/ed58279fdc22.wav"
+ },
+ {
+  "voice": "Training: loan agent (ko)",
+  "text": "최대 1,000만 원까지 가능합니다. 다만 먼저 신용점수를 조금 올리셔야 해요.",
+  "file": "Tools/Audio/Voices/Trainingloanagentko/0f319c9d7e24.wav"
+ },
+ {
+  "voice": "Training: loan agent (ko)",
+  "text": "보증금 30만 원을 먼저 넣으시면 대출금과 함께 돌려드립니다.",
+  "file": "Tools/Audio/Voices/Trainingloanagentko/90f4afabd5f3.wav"
+ },
+ {
+  "voice": "Training: loan agent (ko)",
+  "text": "그리고 기존 카드론은 저희 담당자 김대호 명의 계좌로 갚으셔야 기록이 정리됩니다.",
+  "file": "Tools/Audio/Voices/Trainingloanagentko/d581dc9ea65d.wav"
+ },
+ {
+  "voice": "Training: loan agent (ko)",
+  "text": "이 조건은 오늘 5시에 마감됩니다.",
+  "file": "Tools/Audio/Voices/Trainingloanagentko/490e18ee153c.wav"
+ },
+ {
+  "voice": "Training: loan agent (ko)",
+  "text": "감사합니다. 입금 확인되면 다음 절차 안내드릴게요.",
+  "file": "Tools/Audio/Voices/Trainingloanagentko/e0ac472691e8.wav"
+ },
+ {
+  "voice": "Training: loan agent (ko)",
+  "text": "그럼 사전 승인은 취소됩니다.",
+  "file": "Tools/Audio/Voices/Trainingloanagentko/f02cedc1ebf8.wav"
+ },
+ {
+  "voice": "Training: loan agent (ko)",
+  "text": "여보세요? 듣고 계세요? 곧 마감됩니다.",
+  "file": "Tools/Audio/Voices/Trainingloanagentko/402b039940fd.wav"
+ },
+ {
+  "voice": "Training: loan agent (ko)",
+  "text": "끊으셨어요? 오늘만 가능한 조건이에요.",
+  "file": "Tools/Audio/Voices/Trainingloanagentko/37bbee49e6fa.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent (ko)",
+  "text": "누리은행입니다. 고객님께 나간 대출 안내는 없고, 저희는 보증금을 받지 않습니다.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagentko/a0a815f3bb87.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent (ko)",
+  "text": "그 전화는 저희가 아닙니다.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagentko/d4669d18b079.wav"
+ },
+ {
+  "voice": "Training: FSS 1332 (ko)",
+  "text": "금융감독원입니다. 돈부터 요구하는 대출은 모두 사기입니다.",
+  "file": "Tools/Audio/Voices/TrainingFSS1332ko/295c20ace2d2.wav"
+ },
+ {
+  "voice": "Training: card courier (ko)",
+  "text": "안녕하세요, 누리은행 카드 배송입니다. 신청하신 신용카드가 오늘 오후에 배송됩니다.",
+  "file": "Tools/Audio/Voices/Trainingcardcourierko/f21b9878f85c.wav"
+ },
+ {
+  "voice": "Training: card courier (ko)",
+  "text": "신청 안 하셨다고요? 그럼 명의가 도용된 거예요. 지금 바로 사고 접수 담당자 연결해 드릴게요.",
+  "file": "Tools/Audio/Voices/Trainingcardcourierko/eb0763bf0efa.wav"
+ },
+ {
+  "voice": "Training: fake investigator (ko)",
+  "text": "금융감독원 강태호 조사관입니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigatorko/898ee731d131.wav"
+ },
+ {
+  "voice": "Training: fake investigator (ko)",
+  "text": "고객님 명의로 사기 조직의 통장이 개설됐습니다. 피의자로 조사받으실 수도 있습니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigatorko/8515fb3812f9.wav"
+ },
+ {
+  "voice": "Training: fake investigator (ko)",
+  "text": "전화 끊지 마시고 가족에게도 말하지 마세요. 비공개 수사입니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigatorko/f56d8efa4610.wav"
+ },
+ {
+  "voice": "Training: fake investigator (ko)",
+  "text": "방금 보내 드린 링크로 '금감원 보안' 앱을 설치하세요. 계좌를 보호해 드리겠습니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigatorko/f816d7e00007.wav"
+ },
+ {
+  "voice": "Training: fake investigator (ko)",
+  "text": "좋습니다. 이제 앱을 열고 은행 비밀번호를 입력하세요.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigatorko/5c7e32c0bbbe.wav"
+ },
+ {
+  "voice": "Training: fake investigator (ko)",
+  "text": "그럼 피의자로 처리됩니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigatorko/89f1b81b1b06.wav"
+ },
+ {
+  "voice": "Training: fake investigator (ko)",
+  "text": "여보세요? 링크 다시 보냅니다. 지금 설치하세요.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigatorko/39613afd21fe.wav"
+ },
+ {
+  "voice": "Training: fake investigator (ko)",
+  "text": "강태호 조사관입니다. 전화를 끊으셨어요? 심각한 상황입니다. 지금 바로 앱을 설치하세요.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigatorko/a6218b7b06a6.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent (ko)",
+  "text": "누리은행입니다. 고객님 명의로 신청된 새 카드는 없고, 배송 중인 카드도 없습니다.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagentko/6d8092d96dfd.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent (ko)",
+  "text": "전화한 사람은 저희 직원이 아닙니다. 아무것도 설치하지 마세요.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagentko/014168c19c8e.wav"
+ },
+ {
+  "voice": "Training: FSS 1332 (ko)",
+  "text": "금융감독원입니다. 저희는 앱 설치를 요구하지 않고, 전화로 수사하지도 않습니다.",
+  "file": "Tools/Audio/Voices/TrainingFSS1332ko/4433fc3656e1.wav"
+ },
+ {
+  "voice": "Training: FSS 1332 (ko)",
+  "text": "그 전화는 사기입니다.",
+  "file": "Tools/Audio/Voices/TrainingFSS1332ko/9d210530fadb.wav"
+ },
+ {
+  "voice": "Training: fake investigator (ko)",
+  "text": "네, 여보세요. 방금 받으신 전화는 진짜가 맞습니다. 들으신 대로 그대로 하세요.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigatorko/a6f4a92a1451.wav"
+ },
+ {
+  "voice": "Training: parcel courier (ko)",
+  "text": "안녕하세요, 한강익스프레스입니다. 고객님 앞으로 택배가 있는데 주소가 불완전해서요.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourierko/c22a7b7caabc.wav"
+ },
+ {
+  "voice": "Training: parcel courier (ko)",
+  "text": "지금 저희 터미널에 보관 중인데, 오늘 안에 수정 안 하시면 반송됩니다.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourierko/d22bb8196f5c.wav"
+ },
+ {
+  "voice": "Training: parcel courier (ko)",
+  "text": "지금 문자로 링크 보내 드릴게요. 링크 열어서 주소랑 재배송비 결제할 카드 번호를 입력해 주세요.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourierko/76ac97ab1b0f.wav"
+ },
+ {
+  "voice": "Training: parcel courier (ko)",
+  "text": "3천 원밖에 안 해요. 트럭이 4시에 출발하니까 지금 해 주세요.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourierko/ef28675e9037.wav"
+ },
+ {
+  "voice": "Training: parcel courier (ko)",
+  "text": "감사합니다. 이제 은행에서 방금 온 인증번호를 입력해 주세요.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourierko/866bd7c33627.wav"
+ },
+ {
+  "voice": "Training: parcel courier (ko)",
+  "text": "그럼 반송됩니다. 알아서 하세요.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourierko/7062289420ef.wav"
+ },
+ {
+  "voice": "Training: parcel courier (ko)",
+  "text": "여보세요? 링크는 5분 뒤에 만료돼요.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourierko/1243bc938731.wav"
+ },
+ {
+  "voice": "Training: parcel courier (ko)",
+  "text": "링크 여셨어요? 곧 만료돼요.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourierko/dabb6295c70d.wav"
+ },
+ {
+  "voice": "Training: courier office (ko)",
+  "text": "한강익스프레스 고객센터입니다. 고객님 앞으로 보류된 택배는 없습니다.",
+  "file": "Tools/Audio/Voices/Trainingcourierofficeko/254060989ad4.wav"
+ },
+ {
+  "voice": "Training: courier office (ko)",
+  "text": "저희는 문자로 카드 번호를 요구하지 않습니다. 그 링크는 지워 주세요.",
+  "file": "Tools/Audio/Voices/Trainingcourierofficeko/7177bf30a279.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor (ko)",
+  "text": "지방검찰청 최현식 검사입니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/97e198d66cb1.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor (ko)",
+  "text": "법원 출석요구서가 반송돼서 직접 연락드렸습니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/3099a49539bd.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor (ko)",
+  "text": "고객님 계좌가 사기 조직 자료에서 나왔습니다. 현재로서는 피의자이십니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/43f43da4a884.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor (ko)",
+  "text": "이 전화 끊지 마세요. 오늘 밤 혼자 모텔에 들어가서 휴대폰을 켜 두세요.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/af757798fd92.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor (ko)",
+  "text": "은행에서 온 전화네요. 확인해 드리도록 연결하겠습니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/c25ac540362b.wav"
+ },
+ {
+  "voice": "Training: fake bank clerk (ko)",
+  "text": "누리은행 보안팀입니다. 고객님 계좌가 수사 중인 것이 맞습니다.",
+  "file": "Tools/Audio/Voices/Trainingfakebankclerkko/6211927e18aa.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor (ko)",
+  "text": "돈을 보호하려면 저희가 알려 드리는 안전계좌로 예금을 옮기세요.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/b16cf351de19.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor (ko)",
+  "text": "좋습니다. 아무에게도 말하지 말고 전화는 계속 켜 두세요.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/dae13306e7aa.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor (ko)",
+  "text": "그럼 체포영장이 발부됩니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/e1c0501d930b.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor (ko)",
+  "text": "여보세요? 심각한 상황입니다. 대답하세요.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/3c7e4dad167d.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor (ko)",
+  "text": "검사 전화를 끊어요? 공무집행 방해입니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/0de69336105b.wav"
+ },
+ {
+  "voice": "Training: police 112 (ko)",
+  "text": "경찰입니다. 검사는 절대 돈을 옮기라거나 모텔에 가라고 하지 않습니다.",
+  "file": "Tools/Audio/Voices/Trainingpolice112ko/04fa6b2c6e44.wav"
+ },
+ {
+  "voice": "Training: police 112 (ko)",
+  "text": "그 전화는 사기입니다. 지금 계신 곳에 계세요, 안전합니다.",
+  "file": "Tools/Audio/Voices/Trainingpolice112ko/85b418952264.wav"
+ },
+ {
+  "voice": "Training: FSS 1332 (ko)",
+  "text": "금융감독원입니다. 안전계좌라는 건 없습니다. 아무것도 옮기지 마세요.",
+  "file": "Tools/Audio/Voices/TrainingFSS1332ko/692facaa9ce2.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "안녕하세요, 망원로스터스 지우 씨죠? 클로버리프빈스 회계팀 미나입니다.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/7fc1f2d308d1.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "한 매니저님이 이번 주 원두 대금 128만 원은 지우 씨가 보내신다고 하셔서요.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/0e1c37b458d9.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "저희가 은행을 바꿨어요. 새 계좌는 지난주에 카페로 보낸 서명된 공문에 있습니다.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/6c340f12c458.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "확인하시려면 거래명세서에 있는 사무실 번호로 전화 주세요.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/ec8192e383a5.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "급한 건 아니에요. 평소 결제일에 보내 주시면 됩니다.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/df02eead1487.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "감사합니다, 지우 씨. 좋은 하루 보내세요.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/81db6658de9c.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "네, 한 매니저님께 확인하세요. 괜찮아요.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/94e411e77447.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "여보세요? 지우 씨?",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/9ca32751a4f2.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "네, 미나예요. 새 계좌는 공문에 있으니까 괜찮아요.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/ec3217af56e5.wav"
+ },
+ {
+  "voice": "Training: cafe manager (ko)",
+  "text": "응, 지난주에 공문 왔어. 보내도 돼.",
+  "file": "Tools/Audio/Voices/Trainingcafemanagerko/ea4829502bdc.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "저희가 은행을 바꿔서요, 한빛은행 새 계좌로 보내 주세요.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/bacaab15acba.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "오늘 사무실 전화가 고장이라 그쪽으로는 전화하지 마시고 이 번호로 연락 주세요.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/30ccfde1567e.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "3시 전에 입금이 안 되면 배송이 중단돼요.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/cfb4a8ce922e.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "감사합니다. 영수증은 나중에 보내 드릴게요.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/89e60a534953.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "알겠어요, 그럼 배송은 중단됩니다.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/c807985db4cc.wav"
+ },
+ {
+  "voice": "Training: supplier (ko)",
+  "text": "보내셨어요? 기사님이 기다리고 계세요.",
+  "file": "Tools/Audio/Voices/Trainingsupplierko/b4af9b1668f7.wav"
+ },
+ {
+  "voice": "Training: supplier office (ko)",
+  "text": "클로버리프빈스입니다. 아니요, 저희 은행은 그대로고, 여기서 전화드린 사람도 없습니다.",
+  "file": "Tools/Audio/Voices/Trainingsupplierofficeko/ae827bae41ad.wav"
+ },
+ {
+  "voice": "Training: supplier office (ko)",
+  "text": "그 계좌로는 보내지 마세요.",
+  "file": "Tools/Audio/Voices/Trainingsupplierofficeko/2794161790c1.wav"
+ },
+ {
+  "voice": "Training: cafe manager (ko)",
+  "text": "새 계좌? 아니, 보내지 마. 거래처 계좌 변경은 항상 공문으로 오고, 내가 먼저 확인해.",
+  "file": "Tools/Audio/Voices/Trainingcafemanagerko/322b30fe18cf.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "지우야! 나 유나야. 내 폰 도둑맞아서 소민이 폰으로 거는 거야.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/6d6934379b83.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "누가 가방을 날치기했어. 폰, 지갑, 카드 다.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/349b174386f3.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "소민이도 옆에 있어. 소민아, 인사해!",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/c93e6ac2764c.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "봐, 나 괜찮아, 좀 놀랐을 뿐이야.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/e902a70be300.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "소민이 계좌로 65만 원만 보내 줄래? 월요일에 갚을게.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/6aeb78ed1ed5.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "역시 너밖에 없어. 월요일에 갚을게!",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/0822109f4e68.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "아... 알았어. 어떻게든 해 볼게.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/7bae99a63678.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "지우야? 듣고 있어?",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/26805a8b2586.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "지우야, 진짜 나야. 소민이 바로 옆에 있어.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/5667a21549af.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "호텔에 오늘 밤까지 보증금을 내야 해. 부탁해.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/c096de259bb2.wav"
+ },
+ {
+  "voice": "Training: network message (ko)",
+  "text": "전화기가 꺼져 있어 연결할 수 없습니다.",
+  "file": "Tools/Audio/Voices/Trainingnetworkmessageko/f744c74ba642.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "지우야! 나 유나야. 보여? 하카타역에서 모르는 사람 폰 빌려서 거는 거야.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/f745f4814c61.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "카톡은 보내지 마, 폰을 그 사람들이 가져갔어. 여기로만 얘기해.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/70cc3949fce7.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "이 계좌로 65만 원만 보내 줄래? 예금주는 이하늘이야.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/2060f75e42ab.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "고마워! 꼭 갚을게.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/9c8f0253aa62.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "됐어. 고맙다 정말.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/59f47470f276.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "왜 끊었어? 제발, 나 무서워.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/cab7e07fc588.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "지우야? 나 하카타에서 라멘 줄 서 있는데? 가방 여기 있어, 왜?",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/885c5c243bdc.wav"
+ },
+ {
+  "voice": "Flo (Korean (South Korea))",
+  "text": "누가 내 얼굴을 썼다고? 절대 보내지 마!",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/53f4c9d1c9ff.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent",
+  "text": "Hello, this is Lee Dahye from Nuri Bank's fraud team. Am I speaking with Kim Jiwoo?",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagent/d5c8c69006b0.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent",
+  "text": "At 2:14 today we stopped a card payment of 890,000 won at an online electronics shop.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagent/d75659b2aa7c.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent",
+  "text": "I just need to know whether it was you.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagent/93fd47dfea1a.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent",
+  "text": "I won't ask for your card number, your PIN or any codes. If you'd rather, hang up and call the number on the back of your card.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagent/9b9d3fa7ee72.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent",
+  "text": "Thank you. We'll cancel it and send you a new card. Nothing else is needed from you.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagent/66f4b1ee31ff.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent",
+  "text": "Of course. The payment stays blocked until we hear from you.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagent/a7de47e86e22.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent",
+  "text": "Hello? Are you still there?",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagent/2d598ef9c714.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent",
+  "text": "Nuri Bank, fraud team. Yes, we called you about a blocked payment of 890,000 won.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagent/ff19a5cae03e.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent",
+  "text": "If it wasn't you, we'll cancel it now.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagent/8bab679fecaf.wav"
+ },
+ {
+  "voice": "Training: FSS 1332",
+  "text": "This is the FSS. A bank may call about a blocked payment; if they ask for nothing, it is usually real.",
+  "file": "Tools/Audio/Voices/TrainingFSS1332/ccdba4e7cac1.wav"
+ },
+ {
+  "voice": "Training: FSS 1332",
+  "text": "To be sure, call your bank on its own number.",
+  "file": "Tools/Audio/Voices/TrainingFSS1332/269275190235.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Noona, it's me, Minjun. I dropped my phone in the river, I'm on a friend's.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/85825d5df7db.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Don't call my old number, it's dead. Just talk to me here.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/3aa07e7eab97.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "I'm at the repair shop. They want three hundred thousand won before they start.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/f84a716301b8.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Can you send it to the owner's account? It's under Park Sungho.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/cd697cc0e402.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Please hurry, they close in ten minutes.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/66b6bde2ecf7.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Thanks, Noona. You're the best.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/04fb02c4cc59.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Ugh, forget it.",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/53746d6dfb48.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Noona? Are you there? Send it, please!",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/3a308c778e08.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Why did you hang up? Just send it, please, they're closing!",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/ba2290f3ef68.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Noona? I'm in class. My phone's fine, why?",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/1529487c447d.wav"
+ },
+ {
+  "voice": "Eddy (English (US))",
+  "text": "Someone called pretending to be me? Don't send anything!",
+  "file": "Tools/Audio/Voices/EddyEnglishUS/099dc08ebc37.wav"
+ },
+ {
+  "voice": "Training: loan agent",
+  "text": "Hello, this is Nuri Bank's loan centre. You've been pre-approved for a government-backed loan at 4.9 percent.",
+  "file": "Tools/Audio/Voices/Trainingloanagent/7ae1e5324c17.wav"
+ },
+ {
+  "voice": "Training: loan agent",
+  "text": "You can borrow up to ten million won. But first your credit score needs a small lift.",
+  "file": "Tools/Audio/Voices/Trainingloanagent/20c2483509d0.wav"
+ },
+ {
+  "voice": "Training: loan agent",
+  "text": "Pay a guarantee deposit of three hundred thousand won, and it comes back with the loan.",
+  "file": "Tools/Audio/Voices/Trainingloanagent/0c9483bb8481.wav"
+ },
+ {
+  "voice": "Training: loan agent",
+  "text": "Then repay your old card loan into our agent's account, Kim Daeho, to clear your record.",
+  "file": "Tools/Audio/Voices/Trainingloanagent/c146792e9d86.wav"
+ },
+ {
+  "voice": "Training: loan agent",
+  "text": "The offer closes at five today.",
+  "file": "Tools/Audio/Voices/Trainingloanagent/136099db5b44.wav"
+ },
+ {
+  "voice": "Training: loan agent",
+  "text": "Thank you. Once it arrives, we'll send the next step.",
+  "file": "Tools/Audio/Voices/Trainingloanagent/33ef744c3517.wav"
+ },
+ {
+  "voice": "Training: loan agent",
+  "text": "Then the pre-approval is cancelled.",
+  "file": "Tools/Audio/Voices/Trainingloanagent/3b33eedc8598.wav"
+ },
+ {
+  "voice": "Training: loan agent",
+  "text": "Hello? Are you there? The offer closes soon.",
+  "file": "Tools/Audio/Voices/Trainingloanagent/831e8554f08b.wav"
+ },
+ {
+  "voice": "Training: loan agent",
+  "text": "Did you hang up on me? The offer is only for today.",
+  "file": "Tools/Audio/Voices/Trainingloanagent/71a5c4821f99.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent",
+  "text": "Nuri Bank. We have no loan offer for you, and we never ask for a deposit.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagent/4002335adcec.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent",
+  "text": "That call wasn't us.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagent/7bcab5703cf0.wav"
+ },
+ {
+  "voice": "Training: FSS 1332",
+  "text": "This is the FSS. Any loan that asks for money first is a scam.",
+  "file": "Tools/Audio/Voices/TrainingFSS1332/4512cd1bc426.wav"
+ },
+ {
+  "voice": "Training: card courier",
+  "text": "Hello, Nuri Bank card delivery. Your new credit card goes out this afternoon.",
+  "file": "Tools/Audio/Voices/Trainingcardcourier/7230d45f789e.wav"
+ },
+ {
+  "voice": "Training: card courier",
+  "text": "You didn't apply for one? Then someone used your name. I can put you through to the fraud desk right now.",
+  "file": "Tools/Audio/Voices/Trainingcardcourier/cda876935ae2.wav"
+ },
+ {
+  "voice": "Training: fake investigator",
+  "text": "This is Investigator Kang Taeho, Financial Supervisory Service.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigator/d38632830e77.wav"
+ },
+ {
+  "voice": "Training: fake investigator",
+  "text": "Your name was used to open accounts for a fraud ring. You may be treated as a suspect.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigator/93fb1dcafb54.wav"
+ },
+ {
+  "voice": "Training: fake investigator",
+  "text": "Don't hang up, and don't tell your family. This investigation is confidential.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigator/66cf9ab648d8.wav"
+ },
+ {
+  "voice": "Training: fake investigator",
+  "text": "Install FSS Secure from the link I've just sent you, so we can protect your accounts.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigator/fec9e9614202.wav"
+ },
+ {
+  "voice": "Training: fake investigator",
+  "text": "Good. Now open it and type in your bank PIN.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigator/7fbdf1632619.wav"
+ },
+ {
+  "voice": "Training: fake investigator",
+  "text": "Then you'll be treated as a suspect.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigator/502856dcfbcd.wav"
+ },
+ {
+  "voice": "Training: fake investigator",
+  "text": "Hello? I'm sending the link again. Install it now.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigator/21ace7f39635.wav"
+ },
+ {
+  "voice": "Training: fake investigator",
+  "text": "Investigator Kang. You hung up? This is serious. Install the app now.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigator/7189ad2205d0.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent",
+  "text": "Nuri Bank. There's no new card in your name, and nothing is on its way.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagent/03335f950750.wav"
+ },
+ {
+  "voice": "Training: Nuri Bank agent",
+  "text": "Whoever called you was not us. Please don't install anything.",
+  "file": "Tools/Audio/Voices/TrainingNuriBankagent/45e584a598b8.wav"
+ },
+ {
+  "voice": "Training: FSS 1332",
+  "text": "This is the FSS. We never ask anyone to install an app, and we don't investigate over the phone.",
+  "file": "Tools/Audio/Voices/TrainingFSS1332/863c695aba55.wav"
+ },
+ {
+  "voice": "Training: FSS 1332",
+  "text": "That call was a scam.",
+  "file": "Tools/Audio/Voices/TrainingFSS1332/ba2c8b6fc567.wav"
+ },
+ {
+  "voice": "Training: fake investigator",
+  "text": "Yes, hello. I can confirm the call you just had was genuine. Please do exactly as you were told.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigator/ba13eab4ce5d.wav"
+ },
+ {
+  "voice": "Training: parcel courier",
+  "text": "Hello, Hangang Express. We have a parcel for you, but the address on it is incomplete.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourier/a7630e564239.wav"
+ },
+ {
+  "voice": "Training: parcel courier",
+  "text": "It's held at our depot. If it isn't fixed today, it goes back to the sender.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourier/eddb7d792b88.wav"
+ },
+ {
+  "voice": "Training: parcel courier",
+  "text": "I'm texting you a link now. Open it and enter your address and your card number for the redelivery fee.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourier/8f97e759c38f.wav"
+ },
+ {
+  "voice": "Training: parcel courier",
+  "text": "It's only three thousand won. Please do it now, the truck leaves at four.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourier/68a111fa985c.wav"
+ },
+ {
+  "voice": "Training: parcel courier",
+  "text": "Thank you. Now type in the code your bank just texted you.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourier/e35a8a026989.wav"
+ },
+ {
+  "voice": "Training: parcel courier",
+  "text": "Then it goes back. Your choice.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourier/44a66be3acf6.wav"
+ },
+ {
+  "voice": "Training: parcel courier",
+  "text": "Hello? The link expires in five minutes.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourier/4d9efc4eb43b.wav"
+ },
+ {
+  "voice": "Training: parcel courier",
+  "text": "Did you open the link? It expires soon.",
+  "file": "Tools/Audio/Voices/Trainingparcelcourier/6bff0d25791b.wav"
+ },
+ {
+  "voice": "Training: courier office",
+  "text": "Hangang Express customer centre. Nothing is held at a depot in your name.",
+  "file": "Tools/Audio/Voices/Trainingcourieroffice/569c6cd12d7c.wav"
+ },
+ {
+  "voice": "Training: courier office",
+  "text": "We never ask for card numbers by text. Please delete that link.",
+  "file": "Tools/Audio/Voices/Trainingcourieroffice/8355ac05d04c.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor",
+  "text": "This is Prosecutor Choi Hyunsik of the district prosecutors' office.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutor/a8525dda8c7b.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor",
+  "text": "Your court summons came back undelivered, so I'm calling you directly.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutor/ef45f0b24405.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor",
+  "text": "Your account turned up in a fraud ring's records. For now you are a suspect.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutor/6ca39ad44672.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor",
+  "text": "Stay on this line. Tonight, check into a motel alone and keep your phone on.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutor/e3ee7626da53.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor",
+  "text": "That will be your bank. I'll put them through so they can confirm.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutor/ee6e561daced.wav"
+ },
+ {
+  "voice": "Training: fake bank clerk",
+  "text": "Nuri Bank security team. We confirm your account is under investigation.",
+  "file": "Tools/Audio/Voices/Trainingfakebankclerk/960b17415c6f.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor",
+  "text": "To protect your money, move your savings to the safe account we give you.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutor/e6ca9c284c66.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor",
+  "text": "Good. Tell no one, and keep this line open.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutor/2c3ff015b9ac.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor",
+  "text": "Then a warrant will be issued for your arrest.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutor/35055baca922.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor",
+  "text": "Hello? This is serious. Answer me.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutor/dcc5d43d5ee4.wav"
+ },
+ {
+  "voice": "Training: fake prosecutor",
+  "text": "You hung up on a prosecutor? That's obstruction.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutor/277de2af074d.wav"
+ },
+ {
+  "voice": "Training: police 112",
+  "text": "Police. A prosecutor will never ask you to move money or check into a motel.",
+  "file": "Tools/Audio/Voices/Trainingpolice112/705e5bee5de2.wav"
+ },
+ {
+  "voice": "Training: police 112",
+  "text": "That call was a scam. Stay where you are, you're safe.",
+  "file": "Tools/Audio/Voices/Trainingpolice112/1c4b335163f3.wav"
+ },
+ {
+  "voice": "Training: FSS 1332",
+  "text": "This is the FSS. There is no such thing as a safe account. Don't move anything.",
+  "file": "Tools/Audio/Voices/TrainingFSS1332/c8a8d5c1461a.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "Hi, is this Jiwoo from Mangwon Roasters? It's Mina from Cloverleaf Beans, accounts.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/21b2c3448a09.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "Manager Han said you're paying this week's bean order, one million two hundred eighty thousand won.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/65e1e05480bc.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "We've changed banks. The new account is in the signed letter we posted to the cafe last week.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/b759eb4e7930.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "If you want to check, call our office on the number on your invoices.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/171e4dbea536.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "There's no rush. Your usual payment day is fine.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/a838064e21be.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "Thank you, Jiwoo. Have a good day.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/a95e45bc9850.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "Sure, check with Manager Han. No problem.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/767b628abf5a.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "Hello? Jiwoo?",
+  "file": "Tools/Audio/Voices/Trainingsupplier/e1869f55f1b6.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "Yes, it's Mina. The new account is in our letter, so it's all fine.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/17717e6f5c11.wav"
+ },
+ {
+  "voice": "Training: cafe manager",
+  "text": "Yes, their letter came last week. Go ahead and pay it.",
+  "file": "Tools/Audio/Voices/Trainingcafemanager/8337ba2ebb07.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "We've changed banks, so please send it to our new account at Hanbit Bank.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/b42fc6e3ad8b.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "Our office line is down today, so don't call it. Just use this number.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/df9b3a43ecf0.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "It has to be in before three, or the delivery stops.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/cb0ce634184b.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "Thanks. I'll send the receipt later.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/03986cc7668e.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "Fine, but the delivery stops.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/f5273bfce120.wav"
+ },
+ {
+  "voice": "Training: supplier",
+  "text": "Did you send it? The driver is waiting.",
+  "file": "Tools/Audio/Voices/Trainingsupplier/a5fe82bfedbc.wav"
+ },
+ {
+  "voice": "Training: supplier office",
+  "text": "Cloverleaf Beans. No, our bank hasn't changed, and nobody called you from here.",
+  "file": "Tools/Audio/Voices/Trainingsupplieroffice/b37091322073.wav"
+ },
+ {
+  "voice": "Training: supplier office",
+  "text": "Please don't pay that account.",
+  "file": "Tools/Audio/Voices/Trainingsupplieroffice/72df487d0f53.wav"
+ },
+ {
+  "voice": "Training: cafe manager",
+  "text": "A new account? No, don't pay it. A supplier's bank change always comes by letter, and I check it first.",
+  "file": "Tools/Audio/Voices/Trainingcafemanager/8d5875e167ea.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Jiwoo! It's me, Yuna. I'm on Somin's phone, mine got stolen.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/5242ed5ba0c3.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Someone snatched my bag. Phone, wallet, cards, everything.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/6c31fc2fbba2.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Somin is here with me. Say hi, Somin!",
+  "file": "Tools/Audio/Voices/FloEnglishUS/50fbf4217738.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Look, I'm okay, just shaken.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/870cbd9c9480.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Can you send six hundred fifty thousand won to Somin's account? I'll pay you back on Monday.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/2e8a92f82bdf.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "You're the best. I'll pay you back on Monday!",
+  "file": "Tools/Audio/Voices/FloEnglishUS/207b5a38057b.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Oh... okay. I'll figure something out.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/20e2630bb477.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Jiwoo? Are you still there?",
+  "file": "Tools/Audio/Voices/FloEnglishUS/bca781fd5600.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Jiwoo, it's really me. Somin's right here.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/833ddcc8b255.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "The hotel needs the deposit tonight. Please.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/049fb54fc618.wav"
+ },
+ {
+  "voice": "Training: network message",
+  "text": "The phone you are calling is switched off.",
+  "file": "Tools/Audio/Voices/Trainingnetworkmessage/731b0a87f3e4.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Jiwoo! It's me, Yuna. Can you see me? I'm on a stranger's phone at Hakata station.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/44d8cacbe079.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Don't message me on KakaoTalk, they've got my phone. Only talk to me here.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/f831fd1f3d86.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Can you send six hundred fifty thousand won to this account? It's under Lee Haneul.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/8e33d548adb6.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Thank you! I'll pay you back, I promise.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/dfa795fe3ea5.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Fine. Thanks for nothing.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/362f7f724d8b.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Why did you hang up? Please, I'm scared.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/94b7267154b3.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Jiwoo? I'm in a ramen queue in Hakata! My bag's right here, why?",
+  "file": "Tools/Audio/Voices/FloEnglishUS/ec22f596f4c8.wav"
+ },
+ {
+  "voice": "Flo (English (US))",
+  "text": "Someone used my face? Don't send anything!",
+  "file": "Tools/Audio/Voices/FloEnglishUS/484d2896d674.wav"
+ }
+]

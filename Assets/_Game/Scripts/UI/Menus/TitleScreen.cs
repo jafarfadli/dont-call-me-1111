@@ -26,6 +26,7 @@ namespace DontCallMe.UI
         SettingsView settings;
         CreditsView credits;
         CaseFilesView files;
+        HelpCard help;
         DaySelectView days;
         ModalView confirm;
         Fader fade;
@@ -143,11 +144,16 @@ namespace DontCallMe.UI
 
             phone = BuildPhone();
             screen.Add(phone);
+            // The other language by its own name: whoever needs it cannot read the menu that hides it.
+            var corner = UIKit.Div("title-corner");
+            var other = Loc.Ko ? Lang.En : Lang.Ko;
+            corner.Add(CornerButton("ic_globe", Loc.Name(other), () => ChangeLanguage(other)));
 #if UNITY_WEBGL && !UNITY_EDITOR
             // In a page the game sits in a small frame, and its small print is meant for a whole screen.
             if (FullScreen.Available)
-                screen.Add(FullScreenButton());
+                corner.Add(FullScreenButton());
 #endif
+            screen.Add(corner);
             root.Add(screen);
 
             fade = new Fader(true);
@@ -168,15 +174,26 @@ namespace DontCallMe.UI
             }
         }
 
+        /// <summary>A button at the top right, with an icon.</summary>
+        static Button CornerButton(string icon, string label, System.Action onClick)
+        {
+            var b = UIKit.Btn("", onClick, "title-corner__btn");
+            b.Add(UIKit.Icon(icon, "title-corner__icon"));
+            b.Add(UIKit.Text(label, "title-corner__text"));
+            return b;
+        }
 
-        /// <summary>Fills the screen from the page; gone while the screen is full.</summary>
+        /// <summary>Fills the screen from the page; lit while the game's frame is small, gone while the screen is full.</summary>
         static VisualElement FullScreenButton()
         {
-            var b = UIKit.Btn("", () => FullScreen.Set(true), "title-full");
-            b.Add(UIKit.Icon("ic_screen", "title-full__icon"));
-            b.Add(UIKit.Text(Loc.T("Full screen"), "title-full__text"));
-            b.Hide(FullScreen.On);
-            b.schedule.Execute(() => b.Hide(FullScreen.On)).Every(250);
+            var b = CornerButton("ic_screen", Loc.T("Full screen"), () => FullScreen.Set(true));
+            void Follow()
+            {
+                b.Hide(FullScreen.On);
+                b.EnableInClassList("btn--amber", Screen.height < 800);
+            }
+            Follow();
+            b.schedule.Execute(Follow).Every(250);
             return b;
         }
 
@@ -256,6 +273,8 @@ namespace DontCallMe.UI
             {
                 if (confirm != null)
                     CloseConfirm();
+                else if (help != null)
+                    CloseHelp();
                 else if (credits != null)
                     CloseCredits();
                 else if (settings != null)
@@ -349,7 +368,7 @@ namespace DontCallMe.UI
                     NewWeek();
                 else
                     Ask(Loc.T("Start a new week?"), Loc.T("This week's case files will be cleared. Days you have opened stay open."), Loc.T("New week"), NewWeek);
-            });
+            }, OpenHelp);
             files.Root.AddToClassList("title-settings");
             files.Root.AddToClassList("menu-card--in");
             screen.Add(files.Root);
@@ -360,6 +379,21 @@ namespace DontCallMe.UI
             files?.Root.RemoveFromHierarchy();
             files = null;
             main.Hide(false);
+        }
+
+        /// <summary>What to do after a real scam, over Case Files.</summary>
+        void OpenHelp()
+        {
+            if (help != null || leaving)
+                return;
+            help = new HelpCard(CloseHelp);
+            root.Add(help.Root);
+        }
+
+        void CloseHelp()
+        {
+            help?.Root.RemoveFromHierarchy();
+            help = null;
         }
 
         // ---------------------------------------------------------------- day select

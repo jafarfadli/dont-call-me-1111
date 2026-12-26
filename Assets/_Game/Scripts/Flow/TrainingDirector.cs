@@ -159,6 +159,7 @@ namespace DontCallMe.Flow
                 Debug.LogError("[Training] Nothing to play: run Tools → Don't Call Me → Content → Build Training Calls.");
                 return;
             }
+            VoicePacks.Want(calls);
             director.showEndingCard = false;
             director.hangUpAnyTime = true;
             director.ConversationEnded += OnEnded;

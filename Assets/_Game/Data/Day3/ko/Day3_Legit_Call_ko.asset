@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
   m_Name: Day3_Legit_Call_ko
   m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
-  title: "3\uC77C\uCC28 \xB7 \uBD99\uC7A1\uD78C \uD0DD\uBC30 (\uC9C4\uC9DC)"
+  title: "3\uC77C\uCC28 \xB7 \uC138\uAD00\uC5D0 \uBB36\uC778 \uD0DD\uBC30 (\uC9C4\uC9DC)"
   isScam: 0
   revealAtEnd: 0
   caller:
@@ -258,8 +258,9 @@ MonoBehaviour:
     moneyDelta: 0
     lines: []
     consequence: "\uB2E4\uC12F \uC2DC\uAE4C\uC9C0 \uAD00\uC138\uB97C \uB0B4\uC9C0
-      \uC54A\uC558\uB2E4. \uBAA8\uB2C8\uD130\uB294 \uC778\uCC9C\uC73C\uB85C \uB418\uB3CC\uC544\uAC14\uACE0,
-      \uBC18\uC1A1\uBE44\uB294 \uD658\uBD88\uAE08\uC5D0\uC11C \uBE60\uC9C4\uB2E4."
+      \uC54A\uC558\uB2E4. \uBAA8\uB2C8\uD130\uB294 \uD310\uB9E4\uC790\uC5D0\uAC8C
+      \uBC18\uC1A1\uB418\uACE0, \uBC18\uC1A1\uBE44\uB294 \uD658\uBD88\uAE08\uC5D0\uC11C
+      \uBE60\uC9C4\uB2E4."
   - id: timeout
     verdict: 1
     timedOut: 1
@@ -278,7 +279,7 @@ MonoBehaviour:
       redFlag: 
       rule: 0
     consequence: "\uB2E4\uC12F \uC2DC\uAC00 \uC9C0\uB0AC\uB2E4. \uBAA8\uB2C8\uD130\uB294
-      \uC778\uCC9C\uC73C\uB85C \uB418\uB3CC\uC544\uAC14\uB2E4."
+      \uD310\uB9E4\uC790\uC5D0\uAC8C \uBC18\uC1A1\uB41C\uB2E4."
   - id: go_along
     verdict: 0
     timedOut: 0
@@ -309,11 +310,11 @@ MonoBehaviour:
   hangUpEndingId: refuse
   timeoutEndingId: timeout
   caseInfo:
-    caseTitle: "\uBD99\uC7A1\uD78C \uD0DD\uBC30"
+    caseTitle: "\uC138\uAD00\uC5D0 \uBB36\uC778 \uD0DD\uBC30"
     claimedIdentity: "\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4 \uD1B5\uAD00\uD300
       \uC724\uC11C\uB77C"
-    ask: "\uAD00\uC138\xB7\uBD80\uAC00\uC138 5\uB9CC 6,600\uC6D0\uC744 \uB204\uB9AC\uC740\uD589
-      5620-44-018830\uB85C \uB0A9\uBD80"
+    ask: "\uAD00\uC138\xB7\uBD80\uAC00\uC138 5\uB9CC 6,600\uC6D0 \uB0A9\uBD80: \uB204\uB9AC\uC740\uD589
+      5620-44-018830"
     deadline: 17:00
     deadlineReason: "\uD1B5\uAD00\uD300 \uB9C8\uAC10 \uC804"
     objective: "\uBAA8\uB2C8\uD130\uAC00 \uC815\uB9D0 \uC138\uAD00\uC5D0 \uBB36\uC5EC

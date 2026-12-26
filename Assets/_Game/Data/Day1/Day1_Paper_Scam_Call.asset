@@ -25,8 +25,8 @@ MonoBehaviour:
   - id: manager
     text: '"I''m the manager of the Seoul Daily''s Mapo branch."'
     truth: 0
-    note: False. Today's paper says Oh Sangchul no longer works for the Seoul Daily
-      and may not collect fees.
+    note: False. Yesterday's paper said Oh Sangchul no longer works for the Seoul
+      Daily and may not collect fees.
     trick: borrowed_name
   - id: account
     text: '"The fee goes to my account by transfer now."'

@@ -152,6 +152,8 @@ namespace DontCallMe.Flow
                     var n = plan.room.newspaper;
                     n.headline = paper.headline;
                     n.subhead = paper.subhead;
+                    n.photo = paper.photo;
+                    n.caption = paper.photoCaption;
                     n.print = paper.print;
                     n.body = new List<string>();
                     foreach (string p in (paper.body ?? "").Split(new[] { "\n\n" }, System.StringSplitOptions.RemoveEmptyEntries))

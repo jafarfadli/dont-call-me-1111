@@ -1,9 +1,11 @@
 /* Conversation UI (transcript, decisions, timer, call HUD, pressure) and the HUD. */
 
+/* The call and the phone keep to the middle of a window taller than 16:9 (90 and 100 px from the top of a 16:9 one). */
 .transcript {
     position: absolute;
     right: 540px;
-    top: 90px;
+    top: 50%;
+    margin-top: -450px;
     width: 900px;
     height: 900px;
     background-image: url("project://database/Assets/_Game/UI/Sprites/frame_transcript.png");
@@ -371,6 +373,12 @@
     top: 24px;
     width: 440px;
     align-items: flex-end;
+}
+
+/* While a panel is open: its close button has the top right corner. */
+.toasts.toasts--low {
+    top: auto;
+    bottom: 150px;
 }
 
 .toast {
@@ -901,11 +909,15 @@
     border-radius: 6px;
     padding: 6px 10px 7px 10px;
     margin-bottom: 6px;
+    transition-property: background-color;
+    transition-duration: 0.6s;
 }
+
+.notebook__facts--fresh { background-color: #FFE48A; }
 
 .notebook__fact {
     flex-direction: row;
-    margin: 1px 0;
+    margin: 3px 0;
 }
 
 .notebook__fact-label {
@@ -990,7 +1002,7 @@
 }
 
 .nb-claim__hint {
-    margin: 4px 0 0 24px;
+    margin: 6px 0 0 24px;
     font-size: 15px;
     color: #264296;
 }

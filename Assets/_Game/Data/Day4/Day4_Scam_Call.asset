@@ -25,9 +25,9 @@ MonoBehaviour:
   - id: yuna
     text: '"It''s me, Yuna, on Somin''s phone."'
     truth: 0
-    note: 'False. The face was pasted on: its lips trailed the voice and it stayed
-      on top of the hand when it waved. The real Yuna was in a ramen queue with her
-      own phone.'
+    note: 'False. The face was pasted on: its lips trailed the voice, and a hand
+      waved in front of it would have gone behind it. The real Yuna was in a ramen
+      queue with her own phone.'
     trick: borrowed_face
   - id: stolen
     text: '"My bag was snatched at Hakata station an hour ago."'

@@ -7,9 +7,10 @@ using UnityEngine.UIElements;
 namespace DontCallMe.UI
 {
     /// <summary>
-    /// The case notebook at the left edge, from the moment the call is answered: the caller, what
-    /// they want and by when; then each claim as the caller makes it, with a grey "?" until the
-    /// player stamps it TRUE or FALSE, and under it what the player circled about it. N folds it.
+    /// The case notebook at the left edge, from the moment the phone rings: who is calling; then each
+    /// claim as the caller makes it, with a grey "?" until the player stamps it TRUE or FALSE, and
+    /// under it what the player circled about it. What they want and by when, and the case's name, are
+    /// written in once the caller has said so (<see cref="OpenCase"/>). N folds it.
     /// On a Write day it starts with three empty lines that the player fills by clicking the
     /// caller's lines in the transcript (<see cref="Pinnable"/>).
     /// </summary>
@@ -19,7 +20,10 @@ namespace DontCallMe.UI
         public bool Folded { get; private set; }
 
         readonly CaseNotebook notebook;
+        readonly CaseInfo info;
         readonly VisualElement body;
+        readonly Label title;
+        readonly VisualElement facts;
         readonly ScrollView scroll;
         readonly VisualElement claimsBox;
         readonly Label empty;
@@ -32,6 +36,7 @@ namespace DontCallMe.UI
         public NotebookView(CaseNotebook notebook, int day, CaseInfo info, CallerInfo caller, string callerTitle, Dictionary<string, List<MarkPlace>> hints)
         {
             this.notebook = notebook;
+            this.info = info;
             this.hints = hints ?? new Dictionary<string, List<MarkPlace>>();
             Root = UIKit.Div("notebook");
 
@@ -53,11 +58,10 @@ namespace DontCallMe.UI
             scroll.AddToClassList("notebook__scroll");
             scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
             var c = scroll.contentContainer;
-            c.Add(UIKit.Text(info.caseTitle, "notebook__title"));
-            var facts = UIKit.Div("notebook__facts");
+            title = UIKit.Text(Loc.T("New case"), "notebook__title");
+            c.Add(title);
+            facts = UIKit.Div("notebook__facts");
             facts.Add(Fact(Loc.T("Caller"), $"{callerTitle}\n{caller.number}"));
-            facts.Add(Fact(Loc.T("Wants"), info.ask));
-            facts.Add(Fact(Loc.T("Deadline"), info.deadline));
             c.Add(facts);
             if (notebook.WritesOwn)
                 c.Add(UIKit.Text(Loc.T("Write down what the caller claims: click their lines in the transcript."), "notebook__write"));
@@ -68,7 +72,7 @@ namespace DontCallMe.UI
             full = UIKit.Text(Loc.T("Three lines at most. Take one out first."), "notebook__full");
             full.Hide(true);
             c.Add(full);
-            c.Add(UIKit.Text(Loc.T("One false claim is enough to hang up."), "notebook__rule"));
+            c.Add(UIKit.Balanced(UIKit.Text(Loc.T("One false claim is enough to hang up."), "notebook__rule")));
             body.Add(scroll);
             Root.Add(body);
 
@@ -83,6 +87,18 @@ namespace DontCallMe.UI
                 notebook.Full -= ShowFull;
             });
             Rebuild();
+        }
+
+        /// <summary>The caller has made the ask: the case gets its name, and what they want and by when.</summary>
+        public void OpenCase()
+        {
+            if (title.text == info.caseTitle)
+                return;
+            title.text = info.caseTitle;
+            facts.Add(Fact(Loc.T("Wants"), info.ask));
+            facts.Add(Fact(Loc.T("Deadline"), info.deadline));
+            facts.AddToClassList("notebook__facts--fresh");
+            facts.schedule.Execute(() => facts.RemoveFromClassList("notebook__facts--fresh")).ExecuteLater(1400);
         }
 
         /// <summary>A pin was refused: says why for a few seconds.</summary>
@@ -199,7 +215,7 @@ namespace DontCallMe.UI
             bool can = claimId != null && notebook.CanStamp(claimId);
             row.Add(StampButton(claimId, Stamp.True, can));
             row.Add(StampButton(claimId, Stamp.False, can));
-            var wait = can ? null : UIKit.Text(Loc.T("Circle something about it first"), "nb-claim__wait");
+            var wait = can ? null : UIKit.Text(Loc.T("Circle something first"), "nb-claim__wait");
             if (!notebook.WritesOwn)
             {
                 if (wait != null)

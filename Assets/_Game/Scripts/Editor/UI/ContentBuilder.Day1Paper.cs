@@ -39,7 +39,7 @@ namespace DontCallMe.Editor.UI
             var n = room.newspaper;
             n.warningTitle = L("TO OUR READERS IN MAPO", "마포 지역 독자 여러분께");
             n.warningText = scam
-                ? L("Our Mapo branch has a new manager since 1 October. The former manager, Oh Sangchul, no longer works for the Seoul Daily and may not collect fees. We never ask for a transfer by phone: the fee is paid only with the giro slip that comes with your paper on the 20th.",
+                ? L("Our Mapo branch has had a new manager since 1 October. The former manager, Oh Sangchul, no longer works for the Seoul Daily and may not collect fees. We never ask for a transfer by phone: the fee is paid only with the giro slip that comes with your paper on the 20th.",
                     "10월 1일부로 마포지국 지국장이 바뀌었습니다. 전 지국장 오상철 씨는 더 이상 서울데일리와 관계가 없으며 구독료를 받을 수 없습니다. 본사는 전화로 계좌이체를 요구하지 않습니다. 구독료는 매달 20일 신문과 함께 배달되는 지로 용지로만 납부합니다.")
                 : L($"From October our Mapo branch no longer collects at the door. This week the branch manager, Oh Sangchul, phones every reader ({PaperNumber}) for the October to December fee: 54,000 won, paid to Nuri Bank {PaperAccount} (Oh Sangchul).",
                     $"10월부터 마포지국은 방문 수금을 하지 않습니다. 이번 주 오상철 지국장이 독자 여러분께 전화({PaperNumber})로 10~12월 구독료를 안내합니다. 54,000원이며, 누리은행 {PaperAccount}(예금주 오상철)로 받습니다.");
@@ -61,14 +61,14 @@ namespace DontCallMe.Editor.UI
             v.clues = new List<ClueDef>
             {
                 scam
-                    ? Clue("notice", L("Today's Seoul Daily prints a notice: the Mapo branch has a new manager since 1 October, Oh Sangchul no longer works for the paper, and the fee is paid by giro slip only, never by a transfer over the phone.",
+                    ? Clue("notice", L("Today's Seoul Daily prints a notice: the Mapo branch has had a new manager since 1 October, Oh Sangchul no longer works for the paper, and the fee is paid by giro slip only, never by a transfer over the phone.",
                                        "오늘 자 서울데일리에 알림이 실렸다. 10월 1일부로 마포지국장이 바뀌었고, 오상철 씨는 더 이상 신문사와 관계가 없으며, 구독료는 지로로만 받고 전화로 이체를 요구하지 않는다고."),
                            AtPaper, Circled("news_notice"))
                     : Clue("notice", L("Today's Seoul Daily prints the notice itself: this week branch manager Oh Sangchul phones readers for the October to December fee, 54,000 won, into the very account he gave you.",
                                        "오늘 자 서울데일리에 직접 알림이 실렸다. 이번 주 오상철 지국장이 전화로 10~12월 구독료 54,000원을 안내하며, 그가 불러 준 바로 그 계좌로 받는다고."),
                            AtPaper, Circled("news_notice")),
             };
-            v.papers = scam ? PaperScamPapers() : PaperLegitPapers();
+            v.papers = WithPhoto("bundle", L("Bundles of the Seoul Daily wait for the morning round.", "새벽 배달을 기다리는 서울데일리."), scam ? PaperScamPapers() : PaperLegitPapers());
             v.ruleTitle = scam ? L("A real name is not permission", "진짜 이름이 곧 자격은 아니다") : L("The company's own notice settles it", "회사가 낸 알림이 답이다");
             v.rule = scam
                 ? L("Someone collecting for a company you pay? Looking him up only proves that his name is real. The company's own notice says who may collect, and how.",
@@ -91,8 +91,8 @@ namespace DontCallMe.Editor.UI
             c.claims = new List<ClaimDef>
             {
                 Claim("manager", L("\"I'm the manager of the Seoul Daily's Mapo branch.\"", "\"서울데일리 마포지국장입니다.\""), !scam,
-                      scam ? L("False. Today's paper says Oh Sangchul no longer works for the Seoul Daily and may not collect fees.", "거짓. 오늘 자 신문에 따르면 오상철 씨는 더 이상 서울데일리와 관계가 없고 구독료를 받을 수 없다.")
-                           : L("True. Today's paper names him as the branch manager who phones readers this week.", "사실. 오늘 자 신문이 이번 주 독자에게 전화하는 지국장으로 그를 직접 소개했다.")).Via(TrickBorrowedName),
+                      scam ? L("False. Yesterday's paper said Oh Sangchul no longer works for the Seoul Daily and may not collect fees.", "거짓. 어제 신문에 따르면 오상철 씨는 더 이상 서울데일리와 관계가 없고 구독료를 받을 수 없다.")
+                           : L("True. Yesterday's paper named him as the branch manager phoning readers this week.", "사실. 어제 신문이 이번 주에 독자들에게 전화하는 지국장이 그라고 직접 밝혔다.")).Via(TrickBorrowedName),
                 Claim("account", L("\"The fee goes to my account by transfer now.\"", "\"이제 구독료는 제 계좌로 이체받아요.\""), !scam,
                       scam ? L("False. The account really is his, as CheckFirst shows, but the paper takes its fee by giro slip only.", "거짓. 체크퍼스트대로 계좌는 정말 그의 것이지만, 신문사는 구독료를 지로로만 받는다.")
                            : L("True. The paper's own notice gives this very account and amount.", "사실. 신문사가 낸 알림에 바로 이 계좌와 금액이 나와 있다.")).Via(TrickNewAccount),
@@ -254,7 +254,7 @@ namespace DontCallMe.Editor.UI
         static List<EndPaper> PaperLegitPapers()
         {
             string lead = L("The Seoul Daily's Mapo branch stopped collecting at the door this month. Its manager, Oh Sangchul, 58, spent Tuesday phoning his 400 subscribers to ask for three months' fee by bank transfer.",
-                            "서울데일리 마포지국이 이달부터 방문 수금을 중단했다. 오상철(58) 지국장은 화요일 하루 동안 구독자 400명에게 전화를 걸어 석 달 치 구독료를 계좌이체로 부탁했다.");
+                            "서울데일리 마포지국이 이달부터 방문 수금을 중단했다. 오상철(58) 지국장은 화요일 하루 동안 구독자 400명에게 전화를 걸어 석 달 치 구독료를 계좌이체로 내 달라고 부탁했다.");
             string quote = L("\"Half of them took me for a scammer,\" Mr. Oh said. \"I don't blame them. That is why we printed my name, my number and the account on the front page first.\"",
                              "오 지국장은 \"절반은 저를 사기꾼으로 알더라\"면서도 \"탓할 일이 아니다. 그래서 제 이름과 번호, 계좌를 1면에 먼저 실은 것\"이라고 말했다.");
             string advice = L("The Mapo Consumer Centre says a company's own notice is the place to check a collector: who may collect, how much, and into which account.",
@@ -263,16 +263,16 @@ namespace DontCallMe.Editor.UI
             {
                 Paper(Outcome.GoAlong, L("Our Mapo branch stops knocking on doors", "마포지국, 방문 수금 대신 계좌이체로"),
                       L("The manager phoned every reader himself, after a notice on the front page.", "1면 알림에 이어 지국장이 독자들에게 직접 전화했다."),
-                      lead + "\n\n" + quote + L(" One student read the notice while he waited on the line, then paid. \"That is exactly how it should go,\" he said.",
-                                               " 한 대학생은 그가 전화로 기다리는 동안 알림을 읽고 나서 구독료를 냈다. 그는 \"바로 그렇게 하는 것\"이라고 말했다.") + "\n\n" + advice,
-                      L("He was the real branch manager, and you checked: the paper's own notice named him, the amount and the account.", "그는 진짜 지국장이었고, 당신은 확인했다. 신문사 알림에 그의 이름과 금액, 계좌가 그대로 있었다.")),
+                      lead + "\n\n" + quote + L(" One student read the notice while he waited on the line, then paid. \"That is exactly how it should go,\" Mr. Oh said.",
+                                               " 한 대학생은 그가 전화를 끊지 않고 기다리는 동안 알림을 읽고 나서 구독료를 냈다. 오 지국장은 \"바로 그렇게 하면 된다\"고 말했다.") + "\n\n" + advice,
+                      L("He was the real branch manager: the paper's own notice named him, the amount and the account.", "그는 진짜 지국장이었다. 신문사 알림에 그의 이름과 금액, 계좌가 그대로 있었다.")),
                 Paper(Outcome.Refuse, L("Readers hang up on their own newspaper", "자기 신문 지국장 전화도 끊는 독자들"),
                       L("A branch manager's real calls were taken for a scam.", "지국장의 진짜 전화가 사기로 오해받았다."),
                       lead + "\n\n" + quote + L(" He delivered to all of them on Wednesday anyway. \"One more day,\" he said.",
-                                               " 그는 수요일에도 모든 집에 신문을 넣었다. \"하루만 더 넣어 보는 것\"이라고 했다.") + "\n\n" + advice,
+                                               " 그는 수요일에도 모든 집에 신문을 넣었다. \"하루만 더 넣어 보겠다\"고 했다.") + "\n\n" + advice,
                       L("This one was real: the notice in the paper on your desk named him, the amount and the account.", "이번엔 진짜였다. 책상 위 신문의 알림에 그의 이름과 금액, 계좌가 실려 있었다.")),
                 Paper(Outcome.Timeout, L("The books closed at five", "장부는 5시에 마감됐다"),
-                      L("A branch manager waited on the line for readers who never decided.", "지국장은 끝내 결정하지 못한 독자들을 전화로 기다렸다."),
+                      L("A branch manager waited on the line for readers who never decided.", "지국장은 전화를 끊지 않고 기다렸지만, 독자들은 끝내 결정하지 못했다."),
                       lead + "\n\n" + quote + "\n\n" + advice,
                       L("He was the real branch manager, and the notice was in the paper on your desk. Deciding in time matters too.", "그는 진짜 지국장이었고, 알림은 책상 위 신문에 있었다. 제때 결정하는 것도 중요하다.")),
             };

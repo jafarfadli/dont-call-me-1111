@@ -118,6 +118,11 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 22508f615f4744daf9f1bdf6e33703dd, type: 3}
     gain: 1.037
     pitchJitter: 0
+  - name: rain
+    clips:
+    - {fileID: 8300000, guid: 99200f54bd3934965bafa15f9a689671, type: 3}
+    gain: 1.218
+    pitchJitter: 0
   - name: plant_floor
     clips:
     - {fileID: 8300000, guid: 385482a671c7d40b3a73303a3cd70059, type: 3}

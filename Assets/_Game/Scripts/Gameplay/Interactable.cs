@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using DontCallMe.Rendering;
 using DontCallMe.UI;
 using UnityEngine;
 
@@ -60,6 +61,7 @@ namespace DontCallMe.Gameplay
                 return;
             outlined = outline;
             wash = addedLight;
+            Highlights.Wear(this, outline);
             block ??= new MaterialPropertyBlock();
             var colour = GlowColor * addedLight;
             colour.a = outline ? 1f : 0f;

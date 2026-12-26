@@ -50,7 +50,7 @@ namespace DontCallMe.Editor.UI
             var directory = HouseholdDirectory();
 
             // ---- the paper on the desk: yesterday's case in front, today's warning in the box
-            FrontPage(room, Day2ScamPapers().Find(p => p.outcome == Outcome.Refuse));
+            FrontPage(room, Day2Papers(true).Find(p => p.outcome == Outcome.Refuse));
             var n = room.newspaper;
             n.warningTitle = L("A DEPOSIT FOR YOUR APPOINTMENT?", "예약금을 내라는 전화?");
             n.warningText = L("Clinics, salons and restaurants do take no-show deposits, and booking lists leak. A caller who knows your appointment proves little, and a payment company's virtual account does not say whose it is. What did you arrange yourself? Check your own notes.",
@@ -114,11 +114,11 @@ namespace DontCallMe.Editor.UI
                     : Clue("booking", L("She knew your booking: the lower-right wisdom tooth, with Dr. Jang.", "예약 내용을 알고 있었다. 오른쪽 아래 사랑니, 장 원장님."),
                            AtBookingQuestion, Circled("call_booking")),
             };
-            v.papers = scam ? DentistScamPapers() : DentistLegitPapers();
+            v.papers = WithPhoto("dentist", L("A treatment room at a dental clinic in Mapo.", "마포의 한 치과 진료실."), scam ? DentistScamPapers() : DentistLegitPapers());
             v.ruleTitle = scam ? L("What did you arrange yourself?", "내가 정한 건 무엇이었나") : L("Your own note is evidence too", "내 메모도 증거다");
             v.rule = scam
-                ? L("A caller who knows your appointment is not proof. Your own notes say what you arranged: if they don't match the call, don't pay.",
-                    "내 예약을 아는 전화라고 해서 믿을 수는 없다. 내가 무엇을 정했는지는 내 메모가 알려 준다. 전화 내용과 다르면 내지 마라.")
+                ? L("Knowing your appointment proves nothing: booking lists leak. Your own notes say what you arranged. If they don't match the call, don't pay.",
+                    "내 예약을 안다고 해서 믿을 수는 없다. 예약 명단은 유출된다. 내가 무엇을 정했는지는 내 메모가 알려 준다. 전화 내용과 다르면 내지 마라.")
                 : L("When your own note says the same as the caller (the time, the amount, the call itself), the request is real. Check, then pay.",
                     "내 메모가 전화 내용과 같다면(시간, 금액, 전화가 온다는 것까지) 그 요청은 진짜다. 확인하고, 그다음에 내라.");
             v.ruleSource = PaperSource(9);
@@ -139,13 +139,13 @@ namespace DontCallMe.Editor.UI
             c.claims = new List<ClaimDef>
             {
                 Claim("clinic", L("\"I'm Moon Jihye, from Saebom Dental.\"", "\"새봄치과 문지혜 실장입니다.\""), !scam,
-                      scam ? L("False. The name and the number are real, but a leaked booking list is all the caller had: she didn't even know what you're booked in for.", "거짓. 이름과 번호는 진짜지만, 상대가 가진 건 유출된 예약 명단뿐이었다. 무슨 진료인지도 몰랐다.")
-                           : L("True. Your own note said the clinic would ring this afternoon, and she knew your booking.", "사실. 오후에 치과에서 전화가 온다고 내가 직접 적어 두었고, 상대는 예약 내용을 알고 있었다.")).Via(TrickBorrowedName),
+                      scam ? L("False. The name and the number are real, but a leaked booking list is all the caller had, and it didn't say what you're booked in for.", "거짓. 이름과 번호는 진짜지만, 상대가 가진 건 유출된 예약 명단뿐이었다. 명단에는 무슨 진료인지까지는 없었다.")
+                           : L("True. Your own note said the clinic would ring that afternoon.", "사실. 오후에 치과에서 전화가 온다고 내가 직접 적어 두었다.")).Via(TrickBorrowedName),
                 Claim("appointment", L("\"Your appointment is today at 18:30.\"", "\"오늘 18:30 예약 맞으시죠.\""), !scam,
-                      scam ? L("False. You moved it to the 22nd this morning, and wrote it on the calendar.", "거짓. 오늘 아침 22일로 옮기고 달력에 적어 두었다.")
-                           : L("True. Today's note on your calendar: dentist at 18:30.", "사실. 달력의 오늘 메모: 치과 18:30.")).Via(TrickLeakedList),
+                      scam ? L("False. You had moved it to the 22nd that morning, and written it on the calendar.", "거짓. 그날 아침 22일로 옮기고 달력에 적어 두었다.")
+                           : L("True. The note for that day on your calendar: dentist at 18:30.", "사실. 달력의 그날 메모: 치과 18:30.")).Via(TrickLeakedList),
                 Claim("deposit", L("\"Evening slots need a ₩30,000 deposit.\"", "\"저녁 진료는 예약금 3만 원이 필요해요.\""), !scam,
-                      scam ? L("False for you: there was no appointment today to hold. The payment company's account never says whose it is.", "당신에겐 거짓이었다. 오늘은 잡을 예약 자체가 없었다. 결제대행사 계좌는 누구 것인지 알려 주지 않는다.")
+                      scam ? L("False. There was no appointment that day to hold. The payment company's account never says whose it is.", "거짓. 그날은 예약금을 걸 예약 자체가 없었다. 결제대행사 계좌는 누구 것인지 알려 주지 않는다.")
                            : L("True. Your own note: a 30,000 won deposit that comes off the bill.", "사실. 내 메모에 예약금 3만 원, 진료비에서 빠진다고 적혀 있다.")).Via(TrickDeposit),
             };
             c.nodes = new List<ConvNode>
@@ -285,9 +285,9 @@ namespace DontCallMe.Editor.UI
 
         static List<EndPaper> DentistLegitPapers()
         {
-            string lead = L("One patient in five did not turn up for an evening appointment last year, Mapo's dentists say. Since September many neighbourhood clinics take a deposit by phone on the day, usually 30,000 won, which comes off the bill.",
+            string lead = L("One patient in five did not turn up for an evening appointment last year, Mapo's dentists say. Since September many neighbourhood clinics have been taking a deposit by phone on the day, usually 30,000 won, which comes off the bill.",
                             "마포 지역 치과들에 따르면 지난해 저녁 예약 환자 다섯 명 중 한 명은 나타나지 않았다. 9월부터는 당일에 전화로 예약금을 받는 동네 병원이 많아졌다. 보통 3만 원이고, 진료비에서 뺀다.");
-            string quote = L("\"We tell every patient when they book that we will ring,\" said Moon Jihye, coordinator at Saebom Dental in Mangwon-dong. \"The ones who wrote it down pay in a minute. The ones who didn't take me for a scammer.\"",
+            string quote = L("\"We tell every patient when they book that we will ring,\" said Moon Jihye, coordinator at Saebom Dental in Mangwon-dong. \"The ones who wrote it down pay in a minute. The rest take me for a scammer.\"",
                              "망원동 새봄치과 문지혜 실장은 \"예약하실 때 전화드린다고 모든 환자분께 말씀드린다\"며 \"적어 두신 분은 1분이면 내시고, 안 적어 두신 분은 저를 사기꾼으로 아신다\"고 말했다.");
             string advice = L("After last week's leak at the booking app DocDay, the Mapo Consumer Centre says a caller who knows your appointment proves nothing by that alone. What counts is what you arranged yourself.",
                               "지난주 예약 앱 닥데이 유출 이후, 마포소비자센터는 내 예약을 안다는 것만으로는 아무것도 증명되지 않는다고 말한다. 중요한 건 내가 직접 정한 내용이다.");
@@ -296,7 +296,7 @@ namespace DontCallMe.Editor.UI
                 Paper(Outcome.GoAlong, L("No-show deposits reach the neighbourhood dentist", "동네 치과까지 온 노쇼 예약금"),
                       L("Clinics now phone evening patients for a deposit, and say so when the patient books.", "저녁 진료 예약금을 전화로 받는 병원들, 예약할 때 미리 알린다"),
                       lead + "\n\n" + quote + "\n\n" + advice,
-                      L("It was your dentist, and you checked: your own note had the time, the amount and the call.", "다니는 치과가 맞았고, 당신은 확인했다. 내 메모에 시간과 금액, 전화가 온다는 것까지 적혀 있었다.")),
+                      L("It was your dentist: your own note had the time, the amount and the call.", "다니는 치과가 맞았다. 달력 메모에 시간과 금액, 전화가 온다는 것까지 적혀 있었다.")),
                 Paper(Outcome.Refuse, L("Clinics lose evening patients to scam fears", "사기 걱정에 끊기는 병원 전화"),
                       L("A real deposit call sounds just like a fake one.", "진짜 예약금 전화도 가짜처럼 들린다."),
                       lead + "\n\n" + quote + L(" On Thursday three of her evening patients hung up and lost their slots.", " 목요일에는 저녁 예약 환자 세 명이 전화를 끊어 예약이 취소됐다.") + "\n\n" + advice,

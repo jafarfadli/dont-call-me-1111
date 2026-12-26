@@ -121,7 +121,7 @@
 }
 
 .news__photo {
-    height: 340px;
+    height: 372px;
     border-width: 2px;
     border-color: var(--ink);
     -unity-background-scale-mode: scale-and-crop;

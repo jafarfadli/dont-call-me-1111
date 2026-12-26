@@ -81,6 +81,10 @@
    "gain": 1.037
   },
   {
+   "name": "rain",
+   "gain": 1.218
+  },
+  {
    "name": "plant_floor",
    "gain": 0.666
   },

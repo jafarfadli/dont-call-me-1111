@@ -1,12 +1,6 @@
 // Browser helpers for Don't Call Me! (WebGL builds only).
 mergeInto(LibraryManager.library, {
-  // Saves a text file through the browser's download (the playtest log, see PlaytestLog.Export;
-  // Training's CSV and the Story's JSON, see PlaytestLog.SaveText).
-  DCM_DownloadText: function (fileNamePtr, textPtr) {
-    var fileName = UTF8ToString(fileNamePtr);
-    var text = UTF8ToString(textPtr);
-    var type = /\.csv$/i.test(fileName) ? "text/csv" : /\.json$/i.test(fileName) ? "application/json" : "application/x-ndjson";
-    var blob = new Blob([text], { type: type });
+  $dcmHandOver: function (blob, fileName) {
     var link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     link.download = fileName;
@@ -16,6 +10,22 @@ mergeInto(LibraryManager.library, {
       URL.revokeObjectURL(link.href);
       link.remove();
     }, 1000);
+  },
+
+  // Saves a picture the game drew (PictureFile).
+  DCM_DownloadPicture__deps: ["$dcmHandOver"],
+  DCM_DownloadPicture: function (fileNamePtr, data, length) {
+    dcmHandOver(new Blob([HEAPU8.slice(data, data + length)], { type: "image/png" }), UTF8ToString(fileNamePtr));
+  },
+
+  // Saves a text file through the browser's download (the playtest log, see PlaytestLog.Export;
+  // Training's CSV and the Story's JSON, see PlaytestLog.SaveText).
+  DCM_DownloadText__deps: ["$dcmHandOver"],
+  DCM_DownloadText: function (fileNamePtr, textPtr) {
+    var fileName = UTF8ToString(fileNamePtr);
+    var text = UTF8ToString(textPtr);
+    var type = /\.csv$/i.test(fileName) ? "text/csv" : /\.json$/i.test(fileName) ? "application/json" : "application/x-ndjson";
+    dcmHandOver(new Blob([text], { type: type }), fileName);
   },
 
   // Full screen for the whole page (FullScreen.cs): the canvas already fills the page. In a frame it works

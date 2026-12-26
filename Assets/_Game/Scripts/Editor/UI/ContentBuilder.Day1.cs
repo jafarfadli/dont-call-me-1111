@@ -22,10 +22,10 @@ namespace DontCallMe.Editor.UI
             SetDay(1, "16:20");
             var room = HouseholdRoom();
             var n = room.newspaper;
-            n.headline = L("Before you send, read the name", "송금 전, 받는 사람 이름을 확인하세요");
+            n.headline = L("Before you send, read the name", "송금 전, 받는 사람 이름부터 확인하라");
             n.subhead = L("Fake \"bank staff\" ask for transfers. Check whose account it is.", "가짜 '은행 직원'이 이체를 요구한다. 누구 계좌인지 확인하라.");
             string script = L("Callers claiming to be from a bank's \"account protection team\" are telling customers in Mapo and Seodaemun that a stranger has logged into their account, and that their savings must be moved to a \"protected account\" until a security reset.",
-                              "은행 '계좌보호팀'을 사칭한 전화가 마포와 서대문 일대 고객들에게 '누군가 계좌에 접속했다'며 보안 초기화 전까지 예금을 '보호계좌'로 옮겨야 한다고 말하고 있다.");
+                              "은행 '계좌보호팀'을 사칭해 마포와 서대문 일대 고객들에게 '누군가 계좌에 접속했다'며 보안 초기화 전까지 예금을 '보호계좌'로 옮겨야 한다고 속이는 전화가 잇따르고 있다.");
             n.body = new List<string>
             {
                 script,
@@ -53,7 +53,7 @@ namespace DontCallMe.Editor.UI
                 phone = Store(HouseholdPhone(), Localized(PhonePath)),
                 room = Store(room, Localized(RoomPath)),
                 directory = Store(HouseholdDirectory(), Localized(DirectoryPath)),
-                ruleTitle = L("Banks never \"protect\" your money", "은행은 돈을 '보호'해 주지 않는다"),
+                ruleTitle = L("No bank moves your money to \"protect\" it", "돈을 옮겨 '보호'해 주는 은행은 없다"),
             };
             v.marks = new List<MarkDef>
             {
@@ -92,8 +92,8 @@ namespace DontCallMe.Editor.UI
             d.weekday = WeekdayLabel(today);
             d.place = L("Mangwon-dong, Seoul", "서울 마포구 망원동");
             d.startTime = "16:20";
-            d.intro = L("Your first semester living on your own. Classes are over, the room is quiet, and your phone is on the desk.",
-                        "처음으로 혼자 사는 학기. 수업은 끝났고, 방은 조용하고, 휴대폰은 책상 위에 있다.");
+            d.intro = L("Classes are over for the day, the room is quiet, and your phone is on the desk.",
+                        "오늘 수업은 끝났다. 방은 조용하고, 휴대폰은 책상 위에 있다.");
             d.ringDelay = 7f;
             d.variants = new List<DayVariant> { v, PaperVariant(true), PaperVariant(false), SaleVariant(true), SaleVariant(false) };
             d.echoes = Day1Echoes();
@@ -130,10 +130,12 @@ namespace DontCallMe.Editor.UI
             };
         }
 
-        static List<EndPaper> Day1Papers()
+        static List<EndPaper> Day1Papers() => WithPhoto("transfer", TransferCaption, Day1Stories());
+
+        static List<EndPaper> Day1Stories()
         {
             string lead = L("A caller calling himself \"Manager Jeon\" of Nuri Bank's \"account protection team\" phoned residents of Mangwon-dong yesterday afternoon. He warned them that their accounts had been accessed from Busan and asked them to move their savings to a \"protected account\" before a 5 p.m. \"security reset\".",
-                            "어제 오후 누리은행 '계좌보호팀' '전 과장'을 자칭한 남성이 망원동 주민들에게 전화를 걸었다. 그는 부산에서 계좌 접속 시도가 있었다며 오후 5시 '보안 초기화' 전까지 예금을 '보호계좌'로 옮기라고 요구했다.");
+                            "화요일 오후 누리은행 '계좌보호팀' '전 과장'을 자칭한 남성이 망원동 주민들에게 전화를 걸었다. 그는 부산에서 누군가 계좌에 접속했다며 오후 5시 '보안 초기화' 전까지 예금을 '보호계좌'로 옮기라고 요구했다.");
             string bankQuote = L("\"There is no such thing as a protected account,\" said Song Eunji of Nuri Bank's customer centre. \"Look up whose account it is before you send anything. If it's a person's name, stop and hang up.\"",
                                  "누리은행 고객센터 송은지 씨는 \"보호계좌라는 것은 없다\"며 \"돈을 보내기 전에 누구 계좌인지 조회하라. 개인 이름이라면 멈추고 전화를 끊어라\"고 말했다.");
             return new List<EndPaper>
@@ -141,15 +143,15 @@ namespace DontCallMe.Editor.UI
                 Paper(Outcome.Refuse,
                       L("\"Protection team\" scam calls hit Mangwon", "망원동에 '보호팀' 사기 전화 기승"),
                       L("Callers posing as Nuri Bank staff asked residents to move their savings to a stranger's account.", "누리은행 직원을 사칭한 전화가 주민들에게 남의 계좌로 예금을 옮기라고 요구했다."),
-                      lead + "\n\n" + L("Several residents hung up. Police say the \"protected account\", Nuri Bank 110-900-551207, belongs to a 30-year-old woman paid to lend her account to the ring, and ask anyone called by 070-8844-2019 to report it to 112 or the fraud hotline 1332.",
-                                        "여러 주민이 전화를 끊었다. 경찰에 따르면 '보호계좌'인 누리은행 110-900-551207은 돈을 받고 조직에 계좌를 빌려준 30대 여성의 명의다. 경찰은 070-8844-2019로 전화를 받은 사람은 112나 금융감독원 1332에 신고해 달라고 당부했다.") + "\n\n" + bankQuote,
+                      lead + "\n\n" + L("Several residents hung up. Police say the \"protected account\", Nuri Bank 110-900-551207, belongs to a woman in her thirties who was paid to lend it to a scam ring, and ask anyone called by 070-8844-2019 to report it to 112 or the fraud hotline 1332.",
+                                        "여러 주민이 전화를 끊었다. 경찰에 따르면 '보호계좌'인 누리은행 110-900-551207은 돈을 받고 사기 조직에 계좌를 빌려준 30대 여성의 명의다. 경찰은 070-8844-2019로 전화를 받은 사람은 112나 금융감독원 1332에 신고해 달라고 당부했다.") + "\n\n" + bankQuote,
                       L("You hung up and kept your money. The account was a stranger's and the number was no bank's.", "전화를 끊고 돈을 지켰다. 계좌는 모르는 사람 것이었고, 번호도 은행 번호가 아니었다.")),
                 Paper(Outcome.GoAlong,
                       L("1.2 million won gone in minutes", "120만 원, 몇 분 만에 사라져"),
                       L("A Mangwon student sent her savings to a fake bank \"protected account\".", "망원동 대학생, 가짜 은행 '보호계좌'로 예금 송금"),
-                      lead + "\n\n" + L("A 22-year-old student did as she was told. The money reached an account in the name of Jeong Miran and was withdrawn at an ATM in Guro ten minutes later. Police say the victim stayed on the line throughout, as the caller insisted.",
-                                        "22세 대학생 한 명은 시키는 대로 했다. 돈은 정미란 명의 계좌로 들어갔고, 10분 뒤 구로의 ATM에서 인출됐다. 경찰에 따르면 피해자는 상대의 요구대로 내내 전화를 끊지 않았다.") + "\n\n" + bankQuote,
-                      L("The account lookup showed who would get the money: JEONG MIRAN, a person, not the bank.", "계좌를 조회하면 돈을 받는 사람이 나왔다: 은행이 아니라 '정미란'이라는 개인.")),
+                      lead + "\n\n" + L("A 22-year-old student did as she was told. The money reached an account in the name of Jeong Miran and was moved on through several others within ten minutes. Police say the victim stayed on the line throughout, as the caller insisted.",
+                                        "22세 대학생 한 명은 시키는 대로 했다. 돈은 정미란 명의 계좌로 들어갔다가 10분 만에 다른 계좌 여러 곳으로 빠져나갔다. 경찰에 따르면 피해자는 사기범의 요구대로 내내 전화를 끊지 않았다.") + "\n\n" + bankQuote,
+                      L("The account lookup showed who would get the money: JEONG MIRAN, a person, not the bank.", "계좌를 조회했다면 돈을 받을 사람이 나왔을 것이다. 은행이 아니라 '정미란'이라는 개인이었다.")),
                 Paper(Outcome.Timeout,
                       L("\"Protection team\" calls continue in Mapo", "마포 '보호팀' 전화 계속돼"),
                       L("Residents kept their money, but few reported the number.", "주민들은 돈을 지켰지만 신고는 적었다."),
@@ -184,7 +186,7 @@ namespace DontCallMe.Editor.UI
             {
                 Decide("start",
                     D(DecisionKind.Ask, L("How do you answer?", "어떻게 대답할까?"), 45f,
-                      L("Busan? I've been home all day.", "부산이요? 저 오늘 하루 종일 집에 있었는데요."), "story",
+                      L("Busan? I've been in Seoul all day.", "부산이요? 저 오늘 계속 서울에 있었는데요."), "story",
                       L("How do I know you're really from Nuri Bank?", "진짜 누리은행에서 전화하신 거 맞아요?"), "proof",
                       P(0.5f, L("Miss Kim? Are you still there? This is urgent.", "김지우 씨? 듣고 계세요? 급한 일입니다."))),
                     Caller(L("Hello, is this Kim Jiwoo? This is Manager Jeon from Nuri Bank's account protection team.", "여보세요, 김지우 씨 되시죠? 누리은행 계좌보호팀 전 과장입니다.")).Says("bank"),
@@ -264,8 +266,8 @@ namespace DontCallMe.Editor.UI
                         Caller(L("Miss Kim? It's five o'clock.", "김지우 씨? 다섯 시입니다.")),
                         Caller(L("Fine. Your account will be frozen. Don't call us when it's empty.", "좋습니다. 계좌가 동결될 겁니다. 텅 비어도 저희한테 연락하지 마세요.")),
                     },
-                    consequence = L("The caller gave up at five. You lost nothing, but you never decided and nobody reported the number.",
-                                    "상대는 다섯 시에 포기했다. 잃은 건 없지만 결정을 내리지 못했고, 아무도 그 번호를 신고하지 않았다."),
+                    consequence = L("The caller gave up at five. You lost nothing, but you never decided, and you never reported the number.",
+                                    "상대는 다섯 시에 포기했다. 잃은 건 없지만 결정을 내리지 못했고, 그 번호를 신고하지도 않았다."),
                 },
                 new ConvEnding
                 {
@@ -275,8 +277,8 @@ namespace DontCallMe.Editor.UI
                         Caller(L("Thank you, Miss Kim. Your money is safe with us now.", "감사합니다, 김지우 씨. 이제 고객님 돈은 안전합니다.")),
                         Caller(L("Don't tell anyone until tomorrow's reset.", "내일 초기화 전까지는 아무에게도 말하지 마세요.")),
                     },
-                    consequence = L("The 1,200,000 won went to Jeong Miran's account and was withdrawn within minutes. Nuri Bank has no \"protected accounts\".",
-                                    "120만 원은 정미란 명의 계좌로 들어가 몇 분 만에 인출됐다. 누리은행에 '보호계좌'는 없다."),
+                    consequence = L("The 1,200,000 won went to Jeong Miran's account and was gone within minutes. Nuri Bank has no \"protected accounts\".",
+                                    "120만 원은 정미란 명의 계좌로 들어가 몇 분 만에 빠져나갔다. 누리은행에 '보호계좌'는 없다."),
                 },
             };
             c.actions = new List<ActionTrigger>

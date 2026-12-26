@@ -25,8 +25,7 @@ MonoBehaviour:
   - id: minjun
     text: '"It''s me, Minjun, on my roommate''s phone."'
     truth: 1
-    note: True. Mom wrote at 15:31 that he had called her from Dohyun's phone, and
-      he knew about Saturday.
+    note: True. Mom wrote at 15:31 that he had called her from Dohyun's phone.
     trick: borrowed_phone
   - id: broken
     text: "\"My screen is dead. The repair is \u20A9280,000.\""
@@ -235,7 +234,7 @@ MonoBehaviour:
       voice: 
       redFlag: 
       rule: 0
-    consequence: Five o'clock passed. Minjun's phone stayed broken for the night.
+    consequence: Five o'clock passed. Minjun had to borrow the money from his roommate.
   - id: go_along
     verdict: 0
     timedOut: 0

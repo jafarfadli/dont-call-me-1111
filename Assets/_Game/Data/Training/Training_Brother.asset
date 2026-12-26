@@ -45,7 +45,7 @@ MonoBehaviour:
       claim: 
       act: 
       voice: 
-      redFlag: He stops you from checking on the number you know.
+      redFlag: He stops you from calling the number you already have.
       rule: 3
     - speaker: 0
       text: I'm at the repair shop. They want three hundred thousand won before they

@@ -191,8 +191,11 @@ namespace DontCallMe.Data
         [TextArea(3, 8)] public string body;
         [Tooltip("One line about what the player did, shown on the case summary.")]
         [TextArea(1, 3)] public string verdictNote;
-        [Tooltip("This front page printed on the desk prop, when the paper lies there the next day.")]
-        public Texture2D print;
+        [Tooltip("The press photo beside the story: its name in StreamingAssets/Photos, and the line under it.")]
+        public string photo;
+        public string photoCaption;
+        [Tooltip("This front page printed on the desk prop, when the paper lies there the next day: its name in StreamingAssets/Papers (the day that shows it fetches it).")]
+        public string print;
     }
 
     public enum Truth { Any, Scam, Legit }

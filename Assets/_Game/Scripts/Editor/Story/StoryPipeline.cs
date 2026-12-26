@@ -17,13 +17,14 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.Rendering;
 using UnityEngine.UIElements;
+using DontCallMe.Editor.Art;
 using RoomArt = DontCallMe.Editor.Art.RoomArtPipeline;
 
 namespace DontCallMe.Editor.Story
 {
     /// <summary>
     /// The Story's Unity side: texture settings, materials (Tools/ArtGen/materials_story.json), the four sets
-    /// built by Tools/ArtGen/blender/story_sets.py, their prefabs with lights, the voices copied from
+    /// built by Tools/ArtGen/blender/story_sets.py, their prefabs with lights, the voices packed from
     /// Prototypes/Story, and the Story scene. Everything is generated: change the scripts and run it again.
     /// </summary>
     public static class StoryPipeline
@@ -35,15 +36,19 @@ namespace DontCallMe.Editor.Story
         const string PrefabDir = "Assets/_Game/Prefabs/Story";
         const string MaterialsJson = "Tools/ArtGen/materials_story.json";
         const string VoiceSource = "Prototypes/Story/voices";
-        const string VoiceDir = "Assets/_Game/Audio/StoryVoices";
         const string VoiceBankPath = "Assets/_Game/Data/StoryVoiceBank.asset";
         public const string ScenePath = "Assets/_Game/Scenes/Story.unity";
 
         static readonly string[] Sets = { "Home", "Plant", "Break", "Bus" };
         static readonly string[] Tiling = { "T_St_City", "T_St_Tiles", "T_St_Wallpaper", "T_St_Seat" };
 
-        /// <summary>Parts that move or are picked up: left out of static batching.</summary>
-        static readonly string[] Moving = { "Conveyor_Bottles", "PROP_", "City_", "TV_Screen", "DAY_Chair_South", "NIGHT_Chair_Fallen" };
+        /// <summary>Parts that move, change or are picked up: never joined with the others (MergeStatics).</summary>
+        static readonly string[] Moving = { "Conveyor_Bottles", "PROP_", "City_", "TV_Screen", "DAY_Chair_South", "NIGHT_Chair_Fallen", "Watch_" };
+
+        static bool Moves(Transform t) => Moving.Any(m => t.name.StartsWith(m));
+
+        /// <summary>The hour at which StoryStage shows a thing, or null for one that is always there.</summary>
+        static string Hour(Transform t) => StoryStage.Hours.FirstOrDefault(h => t.name.StartsWith(h));
 
         static string ProjectRoot => Path.GetDirectoryName(Application.dataPath);
 
@@ -55,7 +60,7 @@ namespace DontCallMe.Editor.Story
             BuildMaterials();
             ImportModels();
             BuildPrefabs();
-            ImportVoices();
+            PackVoices();
             BuildScene();
         }
 
@@ -186,7 +191,7 @@ namespace DontCallMe.Editor.Story
                         renderer.receiveShadows = true;
                         renderer.lightProbeUsage = LightProbeUsage.Off;
                         renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
-                        bool moving = renderer.GetComponentsInParent<Transform>(true).Any(t => Moving.Any(m => t.name.StartsWith(m)));
+                        bool moving = renderer.GetComponentsInParent<Transform>(true).Any(Moves);
                         GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, moving ? 0 : StaticEditorFlags.BatchingStatic);
                     }
                     AddLights(set, instance.transform);
@@ -194,12 +199,23 @@ namespace DontCallMe.Editor.Story
                         AddPassengers(instance.transform);
                     foreach (var t in instance.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("PROP_")).ToList())
                         MakeProp(t.gameObject);
+                    MergePipeline.Fill(instance, Moves, Hour);
                     PrefabUtility.SaveAsPrefabAsset(instance, PrefabPath(set));
                 }
                 finally
                 {
                     Object.DestroyImmediate(instance);
                 }
+            }
+        }
+
+        /// <summary>Lists the sets' still parts again, in the prefabs as they are.</summary>
+        internal static void RefreshStills()
+        {
+            foreach (string set in Sets)
+            {
+                RoomArt.MakeReadable(ModelPath(set));
+                MergePipeline.Refresh(PrefabPath(set), go => MergePipeline.Fill(go, Moves, Hour));
             }
         }
 
@@ -317,42 +333,14 @@ namespace DontCallMe.Editor.Story
         }
 
         /// <summary>
-        /// Copies the Story's voice clips (Prototypes/Story/voices, made by tools/voices.py there) into the
-        /// project and lists them in a bank of their own: the days' bank stays as it is.
+        /// Packs the Story's voice clips (Prototypes/Story/voices, made by tools/voices.py there) for the game and
+        /// lists them in a bank of their own: the days' bank stays as it is.
         /// </summary>
-        [MenuItem("Tools/Don't Call Me/Story/5. Import Voices")]
-        public static void ImportVoices()
+        [MenuItem("Tools/Don't Call Me/Story/5. Pack Voices")]
+        public static void PackVoices()
         {
-            string source = Path.Combine(ProjectRoot, VoiceSource);
-            var files = ReadManifest(File.ReadAllText(Path.Combine(source, "manifest.json")));
-            RoomArt.EnsureFolder(VoiceDir);
-            var wanted = new HashSet<string>(files.Select(f => f.file));
-            foreach (string old in Directory.GetFiles(Path.Combine(ProjectRoot, VoiceDir), "*.mp3"))
-                if (!wanted.Contains(Path.GetFileName(old)))
-                    AssetDatabase.DeleteAsset($"{VoiceDir}/{Path.GetFileName(old)}");
-            foreach (string file in wanted)
-            {
-                string from = Path.Combine(source, file), to = Path.Combine(ProjectRoot, VoiceDir, file);
-                if (!File.Exists(to) || File.GetLastWriteTimeUtc(from) > File.GetLastWriteTimeUtc(to))
-                    File.Copy(from, to, true);
-            }
-            AssetDatabase.Refresh();
-            var bank = AssetDatabase.LoadAssetAtPath<VoiceBank>(VoiceBankPath);
-            if (bank == null)
-            {
-                bank = ScriptableObject.CreateInstance<VoiceBank>();
-                AssetDatabase.CreateAsset(bank, VoiceBankPath);
-            }
-            bank.entries.Clear();
-            foreach (var f in files.OrderBy(f => f.voice).ThenBy(f => f.text))
-            {
-                string path = $"{VoiceDir}/{f.file}";
-                AudioPipeline.ConfigureVoice(path);
-                bank.entries.Add(new VoiceBank.Entry { voice = f.voice, text = f.text, clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path) });
-            }
-            EditorUtility.SetDirty(bank);
-            AssetDatabase.SaveAssets();
-            Debug.Log($"[StoryPipeline] Story voices: {bank.entries.Count} clips, {bank.entries.Count(e => e.clip == null)} missing");
+            var files = ReadManifest(File.ReadAllText(Path.Combine(ProjectRoot, VoiceSource, "manifest.json")));
+            VoicePacker.Pack(VoiceBankPath, files.OrderBy(f => f.voice).ThenBy(f => f.text).Select(f => (f.voice, f.text, $"{VoiceSource}/{f.file}")));
         }
 
         /// <summary>{"voice|text": "voices/file.mp3"}, as tools/voices.py writes it (JsonUtility reads no maps).</summary>

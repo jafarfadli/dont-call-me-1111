@@ -19,7 +19,7 @@ MonoBehaviour:
     price: 1,000 won
     headline: Before you send, read the name
     subhead: Fake "bank staff" ask for transfers. Check whose account it is.
-    photo: {fileID: 2800000, guid: 4c63c0d2cf38942db834f06de02c655f, type: 3}
+    photo: 
     caption: 'Before any transfer, the bank shows who really gets the money. Photo:
       Seoul Daily'
     body:
@@ -39,7 +39,7 @@ MonoBehaviour:
       ask you to move money to a "protected" or "safe" account. Before you send money,
       look up the account and the caller''s number: who owns them, and has anyone
       reported them?'
-    print: {fileID: 0}
+    print: 
     local:
     - title: '"Protection team" calls in Mapo'
       text: Callers claiming to be a bank's "account protection team" tell customers
@@ -123,8 +123,8 @@ MonoBehaviour:
       value: 02-555-0181
       isFact: 1
       factKind: 0
-    body: 'Safety inspection this month: Wednesday 14 October. Our inspectors carry
-      an ID card and never ask for money.'
+    body: 'Next safety inspection: Wednesday 14 October. Our inspectors carry an
+      ID card and never ask for money.'
     stamp: stamp_paid
     image: {fileID: 0}
   - title: Delivery slip
@@ -163,7 +163,7 @@ MonoBehaviour:
     stamp: 
     image: {fileID: 2800000, guid: c000f9c1281a04bc39bbbcf431f2acba, type: 3}
   calendar:
-    title: "Happy Pharmacy calendar \xB7 October"
+    title: "Wall calendar \xB7 October"
     image: {fileID: 2800000, guid: 25ea0bb3b624744ddbc8a5694a1d99cd, type: 3}
     todayLabel: 'Today: Tuesday 6 October'
     today: 6

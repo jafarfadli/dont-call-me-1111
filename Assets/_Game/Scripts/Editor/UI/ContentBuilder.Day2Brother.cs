@@ -96,13 +96,13 @@ namespace DontCallMe.Editor.UI
                     : Clue("quiz", L("He knew what you told him about Saturday: only if he brings snacks.", "토요일에 뭐라고 했는지 알고 있었다. 간식 사 오면 된다고."),
                            AtQuiz, Circled("call_quiz")),
             };
-            v.papers = scam ? BrotherScamPapers() : BrotherLegitPapers();
+            v.papers = WithPhoto("broken_phone", L("A phone with a broken screen, at a repair shop in Mapo.", "액정이 깨진 휴대전화. 마포의 한 수리점."), scam ? BrotherScamPapers() : BrotherLegitPapers());
             v.ruleTitle = scam ? L("Ask another family member", "다른 가족에게 물어보라") : L("Someone else in the family can vouch", "다른 가족이 확인해 줄 수 있다");
             v.rule = scam
                 ? L("Family asking for money from a strange number? A voice can be copied and a lookup can come back clean. Ask someone else in the family, in the chat you already share.",
                     "가족이 모르는 번호로 돈을 부탁한다면? 목소리는 복제될 수 있고 조회 결과는 깨끗할 수 있다. 원래 쓰던 채팅방에서 다른 가족에게 물어보라.")
                 : L("The same check clears a real call: when another family member confirms it in your own chat, the strange number is explained. Check, then help.",
-                    "같은 확인이 진짜 전화도 가려 준다. 다른 가족이 원래 쓰던 채팅방에서 확인해 주면 모르는 번호는 설명이 된다. 확인하고, 그다음에 도와주라.");
+                    "똑같이 확인하면 진짜 전화도 알아볼 수 있다. 다른 가족이 원래 쓰던 채팅방에서 확인해 주면 모르는 번호는 설명이 된다. 확인하고, 그다음에 도와주라.");
             v.ruleSource = PaperSource(8);
             return v;
         }
@@ -122,8 +122,8 @@ namespace DontCallMe.Editor.UI
             c.claims = new List<ClaimDef>
             {
                 Claim("minjun", L("\"It's me, Minjun, on my roommate's phone.\"", "\"나야, 민준이. 룸메이트 폰으로 거는 거야.\""), !scam,
-                      scam ? L("False. Mom wrote at 15:52 that Minjun had just texted her from his own phone, in the library. And he dodged your Saturday question.", "거짓. 엄마가 15:52에 썼다. 민준이가 방금 자기 폰으로 도서관에서 톡을 보냈다고. 토요일 질문에도 대답을 피했다.")
-                           : L("True. Mom wrote at 15:31 that he had called her from Dohyun's phone, and he knew about Saturday.", "사실. 엄마가 15:31에 민준이가 도현이 폰으로 전화했다고 썼고, 토요일 얘기도 알고 있었다.")).Via(TrickBorrowedPhone),
+                      scam ? L("False. Mom wrote at 15:52 that Minjun had just texted her from his own phone, in the library. Only the real Minjun knows what you said about Saturday.", "거짓. 엄마가 15:52에 썼다. 민준이가 방금 자기 폰으로 도서관에서 톡을 보냈다고. 토요일에 뭐라고 했는지는 진짜 민준이만 안다.")
+                           : L("True. Mom wrote at 15:31 that he had called her from Dohyun's phone.", "사실. 엄마가 15:31에 민준이가 도현이 폰으로 전화했다고 썼다.")).Via(TrickBorrowedPhone),
                 Claim("broken", L("\"My screen is dead. The repair is ₩280,000.\"", "\"액정이 나갔어. 수리비가 28만 원이래.\""), !scam,
                       scam ? L("False. His phone worked well enough to text Mom from the library. A lookup of Dohyun proves nothing either way.", "거짓. 그 폰으로 도서관에서 엄마한테 톡까지 보냈다. 도현이를 조회해도 어느 쪽인지는 알 수 없었다.")
                            : L("True. He called Mom about it first, and she wrote it in the family chat.", "사실. 민준이가 먼저 엄마한테 전화했고, 엄마가 가족 채팅방에 남겼다.")).Via(TrickEmergency),
@@ -214,7 +214,7 @@ namespace DontCallMe.Editor.UI
                         : new List<ConvLine> { Caller(L("It's five, they've closed. I'll figure something out. Bye, noona.", "5시야, 접수 끝났대. 내가 알아서 해 볼게. 끊어, 누나."), L(null, "다섯 시야, 접수 끝났대. 내가 알아서 해 볼게. 끊어, 누나.")) },
                     consequence = scam
                         ? L("The caller gave up at five. The real Minjun was in the library the whole time.", "상대는 5시에 포기했다. 진짜 민준이는 내내 도서관에 있었다.")
-                        : L("Five o'clock passed. Minjun's phone stayed broken for the night.", "5시가 지났다. 민준이의 폰은 그날 밤에도 고장 난 채였다."),
+                        : L("Five o'clock passed. Minjun had to borrow the money from his roommate.", "5시가 지났다. 민준이는 결국 룸메이트에게 돈을 빌려야 했다."),
                 },
                 new ConvEnding
                 {
@@ -250,17 +250,17 @@ namespace DontCallMe.Editor.UI
                              "마포경찰서 관계자는 \"목소리를 시험하지 말고 다른 가족에게 물어보라\"며 \"원래 쓰던 가족 채팅방에 한 줄이면 대개 답이 나온다\"고 말했다.");
             return new List<EndPaper>
             {
-                Paper(Outcome.Refuse, L("\"Noona, my phone broke\": copied voices call families", "'누나, 나 폰 깨졌어': 복제된 목소리가 가족에게 전화한다"),
-                      L("The number was new, the voice familiar. The real brothers were in class.", "번호는 낯설고 목소리는 익숙했다. 진짜 동생들은 수업 중이었다."),
+                Paper(Outcome.Refuse, L("\"Noona, my phone broke\": copied voices call families", "'누나, 나 폰 깨졌어': 복제한 목소리로 가족에게 전화"),
+                      L("The number was new, the voice familiar. The real brothers' phones were fine.", "번호는 낯설고 목소리는 익숙했다. 진짜 동생들의 휴대전화는 멀쩡했다."),
                       lead + "\n\n" + facts + "\n\n" + quote,
                       L("You hung up. Mom had just written in the family chat: the real Minjun was texting from the library.", "전화를 끊었다. 엄마가 방금 가족 채팅방에 썼다. 진짜 민준이는 도서관에서 톡을 하고 있었다.")),
-                Paper(Outcome.GoAlong, L("280,000 won for a phone that was never broken", "깨진 적 없는 폰에 수리비 28만 원"),
+                Paper(Outcome.GoAlong, L("280,000 won for a phone that was never broken", "깨진 적 없는 휴대전화에 수리비 28만 원"),
                       L("A Mangwon student paid for her \"brother's\" repair. He was in the library.", "망원동 대학생, '동생' 수리비 송금… 동생은 도서관에 있었다"),
                       lead + "\n\n" + L("A 22-year-old student sent 280,000 won. Her brother, a first-year in Daejeon, had texted their mother from the library half an hour earlier.",
                                         "22세 대학생 한 명은 28만 원을 보냈다. 대전에서 대학에 다니는 1학년 남동생은 30분 전 도서관에서 어머니에게 메시지를 보낸 상태였다.") + " " + facts + "\n\n" + quote,
                       L("The family chat had the answer: at 15:52 Mom wrote that Minjun had just texted her from his own phone.", "답은 가족 채팅방에 있었다. 15:52에 엄마가 민준이가 방금 자기 폰으로 톡을 보냈다고 썼다.")),
                 Paper(Outcome.Timeout, L("The voice was his. The call was not.", "목소리는 동생, 전화는 남"),
-                      L("Families in Mapo were phoned by copied voices on Wednesday.", "수요일, 복제된 목소리가 마포의 가족들에게 전화를 걸었다."),
+                      L("Families in Mapo were phoned by copied voices on Wednesday.", "수요일, 마포의 가족들에게 복제된 목소리로 전화가 걸려 왔다."),
                       lead + "\n\n" + facts + "\n\n" + quote,
                       L("Nothing was sent, but you never decided. One look at the family chat would have told you.", "돈은 보내지 않았지만 결정도 내리지 못했다. 가족 채팅방만 봤어도 알 수 있었다.")),
             };
@@ -269,23 +269,23 @@ namespace DontCallMe.Editor.UI
         static List<EndPaper> BrotherLegitPapers()
         {
             string lead = L("After a month of copied-voice scams, a real call for help can sound exactly like a fake one. A first-year student in Daejeon found that out on Wednesday, when he broke his phone and rang his sister in Seoul from his roommate's.",
-                            "복제 음성 사기가 한 달째 이어지면서, 진짜 도움 요청도 가짜와 똑같이 들리게 됐다. 대전의 한 대학 신입생은 수요일에 그걸 실감했다. 폰이 깨져 룸메이트 폰으로 서울의 누나에게 전화를 걸었을 때였다.");
+                            "복제 음성 사기가 한 달째 이어지면서, 진짜 도움 요청도 가짜와 똑같이 들리게 됐다. 대전의 한 대학 신입생은 수요일에 그걸 실감했다. 휴대전화가 깨져 룸메이트 전화로 서울의 누나에게 연락했을 때였다.");
             string advice = L("Police advise families to agree on one place to check: the chat they already share. \"If someone else in the family confirms it there, the strange number is explained,\" an officer said.",
                               "경찰은 가족끼리 확인할 곳을 하나 정해 두라고 권한다. 원래 쓰던 채팅방이다. 경찰 관계자는 \"다른 가족이 거기서 확인해 주면 모르는 번호는 설명이 된다\"고 말했다.");
             return new List<EndPaper>
             {
-                Paper(Outcome.GoAlong, L("A broken phone, and a sister who checked first", "깨진 폰, 그리고 먼저 확인한 누나"),
+                Paper(Outcome.GoAlong, L("A broken phone, and a sister who checked first", "깨진 휴대전화, 그리고 먼저 확인한 누나"),
                       L("He called their mother first. His sister read her message, then paid.", "동생은 먼저 어머니에게 전화했다. 누나는 어머니의 글을 읽고 나서 돈을 보냈다."),
                       lead + "\n\n" + L("\"I called Mom first from my roommate's phone, and she wrote it in our family chat,\" he said. \"My sister read it, asked me one question, and sent the money. The phone was fixed by six.\"",
                                         "그는 \"먼저 룸메이트 폰으로 엄마한테 전화했고, 엄마가 가족 채팅방에 써 줬다\"며 \"누나는 그걸 읽고, 하나만 물어보고, 돈을 보내 줬다. 6시 전에 폰을 고쳤다\"고 말했다.") + "\n\n" + advice,
-                      L("It really was Minjun, and you checked: Mom's message in the family chat explained the strange number.", "정말 민준이였고, 당신은 확인했다. 엄마가 가족 채팅방에 남긴 글이 모르는 번호를 설명해 주었다.")),
+                      L("It really was Minjun: Mom's message in the family chat explained the strange number.", "정말 민준이였다. 엄마가 가족 채팅방에 남긴 글이 모르는 번호를 설명해 주었다.")),
                 Paper(Outcome.Refuse, L("\"She hung up on me\": when the real brother calls", "'누나가 끊었어요': 진짜 동생이 전화했을 때"),
-                      L("A student with a broken phone could not convince his own sister.", "폰이 깨진 대학생은 친누나를 설득하지 못했다."),
+                      L("A student with a broken phone could not convince his own sister.", "휴대전화가 깨진 대학생은 친누나를 설득하지 못했다."),
                       lead + "\n\n" + L("\"She hung up on me,\" he said. \"I don't blame her. But Mom had written it in our family chat an hour before.\" His roommate lent him the money.",
                                         "그는 \"누나가 전화를 끊었다\"면서도 \"탓할 수는 없다. 다만 한 시간 전에 엄마가 가족 채팅방에 써 뒀었다\"고 말했다. 수리비는 룸메이트가 빌려줬다.") + "\n\n" + advice,
                       L("This one was real: Mom had written in the family chat that he was calling from his roommate's phone.", "이번엔 진짜였다. 엄마가 민준이가 룸메이트 폰으로 전화한다고 가족 채팅방에 써 두었다.")),
                 Paper(Outcome.Timeout, L("The repair desk closed at five", "접수 창구는 5시에 닫혔다"),
-                      L("A student waited on the line for a sister who never decided.", "대학생은 끝내 결정하지 못한 누나를 전화로 기다렸다."),
+                      L("A student waited on the line for a sister who never decided.", "대학생은 전화를 끊지 않고 기다렸지만, 누나는 끝내 결정하지 못했다."),
                       lead + "\n\n" + L("\"I held on until they closed,\" he said. \"It was all in the family chat.\" His roommate lent him the money.",
                                         "그는 \"접수가 끝날 때까지 전화를 붙들고 있었다\"며 \"가족 채팅방에 다 써 뒀는데\"라고 말했다. 수리비는 룸메이트가 빌려줬다.") + "\n\n" + advice,
                       L("It really was Minjun, and the answer was in the family chat. Deciding in time matters too.", "정말 민준이였고, 답은 가족 채팅방에 있었다. 제때 결정하는 것도 중요하다.")),
@@ -319,12 +319,12 @@ namespace DontCallMe.Editor.UI
                 EchoCard(2, Truth.Scam, TooLate, L("Yesterday's \"Minjun\" gave up at five. The real one never knew.", "어제의 '민준이'는 5시에 포기했다. 진짜 민준이는 아무것도 몰랐다.")),
 
                 // It was Minjun: the phone is fixed, with Jiwoo's money or his roommate's.
-                EchoCard(2, Truth.Legit, Sent, L("Minjun's phone is fixed. He owes you 280,000 won and a bag of snacks.", "민준이 폰은 고쳐졌다. 민준이는 28만 원과 간식 한 봉지를 빚졌다.")),
+                EchoCard(2, Truth.Legit, Sent, L("Minjun's phone is fixed. He owes you 280,000 won and a bag of snacks.", "민준이 폰은 고쳤다. 이제 민준이한테 28만 원과 간식 한 봉지를 받을 일만 남았다.")),
                 EchoChat(2, Truth.Legit, Sent, FamilyChat, minjun, "pt_minjun", Oct(7, "17:48"), L("Phone's alive!! Thank you noona ♥ Paying you back on the 25th.", "폰 살아났다!! 누나 고마워 ♥ 25일에 갚을게."), true),
 
                 EchoCard(2, Truth.Legit, Kept, L("That really was Minjun. His roommate lent him the money; you paid Dohyun back last night.", "정말 민준이였다. 수리비는 룸메이트가 빌려줬고, 당신은 어젯밤 도현이에게 갚아 주었다.")),
                 EchoChat(2, Truth.Legit, Kept, FamilyChat, minjun, "pt_minjun", Oct(7, "18:20"),
-                         L("Noona... that really was me. Dohyun lent me the money. Can you send it to him tonight?", "누나… 그거 진짜 나였어. 도현이가 빌려줘서 고쳤어. 오늘 밤에 도현이한테 보내 줄 수 있어?"), true),
+                         L("Noona... that really was me. Dohyun lent me the money. Can you send it to him tonight?", "누나… 그거 진짜 나였어. 수리비는 도현이가 빌려줬어. 오늘 밤에 도현이한테 보내 줄 수 있어?"), true),
                 EchoMine(2, Truth.Legit, Kept, FamilyChat, Oct(7, "18:31"), L("Sorry!! Sent it just now.", "미안!! 방금 보냈어.")),
                 EchoBank(2, Truth.Legit, Kept, Roommate, Oct(7, "18:30"), L($"Minjun's repair · Hanbit {BrotherAccount}", $"민준이 폰 수리비 · 한빛 {BrotherAccount}"), -RepairCost));
         }

@@ -29,7 +29,7 @@ namespace DontCallMe.Editor.UI
         static string SaleMemo => L("Monitor (Neighbour Market)", "모니터 (이웃마켓)");
 
         /// <summary>The sale on the calendar: the buyer collects the monitor on Saturday, in both truths and whatever happened on the call.</summary>
-        static string SalePickup => L("Monitor buyer comes at 11:00 (Neighbour Market, 60,000 won paid ahead)", "모니터 구매자 11시 방문 (이웃마켓, 6만 원 선입금)");
+        static string SalePickup => L("Monitor buyer comes at 11:00 (Neighbour Market, 60,000 won to be paid ahead)", "모니터 구매자 11시 방문 (이웃마켓, 6만 원 선입금 예정)");
 
         static DayVariant SaleVariant(bool scam)
         {
@@ -77,13 +77,13 @@ namespace DontCallMe.Editor.UI
                     : Clue("deposit", L("Your bank history shows ₩600,000 from BAE SUJIN at 16:07, ten times the price. The extra ₩540,000 is hers.", "은행 내역에 16:07 '배수진' 이름으로 60만 원이 들어와 있다. 약속한 값의 열 배다. 더 들어온 54만 원은 상대의 돈이다."),
                            AtBank, Circled("tx_deposit")),
             };
-            v.papers = scam ? SaleScamPapers() : SaleLegitPapers();
+            v.papers = WithPhoto("monitor", L("A second-hand monitor, like the one sold for 60,000 won.", "6만 원에 팔린 것과 같은 중고 모니터."), scam ? SaleScamPapers() : SaleLegitPapers());
             v.ruleTitle = scam ? L("\"I sent you too much\"? Open your bank", "'더 보냈어요'? 통장부터 열어라") : L("Return it to the name it came from", "들어온 이름 그대로 돌려주라");
             v.rule = scam
                 ? L("Asked to send back money that came by mistake? Open your own bank history first. Money that never arrived cannot be returned.",
                     "잘못 보낸 돈을 돌려 달라는 말을 들으면 먼저 내 은행 내역을 열어 보라. 들어오지 않은 돈은 돌려줄 수 없다.")
-                : L("When the deposit is in your own history under the caller's name, the extra is theirs. Send it back to that same name.",
-                    "내 내역에 상대 이름으로 입금이 찍혀 있다면 더 들어온 돈은 그 사람 것이다. 같은 이름의 계좌로 돌려주면 된다.");
+                : L("When the deposit is in your own history under the caller's name, the extra is theirs. Send it back to that same name, or ask your bank to return it.",
+                    "내 내역에 상대 이름으로 입금이 찍혀 있다면 더 들어온 돈은 그 사람 것이다. 같은 이름의 계좌로 돌려주거나, 은행에 반환을 부탁하면 된다.");
             v.ruleSource = PaperSource(7);
             return v;
         }
@@ -99,10 +99,10 @@ namespace DontCallMe.Editor.UI
             c.caller = new CallerInfo { displayName = L("Bae Sujin", "배수진"), number = SaleNumber, inContacts = false, portrait = "pt_buyer", voice = VoiceBuyer };
             c.claims = new List<ClaimDef>
             {
-                Claim("buyer", L("\"I'm Bae Sujin, buying your monitor.\"", "\"모니터 사기로 한 배수진이에요.\""), true,
-                      L("True either way: the number and the account are hers. Who she is never settled it; what reached your bank did.", "어느 쪽이든 사실이었다. 번호와 계좌는 그녀의 것이다. 답은 그녀가 누구냐가 아니라 내 통장에 무엇이 들어왔느냐였다.")),
+                Claim("buyer", L("\"I'm Bae Sujin, buying your monitor.\"", "\"모니터 구매하기로 한 배수진이에요.\""), true,
+                      L("True either way: the number and the account are hers. Who she is never settled it; what reached your bank did.", "어느 쪽이든 사실이었다. 번호도 계좌도 본인 것이 맞다. 중요한 건 상대가 누구냐가 아니라 내 통장에 돈이 들어왔느냐였다.")),
                 Claim("sent", L("\"I sent you ₩600,000 by mistake.\"", "\"실수로 60만 원을 보냈어요.\""), !scam,
-                      scam ? L("False. Your bank history shows no deposit today, and your balance never moved.", "거짓. 은행 내역에 오늘 들어온 돈이 없고, 잔액도 그대로였다.")
+                      scam ? L("False. Your bank history showed no deposit that day, and your balance never moved.", "거짓. 은행 내역에 그날 들어온 돈이 없었고, 잔액도 그대로였다.")
                            : L("True. ₩600,000 from BAE SUJIN at 16:07 is in your bank history.", "사실. 16:07 배수진 이름으로 60만 원이 은행 내역에 들어와 있었다.")).Via(TrickExtraZero),
             };
             c.nodes = new List<ConvNode>
@@ -230,8 +230,8 @@ namespace DontCallMe.Editor.UI
                       L("You hung up. Your bank history showed that nothing had come from her.", "전화를 끊었다. 은행 내역에는 상대가 보낸 돈이 없었다.")),
                 Paper(Outcome.GoAlong, L("Seller \"returns\" 540,000 won that never arrived", "들어온 적 없는 54만 원을 '돌려준' 판매자"),
                       L("A Mangwon student selling a monitor sent her own money to a fake buyer.", "모니터를 팔던 망원동 대학생, 가짜 구매자에게 자기 돈 송금"),
-                      lead + "\n\n" + L("A 22-year-old student selling a 60,000-won monitor sent 540,000 won of her own. The account was in the name the caller gave, Bae Sujin; police say its owner had lent it out for a fee.",
-                                        "6만 원짜리 모니터를 팔던 22세 대학생은 자기 돈 54만 원을 보냈다. 계좌는 상대가 댄 이름인 '배수진' 명의였는데, 경찰은 예금주가 돈을 받고 통장을 빌려준 것으로 보고 있다.") + "\n\n" + quote,
+                      lead + "\n\n" + L("A 22-year-old student selling a 60,000-won monitor sent 540,000 won of her own. The account was in the caller's own name, Bae Sujin, ten years old and without a single report.",
+                                        "6만 원짜리 모니터를 팔던 22세 대학생은 자기 돈 54만 원을 보냈다. 계좌는 전화한 배수진 본인 명의로, 개설한 지 10년이 됐고 신고 이력도 없었다.") + "\n\n" + quote,
                       L("Your bank history had no deposit from her. There was nothing to send back.", "은행 내역에는 상대가 보낸 돈이 없었다. 돌려줄 돈은 처음부터 없었다.")),
                 Paper(Outcome.Timeout, L("The \"extra zero\" calls", "'0 하나 더' 전화 주의보"),
                       L("Fake buyers ask second-hand sellers for refunds.", "가짜 구매자들이 중고 판매자에게 환불을 요구했다."),
@@ -252,14 +252,14 @@ namespace DontCallMe.Editor.UI
                       L("A buyer got her rent money back within the hour.", "구매자는 한 시간 만에 월세 낼 돈을 돌려받았다."),
                       lead + "\n\n" + L("\"She said, let me look at my bank first,\" Ms. Bae said. \"Then she sent it back. I paid my rent with minutes to spare.\"",
                                         "배 씨는 \"판매자가 '통장부터 볼게요' 하더라\"며 \"그러고는 바로 돌려줬다. 마감 몇 분 전에 월세를 냈다\"고 말했다.") + "\n\n" + advice,
-                      L("She really had overpaid, and you checked: ₩600,000 from her own name was in your bank history.", "상대는 정말 돈을 더 보냈고, 당신은 확인했다. 은행 내역에 상대 이름으로 60만 원이 들어와 있었다.")),
+                      L("She really had overpaid: ₩600,000 from her own name was in your bank history.", "상대는 정말 돈을 더 보냈다. 은행 내역에 상대 이름으로 60만 원이 들어와 있었다.")),
                 Paper(Outcome.Refuse, L("When the overpayment is real", "진짜로 더 보낸 돈일 때"),
                       L("After a wave of fake \"extra zero\" calls, a real one was hung up on.", "가짜 '0 하나 더' 전화가 판치자 진짜 전화도 끊겼다."),
                       lead + "\n\n" + L("The seller hung up on her. \"I understand why,\" Ms. Bae said. \"But the money was sitting in her account with my name on it.\" She paid her rent late.",
                                         "판매자는 전화를 끊었다. 배 씨는 \"이해는 한다\"면서도 \"그 돈은 제 이름이 찍힌 채 그분 통장에 있었다\"고 말했다. 그는 월세를 늦게 냈다.") + "\n\n" + advice,
                       L("This one was real: ₩600,000 from BAE SUJIN was at the top of your bank history.", "이번엔 진짜였다. 은행 내역 맨 위에 '배수진' 이름으로 60만 원이 들어와 있었다.")),
                 Paper(Outcome.Timeout, L("The rent, and one zero too many", "월세, 그리고 0 하나 더"),
-                      L("A buyer waited on the line for a seller who never decided.", "구매자는 끝내 결정하지 못한 판매자를 전화로 기다렸다."),
+                      L("A buyer waited on the line for a seller who never decided.", "구매자는 전화를 끊지 않고 기다렸지만, 판매자는 끝내 결정하지 못했다."),
                       lead + "\n\n" + L("\"I held the line until five,\" Ms. Bae said. \"She only had to open her bank app.\"",
                                         "배 씨는 \"5시까지 전화를 붙들고 있었다\"며 \"은행 앱만 열어 보면 되는 일이었다\"고 말했다.") + "\n\n" + advice,
                       L("She really had overpaid, and the deposit was in your bank history. Deciding in time matters too.", "상대는 정말 돈을 더 보냈고, 입금은 은행 내역에 있었다. 제때 결정하는 것도 중요하다.")),
@@ -274,8 +274,8 @@ namespace DontCallMe.Editor.UI
             string yuna = L("Yuna", "유나");
             var list = new List<DayEcho>
             {
-                // The pickup stays on the calendar.
-                EchoNote(1, Truth.Any, Any, 10, SalePickup),
+                // The real buyer still comes; the fake one is off the calendar.
+                EchoNote(1, Truth.Legit, Any, 10, SalePickup),
                 // The buyer's money did come, whatever Jiwoo did; kept, it went back on Wednesday morning.
                 EchoBank(1, Truth.Legit, Any, Buyer, Oct(6, "16:07"), SaleMemo, SaleSent),
                 EchoBank(1, Truth.Legit, Kept, Buyer, Oct(7, "08:20"), L($"Overpayment returned · Hanbit {SaleAccount}", $"착오 입금 반환 · 한빛 {SaleAccount}"), -SaleReturn),

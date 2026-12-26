@@ -43,6 +43,9 @@ Shader "DontCallMe/Toon"
         // Things the player can use; the game sets it per object (Interactable). RGB is added
         // light; any alpha marks the object for the ink pass, which draws a glowing outline round it.
         [HideInInspector] _Highlight ("Highlight (RGB added, A marks for outline)", Color) = (0, 0, 0, 0)
+        // Parts joined into one mesh (MergeStatics) bring each corner's place and normal in its own
+        // object in UV2 and UV3, for the ink detail that follows the object.
+        [HideInInspector] _DetailBaked ("Object Position In UV2 And UV3", Float) = 0
     }
 
     SubShader
@@ -79,6 +82,7 @@ Shader "DontCallMe/Toon"
             half _Cutoff;
             half _InkId;
             half4 _Highlight;
+            half _DetailBaked;
         CBUFFER_END
 
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/SurfaceInput.hlsl"
@@ -119,6 +123,8 @@ Shader "DontCallMe/Toon"
                 float4 positionOS : POSITION;
                 float3 normalOS : NORMAL;
                 float2 texcoord : TEXCOORD0;
+                float3 ownPosition : TEXCOORD2;
+                float3 ownNormal : TEXCOORD3;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -148,8 +154,8 @@ Shader "DontCallMe/Toon"
                 output.positionCS = positionInputs.positionCS;
                 output.positionWS = positionInputs.positionWS;
                 output.normalWS = normalInputs.normalWS;
-                output.positionOS = input.positionOS.xyz;
-                output.normalOS = input.normalOS;
+                output.positionOS = _DetailBaked > 0.5h ? input.ownPosition : input.positionOS.xyz;
+                output.normalOS = _DetailBaked > 0.5h ? input.ownNormal : input.normalOS;
                 output.uv = TRANSFORM_TEX(input.texcoord, _BaseMap);
                 output.fogFactor = ComputeFogFactor(positionInputs.positionCS.z);
                 return output;

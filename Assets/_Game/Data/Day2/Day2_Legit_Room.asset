@@ -20,7 +20,7 @@ MonoBehaviour:
     headline: '"Protection team" scam calls hit Mangwon'
     subhead: Callers posing as Nuri Bank staff asked residents to move their savings
       to a stranger's account.
-    photo: {fileID: 2800000, guid: 4c63c0d2cf38942db834f06de02c655f, type: 3}
+    photo: transfer
     caption: 'Before any transfer, the bank shows who really gets the money. Photo:
       Seoul Daily'
     body:
@@ -29,8 +29,9 @@ MonoBehaviour:
       that their accounts had been accessed from Busan and asked them to move their
       savings to a "protected account" before a 5 p.m. "security reset".
     - Several residents hung up. Police say the "protected account", Nuri Bank 110-900-551207,
-      belongs to a 30-year-old woman paid to lend her account to the ring, and ask
-      anyone called by 070-8844-2019 to report it to 112 or the fraud hotline 1332.
+      belongs to a woman in her thirties who was paid to lend it to a scam ring,
+      and ask anyone called by 070-8844-2019 to report it to 112 or the fraud hotline
+      1332.
     - '"There is no such thing as a protected account," said Song Eunji of Nuri Bank''s
       customer centre. "Look up whose account it is before you send anything. If
       it''s a person''s name, stop and hang up."'
@@ -39,7 +40,7 @@ MonoBehaviour:
       rent day. Not every bad account has reports yet, so check who is behind it:
       is the account in the name of your landlord or someone your lease names? Is
       the caller''s number in your lease?'
-    print: {fileID: 0}
+    print: T_Paper_D1_scam_Refuse
     local:
     - title: Water tank cleaning tomorrow
       text: Villas on Poeun-ro will be without water on Thursday, 10:00-12:00.
@@ -119,8 +120,8 @@ MonoBehaviour:
       value: 02-555-0181
       isFact: 1
       factKind: 0
-    body: 'Safety inspection this month: Wednesday 14 October. Our inspectors carry
-      an ID card and never ask for money.'
+    body: 'Next safety inspection: Wednesday 14 October. Our inspectors carry an
+      ID card and never ask for money.'
     stamp: stamp_paid
     image: {fileID: 0}
   - title: Delivery slip
@@ -159,7 +160,7 @@ MonoBehaviour:
     stamp: 
     image: {fileID: 2800000, guid: c000f9c1281a04bc39bbbcf431f2acba, type: 3}
   calendar:
-    title: "Happy Pharmacy calendar \xB7 October"
+    title: "Wall calendar \xB7 October"
     image: {fileID: 2800000, guid: 25ea0bb3b624744ddbc8a5694a1d99cd, type: 3}
     todayLabel: 'Today: Wednesday 7 October'
     today: 7

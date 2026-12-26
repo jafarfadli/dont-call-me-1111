@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Text;
 using DontCallMe.Data;
 using UnityEditor;
@@ -48,7 +49,7 @@ namespace DontCallMe.Editor.UI
         public const string CatalogPath = ResourcesDir + "/" + DayCatalog.ResourceName + ".asset";
         const string Sprites = "Assets/_Game/UI/Sprites/";
         const string PapersJson = "Tools/ArtGen/papers.json";
-        const string PrintsDir = "Assets/_Game/Art/Textures/Papers";
+        const string PrintsDir = "Assets/StreamingAssets/Papers";
 
         // The cases (DayVariant.scenario): a scam and its legit twin share one, and echoes name the case they follow.
         const string CaseGas = "gas";
@@ -67,7 +68,7 @@ namespace DontCallMe.Editor.UI
         static string VoiceCustoms => L("Shelley (English (UK))", "Yuna");
 
         /// <summary>Bump when the built content changes, so open projects rebuild it (and its voices) by themselves.</summary>
-        public const int Version = 17;
+        public const int Version = 18;
 
         /// <summary>The language being built.</summary>
         static Lang lang = Lang.En;
@@ -222,7 +223,7 @@ namespace DontCallMe.Editor.UI
         {
             var json = new StringBuilder("[\n");
             bool first = true;
-            void Add(Lang l, string name, string headline, string subhead, int issueDay)
+            void Add(Lang l, string name, string headline, string subhead, string photo, string caption, int issueDay)
             {
                 var date = new DateTime(2026, 10, 5 + issueDay);
                 string dateEn = date.ToString("dddd, MMMM d, yyyy", CultureInfo.InvariantCulture).ToUpperInvariant();
@@ -230,6 +231,7 @@ namespace DontCallMe.Editor.UI
                 json.Append(first ? "" : ",\n");
                 first = false;
                 json.Append($" {{\"name\": \"{name}\", \"lang\": \"{(l == Lang.Ko ? "ko" : "en")}\", \"headline\": \"{Json(headline)}\", \"subhead\": \"{Json(subhead)}\", " +
+                            $"\"photo\": \"{Json(photo)}\", \"caption\": \"{Json(caption)}\", " +
                             $"\"dateEn\": \"{dateEn}\", \"dateKo\": \"{dateKo}\", \"issue\": \"제 {12407 + issueDay:N0}호\"}}");
             }
             foreach (var (l, days) in built)
@@ -237,12 +239,12 @@ namespace DontCallMe.Editor.UI
                 {
                     var room = d.variants.Count > 0 ? d.variants[0].room : null;
                     if (HasOwnIssue(l, d.day) && room != null)
-                        Add(l, PrintName(l, d.day, "issue"), room.newspaper.headline, room.newspaper.subhead, d.day);
+                        Add(l, PrintName(l, d.day, "issue"), room.newspaper.headline, room.newspaper.subhead, room.newspaper.photo, room.newspaper.caption, d.day);
                     if (!days.Exists(x => x != null && x.day == d.day + 1))
                         continue;
                     foreach (var v in d.variants)
                         foreach (var p in v.papers)
-                            Add(l, PrintName(l, d.day, $"{v.id}_{p.outcome}"), p.headline, p.subhead, d.day + 1);
+                            Add(l, PrintName(l, d.day, $"{v.id}_{p.outcome}"), p.headline, p.subhead, p.photo, p.photoCaption, d.day + 1);
                 }
             json.Append("\n]\n");
             File.WriteAllText(PapersJson, json.ToString(), new UTF8Encoding(false));
@@ -253,27 +255,13 @@ namespace DontCallMe.Editor.UI
 
         static string Json(string s) => (s ?? "").Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\n", " ");
 
-        /// <summary>The print with the room textures' import settings, if tex_prints.py has made it.</summary>
-        static Texture2D LoadPrint(string name)
-        {
-            string path = $"{PrintsDir}/{name}.png";
-            if (AssetImporter.GetAtPath(path) is TextureImporter importer && importer.textureCompression != TextureImporterCompression.CompressedHQ)
-            {
-                importer.textureType = TextureImporterType.Default;
-                importer.sRGBTexture = true;
-                importer.alphaSource = TextureImporterAlphaSource.None;
-                importer.wrapMode = TextureWrapMode.Clamp;
-                importer.mipmapEnabled = true;
-                importer.filterMode = FilterMode.Trilinear;
-                importer.anisoLevel = 4;
-                importer.maxTextureSize = 2048;
-                importer.textureCompression = TextureImporterCompression.CompressedHQ;
-                importer.SaveAndReimport();
-            }
-            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
-        }
+        /// <summary>
+        /// The print's name, or empty when tex_prints.py has not made it. The papers keep the name only: the day
+        /// that shows a print fetches it from StreamingAssets/Papers.
+        /// </summary>
+        static string PrintFor(string name) => File.Exists($"{PrintsDir}/{name}.jpg") ? name : "";
 
-        /// <summary>Gives each paper (and Korean Day 1's own issue) its print.</summary>
+        /// <summary>Gives each paper, and the page each case starts with, its print.</summary>
         static void AssignPrints(List<(Lang, List<DayData>)> built)
         {
             foreach (var (l, days) in built)
@@ -283,8 +271,8 @@ namespace DontCallMe.Editor.UI
                     foreach (var v in d.variants)
                         foreach (var p in v.papers)
                         {
-                            var print = LoadPrint(PrintName(l, d.day, $"{v.id}_{p.outcome}"));
-                            if (print != null && p.print != print)
+                            string print = PrintFor(PrintName(l, d.day, $"{v.id}_{p.outcome}"));
+                            if ((p.print ?? "") != print)
                             {
                                 p.print = print;
                                 changed = true;
@@ -292,15 +280,17 @@ namespace DontCallMe.Editor.UI
                         }
                     if (changed)
                         EditorUtility.SetDirty(d);
-                    var room = d.variants.Count > 0 ? d.variants[0].room : null;
-                    if (HasOwnIssue(l, d.day) && room != null)
+                    // The page a case shows when the day before was not played is one of that day's papers, or the day's own.
+                    var eve = days.Find(x => x != null && x.day == d.day - 1);
+                    foreach (var v in d.variants)
                     {
-                        var issue = LoadPrint(PrintName(l, d.day, "issue"));
-                        if (issue != null && room.newspaper.print != issue)
-                        {
-                            room.newspaper.print = issue;
-                            EditorUtility.SetDirty(room);
-                        }
+                        var page = v.room.newspaper;
+                        var paper = eve?.variants.SelectMany(w => w.papers).FirstOrDefault(p => p.headline == page.headline && p.subhead == page.subhead);
+                        string issue = paper != null ? paper.print ?? "" : HasOwnIssue(l, d.day) ? PrintFor(PrintName(l, d.day, "issue")) : "";
+                        if ((page.print ?? "") == issue)
+                            continue;
+                        page.print = issue;
+                        EditorUtility.SetDirty(v.room);
                     }
                 }
         }
@@ -480,6 +470,22 @@ namespace DontCallMe.Editor.UI
         static NewsItem News(string title, string text) => new NewsItem { title = title, text = text };
 
         /// <summary>
+        /// Gives a case's front pages their press photo (Tools/ArtGen/news_photos.py, StreamingAssets/Photos). It shows what
+        /// the case is about and is true whichever way the case went.
+        /// </summary>
+        static List<EndPaper> WithPhoto(string photo, string caption, List<EndPaper> papers)
+        {
+            foreach (var paper in papers)
+            {
+                paper.photo = photo;
+                paper.photoCaption = caption + " " + PhotoCredit;
+            }
+            return papers;
+        }
+
+        static string PhotoCredit => L("Photo: Seoul Daily", "사진: 서울데일리");
+
+        /// <summary>
         /// The front page of a day's paper when no earlier day was played (the Room scene opened
         /// directly); otherwise yesterday's case, as it went, takes its place.
         /// </summary>
@@ -488,6 +494,8 @@ namespace DontCallMe.Editor.UI
             var n = room.newspaper;
             n.headline = paper.headline;
             n.subhead = paper.subhead;
+            n.photo = paper.photo;
+            n.caption = paper.photoCaption;
             n.body = new List<string>(paper.body.Split(new[] { "\n\n" }, StringSplitOptions.RemoveEmptyEntries));
         }
 

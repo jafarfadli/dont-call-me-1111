@@ -18,13 +18,12 @@ Shader "Hidden/DontCallMe/InkComposite"
         _CreaseStrength ("Crease Line Strength", Range(0, 1)) = 0.85
         _IdStrength ("Material Outline Strength", Range(0, 1)) = 0.9
         _InkVariation ("Ink Density Variation", Range(0, 1)) = 0.3
-        _GrainTex ("Grain (R fine, GB smooth)", 2D) = "gray" {}
+        _GrainTex ("Grain (R fine, G smooth)", 2D) = "gray" {}
         _GrainStrength ("Grain Strength", Range(0, 1)) = 0.1
         _FadeStart ("Line Fade Start (m)", Float) = 14
         _FadeEnd ("Line Fade End (m)", Float) = 40
         _PaperTint ("Paper Tint", Color) = (1, 0.985, 0.955, 1)
         _HighlightColor ("Highlight Outline (A = strength)", Color) = (1, 0.82, 0.25, 0.95)
-        _HighlightWidth ("Highlight Radius (px at 1080p)", Range(0.5, 8)) = 1
     }
 
     SubShader
@@ -62,8 +61,13 @@ Shader "Hidden/DontCallMe/InkComposite"
             float _FadeEnd;
             half4 _PaperTint;
             half4 _HighlightColor;
-            float _HighlightWidth;
             float _DCM_HighlightPulse;
+            // How many things are marked right now (Highlights): with none, their outline is not looked for.
+            float _DCM_Highlights;
+
+            // The picture's own size, which is smaller than the screen when the game draws it smaller to stay
+            // smooth (SmoothFrames).
+            #define PICTURE _ScaledScreenParams.xy
 
             static const int2 Ring[8] = { int2(-1, -1), int2(0, -1), int2(1, -1), int2(-1, 0), int2(1, 0), int2(-1, 1), int2(0, 1), int2(1, 1) };
 
@@ -97,8 +101,7 @@ Shader "Hidden/DontCallMe/InkComposite"
             // Bilinear read centred on a pixel corner: averages the 2x2 block around it.
             float3 NormalBetween(float2 pixelCorner)
             {
-                float2 uv = pixelCorner / _ScreenParams.xy;
-                return SampleSceneNormals(uv, sampler_LinearClamp);
+                return SampleSceneNormals(pixelCorner / PICTURE, sampler_LinearClamp);
             }
 
             half4 InkFragment(Varyings input) : SV_Target
@@ -107,9 +110,9 @@ Shader "Hidden/DontCallMe/InkComposite"
                 float2 uv = input.texcoord;
                 half4 color = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_PointClamp, uv);
 
-                int2 size = int2(_ScreenParams.xy);
-                int2 pix = int2(uv * _ScreenParams.xy);
-                int r = max(1, (int)round(_Thickness * _ScreenParams.y / 1080.0));
+                int2 size = int2(PICTURE);
+                int2 pix = int2(uv * PICTURE);
+                int r = max(1, (int)round(_Thickness * PICTURE.y / 1080.0));
 
                 float wC = InvDepthAt(pix, size);
                 float2 corner = float2(pix) + 1.0;
@@ -120,16 +123,20 @@ Shader "Hidden/DontCallMe/InkComposite"
                 float idC = abs(rawC);
                 float idDiff = 0.0;
                 float wMax = wC;
+                bool markedC = Marked(rawC);
+                half glow = 0.0h;
                 [unroll] for (int i = 0; i < 8; i++)
                 {
                     int2 q = pix + Ring[i] * r;
+                    float raw = InkIdAt(q, size);
                     w[i] = InvDepthAt(q, size);
                     wMax = max(wMax, w[i]);
                     if (wC > 0.0 && w[i] > 0.0)
                     {
                         normalDiff = max(normalDiff, 1.0 - dot(nC, NormalBetween(corner + float2(Ring[i] * r))));
-                        idDiff = max(idDiff, abs(abs(InkIdAt(q, size)) - idC));
+                        idDiff = max(idDiff, abs(abs(raw) - idC));
                     }
+                    glow = Marked(raw) != markedC ? 1.0h : glow;
                 }
                 // Opposite pairs: (0,7) (1,6) (2,5) (3,4)
                 float lap = max(max(abs(w[0] + w[7] - 2.0 * wC), abs(w[1] + w[6] - 2.0 * wC)),
@@ -143,27 +150,23 @@ Shader "Hidden/DontCallMe/InkComposite"
                 half fade = 1.0 - saturate((eyeDepth - _FadeStart) / max(_FadeEnd - _FadeStart, 1e-3));
 
                 // Brush feel: ink density drifts slowly across the frame.
-                float aspect = _ScreenParams.x / _ScreenParams.y;
+                float aspect = PICTURE.x / PICTURE.y;
                 half density = SAMPLE_TEXTURE2D_LOD(_GrainTex, sampler_GrainTex, uv * float2(aspect, 1.0) * 0.35, 0).g;
                 half ink = saturate(max(max(depthEdge, creaseEdge), idEdge)) * fade * lerp(1.0h - _InkVariation, 1.0h, density);
 
                 color.rgb = lerp(color.rgb, _InkColor.rgb, ink * _InkColor.a);
 
                 // Things the player can use: a thin bright line along the silhouette with a faint edge.
-                bool markedC = Marked(rawC);
-                int r2 = max(1, (int)round(_HighlightWidth * _ScreenParams.y / 1080.0));
-                half glow = 0.0h;
-                [unroll] for (int j = 0; j < 8; j++)
+                [branch] if (_DCM_Highlights > 0.5)
                 {
-                    if (Marked(InkIdAt(pix + Ring[j] * r2, size)) != markedC)
-                        glow = 1.0h;
-                    else if (Marked(InkIdAt(pix + Ring[j] * (r2 + 1), size)) != markedC)
-                        glow = max(glow, 0.3h);
+                    half edge = 0.0h;
+                    [unroll] for (int j = 0; j < 8; j++)
+                        edge = Marked(InkIdAt(pix + Ring[j] * (r + 1), size)) != markedC ? 0.3h : edge;
+                    glow = max(glow, edge);
+                    color.rgb = lerp(color.rgb, _HighlightColor.rgb, glow * _HighlightColor.a * lerp(0.45h, 1.0h, saturate(_DCM_HighlightPulse)));
                 }
-                color.rgb = lerp(color.rgb, _HighlightColor.rgb, glow * _HighlightColor.a * lerp(0.45h, 1.0h, saturate(_DCM_HighlightPulse)));
 
-                float2 grainUV = uv * _ScreenParams.xy * _GrainTex_TexelSize.xy;
-                half grain = SAMPLE_TEXTURE2D(_GrainTex, sampler_GrainTex, grainUV).r;
+                half grain = SAMPLE_TEXTURE2D(_GrainTex, sampler_GrainTex, uv * PICTURE * _GrainTex_TexelSize.xy).r;
                 color.rgb *= 1.0 + (grain - 0.5) * 2.0 * _GrainStrength;
                 color.rgb *= _PaperTint.rgb;
                 return color;

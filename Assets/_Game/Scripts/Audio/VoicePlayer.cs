@@ -1,3 +1,4 @@
+using DontCallMe.Data;
 using UnityEngine;
 
 namespace DontCallMe.Audio
@@ -10,6 +11,8 @@ namespace DontCallMe.Audio
     {
         static VoicePlayer instance;
         AudioSource source;
+        /// <summary>The line on the air: decoded when it is said, and out of memory when the next one starts.</summary>
+        AudioClip said;
 
         public static bool IsSpeaking => instance != null && instance.source.isPlaying;
 
@@ -37,22 +40,36 @@ namespace DontCallMe.Audio
         void OnDestroy()
         {
             GameSettings.Changed -= Apply;
+            Forget();
             if (instance == this)
                 instance = null;
         }
 
         void Apply() => source.volume = GameSettings.Voice;
 
-        /// <summary>Plays the clip and returns how long it lasts (0 without a clip).</summary>
-        public static float Play(AudioClip clip)
+        /// <summary>Says the line and returns how long it lasts (0 without its sound: it is then only read).</summary>
+        public static float Play(VoiceBank.Entry line)
         {
-            if (clip == null)
+            var samples = VoicePacks.Decode(line, out int rate);
+            if (samples == null || samples.Length == 0)
                 return 0f;
             var v = Instance;
-            v.source.Stop();
-            v.source.clip = clip;
+            v.Forget();
+            v.said = AudioClip.Create(line.voice, samples.Length, 1, rate, false);
+            v.said.SetData(samples, 0);
+            v.source.clip = v.said;
             v.source.Play();
-            return clip.length;
+            return v.said.length;
+        }
+
+        void Forget()
+        {
+            if (said == null)
+                return;
+            source.Stop();
+            source.clip = null;
+            Destroy(said);
+            said = null;
         }
 
         public static void Stop()

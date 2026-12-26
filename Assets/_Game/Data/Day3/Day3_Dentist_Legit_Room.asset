@@ -20,8 +20,8 @@ MonoBehaviour:
     headline: Fake "landlord's son" calls tenants on rent day
     subhead: The landlord was at home all along. Tenants who checked their lease
       kept their rent.
-    photo: {fileID: 2800000, guid: 4c63c0d2cf38942db834f06de02c655f, type: 3}
-    caption: 'Before any transfer, the bank shows who really gets the money. Photo:
+    photo: villas
+    caption: 'A villa in Mangwon-dong. Most tenants here pay by bank transfer. Photo:
       Seoul Daily'
     body:
     - A man claiming to be the son of a Mangwon-dong landlord phoned tenants on rent
@@ -31,14 +31,14 @@ MonoBehaviour:
       at home, fixing the light on the second floor. "My son''s number is in every
       lease," he said. "And the rent account only changes when I write it down."'
     - Police say the account the caller gave, Hanbit Bank 620-118-449027, belongs
-      to a woman who sold her bank book online. Anyone called by 010-4127-8830 should
+      to a woman who sold her account online. Anyone called by 010-4127-8830 should
       report it to 112.
     warningTitle: A DEPOSIT FOR YOUR APPOINTMENT?
     warningText: Clinics, salons and restaurants do take no-show deposits, and booking
       lists leak. A caller who knows your appointment proves little, and a payment
       company's virtual account does not say whose it is. What did you arrange yourself?
       Check your own notes.
-    print: {fileID: 0}
+    print: T_Paper_D2_scam_Refuse
     local:
     - title: Booking app leak
       text: The clinic booking app DocDay says the names, phone numbers and appointment
@@ -118,8 +118,8 @@ MonoBehaviour:
       value: 02-555-0181
       isFact: 1
       factKind: 0
-    body: 'Safety inspection this month: Wednesday 14 October. Our inspectors carry
-      an ID card and never ask for money.'
+    body: 'Next safety inspection: Wednesday 14 October. Our inspectors carry an
+      ID card and never ask for money.'
     stamp: stamp_paid
     image: {fileID: 0}
   - title: Delivery slip
@@ -158,7 +158,7 @@ MonoBehaviour:
     stamp: 
     image: {fileID: 2800000, guid: c000f9c1281a04bc39bbbcf431f2acba, type: 3}
   calendar:
-    title: "Happy Pharmacy calendar \xB7 October"
+    title: "Wall calendar \xB7 October"
     image: {fileID: 2800000, guid: 25ea0bb3b624744ddbc8a5694a1d99cd, type: 3}
     todayLabel: 'Today: Thursday 8 October'
     today: 8

@@ -98,6 +98,10 @@ namespace DontCallMe.UI
         ModalView modal;
         VisualElement endingCard;
         VisualElement card;
+        /// <summary>What the day card's and the case file's one click does; Enter does it too, and Space on the day card.</summary>
+        Action cardGo;
+        bool cardGoOnSpace;
+        float cardGoFrom;
         PauseMenuView pauseMenu;
         // Not serialized: after a script reload in Play mode the views are gone and must not be touched.
         [System.NonSerialized] bool built;
@@ -287,6 +291,9 @@ namespace DontCallMe.UI
                 Back();
 
             var kb = Keyboard.current;
+            if (kb != null && card != null && cardGo != null && modal == null && !Paused && Time.unscaledTime > cardGoFrom &&
+                (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame || cardGoOnSpace && kb.spaceKey.wasPressedThisFrame))
+                cardGo();
             if (kb == null || typing || modal != null || endingCard != null || card != null || Paused)
                 return;
             if (kb.spaceKey.wasPressedThisFrame && director != null && director.IsCallActive)
@@ -429,11 +436,24 @@ namespace DontCallMe.UI
             var view = new DayCardView(day, intro, extraLines, () =>
             {
                 card = null;
+                cardGo = null;
                 onDone?.Invoke();
             });
             card = view.Root;
+            GoWith(view.Close, true);
             overlayLayer.Add(view.Root);
             return view;
+        }
+
+        /// <summary>
+        /// The keys for a card with one way on. Space also skips the caller's lines, so the case file, which
+        /// comes up at the end of one, only listens to Enter; and no key counts in a card's first moment.
+        /// </summary>
+        void GoWith(Action go, bool space)
+        {
+            cardGo = go;
+            cardGoOnSpace = space;
+            cardGoFrom = Time.unscaledTime + 0.6f;
         }
 
         /// <summary>The CASE OPENED file; <paramref name="onStart"/> runs when the player starts investigating.</summary>
@@ -443,9 +463,11 @@ namespace DontCallMe.UI
             var view = new CaseCardView(day, info, caller, callerTitle, () =>
             {
                 card = null;
+                cardGo = null;
                 onStart?.Invoke();
             });
             card = view.Root;
+            GoWith(view.Start, false);
             overlayLayer.Add(view.Root);
             // The guide's note explains the case file, so it stays in the light, over the file's shade.
             Tutorial.Root.BringToFront();
@@ -518,6 +540,7 @@ namespace DontCallMe.UI
             ClueEvents.Raise(ClueEvent.PanelOpened, id.ToString());
             p.Root.EnableInClassList("room-panel--guided", LeftColumnInUse);
             panelLayer.Add(p.Root);
+            Hud.KeepClearOfPanel(true);
             dim.AddToClassList("dim--on");
             p.Root.schedule.Execute(() => p.Root.AddToClassList("room-panel--open")).ExecuteLater(20);
             p.OnOpen();
@@ -531,6 +554,7 @@ namespace DontCallMe.UI
             var p = openPanel;
             openPanel = null;
             p.OnClose();
+            Hud.KeepClearOfPanel(false);
             dim.RemoveFromClassList("dim--on");
             p.Root.RemoveFromClassList("room-panel--open");
             p.Root.schedule.Execute(() => p.Root.RemoveFromHierarchy()).ExecuteLater(220);
@@ -714,7 +738,7 @@ namespace DontCallMe.UI
             if (root?.panel == null || InputLocked)
                 return;
             var panelPos = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(screenPosition.x, Screen.height - screenPosition.y));
-            Hud.ShowPrompt(Loc.T(text), panelPos, reach);
+            Hud.ShowPrompt(text, panelPos, reach);
         }
 
         public void HidePrompt() => Hud?.HidePrompt();

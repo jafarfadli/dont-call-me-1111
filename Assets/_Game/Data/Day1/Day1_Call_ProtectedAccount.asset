@@ -73,8 +73,8 @@ MonoBehaviour:
       prompt: How do you answer?
       patienceSeconds: 45
       a:
-        label: Busan? I've been home all day.
-        playerLine: Busan? I've been home all day.
+        label: Busan? I've been in Seoul all day.
+        playerLine: Busan? I've been in Seoul all day.
         next: story
       b:
         label: How do I know you're really from Nuri Bank?
@@ -268,8 +268,8 @@ MonoBehaviour:
       voice: 
       redFlag: 
       rule: 0
-    consequence: The caller gave up at five. You lost nothing, but you never decided
-      and nobody reported the number.
+    consequence: The caller gave up at five. You lost nothing, but you never decided,
+      and you never reported the number.
   - id: go_along
     verdict: 0
     timedOut: 0
@@ -297,8 +297,8 @@ MonoBehaviour:
       voice: 
       redFlag: 
       rule: 0
-    consequence: The 1,200,000 won went to Jeong Miran's account and was withdrawn
-      within minutes. Nuri Bank has no "protected accounts".
+    consequence: The 1,200,000 won went to Jeong Miran's account and was gone within
+      minutes. Nuri Bank has no "protected accounts".
   actions:
   - kind: 0
     target: 110-900-551207

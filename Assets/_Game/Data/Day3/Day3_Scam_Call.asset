@@ -26,8 +26,8 @@ MonoBehaviour:
     text: '"I''m from Hangang Express''s customs desk."'
     truth: 0
     note: 'False. Hangang Express has one number, 1588-5520, on your delivery slip.
-      1588-5502 is one digit off and belongs to KR Clearance Service. Knowing your
-      order proves nothing: AliStar leaked it.'
+      1588-5502 swaps its last two digits and belongs to KR Clearance Service. Knowing
+      your order proves nothing: AliStar leaked it.'
     trick: borrowed_name
   - id: held
     text: '"Your monitor is held at customs for unpaid duty."'
@@ -241,7 +241,7 @@ MonoBehaviour:
     moneyDelta: 0
     lines: []
     consequence: You hung up. Your monitor had cleared customs with its taxes paid,
-      and 1588-5502 is one digit off Hangang Express's real number.
+      and 1588-5502 is Hangang Express's real number with the last two digits swapped.
   - id: timeout
     verdict: 1
     timedOut: 1

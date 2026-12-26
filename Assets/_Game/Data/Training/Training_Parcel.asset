@@ -175,8 +175,8 @@ MonoBehaviour:
     kind: Delivery scam
     title: A parcel held at the depot
     instead: 'Never open a link from a call or a text. The number that called, 1588-5502,
-      is one digit off Hangang Express''s real 1588-5520: check your parcel in the
-      courier''s own app.'
+      is Hangang Express''s real 1588-5520 with the last two digits swapped: check
+      your parcel in the courier''s own app.'
     rules: 07000000
     callbacks:
     - label: The number that called you

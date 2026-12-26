@@ -20,8 +20,8 @@ MonoBehaviour:
     headline: '"Pay now or we cut your gas"'
     subhead: Fake billing calls go after people who live alone. A few quick checks
       stop them.
-    photo: {fileID: 2800000, guid: 4c63c0d2cf38942db834f06de02c655f, type: 3}
-    caption: 'Before any transfer, the bank shows who really gets the money. Photo:
+    photo: gas_meter
+    caption: 'A gas meter in Mangwon-dong. Inspectors never collect money. Photo:
       Seoul Daily'
     body:
     - Callers claiming to be from gas, power and phone companies are telling residents
@@ -38,7 +38,7 @@ MonoBehaviour:
       for a transfer. Before you pay a caller, check who owns the number and the
       account, what your own bill and your bank history say, and what people you
       know have written.
-    print: {fileID: 2800000, guid: f26e4f204f6594eceab76ef7e1d1fce3, type: 3}
+    print: T_Paper_D0_issue
     local:
     - title: Holiday today
       text: Banks, public offices and customer centres are closed for the substitute
@@ -119,8 +119,8 @@ MonoBehaviour:
       value: 02-555-0181
       isFact: 1
       factKind: 0
-    body: 'Safety inspection this month: Wednesday 14 October. Our inspectors carry
-      an ID card and never ask for money.'
+    body: 'Next safety inspection: Wednesday 14 October. Our inspectors carry an
+      ID card and never ask for money.'
     stamp: stamp_paid
     image: {fileID: 0}
   - title: Delivery slip
@@ -143,23 +143,8 @@ MonoBehaviour:
       1588-5520.'
     stamp: 
     image: {fileID: 0}
-  - title: "Receipt \xB7 5 Oct"
-    kind: 2
-    issuer: DAILY 24 Mangwon
-    fields:
-    - label: Total
-      value: 5,850 won
-      isFact: 0
-      factKind: 6
-    - label: Card
-      value: Nuri ****0921
-      isFact: 0
-      factKind: 6
-    body: 
-    stamp: 
-    image: {fileID: 2800000, guid: c000f9c1281a04bc39bbbcf431f2acba, type: 3}
   calendar:
-    title: "Happy Pharmacy calendar \xB7 October"
+    title: "Wall calendar \xB7 October"
     image: {fileID: 2800000, guid: 25ea0bb3b624744ddbc8a5694a1d99cd, type: 3}
     todayLabel: 'Today: Monday 5 October'
     today: 5

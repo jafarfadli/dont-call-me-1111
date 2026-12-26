@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DontCallMe.Audio;
 using DontCallMe.Data;
 using DontCallMe.Player;
+using DontCallMe.Rendering;
 using DontCallMe.UI;
 using UnityEngine;
 
@@ -75,14 +76,21 @@ namespace DontCallMe.Flow
 
         void Start()
         {
-            // The room's own quiet: the flat, the street beyond the window.
-            Sfx.Ambience(Sfx.RoomTone, 0.8f);
             if (SceneFlow.Training)
             {
+                Sfx.Ambience(Sfx.RoomTone, 0.8f);
+                // Day 1's own front page, in the game's language.
+                DeskPaper.Show(DayCatalog.Load()?.Get(1)?.variants[0].room.newspaper.print, this);
                 // The room hosts a Training session instead of a day: same desk, same phone.
                 gameObject.AddComponent<TrainingDirector>().Begin(ui, director, player, music, calmLoop, tenseLoop, seat);
                 return;
             }
+            int number = Prepare() != null ? Plan.day.day : GameRun.FirstDay;
+            var light = FindAnyObjectByType<Daylight>();
+            if (light != null)
+                light.Set(number);
+            // The room's own quiet (the flat, the street beyond the window), or the rain at the window.
+            Sfx.Ambience(Daylight.Rains(number) ? Sfx.Rain : Sfx.RoomTone, 0.8f);
             if (autoStart)
                 Begin();
         }
@@ -153,7 +161,9 @@ namespace DontCallMe.Flow
             clues = new ClueTracker(Plan.variant.clues);
             // A little glockenspiel figure in the investigation music's key each time a clue is found.
             clues.Found += _ => Sfx.Play(Sfx.Clue, 0.8f);
-            ShowPaperOnDesk(Plan.room.newspaper.print);
+            DeskPaper.Show(Plan.room.newspaper.print, this);
+            NewsPhoto.Want(Plan.room.newspaper.photo);
+            VoicePacks.Want(new[] { Conv });
             GameClock.DayLabel = today.shortLabel;
             ui.Hud.SetDayLabel(today.shortLabel);
             GameClock.Start(today.startTime);
@@ -253,23 +263,6 @@ namespace DontCallMe.Flow
             return hints;
         }
 
-        /// <summary>The folded paper on the desk shows today's issue (its front page is yesterday's case).</summary>
-        static void ShowPaperOnDesk(Texture2D print)
-        {
-            var paper = print != null ? GameObject.Find("INT_Newspaper") : null;
-            if (paper == null)
-                return;
-            foreach (var r in paper.GetComponentsInChildren<Renderer>())
-            {
-                if (r.name != "News_Front")
-                    continue;
-                var block = new MaterialPropertyBlock();
-                r.GetPropertyBlock(block);
-                block.SetTexture("_BaseMap", print);
-                r.SetPropertyBlock(block);
-            }
-        }
-
         /// <summary>The echoes' chat messages start out unread.</summary>
         void MarkUnread()
         {
@@ -310,6 +303,10 @@ namespace DontCallMe.Flow
             ui.ShowCaseCard(Plan.day.day, conv.caseInfo, conv.caller, who, () => go = true);
             while (!go)
                 yield return null;
+            ui.NotebookView?.OpenCase();
+            // The next morning's paper has a photo of this case.
+            if (Plan.variant.papers.Count > 0)
+                NewsPhoto.Want(Plan.variant.papers[0].photo);
 
             GameClock.Running = true;
             deadline = GameClock.Parse(conv.caseInfo.deadline);

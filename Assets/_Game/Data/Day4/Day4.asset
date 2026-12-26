@@ -134,7 +134,10 @@ MonoBehaviour:
         share."'
       verdictNote: You hung up. The real Yuna had just sent you a photo from her
         own phone.
-      print: {fileID: 0}
+      photo: videocall
+      photoCaption: 'A video call. Software can put anyone''s face on a caller. Photo:
+        Seoul Daily'
+      print: 
     - outcome: 0
       headline: 650,000 won for a bag that was never stolen
       subhead: A Mangwon student paid her "friend's" hotel. Her friend was in a ramen
@@ -158,7 +161,10 @@ MonoBehaviour:
         share."'
       verdictNote: 'Her own chat had the answer: Yuna had sent a photo from her own
         phone at 15:58.'
-      print: {fileID: 0}
+      photo: videocall
+      photoCaption: 'A video call. Software can put anyone''s face on a caller. Photo:
+        Seoul Daily'
+      print: 
     - outcome: 3
       headline: The face was hers. The call was not.
       subhead: Students in Mapo were video-called by copied faces on Hangul Day.
@@ -179,7 +185,10 @@ MonoBehaviour:
         share."'
       verdictNote: Nothing was sent, but you never decided. A wave, or one look at
         your chat, would have told you.
-      print: {fileID: 0}
+      photo: videocall
+      photoCaption: 'A video call. Software can put anyone''s face on a caller. Photo:
+        Seoul Daily'
+      print: 
     ruleTitle: A face can be copied too
     rule: A friend's face on a video call can be faked from her public videos. Watch
       the lips against the voice, ask for a slow wave in front of the face, and ask
@@ -290,9 +299,12 @@ MonoBehaviour:
         Police advise friends to do two things before sending money:
         ask for a slow wave in front of the face, and look for a message from the
         friend''s own account. "If both are right, help," an officer said.'
-      verdictNote: 'It really was Yuna, and you checked: her face held when she waved,
-        and her own message explained the strange number.'
-      print: {fileID: 0}
+      verdictNote: 'It really was Yuna: her lips matched her voice, and her own message
+        explained the strange number.'
+      photo: videocall
+      photoCaption: 'A video call. Software can put anyone''s face on a caller. Photo:
+        Seoul Daily'
+      print: 
     - outcome: 1
       headline: '"She hung up on me": when the real friend calls'
       subhead: A student robbed in Fukuoka could not convince her best friend.
@@ -303,17 +315,20 @@ MonoBehaviour:
 
 
         "She hung up," she said. "I
-        don''t blame her. But I had written it in our chat before I called." Her
-        cousin borrowed the money from the hotel''s owner.
+        don''t blame her. But I had written it in our chat before I called." In the
+        end the hotel let them pay at check-out.
 
 
-        Police advise
-        friends to do two things before sending money: ask for a slow wave in front
-        of the face, and look for a message from the friend''s own account. "If both
-        are right, help," an officer said.'
+        Police advise friends
+        to do two things before sending money: ask for a slow wave in front of the
+        face, and look for a message from the friend''s own account. "If both are
+        right, help," an officer said.'
       verdictNote: 'This one was real: her lips matched her voice, and she had written
         in your chat that she would call from Somin''s phone.'
-      print: {fileID: 0}
+      photo: videocall
+      photoCaption: 'A video call. Software can put anyone''s face on a caller. Photo:
+        Seoul Daily'
+      print: 
     - outcome: 3
       headline: The room went at five
       subhead: A student in Fukuoka waited on the line for a friend who never decided.
@@ -333,10 +348,13 @@ MonoBehaviour:
         the friend''s own account. "If both are right, help," an officer said.'
       verdictNote: It really was Yuna, and the answer was in your chat and on her
         face. Deciding in time matters too.
-      print: {fileID: 0}
+      photo: videocall
+      photoCaption: 'A video call. Software can put anyone''s face on a caller. Photo:
+        Seoul Daily'
+      print: 
     ruleTitle: Test the face, then help
-    rule: 'The same checks clear a real call: her lips matched her voice, her hand
-      covered her face, and she had written in your chat herself.'
+    rule: 'The same checks clear a real call: lips that match the voice, a hand that
+      covers the face as it passes, and a message she wrote in your chat herself.'
     ruleSource: Seoul Daily, 10 Oct
   echoes:
   - afterDay: 3
@@ -347,7 +365,7 @@ MonoBehaviour:
     from: hangang
     sender: Hangang Express
     avatar: av_courier
-    when: Today 10:12
+    when: Today 14:20
     title: 
     text: '[Hangang Express] Delivered: monitor, left at the door of 302.'
     amount: 0
@@ -364,7 +382,7 @@ MonoBehaviour:
     from: hangang
     sender: Hangang Express
     avatar: av_courier
-    when: Today 10:12
+    when: Today 14:20
     title: 
     text: '[Hangang Express] Delivered: monitor, left at the door of 302.'
     amount: 0
@@ -402,7 +420,7 @@ MonoBehaviour:
     when: 
     title: 
     text: "Yesterday's \"customs\" call was a scam: the \u20A956,600 is gone. Your
-      monitor arrived this morning, its taxes long paid."
+      monitor arrived this afternoon, its taxes long paid."
     amount: 0
     outgoing: 0
     photoCaption: 
@@ -419,8 +437,8 @@ MonoBehaviour:
     avatar: 
     when: 
     title: 
-    text: 'Your monitor arrived this morning. Nothing was ever due: yesterday''s
-      caller was one digit off the courier''s number.'
+    text: 'Your monitor arrived this afternoon. Nothing was ever due: yesterday''s
+      caller used the courier''s number with two digits swapped.'
     amount: 0
     outgoing: 0
     photoCaption: 
@@ -438,7 +456,7 @@ MonoBehaviour:
     when: 
     title: 
     text: Yesterday's "customs" caller gave up at five. Your monitor arrived this
-      morning anyway.
+      afternoon anyway.
     amount: 0
     outgoing: 0
     photoCaption: 
@@ -455,7 +473,7 @@ MonoBehaviour:
     avatar: 
     when: 
     title: 
-    text: The duty went through in time. Your new monitor arrived this morning.
+    text: The duty went through in time. Your new monitor arrived this afternoon.
     amount: 0
     outgoing: 0
     photoCaption: 
@@ -472,7 +490,8 @@ MonoBehaviour:
     avatar: 
     when: 
     title: 
-    text: 'The duty wasn''t paid in time: your monitor is on its way back to Incheon.'
+    text: 'The duty wasn''t paid in time: your monitor is on its way back to the
+      seller.'
     amount: 0
     outgoing: 0
     photoCaption: 
@@ -541,8 +560,8 @@ MonoBehaviour:
     avatar: 
     when: 
     title: 
-    text: "Yesterday's \"clinic\" never had your booking: the \u20A930,000 went to
-      a stranger. Your real appointment is still on the 22nd."
+    text: "Yesterday's \"clinic\" was not your clinic: the \u20A930,000 went to a
+      stranger. Your real appointment is still on the 22nd."
     amount: 0
     outgoing: 0
     photoCaption: 
@@ -595,7 +614,7 @@ MonoBehaviour:
     avatar: 
     when: 
     title: 
-    text: The wisdom tooth came out last night. Soup for lunch again today.
+    text: The wisdom tooth came out last night. Soup for lunch today.
     amount: 0
     outgoing: 0
     photoCaption: 
@@ -629,9 +648,11 @@ MonoBehaviour:
     avatar: pt_landlord
     when: Wed 13:40
     title: 
-    text: "Thank you all for keeping the stairs so clean! I'm fixing the light on
-      the second floor now. See you at the water tank cleaning tomorrow. \u2013 Choi,
-      1F"
+    text: 'Thank you all for keeping the stairs so clean! I''m fixing the light on
+      the second floor now. See you at the water tank cleaning tomorrow.
+
+      -
+      Choi, 1F'
     amount: 0
     outgoing: 0
     photoCaption: 
@@ -665,10 +686,12 @@ MonoBehaviour:
     avatar: pt_landlord
     when: Wed 08:10
     title: 
-    text: "Good morning everyone. I'm going into Severance Hospital today for my
-      knee, back next week. My son Hyunwoo will look after the building and collect
-      this month's rent: Nuri Bank 110-771-202358 (Choi Hyunwoo). He'll call you
-      today. Thank you! \u2013 Choi, 1F"
+    text: 'Good morning everyone. I''m going into Mangwon General Hospital today
+      for my knee, back next week. My son Hyunwoo will look after the building and
+      collect this month''s rent: Nuri Bank 110-771-202358 (Choi Hyunwoo). He''ll
+      call you today. Thank you!
+
+      - Choi, 1F'
     amount: 0
     outgoing: 0
     photoCaption: 
@@ -720,9 +743,11 @@ MonoBehaviour:
     avatar: pt_landlord
     when: Wed 19:02
     title: 
-    text: "Everyone: someone is calling tenants pretending to be my son. I am NOT
+    text: 'Everyone: someone is calling tenants pretending to be my son. I am NOT
       in hospital, and the rent account has NOT changed: Nuri Bank 110-771-209944,
-      as always. \u2013 Choi, 1F"
+      as always.
+
+      - Choi, 1F'
     amount: 0
     outgoing: 0
     photoCaption: 
@@ -1443,7 +1468,7 @@ MonoBehaviour:
     notify: 0
   - afterDay: 1
     scenario: sale
-    truth: 0
+    truth: 2
     outcomes: 15
     kind: 4
     from: 
@@ -1451,7 +1476,7 @@ MonoBehaviour:
     avatar: 
     when: Sat 10
     title: 
-    text: Monitor buyer comes at 11:00 (Neighbour Market, 60,000 won paid ahead)
+    text: Monitor buyer comes at 11:00 (Neighbour Market, 60,000 won to be paid ahead)
     amount: 0
     outgoing: 0
     photoCaption: 
@@ -1579,4 +1604,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Saturday 10 October
-  builtWith: 17
+  builtWith: 18

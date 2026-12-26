@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import atlas
 import pixel_people as pp
 import tex_prints
-from texlib import OUT as TEX_OUT, ROOT, Canvas, fbm, halftone, hexc, mix, shade, wobble
+from texlib import OUT as TEX_OUT, ROOT, Canvas, fbm, font_path, hexc, mix, shade, wobble
 
 UI_OUT = os.path.join(ROOT, "Assets", "_Game", "UI", "Sprites")
 
@@ -516,9 +516,15 @@ def menu_glyphs():
                 cv.line([(x + sx * 28, y + sy * 8), (x + sx * 28, y + sy * 24), (x + sx * 12, y + sy * 24)], K, 7)
         cv.poly([(x - 13, y - 9), (x + 13, y - 9), (x + 13, y + 9), (x - 13, y + 9)], fill=hexc("C99A5C") + (255,), outline=K, width=5)
 
+    def save_picture(cv, x, y):
+        # An arrow down into a tray.
+        cv.line([(x, y - 28), (x, y + 8)], K, 7)
+        cv.line([(x - 14, y - 5), (x, y + 9), (x + 14, y - 5)], K, 7)
+        cv.line([(x - 27, y + 8), (x - 27, y + 26), (x + 27, y + 26), (x + 27, y + 8)], K, 7)
+
     for name, fn in (("ic_music", music), ("ic_sfx", speaker), ("ic_voice", mic), ("ic_mouse", mouse), ("ic_clock", clock),
                      ("ic_pause", pause), ("ic_play", play), ("ic_gear", gear), ("ic_exit", exit_door), ("ic_check", check),
-                     ("ic_cross", cross), ("ic_case", case), ("ic_globe", globe), ("ic_screen", screen)):
+                     ("ic_cross", cross), ("ic_case", case), ("ic_globe", globe), ("ic_screen", screen), ("ic_save", save_picture)):
         glyph(name, fn)
 
 
@@ -603,7 +609,7 @@ def title_logo():
     """The title, DON'T / CALL ME!, as a chunky inked sticker: cream letters with a thick ink line,
     a red offset shadow with halftone dots, and a ringing red handset jumping off the corner."""
     ss = 2
-    font_file = os.path.join(ROOT, "Assets", "_Game", "UI", "Fonts", "DoHyeon-Regular.ttf")
+    font_file = font_path("DoHyeon-Regular.ttf")
     cream, red, dark_red = (248, 239, 218, 255), hexc("C9483A") + (255,), hexc("8E2E24") + (255,)
     ink = INK + (255,)
     stroke = 13 * ss
@@ -897,9 +903,9 @@ def documents():
         arr[..., 3] *= 0.88 + 0.12 * np.random.default_rng(3).random(arr.shape[:2])
         save(Image.fromarray(arr.astype(np.uint8), "RGBA").rotate(-8, expand=True, resample=Image.BICUBIC), name)
 
-    # Newspaper photo, the same one printed on the desk's paper.
-    from tex_prints import NEWS_INK, PAPER as NEWS_PAPER, phone_transfer_photo
-    save(halftone(phone_transfer_photo(600, 380), cell=4, dark=NEWS_INK, light=NEWS_PAPER), "news_photo")
+    # The newspaper's standing photo; the cases' own are in StreamingAssets (news_photos.py).
+    from news_photos import printed
+    save(printed("transfer", 900, 570).resize((600, 380), Image.LANCZOS), "news_photo")
 
 
 # ---------------------------------------------------------------- tiles

@@ -39,7 +39,7 @@ The UI (UI Toolkit) takes its art from this folder too. It reuses printed art fr
    Everything but the people is drawn in one style: flat colour, a wobbly ink line and a soft offset shadow, with halftone and grain for the retro print feel. No pixel art (a pixel-art phone and title were tried and dropped on 2026-10-01).
 2. **Unity** — menu **Tools → Don't Call Me → UI → Run UI Pipeline**. It imports the sprites with their borders, builds the font assets (with Hangul fallbacks), the panel settings (with text settings that wrap Korean between words) and the `UISkin`, and sets up the Room scene: EventSystem, `GameUI`, `Flow` (`DayDirector`, `CallDirector`, the music player), the `Interactor` on the player and an `Interactable` with a box collider on each object the player can use. Those are listed in `UIPipeline.Interactables`: the newspaper, the wall calendar, the desk drawer and the laptop. The wallet, the cork board and the notebook (`UIPipeline.Scenery`) stay as props. The art pipeline's scene step runs that last part as well.
 3. **Content** — **Tools → Don't Call Me → Content → Build Days** rewrites `Assets/_Game/Data/Day0..Day3` (per day, case and truth: the phone's contents, the directory of numbers and accounts the computer looks up, the room's newspaper, documents and calendar, the call, the clues, the next morning's papers and the rule, plus the echoes of earlier days) and `Resources/DayCatalog`. Every day is written twice: in English and, in a `ko` folder next to it, in Korean (listed in `Resources/DayCatalog_ko`).
-   **Tools → Don't Call Me → Content → Print Desk Newspapers** writes `Tools/ArtGen/papers.json` (every front page that lies on the desk the next day), runs `python3 Tools/ArtGen/tex_prints.py papers` to print each one in the opening paper's style to `Assets/_Game/Art/Textures/Papers/` (768 × 1050) and links the prints to their papers. Korean front pages (`"lang": "ko"`) print as a Korean edition, `T_Paper_D*_ko` (AppleMyungjo masthead, Apple SD Gothic Neo headline, Korean columns); Day 0's room gets its own print of its opening paper in both languages, and so does the Korean Day 1 room. `Remove Stale Art` leaves that folder alone.
+   **Tools → Don't Call Me → Content → Print Desk Newspapers** writes `Tools/ArtGen/papers.json` (every front page that lies on the desk the next day), runs `python3 Tools/ArtGen/tex_prints.py papers` to print each one in the opening paper's style, with its case's photo, as a JPEG in `Assets/StreamingAssets/Papers/` (768 × 1050), which the game fetches for the day being played, and writes the prints' names into their papers. Korean front pages (`"lang": "ko"`) print as a Korean edition, `T_Paper_D*_ko` (AppleMyungjo masthead, Apple SD Gothic Neo headline, Korean columns); Day 0's room gets its own print of its opening paper in both languages, and so does the Korean Day 1 room.
 4. **Audio and scenes** — voices and music come from `Tools/Audio` (see its README). **Tools → Don't Call Me → Scenes → Build Home and End Scenes** builds the title and next-morning scenes around the same bedroom (the End scene in morning light) and sets the build order Home, Room, End.
 
 **Tools → Don't Call Me → UI → Capture UI Tour** enters Play mode in English and saves a screenshot of every room panel and phone app, both lookups on the computer, and Day 1's call played twice (hang up, then send the money) to `Temp/UITour`. Failed checks are logged as `[UITour] FAILED`.
@@ -55,9 +55,10 @@ The UI (UI Toolkit) takes its art from this folder too. It reuses printed art fr
 | The phone and the hand that holds it (palm behind it, fingers and thumb in front) | `ui_art.py` (`phone_frame`, `phone_hand`) |
 | Call buttons, the slider's track, app tiles | `ui_art.py` (`call_buttons`, `icons`) |
 | The photos in the chats | `chat_photos.py` (writes `chat_*.png`) |
+| The newspaper's photos, one per case | `news_photos.py [name…]` (writes `Assets/StreamingAssets/Photos/*.png`, and `news_photo.png` for a paper without a case); then print the desk papers again |
 | The app icons, the web page's logo and favicon | `app_icon.py` (writes `Assets/_Game/UI/Icon` and `Assets/WebGLTemplates/DontCallMe`), then **Build → Set Up Icon and Splash** |
 | The title logo and the title menu's icons (the Start button is the green 9-slice button, scaled up) | `ui_art.py` (`title_logo`, `title_icons`) |
-| Fonts | `Assets/_Game/UI/Fonts` (OFL, with their licences); the pipeline's font step builds an asset for every `.ttf` there, with fallbacks from `UIPipeline.FallbacksFor`. Reimport a style sheet that names a new font asset once the asset exists |
+| Fonts | `Assets/_Game/UI/Fonts` (OFL, with their licences); the Korean ones are cut from the full fonts in `Tools/ArtGen/fonts` by `game_fonts.py`; the pipeline's font step builds an asset for every `.ttf` there, with fallbacks from `UIPipeline.FallbacksFor`. Reimport a style sheet that names a new font asset once the asset exists |
 
 ## The Story's sets and people
 
@@ -87,7 +88,9 @@ The Story scene (`Assets/_Game/Scenes/Story.unity`) is generated the same way, i
 | Where everything stands, desk items, cork board, posters, photos | `blender/bedroom_props.py` |
 | The view from the window (neighbour's rooftop, power lines, city) | `blender/bedroom_exterior.py`, backdrop painting in `tex_prints.backdrop` |
 | Reusable small props (paper, tape, frames, drawers, plants, fan, cat, interactables) | `blender/props.py` |
-| Printed art (newspaper, calendar, notes, photos, labels, posters, rug, clock) | `tex_prints.py` |
+| Printed art (newspaper, calendar, notes, photos, labels, posters, rug, clock) | `tex_prints.py` (the paper's weather box: `WEATHER`, by date) |
+| Each day's light and weather (sun, fill, rain, desk lamp) | `Assets/_Game/Scripts/Rendering/Daylight.cs` (the table `Days`); the rain's sheets and the lamp's light are put in the scene by `RoomArtPipeline.AddDaylight` (**Art → 7. Add The Days' Light**) |
+| The rain's look | `Assets/_Game/Art/Shaders/DCM_Rain.shader` and the four `M_Rain_*` materials in `Assets/_Game/Rendering` |
 | Atlas layouts shared by the textures and the UVs | `atlas.py` |
 | Surfaces (wood, plaster, vinyl floor, bedding, brick) and the wall paint with its stains | `tex_surfaces.py` (`WALL_FEATURES` places leaks, mould, grime and poster ghosts per wall) |
 | Pixel-art people | `pixel_people.py` |
@@ -98,9 +101,10 @@ The Story scene (`Assets/_Game/Scenes/Story.unity`) is generated the same way, i
 
 ## How the look works
 
-- `DontCallMe/Toon` shades in hard bands: shade (ambient), window fill, sunlight with hard shadows, plus banded SSAO for contact shadows and world-space hatching in shade.
+- `DontCallMe/Toon` shades in hard bands: shade (ambient), window fill, sunlight with hard shadows, plus banded SSAO (at half size) for contact shadows and world-space hatching in shade.
+- A set's still furniture is drawn in a few joined pieces (`MergeStatics`; `DontCallMe/InkShape` for the shadows and ink lines of all of it). The pipelines list the parts; after changing a prefab by hand run **Tools → Don't Call Me → Art → List Still Furniture**. See the technical plan, section 11.
 - The `DCM Ink` renderer feature on `PC_Renderer` draws outlines from depth, normals and a per-material ink id stored in the normals alpha, so every material boundary gets a line.
-- Things the player can use glow: `Interactable.SetHighlight` sets `_Highlight` on the object's renderers (RGB adds warm light, A marks it). A marked object writes a negative ink id, and the ink pass draws a pulsing yellow outline along its silhouette (`_HighlightColor` and `_HighlightWidth` on `M_InkComposite`).
+- Things the player can use glow: `Interactable.SetHighlight` sets `_Highlight` on the object's renderers (RGB adds warm light, A marks it). A marked object writes a negative ink id, and the ink pass draws a pulsing yellow outline along its silhouette (`_HighlightColor` on `M_InkComposite`).
 - Dust motes (`DontCallMe/SunMote`) sample the sun's shadow map and only glow inside the sunbeam.
 - The palette is retro: dusty blue paint gone yellow under the ceiling, honey vinyl floor, cherry-brown trim, blue gingham bedding, floral curtains, a navy-red-ochre rug. The volume adds a faded print grade (lifted blacks, blue shadows, warm highlights, muted greens, film grain) and the ink is dark brown on aged paper.
 - Late-afternoon sun comes low through the west window, over the bed and onto the floor. Looking out, the neighbour's rooftop is backlit, as it would be.

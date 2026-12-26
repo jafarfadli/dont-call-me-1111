@@ -11,8 +11,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "Assets", "_Game", "Art", "Textures")
-# System fonts, then the game's own OFL fonts (Gaegu for Korean handwriting).
-FONT_DIRS = ["/System/Library/Fonts/Supplemental", "/System/Library/Fonts", os.path.join(ROOT, "Assets", "_Game", "UI", "Fonts")]
+# System fonts, then the game's own OFL fonts: whole ones here, the rest as the game has them.
+GAME_FONTS = os.path.join(ROOT, "Tools", "ArtGen", "fonts")
+FONT_DIRS = ["/System/Library/Fonts/Supplemental", "/System/Library/Fonts", GAME_FONTS, os.path.join(ROOT, "Assets", "_Game", "UI", "Fonts")]
 
 INK = (40, 32, 48)
 
@@ -210,25 +211,3 @@ def tiled(w, h, fn):
     for ox in (-w, 0, w):
         for oy in (-h, 0, h):
             fn(ox, oy)
-
-
-def halftone(img, cell=6, angle=15, dark=(40, 36, 44), light=(236, 228, 208)):
-    """Newspaper halftone: grayscale image to dots."""
-    g = np.asarray(img.convert("L")).astype(np.float32) / 255.0
-    h, w = g.shape
-    ss = 3
-    out = Image.new("RGB", (w * ss, h * ss), light)
-    d = ImageDraw.Draw(out)
-    a = math.radians(angle)
-    ca, sa = math.cos(a), math.sin(a)
-    diag = int(math.hypot(w, h)) + cell
-    for i in range(-diag, diag, cell):
-        for j in range(-diag, diag, cell):
-            x = i * ca - j * sa
-            y = i * sa + j * ca
-            if 0 <= x < w and 0 <= y < h:
-                v = 1.0 - g[int(y), int(x)]
-                r = math.sqrt(v) * cell * 0.62
-                if r > 0.3:
-                    d.ellipse([(x - r) * ss, (y - r) * ss, (x + r) * ss, (y + r) * ss], fill=dark)
-    return out.resize((w, h), Image.LANCZOS)

@@ -10,7 +10,7 @@ namespace DontCallMe.UI
     /// The black card that opens a day: DAY 1, the date, time and place, the difficulty in stars, a
     /// line of intro (the day's, or the one of the case being played), what is still on Jiwoo's mind
     /// from the days before, and NEW TODAY: what the notebook stops doing for the player today.
-    /// Click (or wait) to continue; it fades into the room.
+    /// Click, Space, Enter (or wait) to continue; it fades into the room.
     /// </summary>
     public class DayCardView
     {
@@ -82,9 +82,11 @@ namespace DontCallMe.UI
     public class CaseCardView
     {
         public VisualElement Root { get; }
+        Action onStart;
 
         public CaseCardView(int day, CaseInfo info, CallerInfo caller, string callerTitle, Action onStart)
         {
+            this.onStart = onStart;
             Root = UIKit.Div("modal", "case-shade");
             var card = UIKit.Div("case-file", "paper");
             var tab = UIKit.Div("case-file__tab");
@@ -121,15 +123,19 @@ namespace DontCallMe.UI
             card.Add(stamp);
 
             var buttons = UIKit.Div("modal__buttons");
-            buttons.Add(UIKit.Btn(Loc.T("Start investigating"), () =>
-            {
-                Root.RemoveFromHierarchy();
-                onStart?.Invoke();
-            }, "btn--green"));
+            buttons.Add(UIKit.Btn(Loc.T("Start investigating"), Start, "btn--green"));
             card.Add(buttons);
             Root.Add(card);
             card.schedule.Execute(() => card.AddToClassList("case-file--in")).ExecuteLater(30);
             Sfx.Play(Sfx.Paper);
+        }
+
+        /// <summary>Puts the file away and starts the investigation.</summary>
+        public void Start()
+        {
+            Root.RemoveFromHierarchy();
+            onStart?.Invoke();
+            onStart = null;
         }
 
         static VisualElement Row(string label, string value, string valueClass = null)

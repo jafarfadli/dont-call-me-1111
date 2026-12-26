@@ -62,7 +62,7 @@ MonoBehaviour:
     - sender: Mom
       avatar: pt_mom
       when: Sat 11:42
-      text: Sent you a little Chuseok pocket money. Eat something nice!
+      text: Sent you your Chuseok pocket money, a little late. Eat something nice!
       outgoing: 0
       photo: 
       photoCaption: 
@@ -94,7 +94,7 @@ MonoBehaviour:
     - sender: 
       avatar: 
       when: Yesterday 19:14
-      text: Yes! Kimchi stew after my shift
+      text: Yes! I made kimchi stew
       outgoing: 1
       photo: 
       photoCaption: 
@@ -167,7 +167,9 @@ MonoBehaviour:
       avatar: pt_landlord
       when: Yesterday 12:05
       text: 'Don''t send anything! Mapo City Gas never phones for money. The real
-        number is on your bill: 02-555-0181. - Choi, 1F'
+        number is on your bill: 02-555-0181.
+
+        - Choi, 1F'
       outgoing: 0
       photo: 
       photoCaption: 
@@ -298,10 +300,6 @@ MonoBehaviour:
       counterparty: PARK HYEJIN
       memo: Chuseok pocket money
       amount: 100000
-    - when: Thu 09:00
-      counterparty: MANGWON ROASTERS
-      memo: September wages
-      amount: 486000
     - when: Tue 29 Sep 22:10
       counterparty: AliStar
       memo: 27-inch monitor
@@ -314,6 +312,10 @@ MonoBehaviour:
       counterparty: Hangul Telecom
       memo: Phone bill
       amount: -43200
+    - when: Thu 10 Sep 09:00
+      counterparty: MANGWON ROASTERS
+      memo: August wages
+      amount: 486000
     - when: Mon 7 Sep 10:12
       counterparty: CHOI YOUNGSIK
       memo: "September rent \xB7 Nuri 110-771-209944"

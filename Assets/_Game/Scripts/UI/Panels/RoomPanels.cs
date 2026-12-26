@@ -62,6 +62,9 @@ namespace DontCallMe.UI
 
         public NewspaperPanel(UIManager ui) : base(ui) { }
 
+        /// <summary>A piece of the paper as one line of the notebook; a heading that asks something keeps its own mark.</summary>
+        static string Headed(string title, string text) => title.EndsWith("?") || title.EndsWith("!") ? $"{title} {text}" : $"{title}: {text}";
+
         protected override VisualElement Build()
         {
             var n = UI.Room.newspaper;
@@ -82,13 +85,12 @@ namespace DontCallMe.UI
             date.Add(UIKit.Text(Loc.T("MANGWON · MAPO · SEOUL")));
             date.Add(UIKit.Text(n.price));
             c.Add(date);
-            c.Add(Circleable(UIKit.Balanced(UIKit.Text(n.headline, "news__headline")), "headline", n.headline));
+            c.Add(Circleable(UIKit.Headline(n.headline, "news__headline"), "headline", n.headline));
             c.Add(UIKit.Balanced(UIKit.Text(n.subhead, "news__subhead")));
 
             var cols = UIKit.Div("news__cols");
             var main = UIKit.Div("news__main");
-            if (n.photo != null)
-                main.Add(UIKit.Image(n.photo, "news__photo"));
+            main.Add(NewsPhoto.View(n.photo, "news__photo"));
             main.Add(UIKit.Text(n.caption, "news__caption"));
             foreach (string p in n.body)
                 main.Add(Circleable(UIKit.Text(p, "news__body"), p, p));
@@ -98,9 +100,9 @@ namespace DontCallMe.UI
             if (!string.IsNullOrEmpty(n.warningTitle))
             {
                 var box = UIKit.Div("news__box");
-                box.Add(UIKit.Text(n.warningTitle, "news__box-title"));
+                box.Add(UIKit.Balanced(UIKit.Text(n.warningTitle, "news__box-title")));
                 box.Add(UIKit.Text(n.warningText, "news__box-text"));
-                Markable.Attach(box, UI, MarkPlace.Newspaper, "warning", $"{n.warningTitle}: {n.warningText}", Where);
+                Markable.Attach(box, UI, MarkPlace.Newspaper, "warning", Headed(n.warningTitle, n.warningText), Where);
                 side.Add(box);
             }
             side.Add(UIKit.Text(Loc.T("LOCAL NEWS"), "news__box-title"));
@@ -109,7 +111,7 @@ namespace DontCallMe.UI
                 var news = UIKit.Div("news__item");
                 news.Add(UIKit.Text(item.title, "news__item-title"));
                 news.Add(UIKit.Text(item.text, "news__item-text"));
-                Markable.Attach(news, UI, MarkPlace.Newspaper, item.title, $"{item.title}: {item.text}", Where);
+                Markable.Attach(news, UI, MarkPlace.Newspaper, item.title, Headed(item.title, item.text), Where);
                 side.Add(news);
             }
             cols.Add(side);
@@ -123,7 +125,7 @@ namespace DontCallMe.UI
                     var box = UIKit.Div("news__ad");
                     box.Add(UIKit.Text(ad.title, "news__ad-title"));
                     box.Add(UIKit.Text(ad.text, "news__ad-text"));
-                    Markable.Attach(box, UI, MarkPlace.Newspaper, ad.title, $"{ad.title}: {ad.text}", Where);
+                    Markable.Attach(box, UI, MarkPlace.Newspaper, ad.title, Headed(ad.title, ad.text), Where);
                     ads.Add(box);
                 }
                 c.Add(ads);
@@ -280,7 +282,7 @@ namespace DontCallMe.UI
             {
                 var row = UIKit.Div("calendar__row", entry.day == cal.today ? "calendar__row--today" : entry.day < cal.today ? "calendar__row--past" : null);
                 row.Add(UIKit.Text(entry.label, "calendar__date"));
-                row.Add(UIKit.Text(entry.text, "calendar__note"));
+                row.Add(UIKit.Text(UIKit.KeepNumbers(entry.text), "calendar__note"));
                 Markable.Attach(row, UI, MarkPlace.Calendar, entry.text, $"{entry.label}: {entry.text}", Loc.T("Calendar"));
                 scroll.contentContainer.Add(row);
             }

@@ -258,7 +258,7 @@ namespace DontCallMe.UI
             if (!string.IsNullOrEmpty(info.note))
                 box.Add(UIKit.Text(info.note, "debrief__note"));
             if (!string.IsNullOrEmpty(info.instead))
-                box.Add(UIKit.Text(info.instead, "debrief__instead"));
+                box.Add(UIKit.Balanced(UIKit.Text(info.instead, "debrief__instead")));
             var foot = UIKit.Div("debrief__foot");
             next = UIKit.Text("", "debrief__next");
             foot.Add(next);
@@ -280,7 +280,7 @@ namespace DontCallMe.UI
             };
             row.Add(UIKit.Text(tag, "debrief__tag"));
             var col = UIKit.Div("grow");
-            col.Add(UIKit.Text("\"" + l.text + "\"", "debrief__quote"));
+            col.Add(UIKit.Balanced(UIKit.Text("\"" + l.text + "\"", "debrief__quote")));
             if (!string.IsNullOrEmpty(l.why))
                 col.Add(UIKit.Text(l.why, "debrief__why"));
             row.Add(col);
@@ -343,9 +343,9 @@ namespace DontCallMe.UI
             grid.Add(Cell(Loc.T("Ordinary lines flagged"), r.wrongFlags.ToString()));
             box.Add(grid);
             if (r.calledScammers > 0)
-                box.Add(UIKit.Text(Loc.F("A call back reached the scammers {0} time(s). Call a number you already have, from a phone you trust.", r.calledScammers), "results__note"));
+                box.Add(UIKit.Text(Loc.F("Callbacks that reached the scammers: {0}. Call a number you already have, from a phone you trust.", r.calledScammers), "results__note"));
             if (r.noAnswer > 0)
-                box.Add(UIKit.Text(Loc.F("A call back found no one {0} time(s): try another number you already have.", r.noAnswer), "results__note"));
+                box.Add(UIKit.Text(Loc.F("Callbacks nobody answered: {0}. Try another number you already have.", r.noAnswer), "results__note"));
             if (!string.IsNullOrEmpty(r.weakest))
                 box.Add(UIKit.Text(Loc.F("Weakest: {0}", r.weakest), "results__weak"));
             var tip = UIKit.Div("debrief__rule");

@@ -1,0 +1,57 @@
+#!/bin/bash
+# The play robot: plays the game by itself in a copy of the project, photographs every screen and checks the texts.
+#
+#   Tools/Robot/robot.sh [en|ko] [plan] [name]
+#
+#   plan   "all" (the default), or parts with commas between them:
+#            home          the title, Choose a day, Case Files, Settings, Credits, as a new player sees them
+#            files         the same with every day open
+#            2             every case of Day 2, the verdicts taking turns
+#            2:brother_scam:red   one case (the variant's id) and its verdict: gold sends the money, red hangs up
+#                          (":quick" at the end skips the tour of every panel and app)
+#            papers        the paper after every case and verdict: the next morning, and on the desk the day after
+#            training      the eight calls
+#            story:scam, story:real   the chapter, with either loan call
+#            film:day, film:video, film:training, film:story, film:title   films that scene with a moving mouse and the
+#                          game's own sound (".mp4", a ".wav", and a ".txt" of what happens when); ":music" keeps the music
+#   name   the run's folder under Builds/Robot, and its copy of the project (default: the language)
+#   SIZE=1440x900 in front plays in a window of that size (1920x1080 without it); FPS=60 films at 60 frames a second (30)
+#
+# Unity runs without a window in an APFS copy of the project (it takes no room until something changes) that is called
+# "DCM Robot <name>", so its saves are its own and an open editor is left alone. Two robots can run side by side under
+# two names. The pictures and report.txt land in Builds/Robot/<name>; look at them with sheet.py.
+# report.txt lists errors the game logged, buttons and screens that never came, and texts that are cut off (CUT, NO ROOM),
+# off the screen (OFF), spilling out of their frame (SPILLS) or missing a letter (NO LETTER), and marks of a case that no
+# click could circle (NOT CIRCLED).
+# Everything is in one function: bash reads it whole before it starts, so editing this file never disturbs a running robot.
+main() {
+set -euo pipefail
+lang=${1:-en}; plan=${2:-all}; name=${3:-$lang}
+repo=$(cd "$(dirname "$0")/../.." && pwd)
+out=$repo/Builds/Robot/$name
+copy=$repo/Builds/Robot/.copies/$name
+unity=${UNITY:-/Applications/Unity/Hub/Editor/$(sed -n 's/^m_EditorVersion: //p' "$repo/ProjectSettings/ProjectVersion.txt")/Unity.app/Contents/MacOS/Unity}
+
+[ "$plan" = all ] && plan=home,0,1,2,3,4,training,story:scam,story:real,files
+
+mkdir -p "$copy"
+for d in Library Assets Packages ProjectSettings; do
+  if [ ! -d "$copy/$d" ]; then
+    cp -Rc "$repo/$d" "$copy/$d"
+  elif [ $d != Library ]; then
+    rsync -a --delete "$repo/$d/" "$copy/$d/"
+  fi
+done
+sed -i '' "s/^  productName: .*/  productName: DCM Robot $name/" "$copy/ProjectSettings/ProjectSettings.asset"
+
+rm -rf "$out"; mkdir -p "$out"
+start=$SECONDS
+status=0
+"$unity" -batchmode -projectPath "$copy" -executeMethod DontCallMe.Editor.Tools.PlayRobotStart.Go \
+  -robotOut "$out" -robotLang "$lang" -robotPlan "$plan" -robotSize "${SIZE:-1920x1080}" \
+  -robotFps "${FPS:-30}" -robotFfmpeg "$(command -v ffmpeg || echo ffmpeg)" -logFile "$out/unity.log" || status=$?
+echo "robot $name: exit $status after $((SECONDS - start)) s, $(ls "$out" | grep -c '\.jpg$' || true) pictures in $out"
+grep -E "error CS|\[PlayRobot\]" "$out/unity.log" | sort -u | head -5 || true
+[ -f "$out/report.txt" ] && cat "$out/report.txt" || echo "no report: see $out/unity.log"
+}
+main "$@"; exit

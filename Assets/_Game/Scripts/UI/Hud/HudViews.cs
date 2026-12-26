@@ -145,6 +145,18 @@ namespace DontCallMe.UI
             prompt.schedule.Execute(() => prompt.RemoveFromClassList("prompt--nudge")).StartingIn(160);
         }
 
+        /// <summary>
+        /// A panel has its close button in the top right corner, where the notes come in: the ones on screen leave,
+        /// and new ones come in at the bottom until it closes.
+        /// </summary>
+        public void KeepClearOfPanel(bool open)
+        {
+            if (open)
+                foreach (var note in Toasts.Children().ToList())
+                    note.RemoveFromHierarchy();
+            Toasts.EnableInClassList("toasts--low", open);
+        }
+
         /// <summary>Informative text: presses go through it to the room.</summary>
         static void IgnorePointer(VisualElement e) => e.Query().ForEach(c => c.pickingMode = PickingMode.Ignore);
 
@@ -203,7 +215,7 @@ namespace DontCallMe.UI
             learnedRow.Add(learned);
             learnedRow.Hide(true);
             Root.Add(learnedRow);
-            text = UIKit.Text("", "tutorial__text");
+            text = UIKit.Balanced(UIKit.Text("", "tutorial__text"));
             Root.Add(text);
             Root.pickingMode = PickingMode.Ignore;
             Root.Query().ForEach(c => c.pickingMode = PickingMode.Ignore);

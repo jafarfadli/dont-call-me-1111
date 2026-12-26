@@ -184,8 +184,8 @@ MonoBehaviour:
     kind: Family or friend impersonation
     title: A friend's video call from Japan
     instead: 'It was real: her hand covered her face when she waved, she called from
-      her cousin''s phone, and the money was for her cousin''s account. Helping was
-      right.'
+      her cousin''s phone, and the money was for her cousin''s account. Sending was
+      fine, and so was calling back first.'
     rules: 03000000
     callbacks:
     - label: 'The number that called you: Somin''s phone'

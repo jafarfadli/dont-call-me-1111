@@ -28,13 +28,15 @@ namespace DontCallMe.Editor.UI
             SetDay(0, "14:10");
             var room = HouseholdRoom();
             var n = room.newspaper;
+            n.photo = "gas_meter";
+            n.caption = L("A gas meter in Mangwon-dong. Inspectors never collect money.", "망원동의 한 가스계량기. 점검원은 돈을 받지 않는다.") + " " + PhotoCredit;
             n.headline = L("\"Pay now or we cut your gas\"", "\"지금 안 내면 가스 끊깁니다\"");
             n.subhead = L("Fake billing calls go after people who live alone. A few quick checks stop them.",
                           "혼자 사는 사람을 노린 가짜 요금 독촉 전화. 몇 가지만 확인하면 막을 수 있다.");
             n.body = new List<string>
             {
                 L("Callers claiming to be from gas, power and phone companies are telling residents of Mapo that a bill is unpaid, and that the service will be cut off within hours unless they transfer the money at once.",
-                  "가스·전기·통신 회사를 사칭한 전화가 마포 주민들에게 '요금이 미납됐다'며 당장 이체하지 않으면 몇 시간 안에 공급이 끊긴다고 말하고 있다."),
+                  "가스·전기·통신 회사를 사칭해 마포 주민들에게 '요금이 미납됐다'며 당장 이체하지 않으면 몇 시간 안에 공급이 끊긴다고 속이는 전화가 잇따르고 있다."),
                 L("The amounts are real, often taken from leaked customer lists. The account is not: it belongs to a stranger, and the money is gone within minutes.",
                   "금액은 유출된 고객 명단에서 가져온 진짜 금액인 경우가 많다. 하지만 계좌는 가짜다. 모르는 사람의 계좌이고, 돈은 몇 분 만에 사라진다."),
                 L("\"We never phone a customer to collect a bill, and never on a holiday,\" a Mapo City Gas spokesperson said. \"Look at your bill and your bank history, and look up who owns the number and the account. On CheckFirst (checkfirst.kr) that takes two minutes.\"",
@@ -71,34 +73,34 @@ namespace DontCallMe.Editor.UI
             {
                 Guided(Clue("paper", L("Today's paper warns about exactly this: callers who say a bill is unpaid and want a transfer.", "오늘 신문이 바로 이 수법을 경고한다. 요금이 미납됐다며 이체를 요구하는 전화."),
                             AtPaper, new ClueWhen(ClueEvent.PanelOpened, "Newspaper"), Circled("news_warning")),
-                       L("Every morning's paper warns about the trick going round. Click the newspaper on the desk.", "매일 아침 신문에는 요즘 도는 수법이 실린다. 책상 위 신문을 클릭하세요.")),
+                       L("Every morning's paper warns about the trick going round. Click the newspaper on the desk.", "매일 아침 신문에는 요즘 도는 수법이 실립니다. 책상 위 신문을 클릭하세요.")),
                 Guided(Clue("caller_number", L("Her number is a prepaid phone opened three days ago, with four scam reports. It is not the gas company's.", "발신 번호는 3일 전 개통된 선불폰이고 사기 신고가 4건 있다. 가스 회사 번호가 아니다."),
                             AtNumberCheck, Circled("check_number")),
                        L("Claim 1: is she really the gas company? The computer shows who owns a number. Click the glowing laptop, click her number under Check a phone number, then click the result to circle it.",
-                         "주장 1: 정말 가스 회사일까? 컴퓨터로 번호의 주인을 볼 수 있다. 빛나는 노트북을 클릭하고 '전화번호 조회'에서 상대 번호를 누른 뒤, 결과를 클릭해 동그라미 치세요.")),
-                Guided(Clue("contacts", L("Mapo City Gas is saved in your contacts as 02-555-0181, the number on the bill. The caller's number is not it.", "마포도시가스는 연락처에 고지서에 적힌 02-555-0181로 저장돼 있다. 발신 번호는 그게 아니다."),
+                         "주장 1: 정말 가스 회사일까요? 컴퓨터로 번호의 주인을 볼 수 있습니다. 빛나는 노트북을 클릭하고 '전화번호 조회'에서 상대 번호를 누른 뒤, 결과를 클릭해 동그라미를 치세요.")),
+                Guided(Clue("contacts", L("Mapo City Gas is saved in your contacts as 02-555-0181, the number on the bill. The caller's number is not it.", "연락처에 저장된 마포도시가스 번호는 고지서에 적힌 것과 같은 02-555-0181이다. 발신 번호와 다르다."),
                             AtContacts, Circled("contact_gas")),
                        L("A company you deal with is in your contacts. On the phone, open Apps, then Contacts, open Mapo City Gas and click its card to circle the number.",
-                         "거래하는 회사는 연락처에 있다. 휴대폰에서 '앱', '연락처'를 차례로 열고 마포도시가스를 연 뒤, 카드를 클릭해 번호에 동그라미 치세요.")),
+                         "거래하는 회사는 연락처에 있습니다. 휴대폰에서 '앱', '연락처'를 차례로 열고 마포도시가스를 연 뒤, 카드를 클릭해 번호에 동그라미를 치세요.")),
                 Guided(Clue("bill", L("The gas bill in your drawer is stamped PAID (auto-pay, 28 September), and the company's real number on it is 02-555-0181.", "서랍 속 가스 고지서에는 '납부완료' 도장이 찍혀 있고(9월 28일 자동이체), 회사의 진짜 번호는 02-555-0181이다."),
                             AtGasBill, Circled("bill_paid")),
                        L("Claim 2: is the bill unpaid? Your own papers are in the desk drawer. Open it, find the gas bill and circle the line that says when it was paid.",
-                         "주장 2: 정말 미납일까? 내 서류는 책상 서랍에 있다. 서랍을 열어 가스 고지서를 찾고, 납부한 날짜가 적힌 줄에 동그라미 치세요.")),
+                         "주장 2: 정말 미납일까요? 내 서류는 책상 서랍에 있습니다. 서랍을 열어 가스 고지서를 찾고, 납부한 날짜가 적힌 줄에 동그라미를 치세요.")),
                 Guided(Clue("bank", L("Your bank history shows 18,420 won went to Mapo City Gas on 28 September. The bill is paid.", "은행 내역에 9월 28일 마포도시가스로 18,420원이 나간 기록이 있다. 요금은 이미 냈다."),
                             AtBank, Circled("tx_gas")),
                        L("Your bank app shows what really left your account. On the phone, open Apps, then Nuri Bank, and circle the payment to Mapo City Gas.",
-                         "은행 앱에서 실제로 빠져나간 돈을 볼 수 있다. 휴대폰에서 '앱'과 누리은행을 연 뒤, 마포도시가스로 나간 내역에 동그라미 치세요.")),
+                         "은행 앱에서 실제로 빠져나간 돈을 볼 수 있습니다. 휴대폰에서 '앱'과 누리은행을 연 뒤, 마포도시가스로 나간 내역에 동그라미를 치세요.")),
                 Guided(Clue("account_owner", L("The \"collection account\" belongs to a private person, HAN SUNGMIN, not to Mapo City Gas.", "'수납 계좌'의 예금주는 마포도시가스가 아니라 개인 '한성민'이다."),
                             AtAccountCheck, Circled("check_account"), new ClueWhen(ClueEvent.RecipientShown, GasScamAccount)),
                        L("Claim 3: should the money go to her account? The computer shows whose account it is. Open the laptop, choose Check a bank account, click her account and circle the result.",
-                         "주장 3: 그 계좌로 보내야 할까? 컴퓨터로 누구 계좌인지 알 수 있다. 노트북에서 '계좌 조회'를 고르고 상대 계좌를 누른 뒤 결과에 동그라미 치세요.")),
+                         "주장 3: 그 계좌로 보내야 할까요? 컴퓨터로 누구 계좌인지 알 수 있습니다. 노트북에서 '계좌 조회'를 고르고 상대 계좌를 누른 뒤 결과에 동그라미를 치세요.")),
                 Guided(Clue("calendar", L("Your calendar says today is a public holiday. Offices are closed, yet \"the gas company\" is calling.", "달력을 보니 오늘은 대체공휴일이다. 회사들이 쉬는 날인데 '가스 회사'에서 전화가 왔다."),
                             AtCalendar, Circled("cal_holiday")),
-                       L("The calendar hangs on the board by the door and shows what day it is. Click it and circle today's note.", "문 옆 게시판에 걸린 달력에는 오늘이 무슨 날인지 적혀 있다. 달력을 클릭하고 오늘 메모에 동그라미 치세요.")),
+                       L("The calendar hangs on the board by the door and shows what day it is. Click it and circle today's note.", "문 옆 게시판에 걸린 달력에는 오늘이 무슨 날인지 적혀 있습니다. 달력을 클릭하고 오늘 메모에 동그라미를 치세요.")),
                 Guided(Clue("chat", L("In the residents' chat the landlord warns everyone: the gas company never phones for money.", "입주민 채팅방에서 집주인이 모두에게 경고했다. 가스 회사는 전화로 돈을 요구하지 않는다고."),
                             AtVillaChat, Circled("chat_landlord")),
                        L("People you know write to you themselves. On the phone, open Apps, then Chats, read the residents' chat and circle what the landlord wrote.",
-                         "아는 사람들은 직접 글을 남긴다. 휴대폰에서 '앱'과 '채팅'을 열어 입주민 채팅방을 읽고, 집주인이 쓴 글에 동그라미 치세요.")),
+                         "아는 사람들은 직접 글을 남깁니다. 휴대폰에서 '앱'과 '채팅'을 열어 입주민 채팅방을 읽고, 집주인이 쓴 글에 동그라미를 치세요.")),
             };
             v.papers = Day0Papers();
             v.ruleTitle = L("Check before you pay", "보내기 전에 확인하라");
@@ -134,7 +136,10 @@ namespace DontCallMe.Editor.UI
             return clue;
         }
 
-        static List<EndPaper> Day0Papers()
+        static List<EndPaper> Day0Papers() =>
+            WithPhoto("bill", L("A gas bill, stamped paid. Look at yours before you pay twice.", "납부 도장이 찍힌 가스 고지서. 두 번 내기 전에 내 고지서부터 확인하자."), Day0Stories());
+
+        static List<EndPaper> Day0Stories()
         {
             string lead = L("A woman calling herself \"Team Leader Baek\" of Mapo City Gas's billing team phoned residents of Mangwon-dong on Monday's holiday. She said their September gas bill was unpaid, and that the gas would be shut off at five unless they transferred the money at once.",
                             "월요일 대체공휴일, 마포도시가스 요금팀 '백 팀장'을 자칭한 여성이 망원동 주민들에게 전화를 걸었다. 그는 9월 가스 요금이 미납됐다며 당장 이체하지 않으면 오후 5시에 가스가 끊긴다고 말했다.");
@@ -145,8 +150,8 @@ namespace DontCallMe.Editor.UI
                 Paper(Outcome.Refuse,
                       L("Holiday \"gas bill\" calls were fake", "공휴일 '가스 요금' 전화는 가짜였다"),
                       L("Residents who checked their bill and their bank history hung up.", "고지서와 은행 내역을 확인한 주민들은 전화를 끊었다."),
-                      lead + "\n\n" + L("Most of those called had already paid by automatic transfer. Police say the account she gave, Hanbit Bank 620-339-104772, is in the name of a man in his twenties who sold it to the ring. Anyone called by 010-7359-2046 can report it to 112 or the fraud hotline 1332.",
-                                        "전화를 받은 주민 대부분은 이미 자동이체로 요금을 낸 상태였다. 경찰에 따르면 상대가 불러 준 한빛은행 620-339-104772 계좌는 조직에 통장을 판 20대 남성의 명의다. 010-7359-2046으로 전화를 받은 사람은 112나 금융감독원 1332에 신고하면 된다.") + "\n\n" + quote,
+                      lead + "\n\n" + L("Most of those called had already paid by automatic transfer. Police say the account she gave, Hanbit Bank 620-339-104772, is in the name of a man in his twenties who sold it to a scam ring. Anyone called by 010-7359-2046 can report it to 112 or the fraud hotline 1332.",
+                                        "전화를 받은 주민 대부분은 이미 자동이체로 요금을 낸 상태였다. 경찰에 따르면 사기범이 불러 준 한빛은행 620-339-104772 계좌는 사기 조직에 통장을 판 20대 남성의 명의다. 010-7359-2046으로 전화를 받은 사람은 112나 금융감독원 1332에 신고하면 된다.") + "\n\n" + quote,
                       L("You hung up. The bill had been paid on 28 September, and the account was a stranger's.", "전화를 끊었다. 요금은 9월 28일에 이미 납부됐고, 계좌는 모르는 사람 것이었다.")),
                 Paper(Outcome.GoAlong,
                       L("Paid twice: a gas bill that was never due", "두 번 낸 가스 요금"),
@@ -158,7 +163,7 @@ namespace DontCallMe.Editor.UI
                       L("Fake \"gas bill\" calls go on through the holiday", "공휴일 내내 이어진 가짜 '가스 요금' 전화"),
                       L("The gas stayed on. Few reported the number.", "가스는 끊기지 않았다. 신고는 적었다."),
                       lead + "\n\n" + L("Five o'clock came and went, and nobody's gas was shut off. Police say the caller kept dialling until the evening, and ask anyone called by 010-7359-2046 to report it to 112 or the fraud hotline 1332.",
-                                        "오후 5시가 지났지만 가스가 끊긴 집은 없었다. 경찰은 상대가 저녁까지 전화를 계속 걸었다며, 010-7359-2046으로 전화를 받은 사람은 112나 1332에 신고해 달라고 당부했다.") + "\n\n" + quote,
+                                        "오후 5시가 지났지만 가스가 끊긴 집은 없었다. 경찰은 사기범이 저녁까지 전화를 계속 걸었다며, 010-7359-2046으로 전화를 받은 사람은 112나 1332에 신고해 달라고 당부했다.") + "\n\n" + quote,
                       L("Nothing was sent, but you never gave an answer. Check, then hang up yourself.", "돈은 보내지 않았지만 끝내 답을 하지 않았다. 확인한 뒤 직접 끊었어야 했다.")),
             };
         }
@@ -180,8 +185,8 @@ namespace DontCallMe.Editor.UI
                 Claim("unpaid", L("\"Your September bill is unpaid.\"", "\"9월 요금이 미납입니다.\""), false,
                       L("False. It was paid by auto-pay on 28 September: the bill says so, and so does your bank.", "거짓. 9월 28일 자동이체로 이미 냈다. 고지서에도, 은행 내역에도 나와 있다.")).Via(TrickPaidBill),
                 Claim("pay", L("\"Pay our collection account now, or the gas goes off.\"", "\"지금 수납 계좌로 내지 않으면 가스가 끊깁니다.\""), false,
-                      L("False. The account was HAN SUNGMIN's, a private person's; today is a holiday; and the landlord warned that the company never phones for money.",
-                        "거짓. 계좌는 개인 '한성민'의 것이었고, 오늘은 공휴일이며, 집주인도 가스 회사는 전화로 돈을 요구하지 않는다고 했다.")).Via(TrickNewAccount),
+                      L("False. The account was HAN SUNGMIN's, a private person's; it was a public holiday; and the landlord had warned that the company never phones for money.",
+                        "거짓. 계좌는 개인 '한성민'의 것이었고, 그날은 공휴일이었으며, 집주인도 가스 회사는 전화로 돈을 요구하지 않는다고 했다.")).Via(TrickNewAccount),
             };
             c.nodes = new List<ConvNode>
             {
@@ -221,7 +226,7 @@ namespace DontCallMe.Editor.UI
             };
             c.verdict = new VerdictInfo
             {
-                goAlong = L("Pay the bill", "요금 보내기"),
+                goAlong = L("Pay the bill", "요금 내기"),
                 refuse = L("Hang up", "전화 끊기"),
                 refuseDetail = L("Say no and end the call", "거절하고 통화 종료"),
                 goAlongLine = L("All right, I'm sending it now.", "알겠어요, 지금 보낼게요."),

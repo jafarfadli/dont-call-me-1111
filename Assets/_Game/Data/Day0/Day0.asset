@@ -164,7 +164,9 @@ MonoBehaviour:
       also: []
       place: 4
       key: 'villa|Don''t send anything! Mapo City Gas never phones for money. The
-        real number is on your bill: 02-555-0181. - Choi, 1F'
+        real number is on your bill: 02-555-0181.
+
+        - Choi, 1F'
     papers:
     - outcome: 1
       headline: Holiday "gas bill" calls were fake
@@ -178,8 +180,8 @@ MonoBehaviour:
         Most of those called
         had already paid by automatic transfer. Police say the account she gave,
         Hanbit Bank 620-339-104772, is in the name of a man in his twenties who sold
-        it to the ring. Anyone called by 010-7359-2046 can report it to 112 or the
-        fraud hotline 1332.
+        it to a scam ring. Anyone called by 010-7359-2046 can report it to 112 or
+        the fraud hotline 1332.
 
 
         "We do not phone customers to collect bills,
@@ -187,7 +189,10 @@ MonoBehaviour:
         number is 02-555-0181, the one printed on the bill."'
       verdictNote: You hung up. The bill had been paid on 28 September, and the account
         was a stranger's.
-      print: {fileID: 2800000, guid: 5e14e13c5324c4c1d83b539fa6a79ace, type: 3}
+      photo: bill
+      photoCaption: 'A gas bill, stamped paid. Look at yours before you pay twice.
+        Photo: Seoul Daily'
+      print: T_Paper_D0_scam_Refuse
     - outcome: 0
       headline: 'Paid twice: a gas bill that was never due'
       subhead: A Mangwon student transferred 18,420 won to a stranger on the holiday.
@@ -210,7 +215,10 @@ MonoBehaviour:
         bill."'
       verdictNote: The bill was already paid. The drawer, the bank app and the computer
         each said so.
-      print: {fileID: 2800000, guid: e21d49e3f110649a09c4220a746c65e6, type: 3}
+      photo: bill
+      photoCaption: 'A gas bill, stamped paid. Look at yours before you pay twice.
+        Photo: Seoul Daily'
+      print: T_Paper_D0_scam_GoAlong
     - outcome: 3
       headline: Fake "gas bill" calls go on through the holiday
       subhead: The gas stayed on. Few reported the number.
@@ -231,7 +239,10 @@ MonoBehaviour:
         "Our only number is 02-555-0181, the one printed on the bill."'
       verdictNote: Nothing was sent, but you never gave an answer. Check, then hang
         up yourself.
-      print: {fileID: 2800000, guid: 8f6fcd17512b24467ae721f194afb84e, type: 3}
+      photo: bill
+      photoCaption: 'A gas bill, stamped paid. Look at yours before you pay twice.
+        Photo: Seoul Daily'
+      print: T_Paper_D0_scam_Timeout
     ruleTitle: Check before you pay
     rule: A caller's story is only a story. The number, the account, your own papers,
       your calendar, your bank and your chats tell you what is true. Check them,
@@ -239,4 +250,4 @@ MonoBehaviour:
     ruleSource: Seoul Daily, 6 Oct
   echoes: []
   nextDateLabel: Tuesday 6 October
-  builtWith: 17
+  builtWith: 18

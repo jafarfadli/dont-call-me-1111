@@ -55,6 +55,53 @@ namespace DontCallMe.Data
 
         public bool IsVideo => video != null && !string.IsNullOrEmpty(video.face);
 
+        /// <summary>
+        /// Every line in the call that has a voice: whose it is and the words. The voice pipeline makes a clip for
+        /// each, and the game fetches the voices they need before the call.
+        /// </summary>
+        public IEnumerable<(string voice, string text)> SpokenLines()
+        {
+            foreach (var node in nodes)
+            {
+                foreach (var line in Voiced(node.lines, caller.voice))
+                    yield return line;
+                if (node.hasDecision)
+                    foreach (var p in node.decision.pressure)
+                        yield return (caller.voice, string.IsNullOrEmpty(p.spoken) ? p.text : p.spoken);
+            }
+            foreach (var q in questions)
+                foreach (var line in Voiced(q.answer, caller.voice))
+                    yield return line;
+            foreach (var beat in beats)
+                foreach (var line in Voiced(new[] { beat.line }, caller.voice))
+                    yield return line;
+            foreach (var ending in endings)
+                foreach (var line in Voiced(ending.lines, caller.voice))
+                    yield return line;
+            if (training == null)
+                yield break;
+            // Training: whoever answers when the player calls back.
+            foreach (var callback in training.callbacks)
+                foreach (var line in Voiced(callback.lines, callback.answeredBy?.voice))
+                    yield return line;
+            if (training.intercept != null)
+                foreach (var line in Voiced(training.intercept.lines, training.intercept.answeredBy?.voice))
+                    yield return line;
+        }
+
+        static IEnumerable<(string, string)> Voiced(IEnumerable<ConvLine> lines, string voice)
+        {
+            foreach (var line in lines)
+            {
+                if (line == null || line.speaker != Speaker.Caller)
+                    continue;
+                // A line said by someone the call was passed to is in their voice.
+                string v = string.IsNullOrEmpty(line.voice) ? voice : line.voice;
+                if (!string.IsNullOrEmpty(v) && !string.IsNullOrWhiteSpace(line.Spoken))
+                    yield return (v, line.Spoken);
+            }
+        }
+
         public ConvNode FindNode(string id) => nodes.Find(n => n.id == id);
         public ConvEnding FindEnding(string id) => endings.Find(e => e.id == id);
         public ClaimDef FindClaim(string id) => claims.Find(c => c.id == id);

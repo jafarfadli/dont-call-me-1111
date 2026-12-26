@@ -42,7 +42,7 @@ namespace DontCallMe.UI
             {
                 bool on = notebook.IsMarked(mark.id);
                 item.EnableInClassList("markable--on", on);
-                button.tooltip = Loc.T(on ? "Circled. Click again to let go of it" : "Click to circle it for your notebook");
+                button.tooltip = Loc.T(on ? "Circled. Click again to remove the circle" : "Click to circle it for your notebook");
                 if (handle is Label label)
                     label.text = Loc.T(on ? "Circled" : "Circle");
             }

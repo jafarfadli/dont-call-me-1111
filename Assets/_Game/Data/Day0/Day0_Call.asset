@@ -37,8 +37,8 @@ MonoBehaviour:
   - id: pay
     text: '"Pay our collection account now, or the gas goes off."'
     truth: 0
-    note: False. The account was HAN SUNGMIN's, a private person's; today is a holiday;
-      and the landlord warned that the company never phones for money.
+    note: False. The account was HAN SUNGMIN's, a private person's; it was a public
+      holiday; and the landlord had warned that the company never phones for money.
     trick: new_account
   nodes:
   - id: start

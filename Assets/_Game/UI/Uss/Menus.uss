@@ -774,21 +774,99 @@
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
-/* ---------------------------------------------------------------- full screen (the title in a web page) */
+/* ---------------------------------------------------------------- the real world's first steps (HelpCard) */
 
-.btn.title-full {
+.modal__box.help-card { width: 960px; }
+
+.help-card__title {
+    font-size: 40px;
+    margin-bottom: 8px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}
+
+.help-step {
+    flex-direction: row;
+    padding: 12px 0;
+    border-top-width: 1px;
+    border-color: rgba(43, 36, 48, 0.2);
+}
+
+.help-step__n {
+    width: 40px;
+    height: 40px;
+    margin: 0 18px 0 0;
+    padding: 0;
+    flex-shrink: 0;
+    font-size: 21px;
+    color: #F6EAD0;
+    background-color: var(--green);
+    border-radius: 20px;
+    border-width: 2px;
+    border-color: var(--ink);
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.help-step__body { flex-grow: 1; flex-shrink: 1; }
+
+.help-step__head {
+    font-size: 23px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.help-step__text {
+    font-size: 20px;
+    margin-top: 2px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.help-numbers { flex-direction: row; margin: 10px -12px 0 0; }
+
+.help-number {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-right: 12px;
+    padding: 8px 14px 10px 14px;
+    align-items: center;
+    background-color: #FFF6DE;
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 8px;
+}
+
+.help-number__big {
+    font-size: 30px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.help-number__whose {
+    font-size: 17px;
+    color: var(--ink-soft);
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.help-card__note { font-size: 17px; color: var(--muted); margin: 8px 0 14px 0; }
+
+/* ---------------------------------------------------------------- the title's top right corner: the other language, full screen (in a web page) */
+
+.title-corner {
     position: absolute;
     right: 28px;
     top: 24px;
     flex-direction: row;
+}
+
+.btn.title-corner__btn {
+    flex-direction: row;
     align-items: center;
     min-height: 74px;
+    margin: 0 0 0 14px;
     padding: 8px 24px 18px 18px;
 }
 
-.title-full__icon { width: 40px; height: 40px; margin-right: 12px; }
+.title-corner__icon { width: 40px; height: 40px; margin-right: 12px; }
 
-.title-full__text {
+.title-corner__text {
     font-size: 26px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
@@ -847,6 +925,8 @@
     border-bottom-width: 2px;
     border-color: var(--muted);
 }
+
+.btn.files-log--next { margin-left: 22px; }
 
 .btn.files-log:hover { color: var(--ink); border-color: var(--ink); scale: 1 1; }
 .btn.files-log:active { background-image: none; translate: 0 0; }
@@ -1294,7 +1374,7 @@
 
 .end-paper {
     width: 1000px;
-    height: 700px;
+    height: 772px;
     rotate: -1.5deg;
     translate: -80px 60px;
     opacity: 0;
@@ -1309,6 +1389,26 @@
 .end-paper .news__headline { font-size: 52px; }
 .end-paper .news__subhead { font-size: 25px; margin-bottom: 10px; }
 .end-paper .news__body { font-size: 22px; margin-bottom: 9px; }
+.end-paper .news__caption { font-size: 18px; margin: 5px 0 6px 0; }
+
+.end-paper__columns {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.end-paper__story {
+    flex-grow: 1;
+    flex-basis: 0;
+    padding-right: 24px;
+}
+
+.end-paper__picture {
+    width: 390px;
+    flex-shrink: 0;
+}
+
+/* The photo's own shape: 900 x 570. */
+.end-paper__photo { height: 247px; }
 
 .end-card {
     width: 700px;
@@ -1539,6 +1639,11 @@
     margin-top: 2px;
 }
 
+.end-rule__foot { flex-direction: row; justify-content: space-between; align-items: center; }
+
+.btn.files-log.end-rule__help { font-size: 16px; padding: 2px 4px; margin: 0; color: #2C6628; border-color: #2C6628; }
+.btn.files-log.end-rule__help:hover { color: var(--ink); border-color: var(--ink); }
+
 .end-card__buttons {
     flex-direction: row;
     margin-top: 12px;
@@ -1570,11 +1675,12 @@
 
 /* ---------------------------------------------------------------- the week (after the last day) */
 
+/* Two papers side by side: the days on the left, how they are rated and what they taught on the right. Five days fit. */
 .week-card {
-    width: 1180px;
-    padding: 26px 34px 26px 34px;
+    width: 1090px;
+    padding: 20px 30px 26px 30px;
     rotate: -0.5deg;
-    translate: 0 60px;
+    translate: -60px 60px;
     opacity: 0;
     transition-property: translate, opacity;
     transition-duration: 0.5s;
@@ -1583,10 +1689,29 @@
 
 .week-table { margin-bottom: 10px; }
 
+.week-head {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 8px 4px 8px;
+    border-bottom-width: 3px;
+    border-color: var(--ink);
+}
+
+.week-head > Label {
+    font-size: 16px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    rotate: 0deg;
+    border-width: 0;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.week-head > .week-head__case { width: 450px; }
+
 .week-row {
     flex-direction: row;
     align-items: center;
-    padding: 7px 8px;
+    padding: 9px 8px;
     border-bottom-width: 2px;
     border-color: rgba(43, 36, 48, 0.25);
     opacity: 0;
@@ -1600,11 +1725,9 @@
     translate: 0 0;
 }
 
-.week-row__portrait { width: 64px; height: 64px; margin-right: 16px; }
+.week-row__portrait { width: 70px; height: 70px; margin-right: 16px; }
 
-.week-row__name {
-    width: 400px;
-}
+.week-row__name { width: 364px; }
 
 .week-row__day {
     font-size: 16px;
@@ -1614,12 +1737,12 @@
 }
 
 .week-row__title {
-    font-size: 28px;
+    font-size: 30px;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
 }
 
 .week-row__truth {
-    width: 110px;
+    width: 114px;
     font-size: 22px;
     -unity-text-align: middle-center;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
@@ -1627,7 +1750,7 @@
     border-width: 3px;
     border-radius: 6px;
     padding: 2px 0 4px 0;
-    margin-right: 22px;
+    margin-right: 26px;
     rotate: -3deg;
 }
 
@@ -1649,19 +1772,133 @@
 
 .week-row__mark { width: 60px; align-items: center; }
 
-.week-row__icon { width: 36px; height: 36px; }
+.week-row__icon { width: 38px; height: 38px; }
 
 .week-stats { margin-top: 6px; }
 
-.week-rules { margin: 2px 0 6px 0; }
+.week-side { width: 640px; margin-left: 36px; }
 
-.week-rules__rule {
-    font-size: 21px;
-    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
-    margin: 2px 0;
+.week-rating {
+    align-items: center;
+    padding: 18px 26px 28px 26px;
+    rotate: 1deg;
+    translate: 60px 60px;
+    opacity: 0;
+    transition-property: translate, opacity;
+    transition-duration: 0.5s;
+    transition-timing-function: ease-out-back;
 }
 
-.week-card.end--in {
+.week-rating .stamp { font-size: 58px; padding: 10px 28px 4px 28px; border-width: 7px; }
+
+.week-rating .end-card__stamps { min-height: 112px; }
+
+.week-rating__note {
+    font-size: 22px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.week-rules__line { flex-direction: row; margin-top: 7px; }
+
+.week-rules__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    margin: 9px 10px 0 2px;
+    flex-shrink: 0;
+    background-color: #2C6628;
+}
+
+.week-rules__rule {
+    flex-shrink: 1;
+    flex-grow: 1;
+    font-size: 18px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.week-card.end--in, .week-rating.end--in {
     translate: 0 0;
     opacity: 1;
+}
+
+/* The week as a picture to send (WeekPicture): 1080 x 1350, drawn once into a file. */
+.week-pic {
+    width: 1080px;
+    height: 1350px;
+    padding: 44px 60px 40px 60px;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #17121A;
+}
+
+.week-pic__logo { width: 560px; height: 214px; -unity-background-scale-mode: scale-to-fit; }
+
+.week-pic__head {
+    font-size: 58px;
+    color: #F8EFDA;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+    text-shadow: 4px 5px 0 #C9483A;
+}
+
+.week-pic__card { width: 960px; padding: 22px 40px 40px 40px; }
+
+.week-pic__row {
+    flex-direction: row;
+    align-items: center;
+    padding: 13px 4px;
+    border-bottom-width: 2px;
+    border-color: rgba(43, 36, 48, 0.25);
+}
+
+.week-pic__portrait { width: 92px; height: 92px; margin-right: 24px; }
+
+.week-pic__title {
+    flex-grow: 1;
+    flex-basis: 0;
+    font-size: 40px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}
+
+.week-pic__truth { width: 150px; font-size: 32px; border-width: 4px; }
+
+.week-pic__mark { width: 56px; height: 56px; }
+
+.week-pic__foot { flex-direction: row; align-items: center; margin-top: 20px; }
+
+.week-pic__lost-label {
+    font-size: 27px;
+    color: var(--muted);
+    margin-right: 16px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.week-pic__lost {
+    font-size: 36px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.stamp.week-pic__stamp {
+    position: absolute;
+    right: 12px;
+    bottom: 14px;
+    font-size: 62px;
+    padding: 10px 28px 4px 28px;
+    border-width: 8px;
+    rotate: -6deg;
+}
+
+.week-pic__ask {
+    font-size: 36px;
+    color: #F8EFDA;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}
+
+.week-pic__address {
+    font-size: 36px;
+    color: #17121A;
+    background-color: #F5C23E;
+    border-radius: 10px;
+    padding: 12px 30px 8px 30px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
 }

@@ -122,7 +122,7 @@ namespace DontCallMe.Story
             {
                 C(L("Mom", "엄마"), Mom, "pt_st_mom"),
                 C(L("Siwoo", "시우"), Siwoo, "pt_st_siwoo", L("Little brother", "남동생")),
-                C(L("Arin", "아린"), Arin, "pt_st_arin", L("Two years on 3 Dec", "12월 3일 2주년")),
+                C(L("Arin", "아린"), Arin, "pt_st_arin", L("Two years on 5 Dec", "12월 5일 2주년")),
                 C(L("Taemin", "태민"), Taemin, "pt_st_taemin", L("College friend · intern at work", "대학 동기 · 회사 인턴")),
                 C(L("Manager Oh", "오 반장님"), Oh, "pt_st_oh", L("Line 2", "2라인")),
                 C(L("Ms. Seo (debt counselor)", "서 상담사 (채무 상담)"), Seo, "pt_st_seo"),
@@ -132,7 +132,7 @@ namespace DontCallMe.Story
             p.chats = new List<ChatThread>
             {
                 Chat("arin", "pt_st_arin",
-                    In("arin", L("Yesterday 23:10", "어제 23:10"), L("Two years on the 3rd!! Can we do something nice this weekend? Nothing big.", "3일이면 2주년이야!! 이번 주말에 좋은 데 가자. 거창한 거 말고.")),
+                    In("arin", L("Yesterday 23:10", "어제 23:10"), L("Two years on Saturday!! Can we do something nice? Nothing big.", "토요일이면 2주년이야!! 좋은 데 가자. 거창한 거 말고.")),
                     Out(L("Yesterday 23:14", "어제 23:14"), L("Anything you want.", "너 하고 싶은 거 다 해."))),
                 Chat("mom", "pt_st_mom",
                     In("mom", L("Yesterday 21:40", "어제 21:40"), L("The doctor says the heart medicine has to change. The new one is 180,000 won a month. Don't worry, I'll manage.", "의사 선생님이 심장약을 바꿔야 한대. 새 약은 한 달에 18만 원이래. 걱정 마, 엄마가 알아서 할게.")),
@@ -142,7 +142,7 @@ namespace DontCallMe.Story
                 Chat("gu", "pt_st_gu",
                     In("gu", L("Wed 18:30", "수 18:30"), L("Payday is Friday. 2,000,000 by Sunday. You know what happens if not.", "금요일 월급날이지. 일요일까지 200만. 안 되면 어떻게 되는지 알지."))),
                 Chat("seo", "pt_st_seo",
-                    In("seo", L("Tue 15:12", "화 15:12"), L("Mr. Han, I spoke to your father's lenders. They'll accept smaller payments as long as you keep to Sunday. Hang in there.", "한도윤 님, 아버님 채권자들과 얘기해 봤어요. 일요일 약속만 지키면 분할 상환도 받아 준대요. 힘내세요."))),
+                    In("seo", L("Tue 15:12", "화 15:12"), L("Mr. Han, I spoke to your father's lenders. They'll accept smaller payments as long as you pay by Sunday. Hang in there.", "한도윤 님, 아버님 채권자들과 얘기해 봤어요. 일요일 약속만 지키면 분할 상환도 받아 준대요. 힘내세요."))),
             };
             p.bank = new BankData
             {
@@ -181,13 +181,13 @@ namespace DontCallMe.Story
                 N(FakeCop, L("Unregistered", "미등록"), L("Internet phone, registered yesterday", "인터넷전화 · 어제 개통"), false,
                   L("Said: ", "신고 내용: ") + cop, L("\"Move your savings to a safe account\"", "\"안전계좌로 예금을 옮기라\""),
                   L("Told me to keep it from my family", "가족에게 말하지 말라고 함"), L("Asked for my savings", "예금을 옮기라고 함"),
-                  L("Said I'd be arrested", "구속된다고 겁을 줌"), L("The station has no such person", "경찰서에 그런 사람이 없음")),
+                  L("Said I'd be arrested", "구속된다고 겁을 줌"), L("The station says it never called", "경찰서에서는 전화한 적이 없다고 함")),
                 N(Mom, L("YOON MIKYUNG", "윤미경"), L("Mobile phone", "휴대전화"), false),
                 N(Taemin, L("KANG TAEMIN", "강태민"), L("Mobile phone", "휴대전화"), false),
                 N(Seo, L("SEO HYEJIN", "서혜진"), L("Mobile phone, since last month", "휴대전화 · 지난달 개통"), false),
                 N(Gu, L("Unregistered", "미등록"), L("Prepaid phone", "선불폰"), false),
                 N(Police, L("Police", "경찰"), L("Emergencies and scam reports", "긴급 신고, 사기 신고"), true),
-                N(Fss, L("Financial Supervisory Service", "금융감독원"), L("Fraud hotline", "불법금융 신고센터"), true),
+                N(Fss, L("Financial Supervisory Service", "금융감독원"), L("Fraud hotline", "금융사기 신고·상담"), true),
             };
             d.accounts = new List<DirAccount>
             {
@@ -212,6 +212,19 @@ namespace DontCallMe.Story
         }
 
         // ---------------------------------------------------------------- the calls
+
+        /// <summary>Every call of the chapter, about in the order they come: their voices are fetched as it starts.</summary>
+        public static IEnumerable<ConversationData> Calls()
+        {
+            yield return LoanScamCall();
+            yield return LoanRealCall();
+            yield return RyuCall();
+            yield return FakeCopCall();
+            yield return MomAlarmCall();
+            foreach (var recovery in new[] { MoneyRecovery(0), MomRecovery() })
+                foreach (var contact in recovery.contacts)
+                    yield return contact.call;
+        }
 
         static ConvLine Says(string en, string ko, string spokenEn = null, string spokenKo = null, string account = null)
         {
@@ -297,11 +310,11 @@ namespace DontCallMe.Story
                 label = L("Call Taemin first", "태민에게 먼저 전화한다"),
                 answer = new List<ConvLine>
                 {
-                    new ConvLine { speaker = Speaker.System, text = L("You put the detective on hold and call Taemin.", "형사를 기다리게 하고 태민에게 전화한다."), pauseAfter = 1f },
+                    new ConvLine { speaker = Speaker.System, text = L("You put the caller on hold and call Taemin.", "상대를 기다리게 하고 태민에게 전화한다."), pauseAfter = 1f },
                     new ConvLine { speaker = Speaker.System, text = L("Taemin's phone is switched off.", "태민의 휴대폰이 꺼져 있다."), pauseAfter = 1f },
                 },
             });
-            c.questions.Add(Option("hangup", ReplyTone.Refuse, L("Hang up: it's a scam", "끊는다: 사기다"), L("Nice try.", "어디서 수작이세요.")));
+            c.questions.Add(Option("hangup", ReplyTone.Refuse, L("Hang up: it's a scam", "끊는다: 사기다"), L("Nice try.", "수작 부리지 마세요.")));
             c.endings.Add(Ending("come", Says("Thank you. Bring every message about that money.", "감사합니다. 그 돈과 관련된 메시지는 전부 가져오세요.")));
             var late = Ending("timeout", Says("It's five. I'll send you a summons by mail, then.", "5시네요. 그럼 출석요구서를 우편으로 보내겠습니다."));
             late.timedOut = true;
@@ -357,7 +370,7 @@ namespace DontCallMe.Story
             var r = new RecoveryDef
             {
                 id = "money", drains = true, seconds = 150f, atRisk = sent, chunk = 300000, every = 20f,
-                intro = L("The money is leaving the account you sent it to, a bit at a time. Stop it, and don't carry this alone.", "보낸 돈이 그 계좌에서 조금씩 빠져나가고 있다. 멈춰라. 그리고 혼자 짊어지지 마라."),
+                intro = L("The money is leaving the account you sent it to, a bit at a time. Stop it, and don't carry this alone.", "보낸 돈이 그 계좌에서 조금씩 빠져나가고 있다. 막아라. 그리고 혼자 짊어지지 마라."),
                 risk = L("Leaving their account", "그 계좌에서 빠져나가는 중"),
             };
             r.contacts.Add(R("bank", BankName, Bank, "av_st_bank", RecoveryEffect.Stop, "bank agent",
@@ -383,7 +396,7 @@ namespace DontCallMe.Story
             var r = new RecoveryDef
             {
                 id = "mom", drains = false, seconds = 120f, atRisk = MomSavings,
-                intro = L("Mom is at the bank with her heart-surgery savings. Stop the transfer before she makes it.", "엄마가 심장 수술비로 모아 둔 돈을 들고 은행에 있다. 이체하기 전에 막아라."),
+                intro = L("Mom is at the bank's ATMs, about to transfer her heart-surgery savings. Stop her in time.", "엄마가 은행 ATM 앞에서 심장 수술비로 모아 둔 돈을 이체하려고 한다. 그 전에 막아라."),
                 risk = L("Mom's savings", "엄마의 예금"),
             };
             r.contacts.Add(R("mom", Name("mom"), Mom, "pt_st_mom", RecoveryEffect.None, "network message",

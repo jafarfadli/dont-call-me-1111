@@ -328,7 +328,7 @@ namespace DontCallMe.UI
             public void AddMessage(ChatMessage m, bool scroll = true)
             {
                 var msg = Bubbles.Message(m.text, m.outgoing, m.avatar ?? thread.avatar, thread.group ? m.sender : null, m.when, m.photo, m.photoCaption, m.facts);
-                string said = string.IsNullOrEmpty(m.text) ? Loc.T("[Photo]") + " " + m.photoCaption : m.text;
+                string said = string.IsNullOrEmpty(m.text) ? Loc.T("[Photo]") + " " + m.photoCaption : m.text.Replace('\n', ' ');
                 string who = m.outgoing ? Loc.T("You") : string.IsNullOrEmpty(m.sender) ? thread.title : m.sender;
                 Markable.Attach(msg, app.Phone.UI, MarkPlace.Chats, $"{thread.id}|{m.text ?? m.photoCaption}", $"{who}, {m.when}: \"{said}\"", Loc.T("Chats") + " · " + thread.title);
                 Content.Add(msg);

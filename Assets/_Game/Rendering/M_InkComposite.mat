@@ -41,6 +41,7 @@ Material:
     - _Wobble: 0.7
     - _WobbleScale: 3
     m_Colors:
+    - _HighlightColor: {r: 1, g: 0.82, b: 0.24999997, a: 0.95}
     - _InkColor: {r: 0.17, g: 0.11, b: 0.08, a: 1}
     - _PaperTint: {r: 1, g: 0.965, b: 0.9, a: 1}
   m_BuildTextureStacks: []

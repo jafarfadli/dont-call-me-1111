@@ -64,19 +64,16 @@ namespace DontCallMe.Editor.UI
             string bank = scam ? HanbitBank : NuriBank;
 
             // ---- the paper on the desk (its front page is yesterday's case once Day 2 is played)
+            FrontPage(room, Day2Papers(true).Find(p => p.outcome == Outcome.Refuse));
             var n = room.newspaper;
-            var fallback = Day2ScamPapers().Find(p => p.outcome == Outcome.Refuse);
-            n.headline = fallback.headline;
-            n.subhead = fallback.subhead;
-            n.body = new List<string>(fallback.body.Split(new[] { "\n\n" }, System.StringSplitOptions.RemoveEmptyEntries));
             n.warningTitle = L("PARCEL CALLS: CHECK WHO IS ASKING", "택배 전화: 누가 요구하는지 확인하라");
             n.warningText = L("Fake \"unpaid duty\" calls now quote real orders. A new number or account has no reports yet, so compare: does the number belong to your courier? Is the account in the courier's name? And what does the courier's own notice say?",
                               "가짜 '관세 미납' 전화가 이제 실제 주문 내역까지 댄다. 새 번호와 새 계좌에는 아직 신고가 없다. 그러니 대조하라. 그 번호가 택배사 번호인가? 계좌가 택배사 명의인가? 택배사가 직접 보낸 알림에는 뭐라고 적혀 있는가?");
             n.local = new List<NewsItem>
             {
                 new NewsItem { title = L("AliStar data leak", "알리스타 개인정보 유출"),
-                               text = L("AliStar says the names, phone numbers and recent orders of some Korean customers were exposed last month. No card details were taken, the company says.",
-                                        "알리스타는 지난달 일부 한국 고객의 이름, 전화번호, 최근 주문 내역이 유출됐다고 밝혔다. 카드 정보는 유출되지 않았다고 회사 측은 설명했다.") },
+                               text = L("AliStar says the names, phone numbers and recent orders of some Korean customers were exposed earlier this month. No card details were taken, the company says.",
+                                        "알리스타는 이달 초 일부 한국 고객의 이름, 전화번호, 최근 주문 내역이 유출됐다고 밝혔다. 카드 정보는 유출되지 않았다고 회사 측은 설명했다.") },
                 new NewsItem { title = L("Water tank cleaning today", "오늘 물탱크 청소"), text = L("Villas on Poeun-ro are without water from 10:00 to 12:00.", "포은로 일대 빌라가 10:00~12:00 단수된다.") },
                 new NewsItem { title = L("Mangwon market by night", "망원시장 야시장"), text = L("Open until 23:00 on Saturday, with street food and live music.", "토요일 밤 11시까지, 길거리 음식과 공연.") },
             };
@@ -85,9 +82,9 @@ namespace DontCallMe.Editor.UI
             string shopName = L("AliStar", "알리스타");
             string shopSays = scam
                 ? L("Your monitor has arrived in Korea.\nImport taxes: INCLUDED. We collected duty and VAT at checkout, so there is nothing more to pay.",
-                    "모니터가 한국에 도착했습니다.\n수입 세금: 포함. 결제 시 관세와 부가세를 함께 받았으므로 추가로 낼 금액은 없습니다.")
+                    "모니터가 한국에 도착했습니다.\n관세·부가세: 포함. 결제하실 때 함께 받았으므로 추가로 낼 금액은 없습니다.")
                 : L("Your monitor has arrived in Korea.\nImport taxes: NOT included. Orders over US$150 are charged duty and VAT on arrival, collected by the courier.",
-                    "모니터가 한국에 도착했습니다.\n수입 세금: 미포함. 미화 150달러가 넘는 주문은 도착 시 택배사를 통해 관세와 부가세가 부과됩니다.");
+                    "모니터가 한국에 도착했습니다.\n관세·부가세: 미포함. 미화 150달러가 넘는 주문은 도착 시 택배사를 통해 부과됩니다.");
             string courierSays = scam
                 ? L($"[Hangang Express] Your overseas parcel {Tracking} has cleared customs (taxes paid by the seller). Delivery: Fri 9 Oct, 14:00-18:00. Nothing to pay.",
                     $"[한강익스프레스] 해외 택배 {Tracking} 통관 완료(세금은 판매자 납부). 배송 예정: 10월 9일(금) 14:00~18:00. 납부하실 금액은 없습니다.")
@@ -131,9 +128,9 @@ namespace DontCallMe.Editor.UI
                 {
                     Clue("courier_notice", L("Hangang Express's own notice says the monitor cleared customs and arrives on Friday, with nothing to pay.", "한강익스프레스가 직접 보낸 알림에는 모니터가 통관을 마쳤고 금요일에 도착하며, 낼 돈은 없다고 적혀 있다."), courierPlace,
                          Circled("chat_courier"), Circled("cal_parcel")),
-                    Clue("taxes", L("AliStar's message says the import taxes were included at checkout.", "알리스타 메시지에는 수입 세금이 결제 때 포함됐다고 적혀 있다."), shopPlace,
+                    Clue("taxes", L("AliStar's message says the import taxes were included at checkout.", "알리스타 메시지에는 관세와 부가세가 결제 때 포함됐다고 적혀 있다."), shopPlace,
                          Circled("chat_shop")),
-                    Clue("number", L("Hangang Express's number is 1588-5520. The caller's 1588-5502 is one digit off and belongs to \"KR Clearance Service\".", "한강익스프레스 번호는 1588-5520이다. 발신 번호 1588-5502는 한 자리가 다르고, '케이알통관서비스' 명의다."), numberPlace,
+                    Clue("number", L("Hangang Express's number is 1588-5520. The caller's 1588-5502 has the last two digits swapped and belongs to \"KR Clearance Service\".", "한강익스프레스 번호는 1588-5520이다. 발신 번호 1588-5502는 끝 두 자리가 뒤바뀌어 있고, '케이알통관서비스' 명의다."), numberPlace,
                          numberWhen),
                     Clue("account_owner", L("The account belongs to \"KR CUSTOMS CLEARANCE\", not to Hangang Express.", "계좌 주인은 한강익스프레스가 아니라 '(주)케이알통관'이다."), AtAccountCheck,
                          Circled("check_account"), new ClueWhen(ClueEvent.RecipientShown, account)),
@@ -142,14 +139,14 @@ namespace DontCallMe.Editor.UI
                 {
                     Clue("courier_notice", L("Hangang Express's own notice says the monitor is held at customs, with ₩56,600 due and the same account.", "한강익스프레스가 직접 보낸 알림에도 모니터가 세관에 보류되어 있고, 56,600원과 같은 계좌가 적혀 있다."), courierPlace,
                          Circled("chat_courier"), Circled("cal_parcel")),
-                    Clue("taxes", L("AliStar's message says the import taxes were not included.", "알리스타 메시지에는 수입 세금이 포함되지 않았다고 적혀 있다."), shopPlace,
+                    Clue("taxes", L("AliStar's message says the import taxes were not included.", "알리스타 메시지에는 관세와 부가세가 포함되지 않았다고 적혀 있다."), shopPlace,
                          Circled("chat_shop")),
                     Clue("number", L("1588-5520, the number calling you, is Hangang Express's official number.", "지금 전화한 1588-5520은 한강익스프레스의 공식 번호다."), numberPlace,
                          numberWhen),
                     Clue("account_owner", L("The account is a virtual account in the name HANGANG EXPRESS (CUSTOMS).", "계좌는 '한강익스프레스(관세)' 명의의 가상계좌다."), AtAccountCheck,
                          Circled("check_account"), new ClueWhen(ClueEvent.RecipientShown, account)),
                 };
-            v.papers = scam ? Day3ScamPapers() : Day3LegitPapers();
+            v.papers = Day3Papers(scam);
             v.ruleTitle = scam ? L("Is anything due? Read the courier's own notice", "낼 돈이 있나? 택배사 알림을 보라") : L("Pay duty only to the courier", "관세는 택배사에만");
             v.rule = scam
                 ? L("Courier or customs asking for money? Read the courier's own notice and check who owns the number and the account. If the courier says nothing is due, nothing is due.",
@@ -171,15 +168,15 @@ namespace DontCallMe.Editor.UI
                                         : L("five six two zero, four four, zero one eight eight three zero", "오육이공, 사사, 공일팔팔삼공");
 
             var c = ScriptableObject.CreateInstance<ConversationData>();
-            c.title = scam ? L("Day 3 · The held parcel (M2, scam)", "3일차 · 붙잡힌 택배 (M2, 사기)") : L("Day 3 · The held parcel (legit)", "3일차 · 붙잡힌 택배 (진짜)");
+            c.title = scam ? L("Day 3 · The held parcel (M2, scam)", "3일차 · 세관에 묶인 택배 (M2, 사기)") : L("Day 3 · The held parcel (legit)", "3일차 · 세관에 묶인 택배 (진짜)");
             c.isScam = scam;
             c.revealAtEnd = false;
             c.caller = new CallerInfo { displayName = L("Yoon Seora", "윤서라"), number = number, inContacts = false, portrait = "pt_courier", voice = VoiceCustoms };
             c.claims = new List<ClaimDef>
             {
                 Claim("courier", L("\"I'm from Hangang Express's customs desk.\"", "\"한강익스프레스 통관팀입니다.\""), !scam,
-                      scam ? L("False. Hangang Express has one number, 1588-5520, on your delivery slip. 1588-5502 is one digit off and belongs to KR Clearance Service. Knowing your order proves nothing: AliStar leaked it.",
-                               "거짓. 한강익스프레스 번호는 택배 송장에 적힌 1588-5520 하나다. 1588-5502는 한 자리가 다르고 케이알통관서비스 명의다. 주문 내역을 아는 건 증거가 아니다. 알리스타에서 유출됐다.")
+                      scam ? L("False. Hangang Express has one number, 1588-5520, on your delivery slip. 1588-5502 swaps its last two digits and belongs to KR Clearance Service. Knowing your order proves nothing: AliStar leaked it.",
+                               "거짓. 한강익스프레스 번호는 택배 송장에 적힌 1588-5520 하나다. 1588-5502는 끝 두 자리를 뒤바꾼 번호로, 케이알통관서비스 명의다. 주문 내역을 아는 건 증거가 아니다. 알리스타에서 유출됐다.")
                            : L("True. 1588-5520 is the number on your delivery slip, the courier's only line.", "사실. 1588-5520은 택배 송장에 적힌 택배사의 유일한 번호다.")).Via(TrickBorrowedName),
                 Claim("held", L("\"Your monitor is held at customs for unpaid duty.\"", "\"모니터가 관세 미납으로 세관에 보류됐어요.\""), !scam,
                       scam ? L("False. The courier's own notice says it cleared customs and comes on Friday, and AliStar collected the taxes at checkout.", "거짓. 택배사 알림에는 통관을 마치고 금요일에 온다고 했고, 알리스타는 결제 때 세금을 받았다.")
@@ -217,9 +214,9 @@ namespace DontCallMe.Editor.UI
             };
             c.caseInfo = new CaseInfo
             {
-                caseTitle = L("The held parcel", "붙잡힌 택배"),
+                caseTitle = L("The held parcel", "세관에 묶인 택배"),
                 claimedIdentity = L("Yoon Seora, Hangang Express's customs desk", "한강익스프레스 통관팀 윤서라"),
-                ask = L($"Pay ₩56,600 duty and VAT into {bank} {account}", $"관세·부가세 5만 6,600원을 {bank} {account}로 납부"),
+                ask = L($"Pay ₩56,600 duty and VAT into {bank} {account}", $"관세·부가세 5만 6,600원 납부: {bank} {account}"),
                 deadline = "17:00",
                 deadlineReason = L("before the customs desk closes", "통관팀 마감 전"),
                 objective = L("Is your monitor really held at customs, and is this really Hangang Express? Check before 17:00, then give your verdict on the call: pay the duty, or hang up.",
@@ -268,10 +265,10 @@ namespace DontCallMe.Editor.UI
                 {
                     id = "refuse", verdict = Verdict.Refuse,
                     consequence = scam
-                        ? L("You hung up. Your monitor had cleared customs with its taxes paid, and 1588-5502 is one digit off Hangang Express's real number.",
-                            "전화를 끊었다. 모니터는 세금이 이미 납부된 채 통관을 마쳤고, 1588-5502는 한강익스프레스 진짜 번호와 한 자리가 달랐다.")
-                        : L("The duty wasn't paid by five. The monitor went back to Incheon, and the return shipping comes out of your refund.",
-                            "다섯 시까지 관세를 내지 않았다. 모니터는 인천으로 되돌아갔고, 반송비는 환불금에서 빠진다."),
+                        ? L("You hung up. Your monitor had cleared customs with its taxes paid, and 1588-5502 is Hangang Express's real number with the last two digits swapped.",
+                            "전화를 끊었다. 모니터는 세금이 이미 납부된 채 통관을 마쳤고, 1588-5502는 한강익스프레스 진짜 번호에서 끝 두 자리를 뒤바꾼 번호였다.")
+                        : L("The duty wasn't paid by five. The monitor goes back to the seller, and the return shipping comes out of your refund.",
+                            "다섯 시까지 관세를 내지 않았다. 모니터는 판매자에게 반송되고, 반송비는 환불금에서 빠진다."),
                 },
                 new ConvEnding
                 {
@@ -281,7 +278,7 @@ namespace DontCallMe.Editor.UI
                         : new List<ConvLine> { Caller(L("Miss Kim? The desk has closed. I'll have to mark it for return.", "고객님? 통관팀이 마감됐어요. 반송 처리할 수밖에 없겠네요.")) },
                     consequence = scam
                         ? L("The caller gave up at five. Your monitor arrived on Friday anyway.", "상대는 다섯 시에 포기했다. 모니터는 어차피 금요일에 도착했다.")
-                        : L("Five o'clock passed. The monitor went back to Incheon.", "다섯 시가 지났다. 모니터는 인천으로 되돌아갔다."),
+                        : L("Five o'clock passed. The monitor goes back to the seller.", "다섯 시가 지났다. 모니터는 판매자에게 반송된다."),
                 },
                 new ConvEnding
                 {
@@ -306,27 +303,30 @@ namespace DontCallMe.Editor.UI
 
         // ================================================================ the next morning
 
+        static List<EndPaper> Day3Papers(bool scam) =>
+            WithPhoto("parcels", L("Parcels from abroad wait for customs clearance.", "통관을 기다리는 해외 택배."), scam ? Day3ScamPapers() : Day3LegitPapers());
+
         static List<EndPaper> Day3ScamPapers()
         {
             string lead = L("Callers posing as Hangang Express's \"customs clearance desk\" phoned AliStar customers in Mapo yesterday. They read out each customer's order and tracking number and asked for \"unpaid duty\" to be paid into an account before 5 p.m.",
-                            "어제 한강익스프레스 '통관팀'을 사칭한 전화가 마포의 알리스타 고객들에게 걸려 왔다. 이들은 고객의 주문 내역과 운송장 번호를 읊으며 '미납 관세'를 오후 5시 전까지 계좌로 내라고 요구했다.");
-            string facts = L("The details came from last month's AliStar data leak. The parcels had already cleared customs with their taxes paid, and the calls came from 1588-5502, one digit off Hangang Express's real number, 1588-5520.",
-                             "이 정보는 지난달 알리스타 개인정보 유출에서 나온 것이었다. 택배는 이미 세금이 납부된 채 통관을 마쳤고, 전화는 한강익스프레스의 진짜 번호 1588-5520과 한 자리 다른 1588-5502에서 걸려 왔다.");
+                            "목요일 한강익스프레스 '통관팀'을 사칭한 전화가 마포의 알리스타 고객들에게 걸려 왔다. 이들은 고객의 주문 내역과 운송장 번호를 읊으며 '미납 관세'를 오후 5시 전까지 계좌로 내라고 요구했다.");
+            string facts = L("The details came from the AliStar data leak. The parcels had already cleared customs with their taxes paid, and the calls came from 1588-5502: Hangang Express's real number, 1588-5520, with its last two digits swapped.",
+                             "이 정보는 알리스타 개인정보 유출에서 나온 것이었다. 택배는 이미 세금이 납부된 채 통관을 마쳤고, 전화는 한강익스프레스의 진짜 번호 1588-5520에서 끝 두 자리를 바꾼 1588-5502에서 걸려 왔다.");
             string courier = L("\"If duty is due, our own notice says so, with an account in our name,\" a Hangang Express spokesperson said. \"We never ask you to pay anyone else.\"",
                                "한강익스프레스 관계자는 \"관세가 있으면 저희가 보내는 알림에 저희 명의 계좌와 함께 안내된다\"며 \"다른 사람에게 돈을 내라고 하는 일은 절대 없다\"고 말했다.");
             return new List<EndPaper>
             {
                 Paper(Outcome.Refuse, L("Fake customs desk used leaked AliStar orders", "가짜 통관팀, 유출된 알리스타 주문 정보 악용"),
-                      L("The callers knew the item and the tracking number. The parcels had already cleared customs.", "상대는 상품과 운송장 번호까지 알고 있었다. 택배는 이미 통관을 마친 상태였다."),
+                      L("The callers knew the item and the tracking number. The parcels had already cleared customs.", "사기범들은 상품과 운송장 번호까지 알고 있었다. 택배는 이미 통관을 마친 상태였다."),
                       lead + "\n\n" + facts + "\n\n" + courier,
-                      L("You hung up. The parcel had cleared customs, the taxes were included, and the number was one digit off.", "전화를 끊었다. 택배는 통관을 마쳤고, 세금은 포함되어 있었으며, 번호는 한 자리가 달랐다.")),
+                      L("You hung up. The parcel had cleared customs, the taxes were included, and the number had its last two digits swapped.", "전화를 끊었다. 택배는 통관을 마쳤고, 세금은 포함되어 있었으며, 번호는 끝 두 자리가 뒤바뀌어 있었다.")),
                 Paper(Outcome.GoAlong, L("56,600 won of \"duty\" on a parcel that was already paid for", "이미 세금 낸 택배에 '관세' 5만 6,600원"),
                       L("Scammers with leaked AliStar orders posed as a courier's customs desk.", "유출된 알리스타 주문 정보를 손에 넣은 사기범들이 택배사 통관팀을 사칭했다."),
-                      lead + "\n\n" + L("A Mangwon student paid 56,600 won into an account in the name \"KR Customs Clearance\", opened a week ago. Her monitor had cleared customs on Wednesday, its taxes paid by the seller at checkout. It arrived this morning.",
-                                        "망원동의 한 대학생은 일주일 전 개설된 '케이알통관' 명의 계좌로 5만 6,600원을 보냈다. 그의 모니터는 판매자가 결제 때 세금을 낸 상태로 수요일에 이미 통관을 마쳤고, 오늘 아침 도착했다.") + "\n\n" + courier,
+                      lead + "\n\n" + L("A Mangwon student paid 56,600 won into an account in the name \"KR Customs Clearance\", opened a week ago. Her monitor had cleared customs on Wednesday, its taxes paid by the seller at checkout. It is due to arrive today.",
+                                        "망원동의 한 대학생은 일주일 전 개설된 '케이알통관' 명의 계좌로 5만 6,600원을 보냈다. 그의 모니터는 판매자가 결제 때 세금을 낸 상태로 수요일에 이미 통관을 마쳤고, 오늘 도착할 예정이다.") + "\n\n" + courier,
                       L("The courier's notice and AliStar's message both said the taxes were paid, and the account wasn't in Hangang Express's name.", "택배사 알림과 알리스타 메시지 모두 세금이 납부됐다고 했고, 계좌도 한강익스프레스 명의가 아니었다.")),
                 Paper(Outcome.Timeout, L("Customs desk calling? Read the courier's notice", "통관팀 전화? 택배사 알림부터 확인하라"),
-                      L("Scammers with leaked orders called AliStar customers yesterday.", "유출된 주문 정보로 사기범들이 어제 알리스타 고객들에게 전화를 걸었다."),
+                      L("Scammers with leaked orders called AliStar customers yesterday.", "유출된 주문 정보를 가진 사기범들이 목요일 알리스타 고객들에게 전화를 걸었다."),
                       lead + "\n\n" + facts + "\n\n" + courier,
                       L("Nothing was sent. The courier's own notice would have told you the monitor had already cleared customs.", "돈은 보내지 않았다. 택배사 알림만 봤어도 모니터가 이미 통관된 걸 알 수 있었다.")),
             };
@@ -345,14 +345,14 @@ namespace DontCallMe.Editor.UI
                 Paper(Outcome.GoAlong, L("Shopping abroad: when the duty is real", "해외직구, 진짜 관세일 때"),
                       L("Couriers say more overseas orders are held for duty, and that customers are right to check before paying.", "택배사들은 관세 보류 택배가 늘고 있다며, 내기 전에 확인하는 것이 옳다고 말한다."),
                       lead + "\n\n" + desk + L(" \"Customers who check that first are doing exactly the right thing.\"", " 그는 \"이걸 먼저 확인하는 고객이야말로 제대로 하는 것\"이라고 덧붙였다.") + "\n\n" + rule,
-                      L("The duty was real, and you checked: the courier's notice, AliStar's message, the official number and the account name all matched.", "관세는 진짜였고, 당신은 확인했다. 택배사 알림, 알리스타 메시지, 공식 번호, 예금주 이름이 모두 일치했다.")),
+                      L("The duty was real: the courier's notice, AliStar's message, the official number and the account name all matched.", "관세는 진짜였다. 택배사 알림, 알리스타 메시지, 공식 번호, 예금주 이름이 모두 일치했다.")),
                 Paper(Outcome.Refuse, L("Real duty notices ignored after a wave of scams", "사기 기승에 진짜 관세 안내도 외면"),
                       L("Parcels pile up at Incheon as customers hang up on real customs calls.", "고객들이 진짜 통관 전화마저 끊으면서 인천에 택배가 쌓이고 있다."),
                       lead + L(" After weeks of fake customs texts, many customers now hang up on the real thing, and dozens of parcels were sent back yesterday.", " 몇 주째 가짜 관세 문자가 이어지자 진짜 안내 전화까지 끊는 고객이 많아졌고, 어제만 수십 건의 택배가 반송됐다.") +
                       "\n\n" + desk + L(" \"Check it, by all means. But check the facts, not just your nerves.\"", " 그는 \"확인은 꼭 하시라. 다만 불안한 마음이 아니라 사실로 확인하시라\"고 말했다.") + "\n\n" + rule,
                       L("This one was real: the courier's own notice showed the same duty and account, and the call came from Hangang Express's official number.", "이번엔 진짜였다. 택배사 알림에 같은 관세와 계좌가 나와 있었고, 전화도 한강익스프레스 공식 번호였다.")),
                 Paper(Outcome.Timeout, L("Parcels go back as duty goes unpaid", "관세 미납으로 반송되는 택배들"),
-                      L("Customers who never decided lost their orders to the return queue.", "결정을 미룬 고객들의 주문품이 반송 대기열로 넘어갔다."),
+                      L("Customers who never decided lost their orders to the return queue.", "결정을 미룬 고객들의 주문품이 반송 절차에 들어갔다."),
                       lead + "\n\n" + desk + "\n\n" + rule,
                       L("The duty was real, and the evidence was in the courier's notice and AliStar's message. Deciding in time matters too.", "관세는 진짜였고, 증거는 택배사 알림과 알리스타 메시지에 있었다. 제때 결정하는 것도 중요하다.")),
             };
@@ -376,8 +376,8 @@ namespace DontCallMe.Editor.UI
         /// <summary>After "the new rent account".</summary>
         static DayEcho[] Day2RentEchoes()
         {
-            string warning = L("Everyone: someone is calling tenants pretending to be my son. I am NOT in hospital, and the rent account has NOT changed: Nuri Bank 110-771-209944, as always. – Choi, 1F",
-                               "여러분, 누가 제 아들인 척 세입자들에게 전화하고 있어요. 저는 입원하지 않았고, 월세 계좌도 바뀌지 않았습니다. 늘 그렇듯 누리은행 110-771-209944예요. - 1층 최");
+            string warning = L("Everyone: someone is calling tenants pretending to be my son. I am NOT in hospital, and the rent account has NOT changed: Nuri Bank 110-771-209944, as always.\n- Choi, 1F",
+                               "여러분, 누가 제 아들인 척 세입자들에게 전화하고 있어요. 저는 입원하지 않았고, 월세 계좌도 바뀌지 않았습니다. 늘 그렇듯 누리은행 110-771-209944예요.\n- 1층 최");
 
             DayEcho RentPaid(Truth truth, OutcomeMask outcomes, string to, string when, string memo)
             {
@@ -415,7 +415,7 @@ namespace DontCallMe.Editor.UI
                 EchoNote(2, Truth.Legit, Any, 7, RentHospitalNote),
 
                 // The "son" was a scammer: the landlord warns everyone; the real rent still has to be paid.
-                EchoCard(2, Truth.Scam, Sent, L("Mr. Choi never asked for a new account. You paid him the real rent this morning, again.", "최 사장님은 새 계좌를 요청한 적이 없었다. 오늘 아침 진짜 월세를 다시 보냈다.")),
+                EchoCard(2, Truth.Scam, Sent, L("Mr. Choi never asked for a new account. This morning you paid the rent again, this time to him.", "최 사장님은 새 계좌를 요청한 적이 없었다. 오늘 아침 진짜 월세를 다시 보냈다.")),
                 EchoCard(2, Truth.Scam, HungUp, L("The \"landlord's son\" was a fake. Mr. Choi thanked the tenants who hung up.", "'집주인 아들'은 가짜였다. 최 사장님은 전화를 끊은 세입자들에게 고마워했다.")),
                 EchoCard(2, Truth.Scam, TooLate, L("The \"landlord's son\" was a fake. Mr. Choi warned everyone in the chat last night.", "'집주인 아들'은 가짜였다. 최 사장님이 어젯밤 채팅방에서 모두에게 경고했다.")),
                 EchoChat(2, Truth.Scam, Any, VillaChat, Landlord, "pt_landlord", Oct(7, "19:02"), warning, true),

@@ -39,8 +39,8 @@ namespace DontCallMe.Editor.UI
         // Yuna's long weekend in Fukuoka (Day 4's case).
         static string YunaLanded => L("Landed in Fukuoka!!", "후쿠오카 도착!!");
         static string YunaTripNote => L("Hangul Day · Yuna in Fukuoka till Sun", "한글날 · 유나 일요일까지 후쿠오카");
-        static string LandlordGasWarning => L($"Don't send anything! Mapo City Gas never phones for money. The real number is on your bill: {GasOfficialNumber}. - Choi, 1F",
-                                              $"절대 보내지 마세요! 마포도시가스는 전화로 돈을 요구하지 않아요. 진짜 번호는 고지서에 있는 {GasOfficialNumber}이에요. - 1층 최");
+        static string LandlordGasWarning => L($"Don't send anything! Mapo City Gas never phones for money. The real number is on your bill: {GasOfficialNumber}.\n- Choi, 1F",
+                                              $"절대 보내지 마세요! 마포도시가스는 전화로 돈을 요구하지 않아요. 진짜 번호는 고지서에 있는 {GasOfficialNumber}이에요.\n- 1층 최");
         static string VillaTitle => L("Mangwon Heights residents", "망원하이츠 입주민");
         static string Office => L("Office", "관리사무소");
         static string Landlord => L("Landlord Choi", "집주인 최 사장님");
@@ -114,16 +114,17 @@ namespace DontCallMe.Editor.UI
 
             string mom = L("Mom", "엄마"), dad = L("Dad", "아빠"), minjun = L("Minjun", "민준이");
             var family = Thread(FamilyChat, L("Our family", "우리 가족"), "photo_family", true);
-            Chat(family, 10, 3, "11:42", mom, "pt_mom", L("Sent you a little Chuseok pocket money. Eat something nice!", "추석 용돈 조금 보냈어. 맛있는 거 사 먹어!"));
+            Chat(family, 10, 3, "11:42", mom, "pt_mom", L("Sent you your Chuseok pocket money, a little late. Eat something nice!", "늦었지만 추석 용돈 조금 보냈어. 맛있는 거 사 먹어!"));
             Mine(family, 3, "11:50", L("Thank you Mom!! ♥", "엄마 고마워요!! ♥"));
             Chat(family, 10, 4, "20:10", dad, "pt_dad", L("Tomorrow is a holiday. Get some rest, and lock your door.", "내일은 쉬는 날이다. 푹 쉬고 문단속 잘해라."));
             Chat(family, 10, 5, "19:10", mom, "pt_mom", L("Jiwoo-ya, did you eat dinner?", "지우야, 저녁은 먹었니?"));
-            Mine(family, 5, "19:14", L("Yes! Kimchi stew after my shift", "응! 알바 끝나고 김치찌개 먹었어"));
+            Mine(family, 5, "19:14", L("Yes! I made kimchi stew", "응! 김치찌개 해 먹었어"));
             Chat(family, 10, 5, "22:30", minjun, "pt_minjun", L("I'm coming up to Seoul on Saturday for a concert. Noona, can I sleep over?", "누나 나 토요일에 콘서트 보러 서울 가는데 자고 가도 돼?"));
             Mine(family, 5, "22:41", L("Only if you bring snacks", "간식 사 오면 ㅇㅋ"));
             Chat(family, 10, 6, "16:12", mom, "pt_mom", null, "chat_stew", L("Doenjang stew on the stove", "보글보글 된장찌개"));
             Chat(family, 10, 6, "16:12", mom, "pt_mom", L("Your dad cooked today! Come home for Mom's birthday on the 17th, okay?", "오늘은 아빠가 요리했어! 17일 엄마 생일에는 집에 올 거지?"));
             Chat(family, 10, 7, "08:05", mom, "pt_mom", L("Good morning! Rent day today, don't forget :)", "좋은 아침! 오늘 월세 내는 날이야, 잊지 마^^"));
+            Chat(family, 10, 7, "08:06", mom, "pt_mom", L("And take an umbrella, it's going to rain all day.", "우산도 챙겨. 오늘 하루 종일 비 온대."));
             Mine(family, 7, "08:20", L("I know, Mom...", "알아 엄마~"));
             Chat(family, 10, 7, "21:15", minjun, "pt_minjun", L("Midterms start Monday. Send help (and snacks)", "월요일부터 중간고사… 살려줘 (간식도)"));
             Chat(family, 10, 8, "12:03", dad, "pt_dad", L("Grandma made extra kimchi for you. Come and get it on the 17th.", "할머니가 네 김치도 따로 담그셨다. 17일에 와서 가져가라."));
@@ -146,7 +147,7 @@ namespace DontCallMe.Editor.UI
             Chat(yuna, 10, 4, "18:55", yunaName, "pt_yuna", L("Tickets done!! Standing A-128 and A-129, 7 Nov", "티켓팅 성공!! 11월 7일 스탠딩 A-128, A-129"));
             Mine(yuna, 4, "19:01", L("I owe you 55,000 won, sending it on payday", "5만 5천 원 월급날 보낼게"));
             Chat(yuna, 10, 7, "12:14", yunaName, "pt_yuna", L("Tteokbokki after class tomorrow?", "내일 수업 끝나고 떡볶이 ㄱ?"));
-            Mine(yuna, 7, "12:20", L("Yes!! 5pm?", "콜!! 5시?"));
+            Mine(yuna, 7, "12:20", L("Yes!! 2pm?", "콜!! 2시?"));
             Chat(yuna, 10, 8, "22:40", yunaName, "pt_yuna", L("Flight's at 7 tomorrow!! Fukuoka with my cousin Somin till Sunday. Ramen photos incoming", "내일 7시 비행기!! 사촌 소민이랑 일요일까지 후쿠오카. 라멘 사진 기대해"));
             Mine(yuna, 8, "22:44", L("Jealous!! Bring me back something", "부럽다!! 선물 사 와"));
             Chat(yuna, 10, 9, "09:20", yunaName, "pt_yuna", YunaLanded, "chat_airport", L("Fukuoka airport, the arrivals hall", "후쿠오카 공항 입국장"));
@@ -205,7 +206,7 @@ namespace DontCallMe.Editor.UI
             Tx(9, 20, "09:00", L("Hangul Telecom", "한글텔레콤"), L("Phone bill", "휴대폰 요금"), -43200);
             Tx(9, 28, "09:00", GasCompany, L("September gas bill · auto-pay", "9월 가스 요금 · 자동이체"), -GasBill);
             Tx(9, 29, "22:10", L("AliStar", "알리스타"), L("27-inch monitor", "27인치 모니터"), -307000);
-            Tx(10, 1, "09:00", L("MANGWON ROASTERS", "(주)망원로스터스"), L("September wages", "9월 급여"), 486000);
+            Tx(9, 10, "09:00", L("MANGWON ROASTERS", "(주)망원로스터스"), L("August wages", "8월 급여"), 486000);
             Tx(10, 3, "11:40", L("PARK HYEJIN", "박혜진"), L("Chuseok pocket money", "추석 용돈"), 100000);
             Tx(10, 5, "10:05", L("Hangang Mall", "한강몰"), L("Desk lamp bulbs", "스탠드 전구"), -12900);
             Tx(10, 5, "22:41", L("DAILY 24 Mangwon", "데일리24 망원점"), card, -5850);
@@ -317,6 +318,9 @@ namespace DontCallMe.Editor.UI
 
         // ================================================================ room
 
+        /// <summary>Under the photo of a hand with a phone: the paper's standing one, and Day 1's.</summary>
+        static string TransferCaption => L("Before any transfer, the bank shows who really gets the money.", "이체 전, 은행은 돈을 실제로 받는 사람을 보여 준다.");
+
         static RoomContent HouseholdRoom()
         {
             var r = ScriptableObject.CreateInstance<RoomContent>();
@@ -327,8 +331,7 @@ namespace DontCallMe.Editor.UI
                 dateLine = L(today.ToString("dddd, MMMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture).ToUpperInvariant(),
                              $"{today.Year}년 {today.Month}월 {today.Day}일 {KoWeekday(today)}"),
                 price = L("1,000 won", "1,000원"),
-                photo = Tex("news_photo"),
-                caption = L("Before any transfer, the bank shows who really gets the money. Photo: Seoul Daily", "이체 전, 은행은 돈을 실제로 받는 사람을 보여 준다. 사진: 서울데일리"),
+                caption = TransferCaption + " " + PhotoCredit,
                 ads = new List<NewsItem>
                 {
                     new NewsItem { title = L("치킨 CHICKEN 24H", "24시 치킨"), text = L("Crispy & soy garlic. Free delivery over 20,000 won. 02-555-0147", "후라이드 & 간장마늘. 2만 원 이상 무료 배달. 02-555-0147") },
@@ -365,8 +368,8 @@ namespace DontCallMe.Editor.UI
                         Field(GasBillPaid, L("28 Sep (auto-pay)", "9월 28일 (자동이체)")),
                         Field(L("Customer centre", "고객센터"), GasOfficialNumber, FactKind.Phone),
                     },
-                    body = L("Safety inspection this month: Wednesday 14 October. Our inspectors carry an ID card and never ask for money.",
-                             "이달 안전점검: 10월 14일(수). 점검원은 신분증을 지참하며 절대 돈을 요구하지 않습니다."),
+                    body = L("Next safety inspection: Wednesday 14 October. Our inspectors carry an ID card and never ask for money.",
+                             "다음 안전점검: 10월 14일(수). 점검원은 신분증을 지참하며 절대 돈을 요구하지 않습니다."),
                 },
                 new DocumentData
                 {
@@ -379,7 +382,10 @@ namespace DontCallMe.Editor.UI
                     },
                     body = L("Hangang Express has one number for everything, deliveries and customs: 1588-5520.", "한강익스프레스의 배송·통관 문의 번호는 하나입니다: 1588-5520"),
                 },
-                new DocumentData
+            };
+            // From the corner shop at 22:41 on Monday (Day 0): in the drawer from the next day on.
+            if (DayNumber > 0)
+                r.drawer.Add(new DocumentData
                 {
                     title = L("Receipt · 5 Oct", "영수증 · 10월 5일"), kind = DocumentKind.Receipt, issuer = L("DAILY 24 Mangwon", "데일리24 망원점"), image = Tex("doc_receipt"),
                     fields = new List<DocField>
@@ -387,18 +393,17 @@ namespace DontCallMe.Editor.UI
                         Field(L("Total", "합계"), L("5,850 won", "5,850원")),
                         Field(L("Card", "카드"), L("Nuri ****0921", "누리 ****0921")),
                     },
-                },
-            };
+                });
 
             r.calendar = new CalendarData
             {
-                title = L("Happy Pharmacy calendar · October", "행복약국 달력 · 10월"),
+                title = L("Wall calendar · October", "벽걸이 달력 · 10월"),
                 image = Tex("board_calendar"),
                 todayLabel = L($"Today: {DateLabel(today)}", $"오늘: {DateLabel(today)}"),
                 today = today.Day,
             };
             Note(r, 5, Holiday);
-            Note(r, 7, L("Rent day! 450,000 won to Mr. Choi", "월세 날! 최 사장님께 45만 원"));
+            Note(r, 7, L("Rent day! 450,000 won to Mr. Choi", "월세 내는 날! 최 사장님께 45만 원"));
             Note(r, 8, DentistNote);
             Note(r, 9, YunaTripNote);
             Note(r, 13, L("Midterms start", "중간고사 시작"));

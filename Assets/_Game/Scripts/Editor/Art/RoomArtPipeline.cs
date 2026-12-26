@@ -22,8 +22,8 @@ namespace DontCallMe.Editor.Art
         const string TextureDir = ArtRoot + "/Textures";
         internal const string StoryTextureDir = ArtRoot + "/Story/Textures";
         internal const string MaterialDir = ArtRoot + "/Materials";
-        const string ModelPath = ArtRoot + "/Models/SM_Bedroom.fbx";
-        const string PrefabPath = "Assets/_Game/Prefabs/Room/PF_Bedroom.prefab";
+        internal const string ModelPath = ArtRoot + "/Models/SM_Bedroom.fbx";
+        internal const string PrefabPath = "Assets/_Game/Prefabs/Room/PF_Bedroom.prefab";
         const string RenderingDir = "Assets/_Game/Rendering";
         const string InkMaterialPath = RenderingDir + "/M_InkComposite.mat";
         internal const string VolumeProfilePath = RenderingDir + "/VP_Room.asset";
@@ -116,7 +116,22 @@ namespace DontCallMe.Editor.Art
                 importer.anisoLevel = TilingTextures.Contains(name) ? 8 : 4;
                 importer.maxTextureSize = 2048;
                 importer.textureCompression = data ? TextureImporterCompression.Uncompressed : TextureImporterCompression.CompressedHQ;
+                if (data)
+                    KeepChannels(importer, name == "T_PaperGrain" ? TextureImporterFormat.RG16 : TextureImporterFormat.R8);
                 importer.SaveAndReimport();
+            }
+        }
+
+        /// <summary>The ink details are read in red only and the grain in red and green: the other channels are not shipped.</summary>
+        static void KeepChannels(TextureImporter importer, TextureImporterFormat format)
+        {
+            foreach (string platform in new[] { "Standalone", "WebGL" })
+            {
+                var settings = importer.GetPlatformTextureSettings(platform);
+                settings.overridden = true;
+                settings.maxTextureSize = importer.maxTextureSize;
+                settings.format = format;
+                importer.SetPlatformTextureSettings(settings);
             }
         }
 
@@ -169,9 +184,8 @@ namespace DontCallMe.Editor.Art
             var stale = new List<string>();
             stale.AddRange(AssetDatabase.FindAssets("t:Material", new[] { MaterialDir }).Select(AssetDatabase.GUIDToAssetPath)
                 .Where(p => !materials.Contains(Path.GetFileNameWithoutExtension(p))));
-            // Textures/Papers holds the desk newspaper for each issue; the day content uses them, not a material.
             stale.AddRange(AssetDatabase.FindAssets("t:Texture2D", new[] { TextureDir }).Select(AssetDatabase.GUIDToAssetPath)
-                .Where(p => !textures.Contains(Path.GetFileNameWithoutExtension(p)) && !p.Contains("/Papers/")));
+                .Where(p => !textures.Contains(Path.GetFileNameWithoutExtension(p))));
             stale.AddRange(AssetDatabase.FindAssets("t:Model", new[] { ArtRoot + "/Models" }).Select(AssetDatabase.GUIDToAssetPath)
                 .Where(p => p != ModelPath));
             stale.AddRange(AssetDatabase.FindAssets("t:Prefab", new[] { Path.GetDirectoryName(PrefabPath).Replace('\\', '/') })
@@ -249,6 +263,16 @@ namespace DontCallMe.Editor.Art
         [MenuItem("Tools/Don't Call Me/Art/3. Import Room Model")]
         public static void ImportModel() => ImportModel(ModelPath, name => AssetDatabase.LoadAssetAtPath<Material>($"{MaterialDir}/{name}.mat"));
 
+        /// <summary>The models imported before MergeStatics read them.</summary>
+        internal static void MakeReadable(string model)
+        {
+            var importer = (ModelImporter)AssetImporter.GetAtPath(model);
+            if (importer == null || importer.isReadable)
+                return;
+            importer.isReadable = true;
+            importer.SaveAndReimport();
+        }
+
         /// <summary>Imports a generated model with its materials remapped to the project's (found by name).</summary>
         internal static void ImportModel(string path, Func<string, Material> find)
         {
@@ -265,7 +289,8 @@ namespace DontCallMe.Editor.Art
             importer.importLights = false;
             importer.importAnimation = false;
             importer.animationType = ModelImporterAnimationType.None;
-            importer.isReadable = false;
+            // The game joins the still parts when a set wakes up (MergeStatics), so it has to read them.
+            importer.isReadable = true;
             importer.meshCompression = ModelImporterMeshCompression.Off;
             importer.generateSecondaryUV = false;
             importer.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
@@ -318,6 +343,7 @@ namespace DontCallMe.Editor.Art
                     GameObjectUtility.SetStaticEditorFlags(renderer.gameObject, moving ? 0 : StaticEditorFlags.BatchingStatic);
                 }
                 AddColliders(instance);
+                MergePipeline.Fill(instance);
                 PrefabUtility.SaveAsPrefabAsset(instance, PrefabPath);
             }
             finally
@@ -452,7 +478,8 @@ namespace DontCallMe.Editor.Art
                 var so = new SerializedObject(ssao);
                 SetProp(so, "m_Settings.AfterOpaque", false);
                 SetProp(so, "m_Settings.Source", 1);
-                SetProp(so, "m_Settings.Downsample", false);
+                // Worked out at half the size: in the toon light's bands it looks the same, for a quarter of the pixels.
+                SetProp(so, "m_Settings.Downsample", true);
                 SetProp(so, "m_Settings.Intensity", 1.4f);
                 SetProp(so, "m_Settings.Radius", 0.12f);
                 SetProp(so, "m_Settings.DirectLightingStrength", 0f);
@@ -474,6 +501,10 @@ namespace DontCallMe.Editor.Art
             SetProp(pso, "m_SoftShadowQuality", 1);
             SetProp(pso, "m_ShadowDepthBias", 0.6f);
             SetProp(pso, "m_ShadowNormalBias", 0.4f);
+            // Nothing reads the picture without its glass panes, and copying it takes time.
+            SetProp(pso, "m_RequireOpaqueTexture", false);
+            // Drawn smaller on a slow machine (SmoothFrames): stretched smoothly, never pixel by pixel.
+            SetProp(pso, "m_UpscalingFilter", (int)UpscalingFilterSelection.Linear);
             pso.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(pipeline);
             AssetDatabase.SaveAssets();
@@ -500,7 +531,7 @@ namespace DontCallMe.Editor.Art
         {
             EnsureFolder(Path.GetDirectoryName(ScenePath).Replace('\\', '/'));
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            BuildEnvironment(false);
+            AddDaylight(BuildEnvironment(false));
 
             BuildPlayer(new Vector3(1.1f, -1.3f, 0f), new Vector3(-1.2f, 0.9f, 0f));
 
@@ -600,6 +631,127 @@ namespace DontCallMe.Editor.Art
             volume.isGlobal = true;
             volume.sharedProfile = BuildVolumeProfile();
             return room;
+        }
+
+        /// <summary>The days' light and weather in the Room scene as it is, without building the scene again.</summary>
+        [MenuItem("Tools/Don't Call Me/Art/7. Add The Days' Light")]
+        public static void AddDaylightToScene()
+        {
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            AddDaylight(scene.GetRootGameObjects().First(g => g.name == "Bedroom"));
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        /// <summary>
+        /// Daylight on the scene's lighting, with what a day can ask for: the desk lamp's light and the rain outside
+        /// the window. The room's own lamp is joined into one mesh with the furniture, so its lit bulb is a ball of its own.
+        /// </summary>
+        static void AddDaylight(GameObject room)
+        {
+            var sun = RenderSettings.sun;
+            var lighting = sun.transform.parent;
+            foreach (string name in new[] { "DeskLampLight", "Rain" })
+                if (lighting.Find(name) != null)
+                    Object.DestroyImmediate(lighting.Find(name).gameObject);
+
+            var bulb = room.GetComponentsInChildren<Transform>(true).First(t => t.name == "Lamp_Bulb");
+            var lamp = new GameObject("DeskLampLight");
+            lamp.transform.SetParent(lighting);
+            // Where the shade points: down on the desk and a little towards the chair.
+            lamp.transform.SetPositionAndRotation(bulb.position, Quaternion.LookRotation(new Vector3(0.24f, -0.82f, -0.52f), Vector3.up));
+            var light = lamp.AddComponent<Light>();
+            light.type = LightType.Spot;
+            light.color = new Color(1f, 0.82f, 0.5f);
+            light.intensity = 0.9f;
+            light.range = 1.05f;
+            light.spotAngle = 118f;
+            light.innerSpotAngle = 96f;
+            // The desk stops the light, not the shade and the old bulb round it.
+            light.shadows = LightShadows.Hard;
+            light.shadowNearPlane = 0.1f;
+            light.shadowBias = 0.02f;
+            light.shadowNormalBias = 0.1f;
+            var ball = Primitive(PrimitiveType.Sphere, "DeskLampBulb", lamp.transform, Glow("M_LampLit", new Color(1f, 0.86f, 0.56f), 1.5f));
+            ball.position = bulb.position;
+            ball.localScale = Vector3.one * 0.062f;
+
+            // Three sheets between the window and the wall across the alley, and the drops on the pane.
+            var rain = new GameObject("Rain");
+            rain.transform.SetParent(lighting);
+            RainSheet(rain.transform, "Rain_Pane", -1.925f, 1.5f, 1.4f, "M_Rain_Pane", new Color(0.8f, 0.88f, 1f, 0.42f), 0f, 0f, 0f, 0f, 0f, true);
+            RainSheet(rain.transform, "Rain_Near", -2.3f, 3.6f, 3f, "M_Rain_Near", new Color(0.9f, 0.95f, 1f, 0.6f), 9f, 0.46f, 0.0065f, 7f, 0.55f, false);
+            RainSheet(rain.transform, "Rain_Middle", -3.1f, 6f, 5f, "M_Rain_Middle", new Color(0.86f, 0.92f, 1f, 0.5f), 11f, 0.42f, 0.0065f, 6.4f, 0.65f, false);
+            RainSheet(rain.transform, "Rain_Far", -4.05f, 9f, 7f, "M_Rain_Far", new Color(0.8f, 0.87f, 0.98f, 0.42f), 13f, 0.38f, 0.007f, 6f, 0.75f, false);
+
+            var daylight = lighting.GetComponent<Daylight>();
+            if (daylight == null)
+                daylight = lighting.gameObject.AddComponent<Daylight>();
+            Renderer[] With(string shader) => room.GetComponentsInChildren<Renderer>(true)
+                .Where(r => r.sharedMaterials.Any(m => m != null && m.shader.name == shader)).ToArray();
+            daylight.Wire(sun, lighting.GetComponentInChildren<DCMLook>(), lighting.Find("SunDust").gameObject, With("DontCallMe/Backdrop"),
+                          With("DontCallMe/ToonGlass").Where(r => r.bounds.center.x < -1.7f).ToArray(), lamp, rain);
+            lamp.SetActive(false);
+            rain.SetActive(false);
+            EditorUtility.SetDirty(daylight);
+        }
+
+        /// <summary>A sheet of rain along the window wall, <paramref name="x"/> metres from the room's middle.</summary>
+        static void RainSheet(Transform parent, string name, float x, float width, float height, string material, Color color,
+                              float columns, float length, float thick, float speed, float amount, bool pane)
+        {
+            var mat = RenderingMaterial(material, "DontCallMe/Rain");
+            mat.SetColor("_BaseColor", color);
+            mat.SetFloat("_Pane", pane ? 1f : 0f);
+            if (!pane)
+            {
+                mat.SetFloat("_Columns", columns);
+                mat.SetFloat("_Length", length);
+                mat.SetFloat("_Width", thick);
+                mat.SetFloat("_Speed", speed);
+                mat.SetFloat("_Amount", amount);
+            }
+            var sheet = Primitive(PrimitiveType.Quad, name, parent, mat);
+            // The window's middle: 1.5 m up, 0.85 m north.
+            sheet.SetPositionAndRotation(new Vector3(x, 1.5f, 0.85f), Quaternion.Euler(0f, -90f, 0f));
+            sheet.localScale = new Vector3(width, height, 1f);
+        }
+
+        /// <summary>A lit thing in the toon look: its own colour, no matter the light.</summary>
+        static Material Glow(string name, Color color, float strength)
+        {
+            var mat = RenderingMaterial(name, "DontCallMe/Toon");
+            mat.SetColor("_BaseColor", color);
+            mat.SetColor("_EmissionColor", color * strength);
+            mat.SetFloat("_HatchStrength", 0f);
+            mat.SetFloat("_DetailStrength", 0f);
+            return mat;
+        }
+
+        static Material RenderingMaterial(string name, string shader)
+        {
+            string path = $"{RenderingDir}/{name}.mat";
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (mat == null)
+            {
+                mat = new Material(Shader.Find(shader));
+                AssetDatabase.CreateAsset(mat, path);
+            }
+            EditorUtility.SetDirty(mat);
+            return mat;
+        }
+
+        /// <summary>One of Unity's own shapes without its collider, casting and catching no shadow.</summary>
+        static Transform Primitive(PrimitiveType type, string name, Transform parent, Material material)
+        {
+            var go = GameObject.CreatePrimitive(type);
+            go.name = name;
+            Object.DestroyImmediate(go.GetComponent<Collider>());
+            go.transform.SetParent(parent);
+            var renderer = go.GetComponent<MeshRenderer>();
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+            return go.transform;
         }
 
         /// <summary>A camera set up like the player's (post FX, SMAA) for the title and end scenes.</summary>

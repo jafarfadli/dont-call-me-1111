@@ -14,14 +14,14 @@ namespace DontCallMe.Editor.Audio
 {
     /// <summary>
     /// Voices and music. Voice lines come from the content (every caller line, answer, pressure line
-    /// and official line that has a voice), go through Tools/Audio/tts.py (macOS `say` + a phone-line
-    /// filter) and come back as a <see cref="VoiceBank"/>. Music loops come from Tools/Audio/music.py.
+    /// and official line that has a voice), go through Tools/Audio/tts.py (ElevenLabs and a phone-line
+    /// filter), stay as recordings in Tools/Audio/Voices and reach the game as packs in StreamingAssets
+    /// with a <see cref="VoiceBank"/> (<see cref="VoicePacker"/>). Music loops come from Tools/Audio/music_loops.py.
     /// </summary>
     public static class AudioPipeline
     {
         const string LinesJson = "Tools/Audio/voice_lines.json";
-        const string ManifestPath = "Assets/_Game/Audio/Voices/manifest.json";
-        const string VoicesDir = "Assets/_Game/Audio/Voices";
+        const string ManifestPath = "Tools/Audio/Voices/manifest.json";
         const string MusicDir = "Assets/_Game/Audio/Music";
         const string SfxDir = "Assets/_Game/Audio/Sfx";
         const string SfxBankPath = "Assets/_Game/Resources/" + SfxBank.ResourceName + ".asset";
@@ -32,19 +32,19 @@ namespace DontCallMe.Editor.Audio
         {
             ExportLines();
             if (RunPython("Tools/Audio/tts.py"))
-                ImportVoices();
+                PackVoices();
         }
 
         [MenuItem("Tools/Don't Call Me/Audio/1. Export Voice Lines")]
         public static void ExportLines()
         {
-            var lines = new List<(string voice, string text)>();
-            foreach (string guid in AssetDatabase.FindAssets("t:ConversationData"))
-                Collect(AssetDatabase.LoadAssetAtPath<ConversationData>(AssetDatabase.GUIDToAssetPath(guid)), lines);
-            var unique = lines.Where(l => !string.IsNullOrEmpty(l.voice) && !string.IsNullOrWhiteSpace(l.text))
-                              .Select(l => (l.voice, text: VoiceBank.Normalize(l.text)))
-                              .Distinct()
-                              .ToList();
+            var unique = AssetDatabase.FindAssets("t:ConversationData")
+                                      .Select(guid => AssetDatabase.LoadAssetAtPath<ConversationData>(AssetDatabase.GUIDToAssetPath(guid)))
+                                      .SelectMany(call => call.SpokenLines())
+                                      .Where(l => !string.IsNullOrEmpty(l.voice) && !string.IsNullOrWhiteSpace(l.text))
+                                      .Select(l => (l.voice, text: VoiceBank.Normalize(l.text)))
+                                      .Distinct()
+                                      .ToList();
             var json = new StringBuilder("[\n");
             for (int i = 0; i < unique.Count; i++)
                 json.Append($" {{\"voice\": \"{Escape(unique[i].voice)}\", \"text\": \"{Escape(unique[i].text)}\"}}{(i < unique.Count - 1 ? "," : "")}\n");
@@ -53,104 +53,25 @@ namespace DontCallMe.Editor.Audio
             Debug.Log($"[AudioPipeline] {unique.Count} voice lines written to {LinesJson}");
         }
 
-        static void Collect(ConversationData c, List<(string, string)> lines)
-        {
-            if (c == null)
-                return;
-            string voice = c.caller.voice;
-            foreach (var node in c.nodes)
-            {
-                foreach (var line in node.lines)
-                    Add(lines, voice, line);
-                if (node.hasDecision)
-                    foreach (var p in node.decision.pressure)
-                        lines.Add((voice, string.IsNullOrEmpty(p.spoken) ? p.text : p.spoken));
-            }
-            foreach (var q in c.questions)
-                foreach (var line in q.answer)
-                    Add(lines, voice, line);
-            foreach (var beat in c.beats)
-                Add(lines, voice, beat.line);
-            foreach (var ending in c.endings)
-                foreach (var line in ending.lines)
-                    Add(lines, voice, line);
-            // Training: whoever answers when the player calls back.
-            if (c.training != null)
-            {
-                foreach (var callback in c.training.callbacks)
-                    foreach (var line in callback.lines)
-                        Add(lines, callback.answeredBy?.voice, line);
-                if (c.training.intercept != null)
-                    foreach (var line in c.training.intercept.lines)
-                        Add(lines, c.training.intercept.answeredBy?.voice, line);
-            }
-        }
-
-        static void Add(List<(string, string)> lines, string voice, ConvLine line)
-        {
-            if (line == null || line.speaker != Speaker.Caller)
-                return;
-            // A line said by someone the call was passed to is in their voice.
-            string v = string.IsNullOrEmpty(line.voice) ? voice : line.voice;
-            if (!string.IsNullOrEmpty(v))
-                lines.Add((v, line.Spoken));
-        }
-
         [MenuItem("Tools/Don't Call Me/Audio/2. Generate Voices (TTS)")]
         public static void GenerateVoices()
         {
             if (RunPython("Tools/Audio/tts.py"))
-                ImportVoices();
+                PackVoices();
         }
 
-        [MenuItem("Tools/Don't Call Me/Audio/3. Import Voices")]
-        public static void ImportVoices()
+        /// <summary>Packs tts.py's recordings for the game and lists them in the voice bank.</summary>
+        [MenuItem("Tools/Don't Call Me/Audio/3. Pack Voices")]
+        public static void PackVoices()
         {
-            AssetDatabase.Refresh();
             string manifestFile = Path.Combine(ProjectRoot, ManifestPath);
             if (!File.Exists(manifestFile))
             {
                 Debug.LogError("[AudioPipeline] No voice manifest. Run Export Voice Lines and Generate Voices first.");
                 return;
             }
-            var entries = JsonUtility.FromJson<ManifestList>("{\"items\":" + File.ReadAllText(manifestFile) + "}");
-            var bank = AssetDatabase.LoadAssetAtPath<VoiceBank>(BankPath);
-            if (bank == null)
-            {
-                bank = ScriptableObject.CreateInstance<VoiceBank>();
-                AssetDatabase.CreateAsset(bank, BankPath);
-            }
-            bank.entries.Clear();
-            int missing = 0;
-            foreach (var item in entries.items)
-            {
-                ConfigureVoice(item.file);
-                var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(item.file);
-                if (clip == null)
-                {
-                    missing++;
-                    continue;
-                }
-                bank.entries.Add(new VoiceBank.Entry { voice = item.voice, text = item.text, clip = clip });
-            }
-            EditorUtility.SetDirty(bank);
-            AssetDatabase.SaveAssets();
-            Debug.Log($"[AudioPipeline] VoiceBank: {bank.entries.Count} clips" + (missing > 0 ? $", {missing} missing" : ""));
-        }
-
-        internal static void ConfigureVoice(string path)
-        {
-            if (!(AssetImporter.GetAtPath(path) is AudioImporter importer))
-                return;
-            var s = importer.defaultSampleSettings;
-            if (importer.forceToMono && s.loadType == AudioClipLoadType.DecompressOnLoad && s.compressionFormat == AudioCompressionFormat.Vorbis)
-                return;
-            importer.forceToMono = true;
-            s.loadType = AudioClipLoadType.DecompressOnLoad;
-            s.compressionFormat = AudioCompressionFormat.Vorbis;
-            s.quality = 0.6f;
-            importer.defaultSampleSettings = s;
-            importer.SaveAndReimport();
+            var made = JsonUtility.FromJson<ManifestList>("{\"items\":" + File.ReadAllText(manifestFile) + "}");
+            VoicePacker.Pack(BankPath, made.items.Select(i => (i.voice, i.text, i.file)));
         }
 
         /// <summary>Cuts the music loops from the ElevenLabs Music tracks in Tools/Audio/MusicSource (music_loops.py)
@@ -216,6 +137,7 @@ namespace DontCallMe.Editor.Audio
             ("ui_tap", Sfx.Click, 0.5f, 0.06f),
             ("hover", Sfx.Hover, 0.3f, 0.06f),
             ("room_tone", Sfx.RoomTone, 0.5f, 0f),
+            ("rain_window", Sfx.Rain, 0.5f, 0f),
             ("plant_floor", Sfx.PlantFloor, 0.5f, 0f),
             ("plant_wall", Sfx.PlantWall, 0.5f, 0f),
             ("bus_ride", Sfx.BusRide, 0.5f, 0f),
@@ -244,7 +166,7 @@ namespace DontCallMe.Editor.Audio
         /// <summary>
         /// Builds Resources/SfxBank from the recordings in Assets/_Game/Audio/Sfx (licences beside them in
         /// *.license.json, the list in Assets/_Game/Audio/Sfx/CREDITS.md): short sounds decoded when they load,
-        /// the beds (the room's tone, the Story's places) compressed in memory.
+        /// the beds (the room's tone, the rain, the Story's places) compressed in memory.
         /// </summary>
         [MenuItem("Tools/Don't Call Me/Audio/Import Sound Effects")]
         public static void ImportSfx()
@@ -260,7 +182,7 @@ namespace DontCallMe.Editor.Audio
                     role = role.Substring(0, us);
                 if (AssetImporter.GetAtPath(path) is AudioImporter importer)
                 {
-                    bool bed = role is "room_tone" or "plant_floor" or "plant_wall" or "bus_ride";
+                    bool bed = role is "room_tone" or "rain_window" or "plant_floor" or "plant_wall" or "bus_ride";
                     var st = importer.defaultSampleSettings;
                     st.loadType = bed ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
                     st.compressionFormat = bed ? AudioCompressionFormat.Vorbis : AudioCompressionFormat.ADPCM;

@@ -115,6 +115,9 @@ namespace DontCallMe.Editor.UI
             return list;
         }
 
+        /// <summary>The least distance between two lines of a text, in heights of its type.</summary>
+        const float LineSpacing = 1.25f;
+
         [MenuItem("Tools/Don't Call Me/UI/2. Build Font Assets")]
         public static void BuildFonts()
         {
@@ -159,6 +162,13 @@ namespace DontCallMe.Editor.UI
             }
             foreach (var pair in created)
             {
+                // Nanum Gothic's bold weights leave no space between lines (its Regular does): two lines nearly touch.
+                var face = pair.Value.faceInfo;
+                if (face.lineHeight < face.pointSize * LineSpacing)
+                {
+                    face.lineHeight = face.pointSize * LineSpacing;
+                    pair.Value.faceInfo = face;
+                }
                 var list = new List<FontAsset>();
                 foreach (string name in FallbacksFor(pair.Key))
                     if (created.TryGetValue(name, out var fallback))
@@ -189,8 +199,9 @@ namespace DontCallMe.Editor.UI
             ps.themeStyleSheet = theme;
             ps.scaleMode = PanelScaleMode.ScaleWithScreenSize;
             ps.referenceResolution = new Vector2Int(1920, 1080);
-            ps.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
-            ps.match = 0.5f;
+            // Never smaller than what the layouts are made for: on a 16:10 or 3:2 laptop the call, the notebook and
+            // the phone would otherwise lie over each other. The room to spare goes above and below, or to the sides.
+            ps.screenMatchMode = PanelScreenMatchMode.Expand;
             ps.sortingOrder = 10;
             ps.clearColor = false;
             ps.textSettings = BuildTextSettings();

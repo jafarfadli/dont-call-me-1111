@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using DontCallMe.Audio;
 using DontCallMe.Data;
 using DontCallMe.Flow;
+using DontCallMe.Rendering;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace DontCallMe.UI
@@ -49,6 +51,7 @@ namespace DontCallMe.UI
         VisualElement buttons;
         VisualElement spot;
         VisualElement afterRedPen;
+        HelpCard help;
         // Something won under the red pen (a trick card, a day opened): it gets the success chime.
         bool wonTricks;
         bool goodCall;
@@ -120,6 +123,9 @@ namespace DontCallMe.UI
             row.Add(summary);
             screen.Add(row);
 
+            // The day that starts now has its own weather.
+            if (Daylight.Rains(day.day + 1))
+                Sfx.Ambience(Sfx.Rain, 0.8f);
             // Quiet until the truth is out: the morning's music waits for the verdict.
             var music = FindAnyObjectByType<MusicPlayer>();
             if (music != null)
@@ -214,16 +220,39 @@ namespace DontCallMe.UI
             spot.style.translate = new Translate(to.x - first.x, to.y - first.y);
         }
 
-        static VisualElement BuildRule(DayVariant variant)
+        VisualElement BuildRule(DayVariant variant)
         {
             if (variant == null || string.IsNullOrEmpty(variant.rule))
                 return null;
             var rule = UIKit.Div("end-rule");
             rule.Add(UIKit.Text(Loc.T("RULE LEARNED"), "end-rule__title"));
-            rule.Add(UIKit.Text(variant.rule, "end-rule__text"));
-            if (!string.IsNullOrEmpty(variant.ruleSource))
-                rule.Add(UIKit.Text(variant.ruleSource, "end-rule__source"));
+            rule.Add(UIKit.Balanced(UIKit.Text(variant.rule, "end-rule__text")));
+            var foot = UIKit.Div("end-rule__foot");
+            foot.Add(UIKit.Text(variant.ruleSource ?? "", "end-rule__source"));
+            foot.Add(HelpCard.Link(OpenHelp, "end-rule__help"));
+            rule.Add(foot);
             return rule;
+        }
+
+        /// <summary>What to do after a real scam, over the morning.</summary>
+        void OpenHelp()
+        {
+            if (help != null || leaving)
+                return;
+            help = new HelpCard(CloseHelp);
+            root.Add(help.Root);
+        }
+
+        void CloseHelp()
+        {
+            help?.Root.RemoveFromHierarchy();
+            help = null;
+        }
+
+        void Update()
+        {
+            if (help != null && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                CloseHelp();
         }
 
         VisualElement BuildPaper(DayData day, EndPaper paper)
@@ -246,40 +275,122 @@ namespace DontCallMe.UI
             if (paper != null)
             {
                 // The headline gives the truth away: it appears with the stamp, the story after the verdict.
-                headline = UIKit.Balanced(UIKit.Text(paper.headline, "news__headline", "end-paper__headline", "end-late"));
+                headline = UIKit.Headline(paper.headline, "news__headline", "end-paper__headline", "end-late");
                 c.Add(headline);
                 c.Add(Late(UIKit.Balanced(UIKit.Text(paper.subhead, "news__subhead"))));
-                var body = new List<Label>();
-                foreach (string p in (paper.body ?? "").Split(new[] { "\n\n" }, System.StringSplitOptions.RemoveEmptyEntries))
-                {
-                    var paragraph = UIKit.Text(p.Trim(), "news__body");
-                    body.Add(paragraph);
-                    c.Add(Late(paragraph));
-                }
-                FitStory(scroll, body);
+                // The story runs beside the photo and goes on below both.
+                var columns = Late(UIKit.Div("end-paper__columns"));
+                var beside = UIKit.Div("end-paper__story");
+                var picture = UIKit.Div("end-paper__picture");
+                var below = Late(UIKit.Div());
+                picture.Add(NewsPhoto.View(paper.photo, "news__photo", "end-paper__photo"));
+                picture.Add(UIKit.Text(paper.photoCaption, "news__caption"));
+                columns.Add(beside);
+                columns.Add(picture);
+                c.Add(columns);
+                c.Add(below);
+                var story = UIKit.KeepNumbers(paper.body ?? "").Split(new[] { "\n\n" }, System.StringSplitOptions.RemoveEmptyEntries);
+                SetStory(scroll, System.Array.ConvertAll(story, p => p.Trim()), columns, beside, picture, below);
             }
             sheet.Add(scroll);
             return sheet;
         }
 
-        /// <summary>A long story is set a little smaller, so that the whole page shows without scrolling.</summary>
-        static void FitStory(ScrollView page, List<Label> body)
+        /// <summary>
+        /// Sets the story around the photo, as a newspaper does: beside it as many lines as it is tall, and the rest below
+        /// over the whole width; a paragraph that reaches the photo's foot goes on there. A long story gets smaller type, so
+        /// that the whole page shows without scrolling.
+        /// </summary>
+        static void SetStory(ScrollView page, string[] story, VisualElement columns, VisualElement beside, VisualElement picture, VisualElement below)
         {
-            const float Smallest = 18f;
-            float size = 0f;
-            page.contentContainer.RegisterCallback<GeometryChangedEvent>(_ =>
+            const float Largest = 24f, Smallest = 17f, Between = 9f;
+            // Never seen: it measures the story before it is set.
+            var ruler = UIKit.Text("", "news__body");
+            ruler.style.position = Position.Absolute;
+            ruler.style.visibility = Visibility.Hidden;
+            columns.Add(ruler);
+            float Tall(string text, float width) => ruler.MeasureTextSize(text, width, VisualElement.MeasureMode.AtMost, 0, VisualElement.MeasureMode.Undefined).y;
+
+            // The words that fill this height of a column, and the words left over.
+            (string, string) Part(string text, float width, float height)
             {
-                float room = page.contentViewport.layout.height;
-                if (body.Count == 0 || !(room > 0f) || page.contentContainer.layout.height <= room + 0.5f)
-                    return;
-                if (size <= 0f)
-                    size = body[0].resolvedStyle.fontSize;
-                if (size <= Smallest)
-                    return;
-                size = Mathf.Max(Smallest, size - 0.5f);
-                foreach (var paragraph in body)
+                var words = UIKit.Words(text);
+                int fits = 0, most = words.Length;
+                while (fits < most)
+                {
+                    int mid = (fits + most + 1) / 2;
+                    if (Tall(string.Join(" ", words, 0, mid), width) <= height)
+                        fits = mid;
+                    else
+                        most = mid - 1;
+                }
+                return (string.Join(" ", words, 0, fits), string.Join(" ", words, fits, words.Length - fits));
+            }
+
+            // A paragraph that goes on below, and the story's last one, have no space after them.
+            void Print(VisualElement column, List<string> paragraphs, float size, bool closed)
+            {
+                column.Clear();
+                for (int i = 0; i < paragraphs.Count; i++)
+                {
+                    var paragraph = UIKit.Text(paragraphs[i], "news__body");
                     paragraph.style.fontSize = size;
-            });
+                    paragraph.style.marginBottom = closed && i == paragraphs.Count - 1 ? 0f : Between;
+                    column.Add(paragraph);
+                }
+            }
+
+            (float, float, float, float) done = default;
+            void Set()
+            {
+                float room = page.contentViewport.layout.height - columns.layout.y, photo = picture.layout.height;
+                float narrow = beside.contentRect.width, wide = below.contentRect.width;
+                if (!(room > 0f) || !(photo > 0f) || !(narrow > 0f) || !(wide > 0f) || done == (room, photo, narrow, wide))
+                    return;
+                done = (room, photo, narrow, wide);
+                for (float size = Largest;; size -= 0.5f)
+                {
+                    ruler.style.fontSize = size;
+                    float line = Tall("A", wide), used = 0f, foot = 0f;
+                    var column = new List<string>();
+                    var rest = new List<string>();
+                    bool goesOn = false;
+                    foreach (string paragraph in story)
+                    {
+                        if (rest.Count > 0 || used >= photo)
+                        {
+                            rest.Add(paragraph);
+                            continue;
+                        }
+                        // As many lines as reach the photo's foot. One line alone would look lost.
+                        float whole = Tall(paragraph, narrow), lines = Mathf.Ceil((photo - used) / line) * line;
+                        if (whole <= lines + 1f)
+                        {
+                            column.Add(paragraph);
+                            used += whole + Between;
+                        }
+                        else if (lines < line * 1.5f)
+                            rest.Add(paragraph);
+                        else
+                        {
+                            var (start, end) = Part(paragraph, narrow, lines + 1f);
+                            column.Add(start);
+                            rest.Add(end);
+                            used += lines;
+                            goesOn = true;
+                        }
+                    }
+                    foreach (string paragraph in rest)
+                        foot += Tall(paragraph, wide) + Between;
+                    if (Mathf.Max(used, photo) + foot - Between > room && size > Smallest)
+                        continue;
+                    Print(beside, column, size, goesOn);
+                    Print(below, rest, size, true);
+                    return;
+                }
+            }
+            foreach (var part in new[] { page.contentViewport, columns, beside, picture, below })
+                part.RegisterCallback<GeometryChangedEvent>(_ => Set());
         }
 
         VisualElement BuildSummary(DayResult result, DayVariant variant, EndPaper paper)
@@ -419,11 +530,21 @@ namespace DontCallMe.UI
 
             var caption = UIKit.Text(Loc.T("YOUR WEEK  ·  WHO REALLY CALLED"), "end-caption");
             screen.Add(caption);
+            var both = UIKit.Div("end-row");
+            screen.Add(both);
             var card = UIKit.Div("week-card", "paper");
+            both.Add(card);
 
             int right = 0;
             long lost = 0;
             var table = UIKit.Div("week-table");
+            var head = UIKit.Div("week-head");
+            head.Add(UIKit.Text(Loc.T("CASE"), "week-row__name", "week-head__case"));
+            head.Add(UIKit.Text(Loc.T("IT WAS"), "week-row__truth"));
+            head.Add(UIKit.Text(Loc.T("YOU"), "week-row__did"));
+            head.Add(UIKit.Text(Loc.T("CLUES"), "week-row__clues"));
+            head.Add(UIKit.Div("week-row__mark"));
+            table.Add(head);
             int i = 0;
             foreach (var r in days)
             {
@@ -469,20 +590,30 @@ namespace DontCallMe.UI
             var (wonCards, allCards) = TrickCards.Count(catalog);
             card.Add(UIKit.Text(Loc.F("Truths seen {0} of {1}  ·  Trick cards {2} of {3}  ·  both kept for your next week", seenTruths, allTruths, wonCards, allCards), "week-collection"));
 
-            string rating = right == days.Count && days.Count > 0 ? "SCAM-PROOF" : right >= days.Count - 1 && days.Count > 1 ? "CAREFUL" : "AT RISK";
+            // Beside the table: how the week is rated, and what it taught.
+            var side = UIKit.Div("week-side");
+            both.Add(side);
+            bool good = Rating(right, days.Count, out string rating);
+            var verdict = UIKit.Div("week-rating", "paper");
             var stamps = UIKit.Div("end-card__stamps");
-            stamps.Add(Stamp(Loc.T(rating), rating != "AT RISK", -4f, 900 + 350 * days.Count + 400));
-            card.Add(stamps);
+            stamps.Add(Stamp(Loc.T(rating), good, -4f, 900 + 350 * days.Count + 400));
+            verdict.Add(stamps);
+            verdict.Add(UIKit.Text(right == days.Count ? Loc.T("You read every call right.") : days.Count == 1 ? Loc.T("You misread the call.") : Loc.F("You misread {0} of {1} calls.", days.Count - right, days.Count), "week-rating__note"));
+            side.Add(verdict);
 
-            card.Add(UIKit.Text(Loc.T("RULES YOU LEARNED"), "section"));
-            var rules = UIKit.Div("week-rules");
+            var rules = UIKit.Div("end-rule", "week-rules");
+            rules.Add(UIKit.Text(Loc.T("RULES YOU LEARNED"), "end-rule__title"));
             foreach (var r in days)
             {
                 var variant = catalog != null ? catalog.Get(r.day)?.Variant(r.variant) : null;
-                if (variant != null && !string.IsNullOrEmpty(variant.rule))
-                    rules.Add(UIKit.Text("• " + variant.rule, "week-rules__rule"));
+                if (variant == null || string.IsNullOrEmpty(variant.rule))
+                    continue;
+                var line = UIKit.Div("week-rules__line");
+                line.Add(UIKit.Div("week-rules__dot"));
+                line.Add(UIKit.Text(variant.rule, "week-rules__rule"));
+                rules.Add(line);
             }
-            card.Add(rules);
+            side.Add(rules);
 
             var weekButtons = UIKit.Div("end-card__buttons");
             // Any day can be played again from the title's day select; the tutorial is not forced on a new week.
@@ -491,12 +622,28 @@ namespace DontCallMe.UI
                 SceneFlow.ShowDays = true;
                 Leave(SceneFlow.Home);
             }, "btn--green"));
+            Button picture = null;
+            picture = PauseMenuView.MenuButton("ic_save", Loc.T("Save as a picture"), () =>
+            {
+                picture.SetEnabled(false);
+                PictureFile.Save(WeekPicture.Build(days, catalog, right, lost, rating, good), WeekPicture.Width, WeekPicture.Height, "dont-call-me-week.png",
+                    GetComponent<UIDocument>().panelSettings, () => picture.SetEnabled(true));
+            }, null);
+            weekButtons.Add(picture);
             weekButtons.Add(PauseMenuView.MenuButton("ic_exit", Loc.T("Main menu"), () => Leave(SceneFlow.Home), "btn--blue"));
             card.Add(weekButtons);
-            screen.Add(card);
 
             caption.schedule.Execute(() => caption.AddToClassList("end--in")).ExecuteLater(100);
             card.schedule.Execute(() => card.AddToClassList("end--in")).ExecuteLater(350);
+            verdict.schedule.Execute(() => verdict.AddToClassList("end--in")).ExecuteLater(500);
+            rules.schedule.Execute(() => rules.AddToClassList("end--in")).ExecuteLater(900 + 350 * days.Count + 900);
+        }
+
+        /// <summary>The week's stamp. True for the two good ones.</summary>
+        static bool Rating(int right, int days, out string rating)
+        {
+            rating = right == days && days > 0 ? "SCAM-PROOF" : right >= days - 1 && days > 1 ? "CAREFUL" : "AT RISK";
+            return rating != "AT RISK";
         }
 
         static long StartingSavings(DayCatalog catalog)

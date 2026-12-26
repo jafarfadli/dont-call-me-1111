@@ -83,7 +83,7 @@ namespace DontCallMe.Story
             },
         };
 
-        static readonly string[] Hours = { "DAY_", "LATE_", "NIGHT_" };
+        public static readonly string[] Hours = { "DAY_", "LATE_", "NIGHT_" };
         static readonly int BaseMapSt = Shader.PropertyToID("_BaseMap_ST");
         static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");

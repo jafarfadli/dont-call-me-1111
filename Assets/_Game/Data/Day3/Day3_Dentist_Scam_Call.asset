@@ -25,19 +25,20 @@ MonoBehaviour:
   - id: clinic
     text: '"I''m Moon Jihye, from Saebom Dental."'
     truth: 0
-    note: 'False. The name and the number are real, but a leaked booking list is
-      all the caller had: she didn''t even know what you''re booked in for.'
+    note: False. The name and the number are real, but a leaked booking list is all
+      the caller had, and it didn't say what you're booked in for.
     trick: borrowed_name
   - id: appointment
     text: '"Your appointment is today at 18:30."'
     truth: 0
-    note: False. You moved it to the 22nd this morning, and wrote it on the calendar.
+    note: False. You had moved it to the 22nd that morning, and written it on the
+      calendar.
     trick: leaked_list
   - id: deposit
     text: "\"Evening slots need a \u20A930,000 deposit.\""
     truth: 0
-    note: 'False for you: there was no appointment today to hold. The payment company''s
-      account never says whose it is.'
+    note: False. There was no appointment that day to hold. The payment company's
+      account never says whose it is.
     trick: deposit
   nodes:
   - id: start

@@ -25,8 +25,8 @@ MonoBehaviour:
   - id: yuna
     text: '"It''s me, Yuna, on Somin''s phone."'
     truth: 1
-    note: True. Her lips matched her voice, her hand covered her face as she waved,
-      and she had written that she would call from Somin's phone.
+    note: True. Her lips matched her voice, and she had written that she would call
+      from Somin's phone.
     trick: borrowed_face
   - id: stolen
     text: '"My bag was snatched at Hakata station an hour ago."'

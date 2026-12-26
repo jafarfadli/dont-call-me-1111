@@ -53,6 +53,8 @@ TARGETS = {
     "type": ("key", 0.6, -36.0),
     "hover": ("hover", 0.6, -37.0),
     "room_tone": ("room_tone", 0.8, -41.0),
+    # Day 2's rain at the window: heard all afternoon, so well under the voices and the music.
+    "rain": ("rain_window", 0.8, -36.0),
     # The Story's beds and the fall in the kitchen.
     "plant_floor": ("plant_floor", 1.0, -35.0),
     "plant_wall": ("plant_wall", 1.0, -41.0),

@@ -169,3 +169,6 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# The voices as the game fetches them (Assets/StreamingAssets/Voices)
+*.voice                 lfs

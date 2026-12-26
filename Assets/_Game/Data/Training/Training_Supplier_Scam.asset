@@ -58,8 +58,8 @@ MonoBehaviour:
       claim: 
       act: 
       voice: 
-      redFlag: 'A supplier''s account changed by a phone call: check on the number
-        you already have.'
+      redFlag: 'A supplier''s account changed by a phone call: check by calling the
+        number you already have.'
       rule: 0
     - speaker: 0
       text: Our office line is down today, so don't call it. Just use this number.
@@ -70,7 +70,7 @@ MonoBehaviour:
       claim: 
       act: 
       voice: 
-      redFlag: She stops you from checking on the number you already have.
+      redFlag: She stops you from calling the number you already have.
       rule: 0
     - speaker: 0
       text: It has to be in before three, or the delivery stops.
@@ -185,8 +185,9 @@ MonoBehaviour:
   training:
     kind: Account change
     title: A supplier's new account
-    instead: A change of account comes by letter first. Check on the number on your
-      invoices or with your manager, never on the number in the call.
+    instead: A change of account comes by letter first. Check by calling the number
+      on your invoices, or ask your manager. Never use a number the caller gives
+      you.
     rules: 
     callbacks:
     - label: The number that called you

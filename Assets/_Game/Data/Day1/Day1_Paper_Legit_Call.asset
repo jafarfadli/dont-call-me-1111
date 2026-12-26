@@ -25,7 +25,7 @@ MonoBehaviour:
   - id: manager
     text: '"I''m the manager of the Seoul Daily''s Mapo branch."'
     truth: 1
-    note: True. Today's paper names him as the branch manager who phones readers
+    note: True. Yesterday's paper named him as the branch manager phoning readers
       this week.
     trick: borrowed_name
   - id: account
