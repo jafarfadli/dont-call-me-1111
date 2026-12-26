@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DontCallMe.Audio;
 using DontCallMe.Data;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -48,7 +49,8 @@ namespace DontCallMe.UI
         Action<ConvQuestion> askHandler;
         string callerPortrait = "pt_unknown";
         bool shown;
-        float speakingLeft;
+        float speakingLeft, speakingFor;
+        VoiceShape speakingShape;
         Label revealLabel;
         VisualElement revealChips;
         string revealText;
@@ -153,7 +155,7 @@ namespace DontCallMe.UI
             UIKit.SetImage(headerPortrait, UISkin.Tex(portrait));
         }
 
-        /// <param name="reveal">Seconds over which the text appears, matching its voice clip; 0 shows it at once.</param>
+        /// <param name="reveal">Seconds over which the text appears, following its voice (<see cref="VoicePlayer.Shape"/>); 0 shows it at once.</param>
         /// <returns>The line's bubble (null for a system line).</returns>
         public VisualElement AddLine(Speaker speaker, string text, List<Fact> facts = null, string portrait = null, float reveal = 0f)
         {
@@ -178,7 +180,7 @@ namespace DontCallMe.UI
                 UIKit.BalancedOnce(label, fitted => SetText(label, fitted));
                 bubble.Add(label);
                 if (reveal > 0f && !player)
-                    Reveal(label, shown, text.Length, reveal);
+                    Reveal(label, shown, text, reveal);
                 if (facts != null && facts.Count > 0)
                 {
                     var chips = UIKit.Div("chip-row");
@@ -207,12 +209,16 @@ namespace DontCallMe.UI
         }
 
         /// <summary>
-        /// Types the text out over the clip's length. The unrevealed rest is kept (transparent) so
-        /// the bubble does not grow line by line. Follows scaled time, so it waits while paused.
+        /// Writes the text out as the voice says it, resting where it rests. The unrevealed rest is kept
+        /// (transparent) so the bubble does not grow line by line. Follows scaled time, so it waits while paused.
         /// </summary>
-        void Reveal(Label label, string text, int letters, float seconds)
+        void Reveal(Label label, string text, string words, float seconds)
         {
-            speakingLeft = Mathf.Max(speakingLeft, seconds);
+            speakingLeft = seconds;
+            speakingFor = 0f;
+            speakingShape = VoicePlayer.Shape;
+            int letters = words.Length;
+            var follow = speakingShape?.Follow(words);
             float elapsed = 0f;
             float span = Mathf.Max(0.3f, seconds * 0.9f);
             revealed = 0;
@@ -222,7 +228,7 @@ namespace DontCallMe.UI
             revealItem = label.schedule.Execute(timer =>
             {
                 elapsed += timer.deltaTime / 1000f * Time.timeScale;
-                revealed = Mathf.Clamp(Mathf.CeilToInt(letters * elapsed / span), 0, letters);
+                revealed = Mathf.Clamp(follow != null ? follow(elapsed) : Mathf.CeilToInt(letters * elapsed / span), 0, letters);
                 if (revealed >= letters)
                     CompleteReveal();
                 else
@@ -270,13 +276,16 @@ namespace DontCallMe.UI
 
         void AnimateVoice(TimerState timer)
         {
-            speakingLeft = Mathf.Max(0f, speakingLeft - timer.deltaTime / 1000f * Time.timeScale);
+            float dt = timer.deltaTime / 1000f * Time.timeScale;
+            speakingLeft = Mathf.Max(0f, speakingLeft - dt);
+            speakingFor += dt;
             bool on = speakingLeft > 0f;
             voiceBars.EnableInClassList("voice-bars--on", on);
+            float level = !on ? 0f : speakingShape != null ? speakingShape.Level(speakingFor) : 1f;
             int i = 0;
             foreach (var bar in voiceBars.Children())
             {
-                float h = on ? 0.25f + 0.75f * Mathf.PerlinNoise(Time.unscaledTime * 9f, i * 3.1f) : 0.2f;
+                float h = 0.2f + 0.8f * level * Mathf.PerlinNoise(Time.unscaledTime * 9f, i * 3.1f);
                 bar.style.scale = new Scale(new Vector2(1f, h));
                 i++;
             }

@@ -56,7 +56,10 @@ namespace DontCallMe.Story
         public static string L(string en, string ko) => Loc.Ko ? ko : en;
 
         /// <summary>A voice id: the Korean lines have their own.</summary>
-        static string V(string name) => "Story: " + name + (Loc.Ko ? " (ko)" : "");
+        public static string V(string name) => "Story: " + name + (Loc.Ko ? " (ko)" : "");
+
+        /// <summary>Who speaks in the rooms, face to face (StoryDirector.Say): heard as far as the voice bank has their lines.</summary>
+        public static readonly string[] RoomVoices = { "tv", "siwoo", "mom", "doyun", "oh", "taemin", "arin" };
 
         // ---------------------------------------------------------------- the day and its people
 

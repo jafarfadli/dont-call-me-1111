@@ -127,6 +127,8 @@ namespace DontCallMe.UI
     {
         public VisualElement Root { get; }
         public bool Typing => item != null;
+        /// <summary>The writing takes a breath: at a comma or a full stop.</summary>
+        public bool Resting => Typing && Time.time - lastLetter > 0.07f;
         public bool HasChoices => choices.childCount > 0;
 
         readonly VisualElement portrait;
@@ -136,6 +138,7 @@ namespace DontCallMe.UI
         readonly VisualElement choices;
         IVisualElementScheduledItem item;
         string full = "";
+        float lastLetter;
 
         public StoryBox()
         {
@@ -157,8 +160,9 @@ namespace DontCallMe.UI
 
         public void SetVisible(bool on) => Root.EnableInClassList("story-box--on", on);
 
-        /// <param name="kind">"think", "narration", "note" (the letter's hand) or null for speech.</param>
-        public void Say(string who, string portraitId, string line, string kind, float seconds)
+        /// <param name="kind">"think", "narration" or null for speech.</param>
+        /// <param name="pace">How many letters are there after so many seconds: <see cref="ReadingPace"/>, or the voice's (VoiceShape.Follow).</param>
+        public void Say(string who, string portraitId, string line, string kind, Func<float, int> pace)
         {
             choices.Clear();
             name.text = who ?? "";
@@ -169,16 +173,39 @@ namespace DontCallMe.UI
             Root.EnableInClassList("story-box--think", kind == "think");
             Root.EnableInClassList("story-box--narration", kind == "narration");
             more.RemoveFromClassList("story-box__more--on");
-            Type(line, seconds);
+            Type(line, pace);
+        }
+
+        /// <summary>The pace of a line that is only read: quick, with a breath at its commas and full stops.</summary>
+        public static Func<float, int> ReadingPace(string line)
+        {
+            const float Longest = 3f, Comma = 0.08f, Stop = 0.18f;
+            var due = new float[line.Length];
+            float t = 0f;
+            for (int i = 0; i < line.Length; i++)
+            {
+                due[i] = t += Loc.Ko ? 1f / 30f : 1f / 55f;
+                if (i + 1 < line.Length && char.IsWhiteSpace(line[i + 1]))
+                    t += ".?!…".IndexOf(line[i]) >= 0 ? Stop : ",:;".IndexOf(line[i]) >= 0 ? Comma : 0f;
+            }
+            float squeeze = Mathf.Min(1f, Longest / Mathf.Max(0.01f, t));
+            int n = 0;
+            return seconds =>
+            {
+                while (n < due.Length && due[n] * squeeze <= seconds)
+                    n++;
+                return n;
+            };
         }
 
         /// <summary>Writes the text out; the rest is there but clear, so the lines do not jump as they fill.</summary>
-        void Type(string line, float seconds)
+        void Type(string line, Func<float, int> pace)
         {
             Finish();
             full = UIKit.KeepTogether(line);
             float elapsed = 0f;
-            int ticks = 0;
+            int ticks = 0, shown = 0;
+            lastLetter = Time.time;
             text.style.maxWidth = StyleKeyword.Null;
             text.text = UIKit.HideAfter(full, 0);
             item = text.schedule.Execute(timer =>
@@ -190,7 +217,10 @@ namespace DontCallMe.UI
                 if (ticks == 2)
                     full = UIKit.Fitted(text, full);
                 elapsed += timer.deltaTime / 1000f * Time.timeScale;
-                int n = Mathf.CeilToInt(line.Length * elapsed / Mathf.Max(seconds, 0.01f));
+                int n = pace(elapsed);
+                if (n != shown)
+                    lastLetter = Time.time;
+                shown = n;
                 if (n >= line.Length)
                     Finish();
                 else

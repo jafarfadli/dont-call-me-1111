@@ -274,7 +274,7 @@ namespace DontCallMe.Flow
             if (face != null)
             {
                 // Without a voice clip the face talks as long as the line would take to say.
-                face.Talk(speaking > 0f ? speaking : Mathf.Clamp(line.text.Length / 15f, 1f, 6f));
+                face.Talk(speaking > 0f ? speaking : Mathf.Clamp(line.text.Length / 15f, 1f, 6f), VoicePlayer.Shape);
                 if (!string.IsNullOrEmpty(line.act))
                     ShowFace(line.act);
             }
@@ -656,7 +656,7 @@ namespace DontCallMe.Flow
                         continue;
                     firedPressure.Add(p);
                     float said = VoicePlayer.Play(VoiceBank.Lookup(voice, string.IsNullOrEmpty(p.spoken) ? p.text : p.spoken));
-                    inCall?.Video?.Talk(said > 0f ? said : Mathf.Clamp(p.text.Length / 15f, 1f, 6f));
+                    inCall?.Video?.Talk(said > 0f ? said : Mathf.Clamp(p.text.Length / 15f, 1f, 6f), VoicePlayer.Shape);
                     Show(Speaker.Caller, p.text, null, caller.portrait, said);
                 }
                 if (patience <= 0f)

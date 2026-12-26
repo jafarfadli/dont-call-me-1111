@@ -216,7 +216,7 @@ namespace DontCallMe.Data
             { "Made by", "제작" },
             { "Voices and music", "음성과 음악" },
             { "Made with ElevenLabs", "ElevenLabs로 제작" },
-            { "ElevenLabs, Kenney (kenney.nl), and from Freesound: C-V, deleted_user_2104797, guidofm, OwlStorm, silencyo, swidmark, Vrymaa (all CC0)", "ElevenLabs, Kenney (kenney.nl), Freesound의 C-V, deleted_user_2104797, guidofm, OwlStorm, silencyo, swidmark, Vrymaa (모두 CC0)" },
+            { "ElevenLabs, Kenney (kenney.nl), and from Freesound: C-V, deleted_user_2104797, Geoff-Bremner-Audio, guidofm, OwlStorm, silencyo, swidmark, Vrymaa (all CC0)", "ElevenLabs, Kenney (kenney.nl), Freesound의 C-V, deleted_user_2104797, Geoff-Bremner-Audio, guidofm, OwlStorm, silencyo, swidmark, Vrymaa (모두 CC0)" },
             { "Fonts", "글꼴" },
             { "Do Hyeon, Nanum Gothic, Nanum Myeongjo, Gaegu, DM Serif Display, Crimson Text (SIL Open Font License)", "도현, 나눔고딕, 나눔명조, 개구, DM Serif Display, Crimson Text (SIL 오픈 폰트 라이선스)" },
             { "Engine", "엔진" },

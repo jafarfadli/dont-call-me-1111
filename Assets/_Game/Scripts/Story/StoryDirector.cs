@@ -108,6 +108,8 @@ namespace DontCallMe.Story
             chats = ui.PhoneView.App<ChatsApp>();
             PlaytestLog.NoDay();
             VoicePacks.Want(StoryContent.Calls());
+            foreach (string who in StoryContent.RoomVoices)
+                VoicePacks.Also(StoryContent.V(who));
             // What was copied in Jiwoo's days means nothing on Doyun's phone, nor the other way round (OnDestroy).
             Clipboard.History.Clear();
             director.showEndingCard = false;
@@ -557,7 +559,7 @@ namespace DontCallMe.Story
 
         // ---------------------------------------------------------------- words
 
-        /// <summary>One line in the box; goes on at the player's press.</summary>
+        /// <summary>One line in the box, heard if it is said aloud and the voice bank has it; goes on at the player's press.</summary>
         /// <param name="who">A person's key, "think" (Doyun, to himself), "tv", or null for what just happens.</param>
         IEnumerator Say(string who, string line, bool message = false)
         {
@@ -567,35 +569,56 @@ namespace DontCallMe.Story
             string name = person == null ? null : StoryContent.Name(person);
             if (message)
                 name += "  ·  " + L("message", "메시지");
-            float seconds = Mathf.Min(2.6f, line.Length / (Loc.Ko ? 30f : 55f));
-            box.Say(name, person == null ? null : StoryContent.Portrait(person) ?? (who == "tv" ? null : "pt_unknown"), line, think ? "think" : plain ? "narration" : null, seconds);
+            var sound = message || think || who == null ? null : VoiceBank.Lookup(StoryContent.V(who), line);
+            pressed = false;
+            while (VoicePacks.WaitFor(sound) && !pressed)
+                yield return null;
+            float voice = VoicePlayer.Play(sound);
+            var shape = voice > 0f ? VoicePlayer.Shape : null;
+            box.Say(name, person == null ? null : StoryContent.Portrait(person) ?? (who == "tv" ? null : "pt_unknown"), line, think ? "think" : plain ? "narration" : null,
+                    shape != null ? shape.Follow(line) : StoryBox.ReadingPace(line));
             boxWanted = true;
             var actor = message || think ? null : stage.Actor(who);
             if (actor != null && actor.Here)
             {
                 speaking = actor;
-                actor.Talk(true);
+                actor.Talk(true, shape);
                 if (!stage.View.Moving)
                     TurnTo(actor);
             }
+            // A press brings the rest of the text, the next one goes on.
             pressed = false;
-            while (box.Typing)
+            while (true)
             {
+                voice -= Time.deltaTime;
+                if (speaking != null)
+                    speaking.Resting = box.Resting;
+                if (!box.Typing)
+                {
+                    box.SetMore(true);
+                    if (voice <= 0f)
+                        Hush();
+                }
                 if (pressed)
                 {
                     pressed = false;
+                    if (!box.Typing)
+                        break;
                     box.Finish();
                 }
                 yield return null;
             }
-            speaking?.Talk(false);
-            speaking = null;
-            box.SetMore(true);
-            pressed = false;
-            while (!pressed)
-                yield return null;
-            pressed = false;
+            VoicePlayer.Stop();
+            Hush();
             Sfx.Play(Sfx.Hover, 0.6f);
+        }
+
+        /// <summary>Whoever spoke has said it.</summary>
+        void Hush()
+        {
+            if (speaking != null)
+                speaking.Talk(false);
+            speaking = null;
         }
 
         /// <summary>Turns to whoever speaks when the player has looked away, or someone else spoke before.</summary>

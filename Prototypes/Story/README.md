@@ -44,6 +44,11 @@ game's phone-line filter (`Tools/Audio/tts.py`) and levelled like the game's voi
 voices) is the fallback. Clips already made are kept; unused ones are removed. `--level` re-levels the MP3s
 already made without rendering anything.
 
+What people say to each other in the rooms (`StoryDirector.Say`, 16 lines a language) is not recorded yet: the game
+shows it as text. `voices.py --room` reads those lines out of `StoryDirector.cs` and makes them too, without the phone
+line and with a little of the room around them; `voices.py --cost` counts the characters still to be made and renders
+nothing. Afterwards **Story → 5. Pack Voices** in Unity, and the game plays them.
+
 ## For tests
 
 `window.storyState` says what the page waits for: `title`, `beat:3`, `say`, `choose:2:7` (options, then a

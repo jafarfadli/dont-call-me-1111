@@ -62,6 +62,14 @@ namespace DontCallMe.Audio
             Next();
         }
 
+        /// <summary>This voice too, by its name: somebody who speaks outside a call.</summary>
+        public static void Also(string voice)
+        {
+            if (VoiceBank.Current != null)
+                Ask(VoiceBank.Current.entries.Find(e => e.voice == voice));
+            Next();
+        }
+
         static void Ask(VoiceBank.Entry line)
         {
             if (line == null || string.IsNullOrEmpty(line.pack) || !wanted.Add(line.pack))

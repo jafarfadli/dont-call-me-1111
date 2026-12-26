@@ -445,6 +445,9 @@ namespace DontCallMe.UI
                 string kind = state.Split(':')[0];
                 // The letter stays up until it can have been read.
                 float settle = letter ? 5f : kind == "say" ? 2.2f : kind == "choose" ? 1.6f : 1.4f;
+                // Somebody speaking in the room is heard to the end.
+                if (kind == "say" && VoicePlayer.IsSpeaking)
+                    since = Now - settle + 0.8f;
                 if (Now - since >= settle)
                 {
                     since = Now;

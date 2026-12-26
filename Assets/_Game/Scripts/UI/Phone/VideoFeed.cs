@@ -1,4 +1,5 @@
 using System;
+using DontCallMe.Audio;
 using DontCallMe.Data;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -7,9 +8,10 @@ namespace DontCallMe.UI
 {
     /// <summary>
     /// The caller's face on a video call (<see cref="VideoCall"/>): pixel frames that blink, move
-    /// their lips while the caller speaks and wave a hand in front of the face when asked. A faked
+    /// their lips with the caller's voice and wave a hand in front of the face when asked. A faked
     /// face gives itself away to a careful eye: its lips trail the voice by <see cref="FakeLag"/>
-    /// seconds, its edges shimmer now and then, and a hand passing in front of it does not cover it.
+    /// seconds (they still move in its pauses), its edges shimmer now and then, and a hand passing in
+    /// front of it does not cover it.
     /// <see cref="Face"/> is the region over the face, which the call screen makes circleable.
     /// </summary>
     public class VideoFeed
@@ -28,6 +30,9 @@ namespace DontCallMe.UI
 
         readonly VideoCall video;
         float talkFrom = -1f, talkTo = -1f;
+        VoiceShape voice;
+        int lips;
+        float lipsUntil;
         float waveFrom = -1f;
         bool waveOver = true;
         float nextBlink, blinkUntil;
@@ -52,9 +57,11 @@ namespace DontCallMe.UI
         /// <summary>The wave's telling frame: the hand halfway across the face (covering it, or vanishing behind a pasted one).</summary>
         public string WaveFrame => video.face + (Faked ? "_fake_wave1" : "_wave1");
 
-        /// <summary>The caller starts a line that lasts <paramref name="seconds"/>.</summary>
-        public void Talk(float seconds)
+        /// <summary>The caller starts a line that lasts <paramref name="seconds"/>; the lips follow <paramref name="shape"/>, its voice.</summary>
+        public void Talk(float seconds, VoiceShape shape = null)
         {
+            voice = shape;
+            lipsUntil = 0f;
             float lag = Faked ? FakeLag : 0f;
             talkFrom = Time.time + lag;
             talkTo = Time.time + Mathf.Max(0.4f, seconds) + lag;
@@ -95,10 +102,24 @@ namespace DontCallMe.UI
                 }
                 if (t >= talkFrom && t < talkTo)
                 {
-                    // An uneven mouth: open, wide, open, closed...
-                    int step = (int)(t / 0.11f);
-                    int k = (step * 7 + step / 3) % 5;
-                    frame = k < 2 ? video.face + "_talk" : k < 4 ? video.face + "_talk2" : video.face;
+                    if (voice != null)
+                    {
+                        // As the voice goes; a mouth that has just moved stays so for a moment.
+                        int now = voice.Lips(t - talkFrom);
+                        if (now != lips && t >= lipsUntil)
+                        {
+                            lips = now;
+                            lipsUntil = t + 0.075f;
+                        }
+                    }
+                    else
+                    {
+                        // Read, not heard. An uneven mouth: open, wide, open, closed...
+                        int step = (int)(t / 0.11f);
+                        int k = (step * 7 + step / 3) % 5;
+                        lips = k < 2 ? 1 : k < 4 ? 2 : 0;
+                    }
+                    frame = lips == 0 ? video.face : video.face + (lips == 1 ? "_talk" : "_talk2");
                 }
                 else if (t < blinkUntil)
                 {

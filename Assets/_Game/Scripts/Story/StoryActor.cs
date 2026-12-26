@@ -1,11 +1,12 @@
+using DontCallMe.Audio;
 using UnityEngine;
 
 namespace DontCallMe.Story
 {
     /// <summary>
     /// A person in the Story's rooms (Tools/ArtGen/blender/story_figures.py). They stand where the chapter puts them,
-    /// turned to Doyun: they breathe, blink, glance aside, follow him with the head, and move the mouth while their
-    /// line is written out. The face is a picture with four frames: still, eyes shut, two of talking.
+    /// turned to Doyun: they breathe, blink, glance aside, follow him with the head, and move the mouth with their
+    /// voice, or while their line is written out. The face is a picture with four frames: still, eyes shut, two of talking.
     /// </summary>
     public class StoryActor : MonoBehaviour
     {
@@ -41,6 +42,8 @@ namespace DontCallMe.Story
         float time;
         float blinkIn = 2f;
         bool talking;
+        VoiceShape voice;
+        float talkedFor;
         float mouthIn;
         int mouth;
         // Coming in: how far there is to walk, and the seconds since.
@@ -97,10 +100,16 @@ namespace DontCallMe.Story
                 gameObject.SetActive(false);
         }
 
-        /// <summary>The mouth moves while the line is being written out.</summary>
-        public void Talk(bool on)
+        /// <summary>A line without a voice takes a breath: the mouth is shut.</summary>
+        public bool Resting { get; set; }
+
+        /// <summary>The mouth moves: as <paramref name="shape"/> goes, the line's voice, or by itself while the line is being written out.</summary>
+        public void Talk(bool on, VoiceShape shape = null)
         {
             talking = on;
+            voice = shape;
+            talkedFor = 0f;
+            Resting = false;
             mouthIn = 0f;
             mouth = Still;
             // Whoever speaks looks at him.
@@ -224,10 +233,24 @@ namespace DontCallMe.Story
             blinkIn -= dt;
             if (blinkIn < -0.11f)
                 blinkIn = Random.Range(1.8f, 4.6f);
-            if (talking)
+            mouthIn -= dt;
+            if (talking && voice != null)
             {
-                mouthIn -= dt;
-                if (mouthIn <= 0f)
+                talkedFor += dt;
+                int lips = voice.Lips(talkedFor) switch { 0 => Still, 1 => Open, _ => Wide };
+                if (lips != mouth && mouthIn <= 0f)
+                {
+                    mouth = lips;
+                    mouthIn = 0.06f;
+                }
+            }
+            else if (talking)
+            {
+                if (Resting)
+                {
+                    mouth = Still;
+                }
+                else if (mouthIn <= 0f)
                 {
                     // Syllables: open, wider, now and then shut.
                     mouth = mouth == Still ? (Random.value < 0.6f ? Open : Wide) : Random.value < 0.45f ? Still : mouth == Open ? Wide : Open;

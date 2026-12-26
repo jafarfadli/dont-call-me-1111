@@ -3,12 +3,19 @@
 (Tools/Audio/tts.py), levelled like the game's (tts.level: -16 LUFS), and saved as small MP3s in voices/ with
 voices/manifest.json for the page. Lines already made are kept; files no line uses any more are removed.
 
+What people say face to face in the Story's rooms is read from StoryDirector.cs (its Say lines). Those lines get no
+phone line but a little of the room they are said in, and they are only made with --room: until then the game shows
+them as text.
+
 Run: node Prototypes/Story/tools/lines.mjs && python3 Prototypes/Story/tools/voices.py
+     python3 Prototypes/Story/tools/voices.py --room    (the lines said in the rooms as well)
+     python3 Prototypes/Story/tools/voices.py --cost    (counts the characters still to be made; renders nothing)
      python3 Prototypes/Story/tools/voices.py --level   (re-level the MP3s already made; renders nothing)
 """
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -21,6 +28,7 @@ sys.path.insert(0, os.path.join(STORY, "..", "..", "Tools", "Audio"))
 import tts  # noqa: E402  (the game's voice script: say, to_wav, read, phone_line, trim, write)
 
 OUT = os.path.join(STORY, "voices")
+DIRECTOR = os.path.join(STORY, "..", "..", "Assets", "_Game", "Scripts", "Story", "StoryDirector.cs")
 
 # The `say` voice for each of the prototype's voice ids.
 SAY = {
@@ -52,7 +60,46 @@ ELEVEN = {
     "Story: FSS 1332": tts.ELEVEN["Training: FSS 1332"], "Story: FSS 1332 (ko)": tts.ELEVEN["Training: FSS 1332 (ko)"],
     "Story: network message": tts.ELEVEN["Training: network message"],
     "Story: network message (ko)": tts.ELEVEN["Training: network message (ko)"],
+    # Heard only in the rooms.
+    "Story: doyun": "bIHbv24MWmeRgasZH58o", "Story: doyun (ko)": "CxErO97xpQgQXYmapDKX",                # Will, Theo
+    "Story: taemin": "iP95p4xoKVk53GoZ742B", "Story: taemin (ko)": "LS3HmRGCXV8wxCAhUbTt",              # Chris, Dong
+    "Story: oh": "CwhRBWXzGAHq8TQ4Fs17", "Story: oh (ko)": "AgA5UKT9OrVg7jxVBZd4",                      # Roger, Sung-ho
+    "Story: tv": "Xb7hH8MSUJpSbSDYk0k2", "Story: tv (ko)": "AW5wrnG1jVizOYY7R1Oo",                      # Alice, Jiyoung
 }
+
+# How long a room rings and how much of it is heard: the kitchen, or the plant's hall.
+ROOMS = {"oh": (0.9, 0.16), "taemin": (0.9, 0.14)}
+KITCHEN = (0.28, 0.12)
+
+
+def room_lines():
+    """Every line said face to face, in both languages: StoryDirector's Say("mom", L("...", "...")) and the like."""
+    out = []
+    for who, said in re.findall(r'Say\("(\w+)", (.*?)\);', open(DIRECTOR, encoding="utf-8").read()):
+        if who == "think":
+            continue
+        for pair in re.findall(r'L\("((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\)', said):
+            for text, lang in zip(pair, ("", " (ko)")):
+                out.append({"voice": f"Story: {who}{lang}", "text": " ".join(json.loads(f'"{text}"').split()), "room": who})
+    return out
+
+
+def in_room(x, who, seed):
+    """The dry voice standing in a room: a few early reflections and a short tail; the news comes out of a small speaker."""
+    if who == "tv":
+        f = np.fft.rfftfreq(len(x), 1 / tts.SR)
+        x = np.fft.irfft(np.fft.rfft(x) * np.clip((f - 180) / 160, 0, 1) * np.clip((5200 - f) / 900, 0, 1), len(x))
+    seconds, wet = ROOMS.get(who, KITCHEN)
+    n = int(seconds * tts.SR)
+    t = np.arange(n) / tts.SR
+    ring = np.random.default_rng(seed).standard_normal(n) * np.exp(-6.9 * t / seconds) * (t > 0.006)
+    # High notes die first, as in any room with cloth or machines in it.
+    ring = np.convolve(ring, np.ones(5) / 5, "same")
+    ring *= wet / np.sqrt(np.sum(ring ** 2))
+    size = len(x) + n
+    y = np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(ring, size), size)
+    y[:len(x)] += x
+    return y
 
 
 def to_mp3(wav, mp3):
@@ -81,19 +128,26 @@ def relevel_all():
 def main():
     if "--level" in sys.argv:
         return relevel_all()
-    lines = json.load(open(os.path.join(HERE, "lines.json"), encoding="utf-8"))
+    lines = json.load(open(os.path.join(HERE, "lines.json"), encoding="utf-8")) + room_lines()
     os.makedirs(OUT, exist_ok=True)
-    manifest, made, kept = {}, 0, 0
+    manifest, made, kept, waiting, letters = {}, 0, 0, 0, 0
     with tempfile.TemporaryDirectory() as tmp:
         for item in lines:
             voice, text = item["voice"], item["text"]
             key = f"{voice}|{text}"
             if voice in ELEVEN:
                 key += f"|{ELEVEN[voice]}|{tts.ELEVEN_MODEL}|{tts.ELEVEN_TAKE}"
+            who = item.get("room")
+            if who:
+                key += "|room"
             h = hashlib.sha1(key.encode()).hexdigest()[:12]
             mp3 = os.path.join(OUT, h + ".mp3")
             if os.path.exists(mp3):
                 kept += 1
+            elif "--cost" in sys.argv or (who and "--room" not in sys.argv):
+                waiting += 1
+                letters += len(text)
+                continue
             else:
                 aiff, wav = os.path.join(tmp, "l.aiff"), os.path.join(tmp, "l.wav")
                 if voice in ELEVEN:
@@ -103,11 +157,16 @@ def main():
                     tts.say(SAY[voice], text, aiff)
                     tts.to_wav(aiff, wav)
                     spoken = tts.read(wav)
-                x = tts.level(tts.trim(tts.phone_line(spoken, int(h[:8], 16))))
-                tts.write(wav, x)
+                seed = int(h[:8], 16)
+                shaped = in_room(spoken, who, seed) if who else tts.phone_line(spoken, seed)
+                tts.write(wav, tts.level(tts.trim(shaped)))
                 to_mp3(wav, mp3)
                 made += 1
             manifest[f"{voice}|{text}"] = f"voices/{h}.mp3"
+    if waiting:
+        print(f"voices: {waiting} lines not made yet, {letters} characters" + ("" if "--cost" in sys.argv else " (said in the rooms: --room makes them)"))
+    if "--cost" in sys.argv:
+        return
     used = {os.path.basename(f) for f in manifest.values()}
     removed = 0
     for f in os.listdir(OUT):

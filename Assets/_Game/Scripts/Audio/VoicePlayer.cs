@@ -16,6 +16,9 @@ namespace DontCallMe.Audio
 
         public static bool IsSpeaking => instance != null && instance.source.isPlaying;
 
+        /// <summary>The line said last, as the lips and the words on screen follow it; null when it had no sound.</summary>
+        public static VoiceShape Shape { get; private set; }
+
         static VoicePlayer Instance
         {
             get
@@ -50,9 +53,11 @@ namespace DontCallMe.Audio
         /// <summary>Says the line and returns how long it lasts (0 without its sound: it is then only read).</summary>
         public static float Play(VoiceBank.Entry line)
         {
+            Shape = null;
             var samples = VoicePacks.Decode(line, out int rate);
             if (samples == null || samples.Length == 0)
                 return 0f;
+            Shape = new VoiceShape(samples, rate);
             var v = Instance;
             v.Forget();
             v.said = AudioClip.Create(line.voice, samples.Length, 1, rate, false);
