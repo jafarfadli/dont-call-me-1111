@@ -16,6 +16,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UIElements;
 using DontCallMe.Editor.Art;
 using RoomArt = DontCallMe.Editor.Art.RoomArtPipeline;
@@ -292,6 +293,14 @@ namespace DontCallMe.Editor.Story
                     lamp.transform.rotation = Quaternion.LookRotation(Vector3.down, Vector3.forward);
                     lamp.shadows = LightShadows.Soft;
                     lamp.shadowStrength = 1f;
+                    // The only one with shadows in this room, so it takes the whole of their map: its cone is wide,
+                    // and their edges lie on the floor and on Mom right in front of the player.
+                    var data = new SerializedObject(lamp.gameObject.AddComponent<UniversalAdditionalLightData>());
+                    data.FindProperty("m_AdditionalLightsShadowResolutionTier").intValue = UniversalAdditionalLightData.AdditionalLightsShadowResolutionTierCustom;
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                    var own = new SerializedObject(lamp);
+                    own.FindProperty("m_Shadows.m_Resolution").intValue = 2048;
+                    own.ApplyModifiedPropertiesWithoutUndo();
                     Point(root, "NIGHT_LampGlow", new Vector3(0.27f, 0.42f, 1.75f), warm, 0.22f, 4.5f);
                     break;
                 case "Plant":
@@ -610,11 +619,11 @@ namespace DontCallMe.Editor.Story
                 }
                 var actor = s.at != null ? stage.Actor(s.actor.Split('+')[0]) : null;
                 if (actor != null)
-                    target = stage.Mark(s.at) + (actor.Face - actor.transform.position);
+                    target = StoryCamera.Below(stage.Mark(s.at) + (actor.Face - actor.transform.position), stage.Mark(s.eye));
                 actor?.Appear(stage.Mark(s.at), true);
                 if (s.target == "@bedside")
                     target = stage.BedsideView;
-                stage.View.Cut(stage.Mark(s.eye), target, s.target == "@bedside" ? 66f : 62f);
+                stage.View.Cut(stage.Mark(s.eye), target, s.target == "@bedside" ? 66f : s.target == "@" ? StoryCamera.PersonFov : 62f);
                 // Again, now that the camera is there for them to turn to.
                 actor?.Appear(stage.Mark(s.at), true);
                 stage.Tick(0.016f);

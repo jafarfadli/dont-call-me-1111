@@ -16,6 +16,10 @@ namespace DontCallMe.Story
         const float DeadZone = 10f;
         const float MaxYaw = 48f;
         const float MaxPitch = 26f;
+        /// <summary>How far under a face the eyes rest, for every metre between them.</summary>
+        const float UnderFace = 0.2f;
+        /// <summary>How much of the room there is around somebody who speaks (top to bottom, in degrees).</summary>
+        public const float PersonFov = 56f;
 
         Camera cam;
         Vector3 fromEye, toEye;
@@ -73,6 +77,19 @@ namespace DontCallMe.Story
 
         /// <summary>Turns to something from where the eyes are.</summary>
         public void Look(Vector3 target, float duration = 0.9f, float fov = 0f) => Move(toEye, target, duration, fov);
+
+        /// <summary>Turns to somebody from where the eyes are.</summary>
+        public void See(Vector3 face, float duration = 0.9f, float fov = 0f) => Move(toEye, Below(face, toEye), duration, fov);
+
+        /// <summary>
+        /// Where to aim to see somebody: their face stands in the upper third of the picture then, and their hands
+        /// above the box with the words.
+        /// </summary>
+        public static Vector3 Below(Vector3 face, Vector3 eye)
+        {
+            var way = face - eye;
+            return face + Vector3.down * (new Vector2(way.x, way.z).magnitude * UnderFace);
+        }
 
         /// <summary>A jolt that dies away.</summary>
         public void Shake(float strength) => shake = strength;

@@ -740,7 +740,8 @@ def bus(root):
         bus_seat("SeatL%d" % i, st, (x + 0.1, 0.94, 0))
     # Yellow poles, ceiling rails, straps, stop buttons.
     pl = group("Bus_Poles", root)
-    for i, (x, y) in enumerate(((0.55, -0.3), (2.35, -0.3), (4.15, -0.3), (0.65, 0.7), (2.45, 0.7), (4.2, 0.7))):
+    # The first on the left stands clear of the passenger behind it, seen from Doyun's seat.
+    for i, (x, y) in enumerate(((0.55, -0.3), (2.35, -0.3), (4.15, -0.3), (0.42, 0.7), (2.45, 0.7), (4.2, 0.7))):
         cylinder("Pole%d" % i, 0.017, H, (x, y, 0), "M_St_Pole", pl, verts=14)
         bx = group("StopButton%d" % i, pl, (x - 0.02, y, 1.32))
         box("Stop_Body%d" % i, (0.05, 0.075, 0.085), (0, 0, 0), "M_Plastic_Yellow", bx, bev=0.01)

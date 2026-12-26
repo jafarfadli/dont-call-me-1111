@@ -43,7 +43,7 @@ CAST = {
     "mom": dict(
         height=1.57,
         colours=dict(skin="DFAF8A", hair="3E2F29", cardigan="86728F", rib="6F5D7A", blouse="E6DCC6", skirt="5A4A56", button="D9CBB0",
-                     slippers="B9856A", sole="6E5040", pearl="F2ECE0"),
+                     slippers="B9856A", sole="6E5040", pearl="F2ECE0", crease="43343F", lining="D8B79B"),
         clothes=dict(cardigan=dict(colour="cardigan", px=(0, 0, 768, 720), window=(-0.32, 0.74, 0.64, 0.60)),
                      blouse=dict(colour="blouse", px=(768, 0, 256, 480), window=(-0.10667, 0.93, 0.21333, 0.40))),
         shine=0.14,
@@ -60,11 +60,11 @@ CAST = {
         face=dict(eye=(31.5, 104), eye_w=27, eye_h=8.8, iris=5.8, lid=0.06, fold=2.6, lash=2.2, brow_y=121, brow_w=(4.2, 5.6, 4.2, 1.4), brow_colour="77726C", brow_arch=2.6,
                   nose_y=74, nose_w=9.0, mouth_y=46.5, mouth_w=17.5, smile=2.4, age=1.0, moustache="918B85", blush=0.36),
     ),
-    # The college friend, now an intern: dyed hair, an office shirt, a lanyard, a hand at the back of his neck.
+    # The college friend, now an intern: dyed hair, an office shirt, a lanyard, a can from the machine in his hand.
     "taemin": dict(
         height=1.77,
         colours=dict(skin="E0B18C", hair="6E452E", shirt="B9C8DA", lanyard="3F6E92", card="F2EDE0", cardink="6B7A88", photo="8FA6B8", trousers="4E515C",
-                     belt="3A2C22", buckle="B9BDC0", shoes="5B4030", sole="2A2420", watch="2B2D33"),
+                     belt="3A2C22", buckle="B9BDC0", shoes="5B4030", sole="2A2420", watch="2B2D33", can="3E7D5C", label="EFE6D0"),
         clothes=dict(shirt=dict(colour="shirt", px=(0, 0, 1024, 1024), window=(-0.34, 0.94, 0.68, 0.68))),
         shine=0.20,
         face=dict(eye=(31, 103), eye_w=29.5, eye_h=10.4, tilt=3.4, iris=6.2, fold=2.6, brow_y=121, brow_w=(3.0, 4.0, 2.9, 0.9), brow_tilt=1.0, nose_y=73, mouth_y=48, mouth_w=18.5, smile=3.4),

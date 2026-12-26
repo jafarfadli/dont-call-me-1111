@@ -610,7 +610,7 @@ def mom(p):
 def oh(p):
     """Han Doyun! Shift lead, starting Monday."""
     c = 1.462
-    head(p, (0, -0.016, c), jaw=1.13, chin=1.18, neck=0.060, size=1.05)
+    head(p, (0, -0.016, c), jaw=1.13, chin=1.18, neck=0.0545, size=1.12)
     skull = scalp(p, 0.0045)
     cap(p, skull, ((-0.103, 0.088), (0.0668, 0.095, 0.101)), nape=0.08)
     mop(p, skull, [(16, 24, 82, 114, 0.004, 0.056), (14, 8, 73, 97, 0.009, 0.052)], sweep=30, seed=9, thick=0.009)
@@ -641,7 +641,7 @@ def oh(p):
     p.flat(ob, "inner")
     for z in (c - 0.066, c - 0.100):
         button(p, inner, 0.0, z, "zip", 0.0045)
-    collar(p, body, (0, 0.010, c - 0.040), (0.066, 0.064), "trim", spread=0.064, drop=0.064, stand=0.020, meet=0.030, lift=0.0065)
+    collar(p, body, (0, 0.010, c - 0.040), (0.0715, 0.0690), "trim", spread=0.067, drop=0.064, stand=0.020, meet=0.030, lift=0.0065)
     for sd in (-1, 1):
         ob = band("Tape", body, [(sd * 0.012, -0.16, c - 0.262), (sd * 0.07, -0.15, c - 0.262), (sd * 0.13, -0.11, c - 0.262), (sd * 0.172, -0.03, c - 0.262)], 0.030, 0.0022, 0.0006, 16)
         p.flat(ob, "stripe", part=31)
@@ -665,13 +665,32 @@ def oh(p):
         p.flat(ob, colour)
     # Thumbs up, and the board held at its edge.
     elbow, wrist = hold[-1]
-    give_hand(p, wrist + unit(wrist - elbow) * 0.018, (0.30, -0.95, 0.10), (0.95, 0.30, 0.0), "r", elbow, scale=1.02, slim=1.10, curl=(78, 92, 60), fan=1,
+    give_hand(p, wrist + unit(wrist - elbow) * 0.018, (0.30, -0.95, 0.10), (0.95, 0.30, 0.0), "r", elbow, scale=1.02, slim=1.10, curl=(78, 92, 60), fan=1, stub=0.80,
               thumb=((0.42, 0.05, 0.90), (0.10, -0.04, 1.0), (-0.06, -0.10, 1.0)))
     elbow, wrist = hold[1]
     give_hand(p, wrist + unit(wrist - elbow) * 0.018, (-0.93, -0.16, 0.33), (0, 0.95, 0.25), "l", elbow, scale=1.02, slim=1.10, curl=(8, 14, 10), fan=6,
               thumb=((0.45, 0.50, 0.72), (0.70, 0.55, 0.45), (0.85, 0.45, 0.20)))
     legs(p, 0.92, "trousers", waist=(0.160, 0.122, 0.105), hip=0.088, knee=0.066, hem=0.062)
     shoes(p, "shoes", "sole", scale=1.02)
+
+
+def drink(p, foot, r=0.029, tall=0.118):
+    """A can as they stand in the machine: a light oval on the front, and a stripe under it that shows below the fingers."""
+    f = Field((-0.045, -0.045, -0.01), (0.045, 0.045, tall + 0.01), 0.0022)
+    f.add(loft([(0.0, r * 0.90, r * 0.90, r * 0.90), (0.007, r, r, r), (tall - 0.018, r, r, r), (tall - 0.005, r * 0.89, r * 0.89, r * 0.89), (tall, r * 0.89, r * 0.89, r * 0.89)]))
+    top = Field((-0.045, -0.045, tall - 0.012), (0.045, 0.045, tall + 0.01), 0.0016)
+    top.add(loft([(tall - 0.004, r * 0.95, r * 0.95, r * 0.95), (tall + 0.0015, r * 0.95, r * 0.95, r * 0.95)]))
+    top.cut(loft([(tall - 0.001, r * 0.80, r * 0.80, r * 0.80), (tall + 0.004, r * 0.80, r * 0.80, r * 0.80)]))
+    label = Field((-0.045, -0.045, -0.01), (0.045, 0.0, tall + 0.01), 0.0016)
+    label.add(cone((0, 0, -0.1), (0, 0, tall + 0.1), r + 0.0009, r + 0.0009))
+    label.keep(egg((0, -r, tall * 0.56), (r * 0.62, 0.012, tall * 0.25)))
+    stripe = Field((-0.045, -0.045, 0.0), (0.045, 0.045, 0.03), 0.0016)
+    stripe.add(loft([(0.0105, r + 0.0009, r + 0.0009, r + 0.0009), (0.0195, r + 0.0009, r + 0.0009, r + 0.0009)]))
+    for name, field, colour, triangles in (("Can", f, "can", 420), ("CanTop", top, "buckle", 200), ("CanLabel", label, "label", 160), ("CanStripe", stripe, "label", 200)):
+        ob = field.object(name, triangles)
+        shade_from(ob, field)
+        ob.data.transform(Matrix.Translation(foot))
+        p.flat(ob, colour)
 
 
 def taemin(p):
@@ -682,20 +701,17 @@ def taemin(p):
     cap(p, skull, ((-0.103, 0.088), (0.0650, 0.095, 0.104)))
     curtains(p, skull, seed=5)
 
-    f = Field((-0.34, -0.24, 0.96), (0.60, 0.24, c + 0.26), 0.0046)
+    f = Field((-0.36, -0.26, 0.90), (0.36, 0.24, c + 0.04), 0.0046)
     f.add(trunk("m", p.chin, low=-0.520, wide=0.004))
     body = Field((-0.30, -0.24, 0.96), (0.30, 0.24, c + 0.04), 0.0046)
     body.add(trunk("m", p.chin, low=-0.520, wide=0.004))
-    pose = {-1: (vec(-0.166, 0.012, c - 0.098), vec(-0.226, -0.060, c - 0.600), (-0.3, 1, 0)), 1: (vec(0.166, 0.006, c - 0.086), vec(0.122, 0.034, c + 0.026), (1, -0.42, 0.10))}
+    pose = {-1: (vec(-0.166, 0.012, c - 0.098), vec(-0.226, -0.060, c - 0.600), (-0.3, 1, 0)), 1: (vec(0.166, 0.010, c - 0.098), vec(0.138, -0.160, c - 0.282), (0.40, 0.42, -0.90))}
     hold = {}
     for sd, (shoulder, wrist, pole) in pose.items():
-        elbow = bend(shoulder, wrist, *((0.290, 0.250) if sd < 0 else (0.266, 0.268)), pole)
+        elbow = bend(shoulder, wrist, 0.290, 0.250, pole)
         hold[sd] = (elbow, wrist)
         n = (sd * 0.054, 0.018, c - 0.050)
-        if sd < 0:
-            arm(f, n, shoulder, elbow, wrist, (0.037, 0.0520, 0.0480, 0.0440, 0.0400, 0.0335))
-        else:
-            arm(f, n, shoulder, elbow, wrist, (0.037, 0.0520, 0.0470, 0.0380, 0.0400, 0.0335), folds=False, crook=0.003)
+        arm(f, n, shoulder, elbow, wrist, (0.037, 0.0520, 0.0480, 0.0440, 0.0400, 0.0335))
         body.add(tube([n, shoulder], [0.037, 0.052], 0.01), 0.03)
     f.cut(cone((0, 0.012, c - 0.060), (0, 0.012, c + 0.05), 0.0640, 0.0670), 0.003)
     f.cut(prism([(0.050, c + 0.03), (0.034, c - 0.050), (0.0, c - 0.104), (-0.034, c - 0.050), (-0.050, c + 0.03)], -0.30, 0.0), 0.002)
@@ -713,7 +729,10 @@ def taemin(p):
         if sd < 0:
             give_hand(p, wrist + way * 0.018, way + vec(0.05, -0.05, 0), (0.75, 0.55, 0), "r", elbow, curl=(18, 26, 16), fan=3)
         else:
-            give_hand(p, wrist + way * 0.018, (-0.72, 0.62, 0.22), (-0.55, -0.62, 0.10), "l", elbow, curl=(16, 22, 14), fan=3)
+            # Round a can from the machine: the palm at its side, the fingers across its front.
+            ahead, inward, at = unit((-0.40, -0.915, 0.0)), unit((-0.915, 0.40, 0.0)), wrist + way * 0.018
+            give_hand(p, at, ahead, inward, "l", elbow, curl=(46, 60, 42), fan=1, thumb=((0.62, 0.46, 0.64), (0.74, 0.66, 0.16), (0.52, 0.85, 0.02)))
+            drink(p, at + ahead * 0.074 + inward * 0.0395 + vec(0, 0, -0.054))
     collar(p, body, (0, 0.012, c - 0.036), (0.060, 0.058), "shirt", spread=0.050, drop=0.052, meet=0.016)
     for sd in (-1, 1):
         ob = band("Lanyard", body, [(sd * 0.066, 0.02, c - 0.044), (sd * 0.064, -0.045, c - 0.062), (sd * 0.050, -0.09, c - 0.13), (sd * 0.026, -0.11, c - 0.22), (sd * 0.004, -0.11, c - 0.292)], 0.0125, 0.0022, lambda t: -0.0015 + 0.0060 * min(max((t - 0.30) / 0.15, 0), 1), 24)
@@ -884,12 +903,13 @@ def mom_down(p):
     f.cut(prism([(x, c + z) for x, z in edge] + [(-x, c + z) for x, z in edge[::-1]], -0.30, 0.0), 0.003)
     shell = Field((-0.36, -0.28, c - 0.62), (0.36, 0.24, c + 0.02), 0.0045)
     shell.add(trunk("f", p.chin, wide=0.014, low=-0.585))
-    pose = {-1: (vec(-0.144, 0.030, c - 0.106), vec(-0.520, 0.074, c - 0.235), (0.1, 0.0, -1.0)), 1: (vec(0.144, 0.020, c - 0.106), vec(0.040, -0.172, c - 0.232), (0.9, 0.35, -0.5))}
+    # One arm thrown out over the floor towards us; the other beside her on the floor to the elbow, its hand on her chest.
+    pose = {-1: (vec(-0.144, 0.030, c - 0.106), vec(-0.520, 0.079, c - 0.235), (0.1, 0.0, -1.0)), 1: (vec(0.144, 0.020, c - 0.106), vec(0.078, -0.134, c - 0.262), (0.45, 0.65, -0.75))}
     hold = {}
     for sd, (shoulder, wrist, pole) in pose.items():
         elbow = bend(shoulder, wrist, 0.255, 0.225, pole)
         hold[sd] = (elbow, wrist)
-        arm(f, (sd * 0.062, 0.022, c - 0.066), shoulder, elbow, wrist, (0.028, 0.0470, 0.0450, 0.0420, 0.0385, 0.0330), ends=0.030)
+        arm(f, (sd * 0.062, 0.022, c - 0.066), shoulder, elbow, wrist, (0.028, 0.0470, 0.0450, 0.0420, 0.0385, 0.0330), ends=0.030, folds=sd < 0)
         shell.add(tube([(sd * 0.062, 0.018, c - 0.066), shoulder], [0.028, 0.047], 0.01), 0.03)
     f.keep(half((0, floor, 0), (0, 1, 0)), 0.004)
     ob = f.object("Cardigan", 4200)
@@ -907,25 +927,48 @@ def mom_down(p):
         way = unit(wrist - elbow)
         cuff(p, wrist - way * 0.004, way, 0.0320, "rib", long=0.082)
         if sd > 0:
-            give_hand(p, wrist + way * 0.014, (-0.86, -0.02, 0.46), (0, 1, 0.05), "l", elbow, scale=0.88, slim=0.92, curl=(16, 22, 14), fan=5, triangles=900)
+            # Laid flat on the chest: from the wrist to the knuckles along what is under it.
+            (knuckles,), (off,) = cling(b, [(-0.004, -0.13, c - 0.200)], 0.012)
+            give_hand(p, wrist + way * 0.012, knuckles - wrist - way * 0.012, -off, "l", elbow, scale=0.88, slim=0.92, curl=(4, 16, 12), fan=5, triangles=900,
+                      thumb=((0.66, 0.10, 0.74), (0.84, 0.14, 0.50), (0.90, 0.16, 0.36)))
         else:
-            give_hand(p, wrist + way * 0.014, (-0.90, -0.06, 0.02), (0.05, -1, 0.10), "r", elbow, scale=0.88, slim=0.92, curl=(16, 24, 16), fan=6, triangles=900,
-                      thumb=((0.70, 0.40, 0.60), (0.88, 0.40, 0.25), (0.92, 0.35, 0.10)))
+            give_hand(p, wrist + way * 0.014, (-0.92, 0.14, 0.02), (0.14, -1, 0.10), "r", elbow, scale=0.88, slim=0.92, curl=(10, 16, 12), fan=6, triangles=900,
+                      thumb=((0.74, 0.22, 0.62), (0.90, 0.24, 0.32), (0.93, 0.24, 0.18)))
 
-    # Her knees have fallen to one side, towards us.
-    s = Field((-0.50, -0.28, c - 1.06), (0.30, 0.24, c - 0.42), 0.0062)
+    # Her knees have fallen to one side, towards us; the skirt lies over both and hangs to the floor behind them.
+    box = (-0.46, -0.24, c - 1.10), (0.28, 0.24, c - 0.42)
+    s = Field(*box, 0.0060)
     s.add(loft([(c - 0.60, 0.156, 0.098, 0.106), (c - 0.44, 0.146, 0.090, 0.100)], square=2.1, round_ends=0.01))
-    legs_at = {-1: [(-0.075, 0.010, c - 0.55), (-0.310, 0.000, c - 0.78), (-0.090, 0.052, c - 1.06)], 1: [(0.070, 0.000, c - 0.55), (-0.170, -0.085, c - 0.84), (0.060, 0.036, c - 1.12)]}
-    for sd, (hip, knee, ankle) in legs_at.items():
-        hip, knee, ankle = vec(hip), vec(knee), vec(ankle)
-        s.add(tube([hip, knee, knee + (ankle - knee) * 0.62], [0.092, 0.084, 0.078], 0.02), 0.03)
-    s.press([(-0.02, -0.13, c - 0.55), (-0.13, -0.13, c - 0.67), (-0.24, -0.12, c - 0.76)], 0.014, 0.010)
-    s.press([(0.06, -0.10, c - 0.58), (-0.02, -0.15, c - 0.72), (-0.10, -0.17, c - 0.86)], 0.014, 0.010)
-    s.press([(0.10, -0.06, c - 0.66), (0.02, -0.12, c - 0.82), (-0.03, -0.13, c - 0.96)], 0.014, 0.010)
+    legs_at = {-1: [(-0.075, 0.010, c - 0.55), (-0.292, 0.010, c - 0.800), (-0.120, 0.058, c - 1.110)], 1: [(0.070, 0.000, c - 0.55), (-0.196, -0.066, c - 0.865), (0.000, 0.040, c - 1.155)]}
+    legs_at = {sd: [vec(q) for q in line] for sd, line in legs_at.items()}
+    middle = [(legs_at[-1][i] + legs_at[1][i]) / 2 for i in range(3)]
+    drape = [vec(0.03, 0.045, c - 0.58), vec(-0.170, 0.060, c - 0.850), vec(-0.020, 0.062, c - 1.130)]
+    for (hip, knee, ankle), radii in ((legs_at[-1], (0.092, 0.078, 0.078, 0.082)), (legs_at[1], (0.092, 0.078, 0.078, 0.082)), (middle, (0.090, 0.082, 0.082, 0.086)), (drape, (0.080, 0.072, 0.078, 0.084))):
+        s.add(tube([hip, knee, knee + (ankle - knee) * 0.4, ankle], radii, 0.03), 0.045)
+    # Folds: over the thighs from the waist to the knees, and down from the knees through the hem.
+    for line, wide, deep in (([(-0.03, -0.12, c - 0.50), (-0.12, -0.13, c - 0.64), (-0.21, -0.13, c - 0.76)], 0.016, 0.012), ([(0.06, -0.10, c - 0.52), (-0.03, -0.15, c - 0.70), (-0.13, -0.17, c - 0.85)], 0.016, 0.012),
+                             ([(-0.290, -0.06, c - 0.87), (-0.235, -0.06, c - 0.96), (-0.150, -0.02, c - 1.10)], 0.013, 0.015), ([(-0.215, -0.12, c - 0.90), (-0.150, -0.10, c - 0.99), (-0.070, -0.04, c - 1.12)], 0.013, 0.016),
+                             ([(-0.120, -0.14, c - 0.93), (-0.060, -0.12, c - 1.02), (0.000, -0.06, c - 1.13)], 0.013, 0.015)):
+        s.press(cling(s, spline(line, 9))[0], wide, deep)
     s.keep(half((0, floor, 0), (0, 1, 0)), 0.006)
-    ob = s.object("Skirt", 1300)
+    # The hem: cut across the shins, and hollow for as far as one sees into it.
+    shin = unit(middle[2] - middle[1])
+    hem = middle[1] + (middle[2] - middle[1]) * 0.60
+    inside = Field(*box, 0.0060)
+    inside.d = s.d + np.float32(0.014)
+    inside.keep(half(hem - shin * 0.06, -shin))
+    s.cut(half(hem, -shin), 0.004)
+    s.d = np.maximum(s.d, -inside.d)
+    ob = s.object("Skirt", 2600)
     shade_from(ob, s)
-    p.flat(ob, "skirt")
+    cloth = p.part()
+    p.flat(ob, "skirt", part=cloth)
+    # What the pull of the knees draws in the cloth: dark lines that run out at both ends.
+    for wide, line in ((0.0085, [(-0.030, -0.12, c - 0.492), (-0.115, -0.13, c - 0.620), (-0.215, -0.13, c - 0.752)]), (0.0085, [(0.055, -0.12, c - 0.500), (-0.030, -0.15, c - 0.660), (-0.140, -0.17, c - 0.835)]),
+                       (0.0065, [(0.108, -0.08, c - 0.560), (0.060, -0.12, c - 0.690), (-0.020, -0.15, c - 0.820)]), (0.0060, [(-0.262, -0.09, c - 0.880), (-0.215, -0.09, c - 0.950), (-0.170, -0.06, c - 1.020)]),
+                       (0.0060, [(-0.170, -0.14, c - 0.925), (-0.120, -0.12, c - 0.990), (-0.078, -0.09, c - 1.055)])):
+        ob = band("Crease", s, line, lambda t, w=wide: w * math.sin(math.pi * min(max(t, 0.02), 0.98)) ** 0.8, 0.0016, 0.0016, 22)
+        p.flat(ob, "crease", part=cloth)
     for sd, (hip, knee, ankle) in legs_at.items():
         knee, ankle = vec(knee), vec(ankle)
         l = Field(np.minimum(knee, ankle) - 0.08, np.maximum(knee, ankle) + 0.10, 0.005)
@@ -952,7 +995,7 @@ def mom_down(p):
             shade_from(ob, q)
             p.flat(ob, "slippers")
     # The other slipper came off when she fell: a sole, and over its front half the upper, open towards the heel.
-    lost = Matrix.Translation((-0.375, floor, c - 1.150)) @ Matrix.Rotation(math.radians(28), 4, 'Y')
+    lost = Matrix.Translation((-0.352, floor, c - 1.135)) @ Matrix.Rotation(math.radians(205), 4, 'Y')
     sole = Field((-0.07, -0.035, -0.15), (0.07, 0.01, 0.15), 0.0040)
     sole.add(tube([(0.0, -0.010, -0.095), (0.004, -0.010, 0.0), (0.0, -0.010, 0.088)], [0.040, 0.040, 0.046], 0.02))
     sole.keep(half((0, -0.016, 0), (0, -1, 0)), 0.003)
@@ -961,6 +1004,14 @@ def mom_down(p):
     shade_from(ob, sole)
     ob.data.transform(lost)
     p.flat(ob, "sole")
+    inside = Field((-0.07, -0.035, -0.15), (0.07, 0.01, 0.06), 0.0030)
+    inside.add(tube([(0.0, -0.010, -0.093), (0.004, -0.010, 0.0), (0.0, -0.010, 0.05)], [0.033, 0.033, 0.036], 0.02))
+    inside.keep(half((0, -0.0185, 0), (0, -1, 0)), 0.002)
+    inside.keep(half((0, -0.010, 0), (0, 1, 0)), 0.002)
+    ob = inside.object("SlipperLining", 160)
+    shade_from(ob, inside)
+    ob.data.transform(lost)
+    p.flat(ob, "lining")
     upper = Field((-0.07, -0.07, -0.05), (0.07, 0.01, 0.16), 0.0040)
     upper.add(tube([(0.0, -0.018, 0.005), (0.0, -0.016, 0.086)], [0.047, 0.046], 0.01))
     upper.cut(tube([(0.0, -0.016, -0.05), (0.0, -0.016, 0.068)], [0.041, 0.036], 0.01), 0.002)
@@ -1121,12 +1172,13 @@ def preview(key, p, folder):
         "whole": ((0, -3.2, 1.3), (0, 0, 0.9), 40, (640, 1080)),
     }
     if key == "mom_down":
-        light = ink.NIGHT
+        # From where the Story looks at her, under the lamp over the table.
+        light = dict(ink.NIGHT, sun=(unit((-0.593, 1.067, 1.86)), *ink.NIGHT["sun"][1:]))
         shots = {
-            "game": ((-1.25, -0.17, 1.42), (0, 0, 0.10), 56, (960, 1080)),
+            "game": ((-1.17, -0.47, 1.42), (-0.10, -0.10, 0.05), 56, (1440, 1080)),
             "close": ((-0.75, 0.05, 0.95), (0, 0.22, 0.10), 40, (960, 1080)),
-            "turn": ((-0.60, 0.60, 0.80), (0, 0.10, 0.10), 50, (960, 1080)),
-            "whole": ((-0.2, -0.05, 2.6), (0, -0.05, 0.0), 40, (640, 1080)),
+            "turn": ((-0.95, -0.75, 0.75), (-0.10, -0.42, 0.08), 44, (960, 1080)),
+            "whole": ((-0.2, -0.05, 2.6), (0, -0.05, 0.0), 40, (960, 1080)),
         }
     if key == "riders":
         light = ink.seen(ink.NIGHT, (1, 0))
@@ -1143,7 +1195,7 @@ def preview(key, p, folder):
     for name, (at, to, fov, size) in shots.items():
         shot = ink.Shot(at, to, fov, size, sun=light["sun"][0])
         made.append(shot.save(os.path.join(folder, "%s_%s.png" % (key, name)), light))
-    ink.sheet(made[:3], os.path.join(folder, "%s_sheet.png" % key), 3)
+    ink.sheet(made[1:] if key == "mom_down" else made[:3], os.path.join(folder, "%s_sheet.png" % key), 3)
 
 
 if __name__ == "__main__":

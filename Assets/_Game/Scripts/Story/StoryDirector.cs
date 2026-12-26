@@ -270,7 +270,8 @@ namespace DontCallMe.Story
             yield return Message("arin", L("Happy payday!! Saturday, 7pm, the pasta place. I booked it!", "월급날 축하해!! 토요일 저녁 7시, 그 파스타집. 예약했어!"), "09:24");
             // They walk over to the machine: he is out of sight before he stands there.
             var taemin = stage.Actor("taemin");
-            ev.Move(stage.Mark("eye_vending"), stage.Mark("taemin_vending") + (taemin.Face - taemin.transform.position), 1.9f);
+            var there = stage.Mark("eye_vending");
+            ev.Move(there, StoryCamera.Below(stage.Mark("taemin_vending") + (taemin.Face - taemin.transform.position), there), 1.9f);
             taemin.Leave();
             Leave("oh");
             yield return new WaitForSeconds(1.05f);
@@ -551,7 +552,7 @@ namespace DontCallMe.Story
             var feet = stage.Mark(mark);
             // No farther than is needed to come in from outside the picture.
             actor.Appear(feet, comingFrom: from == null ? null : feet + Vector3.ClampMagnitude(stage.Mark(from) - feet, 1.7f));
-            stage.View.Look(actor.Face, 0.9f, 56f);
+            stage.View.See(actor.Face, 0.9f, StoryCamera.PersonFov);
         }
 
         void Leave(string who) => stage.Actor(who)?.Leave();
@@ -627,8 +628,8 @@ namespace DontCallMe.Story
         {
             var cam = stage.View.Camera;
             var p = cam.WorldToViewportPoint(actor.Face);
-            if (p.z < 0f || p.x < 0.34f || p.x > 0.66f || p.y < 0.25f || p.y > 0.9f)
-                stage.View.Look(actor.Face, 0.8f);
+            if (p.z < 0f || p.x < 0.34f || p.x > 0.66f || p.y < 0.45f || p.y > 0.9f)
+                stage.View.See(actor.Face, 0.8f);
         }
 
         /// <summary>Offers the options (a click or keys 1 to 4) under the line on screen; the pick is in <see cref="choice"/>.</summary>

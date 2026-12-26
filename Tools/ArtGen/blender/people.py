@@ -344,11 +344,11 @@ FINGERS = {  # where on the palm, the three bones, how thick
 }
 
 
-def hand(wrist, fingers, palm, side, scale=1.0, curl=(12, 18, 12), curls=None, fan=5, thumb=None, slim=1.0):
+def hand(wrist, fingers, palm, side, scale=1.0, curl=(12, 18, 12), curls=None, fan=5, thumb=None, slim=1.0, stub=1.0):
     """
     A hand as a list of shapes and the box they lie in. fingers: the way the hand points; palm: the way the palm faces;
     side: "r" or "l", the person's. curl: how far each joint bends (degrees), curls: other bends for single fingers.
-    thumb: the ways its three bones point, in (along the fingers, palm side, thumb side).
+    thumb: the ways its three bones point, in (along the fingers, palm side, thumb side); stub: how long they are.
     """
     x = unit(fingers)
     y = vec(palm)
@@ -378,7 +378,7 @@ def hand(wrist, fingers, palm, side, scale=1.0, curl=(12, 18, 12), curls=None, f
     at = np.array([0.018, 0.004, 0.024])
     points, radii = [place(*at)], [0.0135 * scale * slim]
     for way, bone, r in zip(t, (0.044, 0.033, 0.026), (0.0118, 0.0102, 0.0088)):
-        at = at + unit(way) * bone
+        at = at + unit(way) * bone * stub
         points.append(place(*at))
         radii.append(r * scale * slim)
     ends["thumb"] = tube(points, radii, 0.002)
