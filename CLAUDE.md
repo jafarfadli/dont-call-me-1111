@@ -100,13 +100,13 @@ for a in DontCallMe DontCallMe.Editor; do $U/Resources/Scripting/NetCoreRuntime/
 - **Unity through MCP** (`Unity_RunCommand`): pause and loop `EditorApplication.Step()` to drive Play mode; screenshot with `GameCapture.Capture(...)`. All the tricks (clicks, answering calls, forcing variants, Training hooks) are in `docs/builds-and-testing.md`.
 - **Leave the user's state as you found it:** back up and restore PlayerPrefs `DCM.Run`, `DCM.Played` and `DCM.Language`; delete `DCM.ForceVariant` and `DCM.Demo` if a test set them. Keep `runInBackground = false` and the Input System's background settings. The Room scene's `DayDirector` stays on Day 1 with an empty `forceVariant`. Leave the Home scene open. Do not edit C# during Play mode. Font assets under `UI/Fonts/Generated` change by themselves in Play mode: noise.
 
-## State (2026-12-26; history in `docs/history.md`)
+## State (2026-12-27; history in `docs/history.md`)
 
-- `main` holds everything: the Story (Payday, 3D, with 3D people), one results file per Training session and Story run, the 24 Dec polish pass, and the 26 Dec ones (a first download of 40 MB instead of 130, light and weather per day, press photos, `HelpCard`, `WeekPicture`, any window shape, touch, a room that answers, a guide that says one thing at a time, a notebook that folds). A teammate also pushes to `main`: check `git log origin/main` first.
+- `main` holds everything: the Story (Payday, 3D, with 3D people), one results file per Training session and Story run, the 24 Dec polish pass, and the 26 and 27 Dec ones (a first download of 40 MB instead of 130, light and weather per day, press photos, `HelpCard`, `WeekPicture`, any window shape, touch, a room that answers, a guide that says one thing at a time, a notebook that folds, a slip that asks what one sees on the video call, texts that break where a reader pauses, rooms in the player's language). A teammate also pushes to `main`: check `git log origin/main` first.
 - Checked by the play robot (every case, every screen, both languages) and in WebGL builds in headless Chrome (`docs/history.md`).
 - `README.md` is the public repository's front page; its pictures (`docs/images`) are plain files, not LFS.
 - Every Korean line beside its English, for YK to check: the "Korean text check" artifact (claude.ai/artifact/FY7PzNoF8e4y7dur2mknse).
 - Kept out of git on purpose: `.DS_Store` files, `.vscode/settings.json` (local), `voice-samples/` (November casting samples).
-- `Builds/` holds the 24 Dec polished builds; itch.io plays the web one (what goes on that public page is the user's call).
+- `Builds/` holds the 27 Dec builds (dated copies of older ones beside them). itch.io still plays the 24 Dec web build: the new one, its pictures (`Builds/itch/2026-12-27`) and its text (`Builds/itch/description-2026-12-26.html`) wait for the user's word.
 - **Nobody has listened by ear** to the new voices, music and sound effects inside the game yet; the Windows build has not been tried on a PC.
 - Next: the January 6–9 tests with the target audience (Training and the Story, both in the game), then tuning.
