@@ -127,15 +127,6 @@
    ]
   },
   {
-   "name": "chip_red",
-   "border": [
-    22,
-    20,
-    24,
-    24
-   ]
-  },
-  {
    "name": "frame_card",
    "border": [
     36,
@@ -155,15 +146,6 @@
   },
   {
    "name": "frame_inset_blue",
-   "border": [
-    22,
-    22,
-    22,
-    22
-   ]
-  },
-  {
-   "name": "frame_inset_paper",
    "border": [
     22,
     22,

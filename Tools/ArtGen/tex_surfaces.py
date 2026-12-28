@@ -220,26 +220,6 @@ def paper_grain(seed=91, size=512):
     return save(Image.fromarray((arr * 255).astype(np.uint8), "RGB"), "T_PaperGrain")
 
 
-def ink_tabby(seed=101, size=512):
-    """Bold wavy tabby stripes for the cat (grayscale multiply)."""
-    rng = np.random.default_rng(seed)
-    cv = Canvas(size, size, ss=2, mode="L", bg=255)
-    n = 7
-    for i in range(n):
-        y0 = (i + 0.5) * size / n + rng.uniform(-8, 8)
-        a1, p1 = rng.uniform(6, 14), rng.uniform(0, 6.28)
-        pts = [(x, y0 + a1 * math.sin(2 * math.pi * 2 * x / size + p1)) for x in np.arange(-10, size + 11, 8.0)]
-        width = rng.uniform(10, 16)
-        tiled(size, size, lambda ox, oy, pts=pts, width=width: cv.line([(a + ox, b + oy) for a, b in pts], 120, width))
-        for _ in range(3):
-            x = rng.uniform(0, size)
-            y = y0 + rng.uniform(-size / n * 0.45, size / n * 0.45)
-            tiled(size, size, lambda ox, oy, x=x, y=y: cv.ellipse(x + ox, y + oy, 14, 5, fill=150))
-    img = cv.result()
-    arr = np.asarray(img).astype(np.float32) / 255.0 * (0.94 + 0.06 * fbm(size, size, seed + 1))
-    return save(to_img(arr), "T_Ink_Tabby")
-
-
 def floor_vinyl(seed=121, size=2048, planks=12):
     """Old Korean vinyl floor (jangpan) printed as honey wood planks, 12 cm boards."""
     rng = np.random.default_rng(seed)
@@ -507,7 +487,7 @@ def wall_paint():
 
 
 def run():
-    return [ink_wood(), ink_plaster(), ink_fabric(), curtain_floral(), cork(), paper_grain(), ink_tabby(), floor_vinyl(),
+    return [ink_wood(), ink_plaster(), ink_fabric(), curtain_floral(), cork(), paper_grain(), floor_vinyl(),
             bedding(), ink_brick(), wall_paint()]
 
 

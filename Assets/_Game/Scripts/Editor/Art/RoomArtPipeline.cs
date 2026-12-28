@@ -34,10 +34,10 @@ namespace DontCallMe.Editor.Art
         static string MaterialsJsonPath => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Tools", "ArtGen", "materials.json"));
 
         static readonly HashSet<string> DataTextures = new HashSet<string>
-            { "T_Ink_Wood", "T_Ink_Plaster", "T_Ink_Fabric", "T_Ink_Tabby", "T_Ink_Brick", "T_PaperGrain" };
+            { "T_Ink_Wood", "T_Ink_Plaster", "T_Ink_Fabric", "T_Ink_Brick", "T_PaperGrain" };
 
         static readonly HashSet<string> TilingTextures = new HashSet<string>
-            { "T_Ink_Wood", "T_Ink_Plaster", "T_Ink_Fabric", "T_Ink_Tabby", "T_Ink_Brick", "T_PaperGrain", "T_Floor_Vinyl", "T_Bedding",
+            { "T_Ink_Wood", "T_Ink_Plaster", "T_Ink_Fabric", "T_Ink_Brick", "T_PaperGrain", "T_Floor_Vinyl", "T_Bedding",
               "T_Curtain_Floral", "T_Cork" };
 
         static readonly HashSet<string> AlphaTextures = new HashSet<string> { "T_Leaves_Atlas" };

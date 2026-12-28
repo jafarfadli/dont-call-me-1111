@@ -113,7 +113,6 @@ def frames():
     save(framed(160, 160, PAPER, seed=1, inner_line=(7, PAPER_DARK + (255,), 1.5)), "frame_paper", (44, 44, 50, 50))
     save(framed(160, 160, PAPER_LIGHT, radius=10, ink_w=3, shadow=(4, 5), seed=2), "frame_card", (36, 36, 40, 40))
     save(framed(160, 160, BLUE, radius=6, ink_w=2.5, shadow=(0, 0), seed=3, margin=4), "frame_inset_blue", (22, 22, 22, 22))
-    save(framed(160, 160, hexc("E9DCBD"), radius=6, ink_w=2.5, shadow=(0, 0), seed=4, margin=4), "frame_inset_paper", (22, 22, 22, 22))
     # Transcript frame: thick cream band between two ink lines, like references/UI/refUI1.
     t = framed(200, 200, PAPER, radius=8, ink_w=4, shadow=(7, 8), seed=5, inner_line=(16, INK + (255,), 2.5))
     save(t, "frame_transcript", (56, 56, 62, 62))
@@ -156,7 +155,6 @@ def buttons():
         button(name + "_down", col, seed, pressed=True)
     save(framed(96, 56, hexc("F4E0AE"), radius=16, ink_w=2.5, shadow=(3, 4), seed=16, margin=5), "chip", (22, 20, 24, 24))
     save(framed(96, 56, hexc("CFE0C0"), radius=16, ink_w=2.5, shadow=(3, 4), seed=17, margin=5), "chip_green", (22, 20, 24, 24))
-    save(framed(96, 56, hexc("F3C8B6"), radius=16, ink_w=2.5, shadow=(3, 4), seed=18, margin=5), "chip_red", (22, 20, 24, 24))
 
 
 def bubble(name, fill, tail_right, seed):
@@ -1179,52 +1177,8 @@ def spotlight():
     save(Image.fromarray(rgba.astype(np.uint8), "RGBA"), "spotlight")
 
 
-def ink_rings():
-    """Jiwoo's ballpoint rings for the case notebook: a loop drawn a little more than once round
-    whatever the player circles, wobbling and thinning like a quick hand. Three shapes, so a long
-    line gets a long flat ring and a block a rounder one (the UI picks by the item's shape). The loop
-    is squarer than an ellipse: it goes round the corners of a block of text, not through them."""
-    ink = (38, 66, 150)
-    for name, (w, h), seed in (("ink_ring_wide", (1200, 170), 21), ("ink_ring_mid", (640, 240), 22), ("ink_ring_round", (420, 340), 23)):
-        k = 3
-        W, H = w * k, h * k
-        img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        d = ImageDraw.Draw(img)
-        rng = np.random.default_rng(seed)
-        cx, cy = W / 2, H / 2
-        # Room for the wobble and the outward drift, so the stroke never leaves the image.
-        rx, ry = (W / 2 - 6 * k) / 1.05, (H / 2 - 6 * k) / 1.07
-        square = 2 / {"ink_ring_wide": 5.5, "ink_ring_mid": 4.6, "ink_ring_round": 4.0}[name]
-        start = rng.uniform(0.6, 1.2) * math.pi
-        turns = 1.12
-        n = 4000
-        phase = rng.uniform(0, 6.28, 3)
-        pts = []
-        for i in range(n + 1):
-            t = i / n
-            a = start + t * turns * 2 * math.pi
-            # The loop drifts outward as it goes round, so the end passes outside the start.
-            grow = 1.0 - 0.06 + 0.07 * t
-            wob = 1 + 0.016 * math.sin(3 * a + phase[0]) + 0.006 * math.sin(5 * a + phase[1])
-            c, s = math.cos(a), math.sin(a)
-            x = cx + rx * grow * wob * math.copysign(abs(c) ** square, c)
-            y = cy + ry * grow * wob * math.copysign(abs(s) ** square, s) + 0.03 * ry * math.sin(a * 2 + phase[2])
-            pts.append((x, y, t))
-        # The pen moves evenly along the loop, however fast the angle does.
-        loop = np.array(pts)
-        way = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(loop[:, :2], axis=0).T))])
-        even = np.linspace(0, way[-1], int(way[-1] / 2))
-        for x, y, t in zip(np.interp(even, way, loop[:, 0]), np.interp(even, way, loop[:, 1]), even / way[-1]):
-            # Thin where the pen lands and lifts, heaviest in the middle of the stroke.
-            press = math.sin(math.pi * min(1.0, max(0.0, t * 1.05))) ** 0.6
-            r = max(1.0, (2.8 + 3.8 * press) * k) / 2
-            d.ellipse([x - r, y - r, x + r, y + r], fill=ink + (int(255 * (0.55 + 0.45 * press)),))
-        save(img.resize((w, h), Image.LANCZOS), name)
-
-
 def run():
     frames()
-    ink_rings()
     buttons()
     bubbles()
     phone_frame()
@@ -1250,7 +1204,7 @@ def run():
 
 if __name__ == "__main__":
     import sys
-    # One or more steps by name (e.g. "ink_rings") without touching the rest or slices.json.
+    # One or more steps by name (e.g. "icons") without touching the rest or slices.json.
     if len(sys.argv) > 1:
         for step in sys.argv[1:]:
             globals()[step]()
