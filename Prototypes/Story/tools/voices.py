@@ -1,13 +1,14 @@
-"""The Story prototype's voices: every line in tools/lines.json (from lines.mjs), said by its ElevenLabs voice
-(ELEVEN; needs ELEVENLABS_API_KEY) or else a macOS `say` voice (SAY), shaped like a phone line with the game's own filter
-(Tools/Audio/tts.py), levelled like the game's (tts.level: -16 LUFS), and saved as small MP3s in voices/ with
-voices/manifest.json for the page. Lines already made are kept; files no line uses any more are removed.
+"""The Story's voices: every line of its calls (tools/lines.json, written by Unity: Story → Export Voice Lines), said by
+its ElevenLabs voice (ELEVEN; needs ELEVENLABS_API_KEY) or else a macOS `say` voice (SAY), shaped like a phone line with
+the game's own filter (Tools/Audio/tts.py), levelled like the game's (tts.level: -16 LUFS), and saved as small MP3s in
+voices/ with voices/manifest.json, which Unity packs (Story → 5. Pack Voices). Lines already made are kept; files no line
+uses any more are removed.
 
 What people say face to face in the Story's rooms is read from StoryDirector.cs (its Say lines). Those lines get no
-phone line but a little of the room they are said in, and they are only made with --room: until then the game shows
+phone line but a little of the room they are said in, and new ones are only made with --room: until then the game shows
 them as text.
 
-Run: node Prototypes/Story/tools/lines.mjs && python3 Prototypes/Story/tools/voices.py
+Run: python3 Prototypes/Story/tools/voices.py
      python3 Prototypes/Story/tools/voices.py --room    (the lines said in the rooms as well)
      python3 Prototypes/Story/tools/voices.py --cost    (counts the characters still to be made; renders nothing)
      python3 Prototypes/Story/tools/voices.py --level   (re-level the MP3s already made; renders nothing)
@@ -72,6 +73,23 @@ ROOMS = {"oh": (0.9, 0.16), "taemin": (0.9, 0.14)}
 KITCHEN = (0.28, 0.12)
 
 
+# What the voices stumble over, and what they are given instead (English, Korean).
+ALOUD = {
+    "119": ("one one nine", "일일구"),          # not "a hundred and nineteen"
+    "Han Doyun!": ("Han Do-yoon!", None),
+    "'안전계좌'로": (None, "안전 계좌로"),
+    "네 계좌로": (None, "니 계좌로"),             # as people say it: "네" sounds like "내", my
+    "이 은혜 안": (None, "이 은혜, 안"),
+}
+
+
+def aloud(text, voice):
+    """A room line as its voice gets it. Dots at its start come out as a mumble, so they go."""
+    for written, said in ALOUD.items():
+        text = text.replace(written, said[voice.endswith("(ko)")] or written)
+    return text.lstrip(".… ")
+
+
 def room_lines():
     """Every line said face to face, in both languages: StoryDirector's Say("mom", L("...", "...")) and the like."""
     out = []
@@ -134,10 +152,11 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for item in lines:
             voice, text = item["voice"], item["text"]
-            key = f"{voice}|{text}"
+            who = item.get("room")
+            said = aloud(text, voice) if who else text
+            key = f"{voice}|{said}"
             if voice in ELEVEN:
                 key += f"|{ELEVEN[voice]}|{tts.ELEVEN_MODEL}|{tts.ELEVEN_TAKE}"
-            who = item.get("room")
             if who:
                 key += "|room"
             h = hashlib.sha1(key.encode()).hexdigest()[:12]
@@ -146,13 +165,13 @@ def main():
                 kept += 1
             elif "--cost" in sys.argv or (who and "--room" not in sys.argv):
                 waiting += 1
-                letters += len(text)
+                letters += len(said)
                 continue
             else:
                 aiff, wav = os.path.join(tmp, "l.aiff"), os.path.join(tmp, "l.wav")
                 if voice in ELEVEN:
                     tts.ELEVEN[voice] = ELEVEN[voice]
-                    spoken = tts.trim(tts.eleven(voice, text))
+                    spoken = tts.trim(tts.eleven(voice, said))
                 else:
                     tts.say(SAY[voice], text, aiff)
                     tts.to_wav(aiff, wav)

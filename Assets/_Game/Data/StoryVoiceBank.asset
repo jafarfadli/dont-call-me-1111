@@ -30,21 +30,31 @@ MonoBehaviour:
     start: 0
     size: 39376
   - voice: 'Story: arin'
-    text: Your mom? Call the bank, now! I'm coming.
+    text: I've got her. Hold her hand. I'm calling 119.
     pack: Storyarin
     start: 39376
+    size: 26616
+  - voice: 'Story: arin'
+    text: Your mom? Call the bank, now! I'm coming.
+    pack: Storyarin
+    start: 65992
     size: 23056
+  - voice: 'Story: arin (ko)'
+    text: "\uB0B4\uAC00 \uBCFC\uAC8C. \uC190 \uC7A1\uC544 \uB4DC\uB824. 119 \uBD80\uB97C\uAC8C."
+    pack: Storyarinko
+    start: 0
+    size: 28184
   - voice: 'Story: arin (ko)'
     text: "\uB3C4\uC724\uC544? \uC5BC\uB9C8\uB098? \uC54C\uC558\uC5B4. \uC228 \uC26C\uC5B4.
       \uB0B4\uAC00 \uAC08\uAC8C."
     pack: Storyarinko
-    start: 0
+    start: 28184
     size: 44080
   - voice: 'Story: arin (ko)'
     text: "\uC5B4\uBA38\uB2D8\uC774? \uC9C0\uAE08 \uB2F9\uC7A5 \uC740\uD589\uC5D0
       \uC804\uD654\uD574! \uB098\uB3C4 \uAC08\uAC8C."
     pack: Storyarinko
-    start: 44080
+    start: 72264
     size: 29576
   - voice: 'Story: bank adviser'
     text: Done. Monday at ten, Guro branch. See you then.
@@ -171,41 +181,41 @@ MonoBehaviour:
     size: 66264
   - voice: 'Story: detective'
     text: At 15:12 your Nuri Bank account received three million won from a Ms. Lee
-      Oksoon. She's seventy-one. She was scammed this morning.
+      Oksoon. She's seventy-one. She was scammed.
     pack: Storydetective
     start: 0
-    size: 73328
+    size: 78264
   - voice: 'Story: detective'
     text: If you want to check I'm real, call the station's main number and ask for
       me. I leave at five.
     pack: Storydetective
-    start: 73328
+    start: 78264
     size: 44440
   - voice: 'Story: detective'
     text: I'm not asking you for anything over the phone. Come to the station tomorrow
       at ten with your ID, and tell us how your account was used.
     pack: Storydetective
-    start: 117768
+    start: 122704
     size: 59920
   - voice: 'Story: detective'
     text: It's five. I'll send you a summons by mail, then.
     pack: Storydetective
-    start: 177688
+    start: 182624
     size: 28976
   - voice: 'Story: detective'
     text: Mr. Han Doyun? Detective Ryu, Guro Police Station, financial crimes team.
     pack: Storydetective
-    start: 206664
+    start: 211600
     size: 53064
   - voice: 'Story: detective'
     text: Thank you. Bring every message about that money.
     pack: Storydetective
-    start: 259728
+    start: 264664
     size: 23840
   - voice: 'Story: detective'
     text: Your account has been frozen as a fraud account. That happens automatically.
     pack: Storydetective
-    start: 283568
+    start: 288504
     size: 41232
   - voice: 'Story: detective (ko)'
     text: "5\uC2DC\uB124\uC694. \uADF8\uB7FC \uCD9C\uC11D\uC694\uAD6C\uC11C\uB97C
@@ -220,41 +230,62 @@ MonoBehaviour:
     start: 37200
     size: 47048
   - voice: 'Story: detective (ko)'
-    text: "\uC624\uB298 15\uC2DC 12\uBD84\uC5D0 \uD55C\uB3C4\uC724 \uC528 \uB204\uB9AC\uC740\uD589
-      \uACC4\uC88C\uB85C \uC774\uC625\uC21C \uC528\uAC00 300\uB9CC \uC6D0\uC744 \uBCF4\uB0C8\uC2B5\uB2C8\uB2E4.
-      \uC77C\uD754\uD55C \uC0B4 \uC5B4\uB974\uC2E0\uC774\uACE0, \uC624\uB298 \uC624\uC804\uC5D0
-      \uC0AC\uAE30\uB97C \uB2F9\uD558\uC168\uC5B4\uC694."
+    text: "\uC624\uB298 \uC2ED\uC624 \uC2DC \uC2ED\uC774 \uBD84\uC5D0 \uD55C\uB3C4\uC724
+      \uC528 \uB204\uB9AC\uC740\uD589 \uACC4\uC88C\uB85C \uC774\uC625\uC21C \uC528\uAC00
+      \uC0BC\uBC31\uB9CC \uC6D0\uC744 \uBCF4\uB0C8\uC2B5\uB2C8\uB2E4. \uC77C\uD754\uD55C
+      \uC0B4 \uC5B4\uB974\uC2E0\uC778\uB370, \uC0AC\uAE30\uB97C \uB2F9\uD558\uC168\uC5B4\uC694."
     pack: Storydetectiveko
     start: 84248
-    size: 115752
+    size: 110856
   - voice: 'Story: detective (ko)'
     text: "\uC804\uD654\uB85C\uB294 \uC544\uBB34\uAC83\uB3C4 \uC694\uAD6C\uD558\uC9C0
       \uC54A\uC2B5\uB2C8\uB2E4. \uB0B4\uC77C \uC624\uC804 10\uC2DC\uC5D0 \uC2E0\uBD84\uC99D
       \uAC00\uC9C0\uACE0 \uACBD\uCC30\uC11C\uB85C \uC624\uC154\uC11C, \uACC4\uC88C\uAC00
       \uC5B4\uB5BB\uAC8C \uC4F0\uC600\uB294\uC9C0 \uB9D0\uC500\uD574 \uC8FC\uC138\uC694."
     pack: Storydetectiveko
-    start: 200000
+    start: 195104
     size: 102096
   - voice: 'Story: detective (ko)'
     text: "\uC81C\uAC00 \uC9C4\uC9DC\uC778\uC9C0 \uD655\uC778\uD558\uC2DC\uB824\uBA74
       \uACBD\uCC30\uC11C \uB300\uD45C\uBC88\uD638\uB85C \uC804\uD654\uD574\uC11C
       \uC800\uB97C \uCC3E\uC73C\uC138\uC694. \uC800\uB294 5\uC2DC\uC5D0 \uD1F4\uADFC\uD569\uB2C8\uB2E4."
     pack: Storydetectiveko
-    start: 302096
+    start: 297200
     size: 76744
   - voice: 'Story: detective (ko)'
     text: "\uD55C\uB3C4\uC724 \uC528 \uACC4\uC88C\uB294 \uC0AC\uAE30\uC774\uC6A9\uACC4\uC88C\uB85C
       \uC9C0\uAE09\uC815\uC9C0\uB410\uC2B5\uB2C8\uB2E4. \uC790\uB3D9\uC73C\uB85C
       \uADF8\uB807\uAC8C \uB3FC\uC694."
     pack: Storydetectiveko
-    start: 378840
+    start: 373944
     size: 59344
   - voice: 'Story: detective (ko)'
     text: "\uD55C\uB3C4\uC724 \uC528\uC8E0? \uAD6C\uB85C\uACBD\uCC30\uC11C \uC9C0\uB2A5\uBC94\uC8C4\uC218\uC0AC\uD300
       \uB958 \uD615\uC0AC\uC785\uB2C8\uB2E4."
     pack: Storydetectiveko
-    start: 438184
+    start: 433288
     size: 50608
+  - voice: 'Story: doyun'
+    text: I'll eat at work, Mom. Take your pills.
+    pack: Storydoyun
+    start: 0
+    size: 18584
+  - voice: 'Story: doyun'
+    text: Thank you, Manager Oh.
+    pack: Storydoyun
+    start: 18584
+    size: 11112
+  - voice: 'Story: doyun (ko)'
+    text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4, \uBC18\uC7A5\uB2D8."
+    pack: Storydoyunko
+    start: 0
+    size: 11120
+  - voice: 'Story: doyun (ko)'
+    text: "\uD68C\uC0AC\uC5D0\uC11C \uBA39\uC744\uAC8C\uC694. \uC5C4\uB9C8, \uC57D
+      \uAF2D \uB4DC\uC138\uC694."
+    pack: Storydoyunko
+    start: 11120
+    size: 19568
   - voice: 'Story: fake detective'
     text: And don't tell anyone, not even your family. It's a confidential investigation.
       I need it done before five.
@@ -267,32 +298,32 @@ MonoBehaviour:
     start: 71992
     size: 21680
   - voice: 'Story: fake detective'
-    text: Hello? You have until five. I'll call again.
+    text: Hello? It's five. I'll call again.
     pack: Storyfakedetective
     start: 93672
-    size: 25168
+    size: 21400
   - voice: 'Story: fake detective'
     text: Mr. Han Doyun? Detective Ryu, Guro Police Station, financial crimes team.
     pack: Storyfakedetective
-    start: 118840
+    start: 115072
     size: 55096
   - voice: 'Story: fake detective'
     text: 'To prove you''re innocent, move your savings to a safe account monitored
       by the Financial Supervisory Service: Seoul Savings, nine one zero, four zero
       two, one one eight eight three three.'
     pack: Storyfakedetective
-    start: 173936
+    start: 170168
     size: 130040
   - voice: 'Story: fake detective'
     text: You'll be charged as an accomplice unless you cooperate.
     pack: Storyfakedetective
-    start: 303976
+    start: 300208
     size: 26696
   - voice: 'Story: fake detective'
     text: Your Nuri Bank account was used by a fraud ring. A victim lost three million
       won into it today.
     pack: Storyfakedetective
-    start: 330672
+    start: 326904
     size: 63416
   - voice: 'Story: fake detective (ko)'
     text: "\uADF8\uB9AC\uACE0 \uAC00\uC871\uC5D0\uAC8C\uB3C4 \uB9D0\uD558\uC9C0 \uB9C8\uC138\uC694.
@@ -310,35 +341,35 @@ MonoBehaviour:
     start: 52728
     size: 104824
   - voice: 'Story: fake detective (ko)'
-    text: "\uC5EC\uBCF4\uC138\uC694? 5\uC2DC\uAE4C\uC9C0\uC785\uB2C8\uB2E4. \uB2E4\uC2DC
+    text: "\uC5EC\uBCF4\uC138\uC694? \uB2E4\uC12F \uC2DC\uC785\uB2C8\uB2E4. \uB2E4\uC2DC
       \uC804\uD654\uD558\uC8E0."
     pack: Storyfakedetectiveko
     start: 157552
-    size: 27856
+    size: 27784
   - voice: 'Story: fake detective (ko)'
     text: "\uC88B\uC2B5\uB2C8\uB2E4. \uB05D\uB0A0 \uB54C\uAE4C\uC9C0 \uC804\uD654
       \uB04A\uC9C0 \uB9C8\uC138\uC694."
     pack: Storyfakedetectiveko
-    start: 185408
+    start: 185336
     size: 30160
   - voice: 'Story: fake detective (ko)'
     text: "\uD55C\uB3C4\uC724 \uC528 \uB204\uB9AC\uC740\uD589 \uACC4\uC88C\uAC00
       \uC0AC\uAE30 \uC870\uC9C1\uC5D0 \uC774\uC6A9\uB410\uC2B5\uB2C8\uB2E4. \uC624\uB298
       \uD53C\uD574\uC790\uAC00 \uADF8 \uACC4\uC88C\uB85C 300\uB9CC \uC6D0\uC744 \uC783\uC5C8\uC5B4\uC694."
     pack: Storyfakedetectiveko
-    start: 215568
+    start: 215496
     size: 78616
   - voice: 'Story: fake detective (ko)'
     text: "\uD55C\uB3C4\uC724 \uC528\uC8E0? \uAD6C\uB85C\uACBD\uCC30\uC11C \uC9C0\uB2A5\uBC94\uC8C4\uC218\uC0AC\uD300
       \uB958 \uD615\uC0AC\uC785\uB2C8\uB2E4."
     pack: Storyfakedetectiveko
-    start: 294184
+    start: 294112
     size: 41872
   - voice: 'Story: fake detective (ko)'
     text: "\uD611\uC870\uD558\uC9C0 \uC54A\uC73C\uC2DC\uBA74 \uACF5\uBC94\uC73C\uB85C
       \uC785\uAC74\uB429\uB2C8\uB2E4."
     pack: Storyfakedetectiveko
-    start: 336056
+    start: 335984
     size: 24592
   - voice: 'Story: loan adviser'
     text: Hello, is this Mr. Han Doyun? This is Park Jiho, a loan adviser at Nuri
@@ -433,20 +464,25 @@ MonoBehaviour:
     start: 0
     size: 53976
   - voice: 'Story: mom'
-    text: He says I mustn't stay on the phone with anyone. Don't be angry, okay?
+    text: Doyun-ah... did you eat? Take something with you.
     pack: Storymom
     start: 53976
+    size: 50456
+  - voice: 'Story: mom'
+    text: He says I mustn't stay on the phone with anyone. Don't be angry, okay?
+    pack: Storymom
+    start: 104432
     size: 50176
   - voice: 'Story: mom'
     text: If I move my savings to a safe account, they won't arrest you. I'm at the
       bank now.
     pack: Storymom
-    start: 104152
+    start: 154608
     size: 53152
   - voice: 'Story: mom'
     text: Oh, Doyun... It's only money. Come home.
     pack: Storymom
-    start: 157304
+    start: 207760
     size: 38968
   - voice: 'Story: mom (ko)'
     text: "\uB2E4\uB978 \uC0AC\uB78C\uC774\uB791\uC740 \uD1B5\uD654\uD558\uBA74 \uC548
@@ -461,16 +497,22 @@ MonoBehaviour:
     start: 28760
     size: 46432
   - voice: 'Story: mom (ko)'
+    text: "\uB3C4\uC724\uC544\u2026 \uBC25\uC740 \uBA39\uC5C8\uB2C8? \uBB50\uB77C\uB3C4
+      \uCC59\uACA8 \uAC00."
+    pack: Storymomko
+    start: 75192
+    size: 33808
+  - voice: 'Story: mom (ko)'
     text: "\uC544\uC774\uACE0, \uB3C4\uC724\uC544\u2026 \uB3C8\uC740 \uB610 \uBC8C\uBA74
       \uB3FC. \uC9D1\uC5D0 \uC640."
     pack: Storymomko
-    start: 75192
+    start: 109000
     size: 29288
   - voice: 'Story: mom (ko)'
     text: "\uC5C4\uB9C8 \uC608\uAE08\uC744 \uC548\uC804\uACC4\uC88C\uB85C \uC62E\uAE30\uBA74
       \uB108\uB97C \uC548 \uC7A1\uC544\uAC04\uB300. \uC5C4\uB9C8 \uC9C0\uAE08 \uC740\uD589\uC774\uC57C."
     pack: Storymomko
-    start: 104480
+    start: 138288
     size: 38856
   - voice: 'Story: network message'
     text: The number you are calling is busy.
@@ -493,6 +535,19 @@ MonoBehaviour:
     pack: Storynetworkmessageko
     start: 22912
     size: 17032
+  - voice: 'Story: oh'
+    text: Han Doyun! Shift lead, starting Monday. Three years on Line 2 without a
+      single bad batch. You earned it.
+    pack: Storyoh
+    start: 0
+    size: 59160
+  - voice: 'Story: oh (ko)'
+    text: "\uD55C\uB3C4\uC724! \uC6D4\uC694\uC77C\uBD80\uD130 \uC870\uC7A5\uC774\uB2E4.
+      2\uB77C\uC778\uC5D0\uC11C 3\uB144 \uB3D9\uC548 \uBD88\uB7C9 \uD55C \uBC88 \uC5C6\uC5C8\uC796\uC544.
+      \uB124\uAC00 \uD574\uB0B8 \uAC70\uC57C."
+    pack: Storyohko
+    start: 0
+    size: 48032
   - voice: 'Story: police 112'
     text: Come to the station for the certificate.
     pack: Storypolice112
@@ -527,13 +582,138 @@ MonoBehaviour:
     start: 114464
     size: 23264
   - voice: 'Story: siwoo'
-    text: Hyung? Mom? The bank is right by school. I'm running there now!
+    text: ...You always say that.
     pack: Storysiwoo
     start: 0
+    size: 9776
+  - voice: 'Story: siwoo'
+    text: Hyung. The school trip money is due Monday. Eighty thousand.
+    pack: Storysiwoo
+    start: 9776
+    size: 30904
+  - voice: 'Story: siwoo'
+    text: Hyung? Mom? The bank is right by school. I'm running there now!
+    pack: Storysiwoo
+    start: 40680
     size: 37304
+  - voice: 'Story: siwoo'
+    text: Okay. I can skip it, you know.
+    pack: Storysiwoo
+    start: 77984
+    size: 17328
+  - voice: 'Story: siwoo (ko)'
+    text: "\u2026\uD615\uC740 \uB9E8\uB0A0 \uADF8\uB807\uAC8C \uB9D0\uD558\uB354\uB77C."
+    pack: Storysiwooko
+    start: 0
+    size: 15448
+  - voice: 'Story: siwoo (ko)'
+    text: "\uC751. \uB098 \uC548 \uAC00\uB3C4 \uB3FC, \uC9C4\uC9DC\uB85C."
+    pack: Storysiwooko
+    start: 15448
+    size: 19048
+  - voice: 'Story: siwoo (ko)'
+    text: "\uD615. \uC218\uD559\uC5EC\uD589\uBE44 \uC6D4\uC694\uC77C\uAE4C\uC9C0\uB798.
+      8\uB9CC \uC6D0."
+    pack: Storysiwooko
+    start: 34496
+    size: 32008
   - voice: 'Story: siwoo (ko)'
     text: "\uD615? \uC5C4\uB9C8\uAC00? \uC740\uD589 \uD559\uAD50 \uBC14\uB85C \uC55E\uC774\uC57C.
       \uC9C0\uAE08 \uB6F0\uC5B4\uAC08\uAC8C!"
     pack: Storysiwooko
-    start: 0
+    start: 66504
     size: 39952
+  - voice: 'Story: taemin'
+    text: ...Right. Shift lead. Sure.
+    pack: Storytaemin
+    start: 0
+    size: 13400
+  - voice: 'Story: taemin'
+    text: A client's paying me three million today for a logo job. Can it go into
+      your account? I'll take it out tomorrow, in cash. Dinner's on me.
+    pack: Storytaemin
+    start: 13400
+    size: 63688
+  - voice: 'Story: taemin'
+    text: Can I ask you something weird? My bank froze my account. Some mix-up with
+      my ID.
+    pack: Storytaemin
+    start: 77088
+    size: 41920
+  - voice: 'Story: taemin'
+    text: Shift lead. Congrats, man. Never thought I'd be taking orders from you.
+    pack: Storytaemin
+    start: 119008
+    size: 37040
+  - voice: 'Story: taemin'
+    text: Some online shop. They found me on a freelancer site. It's legit, I swear.
+    pack: Storytaemin
+    start: 156048
+    size: 33744
+  - voice: 'Story: taemin'
+    text: You're a lifesaver. Seriously. I won't forget this.
+    pack: Storytaemin
+    start: 189792
+    size: 20112
+  - voice: 'Story: taemin (ko)'
+    text: "\u2026\uADF8\uB798. \uC870\uC7A5\uB2D8\uC774\uC2DC\uC9C0. \uC54C\uC558\uC5B4."
+    pack: Storytaeminko
+    start: 0
+    size: 23936
+  - voice: 'Story: taemin (ko)'
+    text: "\uC0B4\uC558\uB2E4. \uC9C4\uC9DC\uB85C. \uC774 \uC740\uD61C \uC548 \uC78A\uC744\uAC8C."
+    pack: Storytaeminko
+    start: 23936
+    size: 21128
+  - voice: 'Story: taemin (ko)'
+    text: "\uC5B4\uB5A4 \uC628\uB77C\uC778 \uC1FC\uD551\uBAB0. \uD504\uB9AC\uB79C\uC11C
+      \uC0AC\uC774\uD2B8\uC5D0\uC11C \uB0A0 \uCC3E\uC558\uB300. \uBA40\uCA61\uD55C
+      \uB370\uC57C, \uC9C4\uC9DC\uB85C."
+    pack: Storytaeminko
+    start: 45064
+    size: 55528
+  - voice: 'Story: taemin (ko)'
+    text: "\uC624\uB298 \uB85C\uACE0 \uC791\uC5C5\uBE44 300\uB9CC \uC6D0\uC774 \uB4E4\uC5B4\uC624\uAC70\uB4E0.
+      \uB124 \uACC4\uC88C\uB85C \uBC1B\uC544\uB3C4 \uB420\uAE4C? \uB0B4\uC77C \uD604\uAE08\uC73C\uB85C
+      \uCC3E\uC544\uAC08\uAC8C. \uBC25\uC740 \uB0B4\uAC00 \uC0B4\uAC8C."
+    pack: Storytaeminko
+    start: 100592
+    size: 77704
+  - voice: 'Story: taemin (ko)'
+    text: "\uC870\uC7A5\uC774\uB77C. \uCD95\uD558\uD55C\uB2E4. \uB0B4\uAC00 \uB108\uD55C\uD14C
+      \uC9C0\uC2DC\uBC1B\uC744 \uC904\uC740 \uBAB0\uB790\uB124."
+    pack: Storytaeminko
+    start: 178296
+    size: 38040
+  - voice: 'Story: taemin (ko)'
+    text: "\uC880 \uC774\uC0C1\uD55C \uBD80\uD0C1 \uD574\uB3C4 \uB3FC? \uC740\uD589\uC774
+      \uB0B4 \uACC4\uC88C\uB97C \uB9C9\uC558\uC5B4. \uC2E0\uBD84\uC99D \uCABD\uC5D0
+      \uBB50\uAC00 \uAF2C\uC600\uB300."
+    pack: Storytaeminko
+    start: 216336
+    size: 63096
+  - voice: 'Story: tv'
+    text: ...no one, not the police, not the prosecutors, not the financial regulator,
+      will ever ask you to move your money to a "safe account" over the phone.
+    pack: Storytv
+    start: 0
+    size: 84376
+  - voice: 'Story: tv'
+    text: ...police say scam calls aimed at people in their twenties have doubled
+      this year...
+    pack: Storytv
+    start: 84376
+    size: 37848
+  - voice: 'Story: tv (ko)'
+    text: "...\uACBD\uCC30\uB3C4, \uAC80\uCC30\uB3C4, \uAE08\uC735\uAC10\uB3C5\uC6D0\uB3C4
+      \uC804\uD654\uD574\uC11C \uB3C8\uC744 '\uC548\uC804\uACC4\uC88C'\uB85C \uC62E\uAE30\uB77C\uACE0
+      \uC694\uAD6C\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."
+    pack: Storytvko
+    start: 0
+    size: 60824
+  - voice: 'Story: tv (ko)'
+    text: "...\uACBD\uCC30\uC5D0 \uB530\uB974\uBA74 20\uB300\uB97C \uB178\uB9B0 \uC0AC\uAE30
+      \uC804\uD654\uAC00 \uC62C\uD574 \uB450 \uBC30\uB85C \uB298\uC5C8\uC2B5\uB2C8\uB2E4..."
+    pack: Storytvko
+    start: 60824
+    size: 43264

@@ -287,7 +287,7 @@ MonoBehaviour:
       redFlag: 
       rule: 0
     - speaker: 0
-      text: Don't tell anyone until tomorrow's reset.
+      text: Don't tell anyone until the reset is done.
       spoken: 
       facts: []
       deliver: []

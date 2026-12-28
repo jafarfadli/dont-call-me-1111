@@ -50,8 +50,7 @@ MonoBehaviour:
       redFlag: 
       rule: 0
     - speaker: 0
-      text: Don't message me on KakaoTalk, they've got my phone. Only talk to me
-        here.
+      text: Don't message me in our chat, they've got my phone. Only talk to me here.
       spoken: 
       facts: []
       deliver: []

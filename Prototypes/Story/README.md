@@ -2,9 +2,9 @@
 
 **Not played or tested any more (since 2026-12-24).** The Story is a mode of the game, in 3D (the title's
 Story: Payday row; `Assets/_Game/Scripts/Story`, plan §17). This folder stays because the game still uses
-three things made here: the voice clips (`voices/`, from the call lines in `story.js`), the script that makes
-them (`tools/lines.mjs`, `tools/voices.py`) and the cast's looks (`tools/portraits.py`, used by
-`Tools/ArtGen/story_people.py`). What follows describes the old 2D page.
+three things made here: the voice clips (`voices/`), the script that makes them (`tools/voices.py`) and the cast's
+looks (`tools/portraits.py`, used by `Tools/ArtGen/story_people.py`). Everything but "Voices" describes the old 2D
+page.
 
 Doyun is 25 and the only one bringing money home. One Friday in six beats, shown on the path line at the
 top: home at 06:40 (the lenders' notice, the news, Siwoo's trip money), the plant at 09:10 (shift lead;
@@ -27,7 +27,7 @@ tester whether they want chapter 2 and who they think feeds the scammers, and co
   `tools/portraits.py` with the game's pixel-people generator, like the game's callers; `pt_branch` and `pt_unknown` are the game's.
   Detective Ryu and the fake detective both call from unsaved numbers, so both show the unknown caller.
 - `voices/`: the calls' lines as MP3s and `manifest.json` ("voice|text" → file).
-- `tools/lines.mjs`, `tools/voices.py`: make the voices; `tools/portraits.py`: makes the cast's portraits.
+- `tools/voices.py`: makes the voices; `tools/portraits.py`: the cast's portraits.
 
 ## Run it
 
@@ -36,18 +36,21 @@ open http://127.0.0.1:8792/ (`?lang=ko` starts in Korean, `?loan=real` or `?loan
 
 ## Voices
 
-After changing a call's lines: `node Prototypes/Story/tools/lines.mjs` then
-`python3 Prototypes/Story/tools/voices.py` (from the repository root, in a shell with `ELEVENLABS_API_KEY`).
-The voice ids (`Story: loan adviser`, `Story: mom`…) are said by ElevenLabs voices (`ELEVEN` in voices.py, cast
-on 2026-12-16 with Training's; police 112, FSS 1332 and the network message share Training's) through the
-game's phone-line filter (`Tools/Audio/tts.py`) and levelled like the game's voices (-16 LUFS); `SAY` (macOS
-voices) is the fallback. Clips already made are kept; unused ones are removed. `--level` re-levels the MP3s
-already made without rendering anything.
+The words come out of the game, not out of `story.js`: after changing what is said in a call (`StoryContent.cs`), run
+**Story → Export Voice Lines** in Unity, which writes `tools/lines.json`; what people say to each other in the rooms
+(`StoryDirector.Say`, 16 lines a language), the script reads out of `StoryDirector.cs` itself. Then, from the repository
+root in a shell with `ELEVENLABS_API_KEY`:
 
-What people say to each other in the rooms (`StoryDirector.Say`, 16 lines a language) is not recorded yet: the game
-shows it as text. `voices.py --room` reads those lines out of `StoryDirector.cs` and makes them too, without the phone
-line and with a little of the room around them; `voices.py --cost` counts the characters still to be made and renders
-nothing. Afterwards **Story → 5. Pack Voices** in Unity, and the game plays them.
+    python3 Prototypes/Story/tools/voices.py --cost     how many characters are still to be made; renders nothing
+    python3 Prototypes/Story/tools/voices.py            the calls' lines
+    python3 Prototypes/Story/tools/voices.py --room     the rooms' lines as well
+
+and **Story → 5. Pack Voices** in Unity. The voice ids (`Story: loan adviser`, `Story: mom`…) are said by ElevenLabs
+voices (`ELEVEN` in voices.py, cast on 2026-12-16 with Training's; police 112, FSS 1332 and the network message share
+Training's), levelled like the game's voices (-16 LUFS). Calls go through the game's phone-line filter
+(`Tools/Audio/tts.py`); a line said in a room gets a little of that room instead, and the news a small speaker. `ALOUD`
+holds what a voice is given in place of words it stumbles over. `SAY` (macOS voices) is the fallback. Clips already
+made are kept; unused ones are removed. `--level` re-levels the MP3s already made without rendering anything.
 
 ## For tests
 

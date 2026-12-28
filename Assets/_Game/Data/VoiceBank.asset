@@ -282,10 +282,10 @@ MonoBehaviour:
     start: 764416
     size: 20296
   - voice: Daniel
-    text: Don't tell anyone until tomorrow's reset.
+    text: Don't tell anyone until the reset is done.
     pack: Daniel
     start: 784712
-    size: 15632
+    size: 15896
   - voice: Eddy (English (US))
     text: Noona? It's me, Minjun. Can you hear me? The line is bad in here.
     pack: EddyEnglishUS
@@ -885,40 +885,40 @@ MonoBehaviour:
     start: 1062928
     size: 46024
   - voice: Flo (English (US))
-    text: Don't message me on KakaoTalk, they've got my phone. Only talk to me here.
+    text: Don't message me in our chat, they've got my phone. Only talk to me here.
     pack: FloEnglishUS
     start: 1108952
-    size: 38016
+    size: 32800
   - voice: Flo (English (US))
     text: Can you send six hundred fifty thousand won to this account? It's under
       Lee Haneul.
     pack: FloEnglishUS
-    start: 1146968
+    start: 1141752
     size: 35624
   - voice: Flo (English (US))
     text: Thank you! I'll pay you back, I promise.
     pack: FloEnglishUS
-    start: 1182592
+    start: 1177376
     size: 18768
   - voice: Flo (English (US))
     text: Fine. Thanks for nothing.
     pack: FloEnglishUS
-    start: 1201360
+    start: 1196144
     size: 11424
   - voice: Flo (English (US))
     text: Why did you hang up? Please, I'm scared.
     pack: FloEnglishUS
-    start: 1212784
+    start: 1207568
     size: 20520
   - voice: Flo (English (US))
     text: Jiwoo? I'm in a ramen queue in Hakata! My bag's right here, why?
     pack: FloEnglishUS
-    start: 1233304
+    start: 1228088
     size: 37136
   - voice: Flo (English (US))
     text: Someone used my face? Don't send anything!
     pack: FloEnglishUS
-    start: 1270440
+    start: 1265224
     size: 21648
   - voice: Flo (Korean (South Korea))
     text: "\uC9C0\uC6B0\uC57C! \uBCF4\uC5EC? \uB098\uC57C, \uC720\uB098! \uC18C\uBBFC\uC774
@@ -1142,43 +1142,43 @@ MonoBehaviour:
     start: 950496
     size: 49200
   - voice: Flo (Korean (South Korea))
-    text: "\uCE74\uD1A1\uC740 \uBCF4\uB0B4\uC9C0 \uB9C8, \uD3F0\uC744 \uADF8 \uC0AC\uB78C\uB4E4\uC774
+    text: "\uD1A1\uC740 \uBCF4\uB0B4\uC9C0 \uB9C8, \uD3F0\uC744 \uADF8 \uC0AC\uB78C\uB4E4\uC774
       \uAC00\uC838\uAC14\uC5B4. \uC5EC\uAE30\uB85C\uB9CC \uC598\uAE30\uD574."
     pack: FloKoreanSouthKorea
     start: 999696
-    size: 37112
+    size: 30656
   - voice: Flo (Korean (South Korea))
     text: "\uC774 \uACC4\uC88C\uB85C 65\uB9CC \uC6D0\uB9CC \uBCF4\uB0B4 \uC904\uB798?
       \uC608\uAE08\uC8FC\uB294 \uC774\uD558\uB298\uC774\uC57C."
     pack: FloKoreanSouthKorea
-    start: 1036808
+    start: 1030352
     size: 35784
   - voice: Flo (Korean (South Korea))
     text: "\uACE0\uB9C8\uC6CC! \uAF2D \uAC1A\uC744\uAC8C."
     pack: FloKoreanSouthKorea
-    start: 1072592
+    start: 1066136
     size: 11800
   - voice: Flo (Korean (South Korea))
     text: "\uB410\uC5B4. \uACE0\uB9D9\uB2E4 \uC815\uB9D0."
     pack: FloKoreanSouthKorea
-    start: 1084392
+    start: 1077936
     size: 9640
   - voice: Flo (Korean (South Korea))
     text: "\uC65C \uB04A\uC5C8\uC5B4? \uC81C\uBC1C, \uB098 \uBB34\uC11C\uC6CC."
     pack: FloKoreanSouthKorea
-    start: 1094032
+    start: 1087576
     size: 22368
   - voice: Flo (Korean (South Korea))
     text: "\uC9C0\uC6B0\uC57C? \uB098 \uD558\uCE74\uD0C0\uC5D0\uC11C \uB77C\uBA58
       \uC904 \uC11C \uC788\uB294\uB370? \uAC00\uBC29 \uC5EC\uAE30 \uC788\uC5B4, \uC65C?"
     pack: FloKoreanSouthKorea
-    start: 1116400
+    start: 1109944
     size: 37392
   - voice: Flo (Korean (South Korea))
     text: "\uB204\uAC00 \uB0B4 \uC5BC\uAD74\uC744 \uC37C\uB2E4\uACE0? \uC808\uB300
       \uBCF4\uB0B4\uC9C0 \uB9C8!"
     pack: FloKoreanSouthKorea
-    start: 1153792
+    start: 1147336
     size: 22976
   - voice: Grandpa (English (US))
     text: Hello, is this the student in three oh two, Mangwon Heights? This is Oh
@@ -2043,11 +2043,11 @@ MonoBehaviour:
     start: 975640
     size: 31848
   - voice: Rocko (Korean (South Korea))
-    text: "\uB0B4\uC77C \uCD08\uAE30\uD654 \uC804\uAE4C\uC9C0\uB294 \uC544\uBB34\uC5D0\uAC8C\uB3C4
+    text: "\uCD08\uAE30\uD654\uAC00 \uB05D\uB0A0 \uB54C\uAE4C\uC9C0\uB294 \uC544\uBB34\uC5D0\uAC8C\uB3C4
       \uB9D0\uD558\uC9C0 \uB9C8\uC138\uC694."
     pack: RockoKoreanSouthKorea
     start: 1007488
-    size: 27416
+    size: 28688
   - voice: Samantha
     text: Hello, is this Kim Jiwoo at Mangwon Heights three oh two? This is Team
       Leader Baek from the billing team at Mapo City Gas.
@@ -3029,55 +3029,55 @@ MonoBehaviour:
     start: 0
     size: 21056
   - voice: 'Training: fake investigator (ko)'
-    text: "\uACE0\uAC1D\uB2D8 \uBA85\uC758\uB85C \uC0AC\uAE30 \uC870\uC9C1\uC758
+    text: "\uAE40\uC9C0\uC6B0 \uC528 \uBA85\uC758\uB85C \uC0AC\uAE30 \uC870\uC9C1\uC758
       \uD1B5\uC7A5\uC774 \uAC1C\uC124\uB410\uC2B5\uB2C8\uB2E4. \uD53C\uC758\uC790\uB85C
       \uC870\uC0AC\uBC1B\uC73C\uC2E4 \uC218\uB3C4 \uC788\uC2B5\uB2C8\uB2E4."
     pack: Trainingfakeinvestigatorko
     start: 21056
-    size: 52664
+    size: 64008
   - voice: 'Training: fake investigator (ko)'
     text: "\uC804\uD654 \uB04A\uC9C0 \uB9C8\uC2DC\uACE0 \uAC00\uC871\uC5D0\uAC8C\uB3C4
       \uB9D0\uD558\uC9C0 \uB9C8\uC138\uC694. \uBE44\uACF5\uAC1C \uC218\uC0AC\uC785\uB2C8\uB2E4."
     pack: Trainingfakeinvestigatorko
-    start: 73720
+    start: 85064
     size: 42728
   - voice: 'Training: fake investigator (ko)'
     text: "\uBC29\uAE08 \uBCF4\uB0B4 \uB4DC\uB9B0 \uB9C1\uD06C\uB85C '\uAE08\uAC10\uC6D0
       \uBCF4\uC548' \uC571\uC744 \uC124\uCE58\uD558\uC138\uC694. \uACC4\uC88C\uB97C
       \uBCF4\uD638\uD574 \uB4DC\uB9AC\uACA0\uC2B5\uB2C8\uB2E4."
     pack: Trainingfakeinvestigatorko
-    start: 116448
+    start: 127792
     size: 56824
   - voice: 'Training: fake investigator (ko)'
     text: "\uC88B\uC2B5\uB2C8\uB2E4. \uC774\uC81C \uC571\uC744 \uC5F4\uACE0 \uC740\uD589
       \uBE44\uBC00\uBC88\uD638\uB97C \uC785\uB825\uD558\uC138\uC694."
     pack: Trainingfakeinvestigatorko
-    start: 173272
+    start: 184616
     size: 39864
   - voice: 'Training: fake investigator (ko)'
     text: "\uADF8\uB7FC \uD53C\uC758\uC790\uB85C \uCC98\uB9AC\uB429\uB2C8\uB2E4."
     pack: Trainingfakeinvestigatorko
-    start: 213136
+    start: 224480
     size: 16424
   - voice: 'Training: fake investigator (ko)'
     text: "\uC5EC\uBCF4\uC138\uC694? \uB9C1\uD06C \uB2E4\uC2DC \uBCF4\uB0C5\uB2C8\uB2E4.
       \uC9C0\uAE08 \uC124\uCE58\uD558\uC138\uC694."
     pack: Trainingfakeinvestigatorko
-    start: 229560
+    start: 240904
     size: 32856
   - voice: 'Training: fake investigator (ko)'
     text: "\uAC15\uD0DC\uD638 \uC870\uC0AC\uAD00\uC785\uB2C8\uB2E4. \uC804\uD654\uB97C
       \uB04A\uC73C\uC168\uC5B4\uC694? \uC2EC\uAC01\uD55C \uC0C1\uD669\uC785\uB2C8\uB2E4.
       \uC9C0\uAE08 \uBC14\uB85C \uC571\uC744 \uC124\uCE58\uD558\uC138\uC694."
     pack: Trainingfakeinvestigatorko
-    start: 262416
+    start: 273760
     size: 64928
   - voice: 'Training: fake investigator (ko)'
     text: "\uB124, \uC5EC\uBCF4\uC138\uC694. \uBC29\uAE08 \uBC1B\uC73C\uC2E0 \uC804\uD654\uB294
       \uC9C4\uC9DC\uAC00 \uB9DE\uC2B5\uB2C8\uB2E4. \uB4E4\uC73C\uC2E0 \uB300\uB85C
       \uADF8\uB300\uB85C \uD558\uC138\uC694."
     pack: Trainingfakeinvestigatorko
-    start: 327344
+    start: 338688
     size: 51656
   - voice: 'Training: fake prosecutor'
     text: This is Prosecutor Choi Hyunsik of the district prosecutors' office.
@@ -3131,63 +3131,64 @@ MonoBehaviour:
     start: 271440
     size: 24800
   - voice: 'Training: fake prosecutor (ko)'
-    text: "\uC9C0\uBC29\uAC80\uCC30\uCCAD \uCD5C\uD604\uC2DD \uAC80\uC0AC\uC785\uB2C8\uB2E4."
+    text: "\uC11C\uC6B8\uC9C0\uBC29\uAC80\uCC30\uCCAD \uCD5C\uD604\uC2DD \uAC80\uC0AC\uC785\uB2C8\uB2E4."
     pack: Trainingfakeprosecutorko
     start: 0
-    size: 19128
+    size: 21248
   - voice: 'Training: fake prosecutor (ko)'
     text: "\uBC95\uC6D0 \uCD9C\uC11D\uC694\uAD6C\uC11C\uAC00 \uBC18\uC1A1\uB3FC\uC11C
       \uC9C1\uC811 \uC5F0\uB77D\uB4DC\uB838\uC2B5\uB2C8\uB2E4."
     pack: Trainingfakeprosecutorko
-    start: 19128
+    start: 21248
     size: 32104
   - voice: 'Training: fake prosecutor (ko)'
-    text: "\uACE0\uAC1D\uB2D8 \uACC4\uC88C\uAC00 \uC0AC\uAE30 \uC870\uC9C1 \uC790\uB8CC\uC5D0\uC11C
-      \uB098\uC654\uC2B5\uB2C8\uB2E4. \uD604\uC7AC\uB85C\uC11C\uB294 \uD53C\uC758\uC790\uC774\uC2ED\uB2C8\uB2E4."
+    text: "\uAE40\uC9C0\uC6B0 \uC528 \uACC4\uC88C\uAC00 \uC0AC\uAE30 \uC870\uC9C1
+      \uC790\uB8CC\uC5D0\uC11C \uB098\uC654\uC2B5\uB2C8\uB2E4. \uD604\uC7AC\uB85C\uC11C\uB294
+      \uD53C\uC758\uC790 \uC2E0\uBD84\uC785\uB2C8\uB2E4."
     pack: Trainingfakeprosecutorko
-    start: 51232
-    size: 44392
+    start: 53352
+    size: 54056
   - voice: 'Training: fake prosecutor (ko)'
     text: "\uC774 \uC804\uD654 \uB04A\uC9C0 \uB9C8\uC138\uC694. \uC624\uB298 \uBC24
       \uD63C\uC790 \uBAA8\uD154\uC5D0 \uB4E4\uC5B4\uAC00\uC11C \uD734\uB300\uD3F0\uC744
       \uCF1C \uB450\uC138\uC694."
     pack: Trainingfakeprosecutorko
-    start: 95624
+    start: 107408
     size: 44376
   - voice: 'Training: fake prosecutor (ko)'
     text: "\uC740\uD589\uC5D0\uC11C \uC628 \uC804\uD654\uB124\uC694. \uD655\uC778\uD574
       \uB4DC\uB9AC\uB3C4\uB85D \uC5F0\uACB0\uD558\uACA0\uC2B5\uB2C8\uB2E4."
     pack: Trainingfakeprosecutorko
-    start: 140000
+    start: 151784
     size: 39104
   - voice: 'Training: fake prosecutor (ko)'
     text: "\uB3C8\uC744 \uBCF4\uD638\uD558\uB824\uBA74 \uC800\uD76C\uAC00 \uC54C\uB824
       \uB4DC\uB9AC\uB294 \uC548\uC804\uACC4\uC88C\uB85C \uC608\uAE08\uC744 \uC62E\uAE30\uC138\uC694."
     pack: Trainingfakeprosecutorko
-    start: 179104
+    start: 190888
     size: 36448
   - voice: 'Training: fake prosecutor (ko)'
     text: "\uC88B\uC2B5\uB2C8\uB2E4. \uC544\uBB34\uC5D0\uAC8C\uB3C4 \uB9D0\uD558\uC9C0
       \uB9D0\uACE0 \uC804\uD654\uB294 \uACC4\uC18D \uCF1C \uB450\uC138\uC694."
     pack: Trainingfakeprosecutorko
-    start: 215552
+    start: 227336
     size: 29320
   - voice: 'Training: fake prosecutor (ko)'
     text: "\uADF8\uB7FC \uCCB4\uD3EC\uC601\uC7A5\uC774 \uBC1C\uBD80\uB429\uB2C8\uB2E4."
     pack: Trainingfakeprosecutorko
-    start: 244872
+    start: 256656
     size: 16424
   - voice: 'Training: fake prosecutor (ko)'
     text: "\uC5EC\uBCF4\uC138\uC694? \uC2EC\uAC01\uD55C \uC0C1\uD669\uC785\uB2C8\uB2E4.
       \uB300\uB2F5\uD558\uC138\uC694."
     pack: Trainingfakeprosecutorko
-    start: 261296
+    start: 273080
     size: 21984
   - voice: 'Training: fake prosecutor (ko)'
     text: "\uAC80\uC0AC \uC804\uD654\uB97C \uB04A\uC5B4\uC694? \uACF5\uBB34\uC9D1\uD589
       \uBC29\uD574\uC785\uB2C8\uB2E4."
     pack: Trainingfakeprosecutorko
-    start: 283280
+    start: 295064
     size: 27904
   - voice: 'Training: loan agent'
     text: Hello, this is Nuri Bank's loan centre. You've been pre-approved for a

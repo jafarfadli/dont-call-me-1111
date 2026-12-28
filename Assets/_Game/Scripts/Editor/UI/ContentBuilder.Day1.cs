@@ -275,7 +275,7 @@ namespace DontCallMe.Editor.UI
                     lines = new List<ConvLine>
                     {
                         Caller(L("Thank you, Miss Kim. Your money is safe with us now.", "감사합니다, 김지우 씨. 이제 고객님 돈은 안전합니다.")),
-                        Caller(L("Don't tell anyone until tomorrow's reset.", "내일 초기화 전까지는 아무에게도 말하지 마세요.")),
+                        Caller(L("Don't tell anyone until the reset is done.", "초기화가 끝날 때까지는 아무에게도 말하지 마세요.")),
                     },
                     consequence = L("The 1,200,000 won went to Jeong Miran's account and was gone within minutes. Nuri Bank has no \"protected accounts\".",
                                     "120만 원은 정미란 명의 계좌로 들어가 몇 분 만에 빠져나갔다. 누리은행에 '보호계좌'는 없다."),

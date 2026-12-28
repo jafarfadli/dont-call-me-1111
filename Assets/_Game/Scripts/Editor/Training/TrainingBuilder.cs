@@ -304,7 +304,7 @@ namespace DontCallMe.Editor.Training
                         .SaidBy(kang)
                         .RedFlag("An investigator, on a call you did not make: hang up first.", "내가 걸지 않은 전화에 조사관이 등장합니다. 일단 끊으세요.", 1),
                     Say("Your name was used to open accounts for a fraud ring. You may be treated as a suspect.",
-                        "고객님 명의로 사기 조직의 통장이 개설됐습니다. 피의자로 조사받으실 수도 있습니다.")
+                        "김지우 씨 명의로 사기 조직의 통장이 개설됐습니다. 피의자로 조사받으실 수도 있습니다.")
                         .SaidBy(kang)
                         .RedFlag("Identity theft and an investigation, to frighten you.", "명의도용과 수사 이야기로 겁을 줍니다.", 1),
                     Say("Don't hang up, and don't tell your family. This investigation is confidential.",
@@ -419,8 +419,8 @@ namespace DontCallMe.Editor.Training
                         .RedFlag("A friend on a stranger's phone, about to ask for money: reach her the way you always do.", "모르는 사람 폰으로 걸려 온 친구가 곧 돈을 부탁합니다. 늘 연락하던 방법으로 확인하세요.", 3),
                     Say("Someone snatched my bag. Phone, wallet, cards, everything.",
                         "누가 가방을 날치기했어. 폰, 지갑, 카드 다."),
-                    Say("Don't message me on KakaoTalk, they've got my phone. Only talk to me here.",
-                        "카톡은 보내지 마, 폰을 그 사람들이 가져갔어. 여기로만 얘기해.")
+                    Say("Don't message me in our chat, they've got my phone. Only talk to me here.",
+                        "톡은 보내지 마, 폰을 그 사람들이 가져갔어. 여기로만 얘기해.")
                         .RedFlag("She stops you from checking in the chat you share.", "늘 쓰던 채팅방으로 확인하지 못하게 막습니다.", 3),
                     Say("Look, I'm okay, just shaken.",
                         "봐, 나 괜찮아, 좀 놀랐을 뿐이야.")
@@ -584,13 +584,13 @@ namespace DontCallMe.Editor.Training
                 new[]
                 {
                     Say("This is Prosecutor Choi Hyunsik of the district prosecutors' office.",
-                        "지방검찰청 최현식 검사입니다.")
+                        "서울지방검찰청 최현식 검사입니다.")
                         .RedFlag("A prosecutor on a call about you: hang up first.", "나에 관한 일로 검사가 전화했습니다. 일단 끊으세요.", 1),
                     Say("Your court summons came back undelivered, so I'm calling you directly.",
                         "법원 출석요구서가 반송돼서 직접 연락드렸습니다.")
                         .RedFlag("Returned court mail: check with the court yourself.", "반송된 법원 우편은 법원에 직접 확인하세요.", 8),
                     Say("Your account turned up in a fraud ring's records. For now you are a suspect.",
-                        "고객님 계좌가 사기 조직 자료에서 나왔습니다. 현재로서는 피의자이십니다.")
+                        "김지우 씨 계좌가 사기 조직 자료에서 나왔습니다. 현재로서는 피의자 신분입니다.")
                         .RedFlag("Identity theft and a case against you, to frighten you.", "명의도용과 수사로 겁을 줍니다.", 1),
                     Say("Stay on this line. Tonight, check into a motel alone and keep your phone on.",
                         "이 전화 끊지 마세요. 오늘 밤 혼자 모텔에 들어가서 휴대폰을 켜 두세요.")

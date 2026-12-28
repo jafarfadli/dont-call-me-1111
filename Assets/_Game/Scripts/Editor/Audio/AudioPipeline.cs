@@ -38,19 +38,24 @@ namespace DontCallMe.Editor.Audio
         [MenuItem("Tools/Don't Call Me/Audio/1. Export Voice Lines")]
         public static void ExportLines()
         {
-            var unique = AssetDatabase.FindAssets("t:ConversationData")
-                                      .Select(guid => AssetDatabase.LoadAssetAtPath<ConversationData>(AssetDatabase.GUIDToAssetPath(guid)))
-                                      .SelectMany(call => call.SpokenLines())
-                                      .Where(l => !string.IsNullOrEmpty(l.voice) && !string.IsNullOrWhiteSpace(l.text))
-                                      .Select(l => (l.voice, text: VoiceBank.Normalize(l.text)))
-                                      .Distinct()
-                                      .ToList();
+            WriteLines(LinesJson, AssetDatabase.FindAssets("t:ConversationData")
+                                               .Select(guid => AssetDatabase.LoadAssetAtPath<ConversationData>(AssetDatabase.GUIDToAssetPath(guid)))
+                                               .SelectMany(call => call.SpokenLines()));
+        }
+
+        /// <summary>Spoken lines, each once, as the voice scripts read them: [{"voice", "text"}].</summary>
+        public static void WriteLines(string path, IEnumerable<(string voice, string text)> lines)
+        {
+            var unique = lines.Where(l => !string.IsNullOrEmpty(l.voice) && !string.IsNullOrWhiteSpace(l.text))
+                              .Select(l => (l.voice, text: VoiceBank.Normalize(l.text)))
+                              .Distinct()
+                              .ToList();
             var json = new StringBuilder("[\n");
             for (int i = 0; i < unique.Count; i++)
                 json.Append($" {{\"voice\": \"{Escape(unique[i].voice)}\", \"text\": \"{Escape(unique[i].text)}\"}}{(i < unique.Count - 1 ? "," : "")}\n");
             json.Append("]\n");
-            File.WriteAllText(Path.Combine(ProjectRoot, LinesJson), json.ToString(), new UTF8Encoding(false));
-            Debug.Log($"[AudioPipeline] {unique.Count} voice lines written to {LinesJson}");
+            File.WriteAllText(Path.Combine(ProjectRoot, path), json.ToString(), new UTF8Encoding(false));
+            Debug.Log($"[AudioPipeline] {unique.Count} voice lines written to {path}");
         }
 
         [MenuItem("Tools/Don't Call Me/Audio/2. Generate Voices (TTS)")]

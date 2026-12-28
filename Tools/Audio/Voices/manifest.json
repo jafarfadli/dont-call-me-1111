@@ -301,8 +301,8 @@
  },
  {
   "voice": "Daniel",
-  "text": "Don't tell anyone until tomorrow's reset.",
-  "file": "Tools/Audio/Voices/Daniel/037ac4f39c1d.wav"
+  "text": "Don't tell anyone until the reset is done.",
+  "file": "Tools/Audio/Voices/Daniel/a563ace9a7cc.wav"
  },
  {
   "voice": "Grandpa (English (US))",
@@ -651,8 +651,8 @@
  },
  {
   "voice": "Rocko (Korean (South Korea))",
-  "text": "내일 초기화 전까지는 아무에게도 말하지 마세요.",
-  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/a9e64e3379de.wav"
+  "text": "초기화가 끝날 때까지는 아무에게도 말하지 마세요.",
+  "file": "Tools/Audio/Voices/RockoKoreanSouthKorea/812fdf10da1f.wav"
  },
  {
   "voice": "Grandpa (Korean (South Korea))",
@@ -2336,8 +2336,8 @@
  },
  {
   "voice": "Training: fake investigator (ko)",
-  "text": "고객님 명의로 사기 조직의 통장이 개설됐습니다. 피의자로 조사받으실 수도 있습니다.",
-  "file": "Tools/Audio/Voices/Trainingfakeinvestigatorko/8515fb3812f9.wav"
+  "text": "김지우 씨 명의로 사기 조직의 통장이 개설됐습니다. 피의자로 조사받으실 수도 있습니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeinvestigatorko/1e6f02a61f77.wav"
  },
  {
   "voice": "Training: fake investigator (ko)",
@@ -2446,8 +2446,8 @@
  },
  {
   "voice": "Training: fake prosecutor (ko)",
-  "text": "지방검찰청 최현식 검사입니다.",
-  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/97e198d66cb1.wav"
+  "text": "서울지방검찰청 최현식 검사입니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/4d9e365b8c29.wav"
  },
  {
   "voice": "Training: fake prosecutor (ko)",
@@ -2456,8 +2456,8 @@
  },
  {
   "voice": "Training: fake prosecutor (ko)",
-  "text": "고객님 계좌가 사기 조직 자료에서 나왔습니다. 현재로서는 피의자이십니다.",
-  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/43f43da4a884.wav"
+  "text": "김지우 씨 계좌가 사기 조직 자료에서 나왔습니다. 현재로서는 피의자 신분입니다.",
+  "file": "Tools/Audio/Voices/Trainingfakeprosecutorko/b235af8977f9.wav"
  },
  {
   "voice": "Training: fake prosecutor (ko)",
@@ -2671,8 +2671,8 @@
  },
  {
   "voice": "Flo (Korean (South Korea))",
-  "text": "카톡은 보내지 마, 폰을 그 사람들이 가져갔어. 여기로만 얘기해.",
-  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/70cc3949fce7.wav"
+  "text": "톡은 보내지 마, 폰을 그 사람들이 가져갔어. 여기로만 얘기해.",
+  "file": "Tools/Audio/Voices/FloKoreanSouthKorea/b5da4198d273.wav"
  },
  {
   "voice": "Flo (Korean (South Korea))",
@@ -3226,8 +3226,8 @@
  },
  {
   "voice": "Flo (English (US))",
-  "text": "Don't message me on KakaoTalk, they've got my phone. Only talk to me here.",
-  "file": "Tools/Audio/Voices/FloEnglishUS/f831fd1f3d86.wav"
+  "text": "Don't message me in our chat, they've got my phone. Only talk to me here.",
+  "file": "Tools/Audio/Voices/FloEnglishUS/7376286181df.wav"
  },
  {
   "voice": "Flo (English (US))",

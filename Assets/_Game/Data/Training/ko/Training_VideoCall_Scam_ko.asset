@@ -52,7 +52,7 @@ MonoBehaviour:
       redFlag: 
       rule: 0
     - speaker: 0
-      text: "\uCE74\uD1A1\uC740 \uBCF4\uB0B4\uC9C0 \uB9C8, \uD3F0\uC744 \uADF8 \uC0AC\uB78C\uB4E4\uC774
+      text: "\uD1A1\uC740 \uBCF4\uB0B4\uC9C0 \uB9C8, \uD3F0\uC744 \uADF8 \uC0AC\uB78C\uB4E4\uC774
         \uAC00\uC838\uAC14\uC5B4. \uC5EC\uAE30\uB85C\uB9CC \uC598\uAE30\uD574."
       spoken: 
       facts: []

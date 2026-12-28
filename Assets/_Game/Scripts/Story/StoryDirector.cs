@@ -258,7 +258,7 @@ namespace DontCallMe.Story
             yield return Say("siwoo", choice == 0 ? L("...You always say that.", "…형은 맨날 그렇게 말하더라.") : L("Okay. I can skip it, you know.", "응. 나 안 가도 돼, 진짜로."));
             Enter("mom", "mom");
             yield return Say("mom", L("Doyun-ah... did you eat? Take something with you.", "도윤아… 밥은 먹었니? 뭐라도 챙겨 가."));
-            yield return Say("doyun", L("I'll eat at work, Mom. Take your pills.", "회사에서 먹을게요, 엄마. 약 꼭 드세요."));
+            yield return Say("doyun", L("I'll eat at work, Mom. Take your pills.", "회사에서 먹을게요. 엄마, 약 꼭 드세요."));
             yield return Say("think", L("She has put away ₩4,200,000 for her heart operation. She thinks I don't know.", "엄마는 심장 수술비로 420만 원을 모아 뒀다. 내가 모르는 줄 안다."));
 
             // ---------------------------------------------------------------- 09:10 the plant

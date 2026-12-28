@@ -38,6 +38,7 @@ namespace DontCallMe.Editor.Story
         const string PrefabDir = "Assets/_Game/Prefabs/Story";
         const string MaterialsJson = "Tools/ArtGen/materials_story.json";
         const string VoiceSource = "Prototypes/Story/voices";
+        const string VoiceLines = "Prototypes/Story/tools/lines.json";
         const string VoiceBankPath = "Assets/_Game/Data/StoryVoiceBank.asset";
         public const string ScenePath = "Assets/_Game/Scenes/Story.unity";
 
@@ -91,9 +92,6 @@ namespace DontCallMe.Editor.Story
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 string name = Path.GetFileNameWithoutExtension(path);
-                // The flat pixel people of the first version: nothing in the scene wears them any more.
-                if (name.StartsWith("T_St_Fig_") || name.StartsWith("T_St_Back_"))
-                    continue;
                 bool tiles = Tiling.Contains(name);
                 var importer = (TextureImporter)AssetImporter.GetAtPath(path);
                 importer.textureType = TextureImporterType.Default;
@@ -440,6 +438,24 @@ namespace DontCallMe.Editor.Story
             public string voice;
             public string text;
             public string file;
+        }
+
+        /// <summary>
+        /// Lists what is said in the Story's calls, in both languages, for tools/voices.py. (What people say face to
+        /// face in the rooms, that script reads out of StoryDirector.cs.)
+        /// </summary>
+        [MenuItem("Tools/Don't Call Me/Story/Export Voice Lines")]
+        public static void ExportVoiceLines()
+        {
+            var spoken = new List<(string voice, string text)>();
+            var before = Loc.Current;
+            foreach (var lang in new[] { Lang.En, Lang.Ko })
+            {
+                Loc.Use(lang);
+                spoken.AddRange(StoryContent.Calls().SelectMany(call => call.SpokenLines()));
+            }
+            Loc.Use(before);
+            AudioPipeline.WriteLines(VoiceLines, spoken);
         }
 
         /// <summary>

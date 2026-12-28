@@ -232,7 +232,7 @@ namespace DontCallMe.Story
 
         static ConvLine Says(string en, string ko, string spokenEn = null, string spokenKo = null, string account = null)
         {
-            var line = ConvLine.Caller(L(en, ko), spokenEn != null ? L(spokenEn, spokenKo) : null);
+            var line = ConvLine.Caller(L(en, ko), L(spokenEn, spokenKo));
             if (account != null)
                 line.facts.Add(new Fact(FactKind.Account, account));
             return line;
@@ -302,7 +302,8 @@ namespace DontCallMe.Story
             var c = Call("ryu", Unknown, Ryu, "pt_unknown", V("detective"), L("What do you tell Detective Ryu?", "류 형사에게 뭐라고 할까요?"), new List<ConvLine>
             {
                 Says("Mr. Han Doyun? Detective Ryu, Guro Police Station, financial crimes team.", "한도윤 씨죠? 구로경찰서 지능범죄수사팀 류 형사입니다."),
-                Says("At 15:12 your Nuri Bank account received three million won from a Ms. Lee Oksoon. She's seventy-one. She was scammed this morning.", "오늘 15시 12분에 한도윤 씨 누리은행 계좌로 이옥순 씨가 300만 원을 보냈습니다. 일흔한 살 어르신이고, 오늘 오전에 사기를 당하셨어요."),
+                Says("At 15:12 your Nuri Bank account received three million won from a Ms. Lee Oksoon. She's seventy-one. She was scammed.", "오늘 15시 12분에 한도윤 씨 누리은행 계좌로 이옥순 씨가 300만 원을 보냈습니다. 일흔한 살 어르신인데, 사기를 당하셨어요.",
+                     null, "오늘 십오 시 십이 분에 한도윤 씨 누리은행 계좌로 이옥순 씨가 삼백만 원을 보냈습니다. 일흔한 살 어르신인데, 사기를 당하셨어요."),
                 Says("Your account has been frozen as a fraud account. That happens automatically.", "한도윤 씨 계좌는 사기이용계좌로 지급정지됐습니다. 자동으로 그렇게 돼요."),
                 Says("I'm not asking you for anything over the phone. Come to the station tomorrow at ten with your ID, and tell us how your account was used.", "전화로는 아무것도 요구하지 않습니다. 내일 오전 10시에 신분증 가지고 경찰서로 오셔서, 계좌가 어떻게 쓰였는지 말씀해 주세요."),
                 Says("If you want to check I'm real, call the station's main number and ask for me. I leave at five.", "제가 진짜인지 확인하시려면 경찰서 대표번호로 전화해서 저를 찾으세요. 저는 5시에 퇴근합니다."),
@@ -341,7 +342,7 @@ namespace DontCallMe.Story
             c.questions.Add(Option("move", ReplyTone.Go, L("Move it", "옮긴다"), L("Okay... I'll move it.", "네… 옮길게요.")));
             c.questions.Add(Option("hangup", ReplyTone.Refuse, L("Hang up", "끊는다"), L("I'm calling the station myself.", "경찰서에 직접 전화하겠습니다.")));
             c.endings.Add(Ending("move", Says("Good. Stay on the line until it's done.", "좋습니다. 끝날 때까지 전화 끊지 마세요.")));
-            var late = Ending("timeout", Says("Hello? You have until five. I'll call again.", "여보세요? 5시까지입니다. 다시 전화하죠."));
+            var late = Ending("timeout", Says("Hello? It's five. I'll call again.", "여보세요? 5시입니다. 다시 전화하죠.", null, "여보세요? 다섯 시입니다. 다시 전화하죠."));
             late.timedOut = true;
             c.endings.Add(late);
             return c;
