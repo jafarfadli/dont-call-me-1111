@@ -4,7 +4,7 @@ A first-person detective game about voice phishing.
 
 Every afternoon Jiwoo's phone rings. The bank, the gas company, the landlord, a courier, a brother on a borrowed phone: each caller needs money sent today. While they hold the line, you search Jiwoo's room and phone for the truth. Then you send the money, or you hang up. The next morning's newspaper tells how it really ended.
 
-**[Play it in the browser](https://nighthunter1137.itch.io/dont-call-me)** on a computer with a keyboard and a mouse, in English or Korean.
+**[Play it in the browser](https://nighthunter1137.itch.io/dont-call-me)**, in English or Korean. It is made for a computer with a keyboard and a mouse; a tablet's touch screen works too.
 
 ![Jiwoo's room on a rainy Wednesday, with the caller holding the line](docs/images/room.jpg)
 

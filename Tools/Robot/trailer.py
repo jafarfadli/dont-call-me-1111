@@ -142,7 +142,8 @@ def cut(lang):
         # The Story: his brother needs money, the money is gone, Arin comes, Mom sits up late, it snows, somebody has been
         # watching, and the day starts again.
         Card([t("ONE PAYDAY", "끝나지 않는"), t("OVER AND OVER", "월급날")], 3),
-        Shot("story", "choose:2:2-4.4", beats=5, view=(FULL, (0.5, 0.58, 1.2))),
+        # Siwoo asks aloud, about 3.5 seconds; the choices come 0.8 after his last word.
+        Shot("story", "choose:2:2-4.4", beats=7, view=(FULL, (0.5, 0.58, 1.2))),
         Shot("story", "beat:4+1.9", beats=4, view=(FULL, (0.5, 0.58, 1.2))),
         Shot("story", "recovery:dial:arin>line-0.15", "recovery:dial:arin>said+0.2", view=((0.5, 0.5, 1.0), (0.45, 0.40, 1.25))),
         Shot("story", "beat:5+1.9", beats=4, view=(FULL, (0.56, 0.46, 1.18))),
