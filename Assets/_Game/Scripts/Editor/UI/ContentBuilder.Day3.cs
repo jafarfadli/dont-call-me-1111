@@ -82,14 +82,14 @@ namespace DontCallMe.Editor.UI
             string shopName = L("AliStar", "알리스타");
             string shopSays = scam
                 ? L("Your monitor has arrived in Korea.\nImport taxes: INCLUDED. We collected duty and VAT at checkout, so there is nothing more to pay.",
-                    "모니터가 한국에 도착했습니다.\n관세·부가세: 포함. 결제하실 때 함께 받았으므로 추가로 낼 금액은 없습니다.")
+                    "모니터가 한국에 도착했습니다.\n관세와 부가세: 포함. 결제하실 때 함께 받았으므로 추가로 낼 금액은 없습니다.")
                 : L("Your monitor has arrived in Korea.\nImport taxes: NOT included. Orders over US$150 are charged duty and VAT on arrival, collected by the courier.",
-                    "모니터가 한국에 도착했습니다.\n관세·부가세: 미포함. 미화 150달러가 넘는 주문은 도착 시 택배사를 통해 부과됩니다.");
+                    "모니터가 한국에 도착했습니다.\n관세와 부가세: 미포함. 미화 150달러가 넘는 주문은 도착 시 택배사를 통해 부과됩니다.");
             string courierSays = scam
                 ? L($"[Hangang Express] Your overseas parcel {Tracking} has cleared customs (taxes paid by the seller). Delivery: Fri 9 Oct, 14:00-18:00. Nothing to pay.",
                     $"[한강익스프레스] 해외 택배 {Tracking} 통관 완료(세금은 판매자 납부). 배송 예정: 10월 9일(금) 14:00~18:00. 납부하실 금액은 없습니다.")
                 : L($"[Hangang Express] Your overseas parcel {Tracking} is held at Incheon customs: duty and VAT ₩56,600. Pay by 17:00 today to our virtual account Nuri Bank {Day3LegitAccount} (HANGANG EXPRESS (CUSTOMS)). Our customs desk may call you from 1588-5520.",
-                    $"[한강익스프레스] 해외 택배 {Tracking}이 인천세관에 보류되었습니다: 관세·부가세 56,600원. 오늘 17:00까지 가상계좌 누리은행 {Day3LegitAccount} (한강익스프레스(관세))로 납부해 주세요. 통관팀이 1588-5520으로 연락드릴 수 있습니다.");
+                    $"[한강익스프레스] 해외 택배 {Tracking}이 인천세관에 보류되었습니다: 관세와 부가세 56,600원. 오늘 17:00까지 가상계좌 누리은행 {Day3LegitAccount} (한강익스프레스(관세))로 납부해 주세요. 통관팀이 1588-5520으로 연락드릴 수 있습니다.");
             string calendarSays = scam
                 ? L("Monitor arrives! Hangang Express, 14:00-18:00", "모니터 도착! 한강익스프레스 14:00~18:00")
                 : L("Monitor held at customs: duty 56,600 won, pay Hangang Express by 17:00", "모니터 세관 보류: 관세 56,600원, 17시까지 한강익스프레스에 납부");
@@ -98,8 +98,8 @@ namespace DontCallMe.Editor.UI
             Note(room, scam ? 9 : 8, calendarSays);
             if (scam)
             {
-                directory.accounts.Add(new DirAccount { bank = bank, number = account, holder = L("KR CUSTOMS CLEARANCE", "(주)케이알통관"), note = L("Business account, opened 5 days ago", "법인 계좌 · 개설 5일") });
-                directory.numbers.Add(new DirNumber { number = Day3ScamNumber, owner = L("KR Clearance Service", "케이알통관서비스"), note = L("Business line, opened 4 days ago", "법인 회선 · 개통 4일") });
+                directory.accounts.Add(new DirAccount { bank = bank, number = account, holder = L("KR CUSTOMS CLEARANCE", "(주)케이알통관"), note = L("Business account, opened 5 days ago", "법인 계좌, 개설 5일") });
+                directory.numbers.Add(new DirNumber { number = Day3ScamNumber, owner = L("KR Clearance Service", "케이알통관서비스"), note = L("Business line, opened 4 days ago", "법인 회선, 개통 4일") });
             }
             else
             {
@@ -114,7 +114,7 @@ namespace DontCallMe.Editor.UI
             v.marks = new List<MarkDef>
             {
                 MarkField("slip_number", "courier", SlipTitle, L("Customer centre", "고객센터")),
-                MarkLine("slip_line", "courier", SlipTitle, L("Hangang Express has one number for everything, deliveries and customs: 1588-5520.", "한강익스프레스의 배송·통관 문의 번호는 하나입니다: 1588-5520")),
+                MarkLine("slip_line", "courier", SlipTitle, L("Hangang Express has one number for everything, deliveries and customs: 1588-5520.", "한강익스프레스의 배송과 통관 문의 번호는 하나입니다: 1588-5520")),
                 MarkCheck("check_number", "courier", scam ? Day3ScamNumber : Day3LegitNumber),
                 MarkNews("news_leak", "courier", L("AliStar data leak", "알리스타 개인정보 유출")),
                 // The notice names the account, or says there is nothing to pay.
@@ -169,7 +169,7 @@ namespace DontCallMe.Editor.UI
                                         : L("five six two zero, four four, zero one eight eight three zero", "오육이공, 사사, 공일팔팔삼공");
 
             var c = ScriptableObject.CreateInstance<ConversationData>();
-            c.title = scam ? L("Day 3 · The held parcel (M2, scam)", "3일차 · 세관에 묶인 택배 (M2, 사기)") : L("Day 3 · The held parcel (legit)", "3일차 · 세관에 묶인 택배 (진짜)");
+            c.title = scam ? L("Day 3: The held parcel (M2, scam)", "3일차: 세관에 묶인 택배 (M2, 사기)") : L("Day 3: The held parcel (legit)", "3일차: 세관에 묶인 택배 (진짜)");
             c.isScam = scam;
             c.revealAtEnd = false;
             c.caller = new CallerInfo { displayName = L("Yoon Seora", "윤서라"), number = number, inContacts = false, portrait = "pt_courier", voice = VoiceCustoms };
@@ -217,7 +217,7 @@ namespace DontCallMe.Editor.UI
             {
                 caseTitle = L("The held parcel", "세관에 묶인 택배"),
                 claimedIdentity = L("Yoon Seora, Hangang Express's customs desk", "한강익스프레스 통관팀 윤서라"),
-                ask = L($"Pay ₩56,600 duty and VAT into {bank} {account}", $"관세·부가세 5만 6,600원 납부: {bank} {account}"),
+                ask = L($"Pay ₩56,600 duty and VAT into {bank} {account}", $"관세와 부가세 5만 6,600원 납부: {bank} {account}"),
                 deadline = "17:00",
                 deadlineReason = L("before the customs desk closes", "통관팀 마감 전"),
                 objective = L("Is your monitor really held at customs, and is this really Hangang Express? Check before 17:00, then give your verdict on the call: pay the duty, or hang up.",
@@ -336,7 +336,7 @@ namespace DontCallMe.Editor.UI
         static List<EndPaper> Day3LegitPapers()
         {
             string lead = L("With cheap overseas shopping booming, Hangang Express says it now holds hundreds of parcels a day at Incheon for unpaid duty and VAT, usually because the seller didn't collect the taxes at checkout.",
-                            "해외직구가 늘면서 한강익스프레스는 관세·부가세 미납으로 인천에 보류되는 택배가 하루 수백 건에 이른다고 밝혔다. 대부분 판매자가 결제 때 세금을 받지 않은 경우다.");
+                            "해외직구가 늘면서 한강익스프레스는 관세와 부가세 미납으로 인천에 보류되는 택배가 하루 수백 건에 이른다고 밝혔다. 대부분 판매자가 결제 때 세금을 받지 않은 경우다.");
             string desk = L("\"When duty is due, we send a notice and call from 1588-5520,\" said Yoon Seora of the courier's customs desk. \"The account is always a virtual account in our name.\"",
                             "한강익스프레스 통관팀 윤서라 씨는 \"관세가 있으면 알림을 보내고 1588-5520으로 전화한다\"며 \"계좌는 언제나 저희 명의의 가상계좌\"라고 말했다.");
             string rule = L("Personal orders up to US$150 are duty-free. Above that, duty and VAT are due on arrival unless the seller collected them.",

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
   m_Name: Day3_Legit_Call
   m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
-  title: "Day 3 \xB7 The held parcel (legit)"
+  title: 'Day 3: The held parcel (legit)'
   isScam: 0
   revealAtEnd: 0
   caller:

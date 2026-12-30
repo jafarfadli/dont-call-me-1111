@@ -68,7 +68,7 @@ namespace DontCallMe.UI
         /// <param name="change">What has just come in or gone out (0: nothing).</param>
         public void SetMoney(long balance, bool frozen, long change = 0)
         {
-            moneyLabel.text = frozen ? Loc.T("Nuri Bank · frozen") : Loc.T("Nuri Bank");
+            moneyLabel.text = frozen ? Loc.T("Nuri Bank (frozen)") : Loc.T("Nuri Bank");
             moneyValue.text = FactText.Won(balance);
             money.EnableInClassList("story-money--frozen", frozen);
             if (change != 0)
@@ -444,7 +444,7 @@ namespace DontCallMe.UI
         {
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper", "story-card");
-            box.Add(UIKit.Text(Loc.T("STORY · CHAPTER 1"), "section"));
+            box.Add(UIKit.Text(Loc.T("STORY, CHAPTER 1"), "section"));
             box.Add(UIKit.Text(Loc.T("Payday"), "story-card__title"));
             box.Add(UIKit.Balanced(UIKit.Text(Loc.T("Doyun is 25 and the only one bringing money home. Today is payday."), "modal__text")));
             var keys = UIKit.Div("training-keys", "training-keys--card");
@@ -462,18 +462,17 @@ namespace DontCallMe.UI
         }
     }
 
-    /// <summary>The end of the chapter: how the day went, and the two questions of the January test.</summary>
+    /// <summary>The end of the chapter: how the day went.</summary>
     public class StoryEndCard
     {
         public VisualElement Root { get; }
 
         /// <param name="stats">How the day went: each with what it was, how it ended and why.</param>
-        /// <param name="answer">Called with "chapter2", "suspect" or "notes" and the answer as shown.</param>
-        public StoryEndCard(IReadOnlyList<(string label, string value, string why)> stats, Action<string, string> answer, Func<bool> save, Action again, Action menu)
+        public StoryEndCard(IReadOnlyList<(string label, string value, string why)> stats, Func<bool> save, Action again, Action menu)
         {
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper", "story-card", "story-end");
-            box.Add(UIKit.Text(Loc.T("CHAPTER 1 · PAYDAY"), "section"));
+            box.Add(UIKit.Text(Loc.T("CHAPTER 1: PAYDAY"), "section"));
             box.Add(UIKit.Text(Loc.T("The scammers know what you did."), "story-card__title"));
             box.Add(UIKit.Balanced(UIKit.Text(Loc.T("Chapter 2 starts on the same morning. The scams will not come back the same way."), "modal__text")));
             var grid = UIKit.Div("story-end__grid");
@@ -486,45 +485,12 @@ namespace DontCallMe.UI
                 grid.Add(cell);
             }
             box.Add(grid);
-            // How the day went above; what the player is asked in a box of its own.
-            var asks = UIKit.Div("story-end__asks");
-            asks.Add(UIKit.Text(Loc.T("TWO QUESTIONS FROM THE PEOPLE WHO MAKE THIS GAME"), "section"));
-            asks.Add(Question(Loc.T("Do you want to play chapter 2?"), "chapter2", answer, Loc.T("Yes, now"), Loc.T("Maybe later"), Loc.T("No")));
-            asks.Add(Question(Loc.T("Who do you think is feeding the scammers?"), "suspect", answer,
-                              Loc.T("Taemin"), Loc.T("Ms. Seo"), Loc.T("Manager Oh"), Loc.T("Arin"), Loc.T("No idea")));
-            var notes = new TextField { multiline = true };
-            notes.AddToClassList("story-end__notes");
-            notes.textEdition.placeholder = Loc.T("Anything confusing, or anything you loved? (optional)");
-            notes.RegisterValueChangedCallback(e => answer("notes", e.newValue));
-            asks.Add(notes);
-            box.Add(asks);
-            box.Add(UIKit.Text(Loc.T("\"Save results\" writes your choices and answers to a file for the people who make this game. Nothing is sent by itself."), "story-card__note"));
             var buttons = UIKit.Div("modal__buttons");
             buttons.Add(UIKit.Btn(Loc.T("Main menu"), menu));
             buttons.Add(UIKit.SaveBtn(Loc.T("Save results"), save, "btn--blue"));
             buttons.Add(UIKit.Btn(Loc.T("Play again"), again, "btn--green"));
             box.Add(buttons);
             Root.Add(box);
-        }
-
-        static VisualElement Question(string text, string key, Action<string, string> answer, params string[] options)
-        {
-            var q = UIKit.Div("story-end__question");
-            q.Add(UIKit.Text(text, "story-end__ask"));
-            var row = UIKit.Div("story-end__row");
-            foreach (string o in options)
-            {
-                string option = o;
-                Button b = null;
-                b = UIKit.Btn(option, () =>
-                {
-                    row.Query<Button>().ForEach(x => x.EnableInClassList("btn--amber", x == b));
-                    answer(key, option);
-                }, "story-end__answer");
-                row.Add(b);
-            }
-            q.Add(row);
-            return q;
         }
     }
 }

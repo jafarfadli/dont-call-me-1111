@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
   m_Name: Day1_Call_ProtectedAccount
   m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
-  title: "Day 1 \xB7 The protected account (M6)"
+  title: 'Day 1: The protected account (M6)'
   isScam: 1
   revealAtEnd: 0
   caller:

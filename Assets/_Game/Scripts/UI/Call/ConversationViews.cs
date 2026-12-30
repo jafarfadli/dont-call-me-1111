@@ -647,7 +647,7 @@ namespace DontCallMe.UI
         {
             this.pending = pending;
             timer.Hide(!pending);
-            hint.text = pending ? Loc.T("Decision waiting  ·  press Tab") : idleHint;
+            hint.text = pending ? Loc.T("Decision waiting (press Tab)") : idleHint;
             if (pending)
                 timer.Set(remaining, total);
         }

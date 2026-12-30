@@ -29,7 +29,7 @@ namespace DontCallMe.UI
                 Main.balance += amount;
             Data.bank.transactions.Insert(0, new BankTransaction { when = Loc.Today + " " + (at ?? GameClock.Now), counterparty = from, memo = memo, amount = amount });
             Sfx.Play(Sfx.Pop);
-            Phone.UI.Toast("app_bank", Loc.T("Nuri Bank"), Loc.F("Deposit {0}", FactText.Won(amount)) + " · " + from);
+            Phone.UI.Toast("app_bank", Loc.T("Nuri Bank"), $"{Loc.F("Deposit {0}", FactText.Won(amount))} ({from})");
         }
 
         /// <summary>Takes the money from the main account and records it (the verdict on the call sends it).</summary>
@@ -87,7 +87,7 @@ namespace DontCallMe.UI
                     text.Add(UIKit.Text(Loc.Today, "list-row__title"));
                     text.Add(UIKit.Text(Loc.T("Nothing received yet today"), "list-row__subtitle"));
                     row.Add(text);
-                    Markable.Attach(row, app.Phone.UI, MarkPlace.Bank, "today|none", Loc.T("Today: nothing received yet"), Loc.T("Nuri Bank") + " · " + Loc.T("History"));
+                    Markable.Attach(row, app.Phone.UI, MarkPlace.Bank, "today|none", Loc.T("Today: nothing received yet"), $"{Loc.T("Nuri Bank")}: {Loc.T("History")}");
                     Content.Add(row);
                 }
                 foreach (var t in data.transactions)
@@ -108,11 +108,11 @@ namespace DontCallMe.UI
                 top.Add(UIKit.Text(t.counterparty, "list-row__title"));
                 top.Add(UIKit.Text((t.amount > 0 ? "+" : "") + FactText.Won(t.amount), "list-row__amount", t.amount > 0 ? "amount-in" : "amount-out"));
                 text.Add(top);
-                text.Add(UIKit.Text(t.when + (string.IsNullOrEmpty(t.memo) ? "" : $" · {t.memo}"), "list-row__subtitle"));
+                text.Add(UIKit.Text(t.when + (string.IsNullOrEmpty(t.memo) ? "" : $", {t.memo}"), "list-row__subtitle"));
                 row.Add(text);
                 string amount = (t.amount > 0 ? "+" : "") + FactText.Won(t.amount);
-                Markable.Attach(row, ui, MarkPlace.Bank, $"{t.counterparty}|{t.amount}", $"{t.counterparty} {amount} · {t.when}" + (string.IsNullOrEmpty(t.memo) ? "" : $" · {t.memo}"),
-                                Loc.T("Nuri Bank") + " · " + Loc.T("History"));
+                Markable.Attach(row, ui, MarkPlace.Bank, $"{t.counterparty}|{t.amount}", $"{t.counterparty} {amount}, {t.when}" + (string.IsNullOrEmpty(t.memo) ? "" : $", {t.memo}"),
+                                $"{Loc.T("Nuri Bank")}: {Loc.T("History")}");
                 parent.Add(row);
             }
         }

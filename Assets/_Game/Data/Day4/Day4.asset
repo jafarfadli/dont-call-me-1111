@@ -16,7 +16,7 @@ MonoBehaviour:
   tutorial: 0
   dateLabel: Friday 9 October
   weekday: Fri
-  shortLabel: "Day 4 \xB7 Fri 9 Oct"
+  shortLabel: Day 4   Fri 9 Oct
   place: Mangwon-dong, Seoul
   startTime: 16:20
   intro: 'Hangul Day: no classes. Yuna flew to Fukuoka this morning with her cousin
@@ -124,7 +124,7 @@ MonoBehaviour:
       claim: stolen
       also: []
       place: 2
-      key: "Hangul Day \xB7 Yuna in Fukuoka till Sun"
+      key: Hangul Day, Yuna in Fukuoka till Sun
     - id: contact_yuna
       claim: yuna
       also: []
@@ -318,7 +318,7 @@ MonoBehaviour:
       claim: stolen
       also: []
       place: 2
-      key: "Hangul Day \xB7 Yuna in Fukuoka till Sun"
+      key: Hangul Day, Yuna in Fukuoka till Sun
     - id: contact_yuna
       claim: yuna
       also: []
@@ -974,7 +974,7 @@ MonoBehaviour:
     sender: 
     avatar: 
     when: Wed 15:10
-    title: "October rent \xB7 Nuri 110-771-209944"
+    title: October rent, Nuri 110-771-209944
     text: 
     amount: -450000
     outgoing: 0
@@ -1199,7 +1199,7 @@ MonoBehaviour:
     sender: 
     avatar: 
     when: Wed 18:30
-    title: "Minjun's repair \xB7 Hanbit 620-204-771035"
+    title: Minjun's repair, Hanbit 620-204-771035
     text: 
     amount: -280000
     outgoing: 0
@@ -1563,7 +1563,7 @@ MonoBehaviour:
     sender: 
     avatar: 
     when: Wed 08:20
-    title: "Overpayment returned \xB7 Hanbit 620-481-207356"
+    title: Overpayment returned, Hanbit 620-481-207356
     text: 
     amount: -540000
     outgoing: 0
@@ -1658,4 +1658,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Saturday 10 October
-  builtWith: 26
+  builtWith: 27

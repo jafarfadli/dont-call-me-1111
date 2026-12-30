@@ -565,7 +565,7 @@ namespace DontCallMe.UI
             if (folded)
             {
                 string notes = "▼  " + (filed.Count == 1 ? Loc.T("1 note") : Loc.F("{0} notes", filed.Count));
-                box.Add(UIKit.Text(stamp == Stamp.None ? $"{notes}  ·  {Loc.T("true or false?")}" : notes, "nb-claim__more"));
+                box.Add(UIKit.Text(stamp == Stamp.None ? $"{notes}, {Loc.T("true or false?")}" : notes, "nb-claim__more"));
                 return box;
             }
 

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
   m_Name: Day2_Brother_Scam_Call
   m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
-  title: "Day 2 \xB7 Minjun's broken phone (scam)"
+  title: 'Day 2: Minjun''s broken phone (scam)'
   isScam: 1
   revealAtEnd: 0
   caller:

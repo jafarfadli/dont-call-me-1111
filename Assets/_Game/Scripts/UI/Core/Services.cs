@@ -37,7 +37,7 @@ namespace DontCallMe.UI
         public const float SecondsPerMinute = 8f;
         static float minutes;
 
-        public static string DayLabel { get; set; } = "Day 1 · Tue 6 Oct";
+        public static string DayLabel { get; set; } = "Day 1   Tue 6 Oct";
 
         public static bool Running { get; set; } = true;
 

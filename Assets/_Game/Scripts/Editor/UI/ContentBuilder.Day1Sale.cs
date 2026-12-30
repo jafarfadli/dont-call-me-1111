@@ -52,8 +52,8 @@ namespace DontCallMe.Editor.UI
                 AddTx(phone, 6, "16:07", Buyer, SaleMemo, SaleSent);
 
             // ---- what the computer knows: the name she gives, an old phone and an old account
-            directory.numbers.Add(new DirNumber { number = SaleNumber, owner = Buyer, note = L("Mobile phone, since 2017", "휴대전화 · 2017년 가입") });
-            directory.accounts.Add(new DirAccount { bank = HanbitBank, number = SaleAccount, holder = Buyer, note = L("Personal account, opened 2016", "개인 계좌 · 2016년 개설") });
+            directory.numbers.Add(new DirNumber { number = SaleNumber, owner = Buyer, note = L("Mobile phone, since 2017", "휴대전화, 2017년 가입") });
+            directory.accounts.Add(new DirAccount { bank = HanbitBank, number = SaleAccount, holder = Buyer, note = L("Personal account, opened 2016", "개인 계좌, 2016년 개설") });
 
             var v = StoreVariant(scam ? "sale_scam" : "sale_legit", CaseSale, Day1Dir, scam ? "Day1_Sale_Scam" : "Day1_Sale_Legit", SaleCall(scam), phone, room, directory);
             v.intro = L("Classes are over. Your old monitor is sold on Neighbour Market: the buyer pays 60,000 won today and picks it up on Saturday.",
@@ -93,7 +93,7 @@ namespace DontCallMe.Editor.UI
         static ConversationData SaleCall(bool scam)
         {
             var c = ScriptableObject.CreateInstance<ConversationData>();
-            c.title = scam ? L("Day 1 · The extra zero (scam)", "1일차 · 0 하나 더 (사기)") : L("Day 1 · The extra zero (legit)", "1일차 · 0 하나 더 (진짜)");
+            c.title = scam ? L("Day 1: The extra zero (scam)", "1일차: 0 하나 더 (사기)") : L("Day 1: The extra zero (legit)", "1일차: 0 하나 더 (진짜)");
             c.isScam = scam;
             c.revealAtEnd = false;
             c.caller = new CallerInfo { displayName = L("Bae Sujin", "배수진"), number = SaleNumber, inContacts = false, portrait = "pt_buyer", voice = VoiceBuyer };
@@ -278,7 +278,7 @@ namespace DontCallMe.Editor.UI
                 EchoNote(1, Truth.Legit, Any, 10, SalePickup),
                 // The buyer's money did come, whatever Jiwoo did; kept, it went back on Wednesday morning.
                 EchoBank(1, Truth.Legit, Any, Buyer, Oct(6, "16:07"), SaleMemo, SaleSent),
-                EchoBank(1, Truth.Legit, Kept, Buyer, Oct(7, "08:20"), L($"Overpayment returned · Hanbit {SaleAccount}", $"착오 입금 반환 · 한빛 {SaleAccount}"), -SaleReturn),
+                EchoBank(1, Truth.Legit, Kept, Buyer, Oct(7, "08:20"), L($"Overpayment returned, Hanbit {SaleAccount}", $"착오 입금 반환, 한빛 {SaleAccount}"), -SaleReturn),
             };
             list.AddRange(new[]
                 {

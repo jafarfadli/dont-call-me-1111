@@ -166,7 +166,7 @@ namespace DontCallMe.Editor.UI
         static ConversationData Day1Call()
         {
             var c = ScriptableObject.CreateInstance<ConversationData>();
-            c.title = L("Day 1 · The protected account (M6)", "1일차 · 보호계좌 (M6)");
+            c.title = L("Day 1: The protected account (M6)", "1일차: 보호계좌 (M6)");
             c.isScam = true;
             c.revealAtEnd = false;
             c.caller = new CallerInfo { displayName = L("Manager Jeon", "전 과장"), number = "070-8844-2019", inContacts = false, portrait = "pt_jeon", voice = VoiceJeon };

@@ -388,7 +388,7 @@ namespace DontCallMe.UI
                 return;
             if (on)
             {
-                pauseMenu = new PauseMenuView($"{GameClock.DayLabel}  ·  {GameClock.Now}", () => SetPaused(false), ConfirmMainMenu, ConfirmLanguage);
+                pauseMenu = new PauseMenuView($"{GameClock.DayLabel}   {GameClock.Now}", () => SetPaused(false), ConfirmMainMenu, ConfirmLanguage);
                 overlayLayer.Add(pauseMenu.Root);
                 Time.timeScale = 0f;
                 AudioListener.pause = true;
@@ -727,7 +727,7 @@ namespace DontCallMe.UI
         public void Toast(string icon, string title, string text) => Hud?.Toast(icon, title, text);
 
         // In the Story CheckFirst is an app and offers what was copied; there is no computer.
-        void OnCopied(Fact f) => Hud?.Toast("ic_copy", Loc.T("Copied") + " · " + f.value,
+        void OnCopied(Fact f) => Hud?.Toast("ic_copy", Loc.T("Copied") + ": " + f.value,
             Loc.T(Phone.checkFirst ? "Look it up in CheckFirst" : "Paste it on the computer"), atOnce: true);
 
         /// <summary>Facts worth offering as one-click suggestions: today's case first, then recent copies.</summary>

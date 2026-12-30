@@ -66,7 +66,7 @@ namespace DontCallMe.Data
             return en;
         }
 
-        /// <summary>A formatted text in the current language, e.g. F("Return to call · {0}", time).</summary>
+        /// <summary>A formatted text in the current language, e.g. F("Call ended after {0}", time).</summary>
         public static string F(string en, params object[] args) => string.Format(T(en), args);
 
         /// <summary>"Today" on the phone's lists.</summary>

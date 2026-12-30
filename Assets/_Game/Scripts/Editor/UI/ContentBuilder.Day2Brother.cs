@@ -31,7 +31,7 @@ namespace DontCallMe.Editor.UI
         static string VoiceBrother => L("Eddy (English (US))", "Eddy (Korean (South Korea))");
         static string Roommate => L("LEE DOHYUN", "이도현");
         static string LandlordPaid => L("CHOI YOUNGSIK", "최영식");
-        static string OctoberRent => L("October rent · Nuri 110-771-209944", "10월 월세 · 누리 110-771-209944");
+        static string OctoberRent => L("October rent, Nuri 110-771-209944", "10월 월세, 누리 110-771-209944");
 
         // What Mom wrote that afternoon; the next days' phone shows it too.
         static string MomBroken => L("Minjun just called me from his roommate Dohyun's phone: he dropped his phone on the stairs and the screen is dead. He's taking it to the service centre. I'm in a meeting till six. Jiwoo, can you help him?",
@@ -67,8 +67,8 @@ namespace DontCallMe.Editor.UI
                 AddChat(phone, FamilyChat, 7, "15:31", mom, "pt_mom", MomBroken);
 
             // ---- what the computer knows: a real student with an old phone and an old account, in both truths
-            directory.numbers.Add(new DirNumber { number = BrotherNumber, owner = Roommate, note = L("Mobile phone, since 2021", "휴대전화 · 2021년 가입") });
-            directory.accounts.Add(new DirAccount { bank = HanbitBank, number = BrotherAccount, holder = Roommate, note = L("Personal account, opened 2021", "개인 계좌 · 2021년 개설") });
+            directory.numbers.Add(new DirNumber { number = BrotherNumber, owner = Roommate, note = L("Mobile phone, since 2021", "휴대전화, 2021년 가입") });
+            directory.accounts.Add(new DirAccount { bank = HanbitBank, number = BrotherAccount, holder = Roommate, note = L("Personal account, opened 2021", "개인 계좌, 2021년 개설") });
 
             var v = StoreVariant(scam ? "brother_scam" : "brother_legit", CaseBrother, Day2Dir, scam ? "Day2_Brother_Scam" : "Day2_Brother_Legit", BrotherCall(scam), phone, room, directory);
             v.intro = L("Rent day: you sent Mr. Choi the 450,000 won after class, like every month. Midterms are a week away.",
@@ -114,7 +114,7 @@ namespace DontCallMe.Editor.UI
         static ConversationData BrotherCall(bool scam)
         {
             var c = ScriptableObject.CreateInstance<ConversationData>();
-            c.title = scam ? L("Day 2 · Minjun's broken phone (scam)", "2일차 · 민준이의 깨진 폰 (사기)") : L("Day 2 · Minjun's broken phone (legit)", "2일차 · 민준이의 깨진 폰 (진짜)");
+            c.title = scam ? L("Day 2: Minjun's broken phone (scam)", "2일차: 민준이의 깨진 폰 (사기)") : L("Day 2: Minjun's broken phone (legit)", "2일차: 민준이의 깨진 폰 (진짜)");
             c.isScam = scam;
             c.revealAtEnd = false;
             // A number Jiwoo has never seen: the screen cannot show her brother's face.
@@ -326,7 +326,7 @@ namespace DontCallMe.Editor.UI
                 EchoChat(2, Truth.Legit, Kept, FamilyChat, minjun, "pt_minjun", Oct(7, "18:20"),
                          L("Noona... that really was me. Dohyun lent me the money. Can you send it to him tonight?", "누나… 그거 진짜 나였어. 수리비는 도현이가 빌려줬어. 오늘 밤에 도현이한테 보내 줄 수 있어?"), true),
                 EchoMine(2, Truth.Legit, Kept, FamilyChat, Oct(7, "18:31"), L("Sorry!! Sent it just now.", "미안!! 방금 보냈어.")),
-                EchoBank(2, Truth.Legit, Kept, Roommate, Oct(7, "18:30"), L($"Minjun's repair · Hanbit {BrotherAccount}", $"민준이 폰 수리비 · 한빛 {BrotherAccount}"), -RepairCost));
+                EchoBank(2, Truth.Legit, Kept, Roommate, Oct(7, "18:30"), L($"Minjun's repair, Hanbit {BrotherAccount}", $"민준이 폰 수리비, 한빛 {BrotherAccount}"), -RepairCost));
         }
     }
 }

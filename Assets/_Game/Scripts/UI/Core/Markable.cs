@@ -36,7 +36,7 @@ namespace DontCallMe.UI
         }
 
         /// <param name="text">The item as the notebook quotes it.</param>
-        /// <param name="where">Where it was, e.g. "Desk drawer · Lease contract".</param>
+        /// <param name="where">Where it was, e.g. "Desk drawer: Lease contract (Unit 302)".</param>
         /// <param name="handle">
         /// A small button inside the item that circles it, when a click on the item itself already
         /// does something else (a caller's line on a Write day pins it). Null: the item is the button.

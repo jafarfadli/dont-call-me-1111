@@ -66,7 +66,6 @@ namespace DontCallMe.Story
         // What the evening's words come back to; not in the results.
         bool talkTonight, siwooRan;
         readonly Dictionary<string, object> flags = new Dictionary<string, object>();
-        readonly Dictionary<string, object> answers = new Dictionary<string, object>();
         readonly List<object> choices = new List<object>();
         readonly List<object> log = new List<object>();
 
@@ -274,7 +273,7 @@ namespace DontCallMe.Story
 
             // ---------------------------------------------------------------- 09:10 the plant
             yield return Beat(1, StoryPlace.Plant, "eye_plant", "line", () => music.Play(dayLoop, null, 1.5f));
-            Deposit(StoryContent.Salary, L("Salary · Joint Yolk Department Fruit", "급여 · 조인트 요크 디파트먼트 프루트"), "09:00");
+            Deposit(StoryContent.Salary, L("Salary, Joint Yolk Department Fruit", "급여, 조인트 요크 디파트먼트 프루트"), "09:00");
             yield return new WaitForSeconds(0.9f);
             yield return Say("think", L("My salary is in. ₩2,450,000. By Sunday, two million of it is theirs.", "월급이 들어왔다. 245만 원. 일요일이면 그중 200만 원은 그 사람들 몫이다."));
             // Both come over from the side of the vending machine.
@@ -321,7 +320,7 @@ namespace DontCallMe.Story
             yield return Say(null, L("Lunch break. Fourteen minutes left.", "점심시간. 14분 남았다."));
             yield return Message("mom", L("Doyun, Taemin's mother called yesterday and asked about your father's debt. I told her how much it was. She was so kind about it. Is that all right?", "도윤아, 어제 태민이 엄마가 전화해서 아버지 빚 얘기를 묻더라. 얼마인지 말해 줬어. 참 다정하게 들어 주더라. 괜찮은 거지?"), "12:31");
             if (Flag("loanReal"))
-                (ui.Phone.bank.notices ??= new List<string>()).Add(L("13 Nov · We received your refinancing inquiry. An adviser at the Guro branch will call you.", "11월 13일 · 대환대출 문의가 접수되었습니다. 구로지점 상담사가 연락드리겠습니다."));
+                (ui.Phone.bank.notices ??= new List<string>()).Add(L("13 Nov: We received your refinancing inquiry. An adviser at the Guro branch will call you.", "11월 13일: 대환대출 문의가 접수되었습니다. 구로지점 상담사가 연락드리겠습니다."));
             yield return new WaitForSeconds(2f);
             bool real = Flag("loanReal");
             yield return Call(real ? StoryContent.LoanRealCall() : StoryContent.LoanScamCall(), hint:
@@ -366,7 +365,7 @@ namespace DontCallMe.Story
                 yield return Message("taemin", L("Did it come in?? I'll pick it up tomorrow morning. I owe you big!!", "들어왔어?? 내일 아침에 찾으러 갈게. 진짜 신세 진다!!"), "15:20");
                 yield return new WaitForSeconds(1.4f);
                 frozen = true;
-                bank.Freeze(L("16:41 · This account is frozen: it received money reported as fraud. Call 1599-0000.", "16:41 · 사기 피해금이 입금되어 이 계좌가 지급정지되었습니다. 1599-0000으로 문의하세요."));
+                bank.Freeze(L("At 16:41 this account was frozen: it received money reported as fraud. Call 1599-0000.", "16:41 사기 피해금이 입금되어 이 계좌가 지급정지되었습니다. 1599-0000으로 문의하세요."));
                 Sfx.Play(Sfx.Error, 0.8f);
                 ShowMoney();
                 Clock("16:50");
@@ -752,9 +751,9 @@ namespace DontCallMe.Story
             string person = think ? "doyun" : who;
             string name = person == null ? null : StoryContent.Name(person);
             if (message)
-                name += "  ·  " + L("message", "메시지");
+                name += $" ({L("message", "메시지")})";
             else if (think)
-                name += "  ·  " + L("thinking", "속마음");
+                name += $" ({L("thinking", "속마음")})";
             var sound = message || think || who == null ? null : VoiceBank.Lookup(StoryContent.V(who), line);
             pressed = false;
             while (VoicePacks.WaitFor(sound) && !pressed)
@@ -988,7 +987,7 @@ namespace DontCallMe.Story
         {
             bank.RecordTransfer(holder, bankName, account, amount);
             scammed += amount;
-            Log("paid", $"{amount} {holder} · {bankName}");
+            Log("paid", $"{amount} {holder} ({bankName})");
             ShowMoney(-amount);
         }
 
@@ -1121,7 +1120,7 @@ namespace DontCallMe.Story
             boxWanted = false;
             bool done = false;
             Log("recovery", def.id);
-            sheet = new RecoverySheet(L("19:00 · On the bus", "19:00 · 버스 안"), def.intro, def.contacts.Count);
+            sheet = new RecoverySheet(L("19:00, on the bus", "19:00 버스 안"), def.intro, def.contacts.Count);
             sheet.DoneClicked += () => done = true;
             sheet.SetMoney(def.atRisk, 0, false);
             ui.AddOverlay(sheet.Root);
@@ -1302,7 +1301,7 @@ namespace DontCallMe.Story
                     L("The bank, 112 and 1332 can stop a payment. The first minutes count.", "은행, 112, 1332가 송금을 막을 수 있다. 처음 몇 분이 중요하다.")),
             };
             minutes = Mathf.Round((Time.realtimeSinceStartup - startedAt) / 6f) / 10f;
-            var card = new StoryEndCard(stats, Answer, () => SaveResults(true), Again, ToMenu);
+            var card = new StoryEndCard(stats, () => SaveResults(true), Again, ToMenu);
             ui.ShowCard(card.Root);
             SaveResults(false);
             Report("end", Results());
@@ -1311,13 +1310,6 @@ namespace DontCallMe.Story
 
         float minutes;
         string runName;
-
-        void Answer(string key, string value)
-        {
-            answers[key] = value;
-            SaveResults(false);
-            Report("end", Results());
-        }
 
         bool SaveResults(bool open) => PlaytestLog.SaveText($"story-{runName}.json", Results(), open);
 
@@ -1361,7 +1353,7 @@ namespace DontCallMe.Story
         public string Results() => Json.Write(new Dictionary<string, object>
         {
             ["prototype"] = "story-ch1", ["build"] = "unity", ["session"] = PlaytestLog.Session, ["lang"] = Loc.Ko ? "ko" : "en", ["minutes"] = minutes, ["chaos"] = chaos, ["balance"] = Balance,
-            ["frozen"] = frozen, ["scammed"] = scammed, ["flags"] = flags, ["answers"] = answers, ["choices"] = choices, ["log"] = log,
+            ["frozen"] = frozen, ["scammed"] = scammed, ["flags"] = flags, ["choices"] = choices, ["log"] = log,
         });
 
         // ================================================================ the player's presses

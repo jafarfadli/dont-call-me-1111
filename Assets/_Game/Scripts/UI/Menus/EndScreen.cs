@@ -130,7 +130,7 @@ namespace DontCallMe.UI
             var paper = variant?.Paper(result.outcome);
             // This morning's paper lies on the desk before it is held up.
             DeskPaper.Show(paper?.print, this);
-            var caption = UIKit.Text(Loc.F("The next morning  ·  {0}", day.nextDateLabel), "end-caption");
+            var caption = UIKit.Text(Loc.F("The next morning   {0}", day.nextDateLabel), "end-caption");
             screen.Add(caption);
             var row = UIKit.Div("end-row");
             var left = UIKit.Div("end-left");
@@ -354,7 +354,7 @@ namespace DontCallMe.UI
             c.Add(top);
             var date = UIKit.Div("news__dateline");
             date.Add(UIKit.Text((day.nextDateLabel ?? "").ToUpperInvariant()));
-            date.Add(UIKit.Text(Loc.T("MANGWON · MAPO · SEOUL")));
+            date.Add(UIKit.Text(Loc.T("MANGWON, MAPO, SEOUL")));
             date.Add(UIKit.Text(Loc.T("1,000 won")));
             c.Add(date);
             if (paper != null)
@@ -486,7 +486,7 @@ namespace DontCallMe.UI
             var head = UIKit.Div("end-card__head");
             head.Add(UIKit.Portrait(conv != null ? conv.caller.portrait : null, "end-card__portrait"));
             var who = UIKit.Div("grow");
-            who.Add(UIKit.Text(Loc.F("CASE #{0:00}  ·  CLOSED", day.day), "section"));
+            who.Add(UIKit.Text(Loc.F("CASE #{0:00} CLOSED", day.day), "section"));
             who.Add(UIKit.Text(conv != null ? conv.caseInfo.caseTitle : day.name, "end-card__title"));
             head.Add(who);
             card.Add(head);
@@ -638,7 +638,7 @@ namespace DontCallMe.UI
             screen.Clear();
             Sfx.Play(Sfx.Paper);
 
-            var caption = UIKit.Text(Loc.T("YOUR WEEK  ·  WHO REALLY CALLED"), "end-caption");
+            var caption = UIKit.Text(Loc.T("YOUR WEEK: WHO REALLY CALLED"), "end-caption");
             screen.Add(caption);
             var both = UIKit.Div("end-row", days.Count <= 2 ? "week--few" : null);
             screen.Add(both);
@@ -664,7 +664,7 @@ namespace DontCallMe.UI
                 var row = UIKit.Div("week-row");
                 row.Add(UIKit.Portrait(conv != null ? conv.caller.portrait : null, "week-row__portrait"));
                 var name = UIKit.Div("week-row__name");
-                name.Add(UIKit.Text(Loc.F("DAY {0}  ·  {1}", r.day, data != null ? data.dateLabel : ""), "week-row__day"));
+                name.Add(UIKit.Text(Loc.F("DAY {0}, {1}", r.day, data != null ? data.dateLabel : ""), "week-row__day"));
                 name.Add(UIKit.Text(conv != null ? conv.caseInfo.caseTitle : "", "week-row__title"));
                 row.Add(name);
                 row.Add(UIKit.Text(Loc.T(r.scam ? "SCAM" : "REAL"), "week-row__truth", r.scam ? "week-row__truth--scam" : "week-row__truth--real"));
@@ -693,7 +693,7 @@ namespace DontCallMe.UI
             // What carries over to another week: the truths still face down, the cards still to win.
             var (seenTruths, allTruths) = CaseBook.Count(catalog);
             var (wonCards, allCards) = TrickCards.Count(catalog);
-            card.Add(UIKit.Text(Loc.F("Cases seen {0} of {1}  ·  Trick cards {2} of {3}  ·  you keep both when you play another week", seenTruths, allTruths, wonCards, allCards), "week-collection"));
+            card.Add(UIKit.Text(Loc.F("Cases seen {0} of {1}, trick cards {2} of {3}. You keep both when you play another week.", seenTruths, allTruths, wonCards, allCards), "week-collection"));
 
             // Beside the table: how the week is rated, and what it taught.
             var side = UIKit.Div("week-side");

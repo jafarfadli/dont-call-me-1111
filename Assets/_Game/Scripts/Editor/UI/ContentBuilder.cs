@@ -68,7 +68,7 @@ namespace DontCallMe.Editor.UI
         static string VoiceCustoms => L("Shelley (English (UK))", "Yuna");
 
         /// <summary>Bump when the built content changes, so open projects rebuild it (and its voices) by themselves.</summary>
-        public const int Version = 26;
+        public const int Version = 27;
 
         /// <summary>The language being built.</summary>
         static Lang lang = Lang.En;
@@ -345,9 +345,9 @@ namespace DontCallMe.Editor.UI
         /// <summary>"Tuesday, 6 October" or "10월 6일 화요일".</summary>
         static string DateLabel(DateTime d) => L(d.ToString("dddd d MMMM", CultureInfo.InvariantCulture), $"{d.Month}월 {d.Day}일 {KoWeekday(d)}");
 
-        /// <summary>"Day 2 · Wed 7 Oct" or "2일차 · 10월 7일 (수)".</summary>
+        /// <summary>"Day 2   Wed 7 Oct" or "2일차   10월 7일 (수)", with a gap: the font's comma reads as a full stop.</summary>
         static string ShortLabel(int day, DateTime d) =>
-            L($"Day {day} · {d.ToString("ddd d MMM", CultureInfo.InvariantCulture)}", $"{day}일차 · {d.Month}월 {d.Day}일 ({KoWeekday(d).Substring(0, 1)})");
+            L($"Day {day}   {d.ToString("ddd d MMM", CultureInfo.InvariantCulture)}", $"{day}일차   {d.Month}월 {d.Day}일 ({KoWeekday(d).Substring(0, 1)})");
 
         /// <summary>The weekday as the phone writes it for an earlier day: "Tue" or "화요일".</summary>
         static string WeekdayLabel(DateTime d) => L(d.ToString("ddd", CultureInfo.InvariantCulture), KoWeekday(d));

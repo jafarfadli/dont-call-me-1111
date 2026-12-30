@@ -8,7 +8,7 @@ FOLDER holds what the facilitators collect (the test kit says how):
     sheet.csv            one row per tester, the columns of january_sheet_template.csv beside this script
     P01-training.csv     Training's CSV for tester P01 (Save results on the results card, then renamed)
     P01-story.json       Story's results for P01 (Save results on the end card, then renamed)
-Answers already in a story file fill the sheet's chapter2 and suspect when those cells are empty.
+The sheet's chapter2 and suspect come from the paper form after the Story (its end card asks nothing).
 
 The decision rule, agreed before the test (the "Don't Call Me! prototypes" page, The test):
     Story goes ahead     if at least 7 in 10 players want chapter 2 and Story's enjoyment is no lower
@@ -72,11 +72,6 @@ def load_story(folder, row):
         return
     with open(path, encoding="utf-8-sig") as f:
         data = json.load(f)
-    answers = data.get("answers", {})
-    if not row.get("chapter2"):
-        row["chapter2"] = answers.get("chapter2", "")
-    if not row.get("suspect"):
-        row["suspect"] = answers.get("suspect", "")
     row["_story"] = data
 
 

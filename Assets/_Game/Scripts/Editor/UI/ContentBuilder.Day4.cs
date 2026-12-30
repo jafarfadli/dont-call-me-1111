@@ -72,7 +72,7 @@ namespace DontCallMe.Editor.UI
         {
             News(L("Hangul Day at Mangwon market", "망원시장의 한글날"), L("Free calligraphy stalls by the main gate, 11:00-17:00.", "정문 앞 무료 붓글씨 체험, 11:00~17:00.")),
             News(L("Library hours", "도서관 운영 시간"), L("Mapo Central Library is closed today and opens at 9:00 on Saturday.", "마포중앙도서관은 오늘 휴관하고 토요일 9시에 문을 연다.")),
-            News(L("Long weekend at the airports", "연휴 공항 혼잡"), L("Gimpo and Incheon expect their busiest day since Chuseok.", "김포·인천공항은 오늘이 추석 연휴 이후 가장 붐비는 날이 될 것으로 내다봤다.")),
+            News(L("Long weekend at the airports", "연휴 공항 혼잡"), L("Gimpo and Incheon expect their busiest day since Chuseok.", "김포공항과 인천공항은 오늘이 추석 연휴 이후 가장 붐비는 날이 될 것으로 내다봤다.")),
         };
 
         // The question only Yuna can answer, and what the caller says to it.
@@ -102,8 +102,8 @@ namespace DontCallMe.Editor.UI
                 AddChat(phone, YunaChat, 9, "15:47", yuna, "pt_yuna", YunaSnatched);
 
             // ---- what the computer knows: a real Kim Somin with an old phone and an old account, in both truths
-            directory.numbers.Add(new DirNumber { number = SominNumber, owner = Somin, note = L("Mobile phone, since 2019 · roaming in Japan", "휴대전화 · 2019년 가입 · 일본 로밍 중") });
-            directory.accounts.Add(new DirAccount { bank = HanbitBank, number = SominAccount, holder = Somin, note = L("Personal account, opened 2019", "개인 계좌 · 2019년 개설") });
+            directory.numbers.Add(new DirNumber { number = SominNumber, owner = Somin, note = L("Mobile phone, since 2019, roaming in Japan", "휴대전화, 2019년 가입, 일본 로밍 중") });
+            directory.accounts.Add(new DirAccount { bank = HanbitBank, number = SominAccount, holder = Somin, note = L("Personal account, opened 2019", "개인 계좌, 2019년 개설") });
 
             var v = StoreVariant(scam ? "scam" : "legit", CaseYuna, Day4Dir, scam ? "Day4_Scam" : "Day4_Legit", Day4Call(scam), phone, room, directory);
             v.marks = new List<MarkDef>
@@ -153,7 +153,7 @@ namespace DontCallMe.Editor.UI
         static ConversationData Day4Call(bool scam)
         {
             var c = ScriptableObject.CreateInstance<ConversationData>();
-            c.title = scam ? L("Day 4 · Yuna's stolen bag (scam)", "4일차 · 유나의 도난당한 가방 (사기)") : L("Day 4 · Yuna's stolen bag (legit)", "4일차 · 유나의 도난당한 가방 (진짜)");
+            c.title = scam ? L("Day 4: Yuna's stolen bag (scam)", "4일차: 유나의 도난당한 가방 (사기)") : L("Day 4: Yuna's stolen bag (legit)", "4일차: 유나의 도난당한 가방 (진짜)");
             c.isScam = scam;
             c.revealAtEnd = false;
             // Somin's number: the incoming screen cannot show a face; the video does.

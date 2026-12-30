@@ -46,8 +46,8 @@ namespace DontCallMe.Editor.UI
             n.local = Day1Local();
 
             // ---- what the computer knows: a real man with an old phone and an old account, whoever he works for
-            directory.numbers.Add(new DirNumber { number = PaperNumber, owner = L("OH SANGCHUL", "오상철"), note = L("Mobile phone, since 2012", "휴대전화 · 2012년 가입") });
-            directory.accounts.Add(new DirAccount { bank = NuriBank, number = PaperAccount, holder = L("OH SANGCHUL", "오상철"), note = L("Personal account, opened 2014", "개인 계좌 · 2014년 개설") });
+            directory.numbers.Add(new DirNumber { number = PaperNumber, owner = L("OH SANGCHUL", "오상철"), note = L("Mobile phone, since 2012", "휴대전화, 2012년 가입") });
+            directory.accounts.Add(new DirAccount { bank = NuriBank, number = PaperAccount, holder = L("OH SANGCHUL", "오상철"), note = L("Personal account, opened 2014", "개인 계좌, 2014년 개설") });
 
             var v = StoreVariant(scam ? "paper_scam" : "paper_legit", CasePaper, Day1Dir, scam ? "Day1_Paper_Scam" : "Day1_Paper_Legit", PaperCall(scam), phone, room, directory);
             v.intro = L("Classes are over. On the desk lies the Seoul Daily your dad signed you up for in March: it comes every morning.",
@@ -84,7 +84,7 @@ namespace DontCallMe.Editor.UI
         static ConversationData PaperCall(bool scam)
         {
             var c = ScriptableObject.CreateInstance<ConversationData>();
-            c.title = scam ? L("Day 1 · The subscription fee (scam)", "1일차 · 신문 구독료 (사기)") : L("Day 1 · The subscription fee (legit)", "1일차 · 신문 구독료 (진짜)");
+            c.title = scam ? L("Day 1: The subscription fee (scam)", "1일차: 신문 구독료 (사기)") : L("Day 1: The subscription fee (legit)", "1일차: 신문 구독료 (진짜)");
             c.isScam = scam;
             c.revealAtEnd = false;
             c.caller = new CallerInfo { displayName = L("Oh Sangchul", "오상철"), number = PaperNumber, inContacts = false, portrait = "pt_branch", voice = VoiceBranch };

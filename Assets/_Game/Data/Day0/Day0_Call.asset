@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
   m_Name: Day0_Call
   m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
-  title: "Day 0 \xB7 The unpaid gas bill (tutorial)"
+  title: 'Day 0: The unpaid gas bill (tutorial)'
   isScam: 1
   revealAtEnd: 0
   caller:

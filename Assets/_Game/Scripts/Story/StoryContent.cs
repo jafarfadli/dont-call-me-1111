@@ -127,7 +127,7 @@ namespace DontCallMe.Story
                 C(L("Mom", "엄마"), Mom, "pt_st_mom"),
                 C(L("Siwoo", "시우"), Siwoo, "pt_st_siwoo", L("Little brother", "남동생")),
                 C(L("Arin", "아린"), Arin, "pt_st_arin", L("Two years on 5 Dec", "12월 5일 2주년")),
-                C(L("Taemin", "태민"), Taemin, "pt_st_taemin", L("College friend · intern at work", "대학 동기 · 회사 인턴")),
+                C(L("Taemin", "태민"), Taemin, "pt_st_taemin", L("College friend, intern at work", "대학 동기, 회사 인턴")),
                 C(L("Manager Oh", "오 반장님"), Oh, "pt_st_oh", L("Line 2", "2라인")),
                 C(L("Ms. Seo (debt counselor)", "서 상담사 (채무 상담)"), Seo, "pt_st_seo"),
                 C(L("Mr. Gu", "구 실장"), Gu, "pt_st_gu", L("Dad's lenders", "아버지 빚")),
@@ -177,34 +177,34 @@ namespace DontCallMe.Story
             d.numbers = new List<DirNumber>
             {
                 N(Bank, L("Nuri Bank", "누리은행"), L("Main customer line", "대표 고객센터"), true),
-                N(LoanScam, L("Unregistered", "미등록"), L("Internet phone, registered 3 days ago", "인터넷전화 · 3일 전 개통"), false,
+                N(LoanScam, L("Unregistered", "미등록"), L("Internet phone, registered 3 days ago", "인터넷전화, 3일 전 개통"), false,
                   L("Said: ", "신고 내용: ") + loan, L("Asked to repay an old loan first", "기존 대출부터 갚으라고 함"),
                   L("Account in a person's name", "개인 명의 계좌로 입금 요구"), L("No answer when called back", "다시 걸면 받지 않음")),
                 N(Ryu, L("Guro Police Station", "구로경찰서"), L("Financial crimes team, direct line", "지능범죄수사팀 직통"), true),
                 N(Station, L("Guro Police Station", "구로경찰서"), L("Main line", "대표번호"), true),
-                N(FakeCop, L("Unregistered", "미등록"), L("Internet phone, registered yesterday", "인터넷전화 · 어제 개통"), false,
+                N(FakeCop, L("Unregistered", "미등록"), L("Internet phone, registered yesterday", "인터넷전화, 어제 개통"), false,
                   L("Said: ", "신고 내용: ") + cop, L("\"Move your savings to a safe account\"", "\"안전계좌로 예금을 옮기라\""),
                   L("Told me to keep it from my family", "가족에게 말하지 말라고 함"), L("Asked for my savings", "예금을 옮기라고 함"),
                   L("Said I'd be arrested", "구속된다고 겁을 줌"), L("The station says it never called", "경찰서에서는 전화한 적이 없다고 함")),
                 N(Mom, L("YOON MIKYUNG", "윤미경"), L("Mobile phone", "휴대전화"), false),
                 N(Taemin, L("KANG TAEMIN", "강태민"), L("Mobile phone", "휴대전화"), false),
-                N(Seo, L("SEO HYEJIN", "서혜진"), L("Mobile phone, since last month", "휴대전화 · 지난달 개통"), false),
+                N(Seo, L("SEO HYEJIN", "서혜진"), L("Mobile phone, since last month", "휴대전화, 지난달 개통"), false),
                 N(Gu, L("Unregistered", "미등록"), L("Prepaid phone", "선불폰"), false),
                 N(Police, L("Police", "경찰"), L("Emergencies and scam reports", "긴급 신고, 사기 신고"), true),
-                N(Fss, L("Financial Supervisory Service", "금융감독원"), L("Fraud hotline", "금융사기 신고·상담"), true),
+                N(Fss, L("Financial Supervisory Service", "금융감독원"), L("Fraud hotline", "금융사기 신고와 상담"), true),
             };
             d.accounts = new List<DirAccount>
             {
                 new DirAccount
                 {
                     bank = L("Hanbit Bank", "한빛은행"), number = ScamAccount, holder = L("CHOI MINSEOK", "최민석"),
-                    note = L("Personal account, opened 2 weeks ago", "개인 계좌 · 2주 전 개설"),
+                    note = L("Personal account, opened 2 weeks ago", "개인 계좌, 2주 전 개설"),
                     reports = new List<string> { L("Money sent for a \"loan repayment\"", "\"대출 상환\"이라며 송금 요구"), L("Never got the new loan", "새 대출은 나오지 않음") },
                 },
                 new DirAccount
                 {
                     bank = L("Seoul Savings", "서울저축은행"), number = SafeAccount, holder = L("KIM JUNHO", "김준호"),
-                    note = L("Personal account, opened yesterday", "개인 계좌 · 어제 개설"),
+                    note = L("Personal account, opened yesterday", "개인 계좌, 어제 개설"),
                     reports = new List<string>
                     {
                         L("Called a \"safe account\"", "\"안전계좌\"라고 함"), L("Said it was the Financial Supervisory Service", "금융감독원이라고 함"), L("Said it was the police", "경찰이라고 함"),

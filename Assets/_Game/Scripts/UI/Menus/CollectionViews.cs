@@ -97,7 +97,7 @@ namespace DontCallMe.UI
                 {
                     lastDay = c.day;
                     var day = catalog.Get(c.day);
-                    page.Add(UIKit.Text(Loc.F("DAY {0}  ·  {1}", c.day, day != null ? day.dateLabel : ""), "casebook__day"));
+                    page.Add(UIKit.Text(Loc.F("DAY {0}, {1}", c.day, day != null ? day.dateLabel : ""), "casebook__day"));
                 }
                 page.Add(Row(c));
             }
@@ -177,7 +177,7 @@ namespace DontCallMe.UI
             card.Add(UIKit.Text(Loc.T("THE TELL"), "trick-card__label"));
             card.Add(UIKit.Balanced(UIKit.Text(t.tell, "trick-card__tell")));
             var found = CaseBook.Find(catalog, caught.day, caught.scenario);
-            card.Add(UIKit.Text(found != null ? Loc.F("Caught on Day {0}  ·  {1}", caught.day, found.Title) : Loc.F("Caught on Day {0}", caught.day), "trick-card__caught"));
+            card.Add(UIKit.Text(found != null ? Loc.F("Caught on Day {0}: {1}", caught.day, found.Title) : Loc.F("Caught on Day {0}", caught.day), "trick-card__caught"));
             return card;
         }
 

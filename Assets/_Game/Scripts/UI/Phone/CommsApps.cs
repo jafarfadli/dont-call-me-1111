@@ -91,7 +91,7 @@ namespace DontCallMe.UI
             who.Add(chips);
             if (!string.IsNullOrEmpty(c.memo))
                 who.Add(UIKit.Balanced(UIKit.Text(c.memo, "detail__line", "t-center"), centred: true));
-            Markable.Attach(who, Phone.UI, MarkPlace.Contacts, c.number, $"{c.name} · {c.number}" + (string.IsNullOrEmpty(c.memo) ? "" : $" ({c.memo})"), Loc.T("Contacts"));
+            Markable.Attach(who, Phone.UI, MarkPlace.Contacts, c.number, $"{c.name}, {c.number}" + (string.IsNullOrEmpty(c.memo) ? "" : $" ({c.memo})"), Loc.T("Contacts"));
             var chat = Data.chats.Find(t => t.title == c.name);
             if (chat != null)
             {
@@ -298,7 +298,7 @@ namespace DontCallMe.UI
                 unread.TryGetValue(chatId, out int n);
                 unread[chatId] = n + 1;
                 // In the Story, where there is no notebook to keep, a click on the note opens the chat.
-                Phone.UI.Hud?.Toast("app_talk", Loc.T("Chats") + $" · {t.title}", string.IsNullOrEmpty(m.text) ? Loc.T("[Photo]") : m.text,
+                Phone.UI.Hud?.Toast("app_talk", Loc.T("Chats") + $": {t.title}", string.IsNullOrEmpty(m.text) ? Loc.T("[Photo]") : m.text,
                                     Data.checkFirst ? () => ShowThread(chatId) : (System.Action)null);
             }
             if (!m.outgoing)
@@ -348,7 +348,7 @@ namespace DontCallMe.UI
                 var msg = Bubbles.Message(m.text, m.outgoing, m.avatar ?? thread.avatar, thread.group ? m.sender : null, m.when, m.photo, m.photoCaption, m.facts);
                 string said = string.IsNullOrEmpty(m.text) ? Loc.T("[Photo]") + " " + m.photoCaption : m.text.Replace('\n', ' ');
                 string who = m.outgoing ? Loc.T("You") : string.IsNullOrEmpty(m.sender) ? thread.title : m.sender;
-                Markable.Attach(msg, app.Phone.UI, MarkPlace.Chats, $"{thread.id}|{m.text ?? m.photoCaption}", $"{who}, {m.when}: \"{said}\"", Loc.T("Chats") + " · " + thread.title);
+                Markable.Attach(msg, app.Phone.UI, MarkPlace.Chats, $"{thread.id}|{m.text ?? m.photoCaption}", $"{who}, {m.when}: \"{said}\"", $"{Loc.T("Chats")}: {thread.title}");
                 Content.Add(msg);
                 if (scroll)
                     UIKit.ScrollToEnd(Body);

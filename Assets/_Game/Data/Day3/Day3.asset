@@ -16,7 +16,7 @@ MonoBehaviour:
   tutorial: 0
   dateLabel: Thursday 8 October
   weekday: Thu
-  shortLabel: "Day 3 \xB7 Thu 8 Oct"
+  shortLabel: Day 3   Thu 8 Oct
   place: Mangwon-dong, Seoul
   startTime: 16:25
   intro: Midterms are next week. The water came back at noon, and the monitor you
@@ -1077,7 +1077,7 @@ MonoBehaviour:
     sender: 
     avatar: 
     when: Yesterday 15:10
-    title: "October rent \xB7 Nuri 110-771-209944"
+    title: October rent, Nuri 110-771-209944
     text: 
     amount: -450000
     outgoing: 0
@@ -1390,7 +1390,7 @@ MonoBehaviour:
     sender: 
     avatar: 
     when: Yesterday 18:30
-    title: "Minjun's repair \xB7 Hanbit 620-204-771035"
+    title: Minjun's repair, Hanbit 620-204-771035
     text: 
     amount: -280000
     outgoing: 0
@@ -1754,7 +1754,7 @@ MonoBehaviour:
     sender: 
     avatar: 
     when: Yesterday 08:20
-    title: "Overpayment returned \xB7 Hanbit 620-481-207356"
+    title: Overpayment returned, Hanbit 620-481-207356
     text: 
     amount: -540000
     outgoing: 0
@@ -1849,4 +1849,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Friday 9 October
-  builtWith: 26
+  builtWith: 27

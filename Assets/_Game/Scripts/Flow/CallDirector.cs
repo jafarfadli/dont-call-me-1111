@@ -131,7 +131,7 @@ namespace DontCallMe.Flow
             ui.Transcript.Open(caller, title);
             ui.Transcript.SkipClicked = SkipLine;
             ui.CallHud.Set(title, caller.number, caller.portrait);
-            ui.Transcript.AddSystem(Loc.F("Call started · {0}", GameClock.Now));
+            ui.Transcript.AddSystem(Loc.F("Call started at {0}", GameClock.Now));
             PlaytestLog.Answer();
             running = StartCoroutine(PickUp());
         }
@@ -208,7 +208,7 @@ namespace DontCallMe.Flow
 
         void OpenCase()
         {
-            ui.CurrentCase = new CaseFile { caller = caller, callerTitle = $"{title} · {caller.number}" };
+            ui.CurrentCase = new CaseFile { caller = caller, callerTitle = $"{title}, {caller.number}" };
             asked.Clear();
             sayQueue.Clear();
             onHold = false;
@@ -538,7 +538,7 @@ namespace DontCallMe.Flow
                 }
                 string holder = ui.Directory.FindAccount(t.target)?.holder;
                 sendTitle = Loc.F("SEND {0}?", FactText.Won(t.amount));
-                sendTo = string.IsNullOrEmpty(holder) ? Loc.F("To {0}{1}", bank, t.target) : Loc.F("To {0}  ·  {1}{2}", holder, bank, t.target);
+                sendTo = string.IsNullOrEmpty(holder) ? Loc.F("To {0}{1}", bank, t.target) : Loc.F("To {0} ({1}{2})", holder, bank, t.target);
             }
             var panel = new VerdictPanel(info, detail, sendTitle, sendTo, OnVerdict);
             if (t != null)
@@ -595,7 +595,7 @@ namespace DontCallMe.Flow
                 return;
             var open = conv.questions.FindAll(q => !asked.Contains(q));
             ui.Transcript.ShowHold(title, open, Ask, conv.holdPrompt);
-            ui.CallHud.SetIdleHint(Loc.T(string.IsNullOrEmpty(conv.holdPrompt) ? "Holding the line  ·  Tab to ask or decide" : "Waiting for your answer  ·  Tab"));
+            ui.CallHud.SetIdleHint(Loc.T(string.IsNullOrEmpty(conv.holdPrompt) ? "Holding the line (Tab to ask or decide)" : "Waiting for your answer (Tab)"));
         }
 
         /// <summary>Put one of the conversation's questions to the holding caller, who breaks off whatever they were filling the wait with.</summary>
@@ -780,7 +780,7 @@ namespace DontCallMe.Flow
             inCall?.SetEnded();
             // Nothing to return to: the "Return to call" bar goes away.
             Phone.CallView = null;
-            ui.Transcript.AddSystem(Loc.F("Call ended · {0}", Phone.CallTimerText));
+            ui.Transcript.AddSystem(Loc.F("Call ended after {0}", Phone.CallTimerText));
             Sfx.Play(Sfx.HangUp, 0.7f);
         }
 
@@ -819,7 +819,7 @@ namespace DontCallMe.Flow
         {
             var card = new EndingCard
             {
-                caller = conv == null || string.IsNullOrEmpty(conv.caller.number) ? title : $"{title} · {conv.caller.number}",
+                caller = conv == null || string.IsNullOrEmpty(conv.caller.number) ? title : $"{title}, {conv.caller.number}",
                 portrait = conv != null ? conv.caller.portrait : caller?.portrait,
                 verdict = Loc.T(ending.verdict == Verdict.GoAlong ? "You went along" : ending.verdict == Verdict.Refuse ? "You refused" : "You checked first"),
                 consequence = ending.consequence,

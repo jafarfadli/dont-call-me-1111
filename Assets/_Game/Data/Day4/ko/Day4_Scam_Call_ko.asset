@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfd03999caeea4a5788ed68a4194a80e, type: 3}
   m_Name: Day4_Scam_Call_ko
   m_EditorClassIdentifier: DontCallMe::DontCallMe.Data.ConversationData
-  title: "4\uC77C\uCC28 \xB7 \uC720\uB098\uC758 \uB3C4\uB09C\uB2F9\uD55C \uAC00\uBC29
+  title: "4\uC77C\uCC28: \uC720\uB098\uC758 \uB3C4\uB09C\uB2F9\uD55C \uAC00\uBC29
     (\uC0AC\uAE30)"
   isScam: 1
   revealAtEnd: 0

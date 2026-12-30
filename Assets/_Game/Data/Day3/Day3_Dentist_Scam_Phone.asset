@@ -27,7 +27,7 @@ MonoBehaviour:
     portrait: pt_dad
   - name: Minjun
     number: 010-3321-5580
-    memo: "Little brother \xB7 Daejeon"
+    memo: Little brother, Daejeon
     portrait: pt_minjun
   - name: Yuna
     number: 010-7780-1123
@@ -35,7 +35,7 @@ MonoBehaviour:
     portrait: pt_yuna
   - name: Landlord Choi
     number: 010-5512-3380
-    memo: "Choi Youngsik \xB7 1F \xB7 rent due on the 7th"
+    memo: Choi Youngsik, 1F, rent due on the 7th
     portrait: pt_landlord
   - name: Manager Han (cafe)
     number: 010-5530-8812
@@ -395,7 +395,7 @@ MonoBehaviour:
       amount: -307000
     - when: Mon 28 Sep 09:00
       counterparty: Mapo City Gas
-      memo: "September gas bill \xB7 auto-pay"
+      memo: September gas bill, auto-pay
       amount: -18420
     - when: Sun 20 Sep 09:00
       counterparty: Hangul Telecom
@@ -407,5 +407,5 @@ MonoBehaviour:
       amount: 486000
     - when: Mon 7 Sep 10:12
       counterparty: CHOI YOUNGSIK
-      memo: "September rent \xB7 Nuri 110-771-209944"
+      memo: September rent, Nuri 110-771-209944
       amount: -450000

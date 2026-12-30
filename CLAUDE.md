@@ -56,7 +56,7 @@ Unity 6000.4.11f1, URP, Input System, UI Toolkit (C# builders plus USS). A first
 - **Voices:** ElevenLabs for all 652 lines and the Story's 124 (`Prototypes/Story/tools/voices.py`) (`ELEVEN` in `Tools/Audio/tts.py`, key in `ELEVENLABS_API_KEY`, the user's Starter plan; `SAY` is the macOS fallback), through a phone-line filter, levelled to -16 LUFS (`tts.py --level` re-levels clips already made). The game's voice ids keep macOS names (`Daniel`, `Tessa`, `Bae Sujin (ko)`…); Training's are roles (`Training: FSS 1332`…). Cast list: `docs/content-guide.md` and the "voice casting" artifact (claude.ai/artifact/BRxjTgR5F7tzPSw42B8hZM).
 - **Music:** loops cut by `Tools/Audio/music_loops.py` from ElevenLabs Music tracks in `Tools/Audio/MusicSource`; the investigation's calm layer is the tense loop low-passed.
 - **Sound effects:** recordings in `Assets/_Game/Audio/Sfx` (licences beside them, `CREDITS.md`), stingers made by `Tools/Audio/stingers.py`, levels by `Tools/Audio/sfx_levels.py` (`levels.json`), built into `Resources/SfxBank` by **Audio → Import Sound Effects**. `Sfx` keeps synthesised sounds for names the bank lacks (ringtone, call tones, the morning's drumroll).
-- **Text:** no emoji, no U+2212 minus, no `é`, no `✓` (they render as boxes; `♥` is fine). Near-black ink on paper, no Regular weights for running text, exact numbers in Nanum Gothic. No pixel art in the UI except portraits. Do not restyle the phone unless asked.
+- **Text:** no emoji, no U+2212 minus, no `é`, no `✓` (they render as boxes; `♥` is fine). No `·` between facts: brackets, a comma, a colon or a gap. Near-black ink on paper, no Regular weights for running text, exact numbers in Nanum Gothic. No pixel art in the UI except portraits. Do not restyle the phone unless asked.
 - **Python:** use `/Library/Frameworks/Python.framework/Versions/Current/bin/python3` (numpy, PIL, fontTools).
 
 ## Rebuild steps (Unity menus under Tools → Don't Call Me)
@@ -109,4 +109,5 @@ for a in DontCallMe DontCallMe.Editor; do $U/Resources/Scripting/NetCoreRuntime/
 - Kept out of git on purpose: `.DS_Store` files, `.vscode/settings.json` (local), `voice-samples/` (November casting samples).
 - `Builds/` holds the 30 Dec builds (dated copies of older ones beside them). itch.io plays the same web build since that day (how to update it: `docs/builds-and-testing.md`).
 - **Nobody has listened by ear** to the new voices, music and sound effects inside the game yet; the Windows build has not been tried on a PC.
+- The Story's chapter 2 is designed, not built (plan §17, last paragraph); it waits for the January test.
 - Next: the January 6–9 tests with the target audience (Training and the Story, both in the game), then tuning.

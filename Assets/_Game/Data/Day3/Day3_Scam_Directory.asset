@@ -18,17 +18,16 @@ MonoBehaviour:
     holder: JEONG MIRAN
     note: Personal account, opened 3 weeks ago
     reports:
-    - "4 Oct \xB7 \"Said he was from the Nuri Bank protection team. I sent 2,000,000
-      won.\""
-    - "29 Sep \xB7 \"Protected account story. The money was gone in minutes.\""
+    - '4 Oct: "Said he was from the Nuri Bank protection team. I sent 2,000,000 won."'
+    - '29 Sep: "Protected account story. The money was gone in minutes."'
   - bank: Hanbit Bank
     number: 620-339-104772
     holder: HAN SUNGMIN
     note: Personal account, opened 5 days ago
     reports:
-    - "5 Oct \xB7 \"Paid a 'gas bill' into this account. The gas company knew nothing
-      about it.\""
-    - "4 Oct \xB7 \"'Collection account' of a fake billing team.\""
+    - '5 Oct: "Paid a ''gas bill'' into this account. The gas company knew nothing
+      about it."'
+    - '4 Oct: "''Collection account'' of a fake billing team."'
   - bank: Nuri Bank
     number: 110-302-558814
     holder: KIM JIWOO
@@ -60,22 +59,22 @@ MonoBehaviour:
     note: Internet phone (070), opened 9 days ago
     official: 0
     reports:
-    - "5 Oct \xB7 \"Nuri Bank 'account protection team'. Wanted my savings moved.\""
-    - "5 Oct \xB7 \"Knew the last digits of my account. Very convincing.\""
-    - "4 Oct \xB7 \"Told me to stay on the line and not tell anyone.\""
-    - "3 Oct \xB7 \"Second call this week. Another name, the same story.\""
-    - "2 Oct \xB7 \"Hung up on me when I said I'd ring the bank myself.\""
-    - "1 Oct \xB7 \"Scam. Hung up.\""
-    - "30 Sep \xB7 \"Bank impersonation.\""
+    - '5 Oct: "Nuri Bank ''account protection team''. Wanted my savings moved."'
+    - '5 Oct: "Knew the last digits of my account. Very convincing."'
+    - '4 Oct: "Told me to stay on the line and not tell anyone."'
+    - '3 Oct: "Second call this week. Another name, the same story."'
+    - '2 Oct: "Hung up on me when I said I''d ring the bank myself."'
+    - '1 Oct: "Scam. Hung up."'
+    - '30 Sep: "Bank impersonation."'
   - number: 010-7359-2046
     owner: Not registered
     note: Prepaid phone, opened 3 days ago
     official: 0
     reports:
-    - "5 Oct \xB7 \"Said my gas would be cut off today. Wanted a transfer.\""
-    - "5 Oct \xB7 \"'Mapo City Gas billing team'. The real company never calls.\""
-    - "4 Oct \xB7 \"Unpaid bill story, account in a man's name.\""
-    - "3 Oct \xB7 \"Scam. Hung up.\""
+    - '5 Oct: "Said my gas would be cut off today. Wanted a transfer."'
+    - '5 Oct: "''Mapo City Gas billing team''. The real company never calls."'
+    - '4 Oct: "Unpaid bill story, account in a man''s name."'
+    - '3 Oct: "Scam. Hung up."'
   - number: 02-555-0181
     owner: Mapo City Gas customer centre
     note: The number printed on the gas bill

@@ -221,7 +221,7 @@ namespace DontCallMe.UI
             head.Add(stamp);
             var titles = UIKit.Div("grow");
             titles.Add(UIKit.Text(info.title, "training-card__title"));
-            titles.Add(UIKit.Text(info.outcomePoints != 0 ? info.outcome + "  ·  " + Points(info.outcomePoints) : info.outcome,
+            titles.Add(UIKit.Text(info.outcomePoints != 0 ? $"{info.outcome} ({Points(info.outcomePoints)})" : info.outcome,
                                   "debrief__outcome", info.good ? "t-green" : "t-red"));
             head.Add(titles);
             var total = UIKit.Div("debrief__total");
@@ -388,7 +388,7 @@ namespace DontCallMe.UI
                 var weak = UIKit.Div("results__weak");
                 weak.Add(UIKit.Text(Loc.F(r.weakestFailed ? "Weakest: {0}" : "Most red flags missed: {0}", r.weakest), "results__weak-kind"));
                 if (TrainingRules.Valid(r.weakestRule))
-                    weak.Add(UIKit.Balanced(UIKit.Text(Loc.F("Rule {0}", r.weakestRule) + "  ·  " + TrainingRules.Text(r.weakestRule), "results__weak-rule")));
+                    weak.Add(UIKit.Balanced(UIKit.Text(Loc.F("Rule {0}", r.weakestRule) + ": " + TrainingRules.Text(r.weakestRule), "results__weak-rule")));
                 box.Add(weak);
             }
             box.Add(UIKit.Text(Loc.T("BEFORE THE NEXT REAL CALL"), "section", "debrief__whose"));

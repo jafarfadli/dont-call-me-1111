@@ -27,7 +27,7 @@ MonoBehaviour:
     portrait: pt_dad
   - name: "\uBBFC\uC900\uC774"
     number: 010-3321-5580
-    memo: "\uB0A8\uB3D9\uC0DD \xB7 \uB300\uC804"
+    memo: "\uB0A8\uB3D9\uC0DD, \uB300\uC804"
     portrait: pt_minjun
   - name: "\uC720\uB098"
     number: 010-7780-1123
@@ -35,7 +35,7 @@ MonoBehaviour:
     portrait: pt_yuna
   - name: "\uC9D1\uC8FC\uC778 \uCD5C \uC0AC\uC7A5\uB2D8"
     number: 010-5512-3380
-    memo: "\uCD5C\uC601\uC2DD \xB7 1\uCE35 \xB7 \uC6D4\uC138 \uB9E4\uB2EC 7\uC77C"
+    memo: "\uCD5C\uC601\uC2DD, 1\uCE35, \uC6D4\uC138 \uB9E4\uB2EC 7\uC77C"
     portrait: pt_landlord
   - name: "\uD55C \uB9E4\uB2C8\uC800 (\uCE74\uD398)"
     number: 010-5530-8812
@@ -93,7 +93,7 @@ MonoBehaviour:
       when: "\uC624\uB298 10:02"
       text: "[\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4] \uD574\uC678 \uD0DD\uBC30
         HX-5520-1183-KR\uC774 \uC778\uCC9C\uC138\uAD00\uC5D0 \uBCF4\uB958\uB418\uC5C8\uC2B5\uB2C8\uB2E4:
-        \uAD00\uC138\xB7\uBD80\uAC00\uC138 56,600\uC6D0. \uC624\uB298 17:00\uAE4C\uC9C0
+        \uAD00\uC138\uC640 \uBD80\uAC00\uC138 56,600\uC6D0. \uC624\uB298 17:00\uAE4C\uC9C0
         \uAC00\uC0C1\uACC4\uC88C \uB204\uB9AC\uC740\uD589 5620-44-018830 (\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4(\uAD00\uC138))\uB85C
         \uB0A9\uBD80\uD574 \uC8FC\uC138\uC694. \uD1B5\uAD00\uD300\uC774 1588-5520\uC73C\uB85C
         \uC5F0\uB77D\uB4DC\uB9B4 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
@@ -129,9 +129,10 @@ MonoBehaviour:
     - sender: "\uC54C\uB9AC\uC2A4\uD0C0"
       avatar: av_shop
       when: "\uC5B4\uC81C 21:05"
-      text: "\uBAA8\uB2C8\uD130\uAC00 \uD55C\uAD6D\uC5D0 \uB3C4\uCC29\uD588\uC2B5\uB2C8\uB2E4.\n\uAD00\uC138\xB7\uBD80\uAC00\uC138:
-        \uBBF8\uD3EC\uD568. \uBBF8\uD654 150\uB2EC\uB7EC\uAC00 \uB118\uB294 \uC8FC\uBB38\uC740
-        \uB3C4\uCC29 \uC2DC \uD0DD\uBC30\uC0AC\uB97C \uD1B5\uD574 \uBD80\uACFC\uB429\uB2C8\uB2E4."
+      text: "\uBAA8\uB2C8\uD130\uAC00 \uD55C\uAD6D\uC5D0 \uB3C4\uCC29\uD588\uC2B5\uB2C8\uB2E4.\n\uAD00\uC138\uC640
+        \uBD80\uAC00\uC138: \uBBF8\uD3EC\uD568. \uBBF8\uD654 150\uB2EC\uB7EC\uAC00
+        \uB118\uB294 \uC8FC\uBB38\uC740 \uB3C4\uCC29 \uC2DC \uD0DD\uBC30\uC0AC\uB97C
+        \uD1B5\uD574 \uBD80\uACFC\uB429\uB2C8\uB2E4."
       outgoing: 0
       photo: 
       photoCaption: 
@@ -439,7 +440,7 @@ MonoBehaviour:
       amount: -307000
     - when: "9\uC6D4 28\uC77C 09:00"
       counterparty: "\uB9C8\uD3EC\uB3C4\uC2DC\uAC00\uC2A4"
-      memo: "9\uC6D4 \uAC00\uC2A4 \uC694\uAE08 \xB7 \uC790\uB3D9\uC774\uCCB4"
+      memo: "9\uC6D4 \uAC00\uC2A4 \uC694\uAE08, \uC790\uB3D9\uC774\uCCB4"
       amount: -18420
     - when: "9\uC6D4 20\uC77C 09:00"
       counterparty: "\uD55C\uAE00\uD154\uB808\uCF64"
@@ -451,5 +452,5 @@ MonoBehaviour:
       amount: 486000
     - when: "9\uC6D4 7\uC77C 10:12"
       counterparty: "\uCD5C\uC601\uC2DD"
-      memo: "9\uC6D4 \uC6D4\uC138 \xB7 \uB204\uB9AC 110-771-209944"
+      memo: "9\uC6D4 \uC6D4\uC138, \uB204\uB9AC 110-771-209944"
       amount: -450000

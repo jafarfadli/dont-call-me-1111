@@ -16,7 +16,7 @@ MonoBehaviour:
   tutorial: 1
   dateLabel: Monday 5 October
   weekday: Mon
-  shortLabel: "Day 0 \xB7 Mon 5 Oct"
+  shortLabel: Day 0   Mon 5 Oct
   place: Mangwon-dong, Seoul
   startTime: 14:10
   intro: 'A holiday Monday, your first autumn living on your own. This first call
@@ -155,12 +155,12 @@ MonoBehaviour:
       claim: company
       also: []
       place: 1
-      key: "Gas bill \xB7 September|Customer centre"
+      key: Gas bill (September)|Customer centre
     - id: bill_paid
       claim: unpaid
       also: []
       place: 1
-      key: "Gas bill \xB7 September|Paid"
+      key: Gas bill (September)|Paid
     - id: tx_gas
       claim: unpaid
       also: []
@@ -272,4 +272,4 @@ MonoBehaviour:
     ruleSource: Seoul Daily, 6 Oct
   echoes: []
   nextDateLabel: Tuesday 6 October
-  builtWith: 26
+  builtWith: 27

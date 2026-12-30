@@ -55,7 +55,7 @@ MonoBehaviour:
     - title: HANBIT ACADEMY
       text: TOEIC weekend class, 30% off for students. 02-555-0166
   drawer:
-  - title: "Lease contract \xB7 Unit 302"
+  - title: Lease contract (Unit 302)
     kind: 0
     issuer: Mangwon Heights
     fields:
@@ -98,12 +98,12 @@ MonoBehaviour:
       No smoking inside the unit.'
     stamp: 
     image: {fileID: 0}
-  - title: "Gas bill \xB7 September"
+  - title: Gas bill (September)
     kind: 1
     issuer: Mapo City Gas
     fields:
     - label: Customer
-      value: "Kim Jiwoo \xB7 Mangwon Heights 302"
+      value: Kim Jiwoo, Mangwon Heights 302
       isFact: 0
       factKind: 6
     - label: Amount
@@ -142,7 +142,7 @@ MonoBehaviour:
       1588-5520.'
     stamp: 
     image: {fileID: 0}
-  - title: "Receipt \xB7 5 Oct"
+  - title: Receipt (5 Oct)
     kind: 2
     issuer: DAILY 24 Mangwon
     fields:
@@ -158,7 +158,7 @@ MonoBehaviour:
     stamp: 
     image: {fileID: 2800000, guid: c000f9c1281a04bc39bbbcf431f2acba, type: 3}
   calendar:
-    title: "Wall calendar \xB7 October"
+    title: Wall calendar (October)
     image: {fileID: 2800000, guid: 25ea0bb3b624744ddbc8a5694a1d99cd, type: 3}
     todayLabel: 'Today: Thursday 8 October'
     today: 8
@@ -175,7 +175,7 @@ MonoBehaviour:
         it comes off the bill'
     - day: 9
       label: Fri 9
-      text: "Hangul Day \xB7 Yuna in Fukuoka till Sun"
+      text: Hangul Day, Yuna in Fukuoka till Sun
     - day: 13
       label: Tue 13
       text: Midterms start

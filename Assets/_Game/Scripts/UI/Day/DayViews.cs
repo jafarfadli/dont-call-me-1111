@@ -35,7 +35,7 @@ namespace DontCallMe.UI
                 inner.Add(UIKit.Text(Loc.T("TUTORIAL"), "daycard__tag"));
             inner.Add(UIKit.Div("daycard__rule"));
             inner.Add(UIKit.Text(day.dateLabel, "daycard__date"));
-            inner.Add(UIKit.Text($"{day.startTime}  ·  {day.place}", "daycard__place"));
+            inner.Add(UIKit.Text($"{day.place}, {day.startTime}", "daycard__place"));
             if (day.level > 0)
             {
                 // How hard today is: filled stars out of DayData.TopLevel.
@@ -112,13 +112,13 @@ namespace DontCallMe.UI
             var who = UIKit.Div("grow");
             who.Add(UIKit.Text(Loc.T("CASE OPENED"), "section"));
             who.Add(UIKit.Text(info.caseTitle, "case-file__title"));
-            who.Add(UIKit.Text($"{callerTitle} · {caller.number}", "case-file__caller"));
+            who.Add(UIKit.Text($"{callerTitle}, {caller.number}", "case-file__caller"));
             head.Add(who);
             card.Add(head);
 
             card.Add(Row(Loc.T("Says they are"), info.claimedIdentity));
             card.Add(Row(Loc.T("Wants you to"), info.ask));
-            card.Add(Row(Loc.T("Deadline"), string.IsNullOrEmpty(info.deadlineReason) ? info.deadline : $"{info.deadline} · {info.deadlineReason}", "case-file__value--red"));
+            card.Add(Row(Loc.T("Deadline"), string.IsNullOrEmpty(info.deadlineReason) ? info.deadline : $"{info.deadline}, {info.deadlineReason}", "case-file__value--red"));
 
             var job = UIKit.Div("case-file__job");
             job.Add(UIKit.Text(Loc.T("YOUR JOB"), "case-file__job-title"));
@@ -161,7 +161,7 @@ namespace DontCallMe.UI
     }
 
     /// <summary>
-    /// The caller's deadline under the clock: "17:00 · 12 min left" and a draining bar. Amber at
+    /// The caller's deadline under the clock: "17:00" and "12 min left" and a draining bar. Amber at
     /// half time, red and pulsing in the last quarter.
     /// </summary>
     public class DeadlineView

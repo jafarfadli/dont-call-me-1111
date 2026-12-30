@@ -16,7 +16,7 @@ MonoBehaviour:
   tutorial: 0
   dateLabel: "10\uC6D4 6\uC77C \uD654\uC694\uC77C"
   weekday: "\uD654\uC694\uC77C"
-  shortLabel: "1\uC77C\uCC28 \xB7 10\uC6D4 6\uC77C (\uD654)"
+  shortLabel: "1\uC77C\uCC28   10\uC6D4 6\uC77C (\uD654)"
   place: "\uC11C\uC6B8 \uB9C8\uD3EC\uAD6C \uB9DD\uC6D0\uB3D9"
   startTime: 16:20
   intro: "\uC624\uB298 \uC218\uC5C5\uC740 \uB05D\uB0AC\uB2E4. \uBC29\uC740 \uC870\uC6A9\uD558\uACE0,
@@ -921,4 +921,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: "10\uC6D4 7\uC77C \uC218\uC694\uC77C"
-  builtWith: 26
+  builtWith: 27

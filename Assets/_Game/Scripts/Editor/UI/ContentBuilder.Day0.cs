@@ -36,7 +36,7 @@ namespace DontCallMe.Editor.UI
             n.body = new List<string>
             {
                 L("Callers claiming to be from gas, power and phone companies are telling residents of Mapo that a bill is unpaid, and that the service will be cut off within hours unless they transfer the money at once.",
-                  "가스·전기·통신 회사를 사칭해 마포 주민들에게 '요금이 미납됐다'며 당장 이체하지 않으면 몇 시간 안에 공급이 끊긴다고 속이는 전화가 잇따르고 있다."),
+                  "가스, 전기, 통신 회사를 사칭해 마포 주민들에게 '요금이 미납됐다'며 당장 이체하지 않으면 몇 시간 안에 공급이 끊긴다고 속이는 전화가 잇따르고 있다."),
                 L("The amounts are real, often taken from leaked customer lists. The account is not: it belongs to a stranger, and the money is gone within minutes.",
                   "금액은 유출된 고객 명단에서 가져온 진짜 금액인 경우가 많다. 하지만 계좌는 가짜다. 모르는 사람의 계좌이고, 돈은 몇 분 만에 사라진다."),
                 L("\"We never phone a customer to collect a bill, and never on a holiday,\" a Mapo City Gas spokesperson said. \"Look at your bill and your bank history, and look up who owns the number and the account. On CheckFirst (checkfirst.kr) that takes two minutes.\"",
@@ -44,7 +44,7 @@ namespace DontCallMe.Editor.UI
             };
             n.warningTitle = L("WARNING: nobody collects a bill by phone", "경고: 전화로 요금을 받는 곳은 없다");
             n.warningText = L("A gas, power or phone company sends a bill. It does not phone you for a transfer. Before you pay a caller, check who owns the number and the account, what your own bill and your bank history say, and what people you know have written.",
-                              "가스·전기·통신 회사는 고지서를 보낸다. 전화로 이체를 요구하지 않는다. 돈을 보내기 전에 그 번호와 계좌의 주인이 누구인지, 내 고지서와 은행 내역은 뭐라고 하는지, 아는 사람들이 뭐라고 썼는지 확인하라.");
+                              "가스, 전기, 통신 회사는 고지서를 보낸다. 전화로 이체를 요구하지 않는다. 돈을 보내기 전에 그 번호와 계좌의 주인이 누구인지, 내 고지서와 은행 내역은 뭐라고 하는지, 아는 사람들이 뭐라고 썼는지 확인하라.");
             n.local = new List<NewsItem>
             {
                 new NewsItem { title = L("Holiday today", "오늘은 대체공휴일"), text = L("Banks, public offices and customer centres are closed for the substitute holiday. They open again on Tuesday.", "은행, 관공서, 고객센터는 대체공휴일로 쉰다. 화요일에 다시 문을 연다.") },
@@ -189,7 +189,7 @@ namespace DontCallMe.Editor.UI
         static ConversationData Day0Call()
         {
             var c = ScriptableObject.CreateInstance<ConversationData>();
-            c.title = L("Day 0 · The unpaid gas bill (tutorial)", "0일차 · 미납 가스 요금 (튜토리얼)");
+            c.title = L("Day 0: The unpaid gas bill (tutorial)", "0일차: 미납 가스 요금 (튜토리얼)");
             c.isScam = true;
             c.revealAtEnd = false;
             c.caller = new CallerInfo { displayName = L("Team Leader Baek", "백 팀장"), number = GasScamNumber, inContacts = false, portrait = "pt_billing", voice = VoiceBilling };

@@ -16,7 +16,7 @@ MonoBehaviour:
   tutorial: 0
   dateLabel: Tuesday 6 October
   weekday: Tue
-  shortLabel: "Day 1 \xB7 Tue 6 Oct"
+  shortLabel: Day 1   Tue 6 Oct
   place: Mangwon-dong, Seoul
   startTime: 16:20
   intro: Classes are over for the day, the room is quiet, and your phone is on the
@@ -819,4 +819,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Wednesday 7 October
-  builtWith: 26
+  builtWith: 27

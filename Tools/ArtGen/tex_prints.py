@@ -230,7 +230,7 @@ def newspaper(w=1024, h=1400, headline=None, subhead="Fake \"bank staff\" ask fo
     small = cv.font("Georgia.ttf", 17)
     if ko:
         cv.text((m, m + 106), date_ko, gothic(cv, 17), NEWS_INK)
-        cv.text((w / 2, m + 106), "망원 · 마포 · 서울", gothic(cv, 17), NEWS_INK, anchor="ma")
+        cv.text((w / 2, m + 106), "서울 마포 망원", gothic(cv, 17), NEWS_INK, anchor="ma")
     else:
         cv.text((m, m + 106), date_en, small, NEWS_INK)
         cv.text((w / 2, m + 106), date_ko, gothic(cv, 17), NEWS_INK, anchor="ma")
@@ -298,8 +298,8 @@ def newspaper(w=1024, h=1400, headline=None, subhead="Fake \"bank staff\" ask fo
     ay = h - 130
     cv.rect(m, ay, w - m, h - m, outline=NEWS_INK, width=2.5)
     cv.text((m + 150, ay + 12), "치킨 배달 CHICKEN 24H", gothic(cv, 38, True), NEWS_INK)
-    cv.text((m + 150, ay + 60), "바삭 & 간장마늘 · 2만 원 이상 무료 배달 · 02-555-0147" if ko else
-            "Crispy & soy garlic · Free delivery over 20,000 won · 02-555-0147", gothic(cv, 18) if ko else cv.font("Georgia.ttf", 18),
+    cv.text((m + 150, ay + 60), "바삭 & 간장마늘, 2만 원 이상 무료 배달, 02-555-0147" if ko else
+            "Crispy & soy garlic, free delivery over 20,000 won, 02-555-0147", gothic(cv, 18) if ko else cv.font("Georgia.ttf", 18),
             NEWS_INK)
     # Drumstick logo.
     fx, fy, ang = m + 72, ay + 46, -0.6
@@ -403,11 +403,11 @@ def calendar_image(w=768, h=1152, lang="en", dentist_moved_to=None):
     cv.text((w / 2, 36), "행복약국  HAPPY PHARMACY", gothic(cv, 30, True), (250, 244, 228), anchor="mm")
     art = sun_moon_peaks(w - 60, 400)
     cv.img.paste(art.resize(((w - 60) * cv.ss, 400 * cv.ss), Image.LANCZOS), (30 * cv.ss, 90 * cv.ss))
-    cv.text((w / 2, 505), "서울시 마포구 성미산로 12  ·  02-555-0118  ·  약은 약사에게", gothic(cv, 14), INK, anchor="ma")
+    cv.text((w / 2, 505), "서울시 마포구 성미산로 12   02-555-0118   약은 약사에게", gothic(cv, 14), INK, anchor="ma")
     cv.text((40, 530), "10", cv.font("Arial Black.ttf", 64), red)
     cv.text((140, 548), "OCTOBER", cv.font("Arial Black.ttf", 30), INK)
     cv.text((w - 40, 548), "2026", cv.font("Arial Black.ttf", 30), INK, anchor="ra")
-    cv.text((140, 590), "시월  ·  음력 8월 - 9월", gothic(cv, 16), INK)
+    cv.text((140, 590), "시월 (음력 8월 - 9월)", gothic(cv, 16), INK)
     days = ["일", "월", "화", "수", "목", "금", "토"]
     gx0, gy0 = 30, 640
     cw, chh = (w - 60) / 7, 88
@@ -650,7 +650,7 @@ def labels_image(lang="en"):
     cv.rect(x0, y0 + 360, x1, y1, fill=hexc("E9C04E"))
     cv.text((cx, y0 + 120), "라면", gothic(cv, 120, True), cream, anchor="mm")
     cv.text((cx, y0 + 232), "HOT & SPICY RAMYUN", cv.font("Arial Black.ttf", 30), cream, anchor="mm")
-    cv.text((cx, y0 + 290), "매운맛 · 65g", gothic(cv, 26, True), cream, anchor="mm")
+    cv.text((cx, y0 + 290), "매운맛 65g", gothic(cv, 26, True), cream, anchor="mm")
     cv.ellipse(cx, y0 + 430, 120, 40, fill=hexc("F2EAD8"), outline=INK, width=3)
     for k in range(9):
         cv.line([(cx - 96 + k * 22, y0 + 410), (cx - 86 + k * 22, y0 + 435), (cx - 96 + k * 22, y0 + 450)], hexc("E0B45A"), 5)
@@ -794,13 +794,13 @@ def posters_image(lang="en"):
         cv.text((x0 + 256, 636), "비 오는", cv.font(POSTER_KO, 104), hexc("2F3A52"), anchor="mm")
         cv.text((x0 + 256, 736), "계절", cv.font(POSTER_KO, 104), hexc("2F3A52"), anchor="mm")
         cv.text((x0 + 256, 826), "홍대 단독 공연", gothic(cv, 32, True), hexc("C8453A"), anchor="mm")
-        cv.text((x0 + 256, 874), "2026. 11. 7. 토  19:00  ·  파도홀", gothic(cv, 19, True), INK, anchor="mm")
+        cv.text((x0 + 256, 874), "2026. 11. 7. 토  19:00  파도홀", gothic(cv, 19, True), INK, anchor="mm")
         cv.text((x0 + 256, 922), "THE RAINY SEASONS", cv.font("DIN Condensed Bold.ttf", 30), INK, anchor="mm")
     else:
         cv.text((x0 + 256, 640), "THE RAINY", cv.font("DIN Condensed Bold.ttf", 96), hexc("2F3A52"), anchor="mm")
         cv.text((x0 + 256, 730), "SEASONS", cv.font("DIN Condensed Bold.ttf", 96), hexc("2F3A52"), anchor="mm")
         cv.text((x0 + 256, 820), "LIVE IN HONGDAE", cv.font("Arial Black.ttf", 30), hexc("C8453A"), anchor="mm")
-        cv.text((x0 + 256, 870), "2026.11.07  SAT  19:00  ·  PADO HALL", cv.font("Arial Bold.ttf", 16), INK, anchor="mm")
+        cv.text((x0 + 256, 870), "2026.11.07  SAT  19:00  PADO HALL", cv.font("Arial Bold.ttf", 16), INK, anchor="mm")
         cv.text((x0 + 256, 920), "비 오는 계절 단독 공연", gothic(cv, 22, True), INK, anchor="mm")
     # 2: retro movie poster
     x0 = 512
@@ -845,10 +845,10 @@ def posters_image(lang="en"):
         cv.ellipse(x0 + 90 + k * 90, 852, 12, 6, fill=hexc("5E8A4E"), rot=-0.5)
     if korean:
         cv.text((x0 + 256, 116), "제주", cv.font(POSTER_KO, 138), hexc("2F3A52"), anchor="mm")
-        cv.text((x0 + 256, 960), "JEJU · 바람의 섬", gothic(cv, 30, True), hexc("F2ECDD"), anchor="mm")
+        cv.text((x0 + 256, 960), "JEJU, 바람의 섬", gothic(cv, 30, True), hexc("F2ECDD"), anchor="mm")
     else:
         cv.text((x0 + 256, 110), "JEJU", cv.font("Arial Black.ttf", 110), hexc("2F3A52"), anchor="mm")
-        cv.text((x0 + 256, 960), "제주 · ISLAND OF WIND", gothic(cv, 28, True), hexc("F2ECDD"), anchor="mm")
+        cv.text((x0 + 256, 960), "제주, ISLAND OF WIND", gothic(cv, 28, True), hexc("F2ECDD"), anchor="mm")
     # 4: class timetable
     x0 = 1536
     cv.rect(x0, 0, x0 + 512, h, fill=hexc("F6F1E4"))

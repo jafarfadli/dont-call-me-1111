@@ -370,7 +370,7 @@ namespace DontCallMe.Flow
             var ring = UIKit.Div("flag-ring", good ? null : "flag-ring--wrong");
             ring.pickingMode = PickingMode.Ignore;
             h.bubble.Add(ring);
-            string text = (h.points > 0 ? "+" : "") + h.points.ToString(System.Globalization.CultureInfo.InvariantCulture) + (good ? "  ·  " + Loc.F("{0:0.0} s", h.seconds) : "");
+            string text = (h.points > 0 ? "+" : "") + h.points.ToString(System.Globalization.CultureInfo.InvariantCulture) + (good ? $" ({Loc.F("{0:0.0} s", h.seconds)})" : "");
             var tag = UIKit.Text(text, "flag-tag", good ? "flag-tag--good" : "flag-tag--bad");
             tag.pickingMode = PickingMode.Ignore;
             h.bubble.Add(tag);

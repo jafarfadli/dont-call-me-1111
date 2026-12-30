@@ -16,7 +16,7 @@ MonoBehaviour:
   tutorial: 1
   dateLabel: "10\uC6D4 5\uC77C \uC6D4\uC694\uC77C"
   weekday: "\uC6D4\uC694\uC77C"
-  shortLabel: "0\uC77C\uCC28 \xB7 10\uC6D4 5\uC77C (\uC6D4)"
+  shortLabel: "0\uC77C\uCC28   10\uC6D4 5\uC77C (\uC6D4)"
   place: "\uC11C\uC6B8 \uB9C8\uD3EC\uAD6C \uB9DD\uC6D0\uB3D9"
   startTime: 14:10
   intro: "\uC6D4\uC694\uC77C \uB300\uCCB4\uACF5\uD734\uC77C, \uD63C\uC790 \uC0B4\uBA70
@@ -178,12 +178,12 @@ MonoBehaviour:
       claim: company
       also: []
       place: 1
-      key: "\uB3C4\uC2DC\uAC00\uC2A4 \uACE0\uC9C0\uC11C \xB7 9\uC6D4|\uACE0\uAC1D\uC13C\uD130"
+      key: "9\uC6D4 \uB3C4\uC2DC\uAC00\uC2A4 \uACE0\uC9C0\uC11C|\uACE0\uAC1D\uC13C\uD130"
     - id: bill_paid
       claim: unpaid
       also: []
       place: 1
-      key: "\uB3C4\uC2DC\uAC00\uC2A4 \uACE0\uC9C0\uC11C \xB7 9\uC6D4|\uB0A9\uBD80"
+      key: "9\uC6D4 \uB3C4\uC2DC\uAC00\uC2A4 \uACE0\uC9C0\uC11C|\uB0A9\uBD80"
     - id: tx_gas
       claim: unpaid
       also: []
@@ -309,4 +309,4 @@ MonoBehaviour:
     ruleSource: "\uC11C\uC6B8\uB370\uC77C\uB9AC, 10\uC6D4 6\uC77C"
   echoes: []
   nextDateLabel: "10\uC6D4 6\uC77C \uD654\uC694\uC77C"
-  builtWith: 26
+  builtWith: 27

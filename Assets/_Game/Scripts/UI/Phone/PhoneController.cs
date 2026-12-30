@@ -330,7 +330,7 @@ namespace DontCallMe.UI
             returnBar.Hide(!showReturn);
             content.EnableInClassList("phone__content--return", showReturn);
             if (showReturn)
-                returnLabel.text = Loc.T("Return to call") + $"  ·  {CallTimerText}";
+                returnLabel.text = Loc.T("Return to call") + $" ({CallTimerText})";
         }
 
         void UpdateChrome()

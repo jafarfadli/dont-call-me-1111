@@ -18,7 +18,7 @@ namespace DontCallMe.UI
             Root = UIKit.Div("menu-card", "paper", "credits");
             Root.Add(UIKit.Text(Loc.T("CREDITS"), "menu-card__title"));
             Root.Add(UIKit.Div("rule"));
-            Root.Add(Row(Loc.T("Made by"), "Don't Call Me Team  ·  JF  ·  DT  ·  YK  ·  JH", true));
+            Root.Add(Row(Loc.T("Made by"), "Don't Call Me Team (JF  DT  YK  JH)", true));
             Root.Add(Row(Loc.T("Voices and music"), Loc.T("Made with ElevenLabs")));
             Root.Add(Row(Loc.T("Sound effects"), Loc.T("ElevenLabs, Kenney (kenney.nl), and from Freesound: C-V, deleted_user_2104797, Geoff-Bremner-Audio, guidofm, OwlStorm, silencyo, swidmark, Vrymaa (all CC0)")));
             Root.Add(Row(Loc.T("Fonts"), Loc.T("Do Hyeon, Nanum Gothic, Nanum Myeongjo, Gaegu, DM Serif Display, Crimson Text (SIL Open Font License)")));

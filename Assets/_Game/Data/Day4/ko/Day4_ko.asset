@@ -16,7 +16,7 @@ MonoBehaviour:
   tutorial: 0
   dateLabel: "10\uC6D4 9\uC77C \uAE08\uC694\uC77C"
   weekday: "\uAE08\uC694\uC77C"
-  shortLabel: "4\uC77C\uCC28 \xB7 10\uC6D4 9\uC77C (\uAE08)"
+  shortLabel: "4\uC77C\uCC28   10\uC6D4 9\uC77C (\uAE08)"
   place: "\uC11C\uC6B8 \uB9C8\uD3EC\uAD6C \uB9DD\uC6D0\uB3D9"
   startTime: 16:20
   intro: "\uD55C\uAE00\uB0A0\uC774\uB77C \uC218\uC5C5\uC774 \uC5C6\uB2E4. \uC720\uB098\uB294
@@ -133,7 +133,7 @@ MonoBehaviour:
       claim: stolen
       also: []
       place: 2
-      key: "\uD55C\uAE00\uB0A0 \xB7 \uC720\uB098 \uC77C\uC694\uC77C\uAE4C\uC9C0 \uD6C4\uCFE0\uC624\uCE74"
+      key: "\uD55C\uAE00\uB0A0, \uC720\uB098 \uC77C\uC694\uC77C\uAE4C\uC9C0 \uD6C4\uCFE0\uC624\uCE74"
     - id: contact_yuna
       claim: yuna
       also: []
@@ -355,7 +355,7 @@ MonoBehaviour:
       claim: stolen
       also: []
       place: 2
-      key: "\uD55C\uAE00\uB0A0 \xB7 \uC720\uB098 \uC77C\uC694\uC77C\uAE4C\uC9C0 \uD6C4\uCFE0\uC624\uCE74"
+      key: "\uD55C\uAE00\uB0A0, \uC720\uB098 \uC77C\uC694\uC77C\uAE4C\uC9C0 \uD6C4\uCFE0\uC624\uCE74"
     - id: contact_yuna
       claim: yuna
       also: []
@@ -1059,7 +1059,7 @@ MonoBehaviour:
     sender: 
     avatar: 
     when: "\uC218\uC694\uC77C 15:10"
-    title: "10\uC6D4 \uC6D4\uC138 \xB7 \uB204\uB9AC 110-771-209944"
+    title: "10\uC6D4 \uC6D4\uC138, \uB204\uB9AC 110-771-209944"
     text: 
     amount: -450000
     outgoing: 0
@@ -1296,7 +1296,7 @@ MonoBehaviour:
     sender: 
     avatar: 
     when: "\uC218\uC694\uC77C 18:30"
-    title: "\uBBFC\uC900\uC774 \uD3F0 \uC218\uB9AC\uBE44 \xB7 \uD55C\uBE5B 620-204-771035"
+    title: "\uBBFC\uC900\uC774 \uD3F0 \uC218\uB9AC\uBE44, \uD55C\uBE5B 620-204-771035"
     text: 
     amount: -280000
     outgoing: 0
@@ -1679,7 +1679,7 @@ MonoBehaviour:
     sender: 
     avatar: 
     when: "\uC218\uC694\uC77C 08:20"
-    title: "\uCC29\uC624 \uC785\uAE08 \uBC18\uD658 \xB7 \uD55C\uBE5B 620-481-207356"
+    title: "\uCC29\uC624 \uC785\uAE08 \uBC18\uD658, \uD55C\uBE5B 620-481-207356"
     text: 
     amount: -540000
     outgoing: 0
@@ -1776,4 +1776,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: "10\uC6D4 10\uC77C \uD1A0\uC694\uC77C"
-  builtWith: 26
+  builtWith: 27

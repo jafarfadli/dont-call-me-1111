@@ -73,15 +73,15 @@ namespace DontCallMe.Editor.UI
             {
                 AddChat(phone, VillaChat, 7, "13:40", Landlord, "pt_landlord", fixing);
                 AddChat(phone, VillaChat, 7, "15:52", Landlord, "pt_landlord", fixedIt);
-                directory.accounts.Add(new DirAccount { bank = bank, number = account, holder = L("SEO JIYEON", "서지연"), note = L("Personal account, opened 12 days ago", "개인 계좌 · 개설 12일") });
-                directory.numbers.Add(new DirNumber { number = Day2ScamNumber, owner = L("Not registered", "미등록"), note = L("Prepaid phone, opened 6 days ago", "선불폰 · 개통 6일") });
+                directory.accounts.Add(new DirAccount { bank = bank, number = account, holder = L("SEO JIYEON", "서지연"), note = L("Personal account, opened 12 days ago", "개인 계좌, 개설 12일") });
+                directory.numbers.Add(new DirNumber { number = Day2ScamNumber, owner = L("Not registered", "미등록"), note = L("Prepaid phone, opened 6 days ago", "선불폰, 개통 6일") });
             }
             else
             {
                 AddChat(phone, VillaChat, 7, "08:10", Landlord, "pt_landlord", inHospital);
                 AddChat(phone, VillaChat, 7, "08:42", L("201", "201호"), "pt_unknown", RentGetWell);
                 Note(room, 7, hospitalNote);
-                directory.accounts.Add(new DirAccount { bank = bank, number = account, holder = L("CHOI HYUNWOO", "최현우"), note = L("Personal account, opened 2016", "개인 계좌 · 2016년 개설") });
+                directory.accounts.Add(new DirAccount { bank = bank, number = account, holder = L("CHOI HYUNWOO", "최현우"), note = L("Personal account, opened 2016", "개인 계좌, 2016년 개설") });
             }
 
             string number = scam ? Day2ScamNumber : Day2LegitNumber;
@@ -155,7 +155,7 @@ namespace DontCallMe.Editor.UI
                                         : L("one one zero, seven seven one, two zero two three five eight", "일일공, 칠칠일, 이공이삼오팔");
 
             var c = ScriptableObject.CreateInstance<ConversationData>();
-            c.title = scam ? L("Day 2 · The new rent account (H3, scam)", "2일차 · 새 월세 계좌 (H3, 사기)") : L("Day 2 · The new rent account (M5, legit)", "2일차 · 새 월세 계좌 (M5, 진짜)");
+            c.title = scam ? L("Day 2: The new rent account (H3, scam)", "2일차: 새 월세 계좌 (H3, 사기)") : L("Day 2: The new rent account (M5, legit)", "2일차: 새 월세 계좌 (M5, 진짜)");
             c.isScam = scam;
             c.revealAtEnd = false;
             c.caller = new CallerInfo { displayName = L("Choi Hyunwoo", "최현우"), number = number, inContacts = false, portrait = "pt_hyunwoo", voice = VoiceHyunwoo };

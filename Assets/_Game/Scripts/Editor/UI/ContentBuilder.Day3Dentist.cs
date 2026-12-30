@@ -77,11 +77,11 @@ namespace DontCallMe.Editor.UI
             }
 
             // ---- what the computer knows: a mobile in the name she gives, and an account that hides its owner
-            directory.numbers.Add(new DirNumber { number = DentistNumber, owner = L("MOON JIHYE", "문지혜"), note = L("Mobile phone, since 2018", "휴대전화 · 2018년 가입") });
+            directory.numbers.Add(new DirNumber { number = DentistNumber, owner = L("MOON JIHYE", "문지혜"), note = L("Mobile phone, since 2018", "휴대전화, 2018년 가입") });
             directory.accounts.Add(new DirAccount
             {
                 bank = NuriBank, number = DentistAccount, holder = L("GAON PAY (payment agency)", "가온페이(결제대행)"),
-                note = L("Virtual account of a payment company. It does not show which shop is behind it.", "결제대행사 가상계좌 · 어느 가맹점 것인지는 표시되지 않음"),
+                note = L("Virtual account of a payment company. It does not show which shop is behind it.", "결제대행사 가상계좌. 어느 가맹점 것인지는 표시되지 않음"),
             });
 
             var v = StoreVariant(scam ? "dentist_scam" : "dentist_legit", CaseDentist, Day3Dir, scam ? "Day3_Dentist_Scam" : "Day3_Dentist_Legit", DentistCall(scam), phone, room, directory);
@@ -132,7 +132,7 @@ namespace DontCallMe.Editor.UI
         static ConversationData DentistCall(bool scam)
         {
             var c = ScriptableObject.CreateInstance<ConversationData>();
-            c.title = scam ? L("Day 3 · The dentist's deposit (scam)", "3일차 · 치과 예약금 (사기)") : L("Day 3 · The dentist's deposit (legit)", "3일차 · 치과 예약금 (진짜)");
+            c.title = scam ? L("Day 3: The dentist's deposit (scam)", "3일차: 치과 예약금 (사기)") : L("Day 3: The dentist's deposit (legit)", "3일차: 치과 예약금 (진짜)");
             c.isScam = scam;
             c.revealAtEnd = false;
             c.caller = new CallerInfo { displayName = L("Moon Jihye", "문지혜"), number = DentistNumber, inContacts = false, portrait = "pt_dental", voice = VoiceDental };

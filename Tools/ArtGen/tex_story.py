@@ -153,7 +153,7 @@ def safety(w, h):
     cv.poly([(cx - 78, cy + 40), (cx + 78, cy + 40), (cx + 60, cy + 116), (cx, cy + 134), (cx - 60, cy + 116)], fill=hexc("9CC4D4"), outline=INK, width=5)
     for s in (-1, 1):
         cv.ellipse(cx + s * 36, cy + 14, 9, 11, fill=INK)
-    wear = T("모자 · 마스크 · 장갑", "CAP · MASK · GLOVES")
+    wear = T("모자, 마스크, 장갑", "CAP, MASK, GLOVES")
     cv.text((w / 2, h - 52), wear, fit(cv, bold, 34, wear, w - 60), INK, anchor="mm")
     return aged(cv.result(), 5, 0.12)
 
@@ -163,9 +163,9 @@ def roster(w, h):
     cv.rect(0, 0, w, h, outline=hexc("8A8A88"), width=16)
     cv.text((34, 58), T("2라인 근무표", "LINE 2 SHIFTS"), heavy(cv, 44), INK, anchor="lm")
     cv.text((w - 34, 60), T("12월 1주", "Dec, week 1"), bold(cv, 28), hexc("6A6460"), anchor="rm")
-    rows = T([("반장", "오창수"), ("조장", "박상민"), ("충진", "한도윤"), ("포장", "이선영 · 정민호"), ("인턴", "강태민")],
+    rows = T([("반장", "오창수"), ("조장", "박상민"), ("충진", "한도윤"), ("포장", "이선영, 정민호"), ("인턴", "강태민")],
              [("Manager", "Oh Changsoo"), ("Lead", "Park Sangmin"), ("Filling", "Han Doyun"),
-              ("Packing", "Lee Sunyoung · Jung Minho"), ("Intern", "Kang Taemin")])
+              ("Packing", "Lee Sunyoung, Jung Minho"), ("Intern", "Kang Taemin")])
     names = T(170, 192)
     for i, (a, b) in enumerate(rows):
         y = 116 + i * 62
@@ -185,7 +185,7 @@ def line2(w, h):
     cv.rect(10, 10, w - 10, h - 10, outline=CREAM, width=5)
     cv.text((150, h / 2 + 2), "2", heavy(cv, 170), hexc("F3D27A"), anchor="mm")
     cv.text((280, h / 2 - 34), "LINE 2", heavy(cv, 74), CREAM, anchor="lm")
-    cv.text((282, h / 2 + 44), T("오렌지 · 충진", "Orange · Filling"), bold(cv, 42), mix(NAVY, CREAM, 0.75), anchor="lm")
+    cv.text((282, h / 2 + 44), T("오렌지 충진", "Orange filling"), bold(cv, 42), mix(NAVY, CREAM, 0.75), anchor="lm")
     return cv.result()
 
 
@@ -339,7 +339,7 @@ def ad_fss(w, h):
 def ad_loan(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("D8443A"))
     cv.poly([(w * 0.62, 0), (w, 0), (w, h), (w * 0.72, h)], fill=hexc("E9C04A"))
-    hurry, loan, terms = T(("급할 땐", "바로 대출", "무서류 · 당일 입금 · 전화 한 통"), ("In a hurry?", "LOAN NOW", "No papers · Paid today · One call"))
+    hurry, loan, terms = T(("급할 땐", "바로 대출", "무서류, 당일 입금, 전화 한 통"), ("In a hurry?", "LOAN NOW", "No papers, paid today, one call"))
     cv.text((34, 70), hurry, heavy(cv, 54), CREAM, anchor="lm")
     cv.text((34, 160), loan, fit(cv, heavy, 92, loan, w * 0.62 - 26), hexc("F9E7A0"), anchor="lm")
     cv.text((36, 244), terms, fit(cv, bold, 27, terms, w * 0.68 - 36), CREAM, anchor="lm")
@@ -406,9 +406,9 @@ def menu(w, h):
     cv = Canvas(w, h, ss=2, bg=hexc("F6F0E0"))
     cv.rect(0, 0, w, 62, fill=hexc("C8641E"))
     cv.text((w / 2, 32), T("이번 주 식단", "THIS WEEK'S MENU"), heavy(cv, 38), CREAM, anchor="mm")
-    for i, (d, m) in enumerate(T((("월", "김치찌개 · 계란말이"), ("화", "제육볶음 · 콩나물국"), ("수", "카레라이스"), ("목", "순두부 · 감자조림"), ("금", "컵라면 데이")),
-                                 (("MON", "Kimchi stew · Rolled egg"), ("TUE", "Spicy pork · Sprout soup"), ("WED", "Curry and rice"),
-                                  ("THU", "Tofu stew · Potatoes"), ("FRI", "Cup noodle day")))):
+    for i, (d, m) in enumerate(T((("월", "김치찌개, 계란말이"), ("화", "제육볶음, 콩나물국"), ("수", "카레라이스"), ("목", "순두부, 감자조림"), ("금", "컵라면 데이")),
+                                 (("MON", "Kimchi stew, rolled egg"), ("TUE", "Spicy pork, sprout soup"), ("WED", "Curry and rice"),
+                                  ("THU", "Tofu stew, potatoes"), ("FRI", "Cup noodle day")))):
         y = 98 + i * 50
         cv.text((T(38, 50), y), d, heavy(cv, T(30, 26)), RED if i == 4 else NAVY, anchor="mm")
         cv.text((T(74, 96), y), m, fit(cv, bold, 30, m, w - T(74, 96) - 20), INK, anchor="lm")
@@ -502,7 +502,7 @@ def news(w=512, h=288):
     b.text((w / 2, 62), "이런 전화는 100% 사기", heavy(b, 38), hexc("C2352E"), anchor="mm")
     b.text((w / 2, 132), "\"안전계좌로 옮기세요\"", heavy(b, 44), INK, anchor="mm")
     b.text((w / 2, 190), "\"SAFE ACCOUNT\" = SCAM", bold(b, 30), hexc("4A4048"), anchor="mm")
-    b.text((w / 2, 242), "신고 112 · 상담 1332", bold(b, 32), NAVY, anchor="mm")
+    b.text((w / 2, 242), "신고 112  상담 1332", bold(b, 32), NAVY, anchor="mm")
     both = Image.new("RGB", (w * 2, h))
     both.paste(img, (0, 0))
     both.paste(b.result(), (w, 0))

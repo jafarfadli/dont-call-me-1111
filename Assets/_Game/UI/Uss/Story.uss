@@ -616,54 +616,6 @@
     color: var(--ink-soft);
 }
 
-.story-end__asks {
-    margin-top: 6px;
-    padding: 8px 20px 14px 20px;
-    background-color: #FFFBF0;
-    border-width: 2px;
-    border-color: var(--ink);
-    border-radius: 8px;
-}
-
-.story-end__question { margin-top: 8px; }
-
-.story-end__ask {
-    font-size: 21px;
-    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
-}
-
-.story-end__row {
-    flex-direction: row;
-    margin: 4px -4px 0 -4px;
-}
-
-.btn.story-end__answer {
-    flex-grow: 1;
-    flex-basis: 0;
-    min-height: 56px;
-    margin: 0 4px;
-    font-size: 19px;
-}
-
-.story-end__notes { margin: 12px 0 0 0; }
-
-.story-end__notes > .unity-text-field__input {
-    min-height: 74px;
-    white-space: normal;
-    background-color: #FFFFFF;
-    border-width: 3px;
-    border-color: var(--ink);
-    border-radius: 8px;
-    padding: 9px 12px;
-    font-size: 19px;
-    color: var(--ink);
-    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
-}
-
-.story-end__notes:enabled:hover > .unity-text-field__input { border-color: var(--ink); }
-.story-end__notes:enabled:focus > .unity-text-field__input,
-.story-end__notes > .unity-text-field__input:enabled:focus { border-color: #264296; }
-
 /* The note while the first caller waits, and the one that says what the chaos is. */
 
 .story-note {

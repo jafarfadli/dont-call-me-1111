@@ -16,7 +16,7 @@ MonoBehaviour:
   tutorial: 0
   dateLabel: "10\uC6D4 7\uC77C \uC218\uC694\uC77C"
   weekday: "\uC218\uC694\uC77C"
-  shortLabel: "2\uC77C\uCC28 \xB7 10\uC6D4 7\uC77C (\uC218)"
+  shortLabel: "2\uC77C\uCC28   10\uC6D4 7\uC77C (\uC218)"
   place: "\uC11C\uC6B8 \uB9C8\uD3EC\uAD6C \uB9DD\uC6D0\uB3D9"
   startTime: 16:20
   intro: "\uC6D4\uC138 \uB0B4\uB294 \uB0A0. \uB9E4\uB2EC \uADF8\uB7AC\uB4EF \uC218\uC5C5
@@ -88,13 +88,12 @@ MonoBehaviour:
       claim: son
       also: []
       place: 1
-      key: "\uC784\uB300\uCC28 \uACC4\uC57D\uC11C \xB7 302\uD638|\uC544\uB4E4 \uC5F0\uB77D\uCC98"
+      key: "302\uD638 \uC784\uB300\uCC28 \uACC4\uC57D\uC11C|\uC544\uB4E4 \uC5F0\uB77D\uCC98"
     - id: lease_absent
       claim: son
       also: []
       place: 1
-      key: "\uC784\uB300\uCC28 \uACC4\uC57D\uC11C \xB7 302\uD638|\uBD80\uC7AC \uC2DC
-        \uC5F0\uB77D\uCC98"
+      key: "302\uD638 \uC784\uB300\uCC28 \uACC4\uC57D\uC11C|\uBD80\uC7AC \uC2DC \uC5F0\uB77D\uCC98"
     - id: check_number
       claim: son
       also: []
@@ -104,14 +103,13 @@ MonoBehaviour:
       claim: account
       also: []
       place: 1
-      key: "\uC784\uB300\uCC28 \uACC4\uC57D\uC11C \xB7 302\uD638|\uC6D4\uC138 \uACC4\uC88C"
+      key: "302\uD638 \uC784\uB300\uCC28 \uACC4\uC57D\uC11C|\uC6D4\uC138 \uACC4\uC88C"
     - id: lease_terms
       claim: account
       also: []
       place: 1
-      key: "\uC784\uB300\uCC28 \uACC4\uC57D\uC11C \xB7 302\uD638|1. \uC6D4\uC138
-        \uACC4\uC88C\uB294 \uC784\uB300\uC778\uC758 \uC11C\uBA74 \uD1B5\uC9C0\uB85C\uB9CC
-        \uBCC0\uACBD\uD55C\uB2E4."
+      key: "302\uD638 \uC784\uB300\uCC28 \uACC4\uC57D\uC11C|1. \uC6D4\uC138 \uACC4\uC88C\uB294
+        \uC784\uB300\uC778\uC758 \uC11C\uBA74 \uD1B5\uC9C0\uB85C\uB9CC \uBCC0\uACBD\uD55C\uB2E4."
     - id: check_account
       claim: account
       also: []
@@ -298,13 +296,12 @@ MonoBehaviour:
       claim: son
       also: []
       place: 1
-      key: "\uC784\uB300\uCC28 \uACC4\uC57D\uC11C \xB7 302\uD638|\uC544\uB4E4 \uC5F0\uB77D\uCC98"
+      key: "302\uD638 \uC784\uB300\uCC28 \uACC4\uC57D\uC11C|\uC544\uB4E4 \uC5F0\uB77D\uCC98"
     - id: lease_absent
       claim: son
       also: []
       place: 1
-      key: "\uC784\uB300\uCC28 \uACC4\uC57D\uC11C \xB7 302\uD638|\uBD80\uC7AC \uC2DC
-        \uC5F0\uB77D\uCC98"
+      key: "302\uD638 \uC784\uB300\uCC28 \uACC4\uC57D\uC11C|\uBD80\uC7AC \uC2DC \uC5F0\uB77D\uCC98"
     - id: check_number
       claim: son
       also: []
@@ -314,14 +311,13 @@ MonoBehaviour:
       claim: account
       also: []
       place: 1
-      key: "\uC784\uB300\uCC28 \uACC4\uC57D\uC11C \xB7 302\uD638|\uC6D4\uC138 \uACC4\uC88C"
+      key: "302\uD638 \uC784\uB300\uCC28 \uACC4\uC57D\uC11C|\uC6D4\uC138 \uACC4\uC88C"
     - id: lease_terms
       claim: account
       also: []
       place: 1
-      key: "\uC784\uB300\uCC28 \uACC4\uC57D\uC11C \xB7 302\uD638|1. \uC6D4\uC138
-        \uACC4\uC88C\uB294 \uC784\uB300\uC778\uC758 \uC11C\uBA74 \uD1B5\uC9C0\uB85C\uB9CC
-        \uBCC0\uACBD\uD55C\uB2E4."
+      key: "302\uD638 \uC784\uB300\uCC28 \uACC4\uC57D\uC11C|1. \uC6D4\uC138 \uACC4\uC88C\uB294
+        \uC784\uB300\uC778\uC758 \uC11C\uBA74 \uD1B5\uC9C0\uB85C\uB9CC \uBCC0\uACBD\uD55C\uB2E4."
     - id: check_account
       claim: account
       also: []
@@ -1229,7 +1225,7 @@ MonoBehaviour:
     sender: 
     avatar: 
     when: "\uC624\uB298 08:20"
-    title: "\uCC29\uC624 \uC785\uAE08 \uBC18\uD658 \xB7 \uD55C\uBE5B 620-481-207356"
+    title: "\uCC29\uC624 \uC785\uAE08 \uBC18\uD658, \uD55C\uBE5B 620-481-207356"
     text: 
     amount: -540000
     outgoing: 0
@@ -1492,4 +1488,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: "10\uC6D4 8\uC77C \uBAA9\uC694\uC77C"
-  builtWith: 26
+  builtWith: 27

@@ -52,7 +52,7 @@ namespace DontCallMe.Data
         public string dateLabel;
         [Tooltip("The weekday as the phone writes it for earlier days, e.g. \"Tue\" or \"화요일\".")]
         public string weekday;
-        [Tooltip("HUD tag, e.g. \"Day 1 · Tue 6 Oct\".")]
+        [Tooltip("HUD tag, e.g. \"Day 1   Tue 6 Oct\".")]
         public string shortLabel;
         public string place = "Mangwon-dong, Seoul";
         public string startTime = "16:20";
@@ -126,7 +126,7 @@ namespace DontCallMe.Data
         public string id;
         [Tooltip("What the clue shows, e.g. \"The 'protected account' belongs to JEONG MIRAN\".")]
         public string text;
-        [Tooltip("Where to find it, e.g. \"Computer · check the account\".")]
+        [Tooltip("Where to find it, e.g. \"Computer: check the account\".")]
         public string where;
         [Tooltip("Tutorial days, the guide's note: the question this place answers, e.g. \"Claim 2: is the bill unpaid?\".")]
         public string topic;

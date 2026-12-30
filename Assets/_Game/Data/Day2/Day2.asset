@@ -16,7 +16,7 @@ MonoBehaviour:
   tutorial: 0
   dateLabel: Wednesday 7 October
   weekday: Wed
-  shortLabel: "Day 2 \xB7 Wed 7 Oct"
+  shortLabel: Day 2   Wed 7 Oct
   place: Mangwon-dong, Seoul
   startTime: 16:20
   intro: Rent day. You meant to send it to Mr. Choi after class, like every month.
@@ -80,12 +80,12 @@ MonoBehaviour:
       claim: son
       also: []
       place: 1
-      key: "Lease contract \xB7 Unit 302|Son's phone"
+      key: Lease contract (Unit 302)|Son's phone
     - id: lease_absent
       claim: son
       also: []
       place: 1
-      key: "Lease contract \xB7 Unit 302|If absent, contact"
+      key: Lease contract (Unit 302)|If absent, contact
     - id: check_number
       claim: son
       also: []
@@ -95,13 +95,13 @@ MonoBehaviour:
       claim: account
       also: []
       place: 1
-      key: "Lease contract \xB7 Unit 302|Rent account"
+      key: Lease contract (Unit 302)|Rent account
     - id: lease_terms
       claim: account
       also: []
       place: 1
-      key: "Lease contract \xB7 Unit 302|1. The rent account changes only with a
-        written notice from the landlord."
+      key: Lease contract (Unit 302)|1. The rent account changes only with a written
+        notice from the landlord.
     - id: check_account
       claim: account
       also: []
@@ -263,12 +263,12 @@ MonoBehaviour:
       claim: son
       also: []
       place: 1
-      key: "Lease contract \xB7 Unit 302|Son's phone"
+      key: Lease contract (Unit 302)|Son's phone
     - id: lease_absent
       claim: son
       also: []
       place: 1
-      key: "Lease contract \xB7 Unit 302|If absent, contact"
+      key: Lease contract (Unit 302)|If absent, contact
     - id: check_number
       claim: son
       also: []
@@ -278,13 +278,13 @@ MonoBehaviour:
       claim: account
       also: []
       place: 1
-      key: "Lease contract \xB7 Unit 302|Rent account"
+      key: Lease contract (Unit 302)|Rent account
     - id: lease_terms
       claim: account
       also: []
       place: 1
-      key: "Lease contract \xB7 Unit 302|1. The rent account changes only with a
-        written notice from the landlord."
+      key: Lease contract (Unit 302)|1. The rent account changes only with a written
+        notice from the landlord.
     - id: check_account
       claim: account
       also: []
@@ -1093,7 +1093,7 @@ MonoBehaviour:
     sender: 
     avatar: 
     when: Today 08:20
-    title: "Overpayment returned \xB7 Hanbit 620-481-207356"
+    title: Overpayment returned, Hanbit 620-481-207356
     text: 
     amount: -540000
     outgoing: 0
@@ -1347,4 +1347,4 @@ MonoBehaviour:
     image: {fileID: 0}
     notify: 0
   nextDateLabel: Thursday 8 October
-  builtWith: 26
+  builtWith: 27

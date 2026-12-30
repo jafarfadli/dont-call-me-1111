@@ -91,7 +91,7 @@ namespace DontCallMe.UI
             c.Add(top);
             var date = UIKit.Div("news__dateline");
             date.Add(UIKit.Text(n.dateLine));
-            date.Add(UIKit.Text(Loc.T("MANGWON · MAPO · SEOUL")));
+            date.Add(UIKit.Text(Loc.T("MANGWON, MAPO, SEOUL")));
             date.Add(UIKit.Text(n.price));
             c.Add(date);
             c.Add(Circleable(UIKit.Headline(n.headline, "news__headline"), "headline", n.headline));
@@ -223,7 +223,7 @@ namespace DontCallMe.UI
             var c = scroll.contentContainer;
             c.Add(UIKit.Text(d.issuer?.ToUpperInvariant(), "doc__issuer"));
             c.Add(UIKit.Text(d.title, "doc__title"));
-            string where = Loc.T("Desk drawer") + " · " + d.title;
+            string where = $"{Loc.T("Desk drawer")}: {d.title}";
             foreach (var f in d.fields)
             {
                 var row = UIKit.Div("doc__field");
@@ -518,9 +518,9 @@ namespace DontCallMe.UI
                 foreach (string r in reports)
                     card.Add(UIKit.Text(r, "check-card__report"));
             card.Add(UIKit.Text(Loc.T("No reports doesn't mean safe: new numbers and accounts start clean. Check that the owner is who the caller says."), "check-card__tip"));
-            string found = $"{what}: {owner}" + (string.IsNullOrEmpty(note) ? "" : $" · {note}") +
-                           (count > 1 ? " · " + Loc.F("{0} reports", count) : count == 1 ? " · " + Loc.T("1 report") : "");
-            Markable.Attach(card, UI, MarkPlace.Computer, accountMode ? account.number : number.number, found, Loc.T("Computer · CheckFirst"));
+            string found = $"{what}: {owner}" + (string.IsNullOrEmpty(note) ? "" : $". {note}") +
+                           (count > 1 ? ". " + Loc.F("{0} reports", count) : count == 1 ? ". " + Loc.T("1 report") : "");
+            Markable.Attach(card, UI, MarkPlace.Computer, accountMode ? account.number : number.number, found, Loc.T("Computer: CheckFirst"));
             result.Add(card);
             ShowResult(card);
         }

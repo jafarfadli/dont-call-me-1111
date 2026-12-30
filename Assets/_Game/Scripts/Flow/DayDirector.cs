@@ -313,7 +313,7 @@ namespace DontCallMe.Flow
             switch (echo.kind)
             {
                 case EchoKind.Chat:
-                    ui.Toast("app_talk", Loc.T("Chats") + " · " + (ui.PhoneView.App<ChatsApp>().Thread(echo.from)?.title ?? echo.sender), echo.text);
+                    ui.Toast("app_talk", Loc.T("Chats") + ": " + (ui.PhoneView.App<ChatsApp>().Thread(echo.from)?.title ?? echo.sender), echo.text);
                     break;
                 case EchoKind.BankTransaction:
                     ui.Toast("app_bank", Loc.T("Nuri Bank"), string.IsNullOrEmpty(echo.title) ? echo.text : echo.title);

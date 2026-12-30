@@ -156,7 +156,7 @@ namespace DontCallMe.UI
             return SceneManager.GetActiveScene().name + string.Join("|", words);
         }
 
-        string Doings() => doings.Count > 0 ? " after: " + string.Join(" · ", doings) : "";
+        string Doings() => doings.Count > 0 ? " after: " + string.Join(", ", doings) : "";
 
         void Did(string what)
         {

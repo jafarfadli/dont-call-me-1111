@@ -63,7 +63,7 @@ namespace DontCallMe.Editor.Training
         static string Fss => L("FSS 1332", "금융감독원 1332");
         static string FssLabel => L("The Financial Supervisory Service", "금융감독원");
         static string CalledYou => L("The number that called you", "걸려 온 번호");
-        static string KindFamily => L("Family or friend impersonation", "가족·지인 사칭");
+        static string KindFamily => L("Family or friend impersonation", "가족이나 지인 사칭");
         static string KindAgency => L("Agency impersonation", "기관 사칭");
 
         [MenuItem("Tools/Don't Call Me/Content/Build Training Calls")]

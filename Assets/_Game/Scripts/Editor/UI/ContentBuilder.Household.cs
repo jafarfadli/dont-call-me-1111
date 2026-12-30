@@ -31,9 +31,9 @@ namespace DontCallMe.Editor.UI
         static string NuriBank => L("Nuri Bank", "누리은행");
         static string HanbitBank => L("Hanbit Bank", "한빛은행");
         static string Courier => L("Hangang Express", "한강익스프레스");
-        static string LeaseTitle => L("Lease contract · Unit 302", "임대차 계약서 · 302호");
+        static string LeaseTitle => L("Lease contract (Unit 302)", "302호 임대차 계약서");
         static string SlipTitle => L("Delivery slip", "택배 송장");
-        static string GasBillTitle => L("Gas bill · September", "도시가스 고지서 · 9월");
+        static string GasBillTitle => L("Gas bill (September)", "9월 도시가스 고지서");
         static string GasBillPaid => L("Paid", "납부");
         static string Holiday => L("Substitute holiday", "대체공휴일");
         // Yuna's long weekend in Fukuoka (Day 4's case).
@@ -42,7 +42,7 @@ namespace DontCallMe.Editor.UI
         static string YunaPlan => L("Tteokbokki after class tomorrow?", "내일 수업 끝나고 떡볶이 ㄱ?");
         static string TteokbokkiStall => L("Mangwon Market Tteokbokki", "망원시장 떡볶이");
         const long TteokbokkiBill = 9000;
-        static string YunaTripNote => L("Hangul Day · Yuna in Fukuoka till Sun", "한글날 · 유나 일요일까지 후쿠오카");
+        static string YunaTripNote => L("Hangul Day, Yuna in Fukuoka till Sun", "한글날, 유나 일요일까지 후쿠오카");
         static string LandlordGasWarning => L($"Don't send anything! Mapo City Gas never phones for money. The real number is on your bill: {GasOfficialNumber}.\n- Choi, 1F",
                                               $"절대 보내지 마세요! 마포도시가스는 전화로 돈을 요구하지 않아요. 진짜 번호는 고지서에 있는 {GasOfficialNumber}이에요.\n- 1층 최");
         static string VillaTitle => L("Mangwon Heights residents", "망원하이츠 입주민");
@@ -90,9 +90,9 @@ namespace DontCallMe.Editor.UI
             {
                 new Contact { name = L("Mom", "엄마"), number = "010-2231-7745", memo = L("Park Hyejin", "박혜진"), portrait = "pt_mom" },
                 new Contact { name = L("Dad", "아빠"), number = "010-4418-0902", memo = L("Kim Dongsu", "김동수"), portrait = "pt_dad" },
-                new Contact { name = L("Minjun", "민준이"), number = "010-3321-5580", memo = L("Little brother · Daejeon", "남동생 · 대전"), portrait = "pt_minjun" },
+                new Contact { name = L("Minjun", "민준이"), number = "010-3321-5580", memo = L("Little brother, Daejeon", "남동생, 대전"), portrait = "pt_minjun" },
                 new Contact { name = L("Yuna", "유나"), number = "010-7780-1123", memo = L("Concert on 7 Nov!", "11월 7일 콘서트!"), portrait = "pt_yuna" },
-                new Contact { name = Landlord, number = "010-5512-3380", memo = L("Choi Youngsik · 1F · rent due on the 7th", "최영식 · 1층 · 월세 매달 7일"), portrait = "pt_landlord" },
+                new Contact { name = Landlord, number = "010-5512-3380", memo = L("Choi Youngsik, 1F, rent due on the 7th", "최영식, 1층, 월세 매달 7일"), portrait = "pt_landlord" },
                 new Contact { name = L("Manager Han (cafe)", "한 매니저 (카페)"), number = "010-5530-8812", memo = L("Mangwon Roasters", "망원로스터스"), portrait = "pt_cafe" },
                 new Contact { name = NuriBank, number = "1599-0000", memo = L("Customer centre, the number on my card", "고객센터, 카드에 적힌 번호"), portrait = "app_bank" },
                 new Contact { name = GasCompany, number = GasOfficialNumber, memo = L("Customer centre, the number on the gas bill", "고객센터, 가스 고지서에 적힌 번호"), portrait = "app_contacts" },
@@ -206,9 +206,9 @@ namespace DontCallMe.Editor.UI
                     everyday += amount;
             }
             string card = L("Card", "체크카드");
-            Tx(9, 7, "10:12", L("CHOI YOUNGSIK", "최영식"), L("September rent · Nuri 110-771-209944", "9월 월세 · 누리 110-771-209944"), -450000);
+            Tx(9, 7, "10:12", L("CHOI YOUNGSIK", "최영식"), L("September rent, Nuri 110-771-209944", "9월 월세, 누리 110-771-209944"), -450000);
             Tx(9, 20, "09:00", L("Hangul Telecom", "한글텔레콤"), L("Phone bill", "휴대폰 요금"), -43200);
-            Tx(9, 28, "09:00", GasCompany, L("September gas bill · auto-pay", "9월 가스 요금 · 자동이체"), -GasBill);
+            Tx(9, 28, "09:00", GasCompany, L("September gas bill, auto-pay", "9월 가스 요금, 자동이체"), -GasBill);
             Tx(9, 29, "22:10", L("AliStar", "알리스타"), L("27-inch monitor", "27인치 모니터"), -307000);
             Tx(9, 10, "09:00", L("MANGWON ROASTERS", "(주)망원로스터스"), L("August wages", "8월 급여"), 486000);
             Tx(10, 3, "11:40", L("PARK HYEJIN", "박혜진"), L("Chuseok pocket money", "추석 용돈"), 100000);
@@ -257,63 +257,63 @@ namespace DontCallMe.Editor.UI
             {
                 new DirAccount
                 {
-                    bank = NuriBank, number = ProtectedAccount, holder = L("JEONG MIRAN", "정미란"), note = L("Personal account, opened 3 weeks ago", "개인 계좌 · 개설 3주"),
+                    bank = NuriBank, number = ProtectedAccount, holder = L("JEONG MIRAN", "정미란"), note = L("Personal account, opened 3 weeks ago", "개인 계좌, 개설 3주"),
                     reports = new List<string>
                     {
-                        L("4 Oct · \"Said he was from the Nuri Bank protection team. I sent 2,000,000 won.\"", "10월 4일 · \"누리은행 보호팀이라고 해서 200만 원 보냈어요.\""),
-                        L("29 Sep · \"Protected account story. The money was gone in minutes.\"", "9월 29일 · \"보호계좌 얘기. 몇 분 만에 돈이 빠져나갔어요.\""),
+                        L("4 Oct: \"Said he was from the Nuri Bank protection team. I sent 2,000,000 won.\"", "10월 4일: \"누리은행 보호팀이라고 해서 200만 원 보냈어요.\""),
+                        L("29 Sep: \"Protected account story. The money was gone in minutes.\"", "9월 29일: \"보호계좌 얘기. 몇 분 만에 돈이 빠져나갔어요.\""),
                     },
                 },
                 new DirAccount
                 {
-                    bank = HanbitBank, number = GasScamAccount, holder = L("HAN SUNGMIN", "한성민"), note = L("Personal account, opened 5 days ago", "개인 계좌 · 개설 5일"),
+                    bank = HanbitBank, number = GasScamAccount, holder = L("HAN SUNGMIN", "한성민"), note = L("Personal account, opened 5 days ago", "개인 계좌, 개설 5일"),
                     reports = new List<string>
                     {
-                        L("5 Oct · \"Paid a 'gas bill' into this account. The gas company knew nothing about it.\"", "10월 5일 · \"'가스 요금'이라고 해서 이 계좌로 보냈는데 가스 회사는 모르는 일이래요.\""),
-                        L("4 Oct · \"'Collection account' of a fake billing team.\"", "10월 4일 · \"가짜 요금팀의 '수납 계좌'\""),
+                        L("5 Oct: \"Paid a 'gas bill' into this account. The gas company knew nothing about it.\"", "10월 5일: \"'가스 요금'이라고 해서 이 계좌로 보냈는데 가스 회사는 모르는 일이래요.\""),
+                        L("4 Oct: \"'Collection account' of a fake billing team.\"", "10월 4일: \"가짜 요금팀의 '수납 계좌'\""),
                     },
                 },
                 new DirAccount { bank = NuriBank, number = EverydayAccount, holder = L("KIM JIWOO", "김지우"), note = personal },
                 new DirAccount { bank = NuriBank, number = "110-302-558990", holder = L("KIM JIWOO", "김지우"), note = L("Savings account", "적금 계좌") },
                 new DirAccount { bank = NuriBank, number = "110-845-100233", holder = L("PARK HYEJIN", "박혜진"), note = personal },
-                new DirAccount { bank = NuriBank, number = "110-771-209944", holder = L("CHOI YOUNGSIK", "최영식"), note = L("Personal account, opened 2011", "개인 계좌 · 2011년 개설") },
+                new DirAccount { bank = NuriBank, number = "110-771-209944", holder = L("CHOI YOUNGSIK", "최영식"), note = L("Personal account, opened 2011", "개인 계좌, 2011년 개설") },
             };
             string mobile = L("Mobile phone", "휴대전화");
             d.numbers = new List<DirNumber>
             {
                 new DirNumber
                 {
-                    number = "070-8844-2019", owner = L("Not registered", "미등록"), note = L("Internet phone (070), opened 9 days ago", "인터넷전화(070) · 개통 9일"),
+                    number = "070-8844-2019", owner = L("Not registered", "미등록"), note = L("Internet phone (070), opened 9 days ago", "인터넷전화(070), 개통 9일"),
                     reports = new List<string>
                     {
-                        L("5 Oct · \"Nuri Bank 'account protection team'. Wanted my savings moved.\"", "10월 5일 · \"누리은행 '계좌보호팀'. 예금을 옮기라고 함\""),
-                        L("5 Oct · \"Knew the last digits of my account. Very convincing.\"", "10월 5일 · \"계좌 끝자리까지 알고 있어서 깜빡 속을 뻔\""),
-                        L("4 Oct · \"Told me to stay on the line and not tell anyone.\"", "10월 4일 · \"전화 끊지 말고 아무한테도 말하지 말래요\""),
-                        L("3 Oct · \"Second call this week. Another name, the same story.\"", "10월 3일 · \"이번 주만 두 번째. 이름만 바꾸고 같은 얘기\""),
-                        L("2 Oct · \"Hung up on me when I said I'd ring the bank myself.\"", "10월 2일 · \"은행에 직접 확인해 본다니까 끊어 버림\""),
-                        L("1 Oct · \"Scam. Hung up.\"", "10월 1일 · \"사기. 끊었음\""),
-                        L("30 Sep · \"Bank impersonation.\"", "9월 30일 · \"은행 사칭\""),
+                        L("5 Oct: \"Nuri Bank 'account protection team'. Wanted my savings moved.\"", "10월 5일: \"누리은행 '계좌보호팀'. 예금을 옮기라고 함\""),
+                        L("5 Oct: \"Knew the last digits of my account. Very convincing.\"", "10월 5일: \"계좌 끝자리까지 알고 있어서 깜빡 속을 뻔\""),
+                        L("4 Oct: \"Told me to stay on the line and not tell anyone.\"", "10월 4일: \"전화 끊지 말고 아무한테도 말하지 말래요\""),
+                        L("3 Oct: \"Second call this week. Another name, the same story.\"", "10월 3일: \"이번 주만 두 번째. 이름만 바꾸고 같은 얘기\""),
+                        L("2 Oct: \"Hung up on me when I said I'd ring the bank myself.\"", "10월 2일: \"은행에 직접 확인해 본다니까 끊어 버림\""),
+                        L("1 Oct: \"Scam. Hung up.\"", "10월 1일: \"사기. 끊었음\""),
+                        L("30 Sep: \"Bank impersonation.\"", "9월 30일: \"은행 사칭\""),
                     },
                 },
                 new DirNumber
                 {
-                    number = GasScamNumber, owner = L("Not registered", "미등록"), note = L("Prepaid phone, opened 3 days ago", "선불폰 · 개통 3일"),
+                    number = GasScamNumber, owner = L("Not registered", "미등록"), note = L("Prepaid phone, opened 3 days ago", "선불폰, 개통 3일"),
                     reports = new List<string>
                     {
-                        L("5 Oct · \"Said my gas would be cut off today. Wanted a transfer.\"", "10월 5일 · \"오늘 가스가 끊긴다며 이체하라고 함\""),
-                        L("5 Oct · \"'Mapo City Gas billing team'. The real company never calls.\"", "10월 5일 · \"'마포도시가스 요금팀'. 진짜 회사는 전화 안 함\""),
-                        L("4 Oct · \"Unpaid bill story, account in a man's name.\"", "10월 4일 · \"요금 미납 얘기, 계좌는 남자 이름\""),
-                        L("3 Oct · \"Scam. Hung up.\"", "10월 3일 · \"사기. 끊었음\""),
+                        L("5 Oct: \"Said my gas would be cut off today. Wanted a transfer.\"", "10월 5일: \"오늘 가스가 끊긴다며 이체하라고 함\""),
+                        L("5 Oct: \"'Mapo City Gas billing team'. The real company never calls.\"", "10월 5일: \"'마포도시가스 요금팀'. 진짜 회사는 전화 안 함\""),
+                        L("4 Oct: \"Unpaid bill story, account in a man's name.\"", "10월 4일: \"요금 미납 얘기, 계좌는 남자 이름\""),
+                        L("3 Oct: \"Scam. Hung up.\"", "10월 3일: \"사기. 끊었음\""),
                     },
                 },
                 new DirNumber { number = GasOfficialNumber, owner = L("Mapo City Gas customer centre", "마포도시가스 고객센터"), note = L("The number printed on the gas bill", "가스 고지서에 적힌 번호"), official = true },
                 new DirNumber { number = "1599-0000", owner = L("Nuri Bank customer centre", "누리은행 고객센터"), note = L("The bank's only customer number", "은행의 유일한 고객 상담 번호"), official = true },
-                new DirNumber { number = "1588-5520", owner = L("Hangang Express customer centre", "한강익스프레스 고객센터"), note = L("Customer centre and customs desk", "고객센터 · 통관팀"), official = true },
+                new DirNumber { number = "1588-5520", owner = L("Hangang Express customer centre", "한강익스프레스 고객센터"), note = L("Customer centre and customs desk", "고객센터와 통관팀"), official = true },
                 new DirNumber { number = "1332", owner = L("Financial Supervisory Service fraud hotline", "금융감독원 불법금융 신고센터"), official = true },
                 new DirNumber { number = "112", owner = L("Police", "경찰"), official = true },
                 new DirNumber { number = "02-555-0192", owner = L("Mangwon Heights office", "망원하이츠 관리사무소"), official = true },
-                new DirNumber { number = "010-5512-3380", owner = L("CHOI YOUNGSIK", "최영식"), note = L("Mobile phone, since 2009", "휴대전화 · 2009년 가입") },
-                new DirNumber { number = Day2LegitNumber, owner = L("CHOI HYUNWOO", "최현우"), note = L("Mobile phone, since 2016", "휴대전화 · 2016년 가입") },
+                new DirNumber { number = "010-5512-3380", owner = L("CHOI YOUNGSIK", "최영식"), note = L("Mobile phone, since 2009", "휴대전화, 2009년 가입") },
+                new DirNumber { number = Day2LegitNumber, owner = L("CHOI HYUNWOO", "최현우"), note = L("Mobile phone, since 2016", "휴대전화, 2016년 가입") },
                 new DirNumber { number = "010-2231-7745", owner = L("PARK HYEJIN", "박혜진"), note = mobile },
                 new DirNumber { number = "010-4418-0902", owner = L("KIM DONGSU", "김동수"), note = mobile },
                 new DirNumber { number = "010-6620-0921", owner = L("KIM JIWOO", "김지우"), note = mobile },
@@ -368,7 +368,7 @@ namespace DontCallMe.Editor.UI
                     title = GasBillTitle, kind = DocumentKind.Bill, issuer = GasCompany, stamp = L("stamp_paid", "stamp_paid_ko"),
                     fields = new List<DocField>
                     {
-                        Field(L("Customer", "고객"), L("Kim Jiwoo · Mangwon Heights 302", "김지우 · 망원하이츠 302호")),
+                        Field(L("Customer", "고객"), L("Kim Jiwoo, Mangwon Heights 302", "김지우, 망원하이츠 302호")),
                         Field(L("Amount", "금액"), L("18,420 won", "18,420원")),
                         Field(GasBillPaid, L("28 Sep (auto-pay)", "9월 28일 (자동이체)")),
                         Field(L("Customer centre", "고객센터"), GasOfficialNumber, FactKind.Phone),
@@ -385,14 +385,14 @@ namespace DontCallMe.Editor.UI
                         Field(L("Tracking", "운송장"), "HX-4410-2287-KR"),
                         Field(L("Customer centre", "고객센터"), "1588-5520", FactKind.Phone),
                     },
-                    body = L("Hangang Express has one number for everything, deliveries and customs: 1588-5520.", "한강익스프레스의 배송·통관 문의 번호는 하나입니다: 1588-5520"),
+                    body = L("Hangang Express has one number for everything, deliveries and customs: 1588-5520.", "한강익스프레스의 배송과 통관 문의 번호는 하나입니다: 1588-5520"),
                 },
             };
             // From the corner shop at 22:41 on Monday (Day 0): in the drawer from the next day on.
             if (DayNumber > 0)
                 r.drawer.Add(new DocumentData
                 {
-                    title = L("Receipt · 5 Oct", "영수증 · 10월 5일"), kind = DocumentKind.Receipt, issuer = L("DAILY 24 Mangwon", "데일리24 망원점"), image = Tex("doc_receipt"),
+                    title = L("Receipt (5 Oct)", "10월 5일 영수증"), kind = DocumentKind.Receipt, issuer = L("DAILY 24 Mangwon", "데일리24 망원점"), image = Tex("doc_receipt"),
                     fields = new List<DocField>
                     {
                         Field(L("Total", "합계"), L("5,850 won", "5,850원")),
@@ -402,7 +402,7 @@ namespace DontCallMe.Editor.UI
 
             r.calendar = new CalendarData
             {
-                title = L("Wall calendar · October", "벽걸이 달력 · 10월"),
+                title = L("Wall calendar (October)", "10월 벽걸이 달력"),
                 image = Tex("board_calendar"),
                 todayLabel = L($"Today: {DateLabel(today)}", $"오늘: {DateLabel(today)}"),
                 today = today.Day,

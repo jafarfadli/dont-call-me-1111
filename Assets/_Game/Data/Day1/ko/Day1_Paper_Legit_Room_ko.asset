@@ -76,7 +76,7 @@ MonoBehaviour:
       text: "\uD1A0\uC775 \uC8FC\uB9D0\uBC18, \uB300\uD559\uC0DD 30% \uD560\uC778.
         02-555-0166"
   drawer:
-  - title: "\uC784\uB300\uCC28 \uACC4\uC57D\uC11C \xB7 302\uD638"
+  - title: "302\uD638 \uC784\uB300\uCC28 \uACC4\uC57D\uC11C"
     kind: 0
     issuer: "\uB9DD\uC6D0\uD558\uC774\uCE20"
     fields:
@@ -114,12 +114,12 @@ MonoBehaviour:
       \uC2E4\uB0B4 \uD761\uC5F0 \uAE08\uC9C0."
     stamp: 
     image: {fileID: 0}
-  - title: "\uB3C4\uC2DC\uAC00\uC2A4 \uACE0\uC9C0\uC11C \xB7 9\uC6D4"
+  - title: "9\uC6D4 \uB3C4\uC2DC\uAC00\uC2A4 \uACE0\uC9C0\uC11C"
     kind: 1
     issuer: "\uB9C8\uD3EC\uB3C4\uC2DC\uAC00\uC2A4"
     fields:
     - label: "\uACE0\uAC1D"
-      value: "\uAE40\uC9C0\uC6B0 \xB7 \uB9DD\uC6D0\uD558\uC774\uCE20 302\uD638"
+      value: "\uAE40\uC9C0\uC6B0, \uB9DD\uC6D0\uD558\uC774\uCE20 302\uD638"
       isFact: 0
       factKind: 6
     - label: "\uAE08\uC561"
@@ -156,11 +156,11 @@ MonoBehaviour:
       value: 1588-5520
       isFact: 1
       factKind: 0
-    body: "\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4\uC758 \uBC30\uC1A1\xB7\uD1B5\uAD00
+    body: "\uD55C\uAC15\uC775\uC2A4\uD504\uB808\uC2A4\uC758 \uBC30\uC1A1\uACFC \uD1B5\uAD00
       \uBB38\uC758 \uBC88\uD638\uB294 \uD558\uB098\uC785\uB2C8\uB2E4: 1588-5520"
     stamp: 
     image: {fileID: 0}
-  - title: "\uC601\uC218\uC99D \xB7 10\uC6D4 5\uC77C"
+  - title: "10\uC6D4 5\uC77C \uC601\uC218\uC99D"
     kind: 2
     issuer: "\uB370\uC77C\uB9AC24 \uB9DD\uC6D0\uC810"
     fields:
@@ -176,7 +176,7 @@ MonoBehaviour:
     stamp: 
     image: {fileID: 2800000, guid: 83fa7e6b1771849458b4623c76dc8211, type: 3}
   calendar:
-    title: "\uBCBD\uAC78\uC774 \uB2EC\uB825 \xB7 10\uC6D4"
+    title: "10\uC6D4 \uBCBD\uAC78\uC774 \uB2EC\uB825"
     image: {fileID: 2800000, guid: a1da30c34289e4f228f4febace33d6af, type: 3}
     todayLabel: "\uC624\uB298: 10\uC6D4 6\uC77C \uD654\uC694\uC77C"
     today: 6
@@ -193,8 +193,7 @@ MonoBehaviour:
       text: "\uCE58\uACFC 18:30"
     - day: 9
       label: "9\uC77C (\uAE08)"
-      text: "\uD55C\uAE00\uB0A0 \xB7 \uC720\uB098 \uC77C\uC694\uC77C\uAE4C\uC9C0
-        \uD6C4\uCFE0\uC624\uCE74"
+      text: "\uD55C\uAE00\uB0A0, \uC720\uB098 \uC77C\uC694\uC77C\uAE4C\uC9C0 \uD6C4\uCFE0\uC624\uCE74"
     - day: 13
       label: "13\uC77C (\uD654)"
       text: "\uC911\uAC04\uACE0\uC0AC \uC2DC\uC791"

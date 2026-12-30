@@ -81,12 +81,10 @@ namespace DontCallMe.UI
         // the name under a message ("- Choi, 1F"), a verb and its "it" before a pause ("Stop it, and"), a short aside or a
         // sender in brackets ("(Neighbour Market)", "[Hangang Express]"), a heart and the word it is for;
         // in Korean a short word with the one it belongs to ("그 전에", "제 계좌로", "최 사장님은") and the small nouns that lean on
-        // what stands before them ("보내기 전에", "확인할 수", "이번 달", "오늘 안에"). A short fact in a row of them stays whole ("Not
-        // registered · Prepaid phone · 4 reports"), and the dot between two facts ends a line, it never starts one.
+        // what stands before them ("보내기 전에", "확인할 수", "이번 달", "오늘 안에").
         const string LeansOn = @"(?:그|이|저|제|내|네|한|두|세|석|몇|첫|새|안|못|더|꼭|또|좀|잘|늘|왜|푹|딱|막|곧|최|오|백|전(?= (?:과장|지국장)))";
         static readonly Regex Groups = new Regex(
-            @"(?:(?<=^| · )(?!^[^·]*$)(?=[^·<>\n]{1,11}(?: · |$)|[^·<>\n가-힣]{1,18}(?: · |$))[^\s·<>]+(?: [^\s·<>]+)+(?= · |$)" +
-            @"|(?<=^| )\((?:(?=[^()<>\n]{1,10}\))|(?=[^()<>\n가-힣]{1,20}\)))[^()<>\n]* [^()<>\n]*\)" +
+            @"(?:(?<=^| )\((?:(?=[^()<>\n]{1,10}\))|(?=[^()<>\n가-힣]{1,20}\)))[^()<>\n]* [^()<>\n]*\)" +
             @"|\[[^\[\]<>\n]{2,20}\]|[^\s<>]+ ♥" +
             @"|[A-Za-z\d]+(?:-[A-Za-z\d]+)+|(?<= )- [^\s<>]+ [^\s<>]+$|× \d+|US\$ \d[\d.,]*|\d[\d,]*[만천억]* (?:원|won\b)|\d[\d:]* [ap]\.m\." +
             @"|\d[\d:]*(?:시간|개월|[시분일주년])? (?:전(?:에|까지)?|안에|이내에?|뒤에?|후에?|동안)(?![가-힣])" +
@@ -97,12 +95,11 @@ namespace DontCallMe.UI
             @"|(?<![^\s""'(])(?:" + LeansOn + @" )?[가-힣]{1,5} (?:전(?:에|까지)?(?! (?:과장|지국장))|뒤(?:에도?)?|후에?|때(?:는|만|마다)?|적이?|수[도는가]?|것[이은을도]?|거(?:야|예요|다)?|[건걸게]|줄은?" +
             @"|중(?:에|이다|입니다)?|측[은이의]?|씨[가는를의]?|초에?|말에?|데[서에]?|대로|채로?|뿐(?:이다|입니다)?|위[에의]?|앞에?|안에[서도]?|시(?:에[는도]?)?|종일|않(?:[은는고아게]|으면)" +
             @"|(?<=이번 |다음 |지난 )(?:달|주|날|번)[에은의도]?|(?<=[는은던] )날(?:이[야다]|이에요|인|은|에는?)?|(?<=[는은던신] )분(?:들|에게|[이은도께])?)(?![가-힣])" +
-            @"|(?<![^\s""'(])" + LeansOn + @" [가-힣]{1,5}(?![가-힣])" +
-            @"|[^\s<>]+(?= · ))(?: ·(?= ))?");
+            @"|(?<![^\s""'(])" + LeansOn + @" [가-힣]{1,5}(?![가-힣]))");
 
         // The same, and a bank with the account's number ("Nuri Bank 110-900-551207").
         static readonly Regex WideGroups = new Regex(
-            @"(?:\b[A-Z][a-z]+(?: Bank)?|(?<![^\s""'(])[가-힣]{2,6}) \d+(?:-\d+)+(?!\d)(?: ·(?= ))?|" + Groups);
+            @"(?:\b[A-Z][a-z]+(?: Bank)?|(?<![^\s""'(])[가-힣]{2,6}) \d+(?:-\d+)+(?!\d)|" + Groups);
 
         // The end of a sentence that another one follows.
         static readonly Regex Stop = new Regex(@"(?<!\b(?:Mrs?|Ms|Dr|[ap]\.m))[.!?…][""')]*(?:</nobr>)? +");
@@ -112,7 +109,7 @@ namespace DontCallMe.UI
 
         // No line ends in "a", "the" or "I": they go with the word or the group after them. A group already kept is passed over.
         static readonly Regex Leaning = new Regex(
-            @"<nobr>[^<]*</nobr>|(?<![^\s""'(])((?:[Aa]n?|[Tt]he|I) )(?:<nobr>(?<2>[^<]{1,20})</nobr>|(?<2>[^\s<>·]+))");
+            @"<nobr>[^<]*</nobr>|(?<![^\s""'(])((?:[Aa]n?|[Tt]he|I) )(?:<nobr>(?<2>[^<]{1,20})</nobr>|(?<2>[^\s<>]+))");
 
         /// <summary>A shown text as it was written, without the tags and breaks put into it here.</summary>
         public static string Plain(string shown) => shown?.Replace("<nobr>", "").Replace("</nobr>", "").Replace('\n', ' ');

@@ -234,7 +234,7 @@ namespace DontCallMe.UI
             var row = UIKit.Div("week-row", "week-row--in", record == null ? "week-row--closed" : null);
             row.Add(UIKit.Portrait(conv != null ? conv.caller.portrait : null, "week-row__portrait"));
             var name = UIKit.Div("week-row__name");
-            name.Add(UIKit.Text(Loc.F("DAY {0}  ·  {1}", day.day, day.dateLabel), "week-row__day"));
+            name.Add(UIKit.Text(Loc.F("DAY {0}, {1}", day.day, day.dateLabel), "week-row__day"));
             name.Add(UIKit.Text(conv != null ? conv.caseInfo.caseTitle : Loc.T("Not played this week"), "week-row__title"));
             row.Add(name);
             if (record != null)
