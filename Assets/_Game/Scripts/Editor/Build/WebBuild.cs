@@ -42,6 +42,7 @@ namespace DontCallMe.Editor.Build
             PlayerSettings.WebGL.dataCaching = true;
             UsePcQuality();
             UseSmallCode();
+            UseSmallPictures();
 
             if (Directory.Exists(Folder))
                 Directory.Delete(Folder, true);
@@ -82,6 +83,46 @@ namespace DontCallMe.Editor.Build
             var optimization = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("UnityEditor.WebGL.UserBuildSettings"))
                 .FirstOrDefault(t => t != null)?.GetProperty("codeOptimization");
             optimization?.SetValue(null, Enum.Parse(optimization.PropertyType, "DiskSize"));
+        }
+
+        /// <summary>
+        /// The pictures are most of the first download. In a browser the room's and the Story's textures, and the frames of
+        /// Yuna's video call, are "crunched": packed once more for the way, and unpacked when they are loaded. The desktop
+        /// keeps them as they are. The setting stays in each picture's .meta, so only new pictures take time here.
+        /// </summary>
+        [MenuItem("Tools/Don't Call Me/Build/Pack the Pictures for the Web")]
+        public static void UseSmallPictures()
+        {
+            int packed = 0;
+            AssetDatabase.StartAssetEditing();
+            try
+            {
+                foreach (string path in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/_Game/Art", "Assets/_Game/UI/Sprites" }).Select(AssetDatabase.GUIDToAssetPath).Distinct())
+                {
+                    if (!(AssetImporter.GetAtPath(path) is TextureImporter picture))
+                        continue;
+                    bool frame = path.Contains("/Sprites/vc_") || path.EndsWith("/Sprites/photo_family.png");
+                    bool texture = path.StartsWith("Assets/_Game/Art/") && picture.textureCompression != TextureImporterCompression.Uncompressed;
+                    var web = picture.GetPlatformTextureSettings("WebGL");
+                    if (!frame && !texture || web.overridden)
+                        continue;
+                    web.overridden = true;
+                    web.maxTextureSize = picture.maxTextureSize;
+                    web.format = TextureImporterFormat.Automatic;
+                    web.textureCompression = TextureImporterCompression.Compressed;
+                    web.crunchedCompression = true;
+                    web.compressionQuality = 85;
+                    picture.SetPlatformTextureSettings(web);
+                    picture.SaveAndReimport();
+                    packed++;
+                }
+            }
+            finally
+            {
+                AssetDatabase.StopAssetEditing();
+            }
+            if (packed > 0)
+                Debug.Log($"[WebBuild] {packed} pictures are packed for the web from now on: commit their .meta files.");
         }
 
         /// <summary>

@@ -84,6 +84,8 @@ rm -f "$HOME/Library/Preferences/$saves.plist"
 rm -rf "$HOME/Library/Application Support/$company/DCM Robot $name"
 echo "robot $name: exit $status after $((SECONDS - start)) s, $(ls "$out" | grep -c '\.jpg$' || true) pictures in $out"
 grep -E "error CS|\[PlayRobot\]" "$out/unity.log" | sort -u | head -5 || true
+# A copy several days behind the project can come up without its scripts: nothing in the game answers then.
+grep -q "The referenced script on this Behaviour" "$out/unity.log" && echo "this copy lost its scripts: delete $copy and run again" || true
 [ -f "$out/report.txt" ] && cat "$out/report.txt" || echo "no report: see $out/unity.log"
 }
 main "$@"; exit
