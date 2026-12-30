@@ -1,0 +1,23 @@
+{
+ "file": "stairs_run.wav",
+ "made_by": "Tools/Audio/night_sounds.py",
+ "note": "darker and quieter at first, in a stairwell's echo (Arin on her way up)",
+ "license": "cc0",
+ "sources": [
+  {
+   "id": "f977c16d-de71-4541-a0d2-522461d0f7e0",
+   "title": "Running Up The Stairs.wav",
+   "creator": "RutgerMuller",
+   "creator_url": "https://freesound.org/people/RutgerMuller",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "\"Running Up The Stairs.wav\" by RutgerMuller is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+   "source": "freesound",
+   "foreign_landing_url": "https://freesound.org/people/RutgerMuller/sounds/51163",
+   "url": "https://cdn.freesound.org/previews/51/51163_179538-hq.mp3",
+   "duration": 2731
+  }
+ ],
+ "length_ms": 3200
+}

@@ -54,11 +54,20 @@ namespace DontCallMe.UI
         public const string Rain = "rain";
         /// <summary>The cat, petted.</summary>
         public const string Purr = "purr";
-        // The Story's: its places' beds, and the fall in the kitchen.
+        // The Story's: its places' beds, and its night (Tools/Audio/night_sounds.py).
         public const string PlantFloor = "plant_floor";
         public const string PlantWall = "plant_wall";
         public const string BusRide = "bus_ride";
         public const string BodyFall = "body_fall";
+        public const string ChairFall = "chair_fall";
+        public const string StairsRun = "stairs_run";
+        public const string DoorCode = "door_code";
+        public const string DoorBurst = "door_burst";
+        public const string Knees = "knees";
+        public const string Dial119 = "dial_119";
+        /// <summary>Beds: the wind in the open door, and the ambulance (<see cref="Distant"/>).</summary>
+        public const string Wind = "wind";
+        public const string Siren = "siren";
 
         /// <summary>How long the suspense clip (the long drumroll) builds before the reveal lands on its last sample.</summary>
         public const float SuspenseSeconds = 3.2f;
@@ -91,9 +100,15 @@ namespace DontCallMe.UI
         readonly List<AudioSource> voices = new List<AudioSource>();
         AudioSource loop;
         AudioSource ambience;
+        AudioSource distant;
         float loopGain = 1f;
         float ambienceGain;
         float ambienceLevel;
+        float ambienceSpeed = 1f / AmbienceFade;
+        float distantGain;
+        float distantLevel;
+        float distantSpeed;
+        const float AmbienceFade = 1.5f;
         const int Rate = 44100;
         const int Voices = 8;
         System.Random noise = new System.Random(7);
@@ -115,6 +130,9 @@ namespace DontCallMe.UI
             ambience = gameObject.AddComponent<AudioSource>();
             ambience.playOnAwake = false;
             ambience.loop = true;
+            distant = gameObject.AddComponent<AudioSource>();
+            distant.playOnAwake = false;
+            distant.loop = true;
             GameSettings.Changed += ApplyLoopVolume;
             Build();
             var bank = SfxBank.Load();
@@ -139,20 +157,28 @@ namespace DontCallMe.UI
 
         void Update()
         {
-            // The ambience fades in and out rather than starting or stopping on a sample.
-            float target = ambience.clip != null ? ambienceGain : 0f;
-            if (Mathf.Approximately(ambienceLevel, target))
-                return;
-            ambienceLevel = Mathf.MoveTowards(ambienceLevel, target, Time.unscaledDeltaTime / 1.5f);
-            ApplyLoopVolume();
-            if (ambienceLevel <= 0f && ambience.isPlaying)
-                ambience.Stop();
+            // The beds fade in and out rather than starting or stopping on a sample.
+            bool moved = Fade(ambience, ref ambienceLevel, ambienceGain, ambienceSpeed) | Fade(distant, ref distantLevel, distantGain, distantSpeed);
+            if (moved)
+                ApplyLoopVolume();
+        }
+
+        static bool Fade(AudioSource bed, ref float level, float to, float speed)
+        {
+            float target = bed.clip != null ? to : 0f;
+            if (Mathf.Approximately(level, target))
+                return false;
+            level = Mathf.MoveTowards(level, target, Time.unscaledDeltaTime * speed);
+            if (level <= 0f && bed.isPlaying)
+                bed.Stop();
+            return true;
         }
 
         void ApplyLoopVolume()
         {
             loop.volume = loopGain * volume * GameSettings.Sfx;
             ambience.volume = ambienceLevel * volume * GameSettings.Sfx;
+            distant.volume = distantLevel * volume * GameSettings.Sfx;
         }
 
         /// <summary>One take of a sound (a random one when it has several), at its pitch for this play.</summary>
@@ -232,6 +258,7 @@ namespace DontCallMe.UI
                 return;
             var a = instance.ambience;
             instance.ambienceGain = gain * level;
+            instance.ambienceSpeed = 1f / AmbienceFade;
             if (a.clip == clip && a.isPlaying)
                 return;
             a.clip = clip;
@@ -242,8 +269,41 @@ namespace DontCallMe.UI
         /// <summary>Fades the ambience out.</summary>
         public static void StopAmbience()
         {
-            if (instance != null)
-                instance.ambienceGain = 0f;
+            if (instance == null)
+                return;
+            instance.ambienceGain = 0f;
+            instance.ambienceSpeed = 1f / AmbienceFade;
+        }
+
+        /// <summary>
+        /// A second bed on top of the ambience, for something far away that comes nearer (the ambulance): it gets to
+        /// <paramref name="gain"/> over some seconds, from where it is.
+        /// </summary>
+        public static void Distant(string name, float gain, float seconds)
+        {
+            if (instance == null || !instance.Take(name, out var clip, out float level, out _))
+                return;
+            var d = instance.distant;
+            instance.distantGain = gain * level;
+            instance.distantSpeed = Mathf.Abs(instance.distantGain - instance.distantLevel) / Mathf.Max(0.05f, seconds);
+            if (d.clip == clip && d.isPlaying)
+                return;
+            d.clip = clip;
+            d.time = 0f;
+            d.Play();
+        }
+
+        /// <summary>Everything falls silent at once: the beds and whatever is still sounding.</summary>
+        public static void Hush()
+        {
+            if (instance == null)
+                return;
+            // Not on a sample, which would click.
+            instance.ambienceGain = instance.distantGain = 0f;
+            instance.ambienceSpeed = instance.distantSpeed = 40f;
+            foreach (var v in instance.voices)
+                v.Stop();
+            instance.loop.Stop();
         }
 
         // ---------------------------------------------------------------- synthesis

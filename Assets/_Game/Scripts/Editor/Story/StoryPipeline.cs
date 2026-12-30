@@ -44,12 +44,12 @@ namespace DontCallMe.Editor.Story
 
         static readonly string[] Sets = { "Home", "Plant", "Break", "Bus" };
 
-        /// <summary>The people's models: the cast, Mom as she lies on the floor, and the passengers of the night bus.</summary>
-        static readonly string[] People = { "siwoo", "mom", "oh", "taemin", "arin", "mom_down", "riders" };
+        /// <summary>The people's models: the cast, Arin as she stands in the door at night, Mom as she lies on the floor, and the passengers of the night bus.</summary>
+        static readonly string[] People = { "siwoo", "mom", "oh", "taemin", "arin", "arin_door", "mom_down", "riders" };
         static readonly string[] Tiling = { "T_St_City", "T_St_Tiles", "T_St_Wallpaper", "T_St_Seat", "T_St_Quilt" };
 
         /// <summary>Parts that move, change or are picked up: never joined with the others (MergeStatics).</summary>
-        static readonly string[] Moving = { "Conveyor_Bottles", "PROP_", "City_", "TV_Screen", "DAY_Chair_South", "NIGHT_Chair_Fallen", "NIGHT_Phone", "Watch_", "Passenger_" };
+        static readonly string[] Moving = { "Conveyor_Bottles", "PROP_", "City_", "TV_Screen", "DAY_Chair_South", "NIGHT_Chair_Fallen", "NIGHT_Phone", "Watch_", "Passenger_", "DOOR_" };
 
         /// <summary>Where the still face, the shut eyes and the two open mouths lie on a person's picture
         /// (Tools/ArtGen/story_cast.py, FRAMES).</summary>
@@ -308,6 +308,19 @@ namespace DontCallMe.Editor.Story
                     var phone = root.GetComponentsInChildren<Transform>(true).First(t => t.name == "NIGHT_Phone");
                     Point(phone, "NIGHT_PhoneLight", new Vector3(-3.6f, -0.8f, 0.3f), new Color(0.62f, 0.8f, 1f), 0.6f, 0.2f);
                     Point(phone, "NIGHT_PhoneGlow", new Vector3(-3.6f, -0.8f, 0.3f), new Color(0.5f, 0.66f, 1f), 0.42f, 0.32f);
+                    // Dark until StoryStage wants them. The landing's cold light falls in through the front door, as wide as the
+                    // door itself; the one over the entry sees whoever comes in; the ambulance's comes up to the kitchen window.
+                    var landing = Point(root, "NIGHT_LandingLight", new Vector3(3.15f, -0.93f, 2.05f), new Color(0.62f, 0.76f, 1f), 0f, 5.5f);
+                    landing.type = LightType.Spot;
+                    landing.spotAngle = 40f;
+                    landing.innerSpotAngle = 34f;
+                    landing.transform.rotation = Quaternion.LookRotation(RoomArt.FromBlender(new Vector3(0.75f, -0.9f, 0f)) - landing.transform.position);
+                    var entry = Point(root, "NIGHT_EntryLight", new Vector3(1.24f, -0.93f, 2.24f), new Color(1f, 0.9f, 0.74f), 0f, 3.2f);
+                    entry.type = LightType.Spot;
+                    entry.spotAngle = 62f;
+                    entry.innerSpotAngle = 44f;
+                    entry.transform.rotation = Quaternion.LookRotation(RoomArt.FromBlender(new Vector3(1.52f, -0.93f, 0f)) - entry.transform.position);
+                    Point(root, "NIGHT_SirenLight", new Vector3(-0.36f, 1.45f, 1.7f), new Color(1f, 0.16f, 0.12f), 0f, 4.2f);
                     break;
                 case "Plant":
                     Point(root, "LATE_TubeLight", new Vector3(0.7f, 0f, 3.1f), white, 1.6f, 6f);
@@ -329,8 +342,12 @@ namespace DontCallMe.Editor.Story
                 Sheet(window + "_Middle", new Vector3(x, y, z + outward * 0.5f), new Vector2(2.2f, 1.9f), 0.12f, 0.0066f, 0.21f, 0.5f, 0.85f);
                 Sheet(window + "_Far", new Vector3(x, y, z + outward * 0.85f), new Vector2(2.6f, 1.95f), 0.1f, 0.0052f, 0.17f, 0.55f, 0.7f);
             }
+            // Past the front door: over the wall of the landing, and a little that the wind blows in over it.
+            Sheet("Door_Near", new Vector3(2.35f, 1.15f, -0.93f), new Vector2(2.6f, 2.4f), 0.15f, 0.0085f, 0.25f, 0.42f, 0.95f, 90f);
+            Sheet("Door_Middle", new Vector3(3.55f, 1.4f, -0.93f), new Vector2(4.2f, 2.4f), 0.12f, 0.0066f, 0.21f, 0.5f, 0.85f, 90f);
+            Sheet("Door_Far", new Vector3(4.1f, 1.4f, -0.93f), new Vector2(4.6f, 2.8f), 0.1f, 0.0052f, 0.17f, 0.55f, 0.7f, 90f);
 
-            void Sheet(string name, Vector3 at, Vector2 size, float cell, float radius, float speed, float amount, float alpha)
+            void Sheet(string name, Vector3 at, Vector2 size, float cell, float radius, float speed, float amount, float alpha, float turned = 0f)
             {
                 string depth = name.Substring(name.IndexOf('_') + 1);
                 string path = $"{MaterialDir}/M_St_Snow{depth}.mat";
@@ -349,7 +366,7 @@ namespace DontCallMe.Editor.Story
                 var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
                 go.name = "NIGHT_Snow" + name;
                 Object.DestroyImmediate(go.GetComponent<Collider>());
-                go.transform.SetPositionAndRotation(at, Quaternion.identity);
+                go.transform.SetPositionAndRotation(at, Quaternion.Euler(0f, turned, 0f));
                 go.transform.localScale = new Vector3(size.x, size.y, 1f);
                 go.transform.SetParent(root, true);
                 var r = go.GetComponent<MeshRenderer>();
@@ -534,7 +551,7 @@ namespace DontCallMe.Editor.Story
 
             var cast = new GameObject("Cast");
             var actors = new List<StoryActor>();
-            foreach (string key in new[] { "siwoo", "mom", "oh", "taemin", "arin" })
+            foreach (string key in new[] { "siwoo", "mom", "oh", "taemin", "arin", "arin_door" })
             {
                 var go = new GameObject("Actor_" + key);
                 go.transform.SetParent(cast.transform);
@@ -553,7 +570,7 @@ namespace DontCallMe.Editor.Story
                 for (int i = 0; i < FaceFrames.Length; i++)
                     frames.GetArrayElementAtIndex(i).vector2Value = FaceFrames[i];
                 // Long hair would go through the shoulders, and she keeps an eye on Mom.
-                so.FindProperty("headTurn").floatValue = key == "arin" ? 14f : key == "mom" ? 24f : 30f;
+                so.FindProperty("headTurn").floatValue = key.StartsWith("arin") ? 14f : key == "mom" ? 24f : 30f;
                 so.FindProperty("rest").vector2Value = key == "arin" ? new Vector2(5f, 15f) : Vector2.zero;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 go.SetActive(false);
@@ -674,30 +691,47 @@ namespace DontCallMe.Editor.Story
                 ("night_window", StoryPlace.Night, "eye_window", "night_window", null, null),
                 ("night_thud", StoryPlace.Night, "eye_night", "@thud", "down", null),
                 ("night_fall", StoryPlace.Night, "eye_fall", "@down", "down", null),
-                ("night_arin", StoryPlace.Night, "eye_fall", "@bedside", "arin+down", "arin"),
+                ("night_kneel", StoryPlace.Night, "eye_kneel", "@face", "down", null),
+                ("night_door_shut", StoryPlace.Night, "eye_kneel", "@door", "down", null),
+                ("night_door", StoryPlace.Night, "eye_kneel", "@door", "arin_door+down", "arin_door"),
+                ("night_run", StoryPlace.Night, "eye_kneel", "@face", "arin_door+down", "arin"),
+                ("night_arin", StoryPlace.Night, "eye_kneel", "@bedside", "arin+down", "arin"),
                 ("night_watch", StoryPlace.Night, "eye_watch", "#PROP_Watch", null, null),
             };
             foreach (var s in shots)
             {
                 stage.Go(s.place);
-                var target = s.target == "@bedside" ? Vector3.zero : s.target == "@down" ? stage.FallView : s.target == "@thud" ? stage.ThudView : s.target.StartsWith("#") ? stage.Find(s.target.Substring(1)).position : s.target == "@" ? Vector3.zero : stage.Mark(s.target);
+                var target = s.target == "@bedside" ? Vector3.zero : s.target == "@down" ? stage.FallView : s.target == "@thud" ? stage.ThudView : s.target == "@door" ? stage.DoorView : s.target == "@face" ? Vector3.zero : s.target.StartsWith("#") ? stage.Find(s.target.Substring(1)).position : s.target == "@" ? Vector3.zero : stage.Mark(s.target);
                 if (s.actor != null && s.actor.Contains("down"))
                 {
                     stage.MomDown.SetActive(true);
                     stage.SetChairFallen(true);
                 }
+                if (s.target == "@face")
+                    target = stage.MomFace;
+                bool arinIn = s.actor != null && s.actor.StartsWith("arin");
+                if (arinIn)
+                {
+                    stage.OpenDoor(true);
+                    stage.SetEntryLight(true);
+                }
+                if (s.name == "night_watch")
+                    stage.Ambulance = 1f;
                 var actor = s.at != null ? stage.Actor(s.actor.Split('+')[0]) : null;
-                if (actor != null && s.target.StartsWith("@"))
+                if (actor != null && s.target == "@")
                     target = StoryCamera.Below(stage.Mark(s.at) + (actor.Face - actor.transform.position), stage.Mark(s.eye));
                 Vector3? watching = s.at == "mom_night" ? stage.Mark("table") : null;
                 actor?.Appear(stage.Mark(s.at), true, watching: watching);
                 if (s.target == "@bedside")
                     target = stage.BedsideView;
-                float fov = s.target switch { "@bedside" => 66f, "@" => StoryCamera.PersonFov, "envelope" => 50f, "phone_night" => StoryDirector.QuiltFov, "night_window" => 46f, _ => 62f };
+                float fov = s.target switch { "@bedside" => 62f, "@door" => 50f, "@face" => 56f, "@" => StoryCamera.PersonFov, "envelope" => 50f, "phone_night" => StoryDirector.QuiltFov, "night_window" => 46f, _ => 62f };
                 stage.View.Cut(stage.Mark(s.eye), target, fov);
                 // Again, now that the camera is there for them to turn to.
                 actor?.Appear(stage.Mark(s.at), true, watching: watching);
                 stage.Tick(0.016f);
+                // The night's lights are on their way; the ambulance's is at its brightest a quarter of a turn on.
+                stage.Tick(2.0f);
+                stage.Tick(0.275f + 1.1f - (2.016f % 1.1f));
                 Shoot(stage.View.Camera, Path.Combine(folder, s.name + ".png"));
             }
             Debug.Log($"[StoryPipeline] {shots.Length} views in {folder}");

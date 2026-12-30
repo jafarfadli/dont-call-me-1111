@@ -128,9 +128,31 @@ namespace DontCallMe.Story
         float watchSpeed = 1f;
         float watchSeconds;
         bool ready;
+        // The front door, and the lights of the night that wait for their moment.
+        Transform door;
+        Quaternion doorShut;
+        Light landing, entry, siren;
+        float doorTime = -1f;
+        bool entryOn;
+        float entryLevel, sirenLevel, sirenTime;
+
+        /// <summary>How wide the front door flies open, in degrees, and when it hits the wall of the landing (Sfx.DoorBurst has the blow there).</summary>
+        const float DoorAngle = 112f, DoorBlow = 0.40f;
+        const float SirenBeat = 1.1f;
+        /// <summary>The night's extra lights at their brightest: the landing's, the entry's, the ambulance's.</summary>
+        const float LandingFull = 1.7f, EntryFull = 1.6f, SirenFull = 1.9f;
 
         /// <summary>The bottles run, or the line stands still.</summary>
         public bool LineRunning { get; set; } = true;
+
+        /// <summary>The ambulance's light in the kitchen window: how much of it there is, 0 to 1.</summary>
+        public float Ambulance { get; set; }
+
+        /// <summary>Nothing moves any more: the ambulance's light stays as it is.</summary>
+        public bool Frozen { get; set; }
+
+        /// <summary>The watch's second hand has gone on by a second.</summary>
+        public event System.Action Ticked;
 
         /// <summary>How fast the bus goes, 0 to 1 (it stops at the lights).</summary>
         public float BusSpeed { get; set; } = 1f;
@@ -174,11 +196,38 @@ namespace DontCallMe.Story
             secondHand = Find("Watch_Second");
             minuteHand = Find("Watch_Minute");
             hourHand = Find("Watch_Hour");
+            door = Find("DOOR_Front");
+            if (door != null)
+                doorShut = door.rotation;
+            landing = Find("NIGHT_LandingLight")?.GetComponent<Light>();
+            entry = Find("NIGHT_EntryLight")?.GetComponent<Light>();
+            siren = Find("NIGHT_SirenLight")?.GetComponent<Light>();
         }
 
         /// <summary>The kitchen at the end: Mom on the floor and Arin kneeling behind her, both in the picture
         /// above the text box.</summary>
-        public Vector3 BedsideView => Vector3.Lerp(MomDown.transform.position, Actor("arin").Face, 0.42f);
+        public Vector3 BedsideView => Vector3.Lerp(MomDown.transform.position, Actor("arin").Face, 0.54f);
+
+        /// <summary>Mom's face, as she lies there.</summary>
+        public Vector3 MomFace
+        {
+            get
+            {
+                foreach (var t in MomDown.GetComponentsInChildren<Transform>(true))
+                    if (t.name == "Head")
+                        return t.position;
+                return FallView;
+            }
+        }
+
+        /// <summary>The front door from the floor beside Mom: whoever stands in it, from the head to the feet.</summary>
+        public Vector3 DoorView => new Vector3(Mark("arin_door").x, 1.02f, Mark("arin_door").z);
+
+        /// <summary>Out on the landing, on the side of the door's handle: the wall hides whoever stands there until they come in.</summary>
+        public Vector3 Landing => Mark("arin_door") + new Vector3(1.10f, 0f, 0.92f);
+
+        /// <summary>Right outside the open door.</summary>
+        public Vector3 Doorstep => Mark("arin_door") + new Vector3(0.95f, 0f, 0f);
 
         /// <summary>From the bed to the kitchen when something falls there: the floor is above the text box.</summary>
         public Vector3 ThudView => Mark("night_door") + Vector3.down * 0.4f;
@@ -224,6 +273,7 @@ namespace DontCallMe.Story
                 t.gameObject.SetActive(h == hour);
             if (place == StoryPlace.Night)
                 SetChairFallen(false);
+            ShutDoor();
             foreach (var a in actors)
                 if (a != null)
                     a.Leave(true);
@@ -261,6 +311,60 @@ namespace DontCallMe.Story
         {
             Find("DAY_Chair_South")?.gameObject.SetActive(!fallen);
             Find("NIGHT_Chair_Fallen")?.gameObject.SetActive(fallen);
+        }
+
+        /// <summary>The front door is shut and the night's extra lights are out.</summary>
+        void ShutDoor()
+        {
+            doorTime = -1f;
+            entryOn = Frozen = false;
+            entryLevel = sirenLevel = sirenTime = Ambulance = 0f;
+            Door(0f);
+            if (entry != null)
+                entry.intensity = 0f;
+            if (siren != null)
+                siren.intensity = 0f;
+        }
+
+        /// <summary>Somebody throws the front door open: it hits the wall of the landing and comes back a little.</summary>
+        public void OpenDoor(bool instant = false) => doorTime = instant ? 10f : 0f;
+
+        /// <summary>The light over the entry, which comes on by itself for whoever steps in, and goes out again.</summary>
+        public void SetEntryLight(bool on) => entryOn = on;
+
+        void Door(float open)
+        {
+            if (door != null)
+                door.rotation = Quaternion.AngleAxis(DoorAngle * open, Vector3.up) * doorShut;
+            // The light of the landing comes in as far as the door lets it.
+            if (landing != null)
+                landing.intensity = LandingFull * Mathf.Clamp01(open * 1.6f);
+        }
+
+        void TickNight(float dt)
+        {
+            if (doorTime >= 0f)
+            {
+                doorTime += dt;
+                float t = doorTime / DoorBlow;
+                float after = Mathf.Max(0f, doorTime - DoorBlow);
+                Door(t < 1f ? Mathf.Pow(t, 1.7f) : 1f - 0.09f * Mathf.Abs(Mathf.Sin(after * 5.5f)) * Mathf.Exp(-after * 3.2f));
+            }
+            if (Frozen)
+                return;
+            if (entry != null)
+            {
+                entryLevel = Mathf.MoveTowards(entryLevel, entryOn ? 1f : 0f, dt * (entryOn ? 14f : 2.5f));
+                entry.intensity = EntryFull * entryLevel;
+            }
+            if (siren != null)
+            {
+                // Round and round, slower than would trouble anybody's eyes.
+                sirenLevel = Mathf.MoveTowards(sirenLevel, Ambulance, dt * 0.6f);
+                sirenTime += dt;
+                float beam = Mathf.Max(0f, Mathf.Sin(sirenTime * Mathf.PI * 2f / SirenBeat));
+                siren.intensity = SirenFull * sirenLevel * beam * beam;
+            }
         }
 
         /// <summary>What the TV shows: 0 the newsreader, 1 the warning, -1 switched off.</summary>
@@ -307,6 +411,8 @@ namespace DontCallMe.Story
             }
             if (secondHand != null && home.activeInHierarchy)
                 TickWatch(dt);
+            if (Place == StoryPlace.Night)
+                TickNight(dt);
             if (momDown != null && momDown.activeSelf)
             {
                 // She breathes, faintly.
@@ -361,6 +467,8 @@ namespace DontCallMe.Story
             if (Mathf.Approximately(shown, 0f))
                 return;
             secondHand.Rotate(Vector3.up, shown * 6f, Space.World);
+            if (Mathf.Abs(watchSpeed) <= 3f)
+                Ticked?.Invoke();
             if (Mathf.Abs(watchSpeed) > 3f)
             {
                 minuteHand?.RotateAround(secondHand.position, Vector3.up, shown * 1.5f);

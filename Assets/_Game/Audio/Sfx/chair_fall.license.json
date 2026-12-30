@@ -1,0 +1,23 @@
+{
+ "file": "chair_fall.wav",
+ "made_by": "Tools/Audio/night_sounds.py",
+ "note": "4.18-5.15 s (the chair by the table, before Mom's fall)",
+ "license": "cc0",
+ "sources": [
+  {
+   "id": "0c3d4217-e8e7-4431-94ac-1c3d5010fab4",
+   "title": "Wooden chair falls on the ground",
+   "creator": "Janijs",
+   "creator_url": "https://freesound.org/people/Janijs",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "\"Wooden chair falls on the ground\" by Janijs is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+   "source": "freesound",
+   "foreign_landing_url": "https://freesound.org/people/Janijs/sounds/686712",
+   "url": "https://cdn.freesound.org/previews/686/686712_9123734-hq.mp3",
+   "duration": 6646
+  }
+ ],
+ "length_ms": 975
+}

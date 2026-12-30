@@ -77,6 +77,7 @@ KITCHEN = (0.28, 0.12)
 ALOUD = {
     "119": ("one one nine", "일일구"),          # not "a hundred and nineteen"
     "Han Doyun!": ("Han Do-yoon!", None),
+    "Doyun!": ("Do-yoon!", None),
     "'안전계좌'로": (None, "안전 계좌로"),
     "네 계좌로": (None, "니 계좌로"),             # as people say it: "네" sounds like "내", my
     "이 은혜 안": (None, "이 은혜, 안"),

@@ -25,19 +25,24 @@ MonoBehaviour:
     start: 0
     size: 37840
   - voice: 'Story: arin'
-    text: Doyun? How much? Okay. Breathe. I'm coming over.
+    text: Doyun!
     pack: Storyarin
     start: 0
+    size: 5240
+  - voice: 'Story: arin'
+    text: Doyun? How much? Okay. Breathe. I'm coming over.
+    pack: Storyarin
+    start: 5240
     size: 39376
   - voice: 'Story: arin'
     text: I've got her. Hold her hand. I'm calling 119.
     pack: Storyarin
-    start: 39376
+    start: 44616
     size: 26616
   - voice: 'Story: arin'
     text: Your mom? Call the bank, now! I'm coming.
     pack: Storyarin
-    start: 65992
+    start: 71232
     size: 23056
   - voice: 'Story: arin (ko)'
     text: "\uB0B4\uAC00 \uBCFC\uAC8C. \uC190 \uC7A1\uC544 \uB4DC\uB824. 119 \uBD80\uB97C\uAC8C."
@@ -45,16 +50,21 @@ MonoBehaviour:
     start: 0
     size: 28184
   - voice: 'Story: arin (ko)'
+    text: "\uB3C4\uC724\uC544!"
+    pack: Storyarinko
+    start: 28184
+    size: 5936
+  - voice: 'Story: arin (ko)'
     text: "\uB3C4\uC724\uC544? \uC5BC\uB9C8\uB098? \uC54C\uC558\uC5B4. \uC228 \uC26C\uC5B4.
       \uB0B4\uAC00 \uAC08\uAC8C."
     pack: Storyarinko
-    start: 28184
+    start: 34120
     size: 44080
   - voice: 'Story: arin (ko)'
     text: "\uC5B4\uBA38\uB2D8\uC774? \uC9C0\uAE08 \uB2F9\uC7A5 \uC740\uD589\uC5D0
       \uC804\uD654\uD574! \uB098\uB3C4 \uAC08\uAC8C."
     pack: Storyarinko
-    start: 72264
+    start: 78200
     size: 29576
   - voice: 'Story: bank adviser'
     text: Done. Monday at ten, Guro branch. See you then.
@@ -271,9 +281,14 @@ MonoBehaviour:
     start: 0
     size: 18584
   - voice: 'Story: doyun'
-    text: Thank you, Manager Oh.
+    text: Mom? Mom!
     pack: Storydoyun
     start: 18584
+    size: 6920
+  - voice: 'Story: doyun'
+    text: Thank you, Manager Oh.
+    pack: Storydoyun
+    start: 25504
     size: 11112
   - voice: 'Story: doyun (ko)'
     text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4, \uBC18\uC7A5\uB2D8."
@@ -281,10 +296,15 @@ MonoBehaviour:
     start: 0
     size: 11120
   - voice: 'Story: doyun (ko)'
+    text: "\uC5C4\uB9C8? \uC5C4\uB9C8!"
+    pack: Storydoyunko
+    start: 11120
+    size: 11704
+  - voice: 'Story: doyun (ko)'
     text: "\uD68C\uC0AC\uC5D0\uC11C \uBA39\uC744\uAC8C\uC694. \uC5C4\uB9C8, \uC57D
       \uAF2D \uB4DC\uC138\uC694."
     pack: Storydoyunko
-    start: 11120
+    start: 22824
     size: 19568
   - voice: 'Story: fake detective'
     text: And don't tell anyone, not even your family. It's a confidential investigation.

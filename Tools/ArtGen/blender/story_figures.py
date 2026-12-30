@@ -452,26 +452,28 @@ def button(p, chest, x, z, colour, r=0.0052, lift=0.0):
     p.flat(ob, colour, part=30)
 
 
-def legs(p, top, colour, waist=(0.15, 0.10, 0.10), apart=0.088, foot=0.095, knee=0.060, hem=0.056, hip=0.080, triangles=1500):
-    """Trousers from the waist to the ankles."""
-    f = Field((-0.26, -0.20, 0.05), (0.26, 0.20, top + 0.02), 0.006)
+def legs(p, top, colour, waist=(0.15, 0.10, 0.10), apart=0.088, foot=0.095, knee=0.060, hem=0.056, hip=0.080, triangles=1500, stride=0.0):
+    """Trousers from the waist to the ankles. stride: how far the right foot is ahead of the hips, and the left behind."""
+    f = Field((-0.26, -0.20 - stride, 0.05), (0.26, 0.20 + stride, top + 0.02), 0.006)
     f.add(loft([(top - 0.16, waist[0] * 1.10, waist[1] * 1.02, waist[2] * 1.18), (top - 0.08, waist[0] * 1.08, waist[1] * 1.03, waist[2] * 1.12), (top, *waist)], square=2.3))
     for sd in (-1, 1):
-        f.add(tube([(sd * apart * 0.92, 0.0, top - 0.14), (sd * apart, -0.008, 0.48), (sd * apart * 1.02, 0.012, foot - 0.01)], [hip, knee, hem], 0.02), 0.018)
-        f.press([(sd * (apart + 0.05), -0.03, 0.52), (sd * apart, -0.075, 0.50), (sd * (apart - 0.05), -0.03, 0.525)], 0.012, 0.007)
+        # The leg in front bends at the knee, the one behind is stretched.
+        ahead = sd * stride * (0.95 if sd < 0 else 0.35)
+        f.add(tube([(sd * apart * 0.92, 0.0, top - 0.14), (sd * apart, -0.008 + ahead, 0.48), (sd * apart * 1.02, 0.012 + sd * stride, foot - 0.01)], [hip, knee, hem], 0.02), 0.018)
+        f.press([(sd * (apart + 0.05), -0.03 + ahead, 0.52), (sd * apart, -0.075 + ahead, 0.50), (sd * (apart - 0.05), -0.03 + ahead, 0.525)], 0.012, 0.007)
     f.cut(half((0, 0, foot - 0.005), (0, 0, 1)), 0.0)
     ob = f.object("Trousers", triangles)
     shade_from(ob, f)
     return p.flat(ob, colour)
 
 
-def shoes(p, colour, sole, apart=0.090, scale=1.0):
+def shoes(p, colour, sole, apart=0.090, scale=1.0, stride=0.0):
     for sd in (-1, 1):
         f = Field((-0.07, -0.22, 0.0), (0.07, 0.10, 0.13), 0.004)
         f.add(loft([(0.012, 0.043, 0.155, 0.075, 0, 0.0), (0.045, 0.043, 0.145, 0.070, 0, 0.0), (0.075, 0.038, 0.080, 0.066, 0, 0.004), (0.110, 0.036, 0.040, 0.050, 0, 0.012)], square=2.3, round_ends=0.012))
         ob = f.object("Shoe", 260)
         shade_from(ob, f)
-        m = Matrix.Translation((sd * apart, 0.0, 0.0)) @ Matrix.Rotation(math.radians(sd * 9), 4, 'Z') @ Matrix.Scale(scale, 4)
+        m = Matrix.Translation((sd * apart, sd * stride, 0.0)) @ Matrix.Rotation(math.radians(sd * 9), 4, 'Z') @ Matrix.Scale(scale, 4)
         ob.data.transform(m)
         p.flat(ob, colour)
         g = Field((-0.07, -0.22, -0.01), (0.07, 0.10, 0.04), 0.004)
@@ -752,9 +754,10 @@ def taemin(p):
     shoes(p, "shoes", "sole")
 
 
-def arin(p):
-    """I've got her. Hold her hand. I'm calling 119."""
-    c = 0.822
+def arin_upper(p, c, pose):
+    """Arin above the hips, her chin at `c`: her head, the long hair, the sweater with its arms. pose: for the right arm
+    (-1) and the left (1) the shoulder, the wrist, the way the elbow points, and how long its two halves are. Returns
+    each arm's elbow and wrist."""
     head(p, (0, -0.030, c), jaw=0.90, chin=0.84, neck=0.0420, size=1.01, ears=0)
     skull = scalp(p)
     cap(p, skull, ((-0.103, 0.080), (0.0640, 0.095, 0.098)), nape=0.02)
@@ -789,14 +792,9 @@ def arin(p):
     f.add(trunk("f", p.chin + vec(0, 0.018, 0), wide=0.013, low=-0.520))
     body = Field((-0.28, -0.24, c - 0.56), (0.28, 0.26, c + 0.06), 0.0048)
     body.add(trunk("f", p.chin + vec(0, 0.018, 0), wide=0.013, low=-0.520))
-    # The phone lies along her cheek, so its back is seen from in front.
-    along = turn("z", 30)
-    phone = vec(-0.108, -0.046, c + 0.052)
-    up = along @ unit((0, -0.55, 0.83))
-    pose = {-1: (vec(-0.146, 0.012, c - 0.100), phone - up * 0.088 + along @ vec(-0.014, 0.006, 0), (-0.55, -0.55, -0.9)), 1: (vec(0.146, 0.012, c - 0.106), vec(0.120, -0.285, c - 0.420), (0.9, 0.5, 0.15))}
     hold = {}
-    for sd, (shoulder, wrist, pole) in pose.items():
-        elbow = bend(shoulder, wrist, *((0.240, 0.236) if sd < 0 else (0.262, 0.228)), pole)
+    for sd, (shoulder, wrist, pole, halves) in pose.items():
+        elbow = bend(shoulder, wrist, *halves, pole)
         hold[sd] = (elbow, wrist)
         arm(f, (sd * 0.050, 0.018, c - 0.056), shoulder, elbow, wrist, (0.032, 0.0490, 0.0470, 0.0440, 0.0410, 0.0350), ends=0.030)
         body.add(tube([(sd * 0.050, 0.018, c - 0.056), shoulder], [0.032, 0.049], 0.01), 0.03)
@@ -812,18 +810,34 @@ def arin(p):
     for sd, (elbow, wrist) in hold.items():
         way = unit(wrist - elbow)
         cuff(p, wrist, way, 0.0335, "rib", long=0.082)
-    e, w = hold[-1]
-    give_hand(p, w + unit(w - e) * 0.008, up, along @ vec(1, 0, 0), "r", e, scale=0.88, slim=0.88, curl=(34, 40, 26), fan=4, thumb=((0.60, 0.45, 0.66), (0.86, 0.40, 0.30), (0.94, 0.32, 0.05)), triangles=900)
-    e, w = hold[1]
-    give_hand(p, w + unit(w - e) * 0.016, (-0.10, -0.80, -0.58), (0, 0.58, -0.80), "l", e, scale=0.88, slim=0.88, curl=(14, 20, 12), fan=6, triangles=900)
+    return hold
+
+
+def arin_phone(p, at, axes):
+    """Her phone: its glass looks along the first of the axes, its long side runs along the third."""
     g = brick((0, 0, 0), (0.0085, 0.071, 0.148), 0.003)
     q = Field(np.array(g.lo) - 0.006, np.array(g.hi) + 0.006, 0.0018)
     q.add(g)
     ob = q.object("Phone", 260)
     shade(ob, None, 40)
-    lean = along @ turn("x", 33.5)
-    ob.data.transform(Matrix([[*lean[r], float(phone[r])] for r in range(3)] + [[0, 0, 0, 1]]))
-    p.flat(ob, "phone")
+    ob.data.transform(Matrix([[*axes[r], float(at[r])] for r in range(3)] + [[0, 0, 0, 1]]))
+    return p.flat(ob, "phone")
+
+
+def arin(p):
+    """I've got her. Hold her hand. I'm calling 119."""
+    c = 0.822
+    # The phone lies along her cheek, so its back is seen from in front.
+    along = turn("z", 30)
+    phone = vec(-0.108, -0.046, c + 0.052)
+    up = along @ unit((0, -0.55, 0.83))
+    hold = arin_upper(p, c, {-1: (vec(-0.146, 0.012, c - 0.100), phone - up * 0.088 + along @ vec(-0.014, 0.006, 0), (-0.55, -0.55, -0.9), (0.240, 0.236)),
+                             1: (vec(0.146, 0.012, c - 0.106), vec(0.120, -0.285, c - 0.420), (0.9, 0.5, 0.15), (0.262, 0.228))})
+    e, w = hold[-1]
+    give_hand(p, w + unit(w - e) * 0.008, up, along @ vec(1, 0, 0), "r", e, scale=0.88, slim=0.88, curl=(34, 40, 26), fan=4, thumb=((0.60, 0.45, 0.66), (0.86, 0.40, 0.30), (0.94, 0.32, 0.05)), triangles=900)
+    e, w = hold[1]
+    give_hand(p, w + unit(w - e) * 0.016, (-0.10, -0.80, -0.58), (0, 0.58, -0.80), "l", e, scale=0.88, slim=0.88, curl=(14, 20, 12), fan=6, triangles=900)
+    arin_phone(p, phone, along @ turn("x", 33.5))
 
     # On her knees, sitting on her heels.
     j = Field((-0.26, -0.44, 0.0), (0.26, 0.26, 0.40), 0.006)
@@ -842,6 +856,39 @@ def arin(p):
         ob = s.object("Sock", 160)
         shade_from(ob, s)
         p.flat(ob, "socks")
+
+
+def arin_door(p):
+    """Doyun! In the doorway, out of breath: one hand on the frame, the phone in the other, no coat."""
+    # The sweater's drawing lies where she kneels (arin): she is made there and then lifted onto her feet.
+    c, up = 0.822, 0.576
+    hold = arin_upper(p, c, {-1: (vec(-0.146, 0.012, c - 0.098), vec(-0.335, -0.085, c - 0.190), (-0.55, 0.30, -1.0), (0.240, 0.232)),
+                             1: (vec(0.146, 0.012, c - 0.106), vec(0.205, -0.150, c - 0.500), (0.55, 0.9, 0.1), (0.262, 0.228))})
+    e, w = hold[-1]
+    give_hand(p, w + unit(w - e) * 0.010, (-0.10, -0.22, 0.97), (-1, 0.05, 0), "r", e, scale=0.88, slim=0.88, curl=(10, 16, 10), fan=12, triangles=900)
+    e, w = hold[1]
+    ahead, inward = unit((-0.02, -0.52, -0.85)), unit((-1, 0.05, 0))
+    inward = unit(inward - ahead * (inward @ ahead))
+    at = w + unit(w - e) * 0.012
+    give_hand(p, at, ahead, inward, "l", e, scale=0.88, slim=0.88, curl=(38, 46, 30), fan=3, thumb=((0.60, 0.45, 0.66), (0.86, 0.40, 0.30), (0.94, 0.32, 0.05)), triangles=900)
+    arin_phone(p, at + ahead * 0.084 + inward * 0.018, np.stack([inward, np.cross(ahead, inward), ahead], axis=1))
+
+    # She leans into the room from the hips.
+    def lean(y, z):
+        return y - 0.16 * max(z - 0.93, 0.0)
+    for obs in p.pieces.values():
+        for ob in obs:
+            m = Matrix.Identity(4)
+            m[2][3] = up
+            ob.data.transform(m)
+            _, co = corners(ob.data)
+            co[:, 1] -= 0.16 * np.maximum(co[:, 2] - 0.93, 0.0)
+            ob.data.vertices.foreach_set("co", co.ravel())
+    for name in ("chin", "pivot"):
+        x, y, z = getattr(p, name) + vec(0, 0, up)
+        setattr(p, name, vec(x, lean(y, z), z))
+    legs(p, 0.985, "jeans", waist=(0.138, 0.090, 0.096), apart=0.080, knee=0.058, hem=0.054, hip=0.077, stride=0.13)
+    shoes(p, "socks", "phone", apart=0.086, scale=0.92, stride=0.13)
 
 
 def mom_down(p):
@@ -1141,7 +1188,7 @@ def recolour(p, colour):
         wear(ob, cast.colour_uv(p.key, colour), 1)
 
 
-PEOPLE = {"siwoo": siwoo, "mom": mom, "mom_down": mom_down, "oh": oh, "taemin": taemin, "arin": arin, "riders": riders}
+PEOPLE = {"siwoo": siwoo, "mom": mom, "mom_down": mom_down, "oh": oh, "taemin": taemin, "arin": arin, "arin_door": arin_door, "riders": riders}
 
 
 # ---------------------------------------------------------------- build, look, export
@@ -1157,7 +1204,7 @@ def build(key):
 
 # Where the player looks along at each of them, and in which light.
 STAND = {"siwoo": ((1.72, 0.10), "HOME", 1.72), "mom": ((1.42, 1.70), "HOME", 2.21), "oh": ((0.35, 1.32), "PLANT", 1.37), "taemin": ((-0.72, 1.26), "PLANT", 1.45),
-         "arin": ((1.62, 0.20), "NIGHT", 1.63)}
+         "arin": ((1.62, 0.20), "NIGHT", 1.63), "arin_door": ((1, 0), "HOME", 2.2)}
 
 
 def preview(key, p, folder):

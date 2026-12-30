@@ -1,0 +1,23 @@
+{
+ "file": "siren.wav",
+ "made_by": "Tools/Audio/night_sounds.py",
+ "note": "7.8 s of it looped, 380-2200 Hz, made even (the ambulance)",
+ "license": "cc0",
+ "sources": [
+  {
+   "id": "6542952f-2c03-403c-a1d7-813e40b5b62a",
+   "title": "Distant Ambulance Siren",
+   "creator": "brunoboselli",
+   "creator_url": "https://freesound.org/people/brunoboselli",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "\"Distant Ambulance Siren\" by brunoboselli is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+   "source": "freesound",
+   "foreign_landing_url": "https://freesound.org/people/brunoboselli/sounds/469363",
+   "url": "https://cdn.freesound.org/previews/469/469363_300738-hq.mp3",
+   "duration": 24000
+  }
+ ],
+ "length_ms": 7686
+}

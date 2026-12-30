@@ -90,7 +90,7 @@ CAST = {
 
 
 # Figures that wear somebody else's picture.
-WEARS = {"mom_down": "mom"}
+WEARS = {"mom_down": "mom", "arin_door": "arin"}
 
 
 def colour_uv(key, name):

@@ -55,8 +55,10 @@ Shader "DontCallMe/Snow"
                 Varyings output;
                 float3 world = TransformObjectToWorld(input.positionOS.xyz);
                 output.positionCS = TransformWorldToHClip(world);
-                // Along the wall and up; a sheet further out gets other flakes than the one before it.
-                output.metres = float2(world.x + world.z * 5.17, world.y);
+                // Along the sheet and up; a sheet further out gets other flakes than the one before it.
+                float3 along = normalize(TransformObjectToWorldDir(float3(1, 0, 0)));
+                float3 out_ = normalize(TransformObjectToWorldDir(float3(0, 0, 1)));
+                output.metres = float2(dot(world, along) + dot(world, out_) * 5.17, world.y);
                 return output;
             }
 

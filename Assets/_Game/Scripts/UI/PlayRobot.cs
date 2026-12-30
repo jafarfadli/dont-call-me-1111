@@ -176,7 +176,7 @@ namespace DontCallMe.UI
                         yield return Story(a.Length > 1 ? a[1] : "", a.Contains("others"));
                         break;
                     case "film":
-                        yield return Film(a[1], a.Contains("music"));
+                        yield return Film(a[1] == "night" ? "night_" + (a.Contains("alone") ? "alone" : a.Contains("sensed") ? "sensed" : "told") : a[1], a.Contains("music"));
                         break;
                     case "store":
                         yield return Store();

@@ -208,6 +208,23 @@ def night_letter(parent, top):
     flat("NightEnvelope_Face", env, 0.196, 0.109, (0, 0, 0.0034), 0, "M_St_Signs", S("envelope"))
 
 
+def landing(east, fy):
+    """What the front door opens onto at night: the outside corridor of an old block, its wall with snow on it, the alley."""
+    g = group("NIGHT_Landing", east)
+    surface("Landing_Floor", (4.2, 1.5, 0.1), (fy, 0.10 + 0.75, -0.15), "M_Concrete", g, 1.2)
+    surface("Landing_Wall", (4.2, 0.12, 1.02), (fy, 1.62, 0.41), "M_ExteriorWall", g, 1.4)
+    box("Landing_Coping", (4.2, 0.18, 0.05), (fy, 1.62, 0.945), "M_Concrete", g, bev=0.006)
+    # Snow on the coping, and what the wind has blown against the foot of the wall.
+    cushion("Landing_SnowTop", (4.2, 0.17, 0.06), 0.35, (fy, 1.62, 0.99), "M_Paper_White", g, cuts=6)
+    cushion("Landing_SnowFoot", (4.2, 0.42, 0.07), 0.5, (fy, 1.42, -0.095), "M_Paper_White", g, cuts=6)
+    view = plane("Landing_View", 5.2, 3.9, (fy + 0.3, 3.1, 1.35), "M_St_AlleyNight", g, rot=(90, 0, 0))
+    uv_job(view, "planar_local", rect=(0, 0, 1, 1))
+    # The block's other wall, past the end of the corridor, on both sides of the way in.
+    for i, sd in enumerate((-1, 1)):
+        surface("Landing_Side%d" % i, (0.1, 1.6, 2.6), (fy + sd * 2.05, 0.9, 1.2), "M_ExteriorWall", g, 1.4)
+    surface("Landing_Roof", (4.2, 1.7, 0.1), (fy, 0.95, 2.45), "M_Concrete", g, 1.2)
+
+
 def home(root):
     X, Y, H = 1.8, 1.7, 2.3
     WX0, WY1 = -4.3, 0.7          # the brothers' room lies to the west
@@ -377,12 +394,18 @@ def home(root):
     frame_parts = [box("Front_JambL", (0.05, 0.14, 2.07), (fy - fw / 2 + 0.025, 0.05, 0.945), "M_Metal_Gray", east), box("Front_JambR", (0.05, 0.14, 2.07), (fy + fw / 2 - 0.025, 0.05, 0.945), "M_Metal_Gray", east),
                    box("Front_Head", (fw, 0.14, 0.066), (fy, 0.05, 1.947), "M_Metal_Gray", east), box("Front_Sill", (fw, 0.14, 0.03), (fy, 0.05, -0.075), "M_Metal_Gray", east)]
     join("Front_Frame", frame_parts)
-    box("Front_Leaf", (fw - 0.1, 0.045, 1.98), (fy, 0.06, 0.93), "M_St_FrontDoor", east, bev=0.006)
-    box("Front_Lock", (0.07, 0.03, 0.19), (fy - fw / 2 + 0.13, 0.03, 1.02), "M_Plastic_Black", east, bev=0.01)
+    # The leaf and what is screwed to it hang on the hinge, on the right as seen from the kitchen: at night it swings out
+    # onto the landing (StoryStage.OpenDoor).
+    hinge = fy + fw / 2 - 0.05
+    leaf = group("DOOR_Front", east, (hinge, 0.075, 0))
+    lx, ly = fy - hinge, -0.075
+    box("Front_Leaf", (fw - 0.1, 0.045, 1.98), (lx, ly + 0.06, 0.93), "M_St_FrontDoor", leaf, bev=0.006)
+    box("Front_Lock", (0.07, 0.03, 0.19), (lx - fw / 2 + 0.13, ly + 0.03, 1.02), "M_Plastic_Black", leaf, bev=0.01)
     # Low enough to be behind Arin's head at night, and not a bright bar on top of it.
-    cable("Front_Handle", [(fy - fw / 2 + 0.13, 0.03, 0.775), (fy - fw / 2 + 0.13, -0.02, 0.775), (fy - fw / 2 + 0.24, -0.02, 0.775)], 0.011, "M_Metal_Chrome", east, res=3)
-    cylinder("Front_Peep", 0.012, 0.01, (fy, 0.034, 1.42), "M_Metal_Chrome", east, rot=(90, 0, 0), verts=14, anchor="center")
-    box("Front_MailFlap", (0.24, 0.01, 0.07), (fy, 0.034, 0.14), "M_Metal_Gray", east, bev=0.004)
+    cable("Front_Handle", [(lx - fw / 2 + 0.13, ly + 0.03, 0.775), (lx - fw / 2 + 0.13, ly - 0.02, 0.775), (lx - fw / 2 + 0.24, ly - 0.02, 0.775)], 0.011, "M_Metal_Chrome", leaf, res=3)
+    cylinder("Front_Peep", 0.012, 0.01, (lx, ly + 0.034, 1.42), "M_Metal_Chrome", leaf, rot=(90, 0, 0), verts=14, anchor="center")
+    box("Front_MailFlap", (0.24, 0.01, 0.07), (lx, ly + 0.034, 0.14), "M_Metal_Gray", leaf, bev=0.004)
+    landing(east, fy)
     socket("Home_Socket", east, 0.1, 0.3)
     printed("Home_Calendar", east, "calendar", 0.36, (-0.28, -0.004, 1.52), (0, 0, 0), "M_St_Signs")
     box("Home_CalendarBar", (0.37, 0.012, 0.016), (-0.28, -0.006, 1.773), "M_Plastic_Red", east, bev=0.003)
@@ -447,6 +470,7 @@ def home(root):
     for n, p in {"eye_morning": (-1.0, -0.72, 1.55), "door": (1.45, -0.88, 0.3), "tv": (-1.42, 1.32, 0.86), "table": (0.27, 0.42, 0.8),
                  "siwoo": (0.72, -0.62, 0), "mom": (0.42, 0.98, 0), "eye_night": (-2.74, -0.98, 1.0), "night_door": (-1.2, -0.76, 1.06), "eye_window": (-3.16, -0.5, 1.14),
                  "eye_fall": (-1.0, -0.62, 1.42), "mom_down": (0.25, -0.80, 0.0), "arin": (0.88, -0.70, 0), "eye_watch": (-0.22, 0.0, 1.02),
+                 "eye_kneel": (-0.56, -0.74, 0.80), "arin_door": (1.63, -0.93, 0.0),
                  "eye_shoes": (0.55, -0.86, 1.2), "window": (-0.36, 1.7, 1.55), "eye_envelope": (0.26, -0.78, 1.12), "envelope": (1.27, -0.86, -0.09),
                  "mom_night": (-0.05, -0.2, 0), "eye_phone": (-3.34, -0.86, 0.78), "phone_night": (-3.565, -0.86, 0.17), "night_window": (-2.95, -1.7, 1.4)}.items():
         mark(root, n, p)

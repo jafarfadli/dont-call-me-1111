@@ -48,7 +48,9 @@ namespace DontCallMe.Story
         int mouth;
         // Coming in: how far there is to walk, and the seconds since.
         Vector3 from;
+        Vector3? corner;
         float entered, enterSeconds;
+        float pace = 1f;
         float leftFor;
         Vector3? watched;
         // Where the head points against the body, and what it is doing there.
@@ -59,10 +61,13 @@ namespace DontCallMe.Story
         /// <summary>
         /// Comes into the scene. Without <paramref name="comingFrom"/> they were there all along and turn round to
         /// Doyun; with it they walk in from that side, and somebody who kneels here drops to the knees at the end.
-        /// Somebody <paramref name="watching"/> a thing in the room does not know he is looking.
+        /// Somebody <paramref name="watching"/> a thing in the room does not know he is looking. At a
+        /// <paramref name="hurry"/> above 1 they run in, bent forward. The way in bends at a <paramref name="round"/>
+        /// given: past a door's frame, say, and not through it.
         /// </summary>
-        public void Appear(Vector3 feet, bool instant = false, Vector3? comingFrom = null, float stand = 0f, Vector3? watching = null)
+        public void Appear(Vector3 feet, bool instant = false, Vector3? comingFrom = null, float stand = 0f, Vector3? watching = null, float hurry = 1f, Vector3? round = null)
         {
+            pace = hurry;
             transform.position = feet;
             watched = watching;
             gameObject.SetActive(true);
@@ -76,6 +81,7 @@ namespace DontCallMe.Story
             heading = WantedHeading();
             headingSpeed = 0f;
             from = Vector3.zero;
+            corner = round - feet;
             entered = 0f;
             enterSeconds = 0f;
             if (!instant)
@@ -85,7 +91,7 @@ namespace DontCallMe.Story
                     from = comingFrom.Value - feet;
                     from.y = 0f;
                 }
-                enterSeconds = Mathf.Max(TurnSeconds, 0.25f + from.magnitude / WalkSpeed);
+                enterSeconds = Mathf.Max(TurnSeconds, 0.25f + from.magnitude / WalkSpeed) / pace;
                 from.y = stand;
             }
             frame = -1;
@@ -105,6 +111,9 @@ namespace DontCallMe.Story
 
         /// <summary>A line without a voice takes a breath: the mouth is shut.</summary>
         public bool Resting { get; set; }
+
+        /// <summary>Out of breath: they breathe deep and fast.</summary>
+        public bool Winded { get; set; }
 
         /// <summary>The mouth moves: as <paramref name="shape"/> goes, the line's voice, or by itself while the line is being written out.</summary>
         public void Talk(bool on, VoiceShape shape = null)
@@ -216,11 +225,13 @@ namespace DontCallMe.Story
             var flat = new Vector3(from.x, 0f, from.z);
             float way = flat.magnitude;
             // An even pace that settles in the last steps.
-            var place = flat * (left * (way > 0f ? Mathf.Lerp(1f, left, walk) : 0f));
+            float far = left * (way > 0f ? Mathf.Lerp(1f, left, walk) : 0f);
+            var place = corner.HasValue ? flat * (far * far) + corner.Value * (2f * far * (1f - far)) : flat * far;
             // Kneeling somebody comes in upright and goes down at the end.
             place.y = from.y * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 0.95f, walk)));
             float stride = Mathf.Clamp01(left * 4f) * (way > 0.3f ? 1f : 0f);
-            place.y -= Mathf.Abs(Mathf.Sin(entered * WalkSpeed * 4.2f)) * 0.026f * stride;
+            float foot = Mathf.Sin(entered * WalkSpeed * pace * 4.2f);
+            place.y -= Mathf.Abs(foot) * 0.026f * pace * stride;
             // Turned the way they walk, or to what they were doing, until they face him.
             float turned = 0f;
             if (walk < 1f)
@@ -229,11 +240,13 @@ namespace DontCallMe.Story
                 turned = at * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(way > 0.3f ? 0.35f : 0f, 1f, walk)));
             }
 
-            float breath = Mathf.Sin(time * 1.7f);
+            float breath = Mathf.Sin(time * (Winded ? 5.2f : 1.7f)) * (Winded ? 3.2f : 1f);
             float sway = Mathf.Sin(time * 0.53f) + 0.6f * Mathf.Sin(time * 0.91f + 1.3f);
             transform.rotation = Quaternion.identity;
             model.localPosition = place;
-            model.localRotation = Quaternion.Euler(0f, heading + turned + sway * 0.7f, sway * 0.22f + Mathf.Sin(entered * WalkSpeed * 4.2f) * 1.3f * stride);
+            // The model looks along -Z, so leaning forward is a turn below zero.
+            float lean = (pace - 1f) * -5f * stride + (Winded ? breath * 0.22f : 0f);
+            model.localRotation = Quaternion.Euler(lean, heading + turned + sway * 0.7f, sway * 0.22f + foot * 1.3f * stride);
             model.localScale = new Vector3(1f + breath * 0.0012f, 1f + breath * 0.0022f, 1f + breath * 0.0030f);
             float nod = talking ? 2.2f * Mathf.Sin(time * 6.1f) * Mathf.PerlinNoise(time * 1.4f, 0.7f) + 1.2f : 0f;
             head.rotation = model.rotation * Quaternion.Euler(-look.y - nod, look.x - turned * 0.35f, sway * 0.5f) * headAhead;

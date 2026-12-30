@@ -20,7 +20,7 @@ using MouseButton = UnityEngine.InputSystem.LowLevel.MouseButton;
 namespace DontCallMe.UI
 {
     /// <summary>
-    /// The robot in front of a camera: "film:day", "film:rain", "film:video", "film:training", "film:story" and "film:title" play a
+    /// The robot in front of a camera: "film:day", "film:rain", "film:video", "film:training", "film:story", "film:night" and "film:title" play a
     /// scene the way a person does, with a mouse that moves, hovers, presses and drags, and film it with its sound
     /// (<see cref="RobotFilm"/>). Beside each film lies a list of what happens when, for whoever cuts it.
     /// "film:day:music" keeps the game's music, as loud as a new player has it; without it only voices and sounds are heard.
@@ -45,7 +45,10 @@ namespace DontCallMe.UI
                 case "rain": return FilmRain();
                 case "video": return FilmVideo();
                 case "training": return FilmTraining();
-                case "story": return FilmStory();
+                case "story":
+                case "night_told":
+                case "night_sensed":
+                case "night_alone": return FilmStory(scene);
                 default: return FilmTitle();
             }
         }
@@ -420,20 +423,29 @@ namespace DontCallMe.UI
 
         /// <summary>
         /// The Story's whole chapter at the pace of someone who reads: the loan call is a scam and gets its money, the bank stops
-        /// the money on the bus, and Arin hears about it.
+        /// the money on the bus, and Arin hears about it. "night_…" is only the chapter's night: Arin was told and comes, she
+        /// senses it and comes, or he is alone.
         /// </summary>
-        IEnumerator FilmStory()
+        IEnumerator FilmStory(string scene)
         {
             StoryDirector.ForceLoanReal = false;
+            bool night = scene != "story";
+            if (night)
+                StoryDirector.ForceNight = scene == "night_alone" ? 70 : 20;
             SceneFlow.StartStory();
             yield return null;
             yield return Until(() => StoryDirector.Current != null && StoryDirector.Current.State.Length > 0, 20f, "the Story");
             var story = StoryDirector.Current;
             yield return Wait(1.5f);
-            Roll("story");
+            if (night)
+            {
+                yield return Tap(Key.Enter);
+                yield return Until(() => story.State == "beat:5", 20f, "the night");
+            }
+            Roll(scene);
             string last = "";
             float since = Now, end = Now + 480f;
-            int choice = 0;
+            int choice = night && scene != "night_told" ? 1 : 0;
             bool letter = false;
             // On the bus: the bank first, then Arin (their places in the contacts).
             var numbers = new Queue<Key>(new[] { Key.Digit1, Key.Digit4 });
@@ -477,7 +489,7 @@ namespace DontCallMe.UI
             }
             Note("end");
             yield return Wait(3f);
-            Cut("story");
+            Cut(scene);
         }
     }
 }

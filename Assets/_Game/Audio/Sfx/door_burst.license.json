@@ -1,0 +1,37 @@
+{
+ "file": "door_burst.wav",
+ "made_by": "Tools/Audio/night_sounds.py",
+ "note": "the swing, the latch and the blow, in a corridor's echo",
+ "license": "cc0",
+ "sources": [
+  {
+   "id": "a20bf6eb-d9f1-4906-b939-34b8027288f5",
+   "title": "door wood apartment interior open close fast slam.flac",
+   "creator": "kyles",
+   "creator_url": "https://freesound.org/people/kyles",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "\"door wood apartment interior open close fast slam.flac\" by kyles is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+   "source": "freesound",
+   "foreign_landing_url": "https://freesound.org/people/kyles/sounds/637482",
+   "url": "https://cdn.freesound.org/previews/637/637482_612689-hq.mp3",
+   "duration": 2760
+  },
+  {
+   "id": "12b2b978-bb1d-4174-904d-cc7b7ba047be",
+   "title": "Metal_push door open3.wav",
+   "creator": "pagancow",
+   "creator_url": "https://freesound.org/people/pagancow",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "\"Metal_push door open3.wav\" by pagancow is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+   "source": "freesound",
+   "foreign_landing_url": "https://freesound.org/people/pagancow/sounds/15316",
+   "url": "https://cdn.freesound.org/previews/15/15316_45698-hq.mp3",
+   "duration": 7832
+  }
+ ],
+ "length_ms": 1900
+}

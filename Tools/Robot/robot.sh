@@ -16,6 +16,7 @@
 #            story:scam, story:real   the chapter, with either loan call (":others" at the end gives the other answers)
 #            film:day, film:rain, film:video, film:training, film:story, film:title   films that scene with a moving mouse and the
 #                          game's own sound (".mp4", a ".wav", and a ".txt" of what happens when); ":music" keeps the music
+#            film:night    the Story's night only, with Arin told about the day (":sensed": she comes by herself, ":alone": nobody does)
 #            store         the title's room and the phone by themselves, for the store page's cover (store.py)
 #            monkey:title, monkey:2, monkey:training, monkey:story   clicks, drags and keys at random, for errors nobody would look for;
 #                          monkey:2:300:7 is 300 seconds and another throw of the dice

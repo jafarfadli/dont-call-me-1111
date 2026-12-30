@@ -62,6 +62,15 @@ TARGETS = {
     "plant_wall": ("plant_wall", 1.0, -41.0),
     "bus_ride": ("bus_ride", 1.0, -36.0),
     "body_fall": ("body_fall", 1.0, -19.0),
+    # The night (night_sounds.py): the door is the loudest thing in the chapter; the siren and the wind lie under words.
+    "chair_fall": ("chair_fall", 1.0, -21.0),
+    "stairs_run": ("stairs_run", 1.0, -21.0),
+    "door_code": ("door_code", 1.0, -24.0),
+    "door_burst": ("door_burst", 1.0, -17.0),
+    "knees": ("knees", 1.0, -23.0),
+    "dial_119": ("dial_tones", 1.0, -26.0),
+    "siren": ("siren", 1.0, -25.0),
+    "wind": ("wind", 1.0, -33.0),
 }
 
 

@@ -48,12 +48,13 @@ Material:
     - _HatchDensity: 38
     - _HatchStrength: 0
     - _HatchWidth: 0.2
-    - _InkId: 0.4488189
+    - _InkId: 0.38582677
     - _LightLimit: 0
     - _LightSoftness: 0.03
     - _LightThreshold: 0
     - _PartIds: 0
     - _RimSize: 0.25
+    - _ShadeFloor: 0
     - _ShadowLift: 0
     m_Colors:
     - _BaseColor: {r: 0.6901961, g: 0.5411765, b: 0.24313726, a: 1}

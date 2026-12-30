@@ -27,7 +27,7 @@ namespace DontCallMe.UI
 
         string file, ffmpeg;
         int rate, frames;
-        double panelsFrom;
+        double panelsFrom, cutAt;
         RenderTexture panels, picture;
         Texture2D frame;
         Material over;
@@ -129,7 +129,7 @@ namespace DontCallMe.UI
             frames++;
         }
 
-        /// <summary>The panels' transitions and schedules run on the clock on the wall: give them the film's.</summary>
+        /// <summary>The panels' transitions and schedules run on the clock on the wall: give them the film's (after the cut it runs on by itself).</summary>
         void KeepTime()
         {
             var panel = FindAnyObjectByType<UIDocument>()?.rootVisualElement?.panel;
@@ -139,7 +139,7 @@ namespace DontCallMe.UI
             SetClock(panel, nameof(PanelClock));
         }
 
-        double PanelClock() => panelsFrom + frames / (double)rate;
+        double PanelClock() => panelsFrom + frames / (double)rate + (cutAt > 0 ? Time.realtimeSinceStartupAsDouble - cutAt : 0);
 
         void SetClock(object panel, string method)
         {
@@ -159,6 +159,7 @@ namespace DontCallMe.UI
         {
             AudioRenderer.Stop();
             Time.captureFramerate = 0;
+            cutAt = Time.realtimeSinceStartupAsDouble;
             pictures.Close();
             sound.Close();
             encoder.WaitForExit();

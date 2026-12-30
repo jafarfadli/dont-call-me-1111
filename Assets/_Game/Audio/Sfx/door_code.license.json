@@ -1,0 +1,37 @@
+{
+ "file": "door_code.wav",
+ "made_by": "Tools/Audio/night_sounds.py",
+ "note": "the motor and the bolt; the keys and the tune are tones made in code",
+ "license": "cc0",
+ "sources": [
+  {
+   "id": "dbbdcedb-6fce-4e74-8810-f10147fee0eb",
+   "title": "Keypad Door Lock Opening.flac",
+   "creator": "storyofthelie",
+   "creator_url": "https://freesound.org/people/storyofthelie",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "\"Keypad Door Lock Opening.flac\" by storyofthelie is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+   "source": "freesound",
+   "foreign_landing_url": "https://freesound.org/people/storyofthelie/sounds/592826",
+   "url": "https://cdn.freesound.org/previews/592/592826_13056343-hq.mp3",
+   "duration": 5393
+  },
+  {
+   "id": "12b2b978-bb1d-4174-904d-cc7b7ba047be",
+   "title": "Metal_push door open3.wav",
+   "creator": "pagancow",
+   "creator_url": "https://freesound.org/people/pagancow",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "\"Metal_push door open3.wav\" by pagancow is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+   "source": "freesound",
+   "foreign_landing_url": "https://freesound.org/people/pagancow/sounds/15316",
+   "url": "https://cdn.freesound.org/previews/15/15316_45698-hq.mp3",
+   "duration": 7832
+  }
+ ],
+ "length_ms": 1750
+}

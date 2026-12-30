@@ -26,6 +26,7 @@ namespace DontCallMe.Story
         Quaternion fromLook = Quaternion.identity, toLook = Quaternion.identity;
         float fromFov = 62f, toFov = 62f;
         float t = 1f, seconds = 1f;
+        int steps;
         // The player's own look on top: where the drag points it, and the eased way there.
         Vector2 drag, shown;
         bool pressed, dragging, pressTurned;
@@ -72,7 +73,15 @@ namespace DontCallMe.Story
             if (fov > 0f)
                 toFov = fov;
             seconds = Mathf.Max(0.05f, duration);
+            steps = 0;
             t = 0f;
+        }
+
+        /// <summary>Goes there on his feet, in a hurry: the eyes drop with every one of some steps.</summary>
+        public void Run(Vector3 eye, Vector3 target, float duration, float fov, int count)
+        {
+            Move(eye, target, duration, fov);
+            steps = count;
         }
 
         /// <summary>Turns to something from where the eyes are.</summary>
@@ -155,6 +164,12 @@ namespace DontCallMe.Story
             {
                 eye.y += (Mathf.PerlinNoise(time * 7f, 0.3f) - 0.5f) * 0.014f * Rumble;
                 roll += (Mathf.PerlinNoise(time * 1.3f, 3.7f) - 0.5f) * 1.6f * Rumble;
+            }
+            if (steps > 0 && t < 1f)
+            {
+                float stride = Mathf.Sin(t * Mathf.PI * steps), much = Mathf.Sqrt(Mathf.Sin(t * Mathf.PI));
+                eye.y += (Mathf.Abs(stride) - 0.5f) * 0.055f * much;
+                roll += stride * 1.3f * much;
             }
             if (shake > 0f)
             {

@@ -149,6 +149,46 @@ MonoBehaviour:
     - {fileID: 8300000, guid: ce5f0123f15c7442abf82ce41ffd2e5b, type: 3}
     gain: 2.059
     pitchJitter: 0
+  - name: chair_fall
+    clips:
+    - {fileID: 8300000, guid: d509cb2ab6b8c46c291f2fa4524d284e, type: 3}
+    gain: 0.952
+    pitchJitter: 0
+  - name: stairs_run
+    clips:
+    - {fileID: 8300000, guid: 1de877cc654df4541b39e6c31f005062, type: 3}
+    gain: 1.199
+    pitchJitter: 0
+  - name: door_code
+    clips:
+    - {fileID: 8300000, guid: ebcc441e536084ebcaf7c20bd1f9ab35, type: 3}
+    gain: 0.608
+    pitchJitter: 0
+  - name: door_burst
+    clips:
+    - {fileID: 8300000, guid: a954efdd110234465a40d958c9cfa51a, type: 3}
+    gain: 2.157
+    pitchJitter: 0
+  - name: knees
+    clips:
+    - {fileID: 8300000, guid: 4fba3fa412c4744358f4a0da25337ac6, type: 3}
+    gain: 1.441
+    pitchJitter: 0.03
+  - name: dial_119
+    clips:
+    - {fileID: 8300000, guid: 15318f750685c4a01a2394d89a8264a3, type: 3}
+    gain: 0.406
+    pitchJitter: 0
+  - name: siren
+    clips:
+    - {fileID: 8300000, guid: 2e369be886f7242bc9bdf22a6fb481db, type: 3}
+    gain: 0.731
+    pitchJitter: 0
+  - name: wind
+    clips:
+    - {fileID: 8300000, guid: 5b55bb4913e434c1d96bbcb6a37bb575, type: 3}
+    gain: 0.435
+    pitchJitter: 0
   - name: clue
     clips:
     - {fileID: 8300000, guid: dc6ac0c294098472582ab18def1f7c84, type: 3}

@@ -40,6 +40,9 @@ namespace DontCallMe.Story
         /// <summary>Tests: which loan call the next chapter gets. Null: the next of <see cref="LoanTurns"/>.</summary>
         public static bool? ForceLoanReal { get; set; }
 
+        /// <summary>Tests: the next chapter begins at 23:40, after a day that left this much chaos. Null: from the morning.</summary>
+        public static int? ForceNight { get; set; }
+
         /// <summary>
         /// What the chapter is doing, for tools and tests: "title", "beat:3", "say",
         /// "choose:2:1", "message:arin", "take:envelope", "call:ringing:ryu", "call:lines:ryu", "call:ask:ryu",
@@ -125,6 +128,7 @@ namespace DontCallMe.Story
             director.Asked += OnAsked;
             director.LineDone += OnLineDone;
             ui.Transcript.PlayerPortrait = "pt_st_doyun";
+            ui.PhoneView.Root.AddToClassList("phone--doyun");
             ui.Hud.SetHints("Space  next", "Drag  look", "Tab  phone");
             ui.Hud.SetClock(false, true);
             ui.Hud.Toasts.AddToClassList("toasts--story");
@@ -168,6 +172,13 @@ namespace DontCallMe.Story
             bool real = LoanIsReal();
             flags["loanReal"] = real;
             Log("start", $"lang {(Loc.Ko ? "ko" : "en")} loan {(real ? "real" : "scam")}");
+            if (ForceNight is int left)
+            {
+                ForceNight = null;
+                Chaos(left - chaos, "a test");
+                yield return Night();
+                yield break;
+            }
             yield return Chapter();
         }
 
@@ -418,7 +429,14 @@ namespace DontCallMe.Story
                     Chaos(10, "told no one");
             }
 
-            // ---------------------------------------------------------------- 23:40 night
+            yield return Night();
+        }
+
+        // ---------------------------------------------------------------- 23:40 night
+        /// <summary>23:40: the day is over, the phone lights up beside his bed; then something falls in the kitchen.</summary>
+        IEnumerator Night()
+        {
+            var ev = stage.View;
             // From his bed he sees Mom through the door, at the table with her pills.
             yield return Beat(5, StoryPlace.Night, "eye_night", "night_door", () =>
             {
@@ -464,46 +482,182 @@ namespace DontCallMe.Story
             yield return Say(null, L("Outside, it has started to snow. The alley is empty.", "창밖에 눈이 내리기 시작했다. 골목에는 아무도 없다."));
             ev.Move(stage.Mark("eye_phone"), stage.Mark("phone_night"), 1.1f, QuiltFov);
             yield return Message("unknown", L("You did well today, Doyun. Tomorrow will be harder.", "오늘 잘 버텼네, 도윤. 내일은 더 힘들 거야."), "23:46", read: true);
+            yield return Fall();
+        }
+
+        /// <summary>
+        /// Mom has fallen. When Arin knows about his day, or the day was not so bad that nobody would look in, she runs over;
+        /// otherwise he is alone with 119. Either way the watch on the table stops, and everything with it.
+        /// </summary>
+        IEnumerator Fall()
+        {
+            var ev = stage.View;
             boxWanted = false;
-            yield return new WaitForSeconds(0.7f);
+            // He reads it once more. The chair goes first.
+            yield return new WaitForSeconds(1.2f);
+            Sfx.Play(Sfx.ChairFall);
+            yield return new WaitForSeconds(0.18f);
             Sfx.Play(Sfx.BodyFall);
             ev.Shake(1f);
             stage.SetChairFallen(true);
             stage.MomDown.SetActive(true);
-            music.Play(tenseLoop, null, 4f);
-            ev.Move(stage.Mark("eye_night"), stage.ThudView, 0.8f, 62f);
+            Clock("23:47");
+            music.Play(tenseLoop, null, 3f);
+            heart = StartCoroutine(Heartbeat());
+            ev.Move(stage.Mark("eye_night"), stage.ThudView, 0.55f, 62f);
             yield return Say(null, L("A thud from the kitchen.", "부엌에서 쿵 하는 소리."));
-            ev.Move(stage.Mark("eye_fall"), stage.FallView, 1.7f, 62f);
-            yield return Say(null, L("Mom is on the floor, one hand on her chest.", "엄마가 가슴에 손을 얹은 채 바닥에 쓰러져 있다."));
+            boxWanted = false;
+            yield return RunTo("eye_fall", stage.FallView, 1.35f, 5);
+            yield return Say("doyun", L("Mom? Mom!", "엄마? 엄마!"));
+            Sfx.Play(Sfx.Knees, 0.7f);
+            ev.Move(stage.Mark("eye_kneel"), stage.MomFace, 0.9f, 56f);
+            yield return Say(null, L("Mom is on the floor, one hand on her chest. She doesn't answer.", "엄마가 가슴에 손을 얹은 채 바닥에 쓰러져 있다. 대답이 없다."));
             if (Flag("toldArin") || chaos < 50)
-            {
-                yield return Say(null, Flag("toldArin")
-                    ? L("The front door opens. Arin read your message and came straight over.", "현관문이 열린다. 메시지를 읽고 바로 달려온 아린이다.")
-                    : L("The front door opens. It's Arin. She had a feeling something was wrong.", "현관문이 열린다. 아린이다. 왠지 걱정돼서 와 봤다고 한다."));
-                stage.Actor("arin").Appear(stage.Mark("arin"), comingFrom: Vector3.Lerp(stage.Mark("arin"), stage.Mark("door"), 0.9f), stand: 0.42f);
-                stage.View.Look(stage.BedsideView, 1.1f, 66f);
-                yield return Say("arin", L("I've got her. Hold her hand. I'm calling 119.", "내가 볼게. 손 잡아 드려. 119 부를게."));
-                yield return Say(null, L("You are not alone in the room. That is the only thing tonight that is not falling apart.", "이제 혼자가 아니다. 오늘 밤 무너지지 않은 건 그것 하나뿐이다."));
-            }
+                yield return ArinComes();
             else
-            {
-                yield return Say(null, L("No one else is awake. Your hands shake on the screen: 1, 1, 9.", "깨어 있는 사람은 아무도 없다. 화면 위에서 손이 떨린다. 1, 1, 9."));
-            }
+                yield return NobodyComes();
+            StopHeart();
             music.Stop(1.5f);
             boxWanted = false;
+            // The ambulance turns into the alley: its light goes round the kitchen.
+            Sfx.Distant(Sfx.Siren, 1f, 2.5f);
+            stage.Ambulance = 1f;
+            stage.SetEntryLight(false);
             var watch = stage.Find("PROP_Watch");
             ev.Move(stage.Mark("eye_watch"), watch.position, 1.8f, 46f);
             Leave("arin");
             stage.SetWatch(1f);
-            yield return new WaitForSeconds(2.2f);
+            yield return new WaitForSeconds(1.2f);
+            stage.Ticked += Tick;
+            yield return new WaitForSeconds(2.6f);
+            stage.Ticked -= Tick;
+            // The second hand stops, and the night with it: the siren, the wind, the light on the wall.
             stage.SetWatch(0f);
-            // The room goes silent with it.
-            Sfx.StopAmbience();
+            stage.Frozen = true;
+            Sfx.Hush();
+            yield return new WaitForSeconds(1.1f);
             yield return Say(null, L("On the table, Dad's old watch. The second hand stops.", "식탁 위, 아버지의 낡은 시계. 초침이 멈춘다."));
             stage.SetWatch(-60f);
             yield return Say(null, L("Then it starts to turn backward.", "그리고 거꾸로 돌기 시작한다."));
             yield return Rewind();
             End();
+
+            static void Tick() => Sfx.Play(Sfx.Tick);
+        }
+
+        /// <summary>Somebody runs up the stairs, knows the code of the door, and is there.</summary>
+        IEnumerator ArinComes()
+        {
+            var ev = stage.View;
+            boxWanted = false;
+            Sfx.Play(Sfx.StairsRun);
+            float steps = Time.time + 3.0f;
+            yield return new WaitForSeconds(0.9f);
+            // The music holds its breath with him.
+            music.Stop(2f);
+            ev.Look(stage.DoorView, 1.1f, 50f);
+            yield return Say(null, L("Someone is running up the stairs.", "누가 계단을 뛰어 올라온다."));
+            boxWanted = false;
+            while (Time.time < steps)
+                yield return null;
+            ev.Look(stage.DoorView, 1.6f, 44f);
+            Sfx.Play(Sfx.DoorCode);
+            yield return new WaitForSeconds(1.62f);
+            // The door flies open on the snow, and she comes round it from the landing.
+            Sfx.Play(Sfx.DoorBurst);
+            Sfx.Ambience(Sfx.Wind);
+            stage.OpenDoor();
+            StopHeart();
+            yield return new WaitForSeconds(0.26f);
+            var runner = stage.Actor("arin_door");
+            runner.Winded = true;
+            runner.Appear(stage.Mark("arin_door"), comingFrom: stage.Landing, hurry: 1.7f, round: stage.Doorstep);
+            yield return new WaitForSeconds(0.14f);
+            ev.Shake(0.45f);
+            for (int i = 0; i < 3; i++)
+            {
+                Sfx.Play(Sfx.Footstep, 1.4f);
+                yield return new WaitForSeconds(0.16f);
+            }
+            yield return new WaitForSeconds(0.12f);
+            stage.SetEntryLight(true);
+            Sfx.Play(Sfx.MouseClick, 0.8f);
+            yield return new WaitForSeconds(0.35f);
+            ev.Look(stage.DoorView + Vector3.up * 0.05f, 7f, 38f);
+            yield return Say("arin", L("Doyun!", "도윤아!"), body: "arin_door");
+            yield return Say(null, Flag("toldArin")
+                ? L("It's Arin. She read your message and ran all the way, without a coat.", "아린이다. 메시지를 읽자마자 외투도 없이 뛰어왔다.")
+                : L("It's Arin. She had a feeling something was wrong, and ran all the way.", "아린이다. 왠지 불안해서 집까지 뛰어왔다고 한다."));
+            // He looks down at Mom; quick feet, and Arin is on her knees beside her.
+            boxWanted = false;
+            var beside = stage.Mark("arin");
+            ev.Look(stage.MomFace, 0.55f, 40f);
+            yield return new WaitForSeconds(0.25f);
+            runner.Appear(beside, comingFrom: stage.Mark("arin_door"), hurry: 1.9f);
+            for (int i = 0; i < 4; i++)
+            {
+                Sfx.Play(Sfx.Footstep, 1.6f);
+                yield return new WaitForSeconds(0.17f);
+            }
+            runner.Leave(true);
+            var arin = stage.Actor("arin");
+            arin.Winded = true;
+            arin.Appear(beside, true);
+            Sfx.Play(Sfx.Knees);
+            yield return new WaitForSeconds(0.45f);
+            ev.Look(stage.BedsideView, 1.1f, 62f);
+            yield return Say("arin", L("I've got her. Hold her hand. I'm calling 119.", "내가 볼게. 손 잡아 드려. 119 부를게."));
+            Sfx.Distant(Sfx.Siren, 0.22f, 5f);
+            ev.Look(stage.BedsideView, 8f, 56f);
+            yield return Say(null, L("You are not alone in the room. That is the only thing tonight that is not falling apart.", "이제 혼자가 아니다. 오늘 밤 무너지지 않은 건 그것 하나뿐이다."));
+        }
+
+        /// <summary>He looks at the door, and it stays shut.</summary>
+        IEnumerator NobodyComes()
+        {
+            var ev = stage.View;
+            boxWanted = false;
+            music.Stop(2f);
+            ev.Look(stage.DoorView, 1.4f, 50f);
+            yield return new WaitForSeconds(1.5f);
+            yield return Say(null, L("The door stays shut. No one else is awake.", "문은 열리지 않는다. 깨어 있는 사람은 아무도 없다."));
+            ev.Look(stage.MomFace, 1.1f, 50f);
+            boxWanted = false;
+            yield return new WaitForSeconds(0.7f);
+            Sfx.Play(Sfx.Dial119);
+            yield return Say(null, L("Your hands shake on the screen: 1, 1, 9.", "화면 위에서 손이 떨린다. 1, 1, 9."));
+            Sfx.Distant(Sfx.Siren, 0.15f, 3f);
+        }
+
+        /// <summary>He runs there: his feet, and the eyes with them.</summary>
+        IEnumerator RunTo(string mark, Vector3 target, float seconds, int steps)
+        {
+            stage.View.Run(stage.Mark(mark), target, seconds, 62f, steps);
+            for (int i = 0; i < steps; i++)
+            {
+                Sfx.Play(Sfx.Footstep, 1.6f);
+                yield return new WaitForSeconds(seconds / steps);
+            }
+        }
+
+        Coroutine heart;
+
+        /// <summary>His own heart in his ears, faster than at rest.</summary>
+        IEnumerator Heartbeat()
+        {
+            yield return new WaitForSeconds(0.9f);
+            while (true)
+            {
+                Sfx.Play(Sfx.Heart, 0.5f);
+                yield return new WaitForSeconds(0.86f);
+            }
+        }
+
+        void StopHeart()
+        {
+            if (heart != null)
+                StopCoroutine(heart);
+            heart = null;
         }
 
         /// <summary>What Doyun writes to Arin when he tells her about the day: what went wrong in it, or what hangs over him when nothing did.</summary>
@@ -590,7 +744,8 @@ namespace DontCallMe.Story
 
         /// <summary>One line in the box, heard if it is said aloud and the voice bank has it; goes on at the player's press.</summary>
         /// <param name="who">A person's key, "think" (Doyun, to himself), "tv", or null for what just happens.</param>
-        IEnumerator Say(string who, string line, bool message = false)
+        /// <param name="body">The model that says it, when it is not the one named after them (Arin in the door).</param>
+        IEnumerator Say(string who, string line, bool message = false, string body = null)
         {
             Report(message ? State : "say");
             bool think = who == "think", plain = who == null || who == "tv";
@@ -607,7 +762,7 @@ namespace DontCallMe.Story
             box.Say(name, person == null ? null : StoryContent.Portrait(person) ?? (who == "tv" ? null : "pt_unknown"), line, think ? "think" : plain ? "narration" : null,
                     shape != null ? shape.Follow(line) : StoryBox.ReadingPace(line));
             boxWanted = true;
-            var actor = message || think ? null : stage.Actor(who);
+            var actor = message || think ? null : stage.Actor(body ?? who);
             if (actor != null && actor.Here)
             {
                 speaking = actor;

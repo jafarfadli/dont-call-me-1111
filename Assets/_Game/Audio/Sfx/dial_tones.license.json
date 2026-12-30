@@ -1,0 +1,8 @@
+{
+ "file": "dial_tones.wav",
+ "made_by": "Tools/Audio/night_sounds.py",
+ "note": "the phone network's own tones, made in code",
+ "license": "made in code",
+ "sources": [],
+ "length_ms": 2800
+}

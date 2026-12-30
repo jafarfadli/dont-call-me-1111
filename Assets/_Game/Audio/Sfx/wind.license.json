@@ -1,0 +1,23 @@
+{
+ "file": "wind.wav",
+ "made_by": "Tools/Audio/night_sounds.py",
+ "note": "looped, 90-3200 Hz (the open front door)",
+ "license": "cc0",
+ "sources": [
+  {
+   "id": "7183a3c4-a0d2-4e84-9290-9b2e717d132e",
+   "title": "Howling Wind",
+   "creator": "Kodack",
+   "creator_url": "https://freesound.org/people/Kodack",
+   "license": "cc0",
+   "license_version": "1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "\"Howling Wind\" by Kodack is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+   "source": "freesound",
+   "foreign_landing_url": "https://freesound.org/people/Kodack/sounds/256862",
+   "url": "https://cdn.freesound.org/previews/256/256862_2276808-hq.mp3",
+   "duration": 25473
+  }
+ ],
+ "length_ms": 14977
+}

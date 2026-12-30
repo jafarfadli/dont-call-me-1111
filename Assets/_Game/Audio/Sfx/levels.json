@@ -103,6 +103,38 @@
   {
    "name": "body_fall",
    "gain": 2.059
+  },
+  {
+   "name": "chair_fall",
+   "gain": 0.952
+  },
+  {
+   "name": "stairs_run",
+   "gain": 1.199
+  },
+  {
+   "name": "door_code",
+   "gain": 0.608
+  },
+  {
+   "name": "door_burst",
+   "gain": 2.157
+  },
+  {
+   "name": "knees",
+   "gain": 1.441
+  },
+  {
+   "name": "dial_119",
+   "gain": 0.406
+  },
+  {
+   "name": "siren",
+   "gain": 0.731
+  },
+  {
+   "name": "wind",
+   "gain": 0.435
   }
  ]
 }

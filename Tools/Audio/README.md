@@ -10,7 +10,7 @@ Every voiced line comes from the content assets, so the text never lives in two 
 2. **Generate**: `python3 Tools/Audio/tts.py` speaks each line with the caller's ElevenLabs voice (the `ELEVEN` table: the game's voice id, still named after the macOS voice it replaced, to an ElevenLabs voice id; model `eleven_multilingual_v2`) or, for a voice not in that table, with the macOS `say` voice through `afconvert`, then shapes it like a phone line: a 300 Hz to 3.4 kHz band with a presence lift, gentle compression, a little line hiss, trimmed and levelled to -16 LUFS (peaks under -1 dBFS, a soft limiter; ffmpeg measures), so no caller is louder than another. `--level` re-levels the clips already made, in place, without rendering anything. Clips land in `Tools/Audio/Voices/<voice>/<hash>.wav`, listed in `manifest.json`. Lines already generated are kept; clips no line uses any more are removed. `--force` renders everything again.
    - ElevenLabs needs `ELEVENLABS_API_KEY` in the environment, but only when a line has to be rendered. Unity's menu runs Python without it, so after changing an ElevenLabs caller's lines run `tts.py` from a shell (`source ~/.zshrc` first if the key lives there), then **Pack Voices**. The clip's name hashes the voice id, model and `ELEVEN_TAKE`, so changing a voice or bumping the take renders those lines again (each line is paid for once; about 20,500 characters for all 376 lines).
    - **Check**: `python3 Tools/Audio/check_voices.py` transcribes the ElevenLabs clips with ElevenLabs Scribe and flags lines whose transcript differs from the script, or whose pace is far from the voice's usual pace (transcripts are cached in `voice_check.json`). A Korean number word on its own (`오 분` against `5분`) can be flagged although it is right.
-3. **Pack**: the clips stay in `Tools/Audio/Voices`; Unity codes them as QOA (3.2 bits a sample, about 32 dB above its own noise on these clips) into one pack per voice, `Assets/StreamingAssets/Voices/<voice>.voice` (23 MB for all 652), and lists them in `Assets/_Game/Data/VoiceBank.asset`, which the game searches by voice and text. The game fetches a caller's pack when their day starts (`VoicePacks`). The Story's 120 clips are packed the same way by **Story → 5. Pack Voices** (5 MB); how they are made: `Prototypes/Story/README.md`.
+3. **Pack**: the clips stay in `Tools/Audio/Voices`; Unity codes them as QOA (3.2 bits a sample, about 32 dB above its own noise on these clips) into one pack per voice, `Assets/StreamingAssets/Voices/<voice>.voice` (23 MB for all 652), and lists them in `Assets/_Game/Data/VoiceBank.asset`, which the game searches by voice and text. The game fetches a caller's pack when their day starts (`VoicePacks`). The Story's 124 clips are packed the same way by **Story → 5. Pack Voices** (5 MB); how they are made: `Prototypes/Story/README.md`.
 
 **Tools → Don't Call Me → Audio → Run Voice Pipeline** does all three. Run it after changing any line.
 
@@ -74,6 +74,11 @@ its target loudness where the game plays it (`TARGETS`, at the default settings,
 investigation music at about -26). Import Sound Effects uses those gains over `SfxRoles`'. Run it after adding or
 replacing a recording. It was checked on a mock mix of the investigation music, every sound and two caller lines at
 their in-game levels (earshot timeline: every sound heard within 100 ms of its cue).
+
+**The Story's night** (2026-12-30) has eight sounds cut by `python3 Tools/Audio/night_sounds.py <folder of downloads>`:
+`chair_fall`, `stairs_run`, `door_code`, `door_burst`, `knees`, `dial_tones`, and the loops `siren` and `wind`. The script
+holds the Freesound numbers, the cuts and the seams; it writes the takes and their licence files. A role's name must not
+end in a number (`dial_119` was read as take 119).
 
 **Tools → Don't Call Me → Audio → Import Sound Effects** (`AudioPipeline.ImportSfx`) builds `Resources/SfxBank` from
 them. `SfxRoles` in `AudioPipeline` says which role plays as which of `Sfx`'s names, how loud and how much each play's
