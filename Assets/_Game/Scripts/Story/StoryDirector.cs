@@ -753,6 +753,8 @@ namespace DontCallMe.Story
             string name = person == null ? null : StoryContent.Name(person);
             if (message)
                 name += "  ·  " + L("message", "메시지");
+            else if (think)
+                name += "  ·  " + L("thinking", "속마음");
             var sound = message || think || who == null ? null : VoiceBank.Lookup(StoryContent.V(who), line);
             pressed = false;
             while (VoicePacks.WaitFor(sound) && !pressed)

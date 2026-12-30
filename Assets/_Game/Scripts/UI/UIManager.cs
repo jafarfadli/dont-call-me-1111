@@ -330,7 +330,7 @@ namespace DontCallMe.UI
                 Choose(3);
         }
 
-        /// <summary>Keys 1–4: a decision's option, or a question for a holding caller.</summary>
+        /// <summary>Keys 1–4: a decision's option, or the questions for a holding caller (1 opens them).</summary>
         void Choose(int index)
         {
             if (!PhoneView.IsUp || director == null || !director.IsCallActive)
@@ -338,7 +338,7 @@ namespace DontCallMe.UI
             if (Transcript.HasDecision)
                 Transcript.Pick(index);
             else if (Transcript.HasQuestions)
-                Transcript.PickQuestion(index);
+                Transcript.PressQuestionKey(index);
         }
 
         /// <summary>Esc: close the top thing (modal, phone screen, panel); with nothing open, pause.</summary>
@@ -363,6 +363,8 @@ namespace DontCallMe.UI
                 SetPaused(true);
                 return;
             }
+            if (PhoneView.IsUp && Transcript.CloseQuestions())
+                return;
             if (PhoneView.IsUp && !PhoneView.Locked)
             {
                 PhoneView.Back();

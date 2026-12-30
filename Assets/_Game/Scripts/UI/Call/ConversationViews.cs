@@ -28,7 +28,8 @@ namespace DontCallMe.UI
     /// The call transcript next to the phone (references/UI/refUI1): caller lines with portrait and
     /// time on the left, the player's on the right, a typing indicator, fact chips, and at the bottom
     /// the idle "…" bar, the two responses with the decision timer, or, while the caller holds the
-    /// line, the questions the player can still ask. Voiced lines are revealed as they are spoken.
+    /// line, one button to ask something (it opens the questions still left) above the verdict.
+    /// Voiced lines are revealed as they are spoken.
     /// </summary>
     public class TranscriptPanel
     {
@@ -57,7 +58,13 @@ namespace DontCallMe.UI
         int revealed;
         IVisualElementScheduledItem revealItem;
         VisualElement holdBox;
+        Label holdTitle;
+        Button holdBack;
+        string holding;
         VisualElement questionsArea;
+        /// <summary>The questions wait behind one button; the Story's replies are always in sight.</summary>
+        bool folds;
+        bool asking;
         VisualElement verdictArea;
 
         /// <summary>Called by the header's Skip button (the call director cuts the current line short).</summary>
@@ -362,16 +369,19 @@ namespace DontCallMe.UI
 
         /// <summary>
         /// The caller is holding the line: the questions still open (null while someone is speaking)
-        /// above the verdict panel. Only the questions are rebuilt, so a verdict the player is
+        /// above the verdict panel. They are folded into one button until the player wants to ask, and
+        /// fold again after each answer. Only the questions are rebuilt, so a verdict the player is
         /// confirming survives the caller talking over it.
         /// </summary>
-        /// <param name="prompt">The Story's calls: what the player has to answer, in place of "is holding the line".</param>
+        /// <param name="prompt">The Story's calls: what the player has to answer, in place of "is holding the line". Its replies do not fold.</param>
         public void ShowHold(string callerTitle, List<ConvQuestion> questions, Action<ConvQuestion> ask, string prompt = null)
         {
             pickHandler = null;
             timer = null;
             holdQuestions = questions;
             askHandler = questions != null ? ask : null;
+            folds = string.IsNullOrEmpty(prompt);
+            asking = false;
             if (holdBox == null || holdBox.parent != footer)
             {
                 footer.Clear();
@@ -379,7 +389,11 @@ namespace DontCallMe.UI
                 var head = UIKit.Div("hold__head");
                 head.Add(UIKit.Div("hold__dot"));
                 string who = string.IsNullOrEmpty(callerTitle) || callerTitle == Loc.T("Unknown") ? Loc.T("The caller") : callerTitle;
-                head.Add(UIKit.Text(!string.IsNullOrEmpty(prompt) ? prompt : Loc.F("{0} is holding the line  ·  ask, or give your verdict", who), "hold__title"));
+                holding = folds ? Loc.F("{0} is holding the line", who) : prompt;
+                holdTitle = UIKit.Text(holding, "hold__title");
+                head.Add(holdTitle);
+                holdBack = UIKit.Btn(Loc.T("Back"), () => CloseQuestions(), "hold__back");
+                head.Add(holdBack);
                 holdBox.Add(head);
                 questionsArea = UIKit.Div("hold__questions");
                 holdBox.Add(questionsArea);
@@ -387,29 +401,75 @@ namespace DontCallMe.UI
                 holdBox.Add(verdictArea);
                 footer.Add(holdBox);
             }
+            FillQuestions();
+            UIKit.ScrollToEnd(log);
+        }
+
+        void FillQuestions()
+        {
             questionsArea.Clear();
-            if (questions == null)
+            holdTitle.text = asking ? Loc.T("What do you want to ask?") : holding;
+            holdBack.Hide(!asking);
+            if (holdQuestions == null)
             {
                 questionsArea.Add(UIKit.Text("• • •", "hold__wait"));
+                return;
             }
-            else
+            if (folds && !asking)
             {
-                for (int i = 0; i < questions.Count; i++)
-                {
-                    var q = questions[i];
-                    var b = new Button(() => PickQuestion(questions.IndexOf(q))) { focusable = false };
-                    b.AddToClassList("btn");
-                    b.AddToClassList("option");
-                    b.AddToClassList("option--ask");
-                    if (q.tone != ReplyTone.Plain)
-                        b.AddToClassList(q.tone == ReplyTone.Go ? "btn--amber" : "btn--red");
-                    b.RegisterCallback<ClickEvent>(_ => Sfx.Play(Sfx.Click, 0.5f));
-                    b.Add(UIKit.Text((i + 1).ToString(), "option__key"));
-                    b.Add(UIKit.Text(q.label, "option__text"));
-                    questionsArea.Add(b);
-                }
+                if (holdQuestions.Count == 0)
+                    return;
+                var open = Row("1", Loc.T("Ask a question"), () => OpenQuestions());
+                open.AddToClassList("hold__ask");
+                open.Add(UIKit.Text(Loc.F("{0} left", holdQuestions.Count), "hold__left"));
+                questionsArea.Add(open);
+                return;
             }
+            for (int i = 0; i < holdQuestions.Count; i++)
+            {
+                int index = i;
+                var q = holdQuestions[i];
+                var b = Row((i + 1).ToString(), q.label, () => PickQuestion(index));
+                b.AddToClassList("option--ask");
+                if (q.tone != ReplyTone.Plain)
+                    b.AddToClassList(q.tone == ReplyTone.Go ? "btn--amber" : "btn--red");
+                questionsArea.Add(b);
+            }
+        }
+
+        static Button Row(string key, string text, Action onClick)
+        {
+            var b = new Button(onClick) { focusable = false };
+            b.AddToClassList("btn");
+            b.AddToClassList("option");
+            b.RegisterCallback<ClickEvent>(_ => Sfx.Play(Sfx.Click, 0.5f));
+            b.Add(UIKit.Text(key, "option__key"));
+            b.Add(UIKit.Text(text, "option__text"));
+            return b;
+        }
+
+        /// <summary>Unfolds the questions. False when there is nothing to unfold.</summary>
+        public bool OpenQuestions() => Unfold(true);
+
+        /// <summary>Folds them back into the one button. False when they were not open.</summary>
+        public bool CloseQuestions() => Unfold(false);
+
+        bool Unfold(bool on)
+        {
+            if (!folds || asking == on || !HasQuestions || questionsArea == null)
+                return false;
+            asking = on;
+            FillQuestions();
             UIKit.ScrollToEnd(log);
+            return true;
+        }
+
+        /// <summary>Keys 1 to 4 while the caller holds: 1 opens the questions, then each has its number.</summary>
+        public bool PressQuestionKey(int index)
+        {
+            if (!folds || asking)
+                return PickQuestion(index);
+            return index == 0 && OpenQuestions();
         }
 
         /// <summary>Puts the verdict panel under the questions for the rest of the hold.</summary>
@@ -436,6 +496,9 @@ namespace DontCallMe.UI
         void DropHold()
         {
             holdBox = null;
+            holdTitle = null;
+            holdBack = null;
+            asking = false;
             questionsArea = null;
             verdictArea = null;
         }

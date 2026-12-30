@@ -392,7 +392,8 @@
 .hold__head {
     flex-direction: row;
     align-items: center;
-    margin-bottom: 6px;
+    min-height: 44px;
+    margin-bottom: 2px;
 }
 
 .hold__dot {
@@ -406,9 +407,33 @@
 }
 
 .hold__title {
+    flex-grow: 1;
     font-size: 18px;
     color: var(--ink-soft);
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+/* The questions wait behind this one button; under it is the verdict. */
+.hold__ask {
+    min-height: 52px;
+    margin: 2px 0;
+    padding: 6px 16px 13px 12px;
+}
+
+.hold__ask .option__text { flex-grow: 1; }
+
+.hold__left {
+    font-size: 17px;
+    color: var(--ink-soft);
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.btn.hold__back {
+    min-width: 92px;
+    min-height: 42px;
+    margin: 0;
+    padding: 4px 16px 10px 16px;
+    font-size: 18px;
 }
 
 .hold__wait {

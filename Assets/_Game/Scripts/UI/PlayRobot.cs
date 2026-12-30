@@ -685,6 +685,8 @@ namespace DontCallMe.UI
         {
             Ui.PhoneView.Raise(true);
             yield return Shot("hold", 0.9f);
+            if (Ui.Transcript.OpenQuestions())
+                yield return Shot("questions", 0.5f);
             for (int q = 0; Ui.Transcript.HasQuestions && q < 5; q++)
             {
                 Ui.Transcript.PickQuestion(0);

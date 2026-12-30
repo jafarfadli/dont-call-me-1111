@@ -9,8 +9,8 @@ namespace DontCallMe.UI
 {
     /// <summary>
     /// The title screen's day select: every day of the week as a calendar page, side by side. A day
-    /// opens for good once the day before it is finished (<see cref="GameRun.Unlocked"/>), so a
-    /// player never has to go back through the tutorial. Each page shows the day's difficulty, how
+    /// opens for good once the day before it is finished, on a web page every day is open
+    /// (<see cref="GameRun.Unlocked"/>), so a player never has to go back through the tutorial. Each page shows the day's difficulty, how
     /// it went this week, and what is still to collect there (truths seen, trick cards won); the
     /// day to play next (<see cref="GameRun.Suggested"/>) is marked green. Picking a day hands it to the owner, which fills in
     /// the earlier days (<see cref="GameRun.FillBefore"/>) and starts it.
@@ -26,9 +26,11 @@ namespace DontCallMe.UI
             head.Add(UIKit.Icon("ic_clock", "pause__icon"));
             head.Add(UIKit.Text(Loc.T("CHOOSE A DAY"), "menu-card__title"));
             Root.Add(head);
-            Root.Add(UIKit.Text(GameRun.Demo ? Loc.T("DEMO: every day is open. Type DEMO on the title screen to close them.")
-                                             : Loc.T("Finish a day to open the next one. A day once opened stays open, week after week."),
-                                GameRun.Demo ? "day-select__note--demo" : null, "day-select__note"));
+            bool demo = GameRun.Demo && !GameRun.AllOpen;
+            Root.Add(UIKit.Text(GameRun.AllOpen ? Loc.T("Every day is open: play them in any order. New here? Day 0 shows you how.")
+                                : demo ? Loc.T("DEMO: every day is open. Type DEMO on the title screen to close them.")
+                                : Loc.T("Finish a day to open the next one. A day once opened stays open, week after week."),
+                                demo ? "day-select__note--demo" : null, "day-select__note"));
 
             var catalog = DayCatalog.Load();
             var cases = CaseBook.All(catalog);
@@ -62,7 +64,8 @@ namespace DontCallMe.UI
             // The mark of a new day stands at the end of the stars' line, so the lines of all pages stay level.
             var rank = UIKit.Div("day-pick__rank");
             rank.Add(UIKit.Text(new string('★', day.level) + new string('☆', Math.Max(0, DayData.TopLevel - day.level)), "day-pick__level"));
-            if (fresh && n > GameRun.FirstDay)
+            // Just opened by the day before it; with every day open there is no news in that.
+            if (fresh && n > GameRun.FirstDay && GameRun.Finished(n - 1))
                 rank.Add(UIKit.Text(Loc.T("NEW"), "day-pick__new"));
             body.Add(rank);
             body.Add(UIKit.Text(HelpName(day), "day-pick__help"));

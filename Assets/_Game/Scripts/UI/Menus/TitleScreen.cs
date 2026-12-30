@@ -72,6 +72,8 @@ namespace DontCallMe.UI
             if (typed != "demo")
                 return;
             typed = "";
+            if (GameRun.AllOpen)
+                return;
             GameRun.Demo = !GameRun.Demo;
             Sfx.Play(GameRun.Demo ? Sfx.Success : Sfx.Click);
             ShowToast(GameRun.Demo ? Loc.T("Demo: every day is open. Type DEMO again to close them.") : Loc.T("Demo off: days open as they are played."));

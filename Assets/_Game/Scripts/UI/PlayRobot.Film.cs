@@ -302,6 +302,8 @@ namespace DontCallMe.UI
                 yield return Click(stamp);
                 yield return Wait(1.2f);
             }
+            yield return Click(First("hold__ask"));
+            yield return Wait(0.7f);
             yield return Click(Root.Query(className: "option--ask").ToList().Where(Shown).Skip(1).FirstOrDefault());
             Note("question");
             yield return Wait(1f);
@@ -360,6 +362,8 @@ namespace DontCallMe.UI
             yield return Tap(Key.Tab);
             yield return Wait(1f);
             // The first question asks for a slow wave in front of the face: a borrowed one stays on top of the hand.
+            yield return Click(First("hold__ask"));
+            yield return Wait(0.7f);
             yield return Click(Root.Query(className: "option--ask").ToList().FirstOrDefault(Shown));
             Note("wave");
             yield return Wait(1f);

@@ -162,3 +162,7 @@ Moved out of `CLAUDE.md` on 2026-12-18 to keep that file short; newest at the en
   - Checked: the night filmed frame by frame in all three versions (told, sensed, alone; English and Korean); the robot through every screen of Day 0, Day 1, Day 4, Training and the Story in both languages and at 1440 × 900, with an empty report; the web build in headless Chrome, in a 960 × 540 frame like itch.io's and in a window: the button in a day (also over an open panel), in Training, in the Story and on the next morning, filling the screen and leaving it; the whole Story in Korean in the web build, with the door, the snow and Arin as in the editor; the random tester in a day and the Story, with no errors.
   - Builds: Web 92 MB (`Builds/DontCallMe-WebGL.zip`), Mac 135 MB, Windows 128 MB; the 28 Dec ones are beside them with dates. The new web build is not on itch.io yet.
   - The "Korean text check" page has the night's new lines.
+- (2026-12-30, later) Three more wishes of the user:
+  - **The caller's questions fold into one button**, "Ask a question", with the number left. All of them under the transcript at once, above the verdict, were too much to read.
+  - **Every day is open on the web page**, so a visitor plays what they like.
+  - **Two hands in the Story's box:** the handwriting is for what Doyun thinks, the print for what is said and what happens. Nothing said so; his name now reads "Doyun · thinking".

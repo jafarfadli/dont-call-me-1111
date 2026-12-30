@@ -160,8 +160,17 @@ namespace DontCallMe.Flow
         /// <summary>Whether a day has been played to its end, this week or in an earlier one.</summary>
         public static bool Finished(int day) => Get(day) != null || TimesFinished(day) > 0;
 
-        /// <summary>The first day is always open; every other opens for good once the day before it is finished (or in <see cref="Demo"/>).</summary>
-        public static bool Unlocked(int day) => day <= FirstDay || Demo || Finished(day - 1);
+        /// <summary>
+        /// On a web page (itch.io) every day is open from the start: a visitor picks what to play. In a downloaded
+        /// build days open one after the other.
+        /// </summary>
+        public static bool AllOpen => Application.platform == RuntimePlatform.WebGLPlayer;
+
+        /// <summary>
+        /// The first day is always open; every other opens for good once the day before it is finished (or at once:
+        /// <see cref="AllOpen"/>, <see cref="Demo"/>).
+        /// </summary>
+        public static bool Unlocked(int day) => day <= FirstDay || AllOpen || Demo || Finished(day - 1);
 
         /// <summary>
         /// For showing the game (an incubator booth, a pitch): every day open, whatever was played.
