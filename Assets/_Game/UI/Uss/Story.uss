@@ -582,7 +582,7 @@
 .story-card__note { font-size: 18px; color: var(--muted); margin-top: 8px; }
 
 .modal__box.story-end {
-    width: 1260px;
+    width: 1350px;
     padding: 38px 54px 46px 46px;
 }
 
