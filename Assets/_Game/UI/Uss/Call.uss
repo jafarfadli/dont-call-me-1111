@@ -112,7 +112,20 @@
     margin: 4px 0 10px 0;
     /* Keeps the scrolled lines inside the frame's border instead of running over it. */
     padding: 9px 6px 9px 6px;
-    background-image: url("project://database/Assets/_Game/UI/Sprites/frame_inset_blue.png");
+    /* Painted board; its pen line is .transcript__edge, over the lines. */
+    background-image: url("project://database/Assets/_Game/UI/Sprites/tile_board.png");
+    background-repeat: repeat;
+    background-size: 512px 512px;
+    border-radius: 6px;
+}
+
+.transcript__edge {
+    position: absolute;
+    left: -5px;
+    right: -5px;
+    top: -5px;
+    bottom: -5px;
+    background-image: url("project://database/Assets/_Game/UI/Sprites/frame_board.png");
     -unity-slice-left: 22;
     -unity-slice-top: 22;
     -unity-slice-right: 22;

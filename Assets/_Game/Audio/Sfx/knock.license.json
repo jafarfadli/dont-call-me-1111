@@ -1,0 +1,16 @@
+{
+ "file": "knock.wav",
+ "made_by": "Tools/Audio/motel_sounds.py",
+ "note": "0.73-1.93 s",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "Knocking Knock on a Door",
+   "creator": "deleted_user_7146007",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/deleted_user_7146007/sounds/383761"
+  }
+ ],
+ "length_ms": 1200
+}

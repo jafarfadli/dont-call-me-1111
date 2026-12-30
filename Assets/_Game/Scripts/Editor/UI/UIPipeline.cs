@@ -79,15 +79,15 @@ namespace DontCallMe.Editor.UI
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 string name = Path.GetFileNameWithoutExtension(path);
                 var importer = (TextureImporter)AssetImporter.GetAtPath(path);
-                // Pixel pictures of people: portraits, and the faces on video calls.
-                bool pixel = name.StartsWith("pt_") || name.StartsWith("vc_");
+                // Portraits are drawn large and shown at every size down to a chat's: they need the smaller copies.
+                bool portrait = name.StartsWith("pt_") || name.StartsWith("av_");
                 bool tile = name.StartsWith("tile_");
                 importer.textureType = TextureImporterType.Sprite;
                 importer.spriteImportMode = SpriteImportMode.Single;
-                importer.mipmapEnabled = false;
+                importer.mipmapEnabled = portrait;
                 importer.alphaIsTransparency = true;
                 importer.wrapMode = tile ? TextureWrapMode.Repeat : TextureWrapMode.Clamp;
-                importer.filterMode = pixel ? FilterMode.Point : FilterMode.Bilinear;
+                importer.filterMode = portrait ? FilterMode.Trilinear : FilterMode.Bilinear;
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.maxTextureSize = 2048;
                 importer.spritePixelsPerUnit = 100;

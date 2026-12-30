@@ -80,6 +80,12 @@ their in-game levels (earshot timeline: every sound heard within 100 ms of its c
 holds the Freesound numbers, the cuts and the seams; it writes the takes and their licence files. A role's name must not
 end in a number (`dial_119` was read as take 119).
 
+**The Story's chapter 2** (a motel by the railway, a hospital corridor) has twelve sounds made by
+`python3 Tools/Audio/motel_sounds.py <folder of downloads>`: `hold_tune` (a call centre's waiting tune, our own melody,
+made in code and heard over a telephone line; it is a clue), `train_pass`, `door_chain`, `door_chain_off`, `knock`,
+`motel_door_open`, `motel_door_close`, `curtain`, `handset`, `monitor_beep` (made in code), and the loops `motel_hum` and
+`hospital_hum`. The script holds the Freesound numbers and the cuts, and writes the takes and their licence files.
+
 **Tools → Don't Call Me → Audio → Import Sound Effects** (`AudioPipeline.ImportSfx`) builds `Resources/SfxBank` from
 them. `SfxRoles` in `AudioPipeline` says which role plays as which of `Sfx`'s names, how loud and how much each play's
 pitch may wander; a role can feed several names (`key` is also the transcript's typing, the hover tick is its own `hover` take).

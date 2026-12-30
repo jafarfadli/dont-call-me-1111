@@ -15,6 +15,14 @@ namespace DontCallMe.UI
     {
         public static VisualElement Div(params string[] classes) => new VisualElement().With(classes);
 
+        /// <summary>The grain of the paper the rooms are printed on, over a picture that has none of its own (the phone's screen, the transcript's board).</summary>
+        public static VisualElement Grain()
+        {
+            var grain = Div("grain");
+            grain.pickingMode = PickingMode.Ignore;
+            return grain;
+        }
+
         /// <summary>A label that wraps; what belongs together stays on one line (<see cref="LineBreaks.KeepTogether"/>).</summary>
         public static Label Text(string text, params string[] classes)
         {
@@ -323,8 +331,22 @@ namespace DontCallMe.UI
         public static VisualElement Portrait(string id, params string[] classes)
         {
             var e = Div("portrait").With(classes);
-            SetImage(e, UISkin.Tex(string.IsNullOrEmpty(id) ? "pt_unknown" : id) ?? UISkin.Tex("pt_unknown"));
+            SetFace(e, id);
             return e;
+        }
+
+        /// <summary>
+        /// Who somebody is, in a frame of any shape. An office has an app's icon for a face: that is a square with a border of
+        /// its own, so it is drawn larger than the frame and only its ground is seen.
+        /// </summary>
+        public static void SetFace(VisualElement e, string id)
+        {
+            var tex = string.IsNullOrEmpty(id) ? null : UISkin.Tex(id);
+            SetImage(e, tex ?? UISkin.Tex("pt_unknown"));
+            if (tex != null && id.StartsWith("app_"))
+                e.style.backgroundSize = new BackgroundSize(Length.Percent(124f), Length.Percent(124f));
+            else
+                e.style.backgroundSize = StyleKeyword.Null;
         }
 
         public static void SetImage(VisualElement e, Texture2D tex)

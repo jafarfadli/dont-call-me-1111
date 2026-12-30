@@ -49,6 +49,7 @@ namespace DontCallMe.UI
                 case "night_told":
                 case "night_sensed":
                 case "night_alone": return FilmStory(scene);
+                case "motel": return FilmMotel();
                 default: return FilmTitle();
             }
         }
@@ -430,13 +431,69 @@ namespace DontCallMe.UI
         /// the money on the bus, and Arin hears about it. "night_…" is only the chapter's night: Arin was told and comes, she
         /// senses it and comes, or he is alone.
         /// </summary>
+        /// <summary>Room 304 of chapter 2, from the lift to the boy at the door. The day before it is played quickly and not filmed.</summary>
+        IEnumerator FilmMotel()
+        {
+            StoryPast.Force = "arinCame";
+            StoryDirector.ForceLoanReal = false;
+            StoryDirector.ChapterNow = 2;
+            SceneFlow.StartStory();
+            yield return null;
+            yield return Until(() => StoryDirector.Current != null && StoryDirector.Current.State.Length > 0, 20f, "the Story");
+            var story = StoryDirector.Current;
+            // He tells Mom everything is fine, and answers the rest as the callers want it.
+            var looks = new Dictionary<string, Queue<string>> { ["look:16"] = new Queue<string>(new[] { "window", "wait" }), ["look:17"] = new Queue<string>(new[] { "wall", "wait" }) };
+            bool films = false;
+            string last = "";
+            float since = Now, end = Now + 900f;
+            while (Now < end && story != null && story.State != "beat:5" && story.State != "end")
+            {
+                string state = story.State;
+                var parts = state.Split(':');
+                if (!films && state == "beat:4")
+                {
+                    films = true;
+                    Roll("motel");
+                }
+                if (state != last)
+                {
+                    last = state;
+                    since = Now;
+                    if (films)
+                        Note(parts.Length > 3 ? "choose:" + parts[3] : state);
+                }
+                string kind = parts[0];
+                float settle = !films ? 0.4f : kind == "say" ? 2f : 1.4f;
+                if (films && kind == "say" && VoicePlayer.IsSpeaking)
+                    since = Now - settle + 0.6f;
+                if (Now - since >= settle)
+                {
+                    since = Now;
+                    if (kind == "title")
+                        yield return Tap(Key.Enter);
+                    else if (kind == "choose")
+                        yield return Tap(parts.Length > 3 && parts[3] == "mom" ? Key.Digit2 : Key.Digit1);
+                    else if (state.StartsWith("call:ask") && Ui.Transcript.HasQuestions)
+                        yield return Tap(Key.Digit1);
+                    else if (kind == "look")
+                        story.Visit(looks.TryGetValue(state, out var q) && q.Count > 0 ? q.Dequeue() : parts[1] == "lift" ? "304" : parts[1] == "20" ? "door" : "wait");
+                    else if (kind != "beat" && kind != "rewind")
+                        yield return Tap(Key.Space);
+                }
+                yield return null;
+            }
+            Note("end");
+            yield return Wait(1f);
+            Cut("motel");
+        }
+
         IEnumerator FilmStory(string scene)
         {
             StoryDirector.ForceLoanReal = false;
             bool night = scene != "story";
             if (night)
                 StoryDirector.ForceNight = scene == "night_alone" ? 70 : 20;
-            SceneFlow.StartStory();
+            StartChapterOne();
             yield return null;
             yield return Until(() => StoryDirector.Current != null && StoryDirector.Current.State.Length > 0, 20f, "the Story");
             var story = StoryDirector.Current;

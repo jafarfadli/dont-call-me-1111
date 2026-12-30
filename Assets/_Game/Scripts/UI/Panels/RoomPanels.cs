@@ -361,6 +361,7 @@ namespace DontCallMe.UI
         protected override VisualElement Build()
         {
             var laptop = UIKit.Div("computer");
+            laptop.Add(UIKit.Div("computer__lid"));
             var window = UIKit.Div("browser");
             var bar = UIKit.Div("browser__bar");
             for (int i = 0; i < 3; i++)

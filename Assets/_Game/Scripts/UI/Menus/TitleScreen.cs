@@ -1,6 +1,7 @@
 using DontCallMe.Audio;
 using DontCallMe.Data;
 using DontCallMe.Flow;
+using DontCallMe.Story;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -213,7 +214,6 @@ namespace DontCallMe.UI
             var content = UIKit.Div("phone__content");
             var call = UIKit.Div("call");
             call.Add(UIKit.Div("call__bg"));
-            call.Add(UIKit.Div("call__shade"));
             var ring = UIKit.Div("ring-pulse");
             ring.pickingMode = PickingMode.Ignore;
             call.Add(ring);
@@ -230,6 +230,7 @@ namespace DontCallMe.UI
             call.Add(slider);
             content.Add(call);
             view.Add(content);
+            view.Add(UIKit.Grain());
             box.Add(view);
             var frame = UIKit.Div("phone__frame");
             frame.pickingMode = PickingMode.Ignore;
@@ -346,7 +347,12 @@ namespace DontCallMe.UI
 
         void StartTraining() => StartMode(SceneFlow.StartTraining);
 
-        void StartStory() => StartMode(SceneFlow.StartStory);
+        void StartStory()
+        {
+            // The card at its start has the first chapter picked, whoever sat here before.
+            StoryDirector.ChapterNow = 1;
+            StartMode(SceneFlow.StartStory);
+        }
 
         void StartMode(System.Action start)
         {

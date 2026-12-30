@@ -237,6 +237,12 @@ namespace DontCallMe.Flow
             }
             if (node.holds)
             {
+                if (node.replies != null)
+                {
+                    conv.questions = node.replies;
+                    conv.holdPrompt = node.prompt;
+                    asked.Clear();
+                }
                 EnterHold();
                 yield break;
             }
@@ -276,6 +282,10 @@ namespace DontCallMe.Flow
             // A second call beeps in on the line (a system line acting "call waiting").
             if (line.speaker == Speaker.System && line.act == "callwaiting")
                 Sfx.Play(Sfx.Buzz, 0.9f);
+            // Put on hold: the tune plays to its end.
+            bool tune = line.speaker == Speaker.System && line.act == "holdtune";
+            if (tune)
+                Sfx.Play(Sfx.HoldTune);
             float speaking = skip ? 0f : VoicePlayer.Play(sound);
             var face = fromCaller ? inCall?.Video : null;
             if (face != null)
@@ -305,6 +315,8 @@ namespace DontCallMe.Flow
             if (skip)
             {
                 VoicePlayer.Stop();
+                if (tune)
+                    Sfx.Stop(Sfx.HoldTune);
                 ui.Transcript.FinishLine();
                 yield return new WaitForSeconds(0.12f);
             }
@@ -630,6 +642,12 @@ namespace DontCallMe.Flow
             foreach (var line in question.answer)
                 yield return PlayLine(line, caller.portrait, voice);
             running = null;
+            if (!string.IsNullOrEmpty(question.nextNode))
+            {
+                onHold = false;
+                Run(conv.FindNode(question.nextNode));
+                yield break;
+            }
             if (!string.IsNullOrEmpty(question.endingId))
             {
                 onHold = false;

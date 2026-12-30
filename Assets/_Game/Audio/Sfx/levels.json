@@ -135,6 +135,54 @@
   {
    "name": "wind",
    "gain": 0.435
+  },
+  {
+   "name": "hold_tune",
+   "gain": 0.748
+  },
+  {
+   "name": "train_pass",
+   "gain": 0.974
+  },
+  {
+   "name": "door_chain",
+   "gain": 1.33
+  },
+  {
+   "name": "door_chain_off",
+   "gain": 1.836
+  },
+  {
+   "name": "knock",
+   "gain": 2.81
+  },
+  {
+   "name": "motel_door_open",
+   "gain": 1.106
+  },
+  {
+   "name": "motel_door_close",
+   "gain": 1.475
+  },
+  {
+   "name": "curtain",
+   "gain": 1.58
+  },
+  {
+   "name": "handset",
+   "gain": 1.475
+  },
+  {
+   "name": "motel_hum",
+   "gain": 0.181
+  },
+  {
+   "name": "hospital_hum",
+   "gain": 0.208
+  },
+  {
+   "name": "monitor_beep",
+   "gain": 0.291
   }
  ]
 }

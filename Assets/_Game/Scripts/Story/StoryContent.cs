@@ -43,7 +43,7 @@ namespace DontCallMe.Story
     /// languages. The chapter itself is StoryDirector's. The voice clips are made from the calls' lines in
     /// Prototypes/Story/story.js: change a voiced line there too.
     /// </summary>
-    public static class StoryContent
+    public static partial class StoryContent
     {
         public const string Mom = "010-4127-5593", Siwoo = "010-8841-2207", Arin = "010-6620-1738", Taemin = "010-3318-9045",
                             Oh = "010-2290-4416", Seo = "010-7713-2084", Gu = "010-9054-0071", Bank = "1599-0000",
@@ -85,7 +85,7 @@ namespace DontCallMe.Story
             "tv" => L("TV news", "TV 뉴스"),
             "note" => L("The envelope", "봉투"),
             "unknown" => L("Unknown", "알 수 없음"),
-            _ => who,
+            _ => Name2(who),
         };
 
         public static string Portrait(string who) => who switch
@@ -99,7 +99,7 @@ namespace DontCallMe.Story
             "seo" => "pt_st_seo",
             "gu" => "pt_st_gu",
             "bank" => "av_st_bank",
-            _ => null,
+            _ => Portrait2(who),
         };
 
         // ---------------------------------------------------------------- the phone
@@ -129,7 +129,7 @@ namespace DontCallMe.Story
                 C(L("Arin", "아린"), Arin, "pt_st_arin", L("Two years on 5 Dec", "12월 5일 2주년")),
                 C(L("Taemin", "태민"), Taemin, "pt_st_taemin", L("College friend, intern at work", "대학 동기, 회사 인턴")),
                 C(L("Manager Oh", "오 반장님"), Oh, "pt_st_oh", L("Line 2", "2라인")),
-                C(L("Ms. Seo (debt counselor)", "서 상담사 (채무 상담)"), Seo, "pt_st_seo"),
+                C(L("Ms. Seo (debt counsellor)", "서 상담사 (채무 상담)"), Seo, "pt_st_seo"),
                 C(L("Mr. Gu", "구 실장"), Gu, "pt_st_gu", L("Dad's lenders", "아버지 빚")),
                 C(L("Nuri Bank", "누리은행"), Bank, "av_st_bank"),
             };
@@ -193,6 +193,8 @@ namespace DontCallMe.Story
                 N(Police, L("Police", "경찰"), L("Emergencies and scam reports", "긴급 신고, 사기 신고"), true),
                 N(Fss, L("Financial Supervisory Service", "금융감독원"), L("Fraud hotline", "금융사기 신고와 상담"), true),
             };
+            foreach (var (number, owner, note, official, reports) in Numbers2())
+                d.numbers.Add(N(number, owner, note, official, reports));
             d.accounts = new List<DirAccount>
             {
                 new DirAccount

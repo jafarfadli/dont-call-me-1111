@@ -72,6 +72,9 @@ def load_story(folder, row):
         return
     with open(path, encoding="utf-8-sig") as f:
         data = json.load(f)
+    if data.get("prototype") == "story-ch2":
+        print(f"january.py: {os.path.basename(path)} is a run of chapter 2 (story2-....json); the test counts chapter 1", file=sys.stderr)
+        return
     row["_story"] = data
 
 

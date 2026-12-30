@@ -475,11 +475,17 @@
 .computer {
     width: 1240px;
     height: 860px;
-    background-color: #2A2630;
-    border-width: 5px;
-    border-color: var(--ink);
-    border-radius: 26px;
-    padding: 22px 22px 34px 22px;
+    padding: 34px 30px 42px 28px;
+}
+
+/* The lid (ui_art.py, laptop), with its shadow past the panel's edge. */
+.computer__lid {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1252px;
+    height: 872px;
+    background-image: url("project://database/Assets/_Game/UI/Sprites/laptop.png");
 }
 
 .browser {

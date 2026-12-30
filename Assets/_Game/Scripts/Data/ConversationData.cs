@@ -65,6 +65,10 @@ namespace DontCallMe.Data
             {
                 foreach (var line in Voiced(node.lines, caller.voice))
                     yield return line;
+                if (node.replies != null)
+                    foreach (var q in node.replies)
+                        foreach (var line in Voiced(q.answer, caller.voice))
+                            yield return line;
                 if (node.hasDecision)
                     foreach (var p in node.decision.pressure)
                         yield return (caller.voice, string.IsNullOrEmpty(p.spoken) ? p.text : p.spoken);
@@ -257,6 +261,10 @@ namespace DontCallMe.Data
         public string endingId;
         /// <summary>The Story's replies: the button's colour (not part of the saved calls).</summary>
         [NonSerialized] public ReplyTone tone;
+        /// <summary>The Story: where the call goes on after this reply (a <see cref="ConvNode.id"/>), instead of back to the wait or to an ending.</summary>
+        [NonSerialized] public string nextNode;
+        /// <summary>The Story: Doyun can only say it because he has lived this day before; it carries a small watch.</summary>
+        [NonSerialized] public bool remembers;
     }
 
     /// <summary>A line the holding caller says (with anything it delivers) at an in-game time.</summary>
@@ -277,6 +285,9 @@ namespace DontCallMe.Data
         public string next;           // node or ending id when there is no decision
         [Tooltip("After this node's lines the caller holds the line: the case opens and the investigation starts.")]
         public bool holds;
+        /// <summary>The Story: what can be answered after this node, and the question over it, when a call asks more than once.</summary>
+        [NonSerialized] public List<ConvQuestion> replies;
+        [NonSerialized] public string prompt;
     }
 
     [Serializable]

@@ -127,6 +127,15 @@
    ]
   },
   {
+   "name": "frame_board",
+   "border": [
+    22,
+    22,
+    22,
+    22
+   ]
+  },
+  {
    "name": "frame_card",
    "border": [
     36,

@@ -41,3 +41,51 @@ def region(key):
 def aspect(key):
     x0, y0, x1, y1 = SIGNS[key]
     return (x1 - x0) / (y1 - y0)
+
+
+# ---------------------------------------------------------------- the second atlas (T_St_Signs2): chapter 2
+
+SIZE2 = (2048, 2048)
+
+SIGNS2 = {
+    "poster": (0, 0, 768, 1088),             # police poster by the motel's lift
+    "flyer": (768, 0, 1472, 512),            # the pizza flyer stuck over its lower half
+    "painting": (1472, 0, 2048, 432),        # the motel's kitsch landscape
+    "rates": (1472, 448, 2048, 832),         # room rates
+    "fireplan": (768, 528, 1280, 912),       # fire escape plan, inside door 304
+    "roomcard": (768, 928, 1088, 1088),      # "Front desk 0, outside line 9"
+    "clock": (1088, 928, 1280, 1024),        # the alarm clock's display
+    "extlabel": (1088, 1024, 1280, 1088),    # fire extinguisher
+    "plate303": (0, 1088, 256, 1216),
+    "plate304": (256, 1088, 512, 1216),
+    "plate305": (512, 1088, 768, 1216),
+    "plate3f": (768, 1088, 1024, 1216),
+    "liftnum": (1024, 1088, 1152, 1216),     # the lift's floor display
+    "exit": (1152, 1088, 1536, 1280),
+    "lined": (0, 1216, 384, 1728),           # the half-written sheet
+    "deskcal": (384, 1216, 768, 1600),       # the front desk's calendar
+    "neon": (768, 1280, 1280, 1536),         # the motel's neon, seen from behind
+    "frontdesk": (1280, 1280, 1792, 1408),
+    "keytags": (1280, 1408, 1792, 1536),     # eight key tags in a row
+    "wardsign": (1536, 1088, 2048, 1216),
+    "hospname": (1536, 1216, 2048, 1280),
+    "noticeboard": (0, 1728, 512, 2048),
+    "school": (512, 1728, 896, 1856),        # the school's name on the padded jacket
+    "plate502": (896, 1728, 1152, 1856),
+    "sanitiser": (1152, 1728, 1344, 1984),
+    "vitals": (1344, 1728, 1472, 1856),      # the numbers beside the heart trace
+    "wardcard": (1472, 1728, 1856, 1888),    # the patient's card at the ward door
+    "hills": (1856, 1728, 2048, 1872),         # a quiet print in the hospital's corridor
+}
+
+
+def region2(key):
+    """UV rectangle (u0, v0, u1, v1) in the second atlas, v up."""
+    w, h = SIZE2
+    x0, y0, x1, y1 = SIGNS2[key]
+    return (x0 / w, 1.0 - y1 / h, x1 / w, 1.0 - y0 / h)
+
+
+def aspect2(key):
+    x0, y0, x1, y1 = SIGNS2[key]
+    return (x1 - x0) / (y1 - y0)

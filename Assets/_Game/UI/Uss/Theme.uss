@@ -267,6 +267,21 @@
     bottom: 0;
 }
 
+/* ---------------------------------------------------------------- grain
+   The paper the rooms are printed on, over a picture that has no grain of its own (UIKit.Grain). */
+
+.grain {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("project://database/Assets/_Game/UI/Sprites/tile_grain.png");
+    background-repeat: repeat;
+    background-size: 512px 512px;
+    opacity: 0.5;
+}
+
 /* ---------------------------------------------------------------- misc */
 
 .row { flex-direction: row; align-items: center; }

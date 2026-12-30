@@ -156,6 +156,18 @@ namespace DontCallMe.Editor.Audio
             ("dial_tones", Sfx.Dial119, 1f, 0f),
             ("siren", Sfx.Siren, 1f, 0f),
             ("wind", Sfx.Wind, 1f, 0f),
+            ("hold_tune", Sfx.HoldTune, 1f, 0f),
+            ("train_pass", Sfx.TrainPass, 1f, 0.02f),
+            ("door_chain", Sfx.DoorChain, 1f, 0.03f),
+            ("door_chain_off", Sfx.DoorChainOff, 1f, 0f),
+            ("knock", Sfx.Knock, 1f, 0.02f),
+            ("motel_door_open", Sfx.RoomDoorOpen, 1f, 0.02f),
+            ("motel_door_close", Sfx.RoomDoorClose, 1f, 0.02f),
+            ("curtain", Sfx.Curtain, 1f, 0.03f),
+            ("handset", Sfx.Handset, 1f, 0.03f),
+            ("monitor_beep", Sfx.MonitorBeep, 1f, 0f),
+            ("motel_hum", Sfx.MotelHum, 0.5f, 0f),
+            ("hospital_hum", Sfx.HospitalHum, 0.5f, 0f),
             // The stingers (Tools/Audio/stingers.py) keep their pitch: they are in the music's key.
             ("clue", Sfx.Clue, 0.7f, 0f),
             ("stamp_true", Sfx.StampTrue, 1f, 0f),
@@ -196,7 +208,7 @@ namespace DontCallMe.Editor.Audio
                     role = role.Substring(0, us);
                 if (AssetImporter.GetAtPath(path) is AudioImporter importer)
                 {
-                    bool bed = role is "room_tone" or "rain_window" or "plant_floor" or "plant_wall" or "bus_ride" or "siren" or "wind";
+                    bool bed = role is "room_tone" or "rain_window" or "plant_floor" or "plant_wall" or "bus_ride" or "siren" or "wind" or "motel_hum" or "hospital_hum";
                     var st = importer.defaultSampleSettings;
                     st.loadType = bed ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
                     st.compressionFormat = bed ? AudioCompressionFormat.Vorbis : AudioCompressionFormat.ADPCM;

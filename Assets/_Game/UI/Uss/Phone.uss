@@ -50,11 +50,14 @@
     bottom: 44px;
     border-radius: 34px;
     overflow: hidden;
-    background-color: #1F2530;
+    background-color: #2A2635;
 }
 
 /* App screens are light: the strip behind the status bar matches them. */
 .phone__screen.phone--light { background-color: var(--paper); }
+
+/* The painting under an app would show in the strips the app leaves free. */
+.phone--light .home, .phone--light .call__bg { visibility: hidden; }
 
 /* Drawn into a picture of its own size: the phone on the quilt in the Story's night. */
 .phone__screen--picture { left: 0; top: 0; right: 0; bottom: 0; border-radius: 0; }
@@ -68,6 +71,8 @@
     background-image: url("project://database/Assets/_Game/UI/Sprites/phone_frame.png");
     -unity-background-scale-mode: stretch-to-fill;
 }
+
+.phone--doyun .phone__frame { background-image: url("project://database/Assets/_Game/UI/Sprites/phone_frame_doyun.png"); }
 
 .status {
     position: absolute;
@@ -172,12 +177,22 @@
 
 /* ---------------------------------------------------------------- home */
 
+/* The painting fills the whole screen, behind the status bar and the home bar too (.phone__content leaves them free). */
 .home {
     flex-grow: 1;
-    padding: 24px 18px 10px 18px;
+    margin-top: -40px;
+    margin-bottom: -28px;
+    padding: 64px 18px 38px 18px;
     background-image: url("project://database/Assets/_Game/UI/Sprites/wallpaper.png");
     -unity-background-scale-mode: scale-and-crop;
 }
+
+.phone__content--return .home {
+    margin-top: -80px;
+    padding-top: 104px;
+}
+
+.phone--doyun .home { background-image: url("project://database/Assets/_Game/UI/Sprites/wallpaper_doyun.png"); }
 
 .home__clock {
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
@@ -582,27 +597,17 @@
     right: 0;
     top: 0;
     bottom: 0;
-    background-color: #1F1C24;
 }
 
+/* The same evening after dark, over the whole screen like the home screen's painting. */
 .call__bg {
     position: absolute;
     left: 0;
     right: 0;
-    top: 0;
-    bottom: 0;
-    background-image: url("project://database/Assets/_Game/UI/Sprites/wallpaper.png");
+    top: -40px;
+    bottom: -28px;
+    background-image: url("project://database/Assets/_Game/UI/Sprites/wallpaper_call.png");
     -unity-background-scale-mode: scale-and-crop;
-}
-
-/* Calls sit a shade darker than the home screen. */
-.call__shade {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    background-color: rgba(8, 8, 12, 0.3);
 }
 
 .call__avatar {

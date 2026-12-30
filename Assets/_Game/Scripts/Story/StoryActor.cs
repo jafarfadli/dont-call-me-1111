@@ -36,6 +36,9 @@ namespace DontCallMe.Story
         public bool Here { get; private set; }
         public Vector3 Face => transform.position + Vector3.up * faceHeight;
 
+        /// <summary>From now on they look at this (null: at Doyun again).</summary>
+        public void Watch(Vector3? thing) => watched = thing;
+
         MaterialPropertyBlock block;
         Renderer[] parts;
         int frame = -1;
@@ -53,6 +56,7 @@ namespace DontCallMe.Story
         float pace = 1f;
         float leftFor;
         Vector3? watched;
+        float? seat;
         // Where the head points against the body, and what it is doing there.
         Vector2 look, lookSpeed, aim;
         float aimFor;
@@ -63,13 +67,15 @@ namespace DontCallMe.Story
         /// Doyun; with it they walk in from that side, and somebody who kneels here drops to the knees at the end.
         /// Somebody <paramref name="watching"/> a thing in the room does not know he is looking. At a
         /// <paramref name="hurry"/> above 1 they run in, bent forward. The way in bends at a <paramref name="round"/>
-        /// given: past a door's frame, say, and not through it.
+        /// given: past a door's frame, say, and not through it. Whoever sits is <paramref name="facing"/> the way the
+        /// seat does (degrees about the up axis; at 0 they look along -Z), and only the head turns.
         /// </summary>
-        public void Appear(Vector3 feet, bool instant = false, Vector3? comingFrom = null, float stand = 0f, Vector3? watching = null, float hurry = 1f, Vector3? round = null)
+        public void Appear(Vector3 feet, bool instant = false, Vector3? comingFrom = null, float stand = 0f, Vector3? watching = null, float hurry = 1f, Vector3? round = null, float? facing = null)
         {
             pace = hurry;
             transform.position = feet;
             watched = watching;
+            seat = facing;
             gameObject.SetActive(true);
             parts ??= GetComponentsInChildren<Renderer>(true);
             Here = true;
@@ -204,6 +210,8 @@ namespace DontCallMe.Story
 
         float WantedHeading()
         {
+            if (seat.HasValue)
+                return seat.Value;
             if (!Watched(out var at))
                 return heading;
             var away = transform.position - at;
@@ -241,7 +249,7 @@ namespace DontCallMe.Story
             }
 
             float breath = Mathf.Sin(time * (Winded ? 5.2f : 1.7f)) * (Winded ? 3.2f : 1f);
-            float sway = Mathf.Sin(time * 0.53f) + 0.6f * Mathf.Sin(time * 0.91f + 1.3f);
+            float sway = (Mathf.Sin(time * 0.53f) + 0.6f * Mathf.Sin(time * 0.91f + 1.3f)) * (seat.HasValue ? 0.4f : 1f);
             transform.rotation = Quaternion.identity;
             model.localPosition = place;
             // The model looks along -Z, so leaning forward is a turn below zero.

@@ -12,7 +12,6 @@ namespace DontCallMe.UI
         {
             var call = UIKit.Div("call");
             call.Add(UIKit.Div("call__bg"));
-            call.Add(UIKit.Div("call__shade"));
             return call;
         }
 
@@ -28,7 +27,7 @@ namespace DontCallMe.UI
         public static VisualElement Avatar(CallerInfo caller, params string[] classes)
         {
             var avatar = UIKit.Div("call__avatar").With(classes);
-            UIKit.SetImage(avatar, UISkin.Tex(caller.portrait) ?? UISkin.Tex("pt_unknown"));
+            UIKit.SetFace(avatar, caller.portrait);
             avatar.pickingMode = PickingMode.Ignore;
             return avatar;
         }

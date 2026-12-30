@@ -68,6 +68,19 @@ namespace DontCallMe.UI
         /// <summary>Beds: the wind in the open door, and the ambulance (<see cref="Distant"/>).</summary>
         public const string Wind = "wind";
         public const string Siren = "siren";
+        // Chapter 2: the motel, the hospital, and the tune the ring plays while it passes a call on.
+        public const string HoldTune = "hold_tune";
+        public const string TrainPass = "train_pass";
+        public const string DoorChain = "door_chain";
+        public const string DoorChainOff = "door_chain_off";
+        public const string Knock = "knock";
+        public const string RoomDoorOpen = "motel_door_open";
+        public const string RoomDoorClose = "motel_door_close";
+        public const string Curtain = "curtain";
+        public const string Handset = "handset";
+        public const string MonitorBeep = "monitor_beep";
+        public const string MotelHum = "motel_hum";
+        public const string HospitalHum = "hospital_hum";
 
         /// <summary>How long the suspense clip (the long drumroll) builds before the reveal lands on its last sample.</summary>
         public const float SuspenseSeconds = 3.2f;

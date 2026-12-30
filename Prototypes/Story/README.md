@@ -3,7 +3,7 @@
 **Not played or tested any more (since 2026-12-24).** The Story is a mode of the game, in 3D (the title's
 Story: Payday row; `Assets/_Game/Scripts/Story`, plan §17). This folder stays because the game still uses
 three things made here: the voice clips (`voices/`), the script that makes them (`tools/voices.py`) and the cast's
-looks (`tools/portraits.py`, used by `Tools/ArtGen/story_people.py`). Everything but "Voices" describes the old 2D
+looks (`tools/portraits.py`, the pixel portraits of that page; the game's come from `Tools/ArtGen/portrait_art.py`). Everything but "Voices" describes the old 2D
 page.
 
 Doyun is 25 and the only one bringing money home. One Friday in six beats, shown on the path line at the
@@ -38,7 +38,7 @@ open http://127.0.0.1:8792/ (`?lang=ko` starts in Korean, `?loan=real` or `?loan
 
 The words come out of the game, not out of `story.js`: after changing what is said in a call (`StoryContent.cs`), run
 **Story → Export Voice Lines** in Unity, which writes `tools/lines.json`; what people say to each other in the rooms
-(`StoryDirector.Say`, 16 lines a language), the script reads out of `StoryDirector.cs` itself. Then, from the repository
+(`StoryDirector.Say`, the two chapters' scripts), the script reads out of the `StoryDirector*.cs` files itself. Then, from the repository
 root in a shell with `ELEVENLABS_API_KEY`:
 
     python3 Prototypes/Story/tools/voices.py --cost     how many characters are still to be made; renders nothing
@@ -48,7 +48,8 @@ root in a shell with `ELEVENLABS_API_KEY`:
 and **Story → 5. Pack Voices** in Unity. The voice ids (`Story: loan adviser`, `Story: mom`…) are said by ElevenLabs
 voices (`ELEVEN` in voices.py, cast on 2026-12-16 with Training's; police 112, FSS 1332 and the network message share
 Training's), levelled like the game's voices (-16 LUFS). Calls go through the game's phone-line filter
-(`Tools/Audio/tts.py`); a line said in a room gets a little of that room instead, and the news a small speaker. `ALOUD`
+(`Tools/Audio/tts.py`); a line said in a room gets a little of that room instead, the news a small speaker, and chapter 2 has two more
+ways: out of a telephone lying in the room or on a counter (`OVER_PHONE`), and through a shut door (`BEHIND_DOOR`). `ALOUD`
 holds what a voice is given in place of words it stumbles over. `SAY` (macOS voices) is the fallback. Clips already
 made are kept; unused ones are removed. `--level` re-levels the MP3s already made without rendering anything.
 

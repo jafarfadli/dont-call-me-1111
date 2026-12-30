@@ -189,6 +189,66 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 5b55bb4913e434c1d96bbcb6a37bb575, type: 3}
     gain: 0.435
     pitchJitter: 0
+  - name: hold_tune
+    clips:
+    - {fileID: 8300000, guid: 0c9a1bf85e86148e1afacbb75884a7e6, type: 3}
+    gain: 0.748
+    pitchJitter: 0
+  - name: train_pass
+    clips:
+    - {fileID: 8300000, guid: fe1c48abb2dbb4c51a5a76a617f88d3f, type: 3}
+    gain: 0.974
+    pitchJitter: 0.02
+  - name: door_chain
+    clips:
+    - {fileID: 8300000, guid: 351bd8885ce60495bbbbb9893588b585, type: 3}
+    gain: 1.33
+    pitchJitter: 0.03
+  - name: door_chain_off
+    clips:
+    - {fileID: 8300000, guid: 84a89b643e2b4452ab21076bd2581b16, type: 3}
+    gain: 1.836
+    pitchJitter: 0
+  - name: knock
+    clips:
+    - {fileID: 8300000, guid: 87f6aed572c0142b79ffa0d45962ea75, type: 3}
+    gain: 2.81
+    pitchJitter: 0.02
+  - name: motel_door_open
+    clips:
+    - {fileID: 8300000, guid: ca7dce0b597f6460a9c09d90b508b4e6, type: 3}
+    gain: 1.106
+    pitchJitter: 0.02
+  - name: motel_door_close
+    clips:
+    - {fileID: 8300000, guid: 7437f263a64e14d33bfec416cf9326d6, type: 3}
+    gain: 1.475
+    pitchJitter: 0.02
+  - name: curtain
+    clips:
+    - {fileID: 8300000, guid: 9d11f47c1614a4cb99e06e90625c2200, type: 3}
+    gain: 1.58
+    pitchJitter: 0.03
+  - name: handset
+    clips:
+    - {fileID: 8300000, guid: 2b3ab54e43e90432e853554ff0a81606, type: 3}
+    gain: 1.475
+    pitchJitter: 0.03
+  - name: monitor_beep
+    clips:
+    - {fileID: 8300000, guid: cb74e2d051d5e4c9781d6756cf2b5831, type: 3}
+    gain: 0.291
+    pitchJitter: 0
+  - name: motel_hum
+    clips:
+    - {fileID: 8300000, guid: a7d1cdd96cd2c4404b0b5cddfde8e462, type: 3}
+    gain: 0.181
+    pitchJitter: 0
+  - name: hospital_hum
+    clips:
+    - {fileID: 8300000, guid: f0b2cf52c6c4042e793c106904a0ad56, type: 3}
+    gain: 0.208
+    pitchJitter: 0
   - name: clue
     clips:
     - {fileID: 8300000, guid: dc6ac0c294098472582ab18def1f7c84, type: 3}

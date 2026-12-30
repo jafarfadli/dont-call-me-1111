@@ -1,0 +1,23 @@
+{
+ "file": "handset.wav",
+ "made_by": "Tools/Audio/motel_sounds.py",
+ "note": "the handset lifted, then the keys",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "Foley_Phone_Old_PickUp_HangUp_Mono.wav",
+   "creator": "Nox_Sound",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/Nox_Sound/sounds/559475"
+  },
+  {
+   "title": "Old Telephone Handset Buttons",
+   "creator": "rhubbardstockfootage",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/rhubbardstockfootage/sounds/714952"
+  }
+ ],
+ "length_ms": 2000
+}

@@ -14,11 +14,12 @@ namespace DontCallMe.Data
     {
         /// <summary>
         /// What a player would miss, and its kind (text, whole number, number): the week and what has been seen
-        /// (GameRun), the language (Loc), the Story's next loan call (StoryDirector) and the settings (GameSettings).
+        /// (GameRun), the language (Loc), the Story's next loan call and how its chapters ended (StoryDirector, StoryPast), and the
+        /// settings (GameSettings).
         /// </summary>
         static readonly (string key, char kind)[] Kept =
         {
-            ("DCM.Run", 's'), ("DCM.Played", 's'), ("DCM.Demo", 'i'), ("DCM.Language", 'i'), ("DCM.StoryLoan", 'i'),
+            ("DCM.Run", 's'), ("DCM.Played", 's'), ("DCM.Demo", 'i'), ("DCM.Language", 'i'), ("DCM.StoryLoan", 'i'), ("DCM.Story1", 's'), ("DCM.Story2", 's'),
             ("dcm.volume.music", 'f'), ("dcm.volume.sfx", 'f'), ("dcm.volume.voice", 'f'), ("dcm.look.sensitivity", 'f'),
         };
 

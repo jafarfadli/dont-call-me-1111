@@ -1,0 +1,30 @@
+{
+ "file": "hospital_hum.wav",
+ "made_by": "Tools/Audio/motel_sounds.py",
+ "note": "soft ventilation and a corridor's lamps, looped, with far footsteps twice",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "Room Tone, Soft Ventilation",
+   "creator": "Kinoton",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/Kinoton/sounds/393574"
+  },
+  {
+   "title": "Fluorescent lamps in hospital 01.wav",
+   "creator": "Daphne_in_Wonderland",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/Daphne_in_Wonderland/sounds/383486"
+  },
+  {
+   "title": "Hospital corridor",
+   "creator": "hz37",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/hz37/sounds/792444"
+  }
+ ],
+ "length_ms": 28909
+}

@@ -98,6 +98,7 @@ namespace DontCallMe.UI
                 e.StopPropagation();
             });
             screen.Add(homeBar);
+            screen.Add(UIKit.Grain());
 
             var frame = UIKit.Div("phone__frame");
             frame.pickingMode = PickingMode.Ignore;
@@ -119,6 +120,14 @@ namespace DontCallMe.UI
             stack.Add(Home);
             this.content.Add(Home.Root);
             UpdateChrome();
+        }
+
+        /// <summary>Puts another app on the phone while the game runs (the Story's Nuri Card Care).</summary>
+        public void Install(PhoneApp app)
+        {
+            Apps.Add(app);
+            app.Attach(this);
+            Home.Add(app);
         }
 
         static VisualElement StatusBar(out Label time)
@@ -366,6 +375,7 @@ namespace DontCallMe.UI
     public class HomeScreen : PhoneScreen
     {
         readonly Label clock;
+        readonly VisualElement grid;
         readonly Dictionary<PhoneApp, Label> badges = new Dictionary<PhoneApp, Label>();
 
         public override bool LightStatus => false;
@@ -376,28 +386,31 @@ namespace DontCallMe.UI
             clock = UIKit.Text("16:20", "home__clock");
             home.Add(clock);
             home.Add(UIKit.Text(phone.Content.dateLabel, "home__date"));
-            var grid = UIKit.Div("home__grid");
+            grid = UIKit.Div("home__grid");
             foreach (var app in phone.Apps)
-            {
-                var a = UIKit.Div("app");
-                a.Add(UIKit.Icon(app.Icon, "app__icon"));
-                a.Add(UIKit.Text(app.Name, "app__label"));
-                var badge = UIKit.Text("", "badge");
-                badge.pickingMode = PickingMode.Ignore;
-                a.Add(badge);
-                badges[app] = badge;
-                var captured = app;
-                a.RegisterCallback<ClickEvent>(e =>
-                {
-                    Sfx.Play(Sfx.Click, 0.5f);
-                    phone.OpenApp(captured);
-                    e.StopPropagation();
-                });
-                grid.Add(a);
-            }
+                Add(app);
             home.Add(grid);
             Root.Add(home);
             Root.schedule.Execute(Refresh).Every(500);
+        }
+
+        /// <summary>An app's icon, after those that are there.</summary>
+        public void Add(PhoneApp app)
+        {
+            var a = UIKit.Div("app");
+            a.Add(UIKit.Icon(app.Icon, "app__icon"));
+            a.Add(UIKit.Text(app.Name, "app__label"));
+            var badge = UIKit.Text("", "badge");
+            badge.pickingMode = PickingMode.Ignore;
+            a.Add(badge);
+            badges[app] = badge;
+            a.RegisterCallback<ClickEvent>(e =>
+            {
+                Sfx.Play(Sfx.Click, 0.5f);
+                app.Phone.OpenApp(app);
+                e.StopPropagation();
+            });
+            grid.Add(a);
         }
 
         public override void OnShow() => Refresh();

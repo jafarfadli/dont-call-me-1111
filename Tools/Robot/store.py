@@ -24,7 +24,8 @@ SCREENS = [("01-title", "home_title"), ("02-call", "1_scam_red_asked"), ("03-inv
            ("04-rain", "2_scam_gold_window"), ("05-next-morning", "1_scam_red_morning"), ("06-video-call", "4_scam_gold_asked"),
            ("07-training", "training_call3_ask"), ("08-training-card", "training_call3_debrief"),
            ("09-story-choice", "story_scam_choose_3_3"), ("10-story-call", "story_real_call_ask_fakecop"),
-           ("11-story-bus", "story_scam_recovery_money")]
+           ("11-story-bus", "story_scam_recovery_money"), ("12-story-motel", "story2_motel_choose_2_*_boy"),
+           ("13-story-door", "story2_search_choose_6_*_304say")]
 # The README's, with their width.
 README = [("room", "2_scam_gold_window", 1600), ("notebook", "1_scam_red_marked_Newspaper", 1200),
           ("morning", "1_scam_red_morning", 1200), ("story", "story_scam_choose_2_2", 1200)]
@@ -86,8 +87,8 @@ def embed(room, phone):
     return c.convert("RGB").resize((960, 540), Image.LANCZOS)
 
 
-def shot(run, name):
-    found = sorted(glob.glob(os.path.join(run, f"[0-9]*_{name}.jpg")))
+def shot(runs, name):
+    found = [f for run in runs for f in sorted(glob.glob(os.path.join(run, f"[0-9]*_{name}.jpg")))]
     if not found:
         print("  MISSING", name)
         return None
@@ -98,7 +99,7 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("out")
     a.add_argument("--pieces", default=os.path.join(ROOT, "Builds/Robot/store"))
-    a.add_argument("--run", default=os.path.join(ROOT, "Builds/Robot/en"))
+    a.add_argument("--run", nargs="+", default=[os.path.join(ROOT, "Builds/Robot/en")], help="the run, or its parts when it was played in several")
     a.add_argument("--readme", action="store_true")
     o = a.parse_args()
     os.makedirs(os.path.join(o.out, "screens"), exist_ok=True)
@@ -114,8 +115,9 @@ def main():
     else:
         print("  no pieces in", o.pieces)
 
-    if not os.path.isdir(o.run):
-        sys.exit(f"no run in {o.run}")
+    for run in o.run:
+        if not os.path.isdir(run):
+            sys.exit(f"no run in {run}")
     for name, screen in SCREENS:
         im = shot(o.run, screen)
         if im:

@@ -71,6 +71,19 @@ TARGETS = {
     "dial_119": ("dial_tones", 1.0, -26.0),
     "siren": ("siren", 1.0, -25.0),
     "wind": ("wind", 1.0, -33.0),
+    # Chapter 2 (motel_sounds.py): the tune is a clue and plays as loud as a voice allows; the two hums lie under words.
+    "hold_tune": ("hold_tune", 1.0, -19.0),
+    "train_pass": ("train_pass", 1.0, -22.0),
+    "door_chain": ("door_chain", 1.0, -30.0),
+    "door_chain_off": ("door_chain_off", 1.0, -26.0),
+    "knock": ("knock", 1.0, -20.0),
+    "motel_door_open": ("motel_door_open", 1.0, -26.0),
+    "motel_door_close": ("motel_door_close", 1.0, -24.0),
+    "curtain": ("curtain", 1.0, -30.0),
+    "handset": ("handset", 1.0, -27.0),
+    "motel_hum": ("motel_hum", 1.0, -40.0),
+    "hospital_hum": ("hospital_hum", 1.0, -40.0),
+    "monitor_beep": ("monitor_beep", 1.0, -30.0),
 }
 
 

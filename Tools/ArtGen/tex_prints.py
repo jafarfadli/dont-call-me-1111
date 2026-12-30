@@ -1,5 +1,5 @@
 """Printed and illustrated textures for the bedroom: newspaper, pharmacy calendar,
-notes, family photos, labels, posters, clock, TV, books, rug, leaves and the view
+notes, labels, posters, clock, TV, books, rug, leaves and the view
 of Seoul behind the window. Atlas layouts live in atlas.py."""
 import datetime
 import json
@@ -13,7 +13,6 @@ from PIL import Image
 
 import atlas
 import news_photos
-import pixel_people as pp
 from texlib import OUT, INK, ROOT, Canvas, fbm, hexc, mix, multiply, save, shade, wobble
 
 PAPER = hexc("EEE5CF")
@@ -491,6 +490,17 @@ def notes_atlas():
     return save(notes_image(), "T_Notes_Atlas")
 
 
+def keep_photo_strip(img):
+    """The photo booth strip is drawn by portrait_art.py, straight into T_Notes_Atlas.png: carry it over from there
+    (both languages have the same one). Without that file the strip's place stays blank until portrait_art.py runs."""
+    path = os.path.join(OUT, "T_Notes_Atlas.png")
+    if os.path.exists(path):
+        box = atlas.NOTES["strip"]
+        with Image.open(path) as old:
+            img.paste(old.convert(img.mode).crop(box), box[:2])
+    return img
+
+
 def notes_image(lang="en"):
     """The notes atlas, written in English or (lang="ko": the room in Korean, the drawer's close-up) Korean."""
     ko = lang == "ko"
@@ -559,10 +569,6 @@ def notes_image(lang="en"):
     cv.text((x0 + 20, y0 + 112), "17일!" if ko else "17th!", big, INK)
     cv.text((x0 + 20, y0 + 180), "전화 + 선물" if ko else "call + gift", small, INK)
 
-    x0, y0, x1, y1 = R["strip"]
-    strip = pp.photo_strip((x1 - x0, y1 - y0))
-    cv.img.paste(strip.resize(((x1 - x0) * cv.ss, (y1 - y0) * cv.ss), Image.NEAREST), (x0 * cv.ss, y0 * cv.ss))
-
     x0, y0, x1, y1 = R["receipt"]
     cv.rect(x0, y0, x1, y1, fill=hexc("F6F4EE"))
     mono = cv.font("Courier New Bold.ttf", 17)
@@ -616,19 +622,7 @@ def notes_image(lang="en"):
     cv.text(((stub + x1) / 2, y0 + 60), "55,000원", gothic(cv, 20, True), INK, anchor="ma")
     cv.text(((stub + x1) / 2, y0 + 112), "ADMIT", cv.font("DIN Condensed Bold.ttf", 26), INK, anchor="ma")
     cv.text(((stub + x1) / 2, y0 + 142), "ONE", cv.font("DIN Condensed Bold.ttf", 26), INK, anchor="ma")
-    return paper_tone(cv.result(), 333, 0.05)
-
-
-def photos_atlas():
-    """Family photos (layout: atlas.PHOTOS); the ID photo sits in the middle of its quadrant."""
-    size = atlas.SIZES["photos"][0]
-    h = size // 2
-    out = Image.new("RGB", (size, size))
-    out.paste(pp.graduation_kr((h, h)), (0, 0))
-    out.paste(pp.wedding_kr((h, h)), (h, 0))
-    out.paste(pp.family_kr((h, h)), (0, h))
-    out.paste(pp.id_photo_kr((h, h)), (h, h))
-    return save(out, "T_Photos_Atlas")
+    return keep_photo_strip(paper_tone(cv.result(), 333, 0.05))
 
 
 def labels_atlas():
@@ -1092,7 +1086,7 @@ def backdrop(w=2048, h=1024):
 
 
 def run():
-    return [newspaper(), calendar(), notes_atlas(), photos_atlas(), labels_atlas(), posters_atlas(), rug_round(),
+    return [newspaper(), calendar(), notes_atlas(), labels_atlas(), posters_atlas(), rug_round(),
             clock_face(), tv_screen(), book_spines(), leaves_atlas(), backdrop()] + room_prints()
 
 

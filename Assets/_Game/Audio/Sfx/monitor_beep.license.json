@@ -1,0 +1,8 @@
+{
+ "file": "monitor_beep.wav",
+ "made_by": "Tools/Audio/motel_sounds.py",
+ "note": "a sine tone made in code",
+ "license": "made in code",
+ "sources": [],
+ "length_ms": 200
+}

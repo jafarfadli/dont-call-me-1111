@@ -1,0 +1,16 @@
+{
+ "file": "motel_door_open.wav",
+ "made_by": "Tools/Audio/motel_sounds.py",
+ "note": "13.86-15.1 s",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "Wooden door 1, opening and closing with different speeds and articulations",
+   "creator": "Pfannkuchn",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/Pfannkuchn/sounds/342873"
+  }
+ ],
+ "length_ms": 1240
+}

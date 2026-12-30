@@ -43,6 +43,9 @@ namespace DontCallMe.Story
         /// <summary>The bus: the eyes shake along with it.</summary>
         public float Rumble { get; set; }
 
+        /// <summary>He may turn all the way round (while he looks about a room), not only a little to the sides.</summary>
+        public bool AllRound { get; set; }
+
         public bool Moving => t < 1f;
         public Camera Camera => cam != null ? cam : cam = GetComponent<Camera>();
         public Color Background { set => Camera.backgroundColor = value; }
@@ -143,7 +146,9 @@ namespace DontCallMe.Story
                 delta = travel;
             }
             float k = PointerTravel.DegreesPerPoint * GameSettings.LookSensitivity;
-            drag.x = Mathf.Clamp(drag.x + delta.x * k, -MaxYaw, MaxYaw);
+            drag.x += delta.x * k;
+            if (!AllRound)
+                drag.x = Mathf.Clamp(drag.x, -MaxYaw, MaxYaw);
             drag.y = Mathf.Clamp(drag.y - delta.y * k, -MaxPitch, MaxPitch);
         }
 

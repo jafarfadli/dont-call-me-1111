@@ -113,7 +113,8 @@ class Sheet:
 FACE = dict(
     eye=(31.0, 103.5), eye_w=29.0, eye_h=11.0, tilt=2.6, iris=6.3, iris_colour="35261F", lash=2.5, fold=0.0, lid=0.0,
     brow_y=121.5, brow_w=(3.8, 4.6, 3.2, 1.0), brow_arch=3.4, brow_in=14.0, brow_out=50.0, brow_tilt=0.0, brow_colour=None,
-    nose_y=73.5, nose_w=7.0, mouth_y=48.5, mouth_w=17.0, smile=1.6, lip=None, blush=0.22, age=0, stubble=0.0, moustache=None, worry=0.0, frown=0.0)
+    nose_y=73.5, nose_w=7.0, mouth_y=48.5, mouth_w=17.0, smile=1.6, lip=None, blush=0.22, age=0, stubble=0.0, moustache=None, worry=0.0, frown=0.0,
+    tired=0.0, spots=0.0, brow_skew=0.0, gaze=0.0)
 
 
 def face(key, frame):
@@ -135,6 +136,20 @@ def face(key, frame):
         ex, ey = f["eye"]
         s.shape([(sd * (ex - 17), ey + 4), (sd * (ex - 12), ey + 11), (sd * ex, ey + 13.5), (sd * (ex + 13), ey + 11), (sd * (ex + 16), ey + 4), (sd * ex, ey + 6)],
                 mix(skin, deep, 0.35), alpha=0.55, blur=1.2)
+
+    if f["tired"]:
+        # Nights without sleep: a bruise-coloured half moon under each eye, and the line under it.
+        ex, ey = f["eye"]
+        for sd in (-1, 1):
+            s.shape([(sd * (ex - 14), ey - 5), (sd * ex, ey - 8), (sd * (ex + 14), ey - 4), (sd * (ex + 9), ey - 12), (sd * (ex - 2), ey - 14.5), (sd * (ex - 11), ey - 11)],
+                    mix(skin, (130, 86, 120), 0.55), alpha=0.42 * f["tired"], blur=1.3)
+            s.line([(sd * (ex - 11), ey - 11), (sd * (ex - 1), ey - 13.6), (sd * (ex + 10), ey - 10.5)], 0.9, line, alpha=0.40 * f["tired"])
+    if f["spots"]:
+        r = random.Random(key)
+        for cx, cy, n in ((-40, 72, 7), (41, 70, 6), (8, 30, 3), (-16, 137, 3)):
+            for _ in range(n):
+                p = (cx + r.uniform(-9, 9), cy + r.uniform(-7, 7))
+                s.dot(p, r.uniform(1.0, 1.8), (200, 96, 86), alpha=0.55 * f["spots"], blur=0.3)
 
     for sd in (-1, 1):
         eye(s, f, sd, skin, hair, line, shut=frame == 1)
@@ -179,7 +194,7 @@ def eye(s, f, sd, skin, hair, line, shut):
     mask = Image.new("L", s.img.size, 0)
     ImageDraw.Draw(mask).polygon([s.at(p) for p in outline], fill=255)
     inside = Sheet(s.px, s.window, (246, 240, 232))
-    ix, iy, r = ex + 0.2, ey + 0.2, f["iris"]
+    ix, iy, r = ex + 0.2, ey + 0.2 - f["gaze"], f["iris"]
     iris = rgb(f["iris_colour"])
     inside.dot(m((ix, iy)), r, mix(iris, (0, 0, 0), 0.35))
     inside.dot(m((ix, iy - r * 0.12)), r * 0.80, iris)
@@ -205,6 +220,7 @@ def brow(s, f, sd, hair):
     colour = rgb(f["brow_colour"]) if f["brow_colour"] else mix(hair, INK, 0.35)
     # Worry lifts the inner ends.
     up = f["worry"]
+    y += f["brow_skew"] * (1 if sd > 0 else -0.4)
     pts = [(sd * a, y - 1.2 + tilt * -1.0 + up), (sd * (a + (b - a) * 0.36), y + arch * 0.72 + up * 0.35), (sd * (a + (b - a) * 0.68), y + arch + tilt * 0.6 - up * 0.2), (sd * b, y - 0.6 + tilt - up * 0.8)]
     s.line(pts, list(f["brow_w"]), colour)
 
@@ -276,7 +292,7 @@ def strands(key):
         light = mix(hair, (255, 214, 170), look.get("shine", 0.16))
         dark = mix(hair, (10, 6, 14), 0.38)
         d.rectangle([i * each, 0, (i + 1) * each, h * 2], fill=hair)
-        r = random.Random("%s%d" % (key, i))
+        r = random.Random("%s%d" % (look.get("like", key), i))
         left = i * each
         for y in range(h * 2):
             t = y / (h * 2)
@@ -443,8 +459,92 @@ def arin_sweater(s, c):
             z += 40
 
 
+def seams(s, lines, width, colour, alpha=1.0, taper=(0.02, 0.02)):
+    for pts in lines:
+        s.line(pts, width, colour, taper=taper, alpha=alpha)
+
+
+def hayoung_coat(s, c):
+    seam = mix(c["coat"], INK, 0.55)
+    soft = mix(c["coat"], INK, 0.20)
+    # The closing edge laps over to one side, stitched; big buttons; two slanted pockets.
+    seams(s, [[(-4, 1215), (-16, 1100), (-16, 900), (-20, 590)]], 2.6, seam)
+    seams(s, [[(4, 1200), (-6, 1100), (-6, 900), (-10, 590)]], 1.0, soft)
+    for z in (1150, 1050, 950):
+        s.dot((10, z), 11.5, mix(c["button"], INK, 0.5))
+        s.dot((10, z), 9.0, c["button"])
+        s.dot((7.5, z + 2.5), 2.2, mix(c["button"], (255, 230, 220), 0.45))
+    for sd in (-1, 1):
+        seams(s, [[(sd * 68, 955), (sd * 96, 900), (sd * 112, 848)]], 2.6, seam)
+        seams(s, [[(sd * 80, 962), (sd * 108, 906), (sd * 124, 856)]], 1.0, soft)
+        # The seam down from the shoulder, and folds where the cloth hangs.
+        seams(s, [[(sd * 100, 1300), (sd * 80, 1180), (sd * 74, 1050), (sd * 84, 900), (sd * 104, 590)]], 1.2, soft)
+        seams(s, [[(sd * 132, 1180), (sd * 108, 1152), (sd * 92, 1146)], [(sd * 122, 1090), (sd * 98, 1074), (sd * 80, 1076)]], 2.0, INK, 0.55, (0.1, 0.9))
+        seams(s, [[(sd * 134, 640), (sd * 122, 720), (sd * 126, 800)], [(sd * 56, 596), (sd * 60, 660), (sd * 54, 730)]], 2.2, INK, 0.55, (0.05, 0.9))
+    seams(s, [[(-240, 600), (0, 596), (240, 600)]], 1.6, seam)
+
+
+def hayoung_hoodie(s, c):
+    seam = mix(c["hoodie"], INK, 0.45)
+    for sd in (-1, 1):
+        seams(s, [[(sd * 26, 1352), (sd * 30, 1300), (sd * 27, 1236)]], 2.2, c["cord"])
+        seams(s, [[(sd * 29, 1352), (sd * 33, 1300), (sd * 30, 1236)]], 0.9, seam)
+        s.dot((sd * 27, 1232), 4.0, c["cord"], 7.0)
+        seams(s, [[(sd * 46, 1330), (sd * 34, 1280), (sd * 40, 1200)]], 1.2, seam, 0.8, (0.1, 0.6))
+
+
+def boy_jacket(s, c):
+    seam = mix(c["jacket"], INK, 0.60)
+    shade = mix(c["jacket"], INK, 0.22)
+    light = mix(c["jacket"], (210, 225, 240), 0.16)
+    # Quilted in bands: each seam puckers, with light above and shade below.
+    for z in (1335, 1255, 1090, 1010, 948):
+        s.shape([(-240, z + 13), (0, z + 9), (240, z + 13), (240, z + 3), (0, z - 1), (-240, z + 3)], light, alpha=0.55)
+        s.shape([(-240, z - 2), (0, z - 6), (240, z - 2), (240, z - 14), (0, z - 18), (-240, z - 14)], shade)
+        seams(s, [[(-240, z), (-120, z - 3), (0, z - 4), (120, z - 3), (240, z)]], 1.8, seam)
+        for x in range(-200, 201, 50):
+            seams(s, [[(x, z - 2), (x + 3, z - 12), (x + 1, z - 22)]], 1.1, seam, 0.6, (0.1, 0.8))
+    # The reflective stripe across the chest, edged.
+    s.shape([(-240, 1198), (240, 1198), (240, 1158), (-240, 1158)], c["stripe"], smooth=False)
+    seams(s, [[(-240, 1199), (0, 1199), (240, 1199)], [(-240, 1157), (0, 1157), (240, 1157)]], 2.0, seam, taper=(0, 0))
+    seams(s, [[(-240, 1178), (0, 1178), (240, 1178)]], 1.2, mix(c["stripe"], INK, 0.2), taper=(0, 0))
+    # The zip, its flap.
+    s.shape([(-9, 1460), (9, 1460), (9, 900), (-9, 900)], c["trim"], smooth=False)
+    seams(s, [[(-9, 1460), (-9, 1180), (-9, 900)], [(9, 1460), (9, 1180), (9, 900)]], 1.6, seam, taper=(0, 0))
+    s.shape([(-3.5, 1384), (3.5, 1384), (3.0, 1352), (-3.0, 1352)], c["buckle"], smooth=False)
+    # Ribbed hem.
+    ribs(s, -240, 240, 900, 934, 11, seam, 1.3, 0.8)
+    seams(s, [[(-240, 935), (0, 935), (240, 935)]], 2.0, seam, taper=(0, 0))
+    for sd in (-1, 1):
+        seams(s, [[(sd * 62, 1120), (sd * 92, 1070), (sd * 104, 1020)]], 2.4, seam)
+
+
+def momseat_coat(s, c):
+    seam = mix(c["coat"], INK, 0.68)
+    soft = mix(c["coat"], (240, 210, 235), 0.22)
+    # Buttoned down the middle, the edge stitched; two flap pockets.
+    seams(s, [[(10, 1215), (12, 1050), (12, 750)]], 2.6, seam)
+    seams(s, [[(19, 1210), (21, 1050), (21, 750)]], 1.0, soft, 0.8)
+    for z in (1138, 1058, 978, 898):
+        for x in (-4,):
+            s.dot((x, z), 10.0, mix(c["button"], INK, 0.5))
+            s.dot((x, z), 8.0, c["button"])
+            s.dot((x - 2.5, z + 2.5), 2.0, soft)
+            seams(s, [[(x + 6, z), (x + 14, z + 1)]], 1.2, seam)
+    for sd in (-1, 1):
+        s.shape([(sd * 52, 918), (sd * 122, 924), (sd * 122, 904), (sd * 88, 896), (sd * 52, 898)], mix(c["coat"], INK, 0.12), smooth=False)
+        seams(s, [[(sd * 52, 918), (sd * 87, 921), (sd * 122, 924)], [(sd * 52, 898), (sd * 88, 895), (sd * 122, 904)]], 2.0, seam)
+        seams(s, [[(sd * 110, 1284), (sd * 90, 1200), (sd * 74, 1100), (sd * 78, 940)]], 1.4, soft, 0.6)
+        seams(s, [[(sd * 136, 1190), (sd * 112, 1164), (sd * 92, 1158)], [(sd * 132, 1108), (sd * 108, 1086), (sd * 90, 1086)], [(sd * 100, 800), (sd * 60, 826), (sd * 22, 820)]], 2.0, INK, 0.55, (0.1, 0.9))
+
+
+def arinseat_sweater(s, c):
+    arin_sweater(s, c)
+
+
 GARMENTS = {("siwoo", "shirt"): siwoo_shirt, ("mom", "cardigan"): mom_cardigan, ("mom", "blouse"): mom_blouse, ("oh", "jacket"): oh_jacket,
-            ("taemin", "shirt"): taemin_shirt, ("arin", "sweater"): arin_sweater}
+            ("taemin", "shirt"): taemin_shirt, ("arin", "sweater"): arin_sweater, ("hayoung", "coat"): hayoung_coat, ("hayoung", "hoodie"): hayoung_hoodie,
+            ("boy", "jacket"): boy_jacket, ("momseat", "coat"): momseat_coat, ("momseat", "blouse"): mom_blouse, ("arinseat", "sweater"): arinseat_sweater}
 
 
 def picture(key):

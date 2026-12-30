@@ -17,8 +17,8 @@ using UnityEngine.UIElements;
 namespace DontCallMe.UI
 {
     /// <summary>
-    /// The robot as a child at the keyboard: "monkey:title", "monkey:2" (a day), "monkey:training" and "monkey:story" click,
-    /// drag and press keys at random with a real mouse, wherever that leads. ":240" plays for that many seconds and ":240:7"
+    /// The robot as a child at the keyboard: "monkey:title", "monkey:2" (a day), "monkey:training", "monkey:story" and "monkey:story2"
+    /// (its second chapter) click, drag and press keys at random with a real mouse, wherever that leads. ":240" plays for that many seconds and ":240:7"
     /// with another throw of the dice (the same numbers do much the same things again). An error comes with the last things
     /// done before it, and a game in which nothing new shows for a minute is reported as stuck. Put a quick day after it in
     /// the plan to see that the game is still whole.
@@ -104,7 +104,7 @@ namespace DontCallMe.UI
             Time.timeScale = 1f;
         }
 
-        static void Begin(string where)
+        void Begin(string where)
         {
             switch (where)
             {
@@ -115,6 +115,14 @@ namespace DontCallMe.UI
                     SceneFlow.StartTraining();
                     break;
                 case "story":
+                    StartChapterOne();
+                    break;
+                case "story2":
+                    // Another evening each time: chapter 1 as one of the ways has it.
+                    var way = Ways.Values.ElementAt(dice.Next(Ways.Count));
+                    StoryPast.Force = way.past.Length > 0 ? way.past : "played";
+                    StoryDirector.ForceLoanReal = way.loanReal;
+                    StoryDirector.ChapterNow = 2;
                     SceneFlow.StartStory();
                     break;
                 default:

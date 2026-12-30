@@ -1,5 +1,5 @@
 """2D art for the UI: inked paper frames (9-slice), chat bubbles, buttons, the phone,
-app and HUD icons, pixel-art caller portraits, wallet cards, board close-ups and the
+app and HUD icons, the contacts that are not people, wallet cards, board close-ups and the
 newspaper photo. Everything lands in Assets/_Game/UI/Sprites; the Unity UI pipeline
 sets the 9-slice borders listed in SLICES.
 
@@ -13,9 +13,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import atlas
-import pixel_people as pp
 import tex_prints
-from texlib import OUT as TEX_OUT, ROOT, Canvas, fbm, font_path, hexc, ink_stroke, mix, shade, wobble
+from texlib import OUT as TEX_OUT, ROOT, Canvas, ellipse_pts, fbm, font_path, hexc, ink_stroke, mix, periodic_noise, shade, wobble
 
 UI_OUT = os.path.join(ROOT, "Assets", "_Game", "UI", "Sprites")
 
@@ -102,9 +101,67 @@ def framed(w, h, fill, radius=14, ink_w=3.5, shadow=(6, 7), seed=0, inner_line=N
         inset, col, width = inner_line
         pts = wobble(rrect(x0 + inset, y0 + inset, x1 - inset, y1 - inset, max(2, radius - inset * 0.6)), wob * 0.6, rng, step=3)
         d.line(P(pts + [pts[0]]), fill=col, width=int(width * ss), joint="curve")
-    pts = wobble(rrect(x0, y0, x1, y1, radius), wob, rng, step=3)
-    d.line(P(pts + [pts[0]]), fill=INK + (255,), width=int(ink_w * ss), joint="curve")
+    pen(img, rrect(x0, y0, x1, y1, radius), ink_w, INK + (255,), rng, ss, wob, 0.34)
     return img.resize((w, h), Image.LANCZOS)
+
+
+# ---------------------------------------------------------------- brush and pen
+
+def pen(img, pts, width, color, rng, ss, amp=0.8, vary=0.45, closed=True, breaks=0):
+    """An ink line drawn with a brush pen: it swells and thins along the way, and may lift off (`breaks` times)."""
+    path = wobble(list(pts) + ([pts[0]] if closed else []), amp, rng, step=2.0)
+    n = len(path)
+    d = ImageDraw.Draw(img)
+    f = rng.uniform(1.6, 2.6, 3) * np.array([1.0, 2.7, 6.1])
+    ph = rng.uniform(0, 2 * math.pi, 3)
+    gaps = [(rng.uniform(0.05, 0.95), rng.uniform(0.006, 0.016)) for _ in range(breaks)]
+    last = None
+    for i, (x, y) in enumerate(path):
+        t = i / max(1, n - 1)
+        k = 1.0 + vary * sum(a * math.sin(2 * math.pi * t * ff + p) for a, ff, p in zip((0.55, 0.3, 0.15), np.round(f) if closed else f, ph))
+        for at, half in gaps:
+            k *= min(1.0, abs(t - at) / half)
+        r = max(0.0, width * k / 2.0) * ss
+        if r > 0.35 * ss:
+            d.ellipse([x * ss - r, y * ss - r, x * ss + r, y * ss + r], fill=color)
+            if last is not None:
+                d.line([last, (x * ss, y * ss)], fill=color, width=max(1, int(round(r * 2))))
+            last = (x * ss, y * ss)
+        else:
+            last = None
+
+
+def brush_mask(w, h, seed, angle=0.0, streak=9.0, fine=1.0):
+    """Dry brush: 0..1 noise drawn out along `angle` (radians), for the edge and the body of a painted tone."""
+    rng = np.random.default_rng(seed)
+    n = rng.standard_normal((h, w))
+    fy = np.fft.fftfreq(h)[:, None]
+    fx = np.fft.fftfreq(w)[None, :]
+    c, s = math.cos(angle), math.sin(angle)
+    along, across = fx * c + fy * s, -fx * s + fy * c
+    filt = np.exp(-(along * streak * 6.0) ** 2 - (across * fine * 3.2) ** 2) * (1 + 0.6 * np.exp(-((along ** 2 + across ** 2) * 900.0)))
+    out = np.real(np.fft.ifft2(np.fft.fft2(n) * filt))
+    lo, hi = np.percentile(out, (2, 98))
+    return np.clip((out - lo) / (hi - lo), 0, 1)
+
+
+def painted(base, tone, at, mask, rough=0.35, soft=0.05):
+    """Lays the colour `tone` over the RGB array `base` where `at` (0..1) passes a half, with a dry brush's edge."""
+    t = np.clip((at + (mask - 0.5) * rough - 0.5) / soft + 0.5, 0, 1)[..., None]
+    return base * (1 - t) + np.array(tone, np.float32) * t
+
+
+def grain():
+    """The grain of the paper the room is printed on (DCM_InkComposite: T_PaperGrain, pixel for pixel), as a sheet that
+    lies over the UI: dark specks and light ones."""
+    g = np.asarray(Image.open(os.path.join(TEX_OUT, "T_PaperGrain.png")).convert("RGB")).astype(np.float32)[..., 0] / 255.0
+    g = g[:512, :512]
+    v = (g - g.mean()) / max(1e-6, np.abs(g - g.mean()).max())
+    rgba = np.zeros(g.shape + (4,), np.float32)
+    rgba[v < 0] = (52, 34, 30, 0)
+    rgba[v >= 0] = (255, 246, 226, 0)
+    rgba[..., 3] = np.abs(v) * np.where(v < 0, 44, 20)
+    save(Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA"), "tile_grain")
 
 
 # ---------------------------------------------------------------- frames and buttons
@@ -112,11 +169,27 @@ def framed(w, h, fill, radius=14, ink_w=3.5, shadow=(6, 7), seed=0, inner_line=N
 def frames():
     save(framed(160, 160, PAPER, seed=1, inner_line=(7, PAPER_DARK + (255,), 1.5)), "frame_paper", (44, 44, 50, 50))
     save(framed(160, 160, PAPER_LIGHT, radius=10, ink_w=3, shadow=(4, 5), seed=2), "frame_card", (36, 36, 40, 40))
-    save(framed(160, 160, BLUE, radius=6, ink_w=2.5, shadow=(0, 0), seed=3, margin=4), "frame_inset_blue", (22, 22, 22, 22))
+    # The edge of the transcript's board: only the pen line, its middle is clear (board() lies under it).
+    edge = Image.new("RGBA", (480, 480), (0, 0, 0, 0))
+    pen(edge, rrect(5, 5, 155, 155, 6), 3.0, INK + (255,), np.random.default_rng(3), 3, 0.6, 0.4)
+    save(edge.resize((160, 160), Image.LANCZOS), "frame_board", (22, 22, 22, 22))
     # Transcript frame: thick cream band between two ink lines, like references/UI/refUI1.
     t = framed(200, 200, PAPER, radius=8, ink_w=4, shadow=(7, 8), seed=5, inner_line=(16, INK + (255,), 2.5))
     save(t, "frame_transcript", (56, 56, 62, 62))
     save(framed(120, 90, hexc("E7D8B6"), radius=8, ink_w=3, shadow=(0, 0), seed=6, margin=4), "frame_input", (26, 26, 26, 26))
+
+
+def board():
+    """What the transcript's bubbles hang on: blue-grey paint on board, laid on with a wide dry brush; it repeats."""
+    n = 512
+    base = np.array(hexc("566A80"), np.float32)
+    out = np.zeros((n, n, 3), np.float32) + base
+    # Wide strokes, a hand's breadth each, and only their dry ends show the hairs of the brush.
+    for tone, seed, lean in (("50647A", 61, 0.10), ("5E7287", 63, -0.06), ("52667C", 65, 0.03)):
+        wide = periodic_noise(n, n, 5, seed)
+        wide = np.clip((wide - 0.5) * 1.6 + 0.5 - 0.10, 0, 1)
+        out = painted(out, hexc(tone), wide, brush_mask(n, n, seed + 1, lean, 16.0, 0.7), 0.42, 0.30)
+    save(Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB"), "tile_board")
 
 
 def button(name, fill, seed, pressed=False, shadow_col=None):
@@ -140,10 +213,10 @@ def button(name, fill, seed, pressed=False, shadow_col=None):
     ImageDraw.Draw(mask).polygon(P(rrect(x0, y0, x1, y1, 12)), fill=255)
     img.paste(flat(*img.size, fill).convert("RGBA"), (0, 0), mask)
     d = ImageDraw.Draw(img)
-    hl = rrect(x0 + 6, y0 + 5, x1 - 6, y0 + 16, 5)
-    d.polygon(P(hl), fill=mix(fill, (255, 255, 255), 0.3) + (255,))
-    pts = wobble(rrect(x0, y0, x1, y1, 12), 0.6, rng, step=3)
-    d.line(P(pts + [pts[0]]), fill=INK + (255,), width=int(3.2 * ss), joint="curve")
+    # Printed card, not jelly: a thin light line along the upper edge, a thin dark one along the lower.
+    d.polygon(P(rrect(x0 + 5, y0 + 3.6, x1 - 5, y0 + 6.2, 1.2)), fill=mix(fill, (255, 246, 226), 0.38) + (255,))
+    d.polygon(P(rrect(x0 + 5, y1 - 5.4, x1 - 5, y1 - 2.6, 1.2)), fill=shade(fill, 0.86) + (255,))
+    pen(img, rrect(x0, y0, x1, y1, 12), 3.3, INK + (255,), rng, ss, 0.6, 0.3)
     save(img.resize((w, h), Image.LANCZOS), name, (26, 24, 26, 30))
 
 
@@ -177,8 +250,7 @@ def bubble(name, fill, tail_right, seed):
     ImageDraw.Draw(mask).polygon(P(shape), fill=255)
     img.paste(flat(*img.size, fill).convert("RGBA"), (0, 0), mask)
     d = ImageDraw.Draw(img)
-    outline = wobble(shape, 0.6, rng, step=3)
-    d.line(P(outline + [outline[0]]), fill=INK + (255,), width=int(3 * ss), joint="curve")
+    pen(img, shape, 3.0, INK + (255,), rng, ss, 0.6, 0.36)
     out = img.resize((w, h), Image.LANCZOS)
     if tail_right:
         save(out.transpose(Image.FLIP_LEFT_RIGHT), name, (26, 52, 48, 28))
@@ -193,61 +265,118 @@ def bubbles():
 
 # ---------------------------------------------------------------- phone, slider, call buttons
 
+# Two phones: Jiwoo's in a sage case, Doyun's in a scuffed navy one.
+CASES = {"phone_frame": dict(case="7C9184", light="A9B9A2", dark="56695F", seed=31, wear=5),
+         "phone_frame_doyun": dict(case="4E5A76", light="7683A0", dark="363F57", seed=57, wear=15)}
+
+
 def phone_frame():
-    """Phone body with a transparent screen; the UI draws the screen underneath."""
-    w, h = 520, 1040
-    ss = 2
-    img = Image.new("RGBA", (w * ss, h * ss), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    rng = np.random.default_rng(31)
+    """
+    The phone's body with a transparent screen; the UI draws the screen underneath. A thing of the room: a flat colour
+    with one light and one shaded side, both ending in a dry brush's edge, and a pen line that swells and thins.
+    """
+    for name, cfg in CASES.items():
+        phone_body(name, **cfg)
+
+
+def phone_body(name, case, light, dark, seed, wear):
+    k = 1.25                            # pixels per unit of the drawing below (520 x 1040)
+    w, h, ss = int(520 * k), int(1040 * k), 2
+    rng = np.random.default_rng(seed)
+    W, H = w * ss, h * ss
+    z = k * ss
 
     def P(pts):
-        return [(x * ss, y * ss) for x, y in pts]
+        return [(x * z, y * z) for x, y in pts]
 
-    body = rrect(14, 12, w - 22, h - 24, 62, n=16)
-    d.polygon(P([(x + 8, y + 10) for x, y in body]), fill=SHADOW)
-    d.polygon(P(body), fill=TAN + (255,))
-    inner = rrect(26, 24, w - 34, h - 36, 52, n=16)
-    d.polygon(P(inner), fill=PHONE + (255,))
-    screen = rrect(40, 40, w - 48, h - 52, 40, n=16)
-    d.polygon(P(screen), fill=(0, 0, 0, 0))
-    # Knock the screen out to transparency.
-    mask = Image.new("L", img.size, 0)
-    ImageDraw.Draw(mask).polygon(P(screen), fill=255)
-    img.putalpha(Image.fromarray(np.minimum(np.asarray(img.split()[3]), 255 - np.asarray(mask)).astype(np.uint8)))
+    def mask(pts):
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).polygon(P(pts), fill=255)
+        return np.asarray(m).astype(np.float32)[..., None] / 255.0
+
+    body = rrect(14, 12, 498, 1016, 60, n=20)
+    inner = rrect(29, 27, 483, 1001, 47, n=20)
+    screen = rrect(40, 40, 472, 988, 40, n=20)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    xx, yy = xx / z, yy / z
+    dry = np.asarray(Image.fromarray((brush_mask(w, h, seed, 1.35) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255.0
+
+    # The case: light from the upper left like the lamp's, shade towards the lower right.
+    out = np.zeros((H, W, 3), np.float32) + np.array(hexc(case), np.float32)
+    out = painted(out, hexc(light), 0.5 + (22 - np.minimum(xx - 14, (yy - 12) * 1.1)) / 26.0 - np.clip((yy - 560) / 700.0, 0, 1), dry, 0.55, 0.06)
+    out = painted(out, hexc(dark), 0.5 + (np.maximum(xx - 498, (yy - 1016) * 1.0) + 9.5) / 12.0, dry, 0.5, 0.06)
+    # The black glass round the screen, a little lighter where it catches the window.
+    glass = np.zeros_like(out) + np.array(hexc("2B2632"), np.float32)
+    glass = painted(glass, hexc("4A4353"), 0.5 + (40 - xx) / 14.0 - np.abs(yy - 300) / 330.0 + 0.35, dry, 0.5, 0.06)
+    m = mask(inner)
+    out = out * (1 - m) + glass * m
+    alpha = np.maximum(mask(body), mask([(x + 7, y + 9) for x, y in body]) * (SHADOW[3] / 255.0) * (1 - mask(body)))
+    under = 1 - mask(body)
+    out = out * (1 - under) + np.array(SHADOW[:3], np.float32) * under
+    hole = mask(screen)
+    alpha = alpha * (1 - hole)
+    # On the glass over the screen: the window's reflection, two flat slanting bands, hardly there.
+    slant = (xx - 40) + (yy - 40) * 0.42
+    shine = np.clip(((np.abs(slant - 560) < 34) | (np.abs(slant - 632) < 12)).astype(np.float32) * (0.55 + 0.45 * dry) * 0.055, 0, 1)[..., None]
+    out = out * (1 - hole) + np.array((255, 247, 230), np.float32) * hole
+    alpha = alpha + hole * shine
+    img = Image.fromarray(np.dstack([np.clip(out, 0, 255), np.clip(alpha[..., 0], 0, 1) * 255]).astype(np.uint8), "RGBA")
     d = ImageDraw.Draw(img)
-    notch = rrect(w / 2 - 70, 34, w / 2 + 62, 66, 14)
-    d.polygon(P(notch), fill=PHONE + (255,))
-    d.ellipse([(w / 2 + 36) * ss, 44 * ss, (w / 2 + 48) * ss, 56 * ss], fill=hexc("3C3A48") + (255,))
-    for y0, y1 in ((190, 270), (300, 380)):
-        side = rrect(4, y0, 16, y1, 5)
-        d.polygon(P(side), fill=shade(TAN, 0.85) + (255,))
-        d.line(P(side + [side[0]]), fill=INK + (255,), width=int(2.5 * ss))
-    # A thin highlight along the top of the tan ring, following its corners (it used to be a
-    # straight band that covered the dark bezel and stuck out past the outline).
-    hl = Image.new("L", img.size, 0)
-    hd = ImageDraw.Draw(hl)
-    hd.polygon(P(rrect(17, 15, w - 25, h - 27, 59, n=16)), fill=255)
-    hd.polygon(P(rrect(22, 20, w - 30, h - 32, 55, n=16)), fill=0)
-    hd.rectangle([0, 150 * ss, w * ss, h * ss], fill=0)
-    img.paste(Image.new("RGBA", img.size, mix(TAN, (255, 255, 255), 0.3) + (255,)), (0, 0), hl)
+
+    # The keys on its left side.
+    for y0, y1 in ((190, 268), (298, 376)):
+        side = rrect(5, y0, 17, y1, 5)
+        d.polygon(P(side), fill=hexc(dark) + (255,))
+        d.polygon(P(rrect(6, y0 + 2, 10, y1 - 5, 2)), fill=hexc(case) + (255,))
+        pen(img, side, 2.6, INK + (255,), rng, z, 0.3)
     d = ImageDraw.Draw(img)
-    pts = wobble(body, 0.8, rng, step=4)
-    d.line(P(pts + [pts[0]]), fill=INK + (255,), width=int(5 * ss), joint="curve")
-    d.line(P(screen + [screen[0]]), fill=hexc("121015") + (255,), width=int(3 * ss), joint="curve")
-    save(img.resize((w, h), Image.LANCZOS), "phone_frame")
+    # The tab with the speaker and the lens.
+    notch = [(188, 36), (324, 36), (322, 47), (313, 60), (300, 64), (212, 64), (199, 60), (190, 47)]
+    d.polygon(P(notch), fill=hexc("2B2632") + (255,))
+    d.polygon(P(rrect(232, 46, 278, 52, 3)), fill=hexc("15121A") + (255,))
+    d.ellipse([290 * z, 44 * z, 301 * z, 55 * z], fill=hexc("4A5570") + (255,))
+    d.ellipse([292.5 * z, 46 * z, 296 * z, 49.5 * z], fill=hexc("C9D2DA") + (255,))
+
+    # Wear: short scratches and rubbed corners, where a case gets them.
+    spots = [(26, 70), (60, 24), (470, 26), (489, 90), (22, 960), (70, 1004), (440, 1006), (488, 940), (490, 520), (22, 560)]
+    for i in range(wear):
+        x, y = spots[i % len(spots)]
+        x, y = x + rng.uniform(-5, 5), y + rng.uniform(-26, 26)
+        x = min(max(x, 18), 494)
+        if 30 < x < 482 and 30 < y < 1000:
+            continue
+        a = rng.uniform(0.5, 2.2)
+        ln = rng.uniform(4, 11)
+        d.line(P([(x, y), (x + math.cos(a) * ln * 0.4, y + math.sin(a) * ln)]), fill=(hexc(light) if i % 3 else hexc(dark)) + (255,), width=int(1.5 * z))
+    # Hatching on the shaded edge below, as in the room's corners.
+    for x in np.arange(300, 470, 6.5):
+        y = 1003 + rng.uniform(-0.5, 1.0)
+        d.line(P([(x, y), (x - 5, y + 10)]), fill=mix(hexc(dark), INK, 0.55) + (255,), width=int(1.1 * z))
+    pen(img, inner, 2.2, INK + (255,), rng, z, 0.5, 0.5)
+    pen(img, screen, 3.0, hexc("17131C") + (255,), rng, z, 0.35, 0.35)
+    pen(img, body, 5.2, INK + (255,), rng, z, 0.8, 0.42)
+    save(img.resize((w, h), Image.LANCZOS), name)
 
 
 def call_buttons():
-    # The "dark" one (Apps, Speaker) is a slate light enough to stand out on the phone's dark background.
-    for name, col in (("circle_green", GREEN), ("circle_red", RED), ("circle_dark", hexc("6F768C"))):
-        s = 160
-        cv = Canvas(s, s, ss=3, mode="RGBA", bg=(0, 0, 0, 0))
-        cv.ellipse(s / 2 + 5, s / 2 + 7, 64, 64, fill=SHADOW)
-        cv.ellipse(s / 2, s / 2, 64, 64, fill=col + (255,))
-        cv.ellipse(s / 2 - 14, s / 2 - 22, 36, 18, fill=mix(col, (255, 255, 255), 0.3) + (255,), rot=-0.5)
-        cv.ellipse(s / 2, s / 2, 64, 64, outline=INK + (255,), width=4.5)
-        save(cv.result(), name)
+    # The "dark" one (Apps, Speaker) is a slate light enough to stand out on the phone's dark background. Flat discs of
+    # paint: one shaded side with a dry edge, no shine.
+    for i, (name, col) in enumerate((("circle_green", GREEN), ("circle_red", RED), ("circle_dark", hexc("6D7387")))):
+        s, ss = 160, 3
+        rng = np.random.default_rng(70 + i)
+        S = s * ss
+        yy, xx = np.mgrid[0:S, 0:S].astype(np.float32) / ss
+        dry = np.asarray(Image.fromarray((brush_mask(s, s, 70 + i, 0.8, 5.0) * 255).astype(np.uint8)).resize((S, S), Image.BILINEAR)).astype(np.float32) / 255.0
+        out = np.zeros((S, S, 3), np.float32) + np.array(col, np.float32)
+        out = painted(out, shade(col, 0.76), 0.5 + (np.hypot(xx - 71, yy - 69) - 63) / 15.0, dry, 0.45, 0.06)
+        out = painted(out, mix(col, (255, 240, 214), 0.26), 0.5 + (np.hypot(xx - 88, yy - 91) - 70.5) / 9.0, dry, 0.5, 0.06)
+        disc = np.hypot(xx - 80, yy - 80) < 64
+        under = np.hypot(xx - 84.5, yy - 87) < 64
+        a = np.where(disc, 255, np.where(under, SHADOW[3], 0))
+        out[~disc] = SHADOW[:3]
+        img = Image.fromarray(np.dstack([np.clip(out, 0, 255), a]).astype(np.uint8), "RGBA")
+        pen(img, ellipse_pts(80, 80, 64, 64), 4.6, INK + (255,), rng, ss, 0.7, 0.42)
+        save(img.resize((s, s), Image.LANCZOS), name)
     w, h = 400, 104
     track = framed(w, h, hexc("1F1C24"), radius=46, ink_w=3.5, shadow=(0, 0), seed=41, margin=6,
                    fill_img=Image.new("RGB", (w, h), hexc("1F1C24")))
@@ -265,6 +394,19 @@ def vignette():
     rgba[..., 0], rgba[..., 1], rgba[..., 2] = 70, 8, 12
     rgba[..., 3] = a * 235
     save(Image.fromarray(rgba.astype(np.uint8), "RGBA"), "vignette")
+
+
+def peephole():
+    """What an eye at a door's peephole sees round the corridor: black, with a soft round hole and a brass rim in it."""
+    s = 1080
+    y, x = np.mgrid[0:s, 0:s].astype(np.float32)
+    r = np.hypot(x - s / 2 + 0.5, y - s / 2 + 0.5) / (s / 2)
+    dark = np.clip((r - 0.62) / 0.24, 0, 1) ** 1.6
+    # The rim catches a little of the light at its lower edge.
+    rim = np.exp(-((r - 0.90) / 0.018) ** 2) * np.clip((y / s - 0.35) * 1.2, 0, 0.55)
+    rgb = np.stack([rim * c for c in (150, 112, 62)], -1)
+    alpha = np.maximum(dark, (r > 0.86).astype(np.float32))
+    save(Image.fromarray(np.dstack([rgb, alpha * 255]).astype(np.uint8), "RGBA"), "peephole")
 
 
 # ---------------------------------------------------------------- icons
@@ -291,7 +433,9 @@ def app_tile(name, bg, draw_glyph):
     body = rrect(10, 10, s - 16, s - 16, 26)
     cv.poly([(x + 5, y + 6) for x, y in body], fill=SHADOW)
     cv.poly(body, fill=bg + (255,))
-    cv.poly(rrect(18, 14, s - 24, 34, 12), fill=mix(bg, (255, 255, 255), 0.22) + (255,))
+    # Flat like the room's things: one shaded side below, no shine.
+    cv.poly([(x, y) for x, y in rrect(12, s - 34, s - 18, s - 18, 16)], fill=shade(bg, 0.86) + (255,))
+    cv.poly([(12, s - 38), (s - 18, s - 41), (s - 18, s - 26), (12, s - 24)], fill=shade(bg, 0.86) + (255,))
     draw_glyph(cv, (s - 6) / 2, (s - 6) / 2)
     cv.line(body + [body[0]], INK + (255,), 4.5)
     save(cv.result(), name)
@@ -330,11 +474,34 @@ def icons():
     app_tile("app_bank", hexc("2F7A6A"), g_bank)
     app_tile("app_checkfirst", hexc("B8453A"), g_check)
 
+    def g_care(cv, cx, cy):
+        # The Story's false "card care": a shield with a card on it, friendlier than anything official.
+        shield = [(cx - 28, cy - 26), (cx, cy - 36), (cx + 28, cy - 26), (cx + 26, cy + 6), (cx, cy + 34), (cx - 26, cy + 6)]
+        cv.poly(shield, fill=W)
+        cv.poly(rrect(cx - 17, cy - 13, cx + 17, cy + 11, 4), fill=hexc("3F6FA8") + (255,))
+        cv.rect(cx - 17, cy - 7, cx + 17, cy - 2, fill=hexc("1F3654") + (255,))
+        cv.rect(cx - 12, cy + 3, cx - 1, cy + 6, fill=W)
+
+    app_tile("app_care", hexc("3F6FA8"), g_care)
+
     # Line glyphs for buttons, drawn in ink on transparent.
     def glyph(name, draw, s=96):
         cv = Canvas(s, s, ss=4, mode="RGBA", bg=(0, 0, 0, 0))
         draw(cv, s / 2, s / 2)
         save(cv.result(), name)
+
+    def watch(cv, x, y):
+        # Dad's watch: what Doyun can say only because he has lived this day before.
+        leather, dial = hexc("6B4226") + (255,), hexc("F6EBD0") + (255,)
+        for k in (-1, 1):
+            cv.poly([(x - 13, y + k * 20), (x + 13, y + k * 20), (x + 10, y + k * 44), (x - 10, y + k * 44)], fill=leather, outline=K, width=4)
+        cv.ellipse(x, y, 27, 27, fill=hexc("C9A24B") + (255,), outline=K, width=5)
+        cv.ellipse(x, y, 19, 19, fill=dial, outline=K, width=3)
+        cv.line([(x, y + 2), (x, y - 13)], K, 5)
+        cv.line([(x, y + 1), (x - 10, y + 5)], K, 5)
+        cv.rect(x + 27, y - 4, x + 33, y + 4, fill=K)
+
+    glyph("ic_watch", watch)
 
     lw = 7
     glyph("ic_back", lambda cv, x, y: cv.line([(x + 14, y - 24), (x - 14, y), (x + 14, y + 24)], K, lw))
@@ -620,53 +787,14 @@ def title_logo():
     save(out, "title_logo")
 
 
-# ---------------------------------------------------------------- portraits
+# ---------------------------------------------------------------- contacts that are not people
 
-BG_POOL = {"blue": ("5E6F8E", "3E4B63"), "teal": ("4E7A74", "30524F"), "rose": ("B98A86", "8A5F5E"), "sand": ("C9B08A", "9A8060"),
-           "olive": ("7E8A5E", "59623F"), "dusk": ("5C5270", "3A3448")}
-
-PORTRAITS = {
-    "pt_jiwoo": (pp.JIWOO, "rose"),
-    "pt_mom": (pp.MOM, "sand"),
-    "pt_dad": (pp.DAD, "blue"),
-    "pt_minjun": (dict(sex="m", skin="E0B592", hair="221A16", style="short", outfit="sweater", cloth="6F8A5A", expression="smile"), "olive"),
-    "pt_yuna": (dict(sex="f", skin="E2B794", hair="4A2E22", style="long", open_neck=True, outfit="sweater", cloth="7FA0B8", expression="smile"), "rose"),
-    "pt_landlord": (dict(sex="m", skin="D2A07A", hair="B7B2AA", style="short", outfit="cardigan", cloth="7A5A40", inner="E6DCC8",
-                         age="old", expression="smile", glasses=True), "sand"),
-    "pt_hyunwoo": (dict(sex="m", skin="D8A57E", hair="231C18", style="short", outfit="shirt", cloth="9AAFC7", stubble=True), "blue"),
-    "pt_cafe": (dict(sex="m", skin="D9A982", hair="2B211B", style="short", outfit="shirt", cloth="3E4B5E", glasses=True), "sand"),
-    "pt_jeon": (dict(sex="m", skin="D6A47E", hair="1F1A18", style="short", outfit="blazer", cloth="2F3A52", expression="neutral",
-                     glasses=True), "dusk"),
-    "pt_courier": (dict(sex="f", skin="E6BE9E", hair="3A2A22", style="long", open_neck=True, outfit="blazer", cloth="B89A72", expression="smile"), "teal"),
-    # Day 0: "Team Leader Baek" of the gas company's billing team.
-    "pt_billing": (dict(sex="f", skin="E3B998", hair="4A3428", style="updo", outfit="blazer", cloth="3E5476", expression="smile", glasses=True), "olive"),
-    # The other cases' callers: the newspaper's branch manager, the monitor's buyer, the dentist's coordinator.
-    "pt_branch": (dict(sex="m", skin="CC9A74", hair="6F6A66", style="short", outfit="shirt", cloth="6E6F4C", age="old",
-                       expression="smile"), "blue"),
-    "pt_buyer": (dict(sex="f", skin="E4BA98", hair="3A2820", style="long", open_neck=True, outfit="sweater", cloth="A85C6B", expression="neutral"), "dusk"),
-    "pt_dental": (dict(sex="f", skin="E8C2A4", hair="241B18", style="updo", outfit="uniform", cloth="8DB8AE", tie="5E8F86",
-                       expression="smile"), "teal"),
-}
+# The people (pt_*), the video call frames (vc_*) and the photographs are drawn by portrait_art.py.
 
 
 def portraits():
-    for name, (spec, bg) in PORTRAITS.items():
-        top, bottom = BG_POOL[bg]
-
-        def draw(p, spec=spec, top=top, bottom=bottom, name=name):
-            pp.backdrop_studio(p, top, bottom, spot=0.12)
-            pp.person(p, p.w * 0.5, p.h * 0.42, p.h * 0.2, spec, seed=sum(map(ord, name)) % 97)
-
-        img = pp.render(draw, (48, 48), (192, 192), colors=40, seed=7, vignette=0.12)
-        save(img, name)
-    # Unknown caller: a dark silhouette on a grey card.
+    """The pictures of contacts that are not a person: the courier, the shop and the Story's offices."""
     s = 192
-    img = Image.new("RGB", (48, 48), hexc("4B4652"))
-    d = ImageDraw.Draw(img)
-    d.ellipse([16, 9, 32, 27], fill=hexc("2A2630"))
-    d.polygon([(8, 48), (11, 36), (18, 31), (30, 31), (37, 36), (40, 48)], fill=hexc("2A2630"))
-    d.text((21, 13), "?", fill=hexc("8C8698"))
-    save(img.resize((s, s), Image.NEAREST), "pt_unknown")
     # Notice channels in Chats: the courier (a parcel on navy) and the shop (a star on orange).
     cv = Canvas(s, s, ss=3, bg=hexc("2F4A6E"))
     cv.poly(rrect(48, 62, 144, 140, 8), fill=hexc("D9A766"), outline=INK, width=5)
@@ -711,97 +839,6 @@ def story_signs():
     save(cv.result(), "av_st_fss")
 
 
-# ---------------------------------------------------------------- video calls
-
-# Faces seen on video calls: the person, the room behind them, and the grid. The frames share one
-# palette, so only the mouth, the eyes and the hand change between them.
-VIDEO_FACES = {
-    # Day 4: Yuna in a Fukuoka hotel room (or someone wearing her face).
-    "vc_yuna": dict(spec=PORTRAITS["pt_yuna"][0], wall=("BFA286", "6B5444"), window=True),
-}
-VIDEO_GRID = (60, 120)   # a phone held upright; shown at 6x
-VIDEO_SCALE = 6
-
-
-def video_faces():
-    """
-    Each video face as frames (see VideoCall in ConversationData.cs): <name> (still), _talk and
-    _talk2 (mouth open), _blink, _wave1.._wave3 (a hand passing in front of the face, left, middle,
-    right) and, for a face faked by software, _fake_wave1.._fake_wave3 (the face drawn over the
-    hand, its edge torn) and _fake_glitch (a few rows of the face slipping sideways). The face
-    sits where Phone.uss's .video__face expects it: centred, 36% down.
-    """
-    gw, gh = VIDEO_GRID
-    for name, cfg in VIDEO_FACES.items():
-        spec = cfg["spec"]
-        top, bottom = cfg["wall"]
-
-        def paint(extra=None, hand_x=None, spec=spec, top=top, bottom=bottom, cfg=cfg):
-            p = pp.Painter(gw * 8, gh * 8, (0, 0, 0))
-            pp.backdrop_studio(p, top, bottom, spot=0.1)
-            if cfg.get("window"):
-                # A window at dusk on the left, with the lights of the city.
-                win = p.polygon([(0, p.h * 0.1), (p.w * 0.2, p.h * 0.12), (p.w * 0.2, p.h * 0.44), (0, p.h * 0.46)])
-                p.paint(win, pp.rgb("2E3F5E"))
-                rng = np.random.default_rng(4)
-                for _ in range(14):
-                    x, y = rng.uniform(4, p.w * 0.18), rng.uniform(p.h * 0.28, p.h * 0.43)
-                    p.paint(p.ellipse(x, y, 5, 4), pp.rgb("F2C877"))
-                p.paint(p.line([(p.w * 0.2, p.h * 0.12), (p.w * 0.2, p.h * 0.44)], 10), pp.rgb("3B2C24"))
-            hx, hy, R = p.w * 0.5, p.h * 0.36, p.h * 0.16
-            pp.person(p, hx, hy, R, dict(spec, **(extra or {})), seed=sum(map(ord, name)) % 97)
-            if hand_x is not None:
-                pp.hand(p, hx + hand_x * R, hy + R * 0.12, R * 1.1, spec)
-            return p
-
-        def small(p):
-            img = Image.fromarray(np.clip(p.rgb, 0, 255).astype(np.uint8))
-            a = np.asarray(img.resize((gw, gh), Image.BOX)).astype(np.float32)
-            a *= 1.0 + np.random.default_rng(7).normal(0.0, 0.012, (gh, gw, 1))
-            return np.clip(a, 0, 255).astype(np.uint8)
-
-        frames = {
-            name: small(paint()),
-            name + "_talk": small(paint({"mouth": "open"})),
-            name + "_talk2": small(paint({"mouth": "wide"})),
-            name + "_blink": small(paint({"blink": True})),
-        }
-        for i, x in ((1, -0.95), (2, 0.0), (3, 0.95)):
-            frames[f"{name}_wave{i}"] = small(paint(hand_x=x))
-
-        # A faked face is pasted over whatever is in front of it: the hand vanishes behind it.
-        still = frames[name]
-        yy, xx = np.mgrid[0:gh, 0:gw]
-        # The swapped part runs from the brows to the chin: fingers above it still show.
-        cx, cy = gw * 0.5, gh * (0.36 + 0.16 * 0.22)
-        rx, ry = gh * 0.16 * 0.58, gh * 0.16 * 0.72
-        inner = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 <= 1.0
-        edge = inner & ~(((xx - cx) / (rx - 1.2)) ** 2 + ((yy - cy) / (ry - 1.2)) ** 2 <= 1.0)
-        for i in (1, 2, 3):
-            a = frames[f"{name}_wave{i}"].copy()
-            shifted = np.roll(still, 1, axis=1)
-            a[inner] = shifted[inner]
-            # The seam: every third row of the edge slips a pixel and picks up a faint colour fringe.
-            torn = edge & (yy % 3 == 0)
-            a[torn] = np.clip(np.roll(still, -1, axis=1)[torn].astype(np.int32) + np.array([16, -4, 12]), 0, 255)
-            frames[f"{name}_fake_wave{i}"] = a
-        g = still.copy()
-        rows = (yy >= int(gh * 0.27)) & (yy <= int(gh * 0.47))
-        band = rows & (((yy // 2) % 3) == 0)
-        g[band] = np.roll(still, 2, axis=1)[band]
-        g[edge & (yy % 2 == 0)] = np.clip(g[edge & (yy % 2 == 0)].astype(np.int32) + np.array([20, -6, 16]), 0, 255)
-        frames[name + "_fake_glitch"] = g
-
-        # One palette for every frame, then the grade and the hard pixels.
-        names = list(frames)
-        sheet = Image.fromarray(np.concatenate([frames[n] for n in names], axis=1))
-        palette = sheet.quantize(colors=48, method=Image.Quantize.MEDIANCUT, kmeans=3, dither=Image.Dither.NONE)
-        for n in names:
-            q = Image.fromarray(frames[n]).quantize(palette=palette, dither=Image.Dither.NONE).convert("RGB")
-            q = pp.grade(q, vignette=0.12)
-            save(q.resize((gw * VIDEO_SCALE, gh * VIDEO_SCALE), Image.NEAREST), n)
-
-
 # ---------------------------------------------------------------- documents and the calendar
 
 def crop_atlas(tex, key, atlas_name, out_name, scale=1.0):
@@ -828,7 +865,6 @@ def print_only(img, paper):
 
 def documents():
     crop_atlas("T_Notes_Atlas", "receipt", "notes", "doc_receipt")
-    crop_atlas("T_Photos_Atlas", "family", "photos", "photo_family")
     # The same close-ups written in Korean; ContentBuilder picks "<name>_ko" for the Korean days.
     crop_image(tex_prints.notes_image("ko"), "receipt", "notes", "doc_receipt_ko")
     # The wall calendar, its print only: the panel lays it on paper with today marked under it. "moved" is for Day 3's
@@ -855,6 +891,57 @@ def documents():
     # The newspaper's standing photo; the cases' own are in StreamingAssets (news_photos.py).
     from news_photos import printed
     save(printed("transfer", 900, 570).resize((600, 380), Image.LANCZOS), "news_photo")
+
+
+def laptop():
+    """
+    The laptop that CheckFirst is open on (Panels.uss, .computer): its lid as the phone's case is painted, black glass
+    round the screen with the lens on top, and the hinge under it. The page lies over the middle.
+    """
+    w, h, ss = 1252, 872, 2             # the panel is 1240 x 860; the rest is its shadow
+    W, H = w * ss, h * ss
+    rng = np.random.default_rng(71)
+    case, light, dark = "4C4657", "6B6478", "332E3D"
+
+    def P(pts):
+        return [(x * ss, y * ss) for x, y in pts]
+
+    def mask(pts):
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).polygon(P(pts), fill=255)
+        return np.asarray(m).astype(np.float32)[..., None] / 255.0
+
+    lid, glass_edge = rrect(4, 4, 1236, 856, 30, n=20), rrect(15, 15, 1225, 832, 20, n=20)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32) / ss
+    dry = np.asarray(Image.fromarray((brush_mask(w, h, 71, 0.05) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255.0
+    out = np.zeros((H, W, 3), np.float32) + np.array(hexc(case), np.float32)
+    out = painted(out, hexc(light), 0.5 + (9 - np.minimum(xx - 4, yy - 4)) / 12.0 - np.clip((xx - 700) / 900.0, 0, 1), dry, 0.55, 0.06)
+    out = painted(out, hexc(dark), 0.5 + (np.maximum(xx - 1236, (yy - 856) * 0.8) + 8) / 12.0, dry, 0.5, 0.06)
+    glass = np.zeros_like(out) + np.array(hexc("26222C"), np.float32)
+    glass = painted(glass, hexc("413B4A"), 0.5 + (150 - (xx - 15) * 0.35 - (yy - 15)) / 90.0, dry, 0.6, 0.05)
+    m = mask(glass_edge)
+    out = out * (1 - m) + glass * m
+    body = mask(lid)
+    shade = mask([(x + 7, y + 9) for x, y in lid]) * (1 - body)
+    out = out * body + np.array(SHADOW[:3], np.float32) * (1 - body)
+    alpha = np.maximum(body, shade * (SHADOW[3] / 255.0))
+    img = Image.fromarray(np.dstack([np.clip(out, 0, 255), np.clip(alpha[..., 0], 0, 1) * 255]).astype(np.uint8), "RGBA")
+    d = ImageDraw.Draw(img)
+    # The hinge, and the notch one opens it by.
+    d.polygon(P(rrect(430, 838, 810, 856, 7)), fill=hexc(dark) + (255,))
+    pen(img, rrect(430, 838, 810, 856, 7), 2.2, INK + (255,), rng, ss, 0.4)
+    d = ImageDraw.Draw(img)
+    # The lens, with the light beside it.
+    d.ellipse([615 * ss, 20 * ss, 626 * ss, 31 * ss], fill=hexc("4A5570") + (255,))
+    d.ellipse([618 * ss, 22 * ss, 621.5 * ss, 25.5 * ss], fill=hexc("C9D2DA") + (255,))
+    d.ellipse([636 * ss, 23.5 * ss, 640 * ss, 27.5 * ss], fill=hexc("7FA58A") + (255,))
+    # Rubbed corners and short scratches on the lid.
+    for x, y in ((12, 60), (60, 9), (1180, 9), (1231, 130), (9, 700), (90, 846), (1130, 848), (1230, 760), (300, 845), (980, 847)):
+        x, y, a, n = x + rng.uniform(-6, 6), y + rng.uniform(-3, 3), rng.uniform(-0.3, 0.3) + (1.57 if x < 20 or x > 1220 else 0), rng.uniform(7, 20)
+        pen(img, [(x, y), (x + n * math.cos(a), y + n * math.sin(a))], 1.6, hexc(light) + (190,), rng, ss, 0.3, closed=False)
+    pen(img, glass_edge, 2.2, INK + (255,), rng, ss, 0.4)
+    pen(img, lid, 4.6, INK + (255,), rng, ss, 0.5)
+    save(img.resize((w, h), Image.LANCZOS), "laptop")
 
 
 # ---------------------------------------------------------------- desk drawer
@@ -1082,18 +1169,70 @@ def drawer_papers():
 
 # ---------------------------------------------------------------- phone wallpaper
 
-def wallpaper():
-    """The phone's background, on the home screen and behind a call: a plain dark gradient, a
-    little lighter at the top, with fine grain so it does not band."""
-    w, h = 460, 1000
+def ridge(w, seed, base, high, cycles=(2.3, 5.2, 11.0)):
+    """The outline of a range of hills: one height per column."""
+    rng = np.random.default_rng(seed)
+    x = np.linspace(0, 1, w)
+    y = sum(a * np.abs(((x * c + p) % 1.0) - 0.5) * 2 for c, p, a in zip(cycles, rng.uniform(0, 1, 3), (0.62, 0.28, 0.10)))
+    return base - high * y
+
+
+def painting(w, h, sky, sun, hills, seed, snow=False):
+    """An evening in flat paint, like the picture on Jiwoo's laptop: bands of sky with dry edges, a low sun, hills with
+    a pen line along the top."""
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    t = (yy / h)[..., None]
-    top, mid, low = np.array(hexc("3A3D4A"), np.float32), np.array(hexc("23242D"), np.float32), np.array(hexc("0F1014"), np.float32)
-    grad = np.where(t < 0.45, top + (mid - top) * (t / 0.45), mid + (low - mid) * ((t - 0.45) / 0.55))
-    # A soft lift behind the clock and the caller's portrait.
-    glow = np.clip(1.0 - np.sqrt(((xx - w / 2) / (w * 0.8)) ** 2 + ((yy - h * 0.2) / (h * 0.3)) ** 2), 0, 1)[..., None]
-    grain = (np.random.default_rng(5).random((h, w)) - 0.5)[..., None] * 5.0
-    save(Image.fromarray(np.clip(grad + glow ** 2 * 14.0 + grain, 0, 255).astype(np.uint8), "RGB"), "wallpaper")
+    dry = brush_mask(w, h, seed, 0.06, 14.0)
+    out = np.zeros((h, w, 3), np.float32) + np.array(hexc(sky[0]), np.float32)
+    n = len(sky)
+    for i, c in enumerate(sky[1:], 1):
+        out = painted(out, hexc(c), 0.5 + (yy / h - i * 0.70 / n - 0.03 * np.sin(xx / w * 5 + i * 1.7)) * 9.0, dry, 0.5, 0.10)
+    if sun:
+        at, r, col = sun
+        out = painted(out, hexc(col), 0.5 + (r - np.hypot(xx - at[0] * w, yy - at[1] * h)) / 9.0, dry, 0.30, 0.10)
+    body = brush_mask(w, h, seed + 1, 1.1, 8.0)
+    pens = []
+    for i, (col, lit, base, high) in enumerate(hills):
+        top = ridge(w, seed + 10 + i, base * h, high * h)
+        inside = np.clip(yy - top[None, :], 0, 1)[..., None]
+        slope = np.gradient(top)
+        slope = np.convolve(slope, np.ones(7) / 7, "same")
+        tone = np.zeros_like(out) + np.array(hexc(col), np.float32)
+        tone = painted(tone, hexc(lit), 0.5 + slope[None, :] * 0.9 - (yy - top[None, :]) / (0.10 * h) + 0.12, body, 0.7, 0.08)
+        out = out * (1 - inside) + tone * inside
+        pens.append(top)
+    img = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGB")
+    # Lines last, but only where a hill in front does not cover them.
+    big = img.resize((w * 2, h * 2), Image.BILINEAR)
+    rng = np.random.default_rng(seed + 5)
+    for i, top in enumerate(pens):
+        front = np.min(pens[i + 1:], axis=0) if i + 1 < len(pens) else np.full(w, h * 2.0)
+        run = []
+        for x in range(0, w, 3):
+            if top[x] < front[x] - 1:
+                run.append((x, top[x]))
+            elif len(run) > 2:
+                pen(big, run, 2.2, hexc("1D1926"), rng, 2, 0.5, 0.5, closed=False)
+                run = []
+        if len(run) > 2:
+            pen(big, run, 2.2, hexc("1D1926"), rng, 2, 0.5, 0.5, closed=False)
+    if snow:
+        d = ImageDraw.Draw(big)
+        for _ in range(130):
+            x, y, r = rng.uniform(0, w * 2), rng.uniform(0, h * 2), rng.uniform(1.2, 3.6)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=hexc("D9DCE6"))
+    return big.resize((w, h), Image.LANCZOS)
+
+
+def wallpaper():
+    """The phones' backgrounds: a painting on the home screen (Jiwoo's the evening of her laptop, Doyun's snow over the
+    city's hills), and the same evening after dark behind a call."""
+    w, h = 460, 1000
+    save(painting(w, h, ("39344F", "4F4060", "72506A", "9A6068", "BC7863"), ((0.70, 0.60), 34, "E3A567"),
+                  (("5B4A66", "7A5C70", 0.82, 0.16), ("3E3A57", "574C68", 0.90, 0.15), ("2A2A42", "3D3A55", 1.0, 0.13)), 5), "wallpaper")
+    save(painting(w, h, ("2B3148", "35405A", "46536C", "5E6A80"), None,
+                  (("4A5570", "66718A", 0.80, 0.13), ("353E58", "4C5670", 0.89, 0.15), ("242A40", "363E57", 1.0, 0.12)), 23, snow=True), "wallpaper_doyun")
+    save(painting(w, h, ("2A2635", "2F2A3A", "352E40", "3B3345"), None,
+                  (("2F2A3B", "383145", 0.84, 0.13), ("272331", "302A3C", 0.92, 0.13), ("1F1C28", "282432", 1.02, 0.12)), 41), "wallpaper_call")
 
 
 def spotlight():
@@ -1111,17 +1250,20 @@ def spotlight():
 
 
 def run():
+    grain()
     frames()
+    board()
     buttons()
     bubbles()
     phone_frame()
     call_buttons()
     vignette()
+    peephole()
     spotlight()
     icons()
     portraits()
-    video_faces()
     documents()
+    laptop()
     drawer()
     drawer_papers()
     wallpaper()

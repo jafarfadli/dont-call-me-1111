@@ -27,7 +27,7 @@ namespace DontCallMe.UI
     /// The plan is a list of parts: "home", "files" (the title with every day open), "papers" (the paper after every case and
     /// verdict), "things:2" (everything Jiwoo has words for in Day 2's room), "pauses" (the pause menu and its questions
     /// everywhere), "training", "story:scam" and "story:real" (the loan call's truth; ":others" at the end gives the other
-    /// answers), a day as "2:brother_scam:red" (case and verdict: "gold"
+    /// answers), "story2:motel" (chapter 2 by one of its ways, PlayRobot.Story2.cs), a day as "2:brother_scam:red" (case and verdict: "gold"
     /// sends the money; ":quick" at the end skips the panels), or every case of a day as "2" (the verdicts take turns);
     /// "film:…" films a scene instead (PlayRobot.Film.cs), "store" takes the pieces of the store's pictures
     /// (PlayRobot.Store.cs), and "monkey:…" presses anything (PlayRobot.Monkey.cs).
@@ -175,6 +175,9 @@ namespace DontCallMe.UI
                     case "story":
                         yield return Story(a.Length > 1 ? a[1] : "", a.Contains("others"));
                         break;
+                    case "story2":
+                        yield return Story2(a[1]);
+                        break;
                     case "film":
                         yield return Film(a[1] == "night" ? "night_" + (a.Contains("alone") ? "alone" : a.Contains("sensed") ? "sensed" : "told") : a[1], a.Contains("music"));
                         break;
@@ -255,7 +258,7 @@ namespace DontCallMe.UI
                      {
                          ("day", () => SceneFlow.PlayDay(1), () => TrainingDirector.Current == null && Day?.Plan != null),
                          ("training", SceneFlow.StartTraining, () => TrainingDirector.Current != null),
-                         ("story", SceneFlow.StartStory, () => StoryDirector.Current != null && StoryDirector.Current.State.Length > 0),
+                         ("story", StartChapterOne, () => StoryDirector.Current != null && StoryDirector.Current.State.Length > 0),
                      })
             {
                 start();
@@ -862,6 +865,13 @@ namespace DontCallMe.UI
 
         // ---------------------------------------------------------------- the Story
 
+        /// <summary>As the title's row does: a chapter 2 played before this one must not carry over.</summary>
+        static void StartChapterOne()
+        {
+            StoryDirector.ChapterNow = 1;
+            SceneFlow.StartStory();
+        }
+
         /// <summary>
         /// The chapter by its keys, following <see cref="StoryDirector.State"/>. Choices, answers and the numbers dialled
         /// go round from one to the next, so the two truths of the loan call lead through different scenes.
@@ -869,7 +879,7 @@ namespace DontCallMe.UI
         IEnumerator Story(string loan, bool others)
         {
             StoryDirector.ForceLoanReal = loan.Length > 0 ? loan == "real" : (bool?)null;
-            SceneFlow.StartStory();
+            StartChapterOne();
             yield return null;
             yield return Until(() => StoryDirector.Current != null && StoryDirector.Current.State.Length > 0, 20f, "the Story");
             var story = StoryDirector.Current;

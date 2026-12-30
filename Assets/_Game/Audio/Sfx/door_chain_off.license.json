@@ -1,0 +1,23 @@
+{
+ "file": "door_chain_off.wav",
+ "made_by": "Tools/Audio/motel_sounds.py",
+ "note": "the run along the track (17.5-18.2 s) and the drop (35.6-36.2 s)",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "Chain door lock.wav",
+   "creator": "Sadiquecat",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/Sadiquecat/sounds/659433"
+  },
+  {
+   "title": "door wood interior close rattle lock handling various unlock slide back and forth chain lock or hook.flac",
+   "creator": "kyles",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/kyles/sounds/635516"
+  }
+ ],
+ "length_ms": 1100
+}

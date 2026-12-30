@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DontCallMe.Data;
@@ -8,7 +9,7 @@ using UnityEngine.UIElements;
 namespace DontCallMe.UI
 {
     /// <summary>
-    /// Along the top of the Story: the day's six beats with where Doyun is now, the money in the bank and the
+    /// Along the top of the Story: the day's beats with where Doyun is now, the money in the bank and the
     /// chaos meter. The clock is the HUD's own tag at the left.
     /// </summary>
     public class StoryBar
@@ -23,19 +24,15 @@ namespace DontCallMe.UI
         readonly VisualElement chaosFill;
         VisualElement note;
 
-        public StoryBar(IReadOnlyList<(string time, string label)> beats)
+        readonly VisualElement path;
+
+        /// <summary>The day's beats: when and where.</summary>
+        public IReadOnlyList<(string time, string label)> Beats { get; private set; } = Array.Empty<(string, string)>();
+
+        public StoryBar()
         {
             Root = UIKit.Div("story-top");
-            var path = UIKit.Div("story-path");
-            foreach (var (time, label) in beats)
-            {
-                var node = UIKit.Div("story-path__node");
-                node.Add(UIKit.Div("story-path__dot"));
-                node.Add(UIKit.Text(time, "story-path__time"));
-                node.Add(UIKit.Text(label, "story-path__label"));
-                nodes.Add(node);
-                path.Add(node);
-            }
+            path = UIKit.Div("story-path");
             Root.Add(path);
 
             var side = UIKit.Div("story-state");
@@ -56,8 +53,32 @@ namespace DontCallMe.UI
             Root.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
         }
 
+        /// <summary>Lays the day out. What is not known yet has an empty time: its dot stands there with a question mark.</summary>
+        public void SetBeats(IReadOnlyList<(string time, string label)> beats)
+        {
+            Beats = beats;
+            path.Clear();
+            nodes.Clear();
+            path.EnableInClassList("story-path--long", beats.Count > 6);
+            foreach (var (time, label) in beats)
+            {
+                var node = UIKit.Div("story-path__node");
+                node.EnableInClassList("story-path__node--unknown", string.IsNullOrEmpty(time));
+                node.Add(UIKit.Div("story-path__dot"));
+                node.Add(UIKit.Text(string.IsNullOrEmpty(time) ? "?" : time, "story-path__time"));
+                node.Add(UIKit.Text(label, "story-path__label"));
+                nodes.Add(node);
+                path.Add(node);
+            }
+            path.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
+            SetBeat(at);
+        }
+
+        int at;
+
         public void SetBeat(int now)
         {
+            at = now;
             for (int i = 0; i < nodes.Count; i++)
             {
                 nodes[i].EnableInClassList("story-path__node--done", i < now);
@@ -175,7 +196,7 @@ namespace DontCallMe.UI
             name.Hide(string.IsNullOrEmpty(who));
             portrait.Hide(string.IsNullOrEmpty(portraitId));
             if (!string.IsNullOrEmpty(portraitId))
-                UIKit.SetImage(portrait, UISkin.Tex(portraitId));
+                UIKit.SetFace(portrait, portraitId);
             Root.EnableInClassList("story-box--think", kind == "think");
             Root.EnableInClassList("story-box--narration", kind == "narration");
             more.RemoveFromClassList("story-box__more--on");
@@ -259,11 +280,12 @@ namespace DontCallMe.UI
         /// <summary>The mark that says the player can go on.</summary>
         public void SetMore(bool on) => more.EnableInClassList("story-box__more--on", on);
 
-        public void Ask(IReadOnlyList<string> options, Action<int> pick)
+        /// <param name="remembers">An answer he has only because he lived this day before: it carries a small watch.</param>
+        public void Ask(int count, Func<int, string> option, Func<int, bool> remembers, Action<int> pick)
         {
             SetMore(false);
             choices.Clear();
-            for (int i = 0; i < options.Count; i++)
+            for (int i = 0; i < count; i++)
             {
                 int index = i;
                 var b = new Button(() => pick(index)) { focusable = false };
@@ -271,7 +293,9 @@ namespace DontCallMe.UI
                 b.AddToClassList("option");
                 b.AddToClassList("story-choice");
                 b.Add(UIKit.Text((i + 1).ToString(), "option__key"));
-                b.Add(UIKit.Text(options[i], "option__text"));
+                b.Add(UIKit.Text(option(i), "option__text"));
+                if (remembers(i))
+                    b.Add(UIKit.Icon("ic_watch", "story-choice__watch"));
                 choices.Add(b);
             }
         }
@@ -409,17 +433,17 @@ namespace DontCallMe.UI
         public void SetDone(bool on) => done.Hide(!on);
     }
 
-    /// <summary>The clock running back from 23:40 to the same morning.</summary>
+    /// <summary>The clock running back through the day.</summary>
     public class StoryRewind
     {
         public VisualElement Root { get; }
         readonly Label clock;
         readonly Label text;
 
-        public StoryRewind()
+        public StoryRewind(string from)
         {
             Root = UIKit.Div("story-rewind");
-            clock = UIKit.Text("23:40", "story-rewind__clock");
+            clock = UIKit.Text(from, "story-rewind__clock");
             Root.Add(clock);
             text = UIKit.Balanced(UIKit.Text("", "story-rewind__text"), true);
             Root.Add(text);
@@ -433,32 +457,76 @@ namespace DontCallMe.UI
             text.text = line;
             text.AddToClassList("story-rewind__text--on");
         }
+
+        /// <summary>The words go, so that others can come.</summary>
+        public IEnumerator ChangeText()
+        {
+            text.RemoveFromClassList("story-rewind__text--on");
+            yield return new WaitForSeconds(0.7f);
+        }
     }
 
-    /// <summary>The card before the chapter: what it is, and the keys.</summary>
+    /// <summary>The card before a chapter: which one, what it is, and the keys.</summary>
     public class StoryStartCard
     {
         public VisualElement Root { get; }
 
-        public StoryStartCard(Action onStart, Action onMenu)
+        readonly List<Button> rows = new List<Button>();
+        readonly Label about;
+        readonly Label note;
+        readonly bool playedFirst;
+
+        /// <param name="playedFirst">Chapter 1 was finished on this computer: chapter 2 goes on from how it went.</param>
+        /// <param name="onPick">Another chapter was picked.</param>
+        public StoryStartCard(int chapter, bool playedFirst, Action<int> onPick, Action onStart, Action onMenu)
         {
+            this.playedFirst = playedFirst;
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper", "story-card");
-            box.Add(UIKit.Text(Loc.T("STORY, CHAPTER 1"), "section"));
-            box.Add(UIKit.Text(Loc.T("Payday"), "story-card__title"));
-            box.Add(UIKit.Balanced(UIKit.Text(Loc.T("Doyun is 25 and the only one bringing money home. Today is payday."), "modal__text")));
+            box.Add(UIKit.Text(Loc.T("STORY"), "section"));
+            var list = UIKit.Div("story-chapters");
+            foreach (var (number, title) in new[] { (1, Loc.T("Payday")), (2, Loc.T("Stay on the line")) })
+            {
+                var row = new Button(() =>
+                {
+                    Show(number);
+                    onPick(number);
+                    Sfx.Play(Sfx.Paper, 0.6f);
+                }) { focusable = false };
+                row.AddToClassList("story-chapter");
+                row.Add(UIKit.Text(Loc.F("Chapter {0}", number), "story-chapter__number"));
+                row.Add(UIKit.Text(title, "story-chapter__title"));
+                rows.Add(row);
+                list.Add(row);
+            }
+            box.Add(list);
+            about = UIKit.Text("", "modal__text", "story-card__about");
+            box.Add(about);
             var keys = UIKit.Div("training-keys", "training-keys--card");
             keys.Add(UIKit.KeyRow(Loc.T("Space"), "Tap", Loc.T("Go on. A click does the same.")));
-            keys.Add(UIKit.KeyRow("1 - 4", "Tap", Loc.T("Choose. What you choose stays with you.")));
+            keys.Add(UIKit.KeyRow("1, 2, 3", "Tap", Loc.T("Choose. What you choose stays with you.")));
             keys.Add(UIKit.KeyRow("Tab", "Your phone", Loc.T("Your phone: chats, contacts, the bank and CheckFirst.")));
             keys.Add(UIKit.KeyRow(Loc.T("Drag"), "Drag", Loc.T("Look around.")));
             box.Add(keys);
-            box.Add(UIKit.Text(Loc.T("About 15 minutes, with sound."), "story-card__note"));
+            note = UIKit.Text("", "story-card__note");
+            box.Add(note);
             var buttons = UIKit.Div("modal__buttons");
             buttons.Add(UIKit.Btn(Loc.T("Main menu"), onMenu));
             buttons.Add(UIKit.Btn(Loc.T("Start"), onStart, "btn--green"));
             box.Add(buttons);
             Root.Add(box);
+            Show(chapter);
+        }
+
+        void Show(int chapter)
+        {
+            for (int i = 0; i < rows.Count; i++)
+                rows[i].EnableInClassList("story-chapter--on", i == chapter - 1);
+            about.text = LineBreaks.KeepTogether(chapter == 2
+                ? playedFirst ? Loc.T("The same Friday, and Doyun remembers it. It goes on from how your chapter 1 ended.")
+                              : Loc.T("The same Friday, and Doyun remembers it. Better after chapter 1: what you do there comes back here.")
+                : Loc.T("Doyun is 25 and the only one bringing money home. Today is payday."));
+            note.text = Loc.T(chapter == 2 ? "About 20 minutes, with sound." : "About 15 minutes, with sound.");
         }
     }
 
@@ -468,13 +536,14 @@ namespace DontCallMe.UI
         public VisualElement Root { get; }
 
         /// <param name="stats">How the day went: each with what it was, how it ended and why.</param>
-        public StoryEndCard(IReadOnlyList<(string label, string value, string why)> stats, Func<bool> save, Action again, Action menu)
+        /// <param name="next">Goes on to the next chapter; null when there is none yet.</param>
+        public StoryEndCard(string chapter, string title, string words, IReadOnlyList<(string label, string value, string why)> stats, Func<bool> save, Action again, Action menu, Action next = null)
         {
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper", "story-card", "story-end");
-            box.Add(UIKit.Text(Loc.T("CHAPTER 1: PAYDAY"), "section"));
-            box.Add(UIKit.Text(Loc.T("The scammers know what you did."), "story-card__title"));
-            box.Add(UIKit.Balanced(UIKit.Text(Loc.T("Chapter 2 starts on the same morning. The scams will not come back the same way."), "modal__text")));
+            box.Add(UIKit.Text(chapter, "section"));
+            box.Add(UIKit.Text(title, "story-card__title"));
+            box.Add(UIKit.Balanced(UIKit.Text(words, "modal__text")));
             var grid = UIKit.Div("story-end__grid");
             foreach (var (label, value, why) in stats)
             {
@@ -488,7 +557,9 @@ namespace DontCallMe.UI
             var buttons = UIKit.Div("modal__buttons");
             buttons.Add(UIKit.Btn(Loc.T("Main menu"), menu));
             buttons.Add(UIKit.SaveBtn(Loc.T("Save results"), save, "btn--blue"));
-            buttons.Add(UIKit.Btn(Loc.T("Play again"), again, "btn--green"));
+            buttons.Add(UIKit.Btn(Loc.T("Play again"), again, next == null ? "btn--green" : null));
+            if (next != null)
+                buttons.Add(UIKit.Btn(Loc.T("Chapter 2"), next, "btn--green"));
             box.Add(buttons);
             Root.Add(box);
         }

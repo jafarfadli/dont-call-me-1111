@@ -4,15 +4,17 @@ the game's own filter (Tools/Audio/tts.py), levelled like the game's (tts.level:
 voices/ with voices/manifest.json, which Unity packs (Story → 5. Pack Voices). Lines already made are kept; files no line
 uses any more are removed.
 
-What people say face to face in the Story's rooms is read from StoryDirector.cs (its Say lines). Those lines get no
-phone line but a little of the room they are said in, and new ones are only made with --room: until then the game shows
-them as text.
+What people say in the Story's rooms is read from the StoryDirector*.cs files (their Say lines, each on one line of the
+file). Those lines get no phone line but a little of the room they are said in; who talks out of a phone on the table
+(OVER_PHONE) or through a shut door (BEHIND_DOOR) sounds like it. New ones are only made with --room: until then the game
+shows them as text.
 
 Run: python3 Prototypes/Story/tools/voices.py
      python3 Prototypes/Story/tools/voices.py --room    (the lines said in the rooms as well)
      python3 Prototypes/Story/tools/voices.py --cost    (counts the characters still to be made; renders nothing)
      python3 Prototypes/Story/tools/voices.py --level   (re-level the MP3s already made; renders nothing)
 """
+import glob
 import hashlib
 import json
 import os
@@ -29,7 +31,7 @@ sys.path.insert(0, os.path.join(STORY, "..", "..", "Tools", "Audio"))
 import tts  # noqa: E402  (the game's voice script: say, to_wav, read, phone_line, trim, write)
 
 OUT = os.path.join(STORY, "voices")
-DIRECTOR = os.path.join(STORY, "..", "..", "Assets", "_Game", "Scripts", "Story", "StoryDirector.cs")
+DIRECTOR = os.path.join(STORY, "..", "..", "Assets", "_Game", "Scripts", "Story", "StoryDirector*.cs")
 
 # The `say` voice for each of the prototype's voice ids.
 SAY = {
@@ -66,11 +68,31 @@ ELEVEN = {
     "Story: taemin": "iP95p4xoKVk53GoZ742B", "Story: taemin (ko)": "LS3HmRGCXV8wxCAhUbTt",              # Chris, Dong
     "Story: oh": "CwhRBWXzGAHq8TQ4Fs17", "Story: oh (ko)": "AgA5UKT9OrVg7jxVBZd4",                      # Roger, Sung-ho
     "Story: tv": "Xb7hH8MSUJpSbSDYk0k2", "Story: tv (ko)": "AW5wrnG1jVizOYY7R1Oo",                      # Alice, Jiyoung
+    # Chapter 2 (cast 2026-12-30). The prosecutor and the fraud desk are Training's false ones, so whoever has done the
+    # Training may know them again.
+    "Story: courier": "cjVigY5qzO86Huf0OWal", "Story: courier (ko)": "PDoCXqBQFGsvfO0hNkEs",            # Eric, Chris (Korean)
+    "Story: fraud desk": "FGY2WhTYpPnrIDTdsKH5", "Story: fraud desk (ko)": "sf8Bpb1IU97NI9BHSMRf",      # Laura, Rosa Oh
+    "Story: cha": "JBFqnCBsd6RMkjVDRZzb", "Story: cha (ko)": "2gbExjiWDnG1DMGr81Bx",                    # George, Kyungduk Ko
+    "Story: prosecution service": "SAz9YHcvj6GT2YYXdXww", "Story: prosecution service (ko)": "qs6dlWdvlGVAsMmTmeqM",  # River, So Yong
+    "Story: hospital": "XrExE9yKIg1WjnnlVkGX", "Story: hospital (ko)": "ksaI0TCD9BstzEzlxj4q",          # Matilda, Seulki
+    "Story: haneul motel": "pqHfZKP75CvOlQylNhV4", "Story: haneul motel (ko)": "UmYoqGlufKxhJ6NCx5Mv",  # Bill, Jang Ho
+    "Story: prince motel": "nPczCjzI2devNBz1zQrb", "Story: prince motel (ko)": "s07IwTCOrCDCaETjUVjx",  # Brian, Hyunbin
+    "Story: inn": "5u41aNhyCU6hXOcjPPv0", "Story: inn (ko)": "qNaZx6wRiQJf4VSKTneI",                    # Carol, Mrs. Kim
+    "Story: hayoung": "m0MqfGOWTAfVVEaz4KxX", "Story: hayoung (ko)": "yPHThjxNPIguU8Vv7MiO",            # Alexandra, Lina
+    "Story: boy": "DHeSUVQvhhYeIxNUbtj3", "Story: boy (ko)": "nrHAD53jYEGsNyVoQiv6",                    # Christopher, Jinho
+    "Story: desk119": "nPczCjzI2devNBz1zQrb", "Story: desk119 (ko)": "OEaq3WGNtNvFJ5co9mJE",            # Brian, SangHo
 }
+# The same people, through a door or on the motel's desk phone.
+for alias, person in {"innphone": "inn", "hayoungdoor": "hayoung", "momdoor": "mom", "deskbank": "bank agent", "deskpolice": "police 112",
+                      "desksiwoo": "siwoo", "deskarin": "arin"}.items():
+    for lang in ("", " (ko)"):
+        ELEVEN[f"Story: {alias}{lang}"] = ELEVEN[f"Story: {person}{lang}"]
 
 # How long a room rings and how much of it is heard: the kitchen, or the plant's hall.
 ROOMS = {"oh": (0.9, 0.16), "taemin": (0.9, 0.14)}
 KITCHEN = (0.28, 0.12)
+OVER_PHONE = {"cha", "innphone", "deskbank", "deskpolice", "desksiwoo", "deskarin", "desk119"}
+BEHIND_DOOR = {"momdoor", "hayoungdoor"}
 
 
 # What the voices stumble over, and what they are given instead (English, Korean).
@@ -81,6 +103,9 @@ ALOUD = {
     "'안전계좌'로": (None, "안전 계좌로"),
     "네 계좌로": (None, "니 계좌로"),             # as people say it: "네" sounds like "내", my
     "이 은혜 안": (None, "이 은혜, 안"),
+    "23:47": ("twenty-three forty-seven", None),
+    "23시 47분": (None, "이십삼 시 사십칠 분"),
+    "17시": (None, "십칠 시"),
 }
 
 
@@ -92,9 +117,10 @@ def aloud(text, voice):
 
 
 def room_lines():
-    """Every line said face to face, in both languages: StoryDirector's Say("mom", L("...", "...")) and the like."""
+    """Every line said in the rooms, in both languages: StoryDirector's Say("mom", L("...", "...")) and the like."""
     out = []
-    for who, said in re.findall(r'Say\("(\w+)", (.*?)\);', open(DIRECTOR, encoding="utf-8").read()):
+    script = "\n".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(DIRECTOR)))
+    for who, said in re.findall(r'Say\("(\w+)", (.*?)\);', script):
         if who == "think":
             continue
         for pair in re.findall(r'L\("((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\)', said):
@@ -108,6 +134,12 @@ def in_room(x, who, seed):
     if who == "tv":
         f = np.fft.rfftfreq(len(x), 1 / tts.SR)
         x = np.fft.irfft(np.fft.rfft(x) * np.clip((f - 180) / 160, 0, 1) * np.clip((5200 - f) / 900, 0, 1), len(x))
+    elif who in OVER_PHONE:
+        x = tts.phone_line(x, seed)
+    elif who in BEHIND_DOOR:
+        # The wood takes the consonants, not the words: what is left above 600 Hz falls off gently.
+        f = np.fft.rfftfreq(len(x), 1 / tts.SR)
+        x = np.fft.irfft(np.fft.rfft(x) / (1 + (f / 750) ** 2) ** 0.8 * np.clip((f - 90) / 80, 0, 1), len(x))
     seconds, wet = ROOMS.get(who, KITCHEN)
     n = int(seconds * tts.SR)
     t = np.arange(n) / tts.SR

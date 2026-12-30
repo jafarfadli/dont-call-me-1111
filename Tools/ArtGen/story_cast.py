@@ -86,11 +86,61 @@ CAST = {
                      trim_b="82785F", trousers_b="4A4640", cap_b="5C5346", skin_c="DDAE88", hair_c="26232A", hoodie_c="4F6A78", trousers_c="33363F", phones_c="E8E2D6"),
         clothes={}, shine=0.16,
     ),
+    # Chapter 2. A picture's name has no underscore: Unity reads it out of M_St_P_<picture>_<part>.
+    # The nursing student, three days alone in a motel room: a dusty pink wool coat over a grey hoodie, thin glasses.
+    "hayoung": dict(
+        height=1.62,
+        colours=dict(skin="E7C1A6", hair="2C2529", coat="B98A84", lining="8E625F", hoodie="8F9096", rib="77787F", cord="D8D4CC", jeans="39415A",
+                     shoes="D9D3C6", sole="A89F92", button="6E4A48", frame="4A3F45", phone="2E2B33", glow="CFE6F4", tie="7A5560"),
+        clothes=dict(coat=dict(colour="coat", px=(0, 0, 768, 1024), window=(-0.27, 0.57, 0.54, 0.84)),
+                     hoodie=dict(colour="hoodie", px=(768, 0, 256, 480), window=(-0.11, 1.05, 0.22, 0.36))),
+        shine=0.14,
+        face=dict(eye=(30, 100.5), eye_w=29.5, eye_h=10.8, tilt=1.4, iris=6.5, lid=0.14, fold=2.6, lash=2.6, brow_y=118, brow_in=11.0, brow_w=(2.4, 3.0, 2.3, 0.8), brow_arch=1.4,
+                  worry=7.0, frown=0.8, nose_y=72.5, nose_w=5.4, mouth_y=47.5, mouth_w=11.5, smile=-2.0, lip="BA766E", blush=0.14, tired=1.0),
+    ),
+    # A delivery rider, nineteen at most.
+    "boy": dict(
+        height=1.74,
+        colours=dict(skin="E2B391", hair="2B2422", jacket="3F5367", trim="2E3B4C", stripe="D5DAD6", tee="C9C4B8", joggers="55555C", cuff="404047", shoes="3A3A40",
+                     sole="D2CCBE", helmet="8C3F38", inside="33292B", scuff="B9796C", visor="47545F", strap="2A2830", buckle="A9ACAE", glove="2F2C33", grip="57525C",
+                     bag="C0763C", baglid="9A5A2E", phone="2E2B33", screen="BFD8E8"),
+        clothes=dict(jacket=dict(colour="jacket", px=(0, 0, 1024, 1024), window=(-0.34, 0.90, 0.68, 0.68))),
+        shine=0.18,
+        face=dict(eye=(30.5, 100), eye_w=28, eye_h=11.0, tilt=1.6, iris=6.2, lid=0.20, fold=1.6, lash=2.0, gaze=2.0, brow_y=117.5, brow_in=11.0, brow_w=(3.8, 4.4, 3.4, 1.1),
+                  brow_arch=2.6, worry=6.8, brow_skew=3.6, nose_y=72, nose_w=6.8, mouth_y=47.0, mouth_w=12.5, smile=-1.8, blush=0.34, spots=0.45),
+    ),
+    # Mom on the edge of a bed, dressed to go out: the same face and hair, a long plum coat, a scarf, her handbag.
+    "momseat": dict(
+        height=1.57, like="mom",
+        colours=dict(skin="DFAF8A", hair="3E2F29", coat="5A3A55", trim="4A2F47", blouse="E6DCC6", scarf="B79A86", button="2F222F", stocking="8C6E62",
+                     shoes="3B2A2A", sole="241B1C", bag="6B4332", bagtrim="4E3025", clasp="C9A65A", phone="2E2B33", screen="CFE6F4", pearl="F2ECE0"),
+        clothes=dict(coat=dict(colour="coat", px=(0, 0, 768, 720), window=(-0.32, 0.74, 0.64, 0.60)),
+                     blouse=dict(colour="blouse", px=(768, 0, 256, 480), window=(-0.10667, 0.93, 0.21333, 0.40))),
+        shine=0.14,
+        face=dict(eye=(30, 100.5), eye_w=28, eye_h=9.8, tilt=0.6, iris=6.0, lid=0.10, fold=3.4, brow_y=118.5, brow_w=(2.0, 2.9, 2.2, 0.8), brow_arch=2.4, brow_tilt=-1.0,
+                  worry=5.2, nose_y=73, nose_w=6.2, mouth_y=48.5, mouth_w=15.0, smile=-0.4, lip="B9685C", age=0.55, blush=0.22, tired=0.5),
+    ),
+    # Arin on a hospital bench: calmer, a small worried smile, her coat open over the sweater.
+    "arinseat": dict(
+        height=1.64, like="arin",
+        colours=dict(skin="E9C1A0", hair="43302A", sweater="C99E6E", rib="B4895C", jeans="4E607E", coat="56635A", trim="465249", scarf="A8524A", boots="6A4634",
+                     sole="33241E", zip="C9CCC8", cup="EDE6D4", band="B06A48", coffee="5A3826", nail="D98C84"),
+        clothes=dict(sweater=dict(colour="sweater", px=(0, 0, 1024, 1024), window=(-0.32, 0.22, 0.64, 0.64))),
+        shine=0.16,
+        face=dict(eye=(30, 101), eye_w=31, eye_h=12.6, tilt=1.4, iris=7.0, lash=3.0, lid=0.08, fold=2.8, brow_y=119, brow_in=12.0, brow_w=(2.8, 3.4, 2.6, 0.9), brow_arch=3.0,
+                  worry=3.2, nose_y=72.5, nose_w=5.6, mouth_y=47.5, mouth_w=13.5, smile=1.2, lip="C9736B", blush=0.30),
+    ),
+    # Doyun's own left forearm, his father's watch on it, lying on his knee.
+    "wrist": dict(
+        height=1.75, faceless=True, headless=True,
+        colours=dict(skin="D6A582", hair="2A2422", crease="AD7A62", vein="C4987F", nail="DFAF9A", sleeve="5B6780", rib="4E5971", trousers="6E6D72", seam="55545A", button="333A4D"),
+        clothes={}, shine=0.16,
+    ),
 }
 
 
 # Figures that wear somebody else's picture.
-WEARS = {"mom_down": "mom", "arin_door": "arin"}
+WEARS = {"mom_down": "mom", "arin_door": "arin", "mom_seat": "momseat", "arin_seat": "arinseat"}
 
 
 def colour_uv(key, name):

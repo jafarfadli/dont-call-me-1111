@@ -115,6 +115,11 @@ namespace DontCallMe.UI
             log.AddToClassList("transcript__log");
             log.contentContainer.AddToClassList("transcript__content");
             log.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            // The pen line round the board, over the lines that scroll under it.
+            var edge = UIKit.Div("transcript__edge");
+            edge.pickingMode = PickingMode.Ignore;
+            log.hierarchy.Add(UIKit.Grain());
+            log.hierarchy.Add(edge);
             Root.Add(log);
 
             footer = UIKit.Div("decide");
@@ -161,7 +166,7 @@ namespace DontCallMe.UI
             nameLabel.text = title;
             numberLabel.text = number;
             callerPortrait = portrait;
-            UIKit.SetImage(headerPortrait, UISkin.Tex(portrait));
+            UIKit.SetFace(headerPortrait, portrait);
         }
 
         /// <param name="reveal">Seconds over which the text appears, following its voice (<see cref="VoicePlayer.Shape"/>); 0 shows it at once.</param>
@@ -382,14 +387,14 @@ namespace DontCallMe.UI
             askHandler = questions != null ? ask : null;
             folds = string.IsNullOrEmpty(prompt);
             asking = false;
+            string who = string.IsNullOrEmpty(callerTitle) || callerTitle == Loc.T("Unknown") ? Loc.T("The caller") : callerTitle;
+            holding = folds ? Loc.F("{0} is holding the line", who) : prompt;
             if (holdBox == null || holdBox.parent != footer)
             {
                 footer.Clear();
                 holdBox = UIKit.Div("hold");
                 var head = UIKit.Div("hold__head");
                 head.Add(UIKit.Div("hold__dot"));
-                string who = string.IsNullOrEmpty(callerTitle) || callerTitle == Loc.T("Unknown") ? Loc.T("The caller") : callerTitle;
-                holding = folds ? Loc.F("{0} is holding the line", who) : prompt;
                 holdTitle = UIKit.Text(holding, "hold__title");
                 head.Add(holdTitle);
                 holdBack = UIKit.Btn(Loc.T("Back"), () => CloseQuestions(), "hold__back");
@@ -433,6 +438,8 @@ namespace DontCallMe.UI
                 b.AddToClassList("option--ask");
                 if (q.tone != ReplyTone.Plain)
                     b.AddToClassList(q.tone == ReplyTone.Go ? "btn--amber" : "btn--red");
+                if (q.remembers)
+                    b.Add(UIKit.Icon("ic_watch", "story-choice__watch"));
                 questionsArea.Add(b);
             }
         }
@@ -581,7 +588,7 @@ namespace DontCallMe.UI
         public void Set(string title, string number, string portraitId)
         {
             name.text = $"{title}  <color=#2E2731>{number}</color>";
-            UIKit.SetImage(portrait, UISkin.Tex(portraitId));
+            UIKit.SetFace(portrait, portraitId);
             line.text = row.text = "";
             idleHint = "";
             hint.text = "";

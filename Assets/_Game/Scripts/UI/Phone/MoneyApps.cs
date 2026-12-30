@@ -42,6 +42,13 @@ namespace DontCallMe.UI
             });
         }
 
+        /// <summary>Money that goes out, or is taken back, without a transfer of his own: a room paid for, a loan cancelled.</summary>
+        public void Charge(string who, long won, string memo = null)
+        {
+            Data.bank.Change(-won);
+            Data.bank.transactions.Insert(0, new BankTransaction { when = Loc.Today + " " + GameClock.Now, counterparty = who, memo = memo, amount = -won });
+        }
+
         /// <summary>The bank stops the account (the Story: stolen money came in).</summary>
         public void Freeze(string note)
         {

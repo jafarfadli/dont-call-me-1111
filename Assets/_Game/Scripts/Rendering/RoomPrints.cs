@@ -9,18 +9,18 @@ namespace DontCallMe.Rendering
     /// <summary>
     /// What is written in a room, in the player's language: in Jiwoo's the papers on the cork board, the wall calendar,
     /// the timetable and the posters, the laptop's lock screen; in the Story's places the letter, the calendar, the
-    /// boards at work and the notices on the bus. A scene holds these pictures in one language. In the other one the same
+    /// boards at work, the notices on the bus and what hangs in the motel and the hospital. A scene holds these pictures in one language. In the other one the same
     /// pictures are fetched, once, and take their place; so does the calendar of a day on which Jiwoo has moved an
     /// appointment. They are drawn by Tools/ArtGen/tex_prints.py (room_prints) and tex_story.py (signs).
     /// </summary>
     public static class RoomPrints
     {
-        const string Calendar = "T_Calendar", StorySigns = "T_St_Signs";
+        const string Calendar = "T_Calendar", StorySigns = "T_St_Signs", MotelSigns = "T_St_Signs2";
         /// <summary>The pictures with words on them, and the language the scenes hold them in.</summary>
         static readonly Dictionary<string, Lang> Pictures = new Dictionary<string, Lang>
         {
             { "T_Notes_Atlas", Lang.En }, { "T_Labels_Atlas", Lang.En }, { "T_Posters_Atlas", Lang.En }, { Calendar, Lang.En },
-            { StorySigns, Lang.Ko },
+            { StorySigns, Lang.Ko }, { MotelSigns, Lang.Ko },
         };
         static readonly int BaseMap = Shader.PropertyToID("_BaseMap"), EmissionMap = Shader.PropertyToID("_EmissionMap");
 
@@ -47,12 +47,12 @@ namespace DontCallMe.Rendering
         {
             appointmentMoved = false;
             // The Story's are as large as all of Jiwoo's together: they go when the Story is left.
-            string signs = StorySigns + "_en";
-            if (scene.name != SceneFlow.Story && prints.TryGetValue(signs, out var texture) && texture != null)
-            {
-                Object.Destroy(texture);
-                prints.Remove(signs);
-            }
+            foreach (string signs in new[] { StorySigns + "_en", MotelSigns + "_en" })
+                if (scene.name != SceneFlow.Story && prints.TryGetValue(signs, out var texture) && texture != null)
+                {
+                    Object.Destroy(texture);
+                    prints.Remove(signs);
+                }
             Show();
         }
 
@@ -81,7 +81,7 @@ namespace DontCallMe.Rendering
             {
                 string print = PrintFor(picture);
                 // Jiwoo's papers are asked for from the title on, to hang there when the room opens; the Story's in the Story.
-                if (print == null || prints.ContainsKey(print) || picture == StorySigns && !story)
+                if (print == null || prints.ContainsKey(print) || (picture == StorySigns || picture == MotelSigns) && !story)
                     continue;
                 prints[print] = null;
                 Streamed.Picture($"Room/{print}.jpg", texture =>

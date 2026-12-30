@@ -1,7 +1,7 @@
 """The trailer: the play robot's films, cut to the beat of the game's music, with its own sound and cards in its lettering.
 
-    SIZE=2560x1440 Tools/Robot/robot.sh en film:day,film:rain,film:video,film:training,film:story,film:title trailer-en
-    SIZE=2560x1440 Tools/Robot/robot.sh ko film:day,film:rain,film:video,film:training,film:story,film:title trailer-ko
+    SIZE=2560x1440 Tools/Robot/robot.sh en film:day,film:rain,film:video,film:training,film:story,film:motel,film:title trailer-en
+    SIZE=2560x1440 Tools/Robot/robot.sh ko film:day,film:rain,film:video,film:training,film:story,film:motel,film:title trailer-ko
     /Library/Frameworks/Python.framework/Versions/Current/bin/python3 Tools/Robot/trailer.py en
     /Library/Frameworks/Python.framework/Versions/Current/bin/python3 Tools/Robot/trailer.py ko
 
@@ -150,6 +150,11 @@ def cut(lang):
         Shot("story", "message:unknown-2.6", beats=4, view=((0.5, 0.5, 1.06), (0.51, 0.52, 1.28))),
         Shot("story", "message:unknown+1.05", beats=6, view=((0.5, 0.52, 1.05), (0.47, 0.60, 1.35))),
         Shot("story", "rewind+1.1", beats=9, view=(FULL, (0.5, 0.5, 1.12))),
+        # Chapter 2: the same day, and this time they want him alone in a room.
+        Card([t("STAY ON", "전화를"), t("THE LINE", "끊지 마세요")], 3),
+        Shot("motel", "beat:4+1.9", beats=4, view=(FULL, (0.47, 0.48, 1.2))),
+        Shot("motel", "look:17+0.2", beats=4, view=(FULL, (0.5, 0.45, 1.15))),
+        Shot("motel", "choose:boy-2.2", beats=8, view=((0.5, 0.45, 1.0), (0.5, 0.4, 1.3))),
         End(7.0),
     ]
 

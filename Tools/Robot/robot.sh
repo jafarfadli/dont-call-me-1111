@@ -14,11 +14,14 @@
 #            pauses        the pause menu in a day, in Training and in the Story: its questions, a new language, the way out
 #            training      the eight calls
 #            story:scam, story:real   the chapter, with either loan call (":others" at the end gives the other answers)
+#            story2:motel  chapter 2 by one of its ways: motel, poster, five, late, boy (Doyun goes to the motel),
+#                          search, lost, held (his mother does); "story2" alone plays them all
 #            film:day, film:rain, film:video, film:training, film:story, film:title   films that scene with a moving mouse and the
 #                          game's own sound (".mp4", a ".wav", and a ".txt" of what happens when); ":music" keeps the music
 #            film:night    the Story's night only, with Arin told about the day (":sensed": she comes by herself, ":alone": nobody does)
+#            film:motel    chapter 2's room 304, from the lift to the boy at the door
 #            store         the title's room and the phone by themselves, for the store page's cover (store.py)
-#            monkey:title, monkey:2, monkey:training, monkey:story   clicks, drags and keys at random, for errors nobody would look for;
+#            monkey:title, monkey:2, monkey:training, monkey:story, monkey:story2   clicks, drags and keys at random, for errors nobody would look for;
 #                          monkey:2:300:7 is 300 seconds and another throw of the dice
 #   name   the run's folder under Builds/Robot, and its copy of the project (default: the language)
 #   SIZE=1440x900 in front plays in a window of that size (1920x1080 without it); FPS=60 films at 60 frames a second (30)
@@ -42,7 +45,9 @@ out=$repo/Builds/Robot/$name
 copy=$repo/Builds/Robot/.copies/$name
 unity=${UNITY:-/Applications/Unity/Hub/Editor/$(sed -n 's/^m_EditorVersion: //p' "$repo/ProjectSettings/ProjectVersion.txt")/Unity.app/Contents/MacOS/Unity}
 
-[ "$plan" = all ] && plan=home,0,1,2,3,4,training,story:scam,story:real,pauses,files
+[ "$plan" = all ] && plan=home,0,1,2,3,4,training,story:scam,story:real,story2,pauses,files
+# "story2" by itself: every way through it.
+plan=$(sed -E 's/(^|,)story2(,|$)/\1story2:motel,story2:poster,story2:five,story2:late,story2:boy,story2:search,story2:lost,story2:held\2/' <<< "$plan")
 
 # Two copies that open at the same moment can leave one of them without its scripts: they open one after the other.
 door=$repo/Builds/Robot/.copies/.opening

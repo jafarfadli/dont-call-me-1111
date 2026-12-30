@@ -48,6 +48,9 @@ namespace DontCallMe.Story
             }
         }
 
+        /// <summary>The middle of the thing, wherever its own origin lies.</summary>
+        public Vector3 Middle => hit is BoxCollider box ? transform.TransformPoint(box.center) : transform.position;
+
         public bool Under(Ray ray) => hit != null && hit.enabled && hit.Raycast(ray, out _, 20f);
     }
 }

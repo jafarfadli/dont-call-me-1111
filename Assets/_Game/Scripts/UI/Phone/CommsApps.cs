@@ -38,7 +38,7 @@ namespace DontCallMe.UI
         {
             var row = UIKit.Div("list-row");
             var av = UIKit.Div("list-row__avatar");
-            UIKit.SetImage(av, UISkin.Tex(contact.portrait ?? "pt_unknown") ?? UISkin.Tex("pt_unknown"));
+            UIKit.SetFace(av, contact.portrait);
             row.Add(av);
             var text = UIKit.Div("list-row__text");
             text.Add(UIKit.Text(contact.name, "list-row__title"));
@@ -191,7 +191,7 @@ namespace DontCallMe.UI
                 unread.TryGetValue(t.id, out int n);
                 var row = UIKit.Div("list-row");
                 var av = UIKit.Div("list-row__avatar");
-                UIKit.SetImage(av, UISkin.Tex(t.avatar) ?? UISkin.Tex("pt_unknown"));
+                UIKit.SetFace(av, t.avatar);
                 row.Add(av);
                 var text = UIKit.Div("list-row__text");
                 var top = UIKit.Div("list-row__top");

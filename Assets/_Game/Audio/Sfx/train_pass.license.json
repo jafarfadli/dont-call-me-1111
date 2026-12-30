@@ -1,0 +1,23 @@
+{
+ "file": "train_pass.wav",
+ "made_by": "Tools/Audio/motel_sounds.py",
+ "note": "the train below 2.4 kHz, the rattle of a room above 500 Hz",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "Train Passing R-L.wav",
+   "creator": "acollier123",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/acollier123/sounds/568483"
+  },
+  {
+   "title": "kitchen shaking from train passing.wav",
+   "creator": "vestibule-door",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/vestibule-door/sounds/669023"
+  }
+ ],
+ "length_ms": 8400
+}
