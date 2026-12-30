@@ -102,11 +102,11 @@ for a in DontCallMe DontCallMe.Editor; do $U/Resources/Scripting/NetCoreRuntime/
 
 ## State (2026-12-30; history in `docs/history.md`)
 
-- `main` holds everything: the Story (Payday, 3D, with 3D people), one results file per Training session and Story run, the 24 Dec polish pass, and the 26 and 27 Dec ones (a first download of 40 MB instead of 130, light and weather per day, press photos, `HelpCard`, `WeekPicture`, any window shape, touch, a room that answers, a guide that says one thing at a time, a notebook that folds, a slip that asks what one sees on the video call, texts that break where a reader pauses, rooms in the player's language) the voices of the Story's rooms (28 Dec), and the Story's night staged again, a real hand round the phone and a full-screen button while playing (30 Dec). A teammate also pushes to `main`: check `git log origin/main` first.
+- `main` holds everything: the Story (Payday, 3D, with 3D people), one results file per Training session and Story run, the 24 Dec polish pass, and the 26 and 27 Dec ones (a first download of 40 MB instead of 130, light and weather per day, press photos, `HelpCard`, `WeekPicture`, any window shape, touch, a room that answers, a guide that says one thing at a time, a notebook that folds, a slip that asks what one sees on the video call, texts that break where a reader pauses, rooms in the player's language) the voices of the Story's rooms (28 Dec), and the Story's night staged again, a real hand round the phone, a full-screen button while playing, and the caller's questions behind one button (30 Dec). A teammate also pushes to `main`: check `git log origin/main` first.
 - Checked by the play robot (every case, every screen, both languages) and in WebGL builds in headless Chrome (`docs/history.md`).
 - `README.md` is the public repository's front page; its pictures (`docs/images`) are plain files, not LFS.
 - Every Korean line beside its English, for YK to check: the "Korean text check" artifact (claude.ai/artifact/FY7PzNoF8e4y7dur2mknse).
 - Kept out of git on purpose: `.DS_Store` files, `.vscode/settings.json` (local), `voice-samples/` (November casting samples).
-- `Builds/` holds the 30 Dec builds (dated copies of older ones beside them). itch.io still plays the 28 Dec web build (how to update it: `docs/builds-and-testing.md`).
+- `Builds/` holds the 30 Dec builds (dated copies of older ones beside them). itch.io plays the same web build since that day (how to update it: `docs/builds-and-testing.md`).
 - **Nobody has listened by ear** to the new voices, music and sound effects inside the game yet; the Windows build has not been tried on a PC.
 - Next: the January 6–9 tests with the target audience (Training and the Story, both in the game), then tuning.
