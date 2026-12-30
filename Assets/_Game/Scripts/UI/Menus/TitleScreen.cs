@@ -151,11 +151,10 @@ namespace DontCallMe.UI
             var corner = UIKit.Div("title-corner");
             var other = Loc.Ko ? Lang.En : Lang.Ko;
             corner.Add(CornerButton("ic_globe", Loc.Name(other), () => ChangeLanguage(other)));
-#if UNITY_WEBGL && !UNITY_EDITOR
             // In a page the game sits in a small frame, and its small print is meant for a whole screen.
-            if (FullScreen.Available)
-                corner.Add(FullScreenButton());
-#endif
+            var whole = CornerButton("ic_screen", Loc.T("Full screen"), () => FullScreen.Set(true));
+            FullScreen.Follow(whole);
+            corner.Add(whole);
             screen.Add(corner);
             root.Add(screen);
 
@@ -183,20 +182,6 @@ namespace DontCallMe.UI
             var b = UIKit.Btn("", onClick, "title-corner__btn");
             b.Add(UIKit.Icon(icon, "title-corner__icon"));
             b.Add(UIKit.Text(label, "title-corner__text"));
-            return b;
-        }
-
-        /// <summary>Fills the screen from the page; lit while the game's frame is small, gone while the screen is full.</summary>
-        static VisualElement FullScreenButton()
-        {
-            var b = CornerButton("ic_screen", Loc.T("Full screen"), () => FullScreen.Set(true));
-            void Follow()
-            {
-                b.Hide(FullScreen.On);
-                b.EnableInClassList("btn--amber", FullScreen.Cramped);
-            }
-            Follow();
-            b.schedule.Execute(Follow).Every(250);
             return b;
         }
 

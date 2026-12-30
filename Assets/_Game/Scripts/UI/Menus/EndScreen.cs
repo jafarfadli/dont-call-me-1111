@@ -112,6 +112,9 @@ namespace DontCallMe.UI
             var result = SceneFlow.LastResult ?? Preview();
             screen = UIKit.Div("end-screen");
             root.Add(screen);
+            var whole = UIKit.IconBtn("ic_screen", () => FullScreen.Set(true), "hud-pause", "end-whole");
+            FullScreen.Follow(whole);
+            root.Add(whole);
             fade = new Fader(true);
             root.Add(fade.Root);
             fade.FadeIn(1.6f);

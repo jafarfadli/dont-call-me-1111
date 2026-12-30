@@ -1,4 +1,6 @@
+using DontCallMe.Data;
 using UnityEngine;
+using UnityEngine.UIElements;
 #if UNITY_WEBGL && !UNITY_EDITOR
 using System.Runtime.InteropServices;
 #endif
@@ -49,5 +51,31 @@ namespace DontCallMe.UI
                 Screen.SetResolution(Mathf.RoundToInt(display.height * 0.8f * 16f / 9f), Mathf.RoundToInt(display.height * 0.8f), FullScreenMode.Windowed);
         }
 #endif
+
+        /// <summary>
+        /// The game sits in a page, where the screens offer the full screen themselves. As a program it starts with it,
+        /// and Settings changes it.
+        /// </summary>
+        public static bool InPage => Application.platform == RuntimePlatform.WebGLPlayer && Available;
+
+        /// <summary>A button that fills the screen: lit while the game's frame is small, gone while the screen is full or outside a page.</summary>
+        public static void Follow(VisualElement button)
+        {
+            button.tooltip = Loc.T("Full screen");
+            button.Hide(true);
+            if (!InPage)
+                return;
+            void Look()
+            {
+                button.Hide(On);
+                button.EnableInClassList("btn--amber", Cramped);
+                // What stands beside the button makes room for it (Story.uss).
+                for (var e = button.parent; e != null; e = e.parent)
+                    if (e.ClassListContains("dcm-root"))
+                        e.EnableInClassList("dcm-root--framed", !On);
+            }
+            Look();
+            button.schedule.Execute(Look).Every(250);
+        }
     }
 }

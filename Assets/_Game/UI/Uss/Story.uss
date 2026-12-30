@@ -23,6 +23,9 @@
     border-radius: 25px;
 }
 
+/* The full screen button of a web page stands before it (FullScreen.Follow). */
+.dcm-root--framed .story-path { left: 396px; }
+
 .story-path__node {
     flex-direction: row;
     align-items: center;

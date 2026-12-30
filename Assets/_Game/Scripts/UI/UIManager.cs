@@ -588,14 +588,19 @@ namespace DontCallMe.UI
         }
 
         /// <summary>
-        /// A click on the dimmed room around the panel closes it. The phone button, the caller's banner and the pause
-        /// button can still be seen there: one click does what it would without the panel.
+        /// A click on the dimmed room around the panel closes it. The phone button, the caller's banner, the pause and
+        /// the full screen button can still be seen there: one click does what it would without the panel.
         /// </summary>
         public void ClickBesidePanel(Vector2 at)
         {
             if (Hud.PauseAt(at))
             {
                 SetPaused(true);
+                return;
+            }
+            if (Hud.FullScreenAt(at))
+            {
+                FullScreen.Set(true);
                 return;
             }
             ClosePanel();

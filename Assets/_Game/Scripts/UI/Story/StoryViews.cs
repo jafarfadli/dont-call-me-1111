@@ -488,6 +488,7 @@ namespace DontCallMe.UI
             box.Add(grid);
             // How the day went above; what the player is asked in a box of its own.
             var asks = UIKit.Div("story-end__asks");
+            asks.Add(UIKit.Text(Loc.T("TWO QUESTIONS FROM THE PEOPLE WHO MAKE THIS GAME"), "section"));
             asks.Add(Question(Loc.T("Do you want to play chapter 2?"), "chapter2", answer, Loc.T("Yes, now"), Loc.T("Maybe later"), Loc.T("No")));
             asks.Add(Question(Loc.T("Who do you think is feeding the scammers?"), "suspect", answer,
                               Loc.T("Taemin"), Loc.T("Ms. Seo"), Loc.T("Manager Oh"), Loc.T("Arin"), Loc.T("No idea")));

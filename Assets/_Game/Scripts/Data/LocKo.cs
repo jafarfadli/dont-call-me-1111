@@ -534,6 +534,7 @@ namespace DontCallMe.Data
             { "Manager Oh", "오 반장" },
             { "Arin", "아린" },
             { "No idea", "모르겠다" },
+            { "TWO QUESTIONS FROM THE PEOPLE WHO MAKE THIS GAME", "게임을 만드는 사람들의 질문 두 가지" },
             { "Anything confusing, or anything you loved? (optional)", "헷갈린 점이나 좋았던 점이 있다면? (선택)" },
             { "The chapter ends here. You can start it again from the title screen.", "이 장은 여기서 끝납니다. 타이틀 화면에서 다시 시작할 수 있습니다." },
             { "Restart the chapter?", "이 장을 다시 시작할까요?" },

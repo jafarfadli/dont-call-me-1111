@@ -188,6 +188,9 @@ namespace DontCallMe.UI
                 string says = Plain((thing as TextElement)?.text);
                 if (string.IsNullOrEmpty(says))
                     says = Plain(thing.Query<TextElement>().ToList().FirstOrDefault(t => !string.IsNullOrEmpty(t.text))?.text) ?? "";
+                // A button with only an icon says what it is in its tooltip.
+                if (says == "")
+                    says = thing.tooltip ?? "";
                 if (HandsOff.Any(h => says.StartsWith(Loc.T(h))))
                     yield break;
                 Did($"click {PathOf(thing)} \"{(says.Length > 40 ? says.Substring(0, 40) : says)}\"");
@@ -268,7 +271,8 @@ namespace DontCallMe.UI
             var all = panel.visualTree.layout;
             var hit = panel.Pick(new Vector2(at.x / width * all.width, at.y / height * all.height));
             var button = hit as Button ?? hit?.GetFirstAncestorOfType<Button>();
-            return button != null && button.Query<TextElement>().ToList().Append(button).Any(t => HandsOff.Any(h => Plain(t.text ?? "").StartsWith(Loc.T(h))));
+            return button != null && button.Query<TextElement>().ToList().Append(button).Select(t => Plain(t.text ?? "")).Append(button.tooltip ?? "")
+                .Any(says => HandsOff.Any(h => says.StartsWith(Loc.T(h))));
         }
 
         /// <summary>What the mouse can reach: every button that works, and now and then any written word, when nothing lies over it.</summary>

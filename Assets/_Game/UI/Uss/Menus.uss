@@ -1387,6 +1387,14 @@
     padding-top: 30px;
 }
 
+/* In a page only: the full screen, in the corner beside the results. */
+.btn.end-whole {
+    position: absolute;
+    right: 24px;
+    top: 24px;
+    height: 58px;
+}
+
 /* On a strip of its own: the wall behind it is full of papers. */
 .end-caption {
     font-size: 28px;

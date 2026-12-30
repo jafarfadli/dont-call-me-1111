@@ -32,6 +32,7 @@ namespace DontCallMe.UI
         readonly Label day;
         readonly Label time;
         readonly Button pause;
+        readonly Button whole;
         readonly Label badge;
         readonly VisualElement prompt;
         readonly Label promptKey;
@@ -64,6 +65,9 @@ namespace DontCallMe.UI
             // For the mouse, and because in a browser's full screen Esc only leaves the full screen.
             pause = UIKit.IconBtn("ic_pause", onPause, "hud-pause");
             top.Add(pause);
+            whole = UIKit.IconBtn("ic_screen", () => FullScreen.Set(true), "hud-pause", "hud-whole");
+            FullScreen.Follow(whole);
+            top.Add(whole);
             Root.Add(top);
             SetClock(true, true);
 
@@ -147,9 +151,10 @@ namespace DontCallMe.UI
         /// <summary>The phone button steps aside while the phone is in Jiwoo's hand (Tab, Esc or a click on the room lowers it).</summary>
         public void SetButtonsVisible(bool on) => buttons.Hide(!on);
 
-        /// <summary>The phone button, or the pause button, is at this place (a room panel lies over them, and passes its clicks on).</summary>
+        /// <summary>One of these buttons is at this place (a room panel lies over them, and passes its clicks on).</summary>
         public bool PhoneAt(Vector2 at) => buttons.resolvedStyle.display != DisplayStyle.None && phone.worldBound.Contains(at);
         public bool PauseAt(Vector2 at) => pause.resolvedStyle.display != DisplayStyle.None && pause.worldBound.Contains(at);
+        public bool FullScreenAt(Vector2 at) => whole.resolvedStyle.display != DisplayStyle.None && whole.worldBound.Contains(at);
 
         /// <summary>
         /// What a click on the object under the cursor does: open it, walk over and open it (out of
