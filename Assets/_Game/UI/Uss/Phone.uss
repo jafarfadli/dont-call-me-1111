@@ -27,18 +27,19 @@
     bottom: 0;
 }
 
-/* Jiwoo's hand: the palm and sleeve behind the phone, the fingertips and thumb over its edges.
-   Both pictures share one box, wider and taller than the phone. */
+/* The hand that holds it (Tools/ArtGen/blender/phone_hand.py): the palm and sleeve behind the phone, the fingertips and
+   thumb over its edges. The pictures share one box, wider and taller than the phone. */
 .phone__hand {
     position: absolute;
-    left: -110px;
+    left: -130px;
     top: 0;
-    width: 660px;
+    width: 700px;
     height: 1180px;
     -unity-background-scale-mode: stretch-to-fill;
 }
 
 .phone__hand--back { background-image: url("project://database/Assets/_Game/UI/Sprites/hand_back.png"); }
+.phone--doyun .phone__hand--back { background-image: url("project://database/Assets/_Game/UI/Sprites/hand_back_doyun.png"); }
 .phone__hand--front { background-image: url("project://database/Assets/_Game/UI/Sprites/hand_front.png"); }
 
 .phone__screen {

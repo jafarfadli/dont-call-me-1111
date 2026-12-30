@@ -238,73 +238,6 @@ def phone_frame():
     save(img.resize((w, h), Image.LANCZOS), "phone_frame")
 
 
-SKIN = hexc("E5BD9C")
-SKIN_SHADE = hexc("CDA081")
-NAIL = hexc("F3DACB")
-SLEEVE = hexc("C79A45")
-
-
-def limb(cx, cy, length, thick, angle, n=12):
-    """Outline of a capsule: its centre, the distance between the cap centres, thickness, angle in degrees."""
-    a = math.radians(angle)
-    ux, uy = math.cos(a), math.sin(a)
-    r = thick / 2
-    pts = []
-    for i in range(n + 1):
-        t = a - math.pi / 2 + math.pi * i / n
-        pts.append((cx + ux * length / 2 + math.cos(t) * r, cy + uy * length / 2 + math.sin(t) * r))
-    for i in range(n + 1):
-        t = a + math.pi / 2 + math.pi * i / n
-        pts.append((cx - ux * length / 2 + math.cos(t) * r, cy - uy * length / 2 + math.sin(t) * r))
-    return pts
-
-
-def phone_hand():
-    """Jiwoo's right hand holding the phone, as two pictures in one 660 x 1180 box (the phone's
-    440 x 880 box starts 110 px in): hand_back goes behind the phone (palm, wrist, sweater
-    sleeve), hand_front over it (four fingertips round the left edge, the thumb on the right)."""
-    w, h, ox = 660, 1180, 110
-    K = INK + (255,)
-
-    def finger(cv, cx, cy, length, thick, angle, nail=True):
-        cv.poly(limb(cx, cy, length, thick, angle), fill=SKIN_SHADE + (255,))
-        cv.poly(limb(cx - 1, cy - 4, length - 4, thick - 9, angle), fill=SKIN + (255,))
-        cv.poly(limb(cx, cy, length, thick, angle), outline=K, width=5)
-        if nail:
-            a = math.radians(angle)
-            nx, ny = cx + math.cos(a) * (length / 2 + thick * 0.08), cy + math.sin(a) * (length / 2 + thick * 0.08)
-            cv.poly(limb(nx, ny - 2, thick * 0.16, thick * 0.5, angle), fill=NAIL + (255,), outline=K, width=3)
-
-    # ---- behind the phone
-    cv = Canvas(w, h, ss=2, mode="RGBA", bg=(0, 0, 0, 0))
-    arm = [(ox + 150, 930), (ox + 372, 915), (ox + 470, h + 20), (ox + 196, h + 20)]
-    cv.poly(arm, fill=SKIN + (255,), outline=K, width=5)
-    palm = rrect(ox + 44, 600, ox + 452, 1004, 118, n=14)
-    cv.poly(palm, fill=SKIN_SHADE + (255,))
-    cv.poly([(x - 2, y - 7) for x, y in rrect(ox + 50, 600, ox + 446, 1000, 114, n=14)], fill=SKIN + (255,))
-    cv.poly(palm, outline=K, width=5)
-    # The crease where the thumb's base folds over the palm.
-    cv.line([(ox + 300, 900), (ox + 352, 946), (ox + 398, 968)], SKIN_SHADE + (255,), 5)
-    sleeve = [(ox + 132, 1040), (ox + 398, 1014), (ox + 500, h + 20), (ox + 170, h + 20)]
-    cv.poly(sleeve, fill=SLEEVE + (255,), outline=K, width=5)
-    cuff = [(ox + 124, 1022), (ox + 402, 994), (ox + 414, 1040), (ox + 136, 1068)]
-    cv.poly(cuff, fill=shade(SLEEVE, 0.86) + (255,), outline=K, width=5)
-    for k in range(1, 9):
-        t = k / 9
-        x0, y0 = ox + 124 + (402 - 124) * t, 1022 + (994 - 1022) * t
-        cv.line([(x0, y0 + 3), (x0 + 11, y0 + 43)], shade(SLEEVE, 0.68) + (255,), 3)
-    save(cv.result(), "hand_back")
-
-    # ---- over the phone
-    cv = Canvas(w, h, ss=2, mode="RGBA", bg=(0, 0, 0, 0))
-    # Their tips end on the bezel: the first letters of a row start 12 px inside the screen.
-    for y, length, thick in ((494, 23, 56), (562, 28, 58), (632, 25, 56), (698, 17, 50)):
-        finger(cv, ox - 14 + length / 2, y, length, thick, 4)
-    # The thumb lies along the right edge, its pad on the bezel.
-    finger(cv, ox + 432, 690, 112, 66, -104)
-    save(cv.result(), "hand_front")
-
-
 def call_buttons():
     # The "dark" one (Apps, Speaker) is a slate light enough to stand out on the phone's dark background.
     for name, col in (("circle_green", GREEN), ("circle_red", RED), ("circle_dark", hexc("6F768C"))):
@@ -1182,7 +1115,6 @@ def run():
     buttons()
     bubbles()
     phone_frame()
-    phone_hand()
     call_buttons()
     vignette()
     spotlight()
