@@ -32,7 +32,7 @@ To check the look, use **Tools → Don't Call Me → Art → Capture Audit Views
 
 The UI (UI Toolkit) takes its art from this folder too. It reuses printed art from the room, so rebuild the textures first.
 
-1. **UI art** — writes `Assets/_Game/UI/Sprites` (9-slice frames, buttons, chips, the phone frame, the hand that holds it, the round call buttons, the slider's track, the phone's dark gradient background, the next morning's spotlight, app icons, glyphs, pixel portraits of every caller, chat avatars, documents, the inside of the desk drawer, stamps, menu glyphs, the title logo, the title menu's sticker icons and the title's shade) and `slices.json` with the 9-slice borders. Pictures with writing on them also come as `*_ko` versions written in Korean (handwriting in Gaegu, from the game's fonts); the Korean days use the calendar, the receipt and the PAID stamp. `board_calendar_moved` (and `_ko`) is the calendar with the dentist crossed out on the 8th and circled on the 22nd, for the one truth of Day 3's dentist case in which Jiwoo moved the appointment (`tex_prints.calendar_image(dentist_moved_to=22)`)
+1. **UI art** — writes `Assets/_Game/UI/Sprites` (9-slice frames, buttons, chips, the phone frame, the round call buttons, the slider's track, the phone's dark gradient background, the next morning's spotlight, app icons, glyphs, pixel portraits of every caller, chat avatars, documents, the inside of the desk drawer, stamps, menu glyphs, the title logo, the title menu's sticker icons and the title's shade) and `slices.json` with the 9-slice borders. Pictures with writing on them also come as `*_ko` versions written in Korean (handwriting in Gaegu, from the game's fonts); the Korean days use the calendar, the receipt and the PAID stamp. `board_calendar_moved` (and `_ko`) is the calendar with the dentist crossed out on the 8th and circled on the 22nd, for the one truth of Day 3's dentist case in which Jiwoo moved the appointment (`tex_prints.calendar_image(dentist_moved_to=22)`)
    ```
    python3 Tools/ArtGen/ui_art.py
    ```
@@ -52,7 +52,7 @@ The UI (UI Toolkit) takes its art from this folder too. It reuses printed art fr
 | Jiwoo's week (contacts, chats, bank, the lease and other papers, the calendar's notes, who owns which number and account) | `Assets/_Game/Scripts/Editor/UI/ContentBuilder.Household.cs` |
 | Each case's call, evidence, clues, papers and echoes | One file per case: `ContentBuilder.Day0.cs` (the tutorial, with what the guide says about each clue), `ContentBuilder.Day1.cs`, `Day1Paper.cs`, `Day1Sale.cs`, `ContentBuilder.Day2.cs`, `Day2Brother.cs`, `ContentBuilder.Day3.cs`, `Day3Dentist.cs` |
 | A caller's portrait | `PORTRAITS` in `ui_art.py` (`pt_*`: skin, hair, style, outfit, colours, backdrop), then the UI pipeline's sprite and skin passes |
-| The phone and the hand that holds it (palm behind it, fingers and thumb in front) | `ui_art.py` (`phone_frame`, `phone_hand`) |
+| The phone and the hand that holds it (palm behind it, fingers and thumb in front) | `ui_art.py` (`phone_frame`) and `blender/phone_hand.py` (a right hand modelled like the Story's people and drawn with the same light and ink: `Blender -b --factory-startup -P Tools/ArtGen/blender/phone_hand.py`; `hand_back.png`, `hand_back_doyun.png` with his sleeve, `hand_front.png`) |
 | Call buttons, the slider's track, app tiles | `ui_art.py` (`call_buttons`, `icons`) |
 | The photos in the chats | `chat_photos.py` (writes `chat_*.png`) |
 | What is written in the room when the game is in Korean (cork board, wall calendar, laptop, notebook), and the calendar with the moved appointment | `tex_prints.py room` (writes `Assets/StreamingAssets/Room/*.jpg`; `RoomPrints.cs` lays them over the English pictures of the same name). The Story's signs are the other way round: `tex_story.py signs` draws them in Korean for the scene and in English as `Room/T_St_Signs_en.jpg` |
@@ -65,7 +65,7 @@ The UI (UI Toolkit) takes its art from this folder too. It reuses printed art fr
 
 The Story scene (`Assets/_Game/Scenes/Story.unity`) is generated the same way, into `Assets/_Game/Art/Story`, `Prefabs/Story` and `UI/Sprites/pt_st_*.png`. It reuses the bedroom's helpers, shader and conventions.
 
-1. **People** — 3D figures in the game's ink look: Siwoo, Mom, Mom on the floor (`mom_down`), Oh, Taemin, Arin and the three passengers (`riders`), one FBX each (17,000 to 21,000 triangles). `story_cast.py` holds who they are: colours, face, height, and how the one picture each of them wears is laid out (four faces, clothes seen from the front, strands of hair, flat colours). First the pictures, then the models:
+1. **People** — 3D figures in the game's ink look: Siwoo, Mom, Mom on the floor (`mom_down`), Oh, Taemin, Arin (kneeling, `arin`, and in the doorway, `arin_door`) and the three passengers (`riders`), one FBX each (17,000 to 21,000 triangles). `story_cast.py` holds who they are: colours, face, height, and how the one picture each of them wears is laid out (four faces, clothes seen from the front, strands of hair, flat colours). First the pictures, then the models:
    ```
    python3 Tools/ArtGen/story_faces.py [key ...]
    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -P Tools/ArtGen/blender/story_figures.py -- <key> --export
