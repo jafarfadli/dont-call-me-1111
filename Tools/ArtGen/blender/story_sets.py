@@ -1,7 +1,7 @@
 """Build the Story's places (chapter 1's four; chapter 2's motel and hospital) and export each for Unity.
 
 Run one place per process (they are independent, so they can run side by side):
-    Blender -b --factory-startup -P Tools/ArtGen/blender/story_sets.py -- home|plant|break|bus|motel|hospital [--preview OUT_DIR]
+    Blender -b --factory-startup -P Tools/ArtGen/blender/story_sets.py -- home|plant|break|bus|motel|hospital|car|station [--preview OUT_DIR]
 
 Writes Assets/_Game/Art/Story/Models/SM_St_<Place>.fbx.
 
@@ -13,6 +13,7 @@ Names Unity looks for (StoryScenePipeline):
     DOOR_<room>          origin on the hinge; a positive turn about +Z opens it into the room
     CHAIN_ / GLOW_<room>, CURTAIN_Open / CURTAIN_Shut, TRAIN_Window, MONITOR_Screen
 """
+import importlib
 import math
 import os
 import random
@@ -691,7 +692,7 @@ def break_room(root):
     box("BWin_Sill", (w + 0.1, 0.12, 0.025), (cx, -0.05, win[2] - 0.012), "M_Stone_Sill", nw, bev=0.005)
     view = plane("Break_Yard", 5.6, 2.8, (cx, 1.5, 1.62), "M_St_Yard", nw, rot=(90, 0, 0))
     uv_job(view, "planar_local", rect=(0, 0, 1, 1))
-    wall_clock("Break_Clock", nw, (cx, -0.005, 2.28), 12, 30, 0.16)
+    turning_clock("CLOCKB", "Break_Clock", nw, (cx, -0.005, 2.28), 0.16)
     pothos(nw, "Break_Plant", (win[1] - 0.2, -0.06, win[2]), r=0.055, h=0.09, trail=0.25, leaves=9, seed=7)
     # The counter: microwave, kettle, cup noodles, the menu above.
     ct = group("BreakCounter", root, (-1.35, Y1 - 0.27, 0))
@@ -714,6 +715,26 @@ def break_room(root):
     printed("Break_Menu", nw, "menu", 0.62, (-1.62, -0.02, 1.55), board=0.015, board_mat="M_Wood_Light")
     taped("Break_Notice", nw, 0.28, 0.35, -1.05, 1.55, 2, "M_St_Signs", S("notice"), seed=3)
     taped("Break_Safety", nw, 0.36, 0.48, -0.62, 1.6, -1.5, "M_St_Signs", S("safety"), seed=5)
+    # The wall phone between the posters and the window, the card of extensions over it.
+    wp = group("PROP_WallPhone", nw, (-0.325, -0.002, 1.36))
+    box("WPh_Base", (0.135, 0.035, 0.235), (0, -0.018, 0), "M_St_WallPhone", wp, bev=0.014, segs=3)
+    box("WPh_Handset", (0.045, 0.03, 0.2), (-0.033, -0.056, 0.008), "M_St_WallPhone", wp, bev=0.014, segs=3)
+    for z in (-0.072, 0.088):
+        box("WPh_Cup%d" % int(z * 1000 + 100), (0.056, 0.032, 0.055), (-0.033, -0.047, z), "M_St_WallPhone", wp, bev=0.016, segs=3)
+    for r in range(4):
+        for c in range(3):
+            box("WPh_Key%d%d" % (r, c), (0.015, 0.008, 0.015), (0.008 + c * 0.021, -0.038, 0.035 - r * 0.023), "M_Plastic_Black", wp, bev=0.002)
+    box("WPh_Light", (0.045, 0.006, 0.012), (0.029, -0.037, 0.082), "M_Plastic_Red", wp, bev=0.002)
+    coil = [(-0.033 + 0.011 * math.cos(i / 90 * 24 * math.pi), -0.035 + 0.011 * math.sin(i / 90 * 24 * math.pi),
+             -0.105 - 0.19 * math.sin(i / 90 * math.pi)) for i in range(91)]
+    coil = [(x + 0.07 * i / 90, y, z) for i, (x, y, z) in enumerate(coil)]
+    cable("WPh_Cord", coil, 0.0026, "M_Plastic_Black", wp, res=2, bevel_res=0)
+    box("WPh_Card", (0.135, 0.004, 0.15), (0, -0.002, 0.215), "M_Paper_White", wp, bev=0.001)
+    box("WPh_CardHead", (0.135, 0.002, 0.028), (0, -0.005, 0.276), "M_Cover_Red", wp, bev=0)
+    for i in range(5):
+        box("WPh_Name%d" % i, (0.05 - 0.006 * (i % 2), 0.002, 0.007), (-0.028, -0.005, 0.242 - i * 0.022), "M_Plastic_Black", wp, bev=0)
+        box("WPh_Ext%d" % i, (0.028, 0.002, 0.007), (0.04, -0.005, 0.242 - i * 0.022), "M_Plastic_Blue", wp, bev=0)
+    box("WPh_Pin", (0.012, 0.008, 0.012), (0, -0.008, 0.29), "M_Metal_Chrome", wp, bev=0.003)
     # The water cooler.
     wc = group("WaterCooler", root, (1.95, Y1 - 0.24, 0))
     box("WC_Body", (0.32, 0.32, 0.98), (0, 0, 0.49), "M_Plastic_White", wc, bev=0.02, segs=3)
@@ -755,6 +776,13 @@ def break_room(root):
         cylinder("Kimbap_Rice%d" % i, 0.018, 0.0185, (-0.085 + i * 0.033, 0, 0.026), "M_St_Rice", foil, rot=(0, 82, 0), verts=12, anchor="center")
     bp.tissue_box(tb, (0.5, 0.18, 0.724), 12)
     mug(tb, "BT_Cup", (-0.5, 0.16, 0.724), "M_Plastic_Red", 60)
+    # Chapter 3: his own phone, and the lenders' letter with his list on its back. The stage hides them until then.
+    ph = group("PROP_MyPhone", tb, (0.41, -0.03, 0.724), (0, 0, -14))
+    box("MyPhone_Body", (0.08, 0.166, 0.009), (0, 0, 0.0045), "M_Plastic_Black", ph, bev=0.004, segs=3)
+    flat("MyPhone_Screen", ph, 0.073, 0.157, (0, 0, 0.0093), 0, "M_St_Phone", (0, 0, 1, 1))
+    red = group("PROP_RedLetter", tb, (0.15, 0.2, 0.724), (0, 0, 10))
+    box("RedLetter_Body", (0.24, 0.135, 0.004), (0, 0, 0.002), "M_Cover_Red", red, bev=0.001)
+    flat("RedLetter_Print", red, 0.234, 0.13, (0, 0, 0.0043), 0, "M_St_Signs", S("envelope"))
 
     def folding(name, pos, rot):
         g = group(name, root, pos, (0, 0, rot))
@@ -772,7 +800,9 @@ def break_room(root):
     folding("BreakChair_W", (-0.95, 0.42, 0), 92)
     tube_light("Break_TubeA", root, (0.1, 0.9, H - 0.06), length=1.2)
     tube_light("Break_TubeB", root, (0.1, -0.6, H - 0.06), length=1.2)
-    for n, p in {"eye_break": (0.12, -0.55, 1.2), "break": (0.2, 1.7, 1.22), "clock": (cx, 1.9, 2.2)}.items():
+    for n, p in {"eye_break": (0.12, -0.55, 1.2), "break": (0.2, 1.7, 1.22), "clock": (cx, 1.9, 2.2),
+                 "wallphone": (-0.325, 1.86, 1.38), "eye_wallphone": (-0.3, 1.3, 1.5), "eye_counter": (-0.15, -0.25, 1.5),
+                 "taemin_break": (-0.76, 1.12, 0.0), "counter": (-0.76, 1.12, 1.55)}.items():
         mark(root, n, p)
 
 
@@ -1954,7 +1984,7 @@ SETS = {"home": (home, "SM_St_Home"), "plant": (plant, "SM_St_Plant"), "break": 
 SHOTS = {
     "home": [("morning", "eye_morning", "table"), ("door", "eye_morning", "door"), ("tv", "eye_morning", "tv"), ("night", "eye_night", "night_door"), ("fall", "eye_fall", "mom_down"), ("watch", "eye_watch", None)],
     "plant": [("line", "eye_plant", "line"), ("vending", "eye_vending", "vending"), ("late", "eye_late", "late")],
-    "break": [("table", "eye_break", "break")],
+    "break": [("table", "eye_break", "break"), ("wallphone", "eye_wallphone", "wallphone"), ("counter", "eye_counter", "counter")],
     "bus": [("seat", "eye_bus", "bus"), ("window", "eye_bus", "bus_window")],
     # A fourth entry: the time of day, parts hidden, groups turned about +Z (degrees) or moved along x. An eye or a
     # target may also be a point.
@@ -1984,6 +2014,10 @@ SHOTS = {
 }
 
 
+# Chapter 3's places are in files of their own: story_car.py and story_station.py, each with a `build(root)` and its SHOTS.
+APART = {"car": ("story_car", "SM_St_Car"), "station": ("story_station", "SM_St_Station")}
+
+
 def textured(specs):
     """For the preview's eyes only: each material shows its picture, and glass lets through what it would."""
     for name, spec in specs.items():
@@ -2006,6 +2040,9 @@ def textured(specs):
                 break
 
 
+PICTURED = ("motel", "hospital", "car", "station")
+
+
 def preview(which, out_dir, specs):
     os.makedirs(out_dir, exist_ok=True)
     scn = bpy.context.scene
@@ -2013,7 +2050,7 @@ def preview(which, out_dir, specs):
     sd = scn.display.shading
     sd.light, sd.color_type, sd.show_object_outline, sd.show_cavity = 'STUDIO', 'MATERIAL', True, True
     scn.render.resolution_x, scn.render.resolution_y = 1280, 720
-    if which in ("motel", "hospital"):
+    if which in PICTURED:
         textured(specs)
         sd.color_type = 'TEXTURE'
         sd.show_backface_culling = True     # as Unity does: a sheet facing the wrong way is not there
@@ -2068,7 +2105,12 @@ def preview(which, out_dir, specs):
 if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--") + 1:]
     which = argv[0]
-    build, model = SETS[which]
+    if which in APART:
+        module = importlib.import_module(APART[which][0])
+        build, model = module.build, APART[which][1]
+        SHOTS[which] = module.SHOTS
+    else:
+        build, model = SETS[which]
     dcm.reset()
     specs = {}
     for name in ("materials.json", "materials_story.json"):

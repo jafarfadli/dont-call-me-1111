@@ -223,8 +223,22 @@ namespace DontCallMe.Story
             }
             var to = aim + ToWatched();
             to.x = Mathf.Clamp(to.x, -headTurn, headTurn);
-            to.y = Mathf.Clamp(to.y, -14f, 26f);
+            to.y = Mathf.Clamp(to.y, -14f, LowestLook());
             look = Vector2.SmoothDamp(look, to, ref lookSpeed, talking ? 0.16f : 0.26f, 400f, Mathf.Max(0.0001f, dt));
+        }
+
+        /// <summary>
+        /// How far down they may look. The neck turns with the head, about its top: seen from behind, a head bent over
+        /// the stove would push the neck's foot out through the back of the clothes.
+        /// </summary>
+        float LowestLook()
+        {
+            var cam = Camera.main;
+            if (cam == null)
+                return 26f;
+            var to = cam.transform.position - transform.position;
+            float ahead = -Mathf.Cos(Mathf.DeltaAngle(heading, Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg) * Mathf.Deg2Rad);
+            return Mathf.Lerp(4f, 26f, Mathf.InverseLerp(-0.35f, 0.25f, ahead));
         }
 
         /// <summary>What they turn to: the thing they are watching, else Doyun.</summary>

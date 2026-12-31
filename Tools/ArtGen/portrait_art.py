@@ -4,7 +4,7 @@
 
 Three steps: the pictures people wear (story_faces.py, with heavier lines and larger eyes), their busts
 (blender/portraits.py), and the finished pieces: painted backdrops, the hotel room, the photographs.
-Names are file names without ".png" (pt_jiwoo, vc_yuna, photos, strip, anchor); none means everything.
+Names are file names without ".png" (pt_jiwoo, vc_yuna, vc_siwoo, chat_siwoo_selfie, photos, strip, anchor); none means everything.
 Without --out the pictures go to their places under Assets.
 """
 import json
@@ -112,6 +112,18 @@ def cable(s, mid, z0, z1, line, knit):
         z += 40
 
 
+def letters(s, text, z, size, colour):
+    """Heavy lettering centred at height z (millimetres), `size` millimetres high, mirrored."""
+    f = ImageFont.truetype("/System/Library/Fonts/AppleSDGothicNeo.ttc", int(size * s.k * 1.12), index=16)
+    x0, y0, x1, y1 = f.getbbox(text)
+    mask = Image.new("L", (x1 - x0 + 4, y1 - y0 + 4), 0)
+    ImageDraw.Draw(mask).text((2 - x0, 2 - y0), text, font=f, fill=255)
+    mask = mask.transpose(Image.FLIP_LEFT_RIGHT)
+    x, y = s.at((0, z))
+    s.img.paste(Image.new("RGB", mask.size, colour), (int(x - mask.width / 2), int(y - mask.height / 2)), mask)
+    s.d = ImageDraw.Draw(s.img)
+
+
 def drawing(outfit):
     """What is drawn on the cloth, in millimetres; the chin is at portrait_cast.CHIN."""
     c = who.CHIN * 1000
@@ -130,6 +142,16 @@ def drawing(outfit):
                 # The seam where the sleeve is set in, and a fold under the arm.
                 stroke([(sd * 118, -88), (sd * 140, -140), (sd * 136, -250)], 2.8, soft, taper=(0.3, 0.3))
                 stroke([(sd * 134, -170), (sd * 110, -196), (sd * 92, -204)], 3.0, seam, 0.8, (0.05, 0.9))
+        if outfit == "padded":
+            # The school's name across the chest, written backwards: the picture was taken in a mirror.
+            letters(s, "\ud55c\uc6b8\uace0", c - 128, 56, (240, 232, 214))
+            letters(s, "HANUL HIGH", c - 179, 29, (240, 232, 214))
+            stroke([(-92, -200), (0, -201), (92, -200)], 5.0, (214, 160, 62), taper=(0, 0))
+            return
+        if outfit in ("field", "neckerchief"):
+            for sd in (-1, 1):
+                stroke([(sd * 118, -88), (sd * 140, -140), (sd * 136, -250)], 2.8, soft, taper=(0.3, 0.3))
+            return
         if outfit == "sweater":
             for sd in (-1, 1):
                 cable(s, sd * 52, c - 420, c - 120, seam, soft)
@@ -360,14 +382,23 @@ def video(work, out):
     frames = {}
     for suffix in ("", "_blink", "_talk", "_talk2", "_wave1", "_wave2", "_wave3"):
         person = Image.open(os.path.join(cut, name + suffix + ".png")).convert("RGBA")
-        img = laid(room, person, shadow=(34, 16, 0.22)).resize(size, Image.LANCZOS)
-        a = np.asarray(img).astype(np.float32)
-        # The picture of a phone: grain, the same on every frame, and a little darker to the corners.
-        yy, xx = np.mgrid[0:size[1], 0:size[0]]
-        d = ((xx - size[0] / 2) / size[0]) ** 2 + ((yy - size[1] * 0.42) / size[1]) ** 2
-        a = a * (1 - 0.34 * np.clip(d - 0.08, 0, 1))[:, :, None] + np.random.default_rng(7).normal(0, 2.2, (size[1], size[0], 1))
-        frames[name + suffix] = np.clip(a, 0, 255).astype(np.uint8)
+        frames[name + suffix] = on_a_phone(laid(room, person, shadow=(34, 16, 0.22)), size)
+    fake(frames, name, info, k, size)
+    for n, a in frames.items():
+        Image.fromarray(a).save(os.path.join(out, n + ".png"), optimize=True)
 
+
+def on_a_phone(img, size):
+    """The picture of a phone: grain, the same on every frame, and a little darker to the corners."""
+    a = np.asarray(img.resize(size, Image.LANCZOS)).astype(np.float32)
+    yy, xx = np.mgrid[0:size[1], 0:size[0]]
+    d = ((xx - size[0] / 2) / size[0]) ** 2 + ((yy - size[1] * 0.42) / size[1]) ** 2
+    a = a * (1 - 0.34 * np.clip(d - 0.08, 0, 1))[:, :, None] + np.random.default_rng(7).normal(0, 2.2, (size[1], size[0], 1))
+    return np.clip(a, 0, 255).astype(np.uint8)
+
+
+def fake(frames, name, info, k, size):
+    """Adds the faked waves and the glitch to a call's frames."""
     # A faked face is pasted over whatever is in front of it: the hand vanishes behind it.
     still = frames[name]
     left, right, brow, chin = (np.array(info[n]) * k for n in ("left", "right", "brow", "chin"))
@@ -416,8 +447,148 @@ def video(work, out):
     g[rim] = np.clip(g[rim].astype(np.int32) + np.array([42, -10, 32]), 0, 255)
     frames[name + "_fake_glitch"] = g
 
+
+# ---------------------------------------------------------------- Siwoo's selfie, and the call made from it
+
+def storeroom(w, h):
+    """A dark storeroom: a concrete wall, pipes, a bare bulb behind the caller, cardboard boxes."""
+    u = w / 360.0
+    img = Image.new("RGB", (w, h), (62, 62, 68))
+    d = ImageDraw.Draw(img)
+
+    def box(x0, y0, x1, y1, fill, line=2.2, r=0):
+        d.rounded_rectangle([x0 * u, y0 * u, x1 * u, y1 * u], r * u, fill=fill, outline=INK if line else None, width=int(line * u) if line else 0)
+
+    def seg(points, fill, width):
+        d.line([(x * u, y * u) for x, y in points], fill=fill, width=int(width * u), joint="curve")
+    # The bulb's light on the wall, in rings, then the stains and cracks of old concrete.
+    bx, by = 292, 122
+    for rad, col in ((170, (78, 74, 74)), (112, (98, 89, 80)), (68, (122, 108, 90)), (38, (152, 132, 102))):
+        d.ellipse([(bx - rad) * u, (by - rad) * u, (bx + rad) * u, (by + rad) * u], fill=col)
+    r = random.Random(12)
+    for _ in range(420):
+        x, y, s = r.uniform(0, 360), r.uniform(0, 600), r.uniform(0.6, 2.0)
+        c = img.getpixel((min(w - 1, int(x * u)), min(h - 1, int(y * u))))
+        d.ellipse([(x - s) * u, (y - s) * u, (x + s) * u, (y + s) * u], fill=tuple(int(v * r.choice((0.82, 1.14))) for v in c))
+    for y in (232, 448):
+        seg([(-10, y), (370, y - 4)], (50, 50, 57), 2.4)
+    seg([(34, 232), (44, 268), (36, 290), (48, 330)], (44, 44, 52), 1.8)
+    # Pipes: two along the top, one down the left with its valve.
+    for y, tall, col in ((34, 16, (112, 92, 80)), (62, 9, (80, 100, 100))):
+        box(-10, y, 370, y + tall, col)
+        seg([(0, y + 3.5), (360, y + 3.5)], tuple(min(255, v + 30) for v in col), 2.4)
+        for x in (66, 214):
+            box(x, y - 3, x + 9, y + tall + 3, (66, 62, 66))
+    box(30, 40, 46, 600, (112, 92, 80))
+    seg([(34.5, 76), (34.5, 596)], (142, 122, 108), 2.6)
+    for y in (150, 390):
+        box(26, y, 50, y + 10, (66, 62, 66))
+    d.ellipse([20 * u, 266 * u, 56 * u, 302 * u], outline=(150, 74, 62), width=int(6 * u))
+    seg([(22, 284), (54, 284)], (150, 74, 62), 4)
+    seg([(38, 268), (38, 300)], (150, 74, 62), 4)
+    # The bare bulb on its cord.
+    seg([(bx, -10), (bx + 1, by - 24)], INK, 3)
+    box(bx - 7, by - 26, bx + 9, by - 10, (92, 86, 80))
+    d.ellipse([(bx - 13) * u, (by - 12) * u, (bx + 15) * u, (by + 20) * u], fill=(255, 232, 166), outline=INK, width=int(2.2 * u))
+    d.ellipse([(bx - 5) * u, (by - 2) * u, (bx + 6) * u, (by + 10) * u], fill=(255, 252, 232))
+    for a in (20, 60, 120, 160):
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        seg([(bx + 1 + ca * 24, by + 4 + sa * 24), (bx + 1 + ca * 33, by + 4 + sa * 33)], (232, 202, 140), 2.2)
+    # Cardboard boxes, stacked: tape, a flap, a label.
+    for x0, y0, x1, y1, tone in ((-20, 366, 92, 452, 0), (-8, 450, 118, 560, 1), (-30, 558, 104, 730, 0), (266, 322, 372, 398, 1), (252, 396, 380, 520, 0), (270, 518, 380, 730, 1)):
+        col = ((142, 108, 76), (122, 92, 66))[tone]
+        box(x0, y0, x1, y1, col, 2.4, 3)
+        box(x0 + 2, y0 + 2, x1 - 2, y0 + 16, tuple(min(255, v + 18) for v in col), 1.4)
+        mx = (x0 + x1) / 2
+        box(mx - 9, y0 + 2, mx + 9, y0 + 34, (176, 150, 104), 1.2)
+        box(x0 + 18, y1 - 34, x0 + 50, y1 - 16, (196, 186, 164), 1.2)
+        for i in range(3):
+            seg([(x0 + 22, y1 - 29 + i * 4.5), (x0 + 44 - 5 * i, y1 - 29 + i * 4.5)], (90, 76, 64), 1.3)
+    return img.filter(ImageFilter.GaussianBlur(0.55 * u))
+
+
+def call_siwoo(work, out):
+    """vc_siwoo and its frames, 360 x 720; the honest waves are only used to fake the others."""
+    name, cut, size = "vc_siwoo", os.path.join(work, "cut"), (360, 720)
+    info = json.load(open(os.path.join(cut, name + ".json")))
+    over = Image.open(os.path.join(cut, name + ".png")).size
+    room = storeroom(over[0], over[1])
+    frames = {}
+    for suffix in ("", "_blink", "_talk", "_talk2", "_wave1", "_wave2", "_wave3"):
+        person = Image.open(os.path.join(cut, name + suffix + ".png")).convert("RGBA")
+        frames[name + suffix] = on_a_phone(laid(room, person), size)
+    fake(frames, name, info, size[0] / over[0], size)
     for n, a in frames.items():
-        Image.fromarray(a).save(os.path.join(out, n + ".png"), optimize=True)
+        if not n.startswith(name + "_wave"):
+            Image.fromarray(a).save(os.path.join(out, n + ".png"), optimize=True)
+
+
+def washroom(w, h):
+    """A school's washroom as the mirror shows it (so its notice reads backwards): tiles, stall doors, a window."""
+    u = w / 480.0
+    img = Image.new("RGB", (w, h), (214, 208, 190))
+    d = ImageDraw.Draw(img)
+
+    def box(x0, y0, x1, y1, fill, line=2.0, r=0):
+        d.rounded_rectangle([x0 * u, y0 * u, x1 * u, y1 * u], r * u, fill=fill, outline=INK if line else None, width=int(line * u) if line else 0)
+    r = random.Random(8)
+    for j in range(13):
+        for i in range(19):
+            c = mix((220, 214, 196), (198, 194, 180), r.random())
+            if j == 6:
+                c = (84, 128, 124)
+            box(i * 27 - 8, j * 26 - 6, i * 27 + 17.5, j * 26 + 18.5, c, 0)
+    # Stall doors on the left, their locks and number plates.
+    box(-10, 58, 130, 330, (112, 138, 134), 2.4)
+    for x0 in (-6, 62):
+        box(x0, 68, x0 + 62, 312, (92, 126, 124), 2.0, 2)
+        box(x0 + 6, 80, x0 + 56, 178, (102, 138, 134), 1.4, 2)
+        d.ellipse([(x0 + 48) * u, 190 * u, (x0 + 56) * u, 198 * u], fill=(190, 192, 196), outline=INK, width=int(1.6 * u))
+    # A frosted window on the right with the evening in it.
+    box(372, 20, 470, 130, (120, 96, 82), 2.4)
+    box(380, 28, 462, 122, (176, 190, 206), 1.6)
+    box(380, 84, 462, 122, (222, 172, 134), 0)
+    box(418, 28, 424, 122, (120, 96, 82), 1.4)
+    # The notice, mirrored with everything else.
+    sign = Image.new("RGB", (int(84 * u), int(52 * u)), (244, 236, 214))
+    s = ImageDraw.Draw(sign)
+    s.rectangle([0, 0, sign.width - 1, sign.height - 1], outline=INK, width=int(2 * u))
+    s.rectangle([0, 0, sign.width - 1, int(11 * u)], fill=(176, 76, 66), outline=INK, width=int(2 * u))
+    for text, y, size in (("\uc190 \uc53b\uae30", 24, 17), ("\uba3c\uc800, 30\ucd08", 41, 11)):
+        f = ImageFont.truetype("/System/Library/Fonts/AppleSDGothicNeo.ttc", int(size * u), index=6)
+        s.text((sign.width / 2, y * u), text, font=f, fill=INK, anchor="mm")
+    img.paste(sign.transpose(Image.FLIP_LEFT_RIGHT), (int(280 * u), int(66 * u)))
+    # The soap dispenser.
+    box(318, 142, 346, 186, (232, 232, 228), 2.0, 6)
+    box(326, 150, 338, 168, (120, 176, 170), 1.2, 3)
+    box(328, 186, 336, 193, (150, 150, 156), 1.4)
+    return img.filter(ImageFilter.GaussianBlur(0.6 * u))
+
+
+def selfie(work, out):
+    """The picture Siwoo took of himself in the school's mirror, 480 x 320, like the chat photos."""
+    person = cutout(work, "chat_siwoo_selfie")
+    w, h = person.size
+    u = w / 480.0
+    ground = washroom(w, h)
+    img = laid(ground, person, shadow=(int(14 * u), int(8 * u), 0.18))
+    d = ImageDraw.Draw(img, "RGBA")
+    # The mirror: its metal frame, the light across the glass, the ledge of the basin under it.
+    for x0, wide in ((414, 7), (430, 3), (22, 4)):
+        d.line([(x0 * u, -10), ((x0 - 62) * u, 62 * u)], fill=(255, 255, 250, 110), width=int(wide * u))
+    for rect in ([0, 0, w, 9 * u], [0, 0, 10 * u, h], [w - 10 * u, 0, w, h]):
+        d.rectangle(rect, fill=(150, 154, 162), outline=INK, width=int(2 * u))
+    d.line([(4 * u, 12 * u), (4 * u, h)], fill=(214, 218, 224), width=int(2 * u))
+    d.rectangle([-5, 304 * u, w + 5, h + 5], fill=(226, 224, 218), outline=INK, width=int(2.4 * u))
+    d.rectangle([0, 310 * u, w, h], fill=(198, 196, 192))
+    d.rounded_rectangle([34 * u, 282 * u, 58 * u, 310 * u], 6 * u, fill=(214, 160, 62), outline=INK, width=int(2 * u))
+    d.rectangle([42 * u, 272 * u, 50 * u, 282 * u], fill=(236, 232, 220), outline=INK, width=int(1.6 * u))
+    img = img.resize((480, 320), Image.LANCZOS)
+    a = np.asarray(img).astype(np.float32)
+    yy, xx = np.mgrid[0:320, 0:480]
+    r = np.sqrt(((xx - 216) / 345.0) ** 2 + ((yy - 144) / 250.0) ** 2)
+    a *= (1.05 - 0.24 * np.clip(r, 0, 1.4) ** 2.2)[:, :, None]
+    grain(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), 17, 3.2, 1).save(os.path.join(out, "chat_siwoo_selfie.png"), optimize=True)
 
 
 # ---------------------------------------------------------------- photographs
@@ -602,6 +773,13 @@ def jobs(wanted):
     if "vc_yuna" in wanted:
         made.append(dict(name="vc_yuna", who="pt_yuna", size=(1440, 2880), view=0.70, at=0.36, ink=4, yaw=(-5, -2), far=0.95, video=True,
                          rim=(0.85, -0.25, 0.45, 0.20, 0.11, 0.02, 1.0), low=-0.58))
+    # Siwoo: the same head, turn and light from the front in the selfie and in the call made from it.
+    siwoo = dict(who="vc_siwoo", yaw=(-6, -3), tilt=3.0, ink=4, sun=(-0.14, -0.95, 0.30))
+    if "chat_siwoo_selfie" in wanted:
+        made.append(dict(siwoo, name="chat_siwoo_selfie", size=(1440, 960), view=0.53, at=0.345, shift=-0.062, selfie=True, low=-0.45))
+    if "vc_siwoo" in wanted:
+        made.append(dict(siwoo, name="vc_siwoo", size=(1440, 2880), view=0.70, at=0.29, far=0.95, video=True, low=-0.58,
+                         hand=dict(key="vc_siwoo", sleeve=(0.090, 0.066, 0.033), scale=1.12)))
     for name, (key, yaw, tilt, frame) in PHOTO.items():
         strips = name.startswith("strip")
         if ("strip" if strips else "photos") in wanted:
@@ -623,7 +801,7 @@ def main():
     compose_only = "--compose" in args
     if compose_only:
         args.remove("--compose")
-    wanted = args or PORTRAITS + ["pt_unknown", "vc_yuna", "photos", "strip", "anchor"]
+    wanted = args or PORTRAITS + ["pt_unknown", "vc_yuna", "vc_siwoo", "chat_siwoo_selfie", "photos", "strip", "anchor"]
     temporary = work is None
     work = work or tempfile.mkdtemp(prefix="dcm-portraits-")
     os.makedirs(os.path.join(work, "cut"), exist_ok=True)
@@ -660,6 +838,10 @@ def main():
         cutout(work, "anchor").resize((240, 216), Image.LANCZOS).save(os.path.join(parts, "anchor.png"), optimize=True)
     if "vc_yuna" in wanted:
         video(work, folder(sprites))
+    if "vc_siwoo" in wanted:
+        call_siwoo(work, folder(sprites))
+    if "chat_siwoo_selfie" in wanted:
+        selfie(work, folder(sprites))
     if "photos" in wanted:
         photos(work, out or os.path.join(ASSETS, "Art", "Textures"))
         if not out:

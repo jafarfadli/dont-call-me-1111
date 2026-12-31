@@ -110,6 +110,9 @@ namespace DontCallMe.UI
                 // The window of a batch run has another size than the picture.
                 PointAtPanels(panels);
             }
+            // The window of a batch run is 4:3, and what is laid over the room (the rings on its things) goes by the camera.
+            if (Camera.main != null)
+                Camera.main.aspect = width / (float)height;
             KeepMonkey();
         }
 
@@ -177,6 +180,9 @@ namespace DontCallMe.UI
                         break;
                     case "story2":
                         yield return Story2(a[1]);
+                        break;
+                    case "story3":
+                        yield return Story3(a[1]);
                         break;
                     case "film":
                         yield return Film(a[1] == "night" ? "night_" + (a.Contains("alone") ? "alone" : a.Contains("sensed") ? "sensed" : "told") : a[1], a.Contains("music"));

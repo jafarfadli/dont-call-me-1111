@@ -154,6 +154,22 @@ CAST = {
                               style=("perm", dict(curl=0.0165, high=0.55, drop=0.085)), outfit=("vest", dict(shirt="5F7A6E", rib="694A66")),
                               extra=dict(glasses=dict(shape="half", rx=0.0240, rz=0.0125, low=0.014, chain=True), earrings="E2B44C"), frame="8A4A34",
                               face=w(eye_w=26, eye_h=8.2, iris=5.6, lid=0.14, fold=3.2, age=0.9, smile=0.4, brow_y=122, brow_arch=5.0, brow_w=(1.8, 2.2, 1.7, 0.6), nose_w=8.0, mouth_w=18, lip="A9444A", blush=0.34)),
+    # Ms. Lee, seventy-one: small, a short grey perm, round glasses, a mauve quilted vest, anxious and polite.
+    "pt_st_lee": person("teal", "DDB08E", "B4AEA8", "8E7388", yaw=(-9, -3), head=dict(size=0.95, jaw=0.98, chin=0.86, neck=0.040, wide=1.03, long=0.95),
+                        style=("perm", dict(curl=0.0128, high=0.22, drop=0.058)), outfit=("neckerchief", dict(shirt="E9DCC8", rib="7A6478", scarf="7E8F86")),
+                        extra=dict(glasses=dict(shape="round", rx=0.0235, rz=0.0215, r=0.0011)), frame="5A4048",
+                        face=w(eye_w=27, eye_h=11.0, iris=5.8, fold=3.0, age=1.0, smile=0.9, worry=6.5, brow_y=122.5, brow_arch=2.2, brow_colour="7A726C",
+                               brow_w=(1.8, 2.2, 1.7, 0.6), mouth_w=14.5, lash=2.2, blush=0.26)),
+    # Detective Ryu, about fifty: short greying hair, stubble, a tired decent face, a brown field coat over a grey sweater.
+    "pt_st_ryu": person("blue", "CF9F7A", "6E6864", "6E5238", yaw=(10, 4), head=dict(size=1.07, jaw=1.12, chin=1.08, neck=0.055, wide=1.02, long=1.0),
+                        style=("parted", dict(part=32, lift=0.004, high=0.096)), outfit=("field", dict(shirt="E2DCCF", scarf="4A5560")), inner="8A8C90", stubble=0.65, shine=0.20,
+                        face=m(eye_w=27, eye_h=8.8, iris=5.6, lid=0.14, fold=2.8, age=0.75, smile=1.2, tired=0.8, worry=1.0, brow_colour="4E4844",
+                               brow_w=(4.4, 5.4, 4.0, 1.2), brow_y=119.5, brow_tilt=-2.2, nose_w=8.6, mouth_w=17.5)),
+    # Siwoo again, for his selfie and the faked call made from it: story_cast's face as his portrait wears it, in a
+    # school's navy padded coat.
+    "vc_siwoo": person("olive", "E8BE9B", "2A2422", "2E3A5C", yaw=(-6, -3), head=dict(size=1.04, jaw=1.0, chin=0.94, neck=0.047),
+                       style=("siwoo", dict()), outfit=("padded", dict(rib="243050")), inner="E4DFD2", metal="B9BCC4",
+                       face={**cast.CAST["siwoo"]["face"], "smile": 2.4, "eye_w": 31 * 1.07, "eye_h": 12.2 * 1.12, "iris": 6.8 * 1.10}),
     # ---- people who are only in photographs
     "ph_halmeoni": person("sand", "D9AC88", "B4B0AA", "7A5A8A", head=dict(size=0.99, jaw=1.02, chin=0.86, neck=0.046, wide=1.04, long=0.94),
                           style=("perm", dict(curl=0.019, high=0.6, drop=0.09)), outfit=("cardigan", dict(rib="66487A")),

@@ -29,7 +29,7 @@ import portrait_cast as who  # noqa: E402
 import story_cast as cast  # noqa: E402
 import story_figures as sf  # noqa: E402
 from people import band, bend, cling, leaf, lock, spline, blunt, trunk, wear  # noqa: E402
-from sdf import Field, ball, cone, egg, half, loft, prism, tube, turn, unit, vec  # noqa: E402
+from sdf import Field, ball, brick, cone, egg, half, loft, prism, tube, turn, unit, vec  # noqa: E402
 
 who.merge()
 C = who.CHIN
@@ -44,7 +44,8 @@ LOW = 0.0
 # On a video call the light is flat.
 CALM = False
 # The one lamp of every sitting: up, to the viewer's left, in front.
-SUN = unit((-0.62, -0.66, 0.42))
+LAMP = (-0.62, -0.66, 0.42)
+SUN = unit(LAMP)
 
 
 class Sitting(ink.Shot):
@@ -780,10 +781,68 @@ def dress(p, kind):
         blob(p, q + vec(0, -0.004, 0), (0.0046, 0.0046, 0.0046), "button")
 
 
-OUTFITS = dict(sweater=sweater, knit=knit, sweatshirt=sweatshirt, shirt=shirt, workshirt=workshirt, blazer=blazer, cardigan=cardigan, apron=apron, uniform=uniform,
+def neckerchief(p, kind, shirt="E9DCC8", rib="694A66", scarf="7E8F86"):
+    """The quilted vest over a blouse, a small scarf knotted at the neck."""
+    vest(p, kind, shirt=shirt, rib=rib)
+    r = max(0.055, p.neck_r + 0.003)
+    pts = [(math.sin(a) * r, 0.012 - math.cos(a) * r * 0.96, C - 0.038 - 0.016 * max(0, math.cos(a)) ** 3) for a in np.linspace(0, 2 * math.pi, 33)[:-1]]
+    p.flat(sf.ring("Scarf", pts, 0.012, 0.0040, 600), "scarf")
+    front = Field((-0.22, -0.22, C - 0.30), (0.22, 0.20, C + 0.02), 0.0035)
+    front.add(trunk(kind, p.chin, wide=0.006, low=-0.30))
+    for sd in (-1, 1):
+        tail = on_front(front, [(0.0, -0.064), (sd * 0.013, -0.088), (sd * 0.020, -0.122)])
+        p.flat(band("Tail", front, tail, lambda t: 0.022 * (1 - t * 0.3), 0.006, 0.006, 14), "scarf")
+    blob(p, on_front(front, [(0.0, -0.062)])[0] + vec(0, -0.012, 0), (0.012, 0.008, 0.009), "scarf")
+
+
+def field(p, kind, shirt="E2DCCF", scarf="4A5560"):
+    """A field coat lying open over a sweater and a shirt's collar, a scarf hanging loose."""
+    vee = [(0.066, 0.03), (0.062, -0.050), (0.040, -0.160), (0.028, -0.250), (0.026, -0.45)]
+    f, whole = body(p, kind, wide=0.018, cut_neck=0.070, vee=vee, shoulder=0.165)
+    under = underneath(p, kind, "inner", neck=0.056, wide=0.003)
+    made(p, f, 8000, "cloth")
+    sf.collar(p, under, (0, 0.012, C - 0.030), (0.057, 0.056), "shirt", spread=0.040, drop=0.050, stand=0.022, meet=0.014, lift=0.005)
+    neck_ring(p, 0.062, "inner", drop=0.030, thick=0.008)
+    for sd in (-1, 1):
+        run = on_front(under, [(sd * 0.050, -0.052), (sd * 0.040, -0.12), (sd * 0.030, -0.20), (sd * 0.026, -0.30)])
+        p.flat(band("Scarf", under, run, 0.042, 0.0080, 0.009, 24), "scarf")
+    lapels(p, whole, vee[:4], "cloth", wide=0.052, notch=True, lift=0.0080)
+    for sd in (-1, 1):
+        x0, x1 = sorted((sd * 0.062, sd * 0.128))
+        p.flat(pp.patch("Flap", whole, (x0, C - 0.228, x1, C - 0.200), 0.0065), "cloth")
+        buttons(p, whole, sd * 0.095, (-0.218,), "trim", 0.0060, 0.008)
+
+
+def padded(p, kind, rib="243050", free=0):
+    """A school's long padded coat, its collar standing. free: the side whose arm is put on after the sitting."""
+    f, whole = body(p, kind, wide=0.026, cut_neck=0.062, shoulder=0.170, arms=False)
+    drop = C - (0.37 if LOW > -0.4 else 0.66)
+    for sd in (-1, 1):
+        if sd == free:
+            continue
+        for g in (f, whole):
+            g.add(tube([(sd * 0.060, 0.020, C - 0.060), (sd * 0.168, 0.012, C - 0.106), (sd * 0.222, 0.018, drop)], [0.042, 0.064, 0.052], 0.02), 0.028)
+    # Quilting, below the lettering.
+    for z in (-0.232, -0.302, -0.372, -0.442):
+        f.press(on_front(whole, [(x, z) for x in np.linspace(-0.17, 0.17, 15)]), 0.008, 0.0055)
+    for sd in (-1, 1):
+        f.press(on_front(whole, [(sd * x, z) for x, z in ((0.125, -0.060), (0.150, -0.130), (0.146, -0.230), (0.150, -0.300))]), 0.008, 0.0050)
+    made(p, f, 9000, "cloth")
+    r = max(0.060, p.neck_r + 0.004)
+    for i, (up, thick) in enumerate(((0.012, 0.018), (0.034, 0.011))):
+        pts = [(math.sin(a) * (r - i * 0.004), 0.014 - math.cos(a) * (r - i * 0.004), C - 0.044 + up - 0.016 * max(0, math.cos(a)) ** 4)
+               for a in np.linspace(0, 2 * math.pi, 41)[:-1]]
+        p.flat(sf.ring("Stand", pts, thick, 0.008, 900), "cloth" if i == 0 else "rib")
+    # The zip: from the collar to the lettering, and on again below it.
+    for zs in ((-0.064, -0.082, -0.096), (-0.206, -0.29, -0.40)):
+        p.flat(band("Zip", whole, on_front(whole, [(0.0, z) for z in zs]), 0.008, 0.0030, 0.000, 14), "metal")
+    blob(p, on_front(whole, [(0.0, -0.068)])[0] + vec(0, -0.008, -0.008), (0.0040, 0.0030, 0.0095), "metal")
+
+
+OUTFITS = dict(neckerchief=neckerchief, field=field, padded=padded, sweater=sweater, knit=knit, sweatshirt=sweatshirt, shirt=shirt, workshirt=workshirt, blazer=blazer, cardigan=cardigan, apron=apron, uniform=uniform,
                workjacket=workjacket, leather=leather, hoodie=hoodie, vest=vest, gown=gown, dress=dress)
 FEMALE = {"pt_jiwoo", "pt_mom", "pt_yuna", "pt_courier", "pt_billing", "pt_buyer", "pt_dental", "pt_st_seo", "pt_st_hayoung", "pt_st_innkeeper",
-          "ph_halmeoni", "ph_grad", "ph_id", "ph_bride", "anchor"}
+          "ph_halmeoni", "ph_grad", "ph_id", "ph_bride", "anchor", "pt_st_lee"}
 
 
 # ---------------------------------------------------------------- what is worn on the head
@@ -873,6 +932,13 @@ def heads(p, spec):
     p.neck_r = h.get("neck", 0.048) * size * 1.12 + 0.003
 
 
+def siwoo_hair(p):
+    """The mop of story_figures.siwoo, so it is the same boy."""
+    skull = sf.scalp(p)
+    sf.cap(p, skull, ((-0.103, 0.080), (0.0655, 0.095, 0.100)))
+    sf.mop(p, skull, [(15, 26, 97, 128, 0.006, 0.060), (13, 12, 86, 104, 0.013, 0.057)], sweep=20, seed=4)
+
+
 def build(name, extra_outfit=None):
     """The bust of one of portrait_cast.CAST: its root, its Head, its parts."""
     spec = who.CAST[name]
@@ -881,10 +947,12 @@ def build(name, extra_outfit=None):
     kind = "f" if name in FEMALE else "m"
     style, kw = spec["hair"]
     kw = dict(kw)
-    HAIR[style](p, **kw)
+    (siwoo_hair if style == "siwoo" else HAIR[style])(p, **kw)
     ex = dict(spec["extra"])
     outfit, okw = spec["outfit"]
     okw = dict(okw)
+    if extra_outfit:
+        okw.update(extra_outfit)
     if "collar" in okw:
         okw["collar"] = okw["collar"] != "none"
     OUTFITS[outfit](p, kind, **okw)
@@ -957,13 +1025,13 @@ class Look:
         return s
 
 
-def sitting(key):
+def sitting(key, outfit=None):
     """Builds whoever `key` names, one of ours or one of the Story's figures; returns (p, root, spec)."""
     if key in who.STORY:
         spec = who.STORY[key]
         p, root, parts = sf.build(spec["figure"])
         return p, root, spec
-    p, root, parts = build(key)
+    p, root, parts = build(key, outfit)
     return p, root, who.CAST[key]
 
 
@@ -995,10 +1063,9 @@ def ribbed_cuff(q, wrist, way):
     q.flat(pp.shade(ob, None, 40), "rib")
 
 
-def raised_hand(look, x, lean):
-    """Yuna's own hand and its sleeve, open before her face. x: metres from the middle of the picture."""
-    spec = who.CAST["pt_yuna"]
-    q = sf.Person("pt_yuna")
+def raised_hand(look, x, lean, key="pt_yuna", sleeve=(0.052, 0.040, 0.030), scale=1.02):
+    """Their own hand and its sleeve, open before the face (Yuna's unless key says). x: metres from the middle."""
+    q = sf.Person(key)
     face = look.world((0, -0.085, 0.092))
     # A fifth of a metre nearer the camera than her face.
     depth = 0.17
@@ -1007,12 +1074,12 @@ def raised_hand(look, x, lean):
     fingers = unit((math.sin(math.radians(lean)), 0.02, math.cos(math.radians(lean))))
     wrist = mid - fingers * 0.085 + vec(0, 0, -0.004)
     elbow = vec(wrist[0] * 1.25 - 0.085 - lean * 0.002, wrist[1] + 0.06, wrist[2] - 0.30)
-    sf.give_hand(q, wrist, fingers, (0.0, -1, 0.0), "r", elbow, scale=1.02, slim=1.0, curl=(5, 8, 5), fan=8,
+    sf.give_hand(q, wrist, fingers, (0.0, -1, 0.0), "r", elbow, scale=scale, slim=1.0, curl=(5, 8, 5), fan=8,
                  thumb=((0.55, 0.12, 0.83), (0.80, 0.14, 0.58), (0.92, 0.10, 0.38)), triangles=2600, voxel=0.0012)
     way = unit(wrist - elbow)
     f = Field(np.minimum(elbow, wrist) - 0.20, np.maximum(elbow, wrist) + 0.08, 0.003)
     start = elbow - way * 0.16
-    f.add(tube([start, elbow, wrist - way * 0.012], [0.052, 0.040, 0.030], 0.02))
+    f.add(tube([start, elbow, wrist - way * 0.012], list(sleeve), 0.02))
     f.keep(half(wrist - way * 0.018, way), 0.002)
     ob = f.object("Sleeve", 1800)
     pp.shade_from(ob, f)
@@ -1020,9 +1087,56 @@ def raised_hand(look, x, lean):
     ribbed_cuff(q, wrist, way)
     root = dcm.group("Hand")
     mat = bpy.data.materials.new("M_Hand")
-    mat["atlas"] = os.path.join(sf.ART, "Textures", "T_St_P_pt_yuna.png")
+    mat["atlas"] = os.path.join(sf.ART, "Textures", "T_St_P_%s.png" % key)
     obs = q.pieces["Body"]
     one = sf.weld("Waving", obs, mat)
+    one.parent = root
+    return root
+
+
+def selfie_phone(look, key):
+    """The arm that holds the phone up to the mirror: its back with the lenses, the fingers across it."""
+    q = sf.Person(key)
+    W, H = look.size
+    f_px = (H / 2) / math.tan(math.radians(look.fov) / 2)
+
+    def at(u, v, y):
+        """The point at depth y that lands on (u, v) of the picture, given in parts of its width and height."""
+        d = y - look.eye[1]
+        return vec(look.eye[0] + (u - 0.5) * W * d / f_px, y, look.eye[2] - (v - 0.5) * H * d / f_px)
+    near = float(look.world((0, -0.09, 0.05))[1]) - 0.11
+    mid = at(0.772, 0.645, near)
+    tipped = turn("y", -7)
+    body_ = Field(mid - 0.11, mid + 0.11, 0.0015)
+    body_.add(brick(mid, (0.072, 0.012, 0.146), 0.0055, tipped))
+    ob = body_.object("Phone", 700)
+    pp.shade_from(ob, body_)
+    q.flat(ob, "trim")
+
+    def on_back(x, z, lift=0.0):
+        return mid + np.array(Matrix.Rotation(math.radians(-7), 3, 'Y') @ Vector((x, -0.0062 - lift, z)))
+    blob(q, on_back(-0.015, 0.047), (0.0165, 0.003, 0.0215), "button")
+    for z in (0.057, 0.037):
+        blob(q, on_back(-0.015, z, 0.003), (0.0078, 0.0025, 0.0078), "trim")
+        blob(q, on_back(-0.013, z + 0.002, 0.0052), (0.0022, 0.001, 0.0022), "metal")
+    wrist = mid + vec(0.082, -0.017, -0.066)
+    elbow = at(0.95, 1.16, near + 0.05)
+    fingers = unit((-0.95, 0.0, 0.31))
+    sf.give_hand(q, wrist, fingers, (0.0, 1.0, 0.0), "r", elbow, scale=0.92, slim=0.95, curl=(22, 48, 36), fan=2,
+                 thumb=((-0.10, 0.12, 0.99), (-0.30, 0.20, 0.93), (-0.45, 0.30, 0.84)), triangles=2600, voxel=0.0012)
+    way = unit(wrist - elbow)
+    shoulder = np.array(look.head.parent.matrix_world @ Vector((0.165, 0.012, C - 0.112)))
+    s = Field(np.minimum(np.minimum(elbow, wrist), shoulder) - 0.09, np.maximum(np.maximum(elbow, wrist), shoulder) + 0.09, 0.003)
+    s.add(tube([shoulder, elbow, wrist - way * 0.012], [0.064, 0.050, 0.031], 0.02))
+    s.keep(half(wrist - way * 0.018, way), 0.002)
+    ob = s.object("Sleeve", 2600)
+    pp.shade_from(ob, s)
+    q.flat(ob, "cloth")
+    ribbed_cuff(q, wrist, way)
+    root = dcm.group("Phone")
+    mat = bpy.data.materials.new("M_Phone")
+    mat["atlas"] = os.path.join(sf.ART, "Textures", "T_St_P_%s.png" % key)
+    one = sf.weld("Holding", q.pieces["Body"] + q.pieces["Hair"], mat)
     one.parent = root
     return root
 
@@ -1033,7 +1147,8 @@ def clear(root):
 
 
 def run(work, job):
-    global LOW, CALM
+    global LOW, CALM, SUN
+    SUN = unit(job.get("sun", LAMP))
     LOW = job.get("low", 0.0)
     CALM = bool(job.get("video"))
     dcm.reset()
@@ -1043,7 +1158,7 @@ def run(work, job):
     size = tuple(job["size"])
     if key == "pt_unknown":
         key = "pt_minjun"
-    p, root, spec = sitting(key)
+    p, root, spec = sitting(key, dict(free=1) if job.get("selfie") else None)
     yaw = job.get("yaw") or spec.get("yaw", (0, 0))
     scale = (spec["head"].get("size", 1.0) if key in who.CAST else spec.get("head", 1.0))
     view = job["view"] * (1 + (scale - 1) * 0.45)
@@ -1061,12 +1176,15 @@ def run(work, job):
         tall = p.stretch[1]
         info = dict(chin=look.pixel((0, -0.075, 0.0)), brow=look.pixel((0, -0.090, 0.128 * tall)), left=look.pixel((-0.064, -0.060, 0.090 * tall)),
                     right=look.pixel((0.064, -0.060, 0.090 * tall)), eye=look.pixel((0, -0.090, 0.102 * tall)))
+        own = job.get("hand", {})
         for i, (x, lean) in enumerate(((-0.066, -13), (0.0, 0), (0.066, 13)), 1):
-            hand = raised_hand(look, x, lean)
+            hand = raised_hand(look, x, lean, **own)
             s = look.shot(True)
             write(os.path.join(cut, "%s_wave%d.png" % (name, i)), s.cut(0, radius, rim))
             clear(hand)
     else:
+        if job.get("selfie"):
+            selfie_phone(look, key)
         write(os.path.join(cut, name + ".png"), look.shot().cut(job.get("frame", 0), radius, rim))
         info = dict(chin=look.pixel((0, -0.075, 0.0)), top=look.pixel((0, -0.050, 0.235 * p.size * getattr(p, "stretch", (1, 1))[1])))
     with open(os.path.join(cut, name + ".json"), "w") as f:

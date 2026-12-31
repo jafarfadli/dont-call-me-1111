@@ -89,6 +89,43 @@ namespace DontCallMe.UI
         }
     }
 
+    /// <summary>
+    /// Chapter 3: what the family finder shows on Mom's phone: a map of that corner of Seoul with a dot on it, whose it
+    /// is, where, and since when it has been silent. Drawn by Tools/ArtGen/story_photos.py.
+    /// </summary>
+    public class StoryMap
+    {
+        /// <summary>The station on the picture, from its upper left corner.</summary>
+        static readonly Vector2 Station = new Vector2(0.522f, 0.505f);
+
+        public VisualElement Root { get; }
+
+        public StoryMap(string title, string who, string where, string status)
+        {
+            Root = UIKit.Div("story-letter-shade");
+            var card = UIKit.Div("story-map");
+            card.Add(UIKit.Text(title, "story-map__title"));
+            var picture = UIKit.Div("story-map__picture");
+            UIKit.SetImage(picture, UISkin.Tex(Loc.Ko ? "st_map_ko" : "st_map"));
+            var dot = UIKit.Div("story-map__dot");
+            dot.style.left = Length.Percent(Station.x * 100f);
+            dot.style.top = Length.Percent(Station.y * 100f);
+            picture.Add(dot);
+            card.Add(picture);
+            var foot = UIKit.Div("story-map__foot");
+            foot.Add(UIKit.Icon("pt_st_siwoo", "story-map__face"));
+            var words = UIKit.Div("story-map__words");
+            words.Add(UIKit.Text(who, "story-map__who"));
+            words.Add(UIKit.Text(where, "story-map__where"));
+            words.Add(UIKit.Text(status, "story-map__status"));
+            foot.Add(words);
+            card.Add(foot);
+            card.Add(UIKit.Text(Loc.T("Space  go on"), "story-letter__hint"));
+            Root.Add(card);
+            Root.schedule.Execute(() => card.AddToClassList("story-letter--in")).ExecuteLater(30);
+        }
+    }
+
     /// <summary>The door's peephole before his eye: the corridor in a small round glass, and black around it.</summary>
     public class StoryPeephole
     {

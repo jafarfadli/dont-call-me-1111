@@ -5,14 +5,14 @@ using UnityEngine;
 namespace DontCallMe.Story
 {
     /// <summary>Where a beat of the chapter happens, and when: the same kitchen and plant look different later in the day.</summary>
-    public enum StoryPlace { Home, Plant, Break, PlantLate, Bus, Night, BusMorning, Motel, MotelDusk, MotelNight, Hospital }
+    public enum StoryPlace { Home, Plant, Break, PlantLate, Bus, Night, BusMorning, Motel, MotelDusk, MotelNight, Hospital, Car, Station }
 
     /// <summary>
     /// The Story scene's stage. It holds the sets (the family's kitchen, the juice plant, its break
-    /// room, the bus; since chapter 2 the motel and the hospital) on the same spot, shows one at a time with that hour's
+    /// room, the bus; since chapter 2 the motel and the hospital, since chapter 3 a car and a station) on the same spot, shows one at a time with that hour's
     /// things (objects named DAY_, LATE_ and NIGHT_) and light, and runs what moves in them: the bottles on
     /// the line, the city past the bus windows, the TV, Dad's watch. What only the motel and the hospital have is in
-    /// StoryStage.Motel.cs. Places are found by the MARK_ empties the models carry
+    /// StoryStage.Motel.cs, the car and the station in StoryStage.Station.cs. Places are found by the MARK_ empties the models carry
     /// (Tools/ArtGen/blender/story_sets.py).
     /// </summary>
     public partial class StoryStage : MonoBehaviour
@@ -122,6 +122,22 @@ namespace DontCallMe.Story
                 sky = new Color(0.4f, 0.46f, 0.54f), side = new Color(0.38f, 0.45f, 0.51f), ground = new Color(0.31f, 0.36f, 0.41f), contact = 0.36f,
                 background = new Color(0.05f, 0.07f, 0.13f),
             },
+            // Ten to three in December: the sun stands low ahead of them, on the right.
+            [StoryPlace.Car] = new Mood
+            {
+                sunDirection = new Vector3(-0.62f, -0.5f, 0.6f), sun = new Color(1f, 0.86f, 0.64f), sunIntensity = 1.2f,
+                fillDirection = new Vector3(-0.7f, -0.5f, -0.3f), fill = new Color(0.84f, 0.91f, 1f), fillIntensity = 0.36f,
+                sky = new Color(0.56f, 0.61f, 0.7f), side = new Color(0.53f, 0.55f, 0.62f), ground = new Color(0.44f, 0.41f, 0.42f), contact = 0.3f,
+                background = new Color(0.8f, 0.84f, 0.88f),
+            },
+            // The last hour of sun comes in at the glass front, all the way to the gates.
+            [StoryPlace.Station] = new Mood
+            {
+                sunDirection = new Vector3(0.88f, -0.34f, 0.3f), sun = new Color(1f, 0.74f, 0.46f), sunIntensity = 1.3f,
+                fillDirection = new Vector3(0.35f, -0.85f, 0.4f), fill = new Color(0.95f, 0.97f, 1f), fillIntensity = 0.36f,
+                sky = new Color(0.58f, 0.58f, 0.64f), side = new Color(0.55f, 0.53f, 0.57f), ground = new Color(0.47f, 0.42f, 0.41f), contact = 0.42f,
+                background = new Color(0.86f, 0.74f, 0.6f),
+            },
         };
 
         public static readonly string[] Hours = { "DAY_", "LATE_", "NIGHT_" };
@@ -223,7 +239,7 @@ namespace DontCallMe.Story
                 return;
             ready = true;
             block = new MaterialPropertyBlock();
-            foreach (var set in new[] { home, plant, breakRoom, bus, motel, hospital })
+            foreach (var set in new[] { home, plant, breakRoom, bus, motel, hospital, car, station })
             {
                 if (set == null)
                     continue;
@@ -268,6 +284,7 @@ namespace DontCallMe.Story
             entry = Find("NIGHT_EntryLight")?.GetComponent<Light>();
             siren = Find("NIGHT_SirenLight")?.GetComponent<Light>();
             PrepareMotel();
+            PrepareStation();
         }
 
         /// <summary>The kitchen at the end: Mom on the floor and Arin kneeling behind her, both in the picture
@@ -346,6 +363,10 @@ namespace DontCallMe.Story
                 motel.SetActive(InMotel);
             if (hospital != null)
                 hospital.SetActive(place == StoryPlace.Hospital);
+            if (car != null)
+                car.SetActive(place == StoryPlace.Car);
+            if (station != null)
+                station.SetActive(place == StoryPlace.Station);
             string hour = place switch
             {
                 StoryPlace.PlantLate or StoryPlace.MotelDusk => "LATE_",
@@ -370,6 +391,7 @@ namespace DontCallMe.Story
                     LayMom(Mark("mom_down"), 30f);
             }
             ResetMotel();
+            ResetStation();
             LineRunning = place != StoryPlace.PlantLate;
             line = lineSpeed = LineRunning ? 1f : 0f;
             BusSpeed = 1f;
@@ -393,7 +415,7 @@ namespace DontCallMe.Story
             if (view != null)
             {
                 view.Background = m.background;
-                view.Rumble = place == StoryPlace.Bus || place == StoryPlace.BusMorning ? 1f : 0f;
+                view.Rumble = place == StoryPlace.Bus || place == StoryPlace.BusMorning ? 1f : place == StoryPlace.Car ? 0.45f : 0f;
             }
         }
 
@@ -418,7 +440,11 @@ namespace DontCallMe.Story
         }
 
         /// <summary>Somebody throws the front door open: it hits the wall of the landing and comes back a little.</summary>
-        public void OpenDoor(bool instant = false) => doorTime = instant ? 10f : 0f;
+        public void OpenDoor(bool instant = false)
+        {
+            doorSlow = false;
+            doorTime = instant ? 10f : 0f;
+        }
 
         /// <summary>The light over the entry, which comes on by itself for whoever steps in, and goes out again.</summary>
         public void SetEntryLight(bool on) => entryOn = on;
@@ -461,7 +487,7 @@ namespace DontCallMe.Story
                 doorTime += dt;
                 float t = doorTime / DoorBlow;
                 float after = Mathf.Max(0f, doorTime - DoorBlow);
-                Door(t < 1f ? Mathf.Pow(t, 1.7f) : 1f - 0.09f * Mathf.Abs(Mathf.Sin(after * 5.5f)) * Mathf.Exp(-after * 3.2f));
+                Door(doorSlow ? DoorAjar * Mathf.SmoothStep(0f, 1f, doorTime / DoorSeconds) : t < 1f ? Mathf.Pow(t, 1.7f) : 1f - 0.09f * Mathf.Abs(Mathf.Sin(after * 5.5f)) * Mathf.Exp(-after * 3.2f));
             }
             if (Frozen)
                 return;
@@ -529,6 +555,7 @@ namespace DontCallMe.Story
                 TickNight(dt);
             TickSlide(dt);
             TickMotel(dt);
+            TickStation(dt);
             if (momDown != null && momDown.activeSelf)
             {
                 // She breathes, faintly.

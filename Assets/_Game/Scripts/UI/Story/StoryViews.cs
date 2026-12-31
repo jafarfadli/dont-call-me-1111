@@ -474,18 +474,18 @@ namespace DontCallMe.UI
         readonly List<Button> rows = new List<Button>();
         readonly Label about;
         readonly Label note;
-        readonly bool playedFirst;
+        readonly Func<int, bool> played;
 
-        /// <param name="playedFirst">Chapter 1 was finished on this computer: chapter 2 goes on from how it went.</param>
+        /// <param name="played">Whether a chapter was finished on this computer: the next one goes on from how it went.</param>
         /// <param name="onPick">Another chapter was picked.</param>
-        public StoryStartCard(int chapter, bool playedFirst, Action<int> onPick, Action onStart, Action onMenu)
+        public StoryStartCard(int chapter, Func<int, bool> played, Action<int> onPick, Action onStart, Action onMenu)
         {
-            this.playedFirst = playedFirst;
+            this.played = played;
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper", "story-card");
             box.Add(UIKit.Text(Loc.T("STORY"), "section"));
             var list = UIKit.Div("story-chapters");
-            foreach (var (number, title) in new[] { (1, Loc.T("Payday")), (2, Loc.T("Stay on the line")) })
+            foreach (var (number, title) in new[] { (1, Loc.T("Payday")), (2, Loc.T("Stay on the line")), (3, Loc.T("Hyung, it's me")) })
             {
                 var row = new Button(() =>
                 {
@@ -522,11 +522,15 @@ namespace DontCallMe.UI
         {
             for (int i = 0; i < rows.Count; i++)
                 rows[i].EnableInClassList("story-chapter--on", i == chapter - 1);
-            about.text = LineBreaks.KeepTogether(chapter == 2
-                ? playedFirst ? Loc.T("The same Friday, and Doyun remembers it. It goes on from how your chapter 1 ended.")
-                              : Loc.T("The same Friday, and Doyun remembers it. Better after chapter 1: what you do there comes back here.")
-                : Loc.T("Doyun is 25 and the only one bringing money home. Today is payday."));
-            note.text = Loc.T(chapter == 2 ? "About 20 minutes, with sound." : "About 15 minutes, with sound.");
+            about.text = LineBreaks.KeepTogether(chapter switch
+            {
+                2 => played(1) ? Loc.T("The same Friday, and Doyun remembers it. It goes on from how your chapter 1 ended.")
+                               : Loc.T("The same Friday, and Doyun remembers it. Better after chapter 1: what you do there comes back here."),
+                3 => played(2) ? Loc.T("Half past twelve, on the same Friday. It goes on from how your chapter 2 ended.")
+                               : Loc.T("Half past twelve, on the same Friday. Better after chapter 2: what you do there comes back here."),
+                _ => Loc.T("Doyun is 25 and the only one bringing money home. Today is payday."),
+            });
+            note.text = Loc.T(chapter == 1 ? "About 15 minutes, with sound." : "About 20 minutes, with sound.");
         }
     }
 
@@ -537,7 +541,8 @@ namespace DontCallMe.UI
 
         /// <param name="stats">How the day went: each with what it was, how it ended and why.</param>
         /// <param name="next">Goes on to the next chapter; null when there is none yet.</param>
-        public StoryEndCard(string chapter, string title, string words, IReadOnlyList<(string label, string value, string why)> stats, Func<bool> save, Action again, Action menu, Action next = null)
+        /// <param name="number">The next chapter's.</param>
+        public StoryEndCard(string chapter, string title, string words, IReadOnlyList<(string label, string value, string why)> stats, Func<bool> save, Action again, Action menu, Action next = null, int number = 2)
         {
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper", "story-card", "story-end");
@@ -559,7 +564,7 @@ namespace DontCallMe.UI
             buttons.Add(UIKit.SaveBtn(Loc.T("Save results"), save, "btn--blue"));
             buttons.Add(UIKit.Btn(Loc.T("Play again"), again, next == null ? "btn--green" : null));
             if (next != null)
-                buttons.Add(UIKit.Btn(Loc.T("Chapter 2"), next, "btn--green"));
+                buttons.Add(UIKit.Btn(Loc.F("Chapter {0}", number), next, "btn--green"));
             box.Add(buttons);
             Root.Add(box);
         }

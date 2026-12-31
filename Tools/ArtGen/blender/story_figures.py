@@ -1,11 +1,12 @@
 """The people of the Story in 3D: Siwoo, Mom (standing, and on the kitchen floor), Manager Oh, Taemin, Arin, and three
 passengers seen from behind on the bus.
 
-    Blender -b --python story_figures.py -- siwoo [--preview DIR] [--export]
+    Blender -b --python story_figures.py -- siwoo [--preview DIR] [--back DIR] [--export]
 
 Each is exported to Assets/_Game/Art/Story/Models/SM_St_P_<key>.fbx with the objects Body, Head (an empty at the top of
 the neck), Head/Face and Head/Hair. The pictures they wear are drawn by ../story_faces.py (run it first).
 """
+import importlib
 import math
 import os
 import random
@@ -57,9 +58,9 @@ class Person:
         self.pieces[group].append(ob)
         return ob
 
-    def drawn(self, ob, garment, group="Body", part=None, on=None):
+    def drawn(self, ob, garment, group="Body", part=None, on=None, plain_back=False):
         """The garment's drawing, laid on from the front; plain where the cloth stands away from the field `on`
-        (a sleeve in front of the chest)."""
+        (a sleeve in front of the chest), and behind with `plain_back` (else the buttons go right through him)."""
         vi, co = corners(ob.data)
         g = self.look["clothes"][garment]
         x0, z0, w, h = g["window"]
@@ -70,6 +71,10 @@ class Person:
             c = np.empty(len(ob.data.polygons) * 3)
             ob.data.polygons.foreach_get("center", c)
             uv[(on.at(c.reshape(-1, 3)) > 0.012)[loop_faces(ob.data)]] = cast.colour_uv(self.key, g["colour"])
+        if plain_back:
+            n = np.empty(len(ob.data.polygons) * 3)
+            ob.data.polygons.foreach_get("normal", n)
+            uv[(n.reshape(-1, 3)[:, 1] > 0.12)[loop_faces(ob.data)]] = cast.colour_uv(self.key, g["colour"])
         wear(ob, uv, part if part is not None else self.part())
         self.pieces[group].append(ob)
         return ob
@@ -126,7 +131,7 @@ class Person:
             mat = bpy.data.materials.new("M_St_P_%s_%s" % (self.key, name))
             mat["atlas"] = picture
             out[name] = ob = weld(name, obs, mat)
-            if name in ("Body", "Screen") or head is None:
+            if name in ("Body", "Screen", "Envelope", "Phone") or head is None:
                 ob.parent = root
             else:
                 ob.data.transform(Matrix.Translation(-self.pivot))
@@ -574,7 +579,7 @@ def mom(p):
         shell.add(tube([(sd * 0.062, 0.018, c - 0.066), shoulder], [0.028, 0.047], 0.01), 0.03)
     ob = f.object("Cardigan", 4200)
     shade_from(ob, f, 1.6)
-    p.drawn(ob, "cardigan", on=shell)
+    p.drawn(ob, "cardigan", on=shell, plain_back=True)
     collar(p, shell, (0, 0.008, c - 0.034), (0.050, 0.049), "blouse", spread=0.040, drop=0.040, stand=0.012, meet=0.006)
     for sd in (-1, 1):
         # A band along the front edges, wide enough to cover them.
@@ -719,7 +724,7 @@ def taemin(p):
     f.cut(prism([(0.050, c + 0.03), (0.034, c - 0.050), (0.0, c - 0.104), (-0.034, c - 0.050), (-0.050, c + 0.03)], -0.30, 0.0), 0.002)
     ob = f.object("Shirt", 4600)
     shade_from(ob, f, 1.6)
-    p.drawn(ob, "shirt", on=body)
+    p.drawn(ob, "shirt", on=body, plain_back=True)
     skin = Field((-0.10, -0.20, c - 0.15), (0.10, 0.12, c + 0.0), 0.004)
     skin.add(trunk("m", p.chin, low=-0.140, wide=-0.004))
     ob = skin.object("Throat", 300)
@@ -2073,6 +2078,9 @@ WRIST_EYE = (0.0, -0.11, 0.33)
 
 PEOPLE = {"siwoo": siwoo, "mom": mom, "mom_down": mom_down, "oh": oh, "taemin": taemin, "arin": arin, "arin_door": arin_door, "riders": riders,
           "hayoung": hayoung, "boy": boy, "mom_seat": mom_seat, "arin_seat": arin_seat, "wrist": wrist}
+# Chapter 3's people are in files of their own: {key: file}; each file has a function by the key's name, and may have
+# SHOTS = {key: (light, shots)} for the preview.
+APART = {"seo_seat": "figures_seo_ryu", "ryu": "figures_seo_ryu", "lee": "figures_station", "siwoo_out": "figures_station", "crowd": "figures_station"}
 
 
 # ---------------------------------------------------------------- build, look, export
@@ -2083,6 +2091,11 @@ LEAN = {"hayoung": 0.66, "boy": 0.78, "mom_seat": 0.64, "arin_seat": 0.60}
 
 
 def build(key):
+    if key in APART:
+        module = importlib.import_module(APART[key])
+        PEOPLE[key] = getattr(module, key)
+        LEAN.update(getattr(module, "LEAN", {}))
+        STAND.update(getattr(module, "STAND", {}))
     p = Person(key)
     whole = Field.object
     if key in LEAN:
@@ -2109,7 +2122,7 @@ STAND = {"siwoo": ((1.72, 0.10), "HOME", 1.72), "mom": ((1.42, 1.70), "HOME", 2.
          "hayoung": ((0, 1), "HOME", 1.8), "boy": ((0, 1), "PLANT", 1.8), "mom_seat": ((0, 1), "HOME", 1.7), "arin_seat": ((0, 1), "PLANT", 1.2)}
 
 
-def preview(key, p, folder):
+def preview(key, p, folder, back=False):
     import ink_preview as ink
     os.makedirs(folder, exist_ok=True)
     z = p.chin[2] + 0.10
@@ -2167,10 +2180,18 @@ def preview(key, p, folder):
             "whole": ((0, -2.6, 1.2), (0, 0, 0.8), 40, (640, 1080)),
         }
         bpy.context.view_layer.update()
+    if key in APART:
+        own = getattr(sys.modules[APART[key]], "SHOTS", {}).get(key)
+        if own:
+            light, shots = own
+    if back:
+        shots = {"back": ((0.3, 1.9, 1.5), (0, 0, z - 0.25), 50, (720, 810))}
     made = []
     for name, (at, to, fov, size) in shots.items():
         shot = ink.Shot(at, to, fov, size, sun=light["sun"][0])
         made.append(shot.save(os.path.join(folder, "%s_%s.png" % (key, name)), light))
+    if back:
+        return
     ink.sheet(made[1:] if key == "mom_down" else made[:3], os.path.join(folder, "%s_sheet.png" % key), 3)
 
 
@@ -2181,6 +2202,9 @@ if __name__ == "__main__":
     p, root, parts = build(key)
     if "--preview" in argv:
         preview(key, p, argv[argv.index("--preview") + 1])
+    if "--back" in argv:
+        # Only from behind: where the Story walks past somebody.
+        preview(key, p, argv[argv.index("--back") + 1], back=True)
     if "--export" in argv:
         path = os.path.join(ART, "Models", "SM_St_P_%s.fbx" % key)
         dcm.export_fbx(path, root)

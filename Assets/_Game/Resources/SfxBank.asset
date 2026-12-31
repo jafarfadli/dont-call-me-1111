@@ -259,6 +259,21 @@ MonoBehaviour:
     - {fileID: 8300000, guid: f0b2cf52c6c4042e793c106904a0ad56, type: 3}
     gain: 0.208
     pitchJitter: 0
+  - name: car_ride
+    clips:
+    - {fileID: 8300000, guid: 0e2fc8d3f889749239371190a47fee6b, type: 3}
+    gain: 0.211
+    pitchJitter: 0
+  - name: station_hall
+    clips:
+    - {fileID: 8300000, guid: 74d408f0340e648dda7444499cd6df01, type: 3}
+    gain: 0.221
+    pitchJitter: 0
+  - name: locker_door
+    clips:
+    - {fileID: 8300000, guid: 4c6368c9d52584eaa8daa8db437ef039, type: 3}
+    gain: 1.475
+    pitchJitter: 0.02
   - name: clue
     clips:
     - {fileID: 8300000, guid: dc6ac0c294098472582ab18def1f7c84, type: 3}

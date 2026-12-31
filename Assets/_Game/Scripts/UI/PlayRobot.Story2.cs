@@ -59,10 +59,16 @@ namespace DontCallMe.UI
         IEnumerator Story2(string name)
         {
             var way = Ways[name];
-            var plan = way.plan.Split(' ').Select(p => p.Split('=')).ToDictionary(p => p[0], p => new Queue<string>(p[1].Split(',')));
             StoryPast.Force = way.past.Length > 0 ? way.past : "played";
             StoryDirector.ForceLoanReal = way.loanReal;
             StoryDirector.ChapterNow = 2;
+            yield return ByPlan(way.plan);
+        }
+
+        /// <summary>Plays the chapter that is up to its end, answering as the plan says.</summary>
+        IEnumerator ByPlan(string words)
+        {
+            var plan = words.Split(' ').Select(p => p.Split('=')).ToDictionary(p => p[0], p => new Queue<string>(p[1].Split(',')));
             SceneFlow.StartStory();
             yield return null;
             yield return Until(() => StoryDirector.Current != null && StoryDirector.Current.State.Length > 0, 20f, "the Story");
@@ -85,7 +91,7 @@ namespace DontCallMe.UI
                 float age = Time.realtimeSinceStartup - since;
                 var parts = state.Split(':');
                 string kind = parts[0], call = string.Join(":", parts.Take(2)), id = parts.Length > 2 ? parts[2] : "";
-                float settle = kind == "say" ? 0f : kind == "beat" || kind == "message" ? 0.7f : kind == "look" || kind == "search" ? 1.4f : 1f;
+                float settle = kind == "say" ? 0f : state.StartsWith("recovery:dial") ? 2.6f : kind == "beat" || kind == "message" ? 0.7f : kind == "look" || kind == "search" ? 1.4f : 1f;
                 if (age < settle)
                 {
                     yield return null;
@@ -133,8 +139,14 @@ namespace DontCallMe.UI
                         }
                         break;
                     case "look":
-                        story.Visit(Next(state, parts[1] == "lift" ? "304" : parts[1] == "20" ? "door" : "wait"));
+                        story.Visit(Next(state, parts[1] == "lift" ? "304" : parts[1] == "20" ? "door" : parts[1] == "hall" ? "lockers" : "wait"));
                         yield return Wait(0.8f);
+                        break;
+                    case "recovery" when call != "recovery:dial" && call != "recovery:ended":
+                        // Whoever the plan has called, one after the other; then it is done.
+                        string rung = Next("recovery", "");
+                        yield return Tap(rung.Length > 0 ? Key.Digit1 + int.Parse(rung) : Key.Enter);
+                        yield return Wait(0.4f);
                         break;
                     case "search" when call == "search:dial":
                         yield return Tap(Key.Space);
@@ -164,7 +176,7 @@ namespace DontCallMe.UI
                 }
                 yield return Wait(0.15f);
             }
-            Report($"TIMEOUT {part} the end of chapter 2 (at {last})");
+            Report($"TIMEOUT {part} the end of chapter {StoryDirector.ChapterNow} (at {last})");
             yield return Shot("stuck", 0.2f);
         }
     }

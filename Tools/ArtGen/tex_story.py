@@ -317,7 +317,8 @@ def microwave(w, h):
     cv.rect(32, 36, 252, h - 36, fill=hexc("3E3A3E"))
     cv.poly([(60, 36), (110, 36), (52, h - 36), (32, h - 36), (32, 100)], fill=hexc("4A464C"))
     cv.rect(290, 24, w - 16, 66, fill=hexc("16241E"))
-    cv.text((330, 45), "12:30", bold(cv, 28), hexc("7CE08A"), anchor="mm")
+    # Nobody has set its clock.
+    cv.text((330, 45), "--:--", bold(cv, 28), hexc("7CE08A"), anchor="mm")
     for r in range(4):
         for c in range(3):
             cv.rect(292 + c * 27, 82 + r * 28, 312 + c * 27, 102 + r * 28, fill=hexc("8A857A"))

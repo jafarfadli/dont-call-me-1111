@@ -9,6 +9,7 @@ paid plan (commercial use allowed); the earshot sounds are made in code by the o
 | `body_fall.wav` | Freesound via Openverse — Body fall_04.wav (deleted_user_2104797) https://freesound.org/people/deleted_user_2104797/sounds/346692 (the fall in the Story's kitchen) | CC0 1.0 |
 | `bus_ride.wav` | Freesound via Openverse — VEHBus_FieldRecording_Cinematis_Vol2_Bus2_Freebie (guidofm) https://freesound.org/people/guidofm/sounds/773535, 50-64.6 s looped (the Story's bus) | CC0 1.0 |
 | `call_in.wav` | earshot sound bank, mixed by Tools/Audio/stingers.py: pro_impact/short D2, pro_sub_drop/low D1, mallet/glock D6, mallet/glock Eb6 (a call starts ringing) | made in code by the owner's earshot tool |
+| `car_ride.wav` | Freesound: Car Interior 1 (callmethefoo) https://freesound.org/people/callmethefoo/sounds/744442: 4-60 s, 45-4200 Hz, about 22 s of it looped (Ms. Seo's car) | CC0 1.0 |
 | `chair_1.wav` | ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan — chair_a.mp3 — prompt: "A wooden desk chair creaking as a person sits down on it, close-up foley, quiet room" | ElevenLabs Terms, paid plan: commercial use allowed |
 | `chair_2.wav` | ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan — chair_b.mp3 — prompt: "An office chair creaks and squeaks once as someone stands up, close-up foley" | ElevenLabs Terms, paid plan: commercial use allowed |
 | `chair_fall.wav` | Freesound via Openverse — Wooden chair falls on the ground (Janijs) https://freesound.org/people/Janijs/sounds/686712: 4.18-5.15 s (the chair by the table, before Mom's fall) | CC0 1.0 |
@@ -44,6 +45,7 @@ paid plan (commercial use allowed); the earshot sounds are made in code by the o
 | `kitchen.wav` | Freesound: Kitchen Ambience (brunoboselli) https://freesound.org/people/brunoboselli/sounds/512511: 19.95-45.95 s, 110-6500 Hz, its loudest knocks softened (Mom at the stove at 06:40) | CC0 1.0 |
 | `knees.wav` | Freesound via Openverse — Body fall_04.wav (deleted_user_2104797) https://freesound.org/people/deleted_user_2104797/sounds/346692: the first 0.34 s, faster and darker | CC0 1.0 |
 | `knock.wav` | Freesound: Knocking Knock on a Door (deleted_user_7146007) https://freesound.org/people/deleted_user_7146007/sounds/383761: 0.73-1.93 s | CC0 1.0 |
+| `locker_door.wav` | Freesound: LockerOpenClose.wav (ehohnke) https://freesound.org/people/ehohnke/sounds/242227: 13.13-14.95 s (locker 17) | CC0 1.0 |
 | `monitor_beep.wav` | Tools/Audio/motel_sounds.py: a sine tone made in code | made in code |
 | `motel_door_close.wav` | Freesound: Wooden door 1, opening and closing with different speeds and articulations (Pfannkuchn) https://freesound.org/people/Pfannkuchn/sounds/342873: 9.1-9.95 s | CC0 1.0 |
 | `motel_door_open.wav` | Freesound: Wooden door 1, opening and closing with different speeds and articulations (Pfannkuchn) https://freesound.org/people/Pfannkuchn/sounds/342873: 13.86-15.1 s | CC0 1.0 |
@@ -70,6 +72,7 @@ paid plan (commercial use allowed); the earshot sounds are made in code by the o
 | `stamp_2.wav` | ElevenLabs Sound Effects (sound-generation API), made 2026-12-17 on the owner's Starter plan — stamp_c.mp3 — prompt: "Rubber stamp foley: a hand presses an office rubber stamp down hard on paper lying on a wooden desk, one dull thud" | ElevenLabs Terms, paid plan: commercial use allowed |
 | `stamp_false.wav` | earshot sound bank, mixed by Tools/Audio/stingers.py: mallet/marimba A4, mallet/glock F5, mallet/marimba D4, mallet/glock D5 (a claim stamped FALSE) | made in code by the owner's earshot tool |
 | `stamp_true.wav` | earshot sound bank, mixed by Tools/Audio/stingers.py: mallet/marimba D5, mallet/glock A5, mallet/glock D6 (a claim stamped TRUE) | made in code by the owner's earshot tool |
+| `station_hall.wav` | Freesound: EustonStation_ST.wav (habbis92) https://freesound.org/people/habbis92/sounds/256626: 19.6-47.2 s, 110-2600 Hz, in the echo of a hall, about 20 s of it looped (Yeongdeungpo Station) | CC0 1.0 |
 | `train_pass.wav` | Freesound: Train Passing R-L.wav (acollier123) https://freesound.org/people/acollier123/sounds/568483; Freesound: kitchen shaking from train passing.wav (vestibule-door) https://freesound.org/people/vestibule-door/sounds/669023: the train below 2.4 kHz, the rattle of a room above 500 Hz | CC0 1.0 |
 | `ui_tap_1.wav` | earshot sound bank: fit/land.light/finger_phone | made in code by the owner's earshot tool (fit/ sounds are fitted as code from CC0 recordings) |
 | `ui_tap_2.wav` | earshot sound bank: fit/land.light/finger_phone | made in code by the owner's earshot tool (fit/ sounds are fitted as code from CC0 recordings) |

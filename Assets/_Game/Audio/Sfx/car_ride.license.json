@@ -1,0 +1,16 @@
+{
+ "file": "car_ride.wav",
+ "made_by": "Tools/Audio/station_sounds.py",
+ "note": "4-60 s, 45-4200 Hz, about 22 s of it looped (Ms. Seo's car)",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "Car Interior 1",
+   "creator": "callmethefoo",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/callmethefoo/sounds/744442"
+  }
+ ],
+ "length_ms": 21339
+}

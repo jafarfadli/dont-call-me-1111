@@ -51,7 +51,7 @@ Material:
     - _InkId: 0.31496063
     - _LightLimit: 1.25
     - _LightSoftness: 0.03
-    - _LightThreshold: 0
+    - _LightThreshold: -0.2
     - _PartIds: 1
     - _RimSize: 0.25
     - _ShadeFloor: 0

@@ -105,7 +105,8 @@ namespace DontCallMe.Story
                     boxWanted = false;
                     if (!lookedEnough)
                     {
-                        view.Move(stage.Mark(eye), stage.Mark(target), 0.9f, 62f);
+                        // Back again, and no faster than one runs.
+                        view.Move(stage.Mark(eye), stage.Mark(target), Mathf.Clamp(Vector3.Distance(view.transform.position, stage.Mark(eye)) / 4.5f, 0.9f, 2.2f), 62f);
                         view.AllRound = true;
                         for (int i = 0; i < spots.Length; i++)
                             Offer(spots[i], !spots[i].quiet);
@@ -262,12 +263,15 @@ namespace DontCallMe.Story
             chats.AddThread(new ChatThread { id = id, title = title, avatar = avatar, messages = new List<ChatMessage>() });
 
         /// <summary>Nuri Card Care is on his phone now, and with it a contact he never added.</summary>
-        void InstallCare()
+        /// <param name="aloud">He installs it now; false: it has been there since the morning.</param>
+        void InstallCare(bool aloud = true)
         {
             flags["app"] = true;
             care = new CareApp();
             ui.PhoneView.Install(care);
             ui.Phone.contacts.Add(new Contact { name = L("Prosecutors' Office", "검찰청"), number = StoryContent.ChaMasked, portrait = "av_st_police", memo = L("Added today by Nuri Card Care", "오늘 누리카드 케어가 추가함") });
+            if (!aloud)
+                return;
             ui.Toast("app_care", Loc.T("Nuri Card Care"), L("Installed. You are protected.", "설치되었습니다. 안전하게 보호됩니다."));
             Sfx.Play(Sfx.Success, 0.5f);
         }

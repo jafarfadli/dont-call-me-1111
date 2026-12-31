@@ -191,6 +191,18 @@
   {
    "name": "monitor_beep",
    "gain": 0.291
+  },
+  {
+   "name": "car_ride",
+   "gain": 0.211
+  },
+  {
+   "name": "station_hall",
+   "gain": 0.221
+  },
+  {
+   "name": "locker_door",
+   "gain": 1.475
   }
  ]
 }

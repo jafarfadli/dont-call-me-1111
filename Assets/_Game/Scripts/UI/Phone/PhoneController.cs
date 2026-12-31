@@ -130,6 +130,16 @@ namespace DontCallMe.UI
             Home.Add(app);
         }
 
+        /// <summary>Takes an app off the phone again.</summary>
+        public void Remove(PhoneApp app)
+        {
+            if (app == null || !Apps.Remove(app))
+                return;
+            if (opened == app)
+                GoHome();
+            Home.Remove(app);
+        }
+
         static VisualElement StatusBar(out Label time)
         {
             var status = UIKit.Div("status");
@@ -377,6 +387,14 @@ namespace DontCallMe.UI
         readonly Label clock;
         readonly VisualElement grid;
         readonly Dictionary<PhoneApp, Label> badges = new Dictionary<PhoneApp, Label>();
+
+        /// <summary>An app's icon goes.</summary>
+        public void Remove(PhoneApp app)
+        {
+            if (badges.TryGetValue(app, out var badge))
+                badge.parent.RemoveFromHierarchy();
+            badges.Remove(app);
+        }
 
         public override bool LightStatus => false;
 

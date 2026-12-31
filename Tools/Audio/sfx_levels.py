@@ -87,6 +87,10 @@ TARGETS = {
     "motel_hum": ("motel_hum", 1.0, -40.0),
     "hospital_hum": ("hospital_hum", 1.0, -40.0),
     "monitor_beep": ("monitor_beep", 1.0, -30.0),
+    # Chapter 3 (station_sounds.py): two beds under words, and the locker, close before him.
+    "car_ride": ("car_ride", 1.0, -37.0),
+    "station_hall": ("station_hall", 1.0, -36.0),
+    "locker_door": ("locker_door", 1.0, -23.0),
 }
 
 

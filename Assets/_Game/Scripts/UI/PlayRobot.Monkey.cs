@@ -17,7 +17,7 @@ using UnityEngine.UIElements;
 namespace DontCallMe.UI
 {
     /// <summary>
-    /// The robot as a child at the keyboard: "monkey:title", "monkey:2" (a day), "monkey:training", "monkey:story" and "monkey:story2"
+    /// The robot as a child at the keyboard: "monkey:title", "monkey:2" (a day), "monkey:training", "monkey:story", "monkey:story2" and "monkey:story3"
     /// (its second chapter) click, drag and press keys at random with a real mouse, wherever that leads. ":240" plays for that many seconds and ":240:7"
     /// with another throw of the dice (the same numbers do much the same things again). An error comes with the last things
     /// done before it, and a game in which nothing new shows for a minute is reported as stuck. Put a quick day after it in
@@ -80,9 +80,11 @@ namespace DontCallMe.UI
                     yield return Wait(2.5f);
                     changed = Now;
                 }
-                // Out at the title: a look around there is enough, the title has a monkey of its own.
-                left = where != "title" && place.StartsWith(SceneFlow.Home) ? left == 0f ? Now : left : 0f;
-                if (left > 0f && Now - left > 12f)
+                // Out at the title: a look around there is enough, the title has a monkey of its own. So have the days: out of the
+                // Story it does not stay in one of them.
+                bool story = where.StartsWith("story"), away = where != "title" && place.StartsWith(SceneFlow.Home) || story && !place.StartsWith(SceneFlow.Story);
+                left = away ? left == 0f ? Now : left : 0f;
+                if (left > 0f && Now - left > (story ? 5f : 12f))
                 {
                     left = 0f;
                     Begin(where);
@@ -125,6 +127,11 @@ namespace DontCallMe.UI
                     StoryDirector.ChapterNow = 2;
                     SceneFlow.StartStory();
                     break;
+                case "story3":
+                    StoryPast.ForceSecond = ThirdWays.Values.ElementAt(dice.Next(ThirdWays.Count)).past;
+                    StoryDirector.ChapterNow = 3;
+                    SceneFlow.StartStory();
+                    break;
                 default:
                     SceneFlow.PlayDay(int.Parse(where));
                     break;
@@ -134,11 +141,7 @@ namespace DontCallMe.UI
         /// <summary>Called every frame: the mouse needs a camera of the picture's shape, and a game that is not paused runs fast.</summary>
         void KeepMonkey()
         {
-            if (!monkey)
-                return;
-            if (Camera.main != null)
-                Camera.main.aspect = width / (float)height;
-            if (Time.timeScale == 1f)
+            if (monkey && Time.timeScale == 1f)
                 Time.timeScale = MonkeySpeed;
         }
 

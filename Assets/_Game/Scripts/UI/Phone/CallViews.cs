@@ -113,7 +113,7 @@ namespace DontCallMe.UI
                 Video = new VideoFeed(video);
                 call.Add(Video.Root);
                 var self = UIKit.Div("video__self");
-                UIKit.SetImage(self, UISkin.Tex("pt_jiwoo"));
+                UIKit.SetImage(self, UISkin.Tex(phone.UI.Transcript.PlayerPortrait));
                 self.pickingMode = PickingMode.Ignore;
                 call.Add(self);
                 moments = UIKit.Div("video__moments");

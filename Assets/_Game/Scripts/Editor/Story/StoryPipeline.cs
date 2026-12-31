@@ -42,17 +42,21 @@ namespace DontCallMe.Editor.Story
         const string VoiceBankPath = "Assets/_Game/Data/StoryVoiceBank.asset";
         public const string ScenePath = "Assets/_Game/Scenes/Story.unity";
 
-        static readonly string[] Sets = { "Home", "Plant", "Break", "Bus", "Motel", "Hospital" };
+        static readonly string[] Sets = { "Home", "Plant", "Break", "Bus", "Motel", "Hospital", "Car", "Station" };
 
         /// <summary>The people's models: the cast, Arin as she stands in the door at night, Mom as she lies on the floor, and the passengers of the
         /// night bus; for chapter 2 the girl from room 305, the boy who collects the cards, Mom on the motel's bed, Arin on the
-        /// hospital's bench, and Doyun's own arm with the watch.</summary>
-        static readonly string[] People = { "siwoo", "mom", "oh", "taemin", "arin", "arin_door", "mom_down", "riders", "hayoung", "boy", "mom_seat", "arin_seat", "wrist" };
-        static readonly string[] Tiling = { "T_St_City", "T_St_CityMorning", "T_St_Tiles", "T_St_Wallpaper", "T_St_Seat", "T_St_Quilt", "T_St_MotelWall", "T_St_Carpet", "T_St_Satin", "T_St_Monitor" };
+        /// hospital's bench, and Doyun's own arm with the watch; for chapter 3 Ms. Seo at the wheel, Siwoo in his school coat,
+        /// the old lady at the station, the people who wait there, and the man at the door.</summary>
+        static readonly string[] People = { "siwoo", "mom", "oh", "taemin", "arin", "arin_door", "mom_down", "riders", "hayoung", "boy", "mom_seat", "arin_seat", "wrist",
+            "seo_seat", "siwoo_out", "lee", "crowd", "ryu" };
+        static readonly string[] Tiling = { "T_St_City", "T_St_CityMorning", "T_St_Tiles", "T_St_Wallpaper", "T_St_Seat", "T_St_Quilt", "T_St_MotelWall", "T_St_Carpet", "T_St_Satin", "T_St_Monitor",
+            "T_St_CarCity", "T_St_Terrazzo", "T_St_StnTileLow", "T_St_StnTileUp", "T_St_StnTileOchre" };
 
         /// <summary>Parts that move, change or are picked up: never joined with the others (MergeStatics).</summary>
         static readonly string[] Moving = { "Conveyor_Bottles", "PROP_", "City_", "Bus_Road", "TV_Screen", "DAY_Chair_South", "NIGHT_Chair_Fallen", "NIGHT_Phone", "Watch_", "Passenger_", "DOOR_",
-            "CHAIN_", "GLOW_", "CURTAIN_", "TRAIN_", "MONITOR_", "CLOCK304_", "CLOCK305_", "CLOCKL_", "CLOCKH_", "STOOL304", "Innkeeper" };
+            "CHAIN_", "GLOW_", "CURTAIN_", "TRAIN_", "MONITOR_", "CLOCK304_", "CLOCK305_", "CLOCKL_", "CLOCKH_", "CLOCKB_", "STOOL304", "Innkeeper",
+            "WHEEL_", "FRESH_", "NAV_", "Car_Road", "BOARD_", "CLOCKS_", "Crowd_", "Landing_View" };
 
         /// <summary>Where the still face, the shut eyes and the two open mouths lie on a person's picture
         /// (Tools/ArtGen/story_cast.py, FRAMES).</summary>
@@ -105,8 +109,8 @@ namespace DontCallMe.Editor.Story
                 importer.mipmapEnabled = true;
                 importer.filterMode = FilterMode.Trilinear;
                 importer.anisoLevel = tiles ? 8 : 4;
-                // The passengers wear plain colours and are seen from behind.
-                importer.maxTextureSize = name == "T_St_P_riders" ? 512 : 2048;
+                // The passengers and the people at the station wear plain colours and are seen from behind or afar.
+                importer.maxTextureSize = name == "T_St_P_riders" || name == "T_St_P_crowd" ? 512 : 2048;
                 importer.textureCompression = TextureImporterCompression.CompressedHQ;
                 importer.SaveAndReimport();
             }
@@ -198,7 +202,8 @@ namespace DontCallMe.Editor.Story
                 mat.SetTexture("_BaseMap", picture);
                 mat.SetFloat("_HatchStrength", 0f);
                 mat.SetFloat("_DetailStrength", 0f);
-                mat.SetFloat("_LightThreshold", 0f);
+                // The back of a hand lies flat under the lamp: without this a vein throws a blot of shade.
+                mat.SetFloat("_LightThreshold", words[3] == "wrist" ? -0.2f : 0f);
                 mat.SetFloat("_LightSoftness", 0.03f);
                 mat.SetFloat("_Cull", (float)CullMode.Back);
                 mat.SetFloat("_PartIds", 1f);
@@ -247,6 +252,8 @@ namespace DontCallMe.Editor.Story
                         AddSnow(instance.transform);
                     if (set == "Bus")
                         AddPassengers(instance.transform);
+                    if (set == "Station")
+                        AddCrowd(instance.transform);
                     foreach (var t in instance.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("PROP_")).ToList())
                         MakeProp(t.gameObject);
                     MergePipeline.Fill(instance, Moves, Hour);
@@ -325,6 +332,12 @@ namespace DontCallMe.Editor.Story
                     entry.spotAngle = 62f;
                     entry.innerSpotAngle = 44f;
                     entry.transform.rotation = Quaternion.LookRotation(RoomArt.FromBlender(new Vector3(1.52f, -0.93f, 0f)) - entry.transform.position);
+                    // What falls out of the flat on somebody who stands before the open door.
+                    var guest = Point(root, "NIGHT_GuestLight", new Vector3(1.42f, -0.93f, 1.95f), new Color(1f, 0.86f, 0.64f), 0f, 3f);
+                    guest.type = LightType.Spot;
+                    guest.spotAngle = 64f;
+                    guest.innerSpotAngle = 40f;
+                    guest.transform.rotation = Quaternion.LookRotation(RoomArt.FromBlender(new Vector3(2.35f, -0.93f, 1.2f)) - guest.transform.position);
                     Point(root, "NIGHT_SirenLight", new Vector3(-0.36f, 1.45f, 1.7f), new Color(1f, 0.16f, 0.12f), 0f, 4.2f);
                     break;
                 case "Plant":
@@ -350,6 +363,16 @@ namespace DontCallMe.Editor.Story
                     Point(root, "Hosp_Glow0", new Vector3(-0.6f, -0.1f, 2.25f), white, 1f, 7.5f);
                     Point(root, "Hosp_Glow1", new Vector3(4.0f, -0.1f, 2.25f), white, 0.6f, 3.4f);
                     Point(root, "Ward_Glow", new Vector3(-1.2f, 3.2f, 1.25f), warm, 0.8f, 3.6f);
+                    break;
+                case "Car":
+                    // The winter day through the windscreen, on her face and on what lies between the seats.
+                    Point(root, "Car_Glow", new Vector3(0.62f, 0f, 1.28f), new Color(0.93f, 0.96f, 1f), 0.5f, 1.7f);
+                    break;
+                case "Station":
+                    // The hall's tubes, over the lockers, the middle and the gates, and the lamp behind the police window.
+                    foreach (var (name, x, y) in new[] { ("West", -3.6f, 1.2f), ("Middle", 0.8f, 0.6f), ("East", 5f, 0.2f) })
+                        Point(root, "Hall_Glow" + name, new Vector3(x, y, 3.3f), white, 1.1f, 6.5f);
+                    Point(root, "Hall_GlowPhones", new Vector3(1.74f, -3.1f, 2.3f), warm, 0.5f, 2.2f);
                     break;
             }
         }
@@ -438,6 +461,21 @@ namespace DontCallMe.Editor.Story
             Object.DestroyImmediate(all);
         }
 
+        /// <summary>The people who wait at the station: most of them look at the board over the gates.</summary>
+        static void AddCrowd(Transform station)
+        {
+            var all = Person("crowd", null);
+            PrefabUtility.UnpackPrefabInstance(all.transform.GetChild(0).gameObject, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            foreach (var (key, facing) in new[] { ("a", -90f), ("b", -90f), ("c", 0f), ("d", -90f), ("e", -70f), ("f", 180f) })
+            {
+                var mark = station.GetComponentsInChildren<Transform>(true).First(t => t.name == "MARK_crowd_" + key);
+                var p = all.GetComponentsInChildren<Transform>(true).First(t => t.name == "Crowd_" + key);
+                p.SetPositionAndRotation(new Vector3(mark.position.x, 0f, mark.position.z), Quaternion.Euler(0f, facing, 0f) * p.rotation);
+                p.SetParent(station, true);
+            }
+            Object.DestroyImmediate(all);
+        }
+
         static void MakeProp(GameObject go)
         {
             var filters = go.GetComponentsInChildren<MeshFilter>(true);
@@ -491,7 +529,7 @@ namespace DontCallMe.Editor.Story
             foreach (var lang in new[] { Lang.En, Lang.Ko })
             {
                 Loc.Use(lang);
-                spoken.AddRange(StoryContent.Calls().Concat(StoryContent.Calls2()).SelectMany(call => call.SpokenLines()));
+                spoken.AddRange(StoryContent.Calls().Concat(StoryContent.Calls2()).Concat(StoryContent.Calls3()).SelectMany(call => call.SpokenLines()));
             }
             Loc.Use(before);
             AudioPipeline.WriteLines(VoiceLines, spoken);
@@ -531,7 +569,7 @@ namespace DontCallMe.Editor.Story
             var stageGo = new GameObject("Stage");
             var stage = stageGo.AddComponent<StoryStage>();
             var sso = new SerializedObject(stage);
-            foreach (var (field, set) in new[] { ("home", "Home"), ("plant", "Plant"), ("breakRoom", "Break"), ("bus", "Bus"), ("motel", "Motel"), ("hospital", "Hospital") })
+            foreach (var (field, set) in new[] { ("home", "Home"), ("plant", "Plant"), ("breakRoom", "Break"), ("bus", "Bus"), ("motel", "Motel"), ("hospital", "Hospital"), ("car", "Car"), ("station", "Station") })
             {
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(set)));
                 go.name = "Set_" + set;
@@ -573,7 +611,7 @@ namespace DontCallMe.Editor.Story
 
             var cast = new GameObject("Cast");
             var actors = new List<StoryActor>();
-            foreach (string key in new[] { "siwoo", "mom", "oh", "taemin", "arin", "arin_door", "hayoung", "boy", "mom_seat", "arin_seat" })
+            foreach (string key in new[] { "siwoo", "mom", "oh", "taemin", "arin", "arin_door", "hayoung", "boy", "mom_seat", "arin_seat", "seo_seat", "siwoo_out", "lee", "ryu" })
             {
                 var go = new GameObject("Actor_" + key);
                 go.transform.SetParent(cast.transform);
@@ -592,7 +630,7 @@ namespace DontCallMe.Editor.Story
                 for (int i = 0; i < FaceFrames.Length; i++)
                     frames.GetArrayElementAtIndex(i).vector2Value = FaceFrames[i];
                 // Long hair would go through the shoulders, and she keeps an eye on Mom.
-                so.FindProperty("headTurn").floatValue = key == "arin_seat" ? 24f : key.StartsWith("arin") || key == "hayoung" ? 14f : key.StartsWith("mom") ? 24f : 30f;
+                so.FindProperty("headTurn").floatValue = key == "arin_seat" || key == "seo_seat" ? 24f : key.StartsWith("arin") || key == "hayoung" ? 14f : key.StartsWith("mom") ? 24f : 30f;
                 so.FindProperty("rest").vector2Value = key == "arin" ? new Vector2(5f, 15f) : key == "mom_seat" ? new Vector2(0f, 14f) : Vector2.zero;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 go.SetActive(false);
@@ -773,6 +811,102 @@ namespace DontCallMe.Editor.Story
             }
             Debug.Log($"[StoryPipeline] {shots.Length} views in {folder}");
             Capture2(stage, folder);
+            Capture3(stage, folder);
+        }
+
+        [MenuItem("Tools/Don't Call Me/Story/Capture Chapter 3")]
+        public static void CaptureThird()
+        {
+            string folder = System.Environment.GetEnvironmentVariable("DCM_SHOTS");
+            if (string.IsNullOrEmpty(folder))
+                folder = Path.Combine(ProjectRoot, "Temp/StoryShots");
+            Directory.CreateDirectory(folder);
+            EditorSceneManager.OpenScene(ScenePath);
+            Capture3(Object.FindAnyObjectByType<StoryStage>(), folder);
+        }
+
+        /// <summary>Chapter 3's views: the lunch table, Ms. Seo's car, the station's hall, the man at the door.</summary>
+        static void Capture3(StoryStage stage, string folder)
+        {
+            int taken = 0;
+            Vector3 M(string mark) => stage.Mark(mark);
+            void Shot(string name, StoryPlace place, Vector3 eye, Vector3 target, float fov = 62f, System.Action prepare = null, string clock = "16:12")
+            {
+                GameClock.Set(GameClock.Parse(clock));
+                stage.LowerWatch();
+                stage.Go(place);
+                // Twice: whoever has appeared turns to the camera, and the camera to their face.
+                for (int i = 0; i < 2; i++)
+                {
+                    stage.View.Cut(eye, target, fov);
+                    prepare?.Invoke();
+                    stage.Tick(1.5f);
+                }
+                Shoot(stage.View.Camera, Path.Combine(folder, "ch3_" + name + ".png"));
+                taken++;
+            }
+            StoryActor In(string who, Vector3 feet, float? facing = null, Vector3? watching = null)
+            {
+                stage.Actor(who).Appear(feet, true, facing: facing, watching: watching);
+                return stage.Actor(who);
+            }
+            void See(string who, Vector3 eye) => stage.View.Cut(eye, StoryCamera.Below(stage.Actor(who).Face, eye), StoryCamera.PersonFov);
+
+            Shot("lunch", StoryPlace.Break, M("eye_break"), M("break"), 62f, () => stage.SetLunch(true), "12:34");
+            Shot("lunch_taemin", StoryPlace.Break, M("eye_break"), M("break"), 62f, () =>
+            {
+                stage.SetLunch(true);
+                In("taemin", M("taemin_break"), watching: M("taemin_break") + new Vector3(0f, 1.05f, 0.7f));
+            }, "12:40");
+            Shot("counter", StoryPlace.Break, M("eye_counter"), M("taemin_break") + Vector3.up * 1.4f, StoryCamera.PersonFov, () => { stage.SetLunch(true); In("taemin", M("taemin_break")); See("taemin", M("eye_counter")); }, "12:44");
+            Shot("wallphone", StoryPlace.Break, M("eye_wallphone"), M("wallphone"), 54f, null, "13:12");
+
+            void Seo() => In("seo_seat", new Vector3(M("seo_car").x, 0f, M("seo_car").z), -90f, M("car_road"));
+            Shot("car", StoryPlace.Car, M("eye_car"), M("car"), 62f, Seo, "13:31");
+            Shot("car_seo", StoryPlace.Car, M("eye_car"), M("car_seo"), 56f, Seo, "13:31");
+            Shot("car_window", StoryPlace.Car, M("eye_car"), M("car_window"), 56f, Seo, "13:31");
+            Shot("car_coupons", StoryPlace.Car, M("eye_car"), M("car_coupons"), 40f, Seo, "13:31");
+            Shot("car_phone", StoryPlace.Car, M("eye_car"), M("car_phone"), 40f, () => { Seo(); stage.LightWorkPhone(true); }, "13:31");
+            Shot("car_files", StoryPlace.Car, M("eye_car"), M("car_files"), 50f, Seo, "13:31");
+
+            Shot("hall", StoryPlace.Station, M("eye_enter"), M("hall"));
+            Shot("hall_siwoo", StoryPlace.Station, M("eye_siwoo"), M("siwoo_st") + Vector3.up * 1.4f, 62f, () => { stage.SetSiwoosEnvelope(true); In("siwoo_out", M("siwoo_st")); See("siwoo_out", M("eye_siwoo")); });
+            Shot("lockers", StoryPlace.Station, M("eye_lockers"), M("lockers"));
+            Shot("locker17", StoryPlace.Station, M("eye_locker17"), M("locker17"), 50f);
+            Shot("locker17_open", StoryPlace.Station, M("eye_locker17"), M("locker17"), 50f, () => { stage.SetLocker(true, false); stage.OpenLocker(); });
+            Shot("locker17_envelope", StoryPlace.Station, M("eye_locker17"), M("locker17"), 50f, () => { stage.SetLocker(false, true); stage.OpenLocker(); });
+            Shot("lee", StoryPlace.Station, M("eye_lee"), M("lee_st") + Vector3.up * 1.3f, 56f, () => { In("lee", M("lee_st")); See("lee", M("eye_lee")); });
+            Shot("lee_siwoo", StoryPlace.Station, M("eye_lee") + new Vector3(0f, 0f, 1.1f), M("lee_st") + Vector3.up * 1.2f, 56f, () => { In("lee", M("lee_st")); In("siwoo_out", M("siwoo_st")); });
+            Shot("payphone", StoryPlace.Station, M("eye_payphone"), M("payphone"), 54f);
+            Shot("board", StoryPlace.Station, M("eye_siwoo"), M("gates") + Vector3.up * 1.5f, 40f);
+            Shot("clock", StoryPlace.Station, M("eye_bench_st"), M("clock_st"), 46f);
+            Shot("police", StoryPlace.Station, M("eye_police"), M("police_st"), 54f);
+            Shot("police_far", StoryPlace.Station, M("eye_siwoo"), M("police_st"), 36f);
+
+            Shot("lee_near", StoryPlace.Station, M("eye_lee") + new Vector3(0f, 0f, 1.1f), M("lee_st") + Vector3.up * 1.2f, 38f, () => { In("lee", M("lee_st")); stage.View.Cut(M("eye_lee") + new Vector3(0f, 0f, 1.1f), StoryCamera.Below(stage.Actor("lee").Face, M("eye_lee") + new Vector3(0f, 0f, 1.1f)), 38f); });
+            Shot("siwoo_listens", StoryPlace.Station, M("eye_siwoo"), M("siwoo_st") + Vector3.up * 1.4f, 46f, () => { stage.SetSiwoosEnvelope(false); stage.SetLocker(false, false); stage.OpenLocker(); In("siwoo_out", M("siwoo_st")); stage.View.Cut(M("eye_siwoo"), StoryCamera.Below(stage.Actor("siwoo_out").Face, M("eye_siwoo")), 46f); });
+            Shot("watch", StoryPlace.Night, M("eye_room"), M("siwoo"), 31f, () =>
+            {
+                stage.HoldWatch(M("eye_room"), M("siwoo") - M("eye_room"), GameClock.Parse("23:57") * 60f + 6f);
+                stage.View.Cut(M("eye_room"), stage.WatchDial, 31f);
+            }, "23:57");
+            Shot("arin_siwoo", StoryPlace.Station, M("eye_siwoo"), M("siwoo_st") + Vector3.up * 1.4f, StoryCamera.PersonFov, () =>
+            {
+                stage.SetSiwoosEnvelope(false);
+                var siwoo = In("siwoo_out", M("siwoo_st"));
+                In("arin_door", stage.BesideSiwoo, watching: siwoo.Face);
+                stage.View.Cut(M("eye_siwoo"), Vector3.Lerp(siwoo.Face, stage.BesideSiwoo + Vector3.up * siwoo.Face.y, 0.4f) + Vector3.down * 0.12f, StoryCamera.PersonFov);
+            });
+            Shot("arin_st", StoryPlace.Station, M("eye_siwoo"), M("arin_st") + Vector3.up * 1.4f, StoryCamera.PersonFov, () => { In("arin_door", M("arin_st")); See("arin_door", M("eye_siwoo")); });
+            Shot("board_in", StoryPlace.Station, stage.InTheHall, M("gates") + Vector3.up * 1.5f, 40f);
+            var byLee = M("eye_lee") + new Vector3(0f, 0f, 1.1f);
+            Shot("lee_arin", StoryPlace.Station, byLee, M("lee_st") + Vector3.up * 1.2f, 50f, () => { stage.SetLeesEnvelope(false); In("arin_door", M("arin_st")); In("lee", M("lee_st")); stage.View.Cut(byLee, StoryCamera.Below(stage.Actor("lee").Face, byLee), 50f); });
+            Shot("cctv", StoryPlace.Station, M("eye_siwoo"), M("cctv"), 26f);
+            Shot("hall_16", StoryPlace.Station, M("eye_enter"), M("hall"), 56f, null, "16:21");
+            Shot("sink", StoryPlace.Night, M("eye_room"), M("mom") + Vector3.up * 1.4f, StoryCamera.PersonFov, () => { In("mom", stage.SinkPlace, 180f, M("window")); See("mom", M("eye_room")); }, "23:47");
+            var eyeDoor = M("eye_envelope") + Vector3.up * 0.42f;
+            Shot("ryu", StoryPlace.Night, eyeDoor, stage.Doorstep + Vector3.up * 1.5f, StoryCamera.PersonFov, () => { stage.OpenDoorSlowly(); stage.SetEntryLight(true); stage.SetGuest(true); In("ryu", stage.GuestPlace); See("ryu", eyeDoor); }, "23:55");
+            Debug.Log($"[StoryPipeline] {taken} views of chapter 3 in {folder}");
         }
 
         /// <summary>Chapter 2's views: the motel through the day, both doors, the watch, the ward.</summary>

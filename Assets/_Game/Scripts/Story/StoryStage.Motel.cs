@@ -91,8 +91,8 @@ namespace DontCallMe.Story
             keeper = Find("Innkeeper");
             if (keeper != null)
                 keeperStill = keeper.localRotation;
-            // Room 304's clock and the lobby's hang on west walls, room 305's and the hospital's on north ones.
-            foreach (var (clock, outward) in new[] { ("CLOCK304", Vector3.right), ("CLOCKL", Vector3.right), ("CLOCK305", Vector3.back), ("CLOCKH", Vector3.back) })
+            // Room 304's clock and the lobby's hang on west walls, room 305's, the hospital's and the break room's on north ones; the station's looks west.
+            foreach (var (clock, outward) in new[] { ("CLOCK304", Vector3.right), ("CLOCKL", Vector3.right), ("CLOCK305", Vector3.back), ("CLOCKH", Vector3.back), ("CLOCKB", Vector3.back), ("CLOCKS", Vector3.left) })
             {
                 Add(hourHands, clock + "_Hour", outward);
                 Add(minuteHands, clock + "_Minute", outward);
@@ -248,7 +248,7 @@ namespace DontCallMe.Story
                 if (Mathf.Abs(wristSpeed) <= 3f && Math.Floor(before) != Math.Floor(wristSeconds))
                     Ticked?.Invoke();
             }
-            if (!InMotel && Place != StoryPlace.Hospital)
+            if (!InMotel && Place != StoryPlace.Hospital && Place != StoryPlace.Break && !AtStation)
                 return;
             foreach (var d in rooms.Values)
                 if (d.t < 1f)

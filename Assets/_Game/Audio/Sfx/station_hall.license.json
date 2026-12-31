@@ -1,0 +1,16 @@
+{
+ "file": "station_hall.wav",
+ "made_by": "Tools/Audio/station_sounds.py",
+ "note": "19.6-47.2 s, 110-2600 Hz, in the echo of a hall, about 20 s of it looped (Yeongdeungpo Station)",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "EustonStation_ST.wav",
+   "creator": "habbis92",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/habbis92/sounds/256626"
+  }
+ ],
+ "length_ms": 19249
+}

@@ -196,10 +196,16 @@ namespace DontCallMe.UI
         /// <param name="fraction">1 at the start of the investigation, 0 at the deadline.</param>
         public void Set(string deadline, float minutesLeft, float fraction)
         {
-            fraction = Mathf.Clamp01(fraction);
-            label.text = Loc.F("Deadline {0}", deadline);
             int m = Mathf.CeilToInt(Mathf.Max(0f, minutesLeft));
-            left.text = m <= 1 ? Loc.T("1 min left!") : Loc.F("{0} min left", m);
+            SetText(Loc.F("Deadline {0}", deadline), m <= 1 ? Loc.T("1 min left!") : Loc.F("{0} min left", m), fraction);
+        }
+
+        /// <summary>Something else that runs out, in its own words (the Story: Siwoo's battery).</summary>
+        public void SetText(string what, string much, float fraction)
+        {
+            fraction = Mathf.Clamp01(fraction);
+            label.text = what;
+            left.text = much;
             fill.style.width = Length.Percent(fraction * 100f);
             Root.EnableInClassList("deadline--amber", fraction < 0.5f && fraction >= 0.25f);
             Root.EnableInClassList("deadline--red", fraction < 0.25f);

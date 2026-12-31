@@ -10,7 +10,7 @@ import os
 import random
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import story_cast as cast
 
@@ -154,6 +154,11 @@ def face(key, frame):
     for sd in (-1, 1):
         eye(s, f, sd, skin, hair, line, shut=frame == 1)
         brow(s, f, sd, hair)
+        if f.get("tears") and frame != 1:
+            # Close to tears: water standing along the lower lid.
+            ex, ey = f["eye"]
+            s.line([(sd * (ex - 9), ey - 5.4), (sd * (ex + 1), ey - 6.4), (sd * (ex + 11), ey - 4.6)], 1.8, (226, 240, 250), alpha=0.9 * f["tears"])
+            s.dot((sd * (ex + 9), ey - 6.2), 1.7, (238, 248, 255), alpha=f["tears"])
         if f["frown"]:
             # Between the brows, and over their raised inner ends.
             y = f["brow_y"]
@@ -167,6 +172,18 @@ def face(key, frame):
     s.line([(nw + 0.6, ny + 1.6), (nw * 0.55, ny - 0.8), (nw * 0.1, ny - 1.8)], 1.3, line, alpha=0.9)
     s.line([(nw * 0.95, ny + 26), (nw * 0.70, ny + 17), (nw * 0.95, ny + 8)], 1.0, line, alpha=0.38)
 
+    if f["stubble"]:
+        # A day or two without a razor: a grey-blue shade over jaw and lip, and short ticks in it.
+        ny, my = f["nose_y"], f["mouth_y"]
+        shade = mix(skin, (96, 86, 92), 0.6)
+        s.shape([(-52, 46), (-34, 40), (-20, my - 9), (0, my - 12), (20, my - 9), (34, 40), (52, 46), (38, 14), (16, 1), (-16, 1), (-38, 14)], shade, alpha=0.30 * f["stubble"], blur=4)
+        s.shape([(-22, my + 3), (-10, ny - 8), (0, ny - 9), (10, ny - 8), (22, my + 3), (0, my + 7)], shade, alpha=0.26 * f["stubble"], blur=2.5)
+        r = random.Random(key)
+        for _ in range(int(230 * f["stubble"])):
+            x, y = r.uniform(-44, 44), r.uniform(5, ny - 8)
+            if (abs(x) < f["mouth_w"] + 4 and abs(y - my) < 8) or (y > my + 7 and abs(x) > 24) or y < abs(x) * 0.6 - 6:
+                continue
+            s.line([(x, y), (x + r.uniform(-0.5, 0.5), y - r.uniform(1.0, 2.0))], 0.8, line, alpha=0.38)
     mouth(s, f, frame, skin, deep, line)
     if f["moustache"]:
         moustache(s, f)
@@ -542,9 +559,129 @@ def arinseat_sweater(s, c):
     arin_sweater(s, c)
 
 
+def seoseat_coat(s, c):
+    seam = mix(c["coat"], INK, 0.6)
+    soft = mix(c["coat"], (200, 214, 255), 0.16)
+    # Closed by two buttons below the lapels, a welt pocket on each side.
+    seams(s, [[(-4, 800), (-6, 640), (-6, 440)]], 2.2, seam)
+    for z in (735, 650):
+        s.dot((12, z), 10.0, INK)
+        s.dot((12, z), 8.0, c["button"])
+        s.dot((9.5, z + 2.5), 2.0, soft)
+    for sd in (-1, 1):
+        seams(s, [[(sd * 52, 652), (sd * 116, 660)]], 3.0, seam)
+        seams(s, [[(sd * 148, 938), (sd * 136, 872), (sd * 146, 815)]], 1.6, seam, 0.8, (0.02, 0.3))
+        seams(s, [[(sd * 96, 862), (sd * 80, 780), (sd * 74, 690), (sd * 80, 560)]], 1.2, soft, 0.6)
+        seams(s, [[(sd * 140, 800), (sd * 116, 774), (sd * 96, 768)], [(sd * 132, 590), (sd * 104, 570), (sd * 78, 572)]], 2.0, INK, 0.5, (0.1, 0.9))
+
+
+def ryu_coat(s, c):
+    seam = mix(c["coat"], INK, 0.55)
+    soft = mix(c["coat"], (255, 228, 190), 0.22)
+    for sd in (-1, 1):
+        # The yoke, two breast flaps, two big pockets below, the drawcord's channel at the waist.
+        seams(s, [[(sd * 70, 1420), (sd * 130, 1392), (sd * 215, 1386)]], 2.4, seam)
+        seams(s, [[(sd * 70, 1412), (sd * 130, 1384), (sd * 215, 1378)]], 0.9, soft, 0.8)
+        for x0, x1, z, deep in ((88, 164, 1318, 34), (90, 200, 1000, 46)):
+            s.shape([(sd * x0, z), (sd * x1, z + 5), (sd * x1, z - deep + 10), (sd * (x0 + x1) / 2, z - deep), (sd * x0, z - deep + 6)], mix(c["coat"], INK, 0.12), smooth=False)
+            seams(s, [[(sd * x0, z), (sd * x1, z + 5)], [(sd * x0, z - deep + 6), (sd * (x0 + x1) / 2, z - deep), (sd * x1, z - deep + 10)],
+                      [(sd * x0, z), (sd * x0, z - deep + 6)], [(sd * x1, z + 5), (sd * x1, z - deep + 10)]], 2.0, seam)
+            s.dot((sd * (x0 + x1) / 2, z - deep + 13), 6.5, c["button"])
+        seams(s, [[(sd * 92, 950), (sd * 96, 880), (sd * 94, 800)], [(sd * 196, 954), (sd * 200, 880), (sd * 196, 800)]], 1.4, seam, 0.8)
+        seams(s, [[(sd * 60, 1114), (sd * 130, 1108), (sd * 230, 1116)], [(sd * 60, 1092), (sd * 130, 1086), (sd * 230, 1094)]], 1.5, seam, 0.85)
+        seams(s, [[(sd * 190, 1260), (sd * 150, 1210), (sd * 128, 1200)], [(sd * 180, 1180), (sd * 140, 1140), (sd * 108, 1136)], [(sd * 90, 800), (sd * 76, 860), (sd * 82, 905)]], 2.4, INK, 0.5, (0.1, 0.9))
+
+
+def ryu_sweater(s, c):
+    dark = mix(c["sweater"], INK, 0.28)
+    ribs(s, -110, 110, 1030, 1085, 9, dark, 1.6, 0.9)
+    seams(s, [[(-110, 1087), (0, 1085), (110, 1087)]], 1.8, dark)
+    ribs(s, -104, 104, 1095, 1470, 21, dark, 0.9, 0.35)
+    seams(s, [[(-60, 1300), (-36, 1270), (-10, 1262)], [(62, 1220), (38, 1196), (14, 1190)]], 2.0, INK, 0.45, (0.1, 0.9))
+
+
+def ryu_card(s, c):
+    """The photo card of a police identity wallet: the word in both languages, a face, lines of nothing."""
+    d, k = s.d, s.img.width / 78.0
+    font = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "NanumGothic-ExtraBold.ttf")
+
+    def box(x0, y0, x1, y1, colour):     # millimetres from the card's lower left
+        d.rectangle([x0 * k, s.img.height - y1 * k, x1 * k, s.img.height - y0 * k], fill=colour)
+    box(0, 38, 78, 55.4, c["emblem"])
+    d.text((39 * k, s.img.height - 46.6 * k), "경찰 POLICE", font=ImageFont.truetype(font, int(10.6 * k)), fill=(250, 244, 226), anchor="mm")
+    box(5, 4, 29, 34, (168, 184, 196))
+    d.ellipse([11 * k, s.img.height - 30 * k, 23 * k, s.img.height - 16 * k], fill=c["skin"])
+    d.pieslice([7.5 * k, s.img.height - 17 * k, 26.5 * k, s.img.height + 4 * k], 180, 360, fill=(52, 56, 72))
+    d.pieslice([10 * k, s.img.height - 31.5 * k, 24 * k, s.img.height - 20 * k], 180, 360, fill=(74, 68, 66))
+    for y, x1 in ((28, 70), (20, 62), (12, 72), (6, 52)):
+        box(34, y, x1, y + 3.2, mix(c["card"], INK, 0.62))
+
+
+def siwooout_coat(s, c):
+    seam = mix(c["coat"], INK, 0.62)
+    shade = mix(c["coat"], INK, 0.24)
+    light = mix(c["coat"], (200, 214, 240), 0.14)
+    # Padding sewn across in wide puffs.
+    for z in (1185, 1045, 935, 830, 715, 620):
+        s.shape([(-300, z + 14), (0, z + 10), (300, z + 14), (300, z + 3), (0, z - 1), (-300, z + 3)], light, alpha=0.6)
+        s.shape([(-300, z - 2), (0, z - 6), (300, z - 2), (300, z - 16), (0, z - 20), (-300, z - 16)], shade)
+        seams(s, [[(-300, z), (-140, z - 3), (0, z - 4), (140, z - 3), (300, z)]], 2.0, seam)
+    # The zip under its flap, from the opening to the hem.
+    s.shape([(-13, 1352), (13, 1352), (13, 560), (-13, 560)], c["trim"], smooth=False)
+    seams(s, [[(-13, 1352), (-13, 950), (-13, 560)], [(13, 1352), (13, 950), (13, 560)]], 1.8, seam, taper=(0, 0))
+    for z in (1300, 1150, 1000, 850, 700):
+        s.dot((5, z), 5.0, c["zip"])
+    for sd in (-1, 1):
+        seams(s, [[(sd * 90, 985), (sd * 116, 920), (sd * 130, 870)]], 3.2, seam)
+    # The school's name over his heart.
+    family = "/System/Library/Fonts/AppleSDGothicNeo.ttc"
+    for text, x, z, size, width in (("한울고", 92, 1274, 38, 96), ("HANUL HIGH", 92, 1238, 18, 102)):
+        font = ImageFont.truetype(family, int(size * s.k), index=14)
+        wide = font.getlength(text)
+        if wide > width * s.k:
+            font = ImageFont.truetype(family, int(size * s.k * width * s.k / wide), index=14)
+        s.d.text(s.at((x, z)), text, font=font, fill=c["cream"], anchor="mm", stroke_width=max(1, int(0.25 * s.k)), stroke_fill=c["cream"])
+    seams(s, [[(46, 1222), (92, 1221), (138, 1222)]], 3.0, c["cream"], taper=(0, 0))
+
+
+def lee_blouse(s, c):
+    stem = (104, 134, 96)
+    r = random.Random("lee")
+    for j in range(17):
+        for i in range(16):
+            x, z = -310 + i * 41 + (20 if j % 2 else 0) + r.uniform(-6, 6), 670 + j * 41 + r.uniform(-6, 6)
+            petal = (172, 82, 74) if (i + j) % 3 else (70, 108, 130)
+            a = r.uniform(0, 6.28)
+            s.line([(x + 8, z - 4), (x + 15, z - 9)], 4.5, stem, taper=(0.4, 0.6))
+            for k in range(5):
+                s.dot((x + 6.2 * math.cos(a + k * 1.257), z + 6.2 * math.sin(a + k * 1.257)), 4.6, petal)
+            s.dot((x, z), 2.8, (232, 190, 90))
+
+
+def lee_vest(s, c):
+    stitch = mix(c["vest"], INK, 0.42)
+    light = mix(c["vest"], (240, 214, 230), 0.18)
+    # Quilted in diamonds.
+    for k in range(-12, 24):
+        z = 700 + k * 62
+        for d in (1, -1):
+            seams(s, [[(-210, z - d * 210), (0, z), (210, z + d * 210)]], 1.7, stitch, 0.85, (0, 0))
+            seams(s, [[(-210, z - d * 210 + 5), (0, z + 5), (210, z + d * 210 + 5)]], 1.2, light, 0.7, (0, 0))
+    # The closing with its snaps, two pockets, the ribbed hem.
+    s.shape([(-13, 1160), (13, 1160), (13, 700), (-13, 700)], c["vestrib"], smooth=False)
+    seams(s, [[(-13, 1160), (-13, 930), (-13, 700)], [(13, 1160), (13, 930), (13, 700)]], 1.8, stitch, taper=(0, 0))
+    for z in (1110, 1030, 950, 870, 790):
+        s.dot((0, z), 7.5, mix(c["button"], INK, 0.5))
+        s.dot((0, z), 5.8, c["button"])
+    for sd in (-1, 1):
+        seams(s, [[(sd * 52, 900), (sd * 86, 908), (sd * 120, 912)]], 3.2, mix(c["vest"], INK, 0.65))
+
+
 GARMENTS = {("siwoo", "shirt"): siwoo_shirt, ("mom", "cardigan"): mom_cardigan, ("mom", "blouse"): mom_blouse, ("oh", "jacket"): oh_jacket,
             ("taemin", "shirt"): taemin_shirt, ("arin", "sweater"): arin_sweater, ("hayoung", "coat"): hayoung_coat, ("hayoung", "hoodie"): hayoung_hoodie,
-            ("boy", "jacket"): boy_jacket, ("momseat", "coat"): momseat_coat, ("momseat", "blouse"): mom_blouse, ("arinseat", "sweater"): arinseat_sweater}
+            ("boy", "jacket"): boy_jacket, ("momseat", "coat"): momseat_coat, ("momseat", "blouse"): mom_blouse, ("arinseat", "sweater"): arinseat_sweater,
+            ("seoseat", "coat"): seoseat_coat, ("seoseat", "blouse"): mom_blouse, ("ryu", "coat"): ryu_coat, ("ryu", "sweater"): ryu_sweater, ("ryu", "card"): ryu_card,
+            ("siwooout", "coat"): siwooout_coat, ("lee", "blouse"): lee_blouse, ("lee", "vest"): lee_vest}
 
 
 def picture(key):

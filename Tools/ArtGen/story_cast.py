@@ -130,17 +130,70 @@ CAST = {
         face=dict(eye=(30, 101), eye_w=31, eye_h=12.6, tilt=1.4, iris=7.0, lash=3.0, lid=0.08, fold=2.8, brow_y=119, brow_in=12.0, brow_w=(2.8, 3.4, 2.6, 0.9), brow_arch=3.0,
                   worry=3.2, nose_y=72.5, nose_w=5.6, mouth_y=47.5, mouth_w=13.5, smile=1.2, lip="C9736B", blush=0.30),
     ),
+    # Chapter 3. Ms. Seo at the wheel, the same face and bob as her portrait: a navy wool jacket over a cream blouse.
+    "seoseat": dict(
+        height=1.64,
+        colours=dict(skin="EBC3A4", hair="241A18", coat="33415F", trim="293450", blouse="E7D9C6", slacks="353340", shoes="4A2F2A", sole="241B1C", belt="55565C",
+                     buckle="B9BDC0", watch="6B4332", dial="EDE6D4", metal="C9A75C", button="1F2638"),
+        clothes=dict(coat=dict(colour="coat", px=(0, 0, 768, 768), window=(-0.32, 0.42, 0.64, 0.64)),
+                     blouse=dict(colour="blouse", px=(768, 0, 256, 480), window=(-0.10667, 0.68, 0.21333, 0.40))),
+        shine=0.15,
+        face=dict(eye=(30.5, 101.5), eye_w=29, eye_h=9.8, tilt=2.2, iris=6.8, lash=2.8, brow_y=120, brow_w=(2.6, 3.0, 2.3, 0.8), brow_arch=2.6, nose_y=73, nose_w=5.6,
+                  mouth_w=16.5, smile=2.6, lip="A8484F", fold=2.6, age=0.12, blush=0.18, gaze=-2.2),
+    ),
+    # Detective Ryu, about fifty: a brown field coat over a grey sweater, a loose scarf, grey coming into short hair.
+    "ryu": dict(
+        height=1.78, hairs=("hair", "grey", "hair", "hair"),
+        colours=dict(skin="CF9F7B", hair="4A4442", grey="8E8984", coat="7A5A3E", trim="5E442F", sweater="7D7E82", rib="66676C", shirt="D9D6CC", scarf="3F5A5C",
+                     trousers="474955", shoes="4A3428", sole="1E1916", wallet="2B2426", card="EDE8D8", gold="D4A63E", emblem="2F4668", zip="B9BDC0",
+                     book="4E5A46", paper="E8E0C8", band="2A2830", button="3A2C22"),
+        clothes=dict(coat=dict(colour="coat", px=(0, 0, 768, 826), window=(-0.40, 0.72, 0.80, 0.86)),
+                     sweater=dict(colour="sweater", px=(768, 0, 256, 605), window=(-0.11, 1.03, 0.22, 0.52)),
+                     card=dict(colour="card", px=(0, 840, 256, 182), window=(-0.1360, 1.3100, 0.0780, 0.0554))),
+        shine=0.22,
+        face=dict(eye=(31.5, 103), eye_w=27, eye_h=8.6, tilt=0.6, iris=5.8, lid=0.14, fold=3.0, lash=2.0, brow_y=119.5, brow_w=(3.8, 4.8, 3.6, 1.2), brow_arch=2.2,
+                  brow_colour="4A4442", worry=1.6, nose_y=73.5, nose_w=8.4, mouth_y=47.0, mouth_w=16.5, smile=0.6, age=0.8, stubble=0.8, tired=0.8, blush=0.12),
+    ),
     # Doyun's own left forearm, his father's watch on it, lying on his knee.
     "wrist": dict(
         height=1.75, faceless=True, headless=True,
         colours=dict(skin="D6A582", hair="2A2422", crease="AD7A62", vein="C4987F", nail="DFAF9A", sleeve="5B6780", rib="4E5971", trousers="6E6D72", seam="55545A", button="333A4D"),
         clothes={}, shine=0.16,
     ),
+    # Chapter 3, at the station. Siwoo outdoors in winter: the school's long padded coat, a brown envelope under his arm.
+    "siwooout": dict(
+        height=1.72,
+        colours=dict(skin="E8BE9B", hair="2A2422", shirt="E4DFD2", tie="7A2E3A", strap="8E3B36", bag="6E2B2A", trousers="3A4054", shoes="E3DED2", sole="B9B2A4",
+                     coat="2C3A5C", trim="222D48", cream="EFE4C6", zip="A9ACAE", phone="2E2B33", screen="CFE6F4", paper="A87C4C", flap="94693E", string="6E3A2E"),
+        clothes=dict(coat=dict(colour="coat", px=(0, 0, 768, 1024), window=(-0.33, 0.55, 0.66, 0.96))),
+        face=dict(eye=(30.5, 101.5), eye_w=31, eye_h=14.4, iris=6.3, lash=2.6, fold=2.8, brow_y=121.5, brow_in=11.0, brow_arch=2.2, worry=7.0, frown=0.9, nose_y=72,
+                  mouth_y=47, mouth_w=11.0, smile=-2.0, blush=0.36),
+    ),
+    # Ms. Lee, who has her savings in a bank envelope: a short perm gone grey, round glasses, a quilted vest.
+    "lee": dict(
+        height=1.53,
+        colours=dict(skin="DDB08F", hair="A8A29C", blouse="E7DCC4", vest="90687E", vestrib="76536A", scarf="C79A4E", knit="A87F3A", slacks="4B4A58", shoes="6B4A3A",
+                     sole="3E2C24", frame="8A6A42", paper="F4F0E6", band="3F7A78", bag="7F9A8E", bagtrim="566E66", patch="B4574A", leek="6F8F4E", leekwhite="E4E6C8", button="D9CBB0", shadow="7E7874"),
+        clothes=dict(blouse=dict(colour="blouse", px=(0, 0, 640, 768), window=(-0.32, 0.66, 0.64, 0.68)),
+                     vest=dict(colour="vest", px=(640, 0, 384, 768), window=(-0.20, 0.70, 0.40, 0.64))),
+        shine=0.30,
+        face=dict(eye=(30, 100.5), eye_w=27, eye_h=9.6, tilt=0.4, iris=5.8, lid=0.08, fold=3.2, lash=2.0, brow_y=118.5, brow_in=11.0, brow_w=(2.0, 2.7, 2.0, 0.8),
+                  brow_colour="827A74", brow_arch=2.2, worry=7.0, frown=0.6, nose_y=73, nose_w=6.4, mouth_y=48, mouth_w=13.0, smile=-1.4, lip="B9685C", age=0.9, blush=0.34,
+                  tears=1.0),
+    ),
+    # Six passers-by in the hall; their faces are a few strokes (figures_station.py, features).
+    "crowd": dict(
+        height=1.7, faceless=True, hairs=("hair_a", "hair_b", "hair_c", "hair_d"),
+        colours=dict(skin="E0B18C", skin_b="CC9C78", hair="2E2726", hair_a="2E2726", hair_b="A39E98", hair_c="231F24", hair_d="6A4532", navy="3A466A", camel="B08A5E", brick="9C5347",
+                     grey="6E6C74", teal="456E74", green="5D6B45", greendark="46523A", ochre="C0913F", cream="E3DAC4", charcoal="3A3A42", brown="594638", jeans="4E607E",
+                     shoes="2F2A2C", sole="8E867C", case="7E3E3A", metal="B9BDC0", wood="8A5A38", pack="5A4A6A", phone="2E2B33", screen="CFE6F4"),
+        clothes={}, shine=0.14,
+    ),
 }
 
 
 # Figures that wear somebody else's picture.
-WEARS = {"mom_down": "mom", "arin_door": "arin", "mom_seat": "momseat", "arin_seat": "arinseat"}
+WEARS = {"mom_down": "mom", "arin_door": "arin", "mom_seat": "momseat", "arin_seat": "arinseat", "seo_seat": "seoseat", "siwoo_out": "siwooout"}
 
 
 def colour_uv(key, name):

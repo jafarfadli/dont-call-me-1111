@@ -1,0 +1,16 @@
+{
+ "file": "locker_door.wav",
+ "made_by": "Tools/Audio/station_sounds.py",
+ "note": "13.13-14.95 s (locker 17)",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "LockerOpenClose.wav",
+   "creator": "ehohnke",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/ehohnke/sounds/242227"
+  }
+ ],
+ "length_ms": 1820
+}

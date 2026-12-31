@@ -84,6 +84,10 @@ namespace DontCallMe.UI
         public const string MonitorBeep = "monitor_beep";
         public const string MotelHum = "motel_hum";
         public const string HospitalHum = "hospital_hum";
+        // Chapter 3: Ms. Seo's car from the inside, the station's hall, and the door of a coin locker.
+        public const string CarRide = "car_ride";
+        public const string StationHall = "station_hall";
+        public const string LockerDoor = "locker_door";
 
         /// <summary>How long the suspense clip (the long drumroll) builds before the reveal lands on its last sample.</summary>
         public const float SuspenseSeconds = 3.2f;

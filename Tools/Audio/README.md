@@ -90,6 +90,10 @@ made in code and heard over a telephone line; it is a clue), `train_pass`, `door
 `motel_door_open`, `motel_door_close`, `curtain`, `handset`, `monitor_beep` (made in code), and the loops `motel_hum` and
 `hospital_hum`. The script holds the Freesound numbers and the cuts, and writes the takes and their licence files.
 
+**The Story's chapter 3** (a car, a station) has three sounds cut by `python3 Tools/Audio/station_sounds.py <folder of
+downloads>`: the loops `car_ride` and `station_hall`, and `locker_door`. All three are CC0 recordings from Freesound; the
+script holds their numbers and the cuts, and writes the takes and their licence files.
+
 **Tools → Don't Call Me → Audio → Import Sound Effects** (`AudioPipeline.ImportSfx`) builds `Resources/SfxBank` from
 them. `SfxRoles` in `AudioPipeline` says which role plays as which of `Sfx`'s names, how loud and how much each play's
 pitch may wander; a role can feed several names (`key` is also the transcript's typing, the hover tick is its own `hover` take).

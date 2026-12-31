@@ -38,7 +38,7 @@ open http://127.0.0.1:8792/ (`?lang=ko` starts in Korean, `?loan=real` or `?loan
 
 The words come out of the game, not out of `story.js`: after changing what is said in a call (`StoryContent.cs`), run
 **Story → Export Voice Lines** in Unity, which writes `tools/lines.json`; what people say to each other in the rooms
-(`StoryDirector.Say`, the two chapters' scripts), the script reads out of the `StoryDirector*.cs` files itself. Then, from the repository
+(`StoryDirector.Say`, the chapters' scripts), the script reads out of the `StoryDirector*.cs` files itself. Then, from the repository
 root in a shell with `ELEVENLABS_API_KEY`:
 
     python3 Prototypes/Story/tools/voices.py --cost     how many characters are still to be made; renders nothing

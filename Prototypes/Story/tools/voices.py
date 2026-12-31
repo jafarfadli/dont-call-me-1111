@@ -81,17 +81,24 @@ ELEVEN = {
     "Story: hayoung": "m0MqfGOWTAfVVEaz4KxX", "Story: hayoung (ko)": "yPHThjxNPIguU8Vv7MiO",            # Alexandra, Lina
     "Story: boy": "DHeSUVQvhhYeIxNUbtj3", "Story: boy (ko)": "nrHAD53jYEGsNyVoQiv6",                    # Christopher, Jinho
     "Story: desk119": "nPczCjzI2devNBz1zQrb", "Story: desk119 (ko)": "OEaq3WGNtNvFJ5co9mJE",            # Brian, SangHo
+    # Chapter 3 (cast 2026-12-31).
+    "Story: handler": "N2lVS1w4EtoT3dr4eOWO", "Story: handler (ko)": "s07IwTCOrCDCaETjUVjx",            # Callum, Hyunbin
+    "Story: seo": "DODLEQrClDo8wCz460ld", "Story: seo (ko)": "DlU3oDWG5pC5PBITbfga",                    # Lauren, Sori
+    "Story: teacher": "onwK4e9ZLuTAKqWW03F9", "Story: teacher (ko)": "BbsagRO6ohd8MKPS2Ob0",            # Daniel, Jin Geon Song
+    "Story: lee": "wGcFBfKz5yUQqhqr0mVy", "Story: lee (ko)": "4ZyQg1IsuTfM0CGpUQN0",                    # Maria Moody, Sense
 }
-# The same people, through a door or on the motel's desk phone.
+# The same people, through a door or on a phone (the clone is Doyun's own voice, stolen).
 for alias, person in {"innphone": "inn", "hayoungdoor": "hayoung", "momdoor": "mom", "deskbank": "bank agent", "deskpolice": "police 112",
-                      "desksiwoo": "siwoo", "deskarin": "arin"}.items():
+                      "desksiwoo": "siwoo", "deskarin": "arin", "momphone": "mom", "siwoophone": "siwoo", "clone": "doyun",
+                      "falseschool": "fraud desk", "ryu": "detective"}.items():
     for lang in ("", " (ko)"):
         ELEVEN[f"Story: {alias}{lang}"] = ELEVEN[f"Story: {person}{lang}"]
 
 # How long a room rings and how much of it is heard: the kitchen, or the plant's hall.
-ROOMS = {"oh": (0.9, 0.16), "taemin": (0.9, 0.14)}
+# In the car it is close and dry; the station's hall rings.
+ROOMS = {"oh": (0.9, 0.16), "taemin": (0.9, 0.14), "seo": (0.12, 0.06), "lee": (1.2, 0.14)}
 KITCHEN = (0.28, 0.12)
-OVER_PHONE = {"cha", "innphone", "deskbank", "deskpolice", "desksiwoo", "deskarin", "desk119"}
+OVER_PHONE = {"cha", "innphone", "deskbank", "deskpolice", "desksiwoo", "deskarin", "desk119", "momphone", "siwoophone", "clone", "teacher", "falseschool"}
 BEHIND_DOOR = {"momdoor", "hayoungdoor"}
 
 

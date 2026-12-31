@@ -15,7 +15,7 @@ namespace DontCallMe.Story
     /// <summary>
     /// The Story: Doyun's Friday, in chapters. A chapter is a script over a few verbs (go to a beat, say a line, offer a
     /// choice, take a call, run the recovery stage); the verbs are here, the scripts in StoryDirector.Chapter1.cs
-    /// ("Payday") and StoryDirector.Chapter2.cs ("Stay on the line"). Chapter 1's results file goes to
+    /// ("Payday"), StoryDirector.Chapter2.cs ("Stay on the line") and StoryDirector.Chapter3.cs ("Hyung, it's me"). Chapter 1's results file goes to
     /// Tools/Playtest/january.py.
     /// </summary>
     public partial class StoryDirector : MonoBehaviour
@@ -40,7 +40,7 @@ namespace DontCallMe.Story
 
         /// <summary>The chapter the scene plays: the start card offers it, and changes it.</summary>
         public static int ChapterNow { get; set; } = 1;
-        public const int Chapters = 2;
+        public const int Chapters = 3;
 
         /// <summary>Tests: which loan call the next chapter gets. Null: the next of <see cref="LoanTurns"/>.</summary>
         public static bool? ForceLoanReal { get; set; }
@@ -162,10 +162,10 @@ namespace DontCallMe.Story
         void Prepare(int chapter)
         {
             ChapterNow = chapter;
-            bar.SetBeats(chapter == 2 ? StoryContent.Beats2(null) : StoryContent.Beats);
+            bar.SetBeats(chapter switch { 2 => StoryContent.Beats2(null), 3 => StoryContent.Beats3(null), _ => StoryContent.Beats });
             bar.SetBeat(0);
-            VoicePacks.Want(chapter == 2 ? StoryContent.Calls2() : StoryContent.Calls());
-            foreach (string who in chapter == 2 ? StoryContent.RoomVoices2 : StoryContent.RoomVoices)
+            VoicePacks.Want(chapter switch { 2 => StoryContent.Calls2(), 3 => StoryContent.Calls3(), _ => StoryContent.Calls() });
+            foreach (string who in chapter switch { 2 => StoryContent.RoomVoices2, 3 => StoryContent.RoomVoices3, _ => StoryContent.RoomVoices })
                 VoicePacks.Also(StoryContent.V(who));
         }
 
@@ -173,7 +173,7 @@ namespace DontCallMe.Story
         {
             Report("title");
             bool start = false;
-            var card = new StoryStartCard(ChapterNow, StoryPast.Of(1) != null, Prepare, () => start = true, ToMenu);
+            var card = new StoryStartCard(ChapterNow, chapter => StoryPast.Of(chapter) != null, Prepare, () => start = true, ToMenu);
             ui.ShowCard(card.Root);
             music.Play(morningLoop, null, 2f);
             Sfx.Ambience(Bed(StoryPlace.Home));
@@ -185,6 +185,11 @@ namespace DontCallMe.Story
             if (ChapterNow == 2)
             {
                 yield return StayOnTheLine();
+                yield break;
+            }
+            if (ChapterNow == 3)
+            {
+                yield return HyungItsMe();
                 yield break;
             }
             bool real = LoanIsReal();
@@ -294,6 +299,8 @@ namespace DontCallMe.Story
             StoryPlace.Bus or StoryPlace.BusMorning => Sfx.BusRide,
             StoryPlace.Motel or StoryPlace.MotelDusk or StoryPlace.MotelNight => Sfx.MotelHum,
             StoryPlace.Hospital => Sfx.HospitalHum,
+            StoryPlace.Car => Sfx.CarRide,
+            StoryPlace.Station => Sfx.StationHall,
             _ => Sfx.RoomTone,
         };
 
@@ -744,14 +751,18 @@ namespace DontCallMe.Story
         RecoveryContact dialled;
         long lost, recovered;
         bool stopped, told;
+        /// <summary>Who has said what they had to say in this recovery stage, by the contacts' keys.</summary>
+        readonly HashSet<string> reached = new HashSet<string>();
 
         /// <summary>
         /// The clock runs while the player calls the bank, the police, family from the contacts. What was lost and
         /// kept, and whether anyone knows, is in <see cref="lost"/>, <see cref="recovered"/> and <see cref="told"/>.
         /// </summary>
-        IEnumerator Recovery(RecoveryDef def)
+        /// <param name="where">The hour and the place at the top of the sheet; null: chapter 1's and 2's bus.</param>
+        IEnumerator Recovery(RecoveryDef def, string where = null)
         {
             recovery = def;
+            reached.Clear();
             lost = recovered = 0;
             stopped = told = false;
             dialled = null;
@@ -759,7 +770,7 @@ namespace DontCallMe.Story
             boxWanted = false;
             bool done = false;
             Log("recovery", def.id);
-            sheet = new RecoverySheet(L("19:00, on the bus", "19:00 버스 안"), def.intro, def.contacts.Count);
+            sheet = new RecoverySheet(where ?? L("19:00, on the bus", "19:00 버스 안"), def.intro, def.contacts.Count);
             sheet.DoneClicked += () => done = true;
             sheet.SetMoney(def.atRisk, 0, false);
             ui.AddOverlay(sheet.Root);
@@ -854,6 +865,7 @@ namespace DontCallMe.Story
             var lines = dialled.call.nodes[0].lines;
             if (line != lines[lines.Count - 1])
                 return;
+            reached.Add(dialled.key);
             siwooRan |= dialled.key == "siwoo";
             sheet.AddCall(dialled.contact.name, dialled.outcome, dialled.effect == RecoveryEffect.Stop ? "good" : dialled.effect == RecoveryEffect.Tell ? "told" : null);
             if (dialled.effect == RecoveryEffect.Stop && !stopped)
@@ -920,7 +932,7 @@ namespace DontCallMe.Story
         float minutes;
         string runName;
 
-        bool SaveResults(bool open) => PlaytestLog.SaveText($"story{(ChapterNow == 2 ? "2" : "")}-{runName}.json", Results(), open);
+        bool SaveResults(bool open) => PlaytestLog.SaveText($"story{(ChapterNow > 1 ? ChapterNow.ToString() : "")}-{runName}.json", Results(), open);
 
         void Again() => LeaveTo(SceneFlow.StartStory);
 

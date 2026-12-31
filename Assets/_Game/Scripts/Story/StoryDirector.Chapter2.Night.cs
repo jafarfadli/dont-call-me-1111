@@ -696,7 +696,7 @@ namespace DontCallMe.Story
             minutes = Mathf.Round((Time.realtimeSinceStartup - startedAt) / 6f) / 10f;
             var card = new StoryEndCard(L("CHAPTER 2: STAY ON THE LINE", "2장 끊지 마세요"), L("It is 12:30. Siwoo is still at school.", "12시 30분. 시우는 아직 학교에 있다."),
                                         L("Chapter 3 starts here, in the break room. What was done before lunch stays done.", "3장은 여기, 휴게실에서 시작한다. 점심 전에 한 일은 그대로 남는다."),
-                                        stats, () => SaveResults(true), Again, ToMenu);
+                                        stats, () => SaveResults(true), Again, ToMenu, NextChapter, 3);
             ui.ShowCard(card.Root);
             SaveResults(false);
             Report("end", Results());

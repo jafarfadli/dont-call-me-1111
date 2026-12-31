@@ -587,7 +587,7 @@
 
 /* ---------------------------------------------------------------- the cards */
 
-.modal__box.story-card { width: 800px; }
+.modal__box.story-card { width: 960px; }
 
 /* the chapters to choose from */
 
@@ -599,7 +599,7 @@
     flex-direction: column;
     align-items: flex-start;
     margin: 0 6px;
-    padding: 14px 22px 18px 22px;
+    padding: 14px 20px 18px 20px;
     border-width: 3px;
     border-color: rgba(59, 47, 47, 0.35);
     border-radius: 12px;
@@ -616,10 +616,12 @@
 
 .story-chapter__number { font-size: 18px; color: var(--ink); }
 
+/* Not in Do Hyeon: chapter 3's title has a comma. */
 .story-chapter__title {
-    font-size: 34px;
+    margin-top: 2px;
+    font-size: 26px;
     color: var(--ink);
-    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
 }
 
 /* As tall for every chapter: the buttons stay where they are. */
@@ -706,7 +708,7 @@
 
 /* ---------------------------------------------------------------- chapter 2: the back of the red letter */
 
-.story-letter.story-list { width: 760px; padding: 62px 72px 36px 72px; }
+.story-letter.story-list { width: 850px; padding: 62px 72px 36px 72px; }
 
 /* The print shows through from the other side. */
 .story-list__flap { opacity: 0.28; }
@@ -943,3 +945,50 @@
     color: var(--ink-soft);
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
 }
+
+/* Chapter 3: the family finder on Mom's phone, held out to him. */
+.story-map {
+    width: 640px;
+    padding: 26px 30px 22px 30px;
+    background-color: #F6EBD0;
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 18px;
+    rotate: 5deg;
+    translate: 0 500px;
+    transition-property: translate, rotate;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-out-cubic;
+}
+.story-map__title {
+    font-size: 34px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}
+.story-map__picture {
+    height: 560px;
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 12px;
+    overflow: hidden;
+    -unity-background-scale-mode: scale-and-crop;
+}
+.story-map__dot {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+    border-radius: 17px;
+    border-width: 5px;
+    border-color: #FFFDF5;
+    background-color: #D8432F;
+}
+.story-map__foot { flex-direction: row; align-items: center; margin-top: 16px; }
+.story-map__face { width: 84px; height: 84px; margin-right: 18px; border-radius: 42px; border-width: 3px; border-color: var(--ink); }
+.story-map__words { flex-grow: 1; flex-shrink: 1; }
+.story-map__who { font-size: 26px; color: var(--ink); }
+.story-map__where { font-size: 24px; color: var(--ink); }
+.story-map__status { font-size: 20px; color: var(--red); }
+
