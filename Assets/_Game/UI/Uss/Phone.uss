@@ -2,7 +2,9 @@
 
 .phone {
     position: absolute;
-    right: 70px;
+    /* Room for the whole hand beside it: nearer to the window's edge the back of the hand is cut off. The call's window
+       (Call.uss, .transcript) and the notes beside the phone follow it. */
+    right: 168px;
     top: 50%;
     margin-top: -440px;
     width: 440px;
@@ -27,13 +29,13 @@
     bottom: 0;
 }
 
-/* The hand that holds it (Tools/ArtGen/blender/phone_hand.py): the palm and sleeve behind the phone, the fingertips and
-   thumb over its edges. The pictures share one box, wider and taller than the phone. */
+/* The hand that holds it (Tools/ArtGen/phone_hand.py): the hand and its sleeve behind the phone, the side of the thumb
+   over its edge. The pictures share one box, wider and taller than the phone. */
 .phone__hand {
     position: absolute;
     left: -130px;
     top: 0;
-    width: 700px;
+    width: 780px;
     height: 1180px;
     -unity-background-scale-mode: stretch-to-fill;
 }

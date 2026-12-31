@@ -152,6 +152,8 @@
 /* ---------------------------------------------------------------- the cards */
 
 .modal__box.training-card { width: 780px; }
+/* Beside the phone, not over it. */
+.modal__box.training-pick { margin-right: 124px; }
 
 .training-card__title {
     font-size: 38px;
@@ -178,11 +180,11 @@
 
 /* the debrief */
 
-/* As wide as fits between the score card and the fingers around the phone, and in the middle between them: most
-   quotes keep to one line, and all the red flags of a call show at once. */
+/* As wide as fits between the score card and the phone (it lies over the fingers): most quotes keep to one line, and all
+   the red flags of a call show at once. */
 .modal__box.debrief {
-    width: 906px;
-    margin-right: 102px;
+    width: 890px;
+    margin-right: 168px;
 }
 
 .debrief .training-card__title {

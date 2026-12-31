@@ -132,7 +132,7 @@ namespace DontCallMe.UI
         public CallbackPicker(IReadOnlyList<CallbackOption> options, Action<int> pick)
         {
             Root = UIKit.Div("modal");
-            var box = UIKit.Div("modal__box", "paper", "training-card");
+            var box = UIKit.Div("modal__box", "paper", "training-card", "training-pick");
             box.Add(UIKit.Text(Loc.T("CALL BACK"), "section"));
             box.Add(UIKit.Text(Loc.T("Which number do you call?"), "training-card__title"));
             for (int i = 0; i < options.Count; i++)

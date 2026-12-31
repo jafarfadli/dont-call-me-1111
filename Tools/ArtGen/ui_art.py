@@ -339,6 +339,9 @@ def phone_body(name, case, light, dark, seed, wear):
 
     # Wear: short scratches and rubbed corners, where a case gets them.
     spots = [(26, 70), (60, 24), (470, 26), (489, 90), (22, 960), (70, 1004), (440, 1006), (488, 940), (490, 520), (22, 560)]
+    case_only = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(case_only).polygon(P(rrect(18, 16, 494, 1012, 56, n=20)), fill=255)
+    ImageDraw.Draw(case_only).polygon(P(rrect(26, 24, 486, 1004, 50, n=20)), fill=0)
     for i in range(wear):
         x, y = spots[i % len(spots)]
         x, y = x + rng.uniform(-5, 5), y + rng.uniform(-26, 26)
@@ -347,7 +350,10 @@ def phone_body(name, case, light, dark, seed, wear):
             continue
         a = rng.uniform(0.5, 2.2)
         ln = rng.uniform(4, 11)
-        d.line(P([(x, y), (x + math.cos(a) * ln * 0.4, y + math.sin(a) * ln)]), fill=(hexc(light) if i % 3 else hexc(dark)) + (255,), width=int(1.5 * z))
+        end = (x + math.cos(a) * ln * 0.4, y + math.sin(a) * ln)
+        # Only on the case: at the round corners a scratch could stick out into the air or run onto the glass.
+        if all(case_only.getpixel((int(px * z), int(py * z))) for px, py in ((x, y), end)):
+            d.line(P([(x, y), end]), fill=(hexc(light) if i % 3 else hexc(dark)) + (255,), width=int(1.5 * z))
     # Hatching on the shaded edge below, as in the room's corners.
     for x in np.arange(300, 470, 6.5):
         y = 1003 + rng.uniform(-0.5, 1.0)

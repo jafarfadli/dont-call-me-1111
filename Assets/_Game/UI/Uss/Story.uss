@@ -695,7 +695,7 @@
 }
 
 /* Left of the raised phone, not under it. */
-.story-note--beside { right: 546px; }
+.story-note--beside { right: 612px; }
 
 .story-note--in { opacity: 1; }
 
