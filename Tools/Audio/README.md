@@ -75,6 +75,10 @@ investigation music at about -26). Import Sound Effects uses those gains over `S
 replacing a recording. It was checked on a mock mix of the investigation music, every sound and two caller lines at
 their in-game levels (earshot timeline: every sound heard within 100 ms of its cue).
 
+**The Story's kitchen in the morning** (2026-12-31) has two: `slide_door` (the brothers' sliding door; its knock against
+the post is 1.23 s in, where `StoryStage` stops the door) and the loop `kitchen` (Mom at the stove, played by
+`Sfx.Distant` on top of the room's tone), cut by `python3 Tools/Audio/home_sounds.py <folder of downloads>`.
+
 **The Story's night** (2026-12-30) has eight sounds cut by `python3 Tools/Audio/night_sounds.py <folder of downloads>`:
 `chair_fall`, `stairs_run`, `door_code`, `door_burst`, `knees`, `dial_tones`, and the loops `siren` and `wind`. The script
 holds the Freesound numbers, the cuts and the seams; it writes the takes and their licence files. A role's name must not

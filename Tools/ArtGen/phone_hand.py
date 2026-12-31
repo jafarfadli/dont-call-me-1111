@@ -346,8 +346,9 @@ def front(hand, whole):
     """What of the hand lies over the phone's edge, and its shadow on the rim (the screen shines by itself)."""
     s = Sheet(9)
     body = s.mask(PHONE)
-    # Only the thumb: the fingers end at the left edge, their pads against the phone's side.
-    over = hand.there & (s.xx > W / 2) & (s.yy < hand.box(hand.joints["thumb3"][None])[0, 1] + 40)
+    # Only the thumb, on the right edge: the fingers end at the left one, their pads against the phone's side, and
+    # what lies behind the screen (a corner of a finger, in the middle) stays there.
+    over = hand.there & (s.xx > BODY[2] - 2 * RIM) & (s.yy < hand.box(hand.joints["thumb3"][None])[0, 1] + 40)
     near = s.mask([(x, y) for x, y in rounded(BODY[0] - 24, BODY[1] - 24, BODY[2] + 24, BODY[3] + 24, BODY[4] + 24)], 3)
 
     def grown(a, r):

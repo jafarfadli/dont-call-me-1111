@@ -1,4 +1,5 @@
 using DontCallMe.Audio;
+using DontCallMe.UI;
 using UnityEngine;
 
 namespace DontCallMe.Story
@@ -30,6 +31,7 @@ namespace DontCallMe.Story
         static readonly int BaseMapSt = Shader.PropertyToID("_BaseMap_ST");
         const float WalkSpeed = 1.65f;
         const float TurnSeconds = 0.75f;
+        const float StrideRate = 4.2f;
         const int Still = 0, Shut = 1, Open = 2, Wide = 3;
 
         public string Key => key;
@@ -38,6 +40,12 @@ namespace DontCallMe.Story
 
         /// <summary>From now on they look at this (null: at Doyun again).</summary>
         public void Watch(Vector3? thing) => watched = thing;
+
+        /// <summary>Hands full (Mom at the stove): the body goes along with the work.</summary>
+        public bool Busy { get; set; }
+
+        /// <summary>How loud their feet are while they walk; 0 leaves the steps to whoever wrote the scene.</summary>
+        public float Footfall { get; set; }
 
         MaterialPropertyBlock block;
         Renderer[] parts;
@@ -55,6 +63,8 @@ namespace DontCallMe.Story
         float entered, enterSeconds;
         float pace = 1f;
         float leftFor;
+        int steps;
+        float busy;
         Vector3? watched;
         float? seat;
         // Where the head points against the body, and what it is doing there.
@@ -90,6 +100,10 @@ namespace DontCallMe.Story
             corner = round - feet;
             entered = 0f;
             enterSeconds = 0f;
+            steps = 0;
+            busy = 0f;
+            Busy = false;
+            Footfall = 0f;
             if (!instant)
             {
                 if (comingFrom.HasValue)
@@ -102,6 +116,20 @@ namespace DontCallMe.Story
             }
             frame = -1;
             Show(Still);
+            Place();
+        }
+
+        /// <summary>Walks over to another spot from where they are.</summary>
+        public void WalkTo(Vector3 feet, float hurry = 1f)
+        {
+            from = transform.position - feet;
+            from.y = 0f;
+            corner = null;
+            pace = hurry;
+            transform.position = feet;
+            entered = 0f;
+            steps = 0;
+            enterSeconds = (0.25f + from.magnitude / WalkSpeed) / pace;
             Place();
         }
 
@@ -150,9 +178,23 @@ namespace DontCallMe.Story
                 }
             }
             entered += dt;
+            busy = Mathf.MoveTowards(busy, Busy ? 1f : 0f, dt * 1.6f);
             Look(dt);
             Place();
             Mouth(dt);
+            Step();
+        }
+
+        /// <summary>A foot comes down: heard, if their feet are.</summary>
+        void Step()
+        {
+            if (Footfall <= 0f || entered >= enterSeconds - 0.15f)
+                return;
+            int now = 1 + Mathf.FloorToInt(entered * WalkSpeed * pace * StrideRate / Mathf.PI);
+            if (now <= steps)
+                return;
+            steps = now;
+            Sfx.Play(Sfx.Footstep, Footfall);
         }
 
         bool Seen()
@@ -238,7 +280,7 @@ namespace DontCallMe.Story
             // Kneeling somebody comes in upright and goes down at the end.
             place.y = from.y * (1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 0.95f, walk)));
             float stride = Mathf.Clamp01(left * 4f) * (way > 0.3f ? 1f : 0f);
-            float foot = Mathf.Sin(entered * WalkSpeed * pace * 4.2f);
+            float foot = Mathf.Sin(entered * WalkSpeed * pace * StrideRate);
             place.y -= Mathf.Abs(foot) * 0.026f * pace * stride;
             // Turned the way they walk, or to what they were doing, until they face him.
             float turned = 0f;
@@ -252,9 +294,11 @@ namespace DontCallMe.Story
             float sway = (Mathf.Sin(time * 0.53f) + 0.6f * Mathf.Sin(time * 0.91f + 1.3f)) * (seat.HasValue ? 0.4f : 1f);
             transform.rotation = Quaternion.identity;
             model.localPosition = place;
+            // Stirring, reaching for the next thing.
+            float work = busy * (Mathf.Sin(time * 2.6f) * 1.1f + Mathf.Sin(time * 0.7f) * 5f);
             // The model looks along -Z, so leaning forward is a turn below zero.
-            float lean = (pace - 1f) * -5f * stride + (Winded ? breath * 0.22f : 0f);
-            model.localRotation = Quaternion.Euler(lean, heading + turned + sway * 0.7f, sway * 0.22f + foot * 1.3f * stride);
+            float lean = Mathf.Max(0f, pace - 1f) * -5f * stride + (Winded ? breath * 0.22f : 0f) - busy * (2.2f + 0.6f * Mathf.Sin(time * 2.6f));
+            model.localRotation = Quaternion.Euler(lean, heading + turned + work + sway * 0.7f, sway * 0.22f + foot * 1.3f * stride);
             model.localScale = new Vector3(1f + breath * 0.0012f, 1f + breath * 0.0022f, 1f + breath * 0.0030f);
             float nod = talking ? 2.2f * Mathf.Sin(time * 6.1f) * Mathf.PerlinNoise(time * 1.4f, 0.7f) + 1.2f : 0f;
             head.rotation = model.rotation * Quaternion.Euler(-look.y - nod, look.x - turned * 0.35f, sway * 0.5f) * headAhead;

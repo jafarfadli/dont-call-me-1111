@@ -707,8 +707,9 @@ namespace DontCallMe.Editor.Story
                 ("home_table", StoryPlace.Home, "eye_morning", "table", null, null),
                 ("home_envelope", StoryPlace.Home, "eye_envelope", "envelope", null, null),
                 ("home_tv", StoryPlace.Home, "eye_morning", "tv", null, null),
-                ("home_siwoo", StoryPlace.Home, "eye_morning", "@", "siwoo", "siwoo"),
-                ("home_mom", StoryPlace.Home, "eye_morning", "@", "mom", "mom"),
+                ("home_siwoo", StoryPlace.Home, "eye_room", "@", "siwoo", "siwoo"),
+                ("home_stove", StoryPlace.Home, "eye_morning", "table", "mom", "mom"),
+                ("home_mom", StoryPlace.Home, "eye_room", "@", "mom", "mom"),
                 ("plant_line", StoryPlace.Plant, "eye_plant", "line", null, null),
                 ("plant_oh", StoryPlace.Plant, "eye_plant", "@", "oh", "oh"),
                 ("plant_taemin", StoryPlace.Plant, "eye_plant", "@", "taemin", "taemin"),
@@ -751,7 +752,12 @@ namespace DontCallMe.Editor.Story
                 var actor = s.at != null ? stage.Actor(s.actor.Split('+')[0]) : null;
                 if (actor != null && s.target == "@")
                     target = StoryCamera.Below(stage.Mark(s.at) + (actor.Face - actor.transform.position), stage.Mark(s.eye));
-                Vector3? watching = s.at == "mom_night" ? stage.Mark("table") : null;
+                Vector3? watching = s.at == "mom_night" ? stage.Mark("table") : s.name == "home_stove" ? stage.Mark("stove") : null;
+                if (s.name == "home_siwoo")
+                {
+                    stage.OpenSlide();
+                    stage.Tick(3f);
+                }
                 actor?.Appear(stage.Mark(s.at), true, watching: watching);
                 if (s.target == "@bedside")
                     target = stage.BedsideView;

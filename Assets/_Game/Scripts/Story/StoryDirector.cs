@@ -297,15 +297,63 @@ namespace DontCallMe.Story
             _ => Sfx.RoomTone,
         };
 
-        /// <summary>Brings somebody in and turns to them.</summary>
-        /// <param name="from">The mark they come walking from; without one they stood there and turn round.</param>
-        void Enter(string who, string mark, string from = null)
+        /// <summary>Somebody walks in from that side, heard and seen, and he turns to them. Nobody is just there all of a sudden.</summary>
+        void Enter(string who, string mark, string from)
         {
             var actor = stage.Actor(who);
             var feet = stage.Mark(mark);
             // No farther than is needed to come in from outside the picture.
-            actor.Appear(feet, comingFrom: from == null ? null : feet + Vector3.ClampMagnitude(stage.Mark(from) - feet, 1.7f));
+            actor.Appear(feet, comingFrom: feet + Vector3.ClampMagnitude(stage.Mark(from) - feet, 1.8f));
+            actor.Footfall = 0.8f;
             stage.View.See(actor.Face, 0.9f, StoryCamera.PersonFov);
+        }
+
+        /// <summary>06:40: Mom is at the stove, with her back to him, from the first moment.</summary>
+        void MomAtTheStove()
+        {
+            PutMomAtTheStove();
+            Sfx.Distant(Sfx.Kitchen, 1f, 2f);
+        }
+
+        void PutMomAtTheStove()
+        {
+            var mom = stage.Actor("mom");
+            mom.Appear(stage.Mark("mom"), true, watching: stage.Mark("stove"));
+            mom.Busy = true;
+        }
+
+        /// <summary>Feet behind the door of the brothers' room; Doyun turns round, the door runs open, and Siwoo comes out.</summary>
+        IEnumerator SiwooComesOut()
+        {
+            boxWanted = false;
+            var siwoo = stage.Actor("siwoo");
+            Vector3 there = stage.Mark("siwoo"), eye = stage.Mark("eye_room");
+            Sfx.Play(Sfx.Footstep, 0.5f);
+            yield return new WaitForSeconds(0.3f);
+            Sfx.Play(Sfx.Footstep, 0.6f);
+            stage.View.Move(eye, StoryCamera.Below(there + (siwoo.Face - siwoo.transform.position), eye), 1.25f, StoryCamera.PersonFov);
+            yield return new WaitForSeconds(0.65f);
+            // He is right behind it: his hand pushes it.
+            siwoo.Appear(stage.Mark("siwoo_from"), true);
+            Sfx.Play(Sfx.SlideDoor);
+            stage.OpenSlide();
+            yield return new WaitForSeconds(0.8f);
+            siwoo.WalkTo(there, 0.8f);
+            siwoo.Footfall = 0.8f;
+            yield return new WaitForSeconds(0.55f);
+        }
+
+        /// <summary>Mom puts down what she has in her hands and turns round to him.</summary>
+        IEnumerator MomTurnsRound()
+        {
+            boxWanted = false;
+            var mom = stage.Actor("mom");
+            stage.View.See(mom.Face, 1.2f, StoryCamera.PersonFov);
+            Sfx.Distant(Sfx.Kitchen, 0f, 1.2f);
+            yield return new WaitForSeconds(0.6f);
+            mom.Busy = false;
+            mom.Watch(null);
+            yield return new WaitForSeconds(0.75f);
         }
 
         void Leave(string who) => stage.Actor(who)?.Leave();

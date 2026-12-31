@@ -43,7 +43,7 @@ namespace DontCallMe.Story
         IEnumerator HomeAgain()
         {
             var ev = stage.View;
-            yield return Beat(0, StoryPlace.Home, "eye_morning", "table");
+            yield return Beat(0, StoryPlace.Home, "eye_morning", "table", MomAtTheStove);
             yield return Say(null, L("Friday. Payday. Again.", "금요일. 월급날. 또다시."));
             yield return Say("think", L("Seventeen hours and seven minutes. Then Mom falls.", "17시간 7분. 그러고 나면 엄마가 쓰러진다."));
             var watch = stage.Find("PROP_Watch");
@@ -64,9 +64,10 @@ namespace DontCallMe.Story
             yield return Say("think", L("The red envelope is there too. Two million by Sunday, and they know Siwoo's school. I don't need to open it.", "빨간 봉투도 그대로다. 일요일까지 200만 원, 동생 학교도 안다. 열어 볼 필요도 없다."));
             stage.Find("PROP_Envelope")?.gameObject.SetActive(false);
             Sfx.Play(Sfx.Paper);
+            // He looks at her back while he does it.
+            ev.Move(stage.Mark("eye_room"), StoryCamera.Below(stage.Actor("mom").Face, stage.Mark("eye_room")), 1.6f, StoryCamera.PersonFov);
             yield return Say(null, L("You put it in your coat, unread.", "읽지 않고 외투 주머니에 넣는다."));
-            ev.Move(stage.Mark("eye_morning"), stage.Mark("siwoo") + Vector3.up * 1.2f, 1.2f);
-            Enter("siwoo", "siwoo", "door");
+            yield return SiwooComesOut();
             yield return Say("siwoo", L("\"The weather is lovely today, so I walked to school.\" There. Twenty sentences.", "\"오늘은 날씨가 좋아서 학교까지 걸어갔습니다.\" 끝. 스무 문장."));
             yield return Say("doyun", L("What are you doing?", "뭐 하는 거야?"));
             yield return Say("siwoo", L("A voice survey. You read twenty sentences out loud and get a coffee coupon. My whole class did it.", "목소리 설문. 문장 스무 개 읽으면 커피 쿠폰 준대. 우리 반 애들 다 했어."));
@@ -83,7 +84,7 @@ namespace DontCallMe.Story
             {
                 yield return Say(null, L("Siwoo looks at his phone. He doesn't finish the sentence.", "시우는 폰만 내려다본다. 하던 말은 끝내지 않는다."));
             }
-            Enter("mom", "mom");
+            yield return MomTurnsRound();
             yield return Say("mom", L("Doyun-ah... did you eat?", "도윤아… 밥은 먹었니?"));
             yield return Say("think", L("She's standing. She's standing right there.", "서 계신다. 바로 저기, 서 계신다."));
             yield return ChooseNamed("mom",
@@ -169,6 +170,7 @@ namespace DontCallMe.Story
             Leave("oh");
             yield return new WaitForSeconds(0.7f);
             taemin.Appear(stage.Mark("taemin_vending"), comingFrom: Vector3.Lerp(stage.Mark("taemin_vending"), stage.Mark("taemin"), 0.3f));
+            taemin.Footfall = 0.8f;
             yield return Say(null, L("At the vending machine, Taemin lowers his voice.", "자판기 앞에서 태민이 목소리를 낮춘다."));
             yield return Say("taemin", L("Can I ask you something weird?", "좀 이상한 부탁 해도 돼?"));
             var answers = new List<Answer>

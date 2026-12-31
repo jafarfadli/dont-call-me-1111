@@ -153,6 +153,8 @@ namespace DontCallMe.Editor.Audio
             ("door_code", Sfx.DoorCode, 1f, 0f),
             ("door_burst", Sfx.DoorBurst, 1f, 0f),
             ("knees", Sfx.Knees, 1f, 0.03f),
+            ("slide_door", Sfx.SlideDoor, 1f, 0f),
+            ("kitchen", Sfx.Kitchen, 1f, 0f),
             ("dial_tones", Sfx.Dial119, 1f, 0f),
             ("siren", Sfx.Siren, 1f, 0f),
             ("wind", Sfx.Wind, 1f, 0f),
@@ -208,7 +210,7 @@ namespace DontCallMe.Editor.Audio
                     role = role.Substring(0, us);
                 if (AssetImporter.GetAtPath(path) is AudioImporter importer)
                 {
-                    bool bed = role is "room_tone" or "rain_window" or "plant_floor" or "plant_wall" or "bus_ride" or "siren" or "wind" or "motel_hum" or "hospital_hum";
+                    bool bed = role is "room_tone" or "rain_window" or "plant_floor" or "plant_wall" or "bus_ride" or "siren" or "wind" or "motel_hum" or "hospital_hum" or "kitchen";
                     var st = importer.defaultSampleSettings;
                     st.loadType = bed ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
                     st.compressionFormat = bed ? AudioCompressionFormat.Vorbis : AudioCompressionFormat.ADPCM;

@@ -1,0 +1,16 @@
+{
+ "file": "kitchen.wav",
+ "made_by": "Tools/Audio/home_sounds.py",
+ "note": "19.95-45.95 s, 110-6500 Hz, its loudest knocks softened",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "Kitchen Ambience",
+   "creator": "brunoboselli",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/brunoboselli/sounds/512511"
+  }
+ ],
+ "length_ms": 26000
+}

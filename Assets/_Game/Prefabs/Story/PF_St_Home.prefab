@@ -1708,14 +1708,6 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 4
       objectReference: {fileID: 0}
-    - target: {fileID: -8803780830215776681, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
-      propertyPath: m_LightProbeUsage
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8803780830215776681, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
-      propertyPath: m_ReflectionProbeUsage
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: -8789811644041627202, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
       propertyPath: m_LightProbeUsage
       value: 0
@@ -2844,14 +2836,6 @@ PrefabInstance:
       propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -3185947102665351560, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
-      propertyPath: m_LightProbeUsage
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -3185947102665351560, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
-      propertyPath: m_ReflectionProbeUsage
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: -3077888444100891814, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
       propertyPath: m_LightProbeUsage
       value: 0
@@ -2879,6 +2863,14 @@ PrefabInstance:
     - target: {fileID: -3024807525196362198, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -2954761410342356367, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -2954761410342356367, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
+      propertyPath: m_ReflectionProbeUsage
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -2936421851555449388, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -3316,6 +3308,14 @@ PrefabInstance:
       propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -461486316987353790, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -461486316987353790, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
+      propertyPath: m_ReflectionProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -454482581264349185, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
@@ -3497,6 +3497,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 477220578730874833, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
+      propertyPath: m_ReflectionProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 520156624936476801, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 520156624936476801, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
       propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
@@ -4216,10 +4224,6 @@ PrefabInstance:
       propertyPath: m_ReflectionProbeUsage
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4352505619161521798, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 4383967501930564344, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
       propertyPath: m_LightProbeUsage
       value: 0
@@ -4473,10 +4477,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5340643400747229602, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
-      propertyPath: m_StaticEditorFlags
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 5356633786095529704, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
       objectReference: {fileID: 0}
@@ -4803,6 +4803,14 @@ PrefabInstance:
     - target: {fileID: 7550501877735869835, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7785578729523985164, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
+      propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7785578729523985164, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
+      propertyPath: m_ReflectionProbeUsage
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7797371615756982044, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
       propertyPath: m_StaticEditorFlags
@@ -5376,11 +5384,6 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -3455255606284607688, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
   m_PrefabInstance: {fileID: 5012799235325739194}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &1610098048720084674 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -3185947102665351560, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
-  m_PrefabInstance: {fileID: 5012799235325739194}
-  m_PrefabAsset: {fileID: 0}
 --- !u!23 &1633185936948712993 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -3225923493790148965, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
@@ -5830,11 +5833,6 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -419475675067890104, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
   m_PrefabInstance: {fileID: 5012799235325739194}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &4630726960315143917 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -8803780830215776681, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
-  m_PrefabInstance: {fileID: 5012799235325739194}
-  m_PrefabAsset: {fileID: 0}
 --- !u!23 &4658257640554497651 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: -8848307744018479415, guid: e7f68090be5fd42cf85968ec4d3e582a, type: 3}
@@ -6153,8 +6151,6 @@ MonoBehaviour:
     - {fileID: 8580133009973832048}
     - {fileID: 5371911321706680773}
     - {fileID: 4332669580090318930}
-    - {fileID: 4630726960315143917}
-    - {fileID: 1610098048720084674}
     - {fileID: 5765642954075934097}
     - {fileID: 4081668834999971216}
     - {fileID: 4180653279292196581}

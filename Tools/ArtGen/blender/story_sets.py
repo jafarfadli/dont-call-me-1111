@@ -430,14 +430,17 @@ def home(root):
     coat("Coat_Work", south, (0.39, -0.06, 1.62), 0.42, 0.62, "M_St_Uniform")
     coat("Coat_Mom", south, (0.71, -0.06, 1.62), 0.36, 0.78, "M_St_Quilt")
 
-    # The sliding door, pushed open, and the brothers' room behind it.
-    sd = group("SlideDoor", root, (-X - T - 0.02, slide[1] + 0.4, 0))
+    # The sliding door, pushed open, and the brothers' room behind it. In the morning it is shut until Siwoo comes out
+    # (StoryStage.OpenSlide).
+    sd = group("DOOR_Slide", root, (-X - T - 0.02, slide[1] + 0.4, 0))
     parts = [box("Slide_StileA", (0.03, 0.05, 1.93), (0, -0.42, 0.965), "M_Wood_Cherry", sd), box("Slide_StileB", (0.03, 0.05, 1.93), (0, 0.42, 0.965), "M_Wood_Cherry", sd)]
     for z in (0.03, 0.5, 1.0, 1.5, 1.9):
         parts.append(box("Slide_Rail%d" % int(z * 100), (0.026, 0.86, 0.045), (0, 0, z), "M_Wood_Cherry", sd))
     parts.append(box("Slide_Mid", (0.02, 0.024, 1.9), (0, 0, 0.96), "M_Wood_Cherry", sd))
     join("Slide_Frame", parts)
     box("Slide_Paper", (0.006, 0.84, 1.88), (0, 0, 0.96), "M_Paper_White", sd, bev=0)
+    for s in (-1, 1):
+        cylinder("Slide_Pull%d" % s, 0.026, 0.008, (s * 0.017, -0.42, 0.92), "M_Gold", sd, rot=(0, 90, 0), verts=20, anchor="center", bev=0.002)
     casing = [box("SlideCase_L", (0.13, 0.05, 1.98), (-X - T / 2, slide[0] - 0.0, 0.99), "M_Wood_Cherry", root), box("SlideCase_R", (0.13, 0.05, 1.98), (-X - T / 2, slide[1], 0.99), "M_Wood_Cherry", root),
               box("SlideCase_T", (0.13, slide[1] - slide[0] + 0.05, 0.05), (-X - T / 2, (slide[0] + slide[1]) / 2, 1.965), "M_Wood_Cherry", root),
               box("SlideCase_B", (0.13, slide[1] - slide[0], 0.018), (-X - T / 2, (slide[0] + slide[1]) / 2, 0.009), "M_Wood_Cherry", root)]
@@ -471,7 +474,8 @@ def home(root):
     coat("Coat_Doyun", ww, (0.0, -0.06, 1.56), 0.42, 0.64, "M_Fabric_Navy")
 
     for n, p in {"eye_morning": (-1.0, -0.72, 1.55), "door": (1.45, -0.88, 0.3), "tv": (-1.42, 1.32, 0.86), "table": (0.27, 0.42, 0.8),
-                 "siwoo": (0.72, -0.62, 0), "mom": (0.42, 0.98, 0), "eye_night": (-2.74, -0.98, 1.0), "night_door": (-1.2, -0.76, 1.06), "eye_window": (-3.16, -0.5, 1.14),
+                 # Siwoo comes out of the brothers' room; Mom is at the stove from the first moment.
+                 "siwoo": (-1.62, -0.80, 0), "siwoo_from": (-2.36, -0.76, 0), "eye_room": (-0.12, -0.92, 1.55), "slide_open": (-X - T - 0.02, slide[1] + 0.4, 0), "mom": (0.56, 0.98, 0), "stove": (0.66, 1.42, 0.95), "eye_night": (-2.74, -0.98, 1.0), "night_door": (-1.2, -0.76, 1.06), "eye_window": (-3.16, -0.5, 1.14),
                  "eye_fall": (-1.0, -0.62, 1.42), "mom_down": (0.25, -0.80, 0.0), "arin": (0.88, -0.70, 0), "eye_watch": (-0.22, 0.0, 1.02),
                  "eye_kneel": (-0.56, -0.74, 0.80), "arin_door": (1.63, -0.93, 0.0),
                  "eye_shoes": (0.55, -0.86, 1.2), "window": (-0.36, 1.7, 1.55), "eye_envelope": (0.26, -0.78, 1.12), "envelope": (1.27, -0.86, -0.09),
@@ -659,7 +663,7 @@ def plant(root):
     box("Bench_Seat", (0.7, 0.34, 0.04), (0, 0, 0.42), "M_Wood_Pine", bench, bev=0.008)
     for s in (-1, 1):
         box("Bench_Leg%d" % s, (0.04, 0.3, 0.4), (s * 0.28, 0, 0.2), "M_Metal_Black", bench, bev=0.004)
-    for n, p in {"eye_plant": (0.0, -0.6, 1.58), "line": (0.4, 1.7, 1.35), "oh": (0.35, 0.72, 0), "taemin": (-0.72, 0.66, 0), "eye_vending": (2.62, -1.42, 1.58),
+    for n, p in {"eye_plant": (0.0, -0.6, 1.58), "line": (0.4, 1.7, 1.35), "oh": (0.35, 0.72, 0), "taemin": (-0.72, 0.66, 0), "taemin_from": (-3.0, 0.3, 0), "eye_vending": (2.62, -1.42, 1.58),
                  "vending": (4.2, -1.3, 1.2), "taemin_vending": (3.98, -0.72, 0), "eye_late": (-0.9, -0.9, 1.58), "late": (0.7, 2.6, 1.75), "sun": (0, 4.0, 3.0)}.items():
         mark(root, n, p)
 

@@ -17,7 +17,7 @@ namespace DontCallMe.Story
             var ev = stage.View;
 
             // ---------------------------------------------------------------- 06:40 home
-            yield return Beat(0, StoryPlace.Home, "eye_morning", "table");
+            yield return Beat(0, StoryPlace.Home, "eye_morning", "table", MomAtTheStove);
             yield return Say(null, L("Friday. Payday.", "금요일. 월급날."));
             yield return Say("think", L("Mom's pills: morning, noon, night. Dinner money for my brother Siwoo. The rent went out on the first.", "엄마 약은 아침, 점심, 저녁. 동생 시우 저녁값. 월세는 1일에 나갔다."));
             ev.Move(stage.Mark("eye_envelope"), stage.Mark("envelope"), 1.7f, 50f);
@@ -39,14 +39,14 @@ namespace DontCallMe.Story
                 Sfx.Play(Sfx.MouseClick, 0.7f);
                 yield return Say("think", L("Warnings are for people with time.", "경고는 시간 있는 사람들 얘기다."));
             }
-            Enter("siwoo", "siwoo", "door");
+            yield return SiwooComesOut();
             yield return Say("siwoo", L("Hyung. The school trip money is due Monday. Eighty thousand.", "형. 수학여행비 월요일까지래. 8만 원."));
             yield return Choose(
                 (L("\"I'll handle it. Don't you worry about money.\"", "\"형이 알아서 할게. 넌 돈 걱정하지 마.\""), 5),
                 (L("\"Money's tight this month. Let's talk tonight, all of us.\"", "\"이번 달은 빠듯해. 오늘 밤에 다 같이 얘기하자.\""), -5));
             talkTonight = choice == 1;
             yield return Say("siwoo", choice == 0 ? L("...You always say that.", "…형은 맨날 그렇게 말하더라.") : L("Okay. I can skip it, you know.", "응. 나 안 가도 돼, 진짜로."));
-            Enter("mom", "mom");
+            yield return MomTurnsRound();
             yield return Say("mom", L("Doyun-ah... did you eat? Take something with you.", "도윤아… 밥은 먹었니? 뭐라도 챙겨 가."));
             yield return Say("doyun", L("I'll eat at work, Mom. Take your pills.", "회사에서 먹을게요. 엄마, 약 꼭 드세요."));
             yield return Say("think", L("She has put away ₩4,200,000 for her heart operation. She thinks I don't know.", "엄마는 심장 수술비로 420만 원을 모아 뒀다. 내가 모르는 줄 안다."));
@@ -56,11 +56,11 @@ namespace DontCallMe.Story
             Deposit(StoryContent.Salary, L("Salary, Joint Yolk Department Fruit", "급여, 조인트 요크 디파트먼트 프루트"), "09:00");
             yield return new WaitForSeconds(0.9f);
             yield return Say("think", L("My salary is in. ₩2,450,000. By Sunday, two million of it is theirs.", "월급이 들어왔다. 245만 원. 일요일이면 그중 200만 원은 그 사람들 몫이다."));
-            // Both come over from the side of the vending machine.
+            // The manager comes over from the vending machine, Taemin from the crates on the other side.
             Enter("oh", "oh", "vending");
             yield return Say("oh", L("Han Doyun! Shift lead, starting Monday. Three years on Line 2 without a single bad batch. You earned it.", "한도윤! 월요일부터 조장이다. 2라인에서 3년 동안 불량 한 번 없었잖아. 네가 해낸 거야."));
             yield return Say("doyun", L("Thank you, Manager Oh.", "감사합니다, 반장님."));
-            Enter("taemin", "taemin");
+            Enter("taemin", "taemin", "taemin_from");
             yield return Say("taemin", L("Shift lead. Congrats, man. Never thought I'd be taking orders from you.", "조장이라. 축하한다. 내가 너한테 지시받을 줄은 몰랐네."));
             yield return Say("think", L("We started college together. He finished. I left after a year, when Dad died. Now he's the intern.", "우리는 같이 대학에 들어갔다. 태민이는 졸업했고, 나는 아버지가 돌아가신 해에 그만뒀다. 그런데 지금은 태민이가 인턴이다."));
             yield return Message("gu", L("Payday today, right? Sunday. Don't make us visit your mother.", "오늘 월급날이지? 일요일이다. 어머니 찾아가게 만들지 마라."), "09:20");
@@ -73,6 +73,7 @@ namespace DontCallMe.Story
             Leave("oh");
             yield return new WaitForSeconds(1.05f);
             taemin.Appear(stage.Mark("taemin_vending"), comingFrom: Vector3.Lerp(stage.Mark("taemin_vending"), stage.Mark("taemin"), 0.3f));
+            taemin.Footfall = 0.8f;
             yield return Say(null, L("At the vending machine, Taemin lowers his voice.", "자판기 앞에서 태민이 목소리를 낮춘다."));
             yield return Say("taemin", L("Can I ask you something weird? My bank froze my account. Some mix-up with my ID.", "좀 이상한 부탁 해도 돼? 은행이 내 계좌를 막았어. 신분증 쪽에 뭐가 꼬였대."));
             yield return Say("taemin", L("A client's paying me three million today for a logo job. Can it go into your account? I'll take it out tomorrow, in cash. Dinner's on me.", "오늘 로고 작업비 300만 원이 들어오거든. 네 계좌로 받아도 될까? 내일 현금으로 찾아갈게. 밥은 내가 살게."));
@@ -321,6 +322,8 @@ namespace DontCallMe.Story
             yield return Rewind(23 * 60 + 40, 6 * 60 + 40, new[] { L("Friday. Payday. Again. And you remember everything.", "금요일. 월급날. 다시. 그리고 모든 게 기억난다.") }, () =>
             {
                 stage.Go(StoryPlace.Home);
+                // She stands there again. The end card comes up over it.
+                PutMomAtTheStove();
                 stage.View.Cut(stage.Mark("eye_morning"), stage.Mark("table"));
                 bar.SetBeat(0);
                 music.Play(morningLoop, null, 2f);

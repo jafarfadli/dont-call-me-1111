@@ -71,6 +71,9 @@ TARGETS = {
     "dial_119": ("dial_tones", 1.0, -26.0),
     "siren": ("siren", 1.0, -25.0),
     "wind": ("wind", 1.0, -33.0),
+    # The kitchen at 06:40 (home_sounds.py): Mom's bowls lie well under the words.
+    "slide_door": ("slide_door", 1.0, -25.0),
+    "kitchen": ("kitchen", 1.0, -36.0),
     # Chapter 2 (motel_sounds.py): the tune is a clue and plays as loud as a voice allows; the two hums lie under words.
     "hold_tune": ("hold_tune", 1.0, -19.0),
     "train_pass": ("train_pass", 1.0, -22.0),

@@ -137,6 +137,14 @@
    "gain": 0.435
   },
   {
+   "name": "slide_door",
+   "gain": 1.9
+  },
+  {
+   "name": "kitchen",
+   "gain": 0.144
+  },
+  {
    "name": "hold_tune",
    "gain": 0.748
   },

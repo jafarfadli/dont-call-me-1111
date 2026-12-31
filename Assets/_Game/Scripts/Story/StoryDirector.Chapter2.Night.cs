@@ -412,10 +412,14 @@ namespace DontCallMe.Story
             yield return Say(null, L("Her bankbook lies on the pillow. He had wanted it tomorrow, at nine.", "베개 위에 엄마 통장이 놓여 있다. 내일 아침 9시에 달라고 했다고 한다."));
             // The door opposite has opened too.
             var hayoung = stage.Actor("hayoung");
-            hayoung.Appear(stage.Mark("boy"), true);
-            Sfx.Play(Sfx.Footstep, 0.7f);
-            ev.See(hayoung.Face, 1.3f, StoryCamera.PersonFov);
-            yield return new WaitForSeconds(0.8f);
+            boxWanted = false;
+            Sfx.Play(Sfx.RoomDoorOpen, 0.7f);
+            yield return new WaitForSeconds(0.55f);
+            // Along the corridor from her own room, until she stands in this door.
+            hayoung.Appear(stage.Mark("boy"), comingFrom: stage.Mark("boy") + Vector3.right * 1.5f, hurry: 0.8f);
+            hayoung.Footfall = 0.8f;
+            ev.See(hayoung.Face, 1.1f, StoryCamera.PersonFov);
+            yield return new WaitForSeconds(1.35f);
             yield return Say("hayoung", L("Excuse me... is he not a real prosecutor?", "저기요… 그 사람, 진짜 검사 아니에요?"));
             yield return ChooseNamed("hayoung", (L("\"No. Come with us.\"", "\"아니에요. 우리랑 같이 가요.\""), 0));
             flags["hayoungOut"] = true;

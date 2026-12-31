@@ -182,6 +182,10 @@ namespace DontCallMe.Story
         // The front door, and the lights of the night that wait for their moment.
         Transform door;
         Quaternion doorShut;
+        // The door of the brothers' room: modelled open, it runs along the wall.
+        Transform slide;
+        Vector3 slideOpen;
+        float slideTime = -1f;
         Light landing, entry, siren;
         float doorTime = -1f;
         bool entryOn;
@@ -189,6 +193,8 @@ namespace DontCallMe.Story
 
         /// <summary>How wide the front door flies open, in degrees, and when it hits the wall of the landing (Sfx.DoorBurst has the blow there).</summary>
         const float DoorAngle = 112f, DoorBlow = 0.40f;
+        /// <summary>How far the brothers' sliding door runs, and when it knocks against its post (Sfx.SlideDoor has the knock there).</summary>
+        const float SlideWay = 0.82f, SlideSeconds = 1.23f;
         const float SirenBeat = 1.1f;
         /// <summary>The night's extra lights at their brightest: the landing's, the entry's, the ambulance's.</summary>
         const float LandingFull = 1.7f, EntryFull = 1.6f, SirenFull = 1.9f;
@@ -254,6 +260,10 @@ namespace DontCallMe.Story
             door = Find("DOOR_Front");
             if (door != null)
                 doorShut = door.rotation;
+            slide = Find("DOOR_Slide");
+            // The scene is saved as it stands at 06:40, with this door shut.
+            if (slide != null)
+                slideOpen = Mark("slide_open");
             landing = Find("NIGHT_LandingLight")?.GetComponent<Light>();
             entry = Find("NIGHT_EntryLight")?.GetComponent<Light>();
             siren = Find("NIGHT_SirenLight")?.GetComponent<Light>();
@@ -347,6 +357,9 @@ namespace DontCallMe.Story
             if (place == StoryPlace.Night)
                 SetChairFallen(false);
             ShutDoor();
+            // Siwoo is still getting dressed in there at 06:40.
+            slideTime = -1f;
+            Slide(place == StoryPlace.Home ? 0f : 1f);
             foreach (var a in actors)
                 if (a != null)
                     a.Leave(true);
@@ -417,6 +430,28 @@ namespace DontCallMe.Story
             // The light of the landing comes in as far as the door lets it.
             if (landing != null)
                 landing.intensity = LandingFull * Mathf.Clamp01(open * 1.6f);
+        }
+
+        /// <summary>Siwoo pushes the door of the brothers' room open.</summary>
+        public void OpenSlide() => slideTime = 0f;
+
+        void Slide(float open)
+        {
+            if (slide != null)
+                slide.position = slideOpen + Vector3.back * (SlideWay * (1f - open));
+        }
+
+        void TickSlide(float dt)
+        {
+            if (slideTime < 0f)
+                return;
+            slideTime += dt;
+            float t = slideTime / SlideSeconds;
+            // Pushed off, it runs by itself, and comes back a hair from the post.
+            float after = Mathf.Max(0f, slideTime - SlideSeconds);
+            Slide(t < 1f ? Mathf.Lerp(t * t, t, 0.45f) : 1f - 0.018f * Mathf.Abs(Mathf.Sin(after * 13f)) * Mathf.Exp(-after * 9f));
+            if (after > 1f)
+                slideTime = -1f;
         }
 
         void TickNight(float dt)
@@ -492,6 +527,7 @@ namespace DontCallMe.Story
                 TickWatch(dt);
             if (Place == StoryPlace.Night)
                 TickNight(dt);
+            TickSlide(dt);
             TickMotel(dt);
             if (momDown != null && momDown.activeSelf)
             {

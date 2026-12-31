@@ -1,0 +1,16 @@
+{
+ "file": "slide_door.wav",
+ "made_by": "Tools/Audio/home_sounds.py",
+ "note": "12.05-13.62 s",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "Sliding doors",
+   "creator": "Magnesus",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/Magnesus/sounds/368084"
+  }
+ ],
+ "length_ms": 1570
+}

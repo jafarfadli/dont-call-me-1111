@@ -46,6 +46,8 @@ namespace DontCallMe.UI
                 case "video": return FilmVideo();
                 case "training": return FilmTraining();
                 case "story":
+                case "morning":
+                case "morning2":
                 case "night_told":
                 case "night_sensed":
                 case "night_alone": return FilmStory(scene);
@@ -426,11 +428,6 @@ namespace DontCallMe.UI
             Cut("training");
         }
 
-        /// <summary>
-        /// The Story's whole chapter at the pace of someone who reads: the loan call is a scam and gets its money, the bank stops
-        /// the money on the bus, and Arin hears about it. "night_…" is only the chapter's night: Arin was told and comes, she
-        /// senses it and comes, or he is alone.
-        /// </summary>
         /// <summary>Room 304 of chapter 2, from the lift to the boy at the door. The day before it is played quickly and not filmed.</summary>
         IEnumerator FilmMotel()
         {
@@ -487,13 +484,28 @@ namespace DontCallMe.UI
             Cut("motel");
         }
 
+        /// <summary>
+        /// The Story's whole chapter at the pace of someone who reads: the loan call is a scam and gets its money, the bank stops
+        /// the money on the bus, and Arin hears about it. "night_…" is only the chapter's night: Arin was told and comes, she
+        /// senses it and comes, or he is alone. "morning" is the kitchen and the plant, "morning2" chapter 2's kitchen.
+        /// </summary>
         IEnumerator FilmStory(string scene)
         {
             StoryDirector.ForceLoanReal = false;
-            bool night = scene != "story";
+            bool night = scene.StartsWith("night");
+            string stop = scene == "morning" ? "beat:2" : scene == "morning2" ? "beat:1" : "end";
             if (night)
                 StoryDirector.ForceNight = scene == "night_alone" ? 70 : 20;
-            StartChapterOne();
+            if (scene == "morning2")
+            {
+                StoryPast.Force = "arinCame,lent";
+                StoryDirector.ChapterNow = 2;
+                SceneFlow.StartStory();
+            }
+            else
+            {
+                StartChapterOne();
+            }
             yield return null;
             yield return Until(() => StoryDirector.Current != null && StoryDirector.Current.State.Length > 0, 20f, "the Story");
             var story = StoryDirector.Current;
@@ -510,7 +522,7 @@ namespace DontCallMe.UI
             bool letter = false;
             // On the bus: the bank first, then Arin (their places in the contacts).
             var numbers = new Queue<Key>(new[] { Key.Digit1, Key.Digit4 });
-            while (Now < end && story != null && story.State != "end")
+            while (Now < end && story != null && story.State != stop)
             {
                 string state = story.State;
                 if (state != last)

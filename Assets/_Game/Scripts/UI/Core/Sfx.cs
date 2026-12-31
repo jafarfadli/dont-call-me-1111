@@ -64,6 +64,9 @@ namespace DontCallMe.UI
         public const string DoorCode = "door_code";
         public const string DoorBurst = "door_burst";
         public const string Knees = "knees";
+        public const string SlideDoor = "slide_door";
+        /// <summary>A second bed: somebody at the stove.</summary>
+        public const string Kitchen = "kitchen";
         public const string Dial119 = "dial_119";
         /// <summary>Beds: the wind in the open door, and the ambulance (<see cref="Distant"/>).</summary>
         public const string Wind = "wind";
