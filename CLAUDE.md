@@ -107,6 +107,6 @@ for a in DontCallMe DontCallMe.Editor; do $U/Resources/Scripting/NetCoreRuntime/
 - `README.md` is the public repository's front page; its pictures (`docs/images`) are plain files, not LFS.
 - Every Korean line beside its English, for YK to check: the "Korean text check" artifact (claude.ai/artifact/FY7PzNoF8e4y7dur2mknse).
 - Kept out of git on purpose: `.DS_Store` files, `.vscode/settings.json` (local), `voice-samples/` (November casting samples).
-- `Builds/` holds the builds of 31 Dec, with the new hand round the phone (dated copies of older ones beside them), their store pictures and trailers. itch.io still plays the third build of 30 Dec (how to update it: `docs/builds-and-testing.md`). Web builds write a WebGL setting into the pictures' `.meta` files: commit it. Pictures and films of older builds are deleted once new ones are made (the user, 31 Dec).
+- `Builds/` holds the builds of 31 Dec, with the new hand round the phone (dated copies of older ones beside them), their store pictures and trailers. itch.io plays the same web build, with the new pictures (how to update it: `docs/builds-and-testing.md`). Web builds write a WebGL setting into the pictures' `.meta` files: commit it. Pictures and films of older builds are deleted once new ones are made (the user, 31 Dec).
 - **Nobody has listened by ear** to the new voices, music and sound effects inside the game yet; the Windows build has not been tried on a PC.
 - Next: the January 6–9 tests with the target audience (Training and the Story, both in the game), then tuning.
