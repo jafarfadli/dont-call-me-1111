@@ -221,6 +221,8 @@ CEILING = 0.89          # peaks stay under -1 dBFS
 
 def loudness(x):
     """Integrated loudness (LUFS) from ffmpeg's EBU R128 meter."""
+    if 0 < len(x) < 0.45 * SR:   # the meter needs 0.4 s: a single syllable is measured said over again
+        x = np.tile(x, 2 + int(0.45 * SR) // len(x))
     pcm = (np.clip(x, -1, 1) * 32767).astype("<i2").tobytes()
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
                         "-af", "ebur128", "-f", "null", "-"], input=pcm, capture_output=True)

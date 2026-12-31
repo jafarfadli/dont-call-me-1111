@@ -109,10 +109,25 @@ ALOUD = {
     "Doyun!": ("Do-yoon!", None),
     "'안전계좌'로": (None, "안전 계좌로"),
     "네 계좌로": (None, "니 계좌로"),             # as people say it: "네" sounds like "내", my
+    "네 말은 믿더라": (None, "니 말은 믿더라"),
+    "네 목소리로 전화": (None, "니 목소리로 전화"),
+    "네 아빠도": (None, "니 아빠도"),
     "이 은혜 안": (None, "이 은혜, 안"),
     "23:47": ("twenty-three forty-seven", None),
     "23시 47분": (None, "이십삼 시 사십칠 분"),
     "17시": (None, "십칠 시"),
+    # Chapter 3's figures and times.
+    "07:31": ("seven thirty-one", None),
+    "7시 31분": (None, "일곱 시 삼십일 분"),
+    "4시 20분": (None, "네 시 이십 분"),
+    "1시 5분": (None, "한 시 오 분"),
+    "10분 뒤": (None, "십 분 뒤"),
+    "17번": (None, "십칠 번"),
+    "2학년": (None, "이 학년"),
+    "6점": (None, "육 점"),
+    "3,800만": (None, "삼천팔백만"),
+    "1,100만": (None, "천백만"),
+    " 800만": (None, " 팔백만"),
 }
 
 

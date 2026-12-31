@@ -290,8 +290,10 @@ namespace DontCallMe.Flow
             var face = fromCaller ? inCall?.Video : null;
             if (face != null)
             {
-                // Without a voice clip the face talks as long as the line would take to say.
-                face.Talk(speaking > 0f ? speaking : Mathf.Clamp(line.text.Length / 15f, 1f, 6f), VoicePlayer.Shape);
+                // Without a voice clip the face talks as long as the line would take to say. Whoever speaks from beside the
+                // camera has a voice of their own, and the lips in the picture stay as they are.
+                if (string.IsNullOrEmpty(line.voice) || line.voice == voiceId)
+                    face.Talk(speaking > 0f ? speaking : Mathf.Clamp(line.text.Length / 15f, 1f, 6f), VoicePlayer.Shape);
                 if (!string.IsNullOrEmpty(line.act))
                     ShowFace(line.act);
             }

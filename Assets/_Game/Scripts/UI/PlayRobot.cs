@@ -93,6 +93,11 @@ namespace DontCallMe.UI
                 if (type == LogType.Exception || type == LogType.Error || type == LogType.Assert || message.StartsWith("[Loc]") || message.StartsWith("[VoicePacks]"))
                     Report($"LOG {type}: {message.Split('\n')[0]} @ {(stack ?? "").Split('\n').FirstOrDefault()}{Doings()}");
             };
+            VoiceBank.Silent += (voice, line) =>
+            {
+                if (reported.Add($"voice {voice}|{line}"))
+                    Report($"NO VOICE {part} {voice}: {line}");
+            };
             StartCoroutine(Guard(Run()));
         }
 

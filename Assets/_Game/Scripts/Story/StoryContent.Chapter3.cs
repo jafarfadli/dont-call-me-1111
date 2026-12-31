@@ -175,7 +175,7 @@ namespace DontCallMe.Story
             c.caller.portrait = "pt_st_siwoo";
             c.isScam = true;
             c.video = new VideoCall { face = "vc_siwoo", faked = true };
-            c.endings.Add(Ending("hand", By("handler", Says("...Clever. Then find him yourself.", "…똑똑하네. 그럼 직접 찾아봐."))));
+            c.endings.Add(Ending("hand", By("handler", Says("...Clever. Then find him yourself.", "…똑똑하네. 그럼 직접 찾아봐.", "Clever. Then find him yourself."))));
             c.endings.Add(Ending("pay", By("handler", Says("Good. Stay where you are.", "좋습니다. 거기 그대로 계세요."))));
             c.endings.Add(Ending("cut"));
             return c;

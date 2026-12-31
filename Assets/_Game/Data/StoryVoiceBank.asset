@@ -40,20 +40,37 @@ MonoBehaviour:
     start: 44616
     size: 43080
   - voice: 'Story: arin'
-    text: I've got her. Hold her hand. I'm calling 119.
+    text: I've been up and down every platform. ...Siwoo!
     pack: Storyarin
     start: 87696
+    size: 26128
+  - voice: 'Story: arin'
+    text: I've got her. Hold her hand. I'm calling 119.
+    pack: Storyarin
+    start: 113824
     size: 26616
+  - voice: 'Story: arin'
+    text: Siwoo? At Yeongdeungpo? I'm twenty minutes away. I'll start with the lockers.
+      On the news it's always the lockers.
+    pack: Storyarin
+    start: 140440
+    size: 75112
+  - voice: 'Story: arin'
+    text: There you are! She was sitting on the steps outside. She won't go home
+      without it.
+    pack: Storyarin
+    start: 215552
+    size: 38792
   - voice: 'Story: arin'
     text: You look like you've won something and you're waiting for someone to take
       it back.
     pack: Storyarin
-    start: 114312
+    start: 254344
     size: 28824
   - voice: 'Story: arin'
     text: Your mom? Call the bank, now! I'm coming.
     pack: Storyarin
-    start: 143136
+    start: 283168
     size: 23056
   - voice: 'Story: arin (ko)'
     text: "\uB0B4\uAC00 \uB354 \uAC00\uAE4C\uC6CC. \uC5B4\uB290 \uBAA8\uD154? \uC544\uB2C8\uB2E4,
@@ -84,11 +101,30 @@ MonoBehaviour:
     start: 109760
     size: 44080
   - voice: 'Story: arin (ko)'
+    text: "\uC2B9\uAC15\uC7A5\uC744 \uB2E4 \uB3CC\uC558\uC5B4. \u2026\uC2DC\uC6B0\uC57C!"
+    pack: Storyarinko
+    start: 153840
+    size: 21912
+  - voice: 'Story: arin (ko)'
+    text: "\uC2DC\uC6B0\uAC00? \uC601\uB4F1\uD3EC\uC5ED? \uB098 \uC774\uC2ED \uBD84\uC774\uBA74
+      \uAC00. \uBB3C\uD488\uBCF4\uAD00\uD568\uBD80\uD130 \uBCFC\uAC8C. \uB274\uC2A4\uC5D0\uC11C
+      \uB9E8\uB0A0 \uAC70\uAE30\uB354\uB77C."
+    pack: Storyarinko
+    start: 175752
+    size: 81352
+  - voice: 'Story: arin (ko)'
     text: "\uC5B4\uBA38\uB2D8\uC774? \uC9C0\uAE08 \uB2F9\uC7A5 \uC740\uD589\uC5D0
       \uC804\uD654\uD574! \uB098\uB3C4 \uAC08\uAC8C."
     pack: Storyarinko
-    start: 153840
+    start: 257104
     size: 29576
+  - voice: 'Story: arin (ko)'
+    text: "\uC5EC\uAE30 \uC788\uC5C8\uB124! \uC774\uBD84, \uBC16\uC5D0 \uACC4\uB2E8\uC5D0
+      \uC549\uC544 \uACC4\uC168\uC5B4. \uADF8\uAC70 \uC5C6\uC774\uB294 \uC9D1\uC5D0
+      \uBABB \uAC00\uC2E0\uB300."
+    pack: Storyarinko
+    start: 286680
+    size: 57184
   - voice: 'Story: bank adviser'
     text: ...That's right, sir. You're very well prepared.
     pack: Storybankadviser
@@ -260,145 +296,156 @@ MonoBehaviour:
     start: 0
     size: 18384
   - voice: 'Story: cha'
+    text: ...Who have you been talking to, Mr. Han?
+    pack: Storycha
+    start: 0
+    size: 19096
+  - voice: 'Story: cha'
     text: At seven thirty-one an account was opened in your name. At eleven twelve
       it received three million won from Ms. Lee Oksoon. She's seventy-one. It was
       all she had.
     pack: Storycha
-    start: 0
+    start: 19096
     size: 95200
   - voice: 'Story: cha'
     text: 'Close the curtains. Put the phone where I can hear you. Every hour you
       report: the time, that you''re alone, that nobody has contacted you.'
     pack: Storycha
-    start: 95200
+    start: 114296
     size: 68840
   - voice: 'Story: cha'
     text: Good. Now read me your accounts. All of them.
     pack: Storycha
-    start: 164040
+    start: 183136
     size: 25576
   - voice: 'Story: cha'
     text: Good. Send it. We keep these on file.
     pack: Storycha
-    start: 189616
+    start: 208712
     size: 19480
   - voice: 'Story: cha'
     text: I can hear a train, Mr. Han. The curtains.
     pack: Storycha
-    start: 209096
+    start: 228192
     size: 22240
   - voice: 'Story: cha'
     text: Look me up later. Right now there are people listening on your line.
     pack: Storycha
-    start: 231336
+    start: 250432
     size: 32168
   - voice: 'Story: cha'
     text: Mr. Han Doyun? I'm Prosecutor Cha Seunghyun, District Prosecutors' Office.
       Are you alone? Good. Please don't say my name out loud.
     pack: Storycha
-    start: 263504
+    start: 282600
     size: 76952
   - voice: 'Story: cha'
     text: Mr. Han? Mr. Han. I told you to stay on the line.
     pack: Storycha
-    start: 340456
+    start: 359552
     size: 29976
   - voice: 'Story: cha'
     text: Mr. Han? Why have you stopped walking?
     pack: Storycha
-    start: 370432
+    start: 389528
     size: 21768
   - voice: 'Story: cha'
     text: Mrs. Yoon? Mrs. Yoon, stay on the line.
     pack: Storycha
-    start: 392200
+    start: 411296
     size: 21528
   - voice: 'Story: cha'
     text: Now write. Everything you've done wrong, from when you were a child. The
       court reads these.
     pack: Storycha
-    start: 413728
+    start: 432824
     size: 43360
   - voice: 'Story: cha'
     text: Nuri Bank, how can I... Mr. Han. Go back to your room.
     pack: Storycha
-    start: 457088
+    start: 476184
     size: 35480
   - voice: 'Story: cha'
     text: Roma Motel, by the tracks. Room three oh four. Buy a charger on the way,
       Mr. Han. You'll stay on the line.
     pack: Storycha
-    start: 492568
+    start: 511664
     size: 64208
   - voice: 'Story: cha'
     text: Satisfied, Mr. Han?
     pack: Storycha
-    start: 556776
+    start: 575872
     size: 11312
   - voice: 'Story: cha'
     text: Someone close to you has been selling your life. Your father's debt, your
       shifts, your mother's heart. We have the name. Tonight I can show you the file.
     pack: Storycha
-    start: 568088
+    start: 587184
     size: 82552
   - voice: 'Story: cha'
     text: Ten minutes ago you read an account number to a stranger. Hanbit Bank,
       ending in nine two zero. We've been after that account for a month. How did
       you know it, Mr. Han?
     pack: Storycha
-    start: 650640
+    start: 669736
     size: 90128
   - voice: 'Story: cha'
     text: That's our officer. Put your card and the PIN in an envelope. Hand it over,
       and don't speak to him.
     pack: Storycha
-    start: 740768
+    start: 759864
     size: 47336
   - voice: 'Story: cha'
     text: Then I'll call someone who listens.
     pack: Storycha
-    start: 788104
+    start: 807200
     size: 14128
   - voice: 'Story: cha'
     text: Until we make the arrest, you're under protection. Go to a motel, by yourself,
       and tell no one. If you warn them, they run, and you're the one left holding
       three million won.
     pack: Storycha
-    start: 802232
+    start: 821328
     size: 88704
   - voice: 'Story: cha'
     text: We have to know if they've used your credit. Apply for a loan. If it goes
       through, you're clean, and the treasury returns the money tomorrow.
     pack: Storycha
-    start: 890936
+    start: 910032
     size: 65656
   - voice: 'Story: cha'
     text: Who are you calling, Mr. Han?
     pack: Storycha
-    start: 956592
+    start: 975688
     size: 14232
   - voice: 'Story: cha'
     text: Who are you talking to?
     pack: Storycha
-    start: 970824
+    start: 989920
     size: 10864
   - voice: 'Story: cha'
     text: You don't. Call the office's main number and ask for me. I'll wait.
     pack: Storycha
-    start: 981688
+    start: 1000784
     size: 34040
   - voice: 'Story: cha'
     text: You'll tell me you know nothing about it. Everybody does. The difference
       is that I believe you.
     pack: Storycha
-    start: 1015728
+    start: 1034824
     size: 47784
   - voice: 'Story: cha'
     text: Your mother has called four times. You'll want to answer. That's what they're
       counting on.
     pack: Storycha
-    start: 1063512
+    start: 1082608
     size: 44312
+  - voice: 'Story: cha (ko)'
+    text: "\u2026\uB204\uAD6C\uD55C\uD14C \uB4E4\uC5C8\uC2B5\uB2C8\uAE4C, \uD55C\uB3C4\uC724
+      \uC528?"
+    pack: Storychako
+    start: 0
+    size: 15976
   - voice: 'Story: cha (ko)'
     text: "\uAC00\uAE4C\uC6B4 \uC0AC\uB78C\uC774 \uD55C\uB3C4\uC724 \uC528\uC758
       \uC0AC\uC815\uC744 \uD314\uC544 \uC654\uC2B5\uB2C8\uB2E4. \uC544\uBC84\uB2D8
@@ -406,13 +453,13 @@ MonoBehaviour:
       \uC774\uB984\uC744 \uD655\uBCF4\uD588\uC2B5\uB2C8\uB2E4. \uC624\uB298 \uBC24
       \uADF8 \uD30C\uC77C\uC744 \uBCF4\uC5EC \uB4DC\uB9B4 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
     pack: Storychako
-    start: 0
+    start: 15976
     size: 109032
   - voice: 'Story: cha (ko)'
     text: "\uADF8\uB7FC \uB9D0\uC744 \uB4E4\uC5B4 \uC904 \uC0AC\uB78C\uC5D0\uAC8C
       \uC804\uD654\uD558\uC8E0."
     pack: Storychako
-    start: 109032
+    start: 125008
     size: 21232
   - voice: 'Story: cha (ko)'
     text: "\uADF8\uC790\uB4E4\uC774 \uD55C\uB3C4\uC724 \uC528 \uC2E0\uC6A9\uC744
@@ -421,50 +468,50 @@ MonoBehaviour:
       \uAC81\uB2C8\uB2E4. \uB3C8\uC740 \uB0B4\uC77C \uAD6D\uACE0\uC5D0\uC11C \uB3CC\uB824
       \uB4DC\uB9BD\uB2C8\uB2E4."
     pack: Storychako
-    start: 130264
+    start: 146240
     size: 94216
   - voice: 'Story: cha (ko)'
     text: "\uAE30\uCC28 \uC18C\uB9AC\uAC00 \uB4E4\uB9BD\uB2C8\uB2E4, \uD55C\uB3C4\uC724
       \uC528. \uCEE4\uD2BC \uCE58\uC2ED\uC2DC\uC624."
     pack: Storychako
-    start: 224480
+    start: 240456
     size: 27320
   - voice: 'Story: cha (ko)'
     text: "\uB098\uC911\uC5D0 \uCC3E\uC544\uBCF4\uC2ED\uC2DC\uC624. \uC9C0\uAE08\uC740
       \uD55C\uB3C4\uC724 \uC528 \uC804\uD654\uB97C \uB4E3\uB294 \uC0AC\uB78C\uB4E4\uC774
       \uC788\uC2B5\uB2C8\uB2E4."
     pack: Storychako
-    start: 251800
+    start: 267776
     size: 45256
   - voice: 'Story: cha (ko)'
     text: "\uB204\uAD6C\uC640 \uC598\uAE30\uD558\uACE0 \uC788\uC2B5\uB2C8\uAE4C?"
     pack: Storychako
-    start: 297056
+    start: 313032
     size: 12360
   - voice: 'Story: cha (ko)'
     text: "\uB204\uAD6C\uD55C\uD14C \uC804\uD654\uD558\uC2ED\uB2C8\uAE4C, \uD55C\uB3C4\uC724
       \uC528?"
     pack: Storychako
-    start: 309416
+    start: 325392
     size: 16384
   - voice: 'Story: cha (ko)'
     text: "\uB204\uB9AC\uC740\uD589\uC785\uB2C8\uB2E4, \uBB34\uC5C7\uC744\u2026 \uD55C\uB3C4\uC724
       \uC528. \uBC29\uC73C\uB85C \uB3CC\uC544\uAC00\uC2ED\uC2DC\uC624."
     pack: Storychako
-    start: 325800
+    start: 341776
     size: 30912
   - voice: 'Story: cha (ko)'
     text: "\uBAA8\uB974\uB294 \uC77C\uC774\uB77C\uACE0 \uD558\uC2DC\uACA0\uC8E0.
       \uB2E4\uB4E4 \uADF8\uB7FD\uB2C8\uB2E4. \uB2E4\uB978 \uC810\uC740, \uC800\uB294
       \uD55C\uB3C4\uC724 \uC528\uB97C \uBBFF\uB294\uB2E4\uB294 \uAC81\uB2C8\uB2E4."
     pack: Storychako
-    start: 356712
+    start: 372688
     size: 57904
   - voice: 'Story: cha (ko)'
     text: "\uBBFF\uC9C0 \uB9C8\uC2ED\uC2DC\uC624. \uAC80\uCC30\uCCAD \uB300\uD45C\uBC88\uD638\uB85C
       \uC804\uD654\uD574\uC11C \uC800\uB97C \uCC3E\uC73C\uC138\uC694. \uAE30\uB2E4\uB9AC\uACA0\uC2B5\uB2C8\uB2E4."
     pack: Storychako
-    start: 414616
+    start: 430592
     size: 57672
   - voice: 'Story: cha (ko)'
     text: "\uC2ED \uBD84 \uC804\uC5D0 \uBAA8\uB974\uB294 \uC0AC\uB78C\uC5D0\uAC8C
@@ -473,14 +520,14 @@ MonoBehaviour:
       \uCAD3\uB294 \uACC4\uC88C\uC785\uB2C8\uB2E4. \uADF8 \uBC88\uD638\uB97C \uC5B4\uB5BB\uAC8C
       \uC544\uC168\uC2B5\uB2C8\uAE4C?"
     pack: Storychako
-    start: 472288
+    start: 488264
     size: 110320
   - voice: 'Story: cha (ko)'
     text: "\uC5B4\uBA38\uB2D8\uC774 \uB124 \uBC88 \uC804\uD654\uD558\uC168\uC2B5\uB2C8\uB2E4.
       \uBC1B\uACE0 \uC2F6\uC73C\uC2E4 \uAC81\uB2C8\uB2E4. \uADF8\uC790\uB4E4\uC774
       \uB178\uB9AC\uB294 \uAC8C \uBC14\uB85C \uADF8\uAC81\uB2C8\uB2E4."
     pack: Storychako
-    start: 582608
+    start: 598584
     size: 58112
   - voice: 'Story: cha (ko)'
     text: "\uC624\uB298 \uC77C\uACF1 \uC2DC \uC0BC\uC2ED\uC77C \uBD84\uC5D0 \uD55C\uB3C4\uC724
@@ -489,46 +536,46 @@ MonoBehaviour:
       \uADF8 \uACC4\uC88C\uB85C \uC0BC\uBC31\uB9CC \uC6D0\uC744 \uBCF4\uB0C8\uC2B5\uB2C8\uB2E4.
       \uC77C\uD754\uD55C \uC0B4\uC774\uC2DC\uACE0, \uADF8\uAC8C \uC804 \uC7AC\uC0B0\uC774\uC5C8\uC2B5\uB2C8\uB2E4."
     pack: Storychako
-    start: 640720
+    start: 656696
     size: 131888
   - voice: 'Story: cha (ko)'
     text: "\uC724\uBBF8\uACBD \uC528? \uC724\uBBF8\uACBD \uC528, \uC804\uD654 \uB04A\uC9C0
       \uB9C8\uC2ED\uC2DC\uC624."
     pack: Storychako
-    start: 772608
+    start: 788584
     size: 31312
   - voice: 'Story: cha (ko)'
     text: "\uC774\uC81C \uBC18\uC131\uBB38\uC744 \uC4F0\uC2ED\uC2DC\uC624. \uC5B4\uB9B4
       \uB54C\uBD80\uD130 \uC798\uBABB\uD55C \uC77C\uC744 \uC804\uBD80\uC694. \uC7AC\uD310\uBD80\uAC00
       \uC77D\uC2B5\uB2C8\uB2E4."
     pack: Storychako
-    start: 803920
+    start: 819896
     size: 48864
   - voice: 'Story: cha (ko)'
     text: "\uC800\uD76C \uC218\uC0AC\uAD00\uC785\uB2C8\uB2E4. \uCE74\uB4DC\uC640
       \uBE44\uBC00\uBC88\uD638\uB97C \uBD09\uD22C\uC5D0 \uB123\uC5B4 \uAC74\uB124\uC8FC\uC2ED\uC2DC\uC624.
       \uB9D0\uC740 \uAC78\uC9C0 \uB9C8\uC2DC\uACE0\uC694."
     pack: Storychako
-    start: 852784
+    start: 868760
     size: 58928
   - voice: 'Story: cha (ko)'
     text: "\uC88B\uC2B5\uB2C8\uB2E4. \uBCF4\uB0B4\uC2ED\uC2DC\uC624. \uAE30\uB85D\uC73C\uB85C
       \uBCF4\uAD00\uD558\uACA0\uC2B5\uB2C8\uB2E4."
     pack: Storychako
-    start: 911712
+    start: 927688
     size: 24744
   - voice: 'Story: cha (ko)'
     text: "\uC88B\uC2B5\uB2C8\uB2E4. \uC774\uC81C \uBCF4\uC720\uD558\uC2E0 \uACC4\uC88C\uB97C
       \uBD88\uB7EC \uC8FC\uC2ED\uC2DC\uC624. \uC804\uBD80\uC694."
     pack: Storychako
-    start: 936456
+    start: 952432
     size: 28488
   - voice: 'Story: cha (ko)'
     text: "\uCCA0\uAE38 \uC606 \uB85C\uB9C8\uBAA8\uD154, \uC0BC\uBC31\uC0AC \uD638\uC785\uB2C8\uB2E4.
       \uAC00\uB294 \uAE38\uC5D0 \uCDA9\uC804\uAE30\uB97C \uD558\uB098 \uC0AC\uC2ED\uC2DC\uC624.
       \uC804\uD654\uB294 \uB04A\uC9C0 \uB9C8\uC2DC\uACE0\uC694."
     pack: Storychako
-    start: 964944
+    start: 980920
     size: 61752
   - voice: 'Story: cha (ko)'
     text: "\uCCB4\uD3EC\uD560 \uB54C\uAE4C\uC9C0 \uD55C\uB3C4\uC724 \uC528\uB294
@@ -537,7 +584,7 @@ MonoBehaviour:
       \uC54C\uB824\uC9C0\uBA74 \uADF8 \uC0AC\uB78C\uC740 \uB3C4\uB9DD\uAC00\uACE0,
       300\uB9CC \uC6D0\uC740 \uD55C\uB3C4\uC724 \uC528 \uCC45\uC784\uC73C\uB85C \uB0A8\uC2B5\uB2C8\uB2E4."
     pack: Storychako
-    start: 1026696
+    start: 1042672
     size: 125320
   - voice: 'Story: cha (ko)'
     text: "\uCEE4\uD2BC\uC744 \uCE58\uC2ED\uC2DC\uC624. \uC18C\uB9AC\uAC00 \uB4E4\uB9AC\uAC8C
@@ -546,7 +593,7 @@ MonoBehaviour:
       \uAC83, \uC544\uBB34\uB3C4 \uC5F0\uB77D\uD558\uC9C0 \uC54A\uC558\uB2E4\uB294
       \uAC83."
     pack: Storychako
-    start: 1152016
+    start: 1167992
     size: 100608
   - voice: 'Story: cha (ko)'
     text: "\uD55C\uB3C4\uC724 \uC528 \uB418\uC2ED\uB2C8\uAE4C? \uC9C0\uBC29\uAC80\uCC30\uCCAD
@@ -554,24 +601,56 @@ MonoBehaviour:
       \uC88B\uC2B5\uB2C8\uB2E4. \uC81C \uC774\uB984\uC740 \uC18C\uB9AC \uB0B4\uC5B4
       \uB9D0\uD558\uC9C0 \uB9C8\uC2ED\uC2DC\uC624."
     pack: Storychako
-    start: 1252624
+    start: 1268600
     size: 108808
   - voice: 'Story: cha (ko)'
     text: "\uD55C\uB3C4\uC724 \uC528? \uC65C \uBA48\uCD94\uC168\uC2B5\uB2C8\uAE4C?"
     pack: Storychako
-    start: 1361432
+    start: 1377408
     size: 19928
   - voice: 'Story: cha (ko)'
     text: "\uD55C\uB3C4\uC724 \uC528? \uD55C\uB3C4\uC724 \uC528. \uC804\uD654 \uB04A\uC9C0
       \uB9D0\uB77C\uACE0 \uD588\uC2B5\uB2C8\uB2E4."
     pack: Storychako
-    start: 1381360
+    start: 1397336
     size: 41064
   - voice: 'Story: cha (ko)'
     text: "\uD655\uC778\uB418\uC168\uC2B5\uB2C8\uAE4C, \uD55C\uB3C4\uC724 \uC528?"
     pack: Storychako
-    start: 1422424
+    start: 1438400
     size: 15544
+  - voice: 'Story: clone'
+    text: People believe you, Doyun. That's all we need.
+    pack: Storyclone
+    start: 0
+    size: 21304
+  - voice: 'Story: clone'
+    text: Siwoo? Don't listen to him. He isn't me.
+    pack: Storyclone
+    start: 21304
+    size: 19472
+  - voice: 'Story: clone'
+    text: This is Han Doyun. Who are you?
+    pack: Storyclone
+    start: 40776
+    size: 16944
+  - voice: 'Story: clone (ko)'
+    text: "\uC0AC\uB78C\uB4E4\uC774 \uB124 \uB9D0\uC740 \uBBFF\uB354\uB77C, \uB3C4\uC724\uC544.
+      \uC6B0\uB9B0 \uADF8\uAC70\uBA74 \uB3FC."
+    pack: Storycloneko
+    start: 0
+    size: 25984
+  - voice: 'Story: clone (ko)'
+    text: "\uC2DC\uC6B0\uC57C? \uADF8 \uC0AC\uB78C \uB9D0 \uB4E3\uC9C0 \uB9C8. \uB098
+      \uC544\uB2C8\uC57C."
+    pack: Storycloneko
+    start: 25984
+    size: 24864
+  - voice: 'Story: clone (ko)'
+    text: "\uD55C\uB3C4\uC724\uC785\uB2C8\uB2E4. \uB204\uAD6C\uC138\uC694?"
+    pack: Storycloneko
+    start: 50848
+    size: 14480
   - voice: 'Story: courier'
     text: Can someone sign for it this morning? I hear you're all at the hospital
       later.
@@ -701,17 +780,30 @@ MonoBehaviour:
     start: 55600
     size: 57872
   - voice: 'Story: deskpolice'
+    text: Police. Locker 17 at Yeongdeungpo Station. Please don't touch it. And your
+      name?
+    pack: Storydeskpolice
+    start: 0
+    size: 50104
+  - voice: 'Story: deskpolice'
     text: Police. Switch your phone to flight mode, sir, and leave it off. Two officers
       are on their way to the motel.
     pack: Storydeskpolice
-    start: 0
+    start: 50104
     size: 67312
+  - voice: 'Story: deskpolice (ko)'
+    text: "\uACBD\uCC30\uC785\uB2C8\uB2E4. \uC601\uB4F1\uD3EC\uC5ED 17\uBC88 \uBCF4\uAD00\uD568\uC774\uC694.
+      \uC190\uB300\uC9C0 \uB9C8\uC138\uC694. \uC2E0\uACE0\uD558\uC2DC\uB294 \uBD84
+      \uC131\uD568\uC740\uC694?"
+    pack: Storydeskpoliceko
+    start: 0
+    size: 59960
   - voice: 'Story: deskpolice (ko)'
     text: "\uACBD\uCC30\uC785\uB2C8\uB2E4. \uD734\uB300\uD3F0\uC740 \uBE44\uD589\uAE30
       \uBAA8\uB4DC\uB85C \uBC14\uAFB8\uACE0 \uADF8\uB300\uB85C \uB450\uC138\uC694.
       \uACBD\uCC30\uAD00 \uB450 \uBA85\uC774 \uBAA8\uD154\uB85C \uCD9C\uB3D9\uD588\uC2B5\uB2C8\uB2E4."
     pack: Storydeskpoliceko
-    start: 0
+    start: 59960
     size: 73264
   - voice: 'Story: desksiwoo'
     text: Hyung? Where are you? Mom's been calling all day!
@@ -816,102 +908,197 @@ MonoBehaviour:
     start: 0
     size: 10984
   - voice: 'Story: doyun'
-    text: Hello? I'm from next door.
+    text: A man will call you. He'll say he's a prosecutor and I'm in trouble. Hang
+      up on him.
     pack: Storydoyun
     start: 10984
+    size: 36736
+  - voice: 'Story: doyun'
+    text: Han Doyun.
+    pack: Storydoyun
+    start: 47720
+    size: 7656
+  - voice: 'Story: doyun'
+    text: Hello? I'm from next door.
+    pack: Storydoyun
+    start: 55376
     size: 13328
   - voice: 'Story: doyun'
     text: I'll eat at work, Mom. Take your pills.
     pack: Storydoyun
-    start: 24312
+    start: 68704
     size: 18584
   - voice: 'Story: doyun'
     text: Mom? It's me.
     pack: Storydoyun
-    start: 42896
+    start: 87288
     size: 8296
   - voice: 'Story: doyun'
     text: Mom? Mom!
     pack: Storydoyun
-    start: 51192
+    start: 95584
     size: 6920
   - voice: 'Story: doyun'
     text: Monday. Thank you, Manager Oh.
     pack: Storydoyun
-    start: 58112
+    start: 102504
     size: 14312
   - voice: 'Story: doyun'
     text: My mother is going to collapse at 23:47.
     pack: Storydoyun
-    start: 72424
+    start: 116816
     size: 23144
   - voice: 'Story: doyun'
     text: Not yet.
     pack: Storydoyun
-    start: 95568
+    start: 139960
     size: 4784
+  - voice: 'Story: doyun'
+    text: Six out of ten.
+    pack: Storydoyun
+    start: 144744
+    size: 10952
   - voice: 'Story: doyun'
     text: Thank you, Manager Oh.
     pack: Storydoyun
-    start: 100352
+    start: 155696
     size: 11112
+  - voice: 'Story: doyun'
+    text: That wasn't me.
+    pack: Storydoyun
+    start: 166808
+    size: 9144
+  - voice: 'Story: doyun'
+    text: Then ask something only we can answer.
+    pack: Storydoyun
+    start: 175952
+    size: 18816
+  - voice: 'Story: doyun'
+    text: This is Han Doyun, Siwoo's brother. Is he there?
+    pack: Storydoyun
+    start: 194768
+    size: 23520
+  - voice: 'Story: doyun'
+    text: This is Han Doyun. Who are you?
+    pack: Storydoyun
+    start: 218288
+    size: 16456
   - voice: 'Story: doyun'
     text: What are you doing?
     pack: Storydoyun
-    start: 111464
+    start: 234744
     size: 8904
+  - voice: 'Story: doyun'
+    text: What do they want with a schoolboy?
+    pack: Storydoyun
+    start: 243648
+    size: 14872
+  - voice: 'Story: doyun'
+    text: Who bought you that?
+    pack: Storydoyun
+    start: 258520
+    size: 8920
   - voice: 'Story: doyun (ko)'
     text: "\u2026\uC62C\uD574 \uB450 \uBC30\uB85C \uB298\uC5C8\uC2B5\uB2C8\uB2E4."
     pack: Storydoyunko
     start: 0
     size: 12744
   - voice: 'Story: doyun (ko)'
-    text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4, \uBC18\uC7A5\uB2D8."
+    text: "6\uC810."
     pack: Storydoyunko
     start: 12744
+    size: 8048
+  - voice: 'Story: doyun (ko)'
+    text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4, \uBC18\uC7A5\uB2D8."
+    pack: Storydoyunko
+    start: 20792
     size: 11120
+  - voice: 'Story: doyun (ko)'
+    text: "\uACE0\uB4F1\uD559\uC0DD\uC744 \uB370\uB824\uAC00\uC11C \uBB58 \uD558\uB824\uB294
+      \uAC70\uC8E0?"
+    pack: Storydoyunko
+    start: 31912
+    size: 20336
+  - voice: 'Story: doyun (ko)'
+    text: "\uADF8\uAC70 \uB204\uAC00 \uC0AC \uC92C\uC5B4?"
+    pack: Storydoyunko
+    start: 52248
+    size: 10016
+  - voice: 'Story: doyun (ko)'
+    text: "\uADF8\uAC70 \uC800 \uC544\uB2C8\uC5D0\uC694."
+    pack: Storydoyunko
+    start: 62264
+    size: 9600
+  - voice: 'Story: doyun (ko)'
+    text: "\uADF8\uB7FC \uC6B0\uB9AC\uB9CC \uC544\uB294 \uAC78 \uBB3C\uC5B4\uBD10."
+    pack: Storydoyunko
+    start: 71864
+    size: 14648
   - voice: 'Story: doyun (ko)'
     text: "\uBB50 \uD558\uB294 \uAC70\uC57C?"
     pack: Storydoyunko
-    start: 23864
+    start: 86512
     size: 11856
   - voice: 'Story: doyun (ko)'
     text: "\uC544\uC9C1\uC740\uC694."
     pack: Storydoyunko
-    start: 35720
+    start: 98368
     size: 8944
+  - voice: 'Story: doyun (ko)'
+    text: "\uC5B4\uB5A4 \uB0A8\uC790\uAC00 \uC804\uD654\uD560 \uAC70\uC57C. \uC790\uAE30\uAC00
+      \uAC80\uC0AC\uACE0, \uB0B4\uAC00 \uD070\uC77C \uB0AC\uB2E4\uACE0 \uD560 \uAC70\uC57C.
+      \uADF8\uB0E5 \uB04A\uC5B4."
+    pack: Storydoyunko
+    start: 107312
+    size: 46608
   - voice: 'Story: doyun (ko)'
     text: "\uC5C4\uB9C8? \uB098\uC57C."
     pack: Storydoyunko
-    start: 44664
+    start: 153920
     size: 12888
   - voice: 'Story: doyun (ko)'
     text: "\uC5C4\uB9C8? \uC5C4\uB9C8!"
     pack: Storydoyunko
-    start: 57552
+    start: 166808
     size: 11704
   - voice: 'Story: doyun (ko)'
     text: "\uC6D4\uC694\uC77C\uBD80\uD130\uC694. \uAC10\uC0AC\uD569\uB2C8\uB2E4,
       \uBC18\uC7A5\uB2D8."
     pack: Storydoyunko
-    start: 69256
+    start: 178512
     size: 19864
   - voice: 'Story: doyun (ko)'
     text: "\uC800\uAE30\uC694. \uC606\uBC29 \uC0AC\uB78C\uC778\uB370\uC694."
     pack: Storydoyunko
-    start: 89120
+    start: 198376
     size: 14056
   - voice: 'Story: doyun (ko)'
     text: "\uC800\uD76C \uC5B4\uBA38\uB2C8\uAC00 23\uC2DC 47\uBD84\uC5D0 \uC4F0\uB7EC\uC9C0\uC2E4
       \uAC70\uC608\uC694."
     pack: Storydoyunko
-    start: 103176
+    start: 212432
     size: 27872
+  - voice: 'Story: doyun (ko)'
+    text: "\uD55C\uB3C4\uC724\uC785\uB2C8\uB2E4."
+    pack: Storydoyunko
+    start: 240304
+    size: 9472
+  - voice: 'Story: doyun (ko)'
+    text: "\uD55C\uB3C4\uC724\uC785\uB2C8\uB2E4. \uB204\uAD6C\uC138\uC694?"
+    pack: Storydoyunko
+    start: 249776
+    size: 11928
+  - voice: 'Story: doyun (ko)'
+    text: "\uD55C\uC2DC\uC6B0 \uD615 \uD55C\uB3C4\uC724\uC785\uB2C8\uB2E4. \uC2DC\uC6B0
+      \uD559\uAD50\uC5D0 \uC788\uC8E0?"
+    pack: Storydoyunko
+    start: 261704
+    size: 26808
   - voice: 'Story: doyun (ko)'
     text: "\uD68C\uC0AC\uC5D0\uC11C \uBA39\uC744\uAC8C\uC694. \uC5C4\uB9C8, \uC57D
       \uAF2D \uB4DC\uC138\uC694."
     pack: Storydoyunko
-    start: 131048
+    start: 288512
     size: 19568
   - voice: 'Story: fake detective'
     text: And don't tell anyone, not even your family. It's a confidential investigation.
@@ -998,6 +1185,17 @@ MonoBehaviour:
     pack: Storyfakedetectiveko
     start: 335984
     size: 24592
+  - voice: 'Story: falseschool'
+    text: Hanul High School. Siwoo's in class, sir. Everything's fine.
+    pack: Storyfalseschool
+    start: 0
+    size: 31888
+  - voice: 'Story: falseschool (ko)'
+    text: "\uD55C\uC6B8\uACE0\uC785\uB2C8\uB2E4. \uC2DC\uC6B0 \uD559\uC0DD \uC218\uC5C5
+      \uC911\uC774\uC5D0\uC694. \uAC71\uC815 \uB9C8\uC138\uC694."
+    pack: Storyfalseschoolko
+    start: 0
+    size: 38640
   - voice: 'Story: fraud desk'
     text: District Prosecutors' Office. Prosecutor Cha? One moment, please.
     pack: Storyfrauddesk
@@ -1021,21 +1219,32 @@ MonoBehaviour:
     start: 118560
     size: 39728
   - voice: 'Story: fraud desk'
+    text: It's been stopped, sir. You can relax now.
+    pack: Storyfrauddesk
+    start: 158288
+    size: 21720
+  - voice: 'Story: fraud desk'
     text: Nuri Card fraud desk. I see the card. It was used at seven thirty-one,
       to open an account in your name.
     pack: Storyfrauddesk
-    start: 158288
+    start: 180008
     size: 53296
   - voice: 'Story: fraud desk'
     text: Police. We've found her, sir. She's in Bucheon. Please go there right away.
     pack: Storyfrauddesk
-    start: 211584
+    start: 233304
     size: 35264
+  - voice: 'Story: fraud desk'
+    text: Police. We've found him, sir. He's on his way home. Please go home and
+      wait.
+    pack: Storyfrauddesk
+    start: 268568
+    size: 36176
   - voice: 'Story: fraud desk'
     text: Thank you. You're protected now. An investigator may call you today. Please
       stay available.
     pack: Storyfrauddesk
-    start: 246848
+    start: 304744
     size: 46112
   - voice: 'Story: fraud desk (ko)'
     text: "\uAC10\uC0AC\uD569\uB2C8\uB2E4. \uC774\uC81C \uC548\uC804\uD558\uC2ED\uB2C8\uB2E4.
@@ -1045,11 +1254,17 @@ MonoBehaviour:
     start: 0
     size: 73240
   - voice: 'Story: fraud desk (ko)'
+    text: "\uACBD\uCC30\uC785\uB2C8\uB2E4. \uB3D9\uC0DD\uBD84 \uCC3E\uC558\uC2B5\uB2C8\uB2E4.
+      \uC9D1\uC73C\uB85C \uAC00\uACE0 \uC788\uC73C\uB2C8 \uB301\uC5D0\uC11C \uAE30\uB2E4\uB9AC\uC138\uC694."
+    pack: Storyfrauddeskko
+    start: 73240
+    size: 52320
+  - voice: 'Story: fraud desk (ko)'
     text: "\uACBD\uCC30\uC785\uB2C8\uB2E4. \uC5B4\uBA38\uB2D8\uC744 \uCC3E\uC558\uC2B5\uB2C8\uB2E4.
       \uBD80\uCC9C\uC5D0 \uACC4\uC2ED\uB2C8\uB2E4. \uC9C0\uAE08 \uBC14\uB85C \uAC00
       \uBCF4\uC2ED\uC2DC\uC624."
     pack: Storyfrauddeskko
-    start: 73240
+    start: 125560
     size: 51400
   - voice: 'Story: fraud desk (ko)'
     text: "\uB204\uB9AC\uCE74\uB4DC \uC0AC\uACE0\uC811\uC218\uC13C\uD130\uC785\uB2C8\uB2E4.
@@ -1057,20 +1272,25 @@ MonoBehaviour:
       \uBD84\uC5D0 \uACE0\uAC1D\uB2D8 \uBA85\uC758\uB85C \uACC4\uC88C\uB97C \uAC1C\uC124\uD558\uB294
       \uB370 \uC4F0\uC600\uB124\uC694."
     pack: Storyfrauddeskko
-    start: 124640
+    start: 176960
     size: 92488
+  - voice: 'Story: fraud desk (ko)'
+    text: "\uB9C9\uC558\uC2B5\uB2C8\uB2E4, \uACE0\uAC1D\uB2D8. \uC774\uC81C \uC548\uC2EC\uD558\uC138\uC694."
+    pack: Storyfrauddeskko
+    start: 269448
+    size: 24704
   - voice: 'Story: fraud desk (ko)'
     text: "\uC54C\uACA0\uC2B5\uB2C8\uB2E4, \uACE0\uAC1D\uB2D8. \uADF8\uB7FC \uC218\uC0AC\uAD00\uC774
       \uC9C1\uC811 \uC5F0\uB77D\uB4DC\uB9B4 \uAC81\uB2C8\uB2E4."
     pack: Storyfrauddeskko
-    start: 217128
+    start: 294152
     size: 45640
   - voice: 'Story: fraud desk (ko)'
     text: "\uC804\uD654 \uAD00\uB9AC \uAD8C\uD55C\uC744 \uBB3C\uC5B4\uBCF4\uBA74
       '\uD5C8\uC6A9'\uC744 \uB204\uB974\uC138\uC694. \uADF8\uB798\uC57C \uBC94\uC778\uB4E4\uC758
       \uC804\uD654\uB97C \uB9C9\uC744 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
     pack: Storyfrauddeskko
-    start: 262768
+    start: 339792
     size: 65648
   - voice: 'Story: fraud desk (ko)'
     text: "\uC9C0\uAE08 \uC815\uC9C0\uD558\uACA0\uC2B5\uB2C8\uB2E4. \uD734\uB300\uD3F0\uB3C4
@@ -1078,14 +1298,80 @@ MonoBehaviour:
       \uB4DC\uB9B0 \uB9C1\uD06C\uC5D0\uC11C '\uB204\uB9AC\uCE74\uB4DC \uCF00\uC5B4'\uB97C
       \uC124\uCE58\uD574 \uC8FC\uC138\uC694."
     pack: Storyfrauddeskko
-    start: 328416
+    start: 405440
     size: 78840
   - voice: 'Story: fraud desk (ko)'
     text: "\uC9C0\uBC29\uAC80\uCC30\uCCAD\uC785\uB2C8\uB2E4. \uCC28 \uAC80\uC0AC\uB2D8\uC774\uC694?
       \uC7A0\uC2DC\uB9CC \uAE30\uB2E4\uB824 \uC8FC\uC138\uC694."
     pack: Storyfrauddeskko
-    start: 407256
+    start: 484280
     size: 42904
+  - voice: 'Story: handler'
+    text: Clever. Then find him yourself.
+    pack: Storyhandler
+    start: 0
+    size: 21680
+  - voice: 'Story: handler'
+    text: Good. Stay where you are.
+    pack: Storyhandler
+    start: 21680
+    size: 12968
+  - voice: 'Story: handler'
+    text: It's a bad connection. The money, Mr. Han.
+    pack: Storyhandler
+    start: 34648
+    size: 24224
+  - voice: 'Story: handler'
+    text: You have forty minutes. Not a word to the police, or to your mother.
+    pack: Storyhandler
+    start: 58872
+    size: 31712
+  - voice: 'Story: handler'
+    text: You want to see him? Then pick up.
+    pack: Storyhandler
+    start: 90584
+    size: 17672
+  - voice: 'Story: handler'
+    text: Your brother's fine, Mr. Han. He'd like to go home. Two million six hundred
+      and forty thousand won. I know it's there.
+    pack: Storyhandler
+    start: 108256
+    size: 71872
+  - voice: 'Story: handler (ko)'
+    text: "\u2026\uB611\uB611\uD558\uB124. \uADF8\uB7FC \uC9C1\uC811 \uCC3E\uC544\uBD10."
+    pack: Storyhandlerko
+    start: 0
+    size: 18800
+  - voice: 'Story: handler (ko)'
+    text: "\uB3D9\uC0DD\uC740 \uBA40\uCA61\uD569\uB2C8\uB2E4, \uD55C\uB3C4\uC724
+      \uC528. \uC9D1\uC5D0 \uAC00\uACE0 \uC2F6\uC5B4 \uD558\uB124\uC694. \uC774\uBC31\uC721\uC2ED\uC0AC\uB9CC
+      \uC6D0. \uD1B5\uC7A5\uC5D0 \uC788\uB294 \uAC70 \uC555\uB2C8\uB2E4."
+    pack: Storyhandlerko
+    start: 18800
+    size: 64488
+  - voice: 'Story: handler (ko)'
+    text: "\uC0AC\uC2ED \uBD84 \uB4DC\uB9AC\uC8E0. \uACBD\uCC30\uD55C\uD14C\uB3C4
+      \uC5B4\uBA38\uB2C8\uD55C\uD14C\uB3C4 \uB9D0\uD558\uC9C0 \uB9C8\uC138\uC694."
+    pack: Storyhandlerko
+    start: 83288
+    size: 35128
+  - voice: 'Story: handler (ko)'
+    text: "\uC5BC\uAD74\uC744 \uBCF4\uACE0 \uC2F6\uB2E4\uACE0\uC694? \uADF8\uB7FC
+      \uBC1B\uC73C\uC138\uC694."
+    pack: Storyhandlerko
+    start: 118416
+    size: 23728
+  - voice: 'Story: handler (ko)'
+    text: "\uC5F0\uACB0\uC774 \uC548 \uC88B\uC544\uC11C \uADF8\uB798\uC694. \uB3C8\uC774\uB098
+      \uBCF4\uB0B4\uC138\uC694."
+    pack: Storyhandlerko
+    start: 142144
+    size: 27264
+  - voice: 'Story: handler (ko)'
+    text: "\uC88B\uC2B5\uB2C8\uB2E4. \uAC70\uAE30 \uADF8\uB300\uB85C \uACC4\uC138\uC694."
+    pack: Storyhandlerko
+    start: 169408
+    size: 23624
   - voice: 'Story: haneul motel'
     text: Haneul Motel. No, no lady like that. We're all market people here.
     pack: Storyhaneulmotel
@@ -1223,6 +1509,60 @@ MonoBehaviour:
     pack: Storyinnphoneko
     start: 0
     size: 59200
+  - voice: 'Story: lee'
+    text: ...He's at work. He says he hasn't rung me since Sunday.
+    pack: Storylee
+    start: 0
+    size: 34632
+  - voice: 'Story: lee'
+    text: Excuse me, dear. Which one is seventeen? My son says to put it in there.
+    pack: Storylee
+    start: 34632
+    size: 58664
+  - voice: 'Story: lee'
+    text: How do you know my name? My son said somebody would try to stop me.
+    pack: Storylee
+    start: 93296
+    size: 51928
+  - voice: 'Story: lee'
+    text: I know my own son's voice, young man.
+    pack: Storylee
+    start: 145224
+    size: 24864
+  - voice: 'Story: lee'
+    text: Oh... you're only a child.
+    pack: Storylee
+    start: 170088
+    size: 23056
+  - voice: 'Story: lee (ko)'
+    text: "\u2026\uD68C\uC0AC\uB798\uC694. \uC77C\uC694\uC77C \uB4A4\uB85C\uB294
+      \uC804\uD654\uD55C \uC801\uC774 \uC5C6\uB300\uC694."
+    pack: Storyleeko
+    start: 0
+    size: 31064
+  - voice: 'Story: lee (ko)'
+    text: "\uB0B4 \uC544\uB4E4 \uBAA9\uC18C\uB9AC\uB97C \uB0B4\uAC00 \uBAA8\uB97C\uAE4C
+      \uBD10\uC694?"
+    pack: Storyleeko
+    start: 31064
+    size: 21968
+  - voice: 'Story: lee (ko)'
+    text: "\uB0B4 \uC774\uB984\uC744 \uC5B4\uB5BB\uAC8C \uC54C\uC544\uC694? \uB204\uAC00
+      \uB9D0\uB9B4 \uAC70\uB77C\uACE0 \uC6B0\uB9AC \uC544\uB4E4\uC774 \uADF8\uB7AC\uB294\uB370."
+    pack: Storyleeko
+    start: 53032
+    size: 49992
+  - voice: 'Story: lee (ko)'
+    text: "\uC544\uC774\uACE0\u2026 \uB108\uB3C4 \uC560\uAD6C\uB098."
+    pack: Storyleeko
+    start: 103024
+    size: 14912
+  - voice: 'Story: lee (ko)'
+    text: "\uC800\uAE30, \uD559\uC0DD. 17\uBC88\uC774 \uC5B4\uB514\uC608\uC694? \uC6B0\uB9AC
+      \uC544\uB4E4\uC774 \uAC70\uAE30\uB2E4 \uB123\uC73C\uB77C\uACE0 \uD574\uC11C."
+    pack: Storyleeko
+    start: 117936
+    size: 56056
   - voice: 'Story: loan adviser'
     text: ...Who is this? Hey. Hey, he's got the account.
     pack: Storyloanadviser
@@ -1364,64 +1704,96 @@ MonoBehaviour:
     start: 302072
     size: 48832
   - voice: 'Story: mom'
+    text: The school says you rang them. You didn't, did you?
+    pack: Storymom
+    start: 350904
+    size: 32104
+  - voice: 'Story: mom'
+    text: Then we ask each other. Every time, even when it's silly.
+    pack: Storymom
+    start: 383008
+    size: 31848
+  - voice: 'Story: mom'
     text: You look as if you've seen a ghost. All right. I'll go, if it takes that
       look off your face.
     pack: Storymom
-    start: 350904
+    start: 414856
     size: 79272
+  - voice: 'Story: mom'
+    text: Your father used to say it just like that.
+    pack: Storymom
+    start: 494128
+    size: 19824
+  - voice: 'Story: mom (ko)'
+    text: "\uADF8\uB7FC \uC6B0\uB9AC\uB07C\uB9AC \uB9E4\uBC88 \uBB3C\uC5B4\uBCF4\uC790.
+      \uC880 \uC6B0\uC2A4\uC6CC\uB3C4."
+    pack: Storymomko
+    start: 0
+    size: 21592
   - voice: 'Story: mom (ko)'
     text: "\uB108 \uAF2D \uADC0\uC2E0 \uBCF8 \uC5BC\uAD74\uC774\uB2E4. \uC54C\uC558\uC5B4.
       \uAC08\uAC8C, \uADF8 \uC5BC\uAD74 \uC880 \uD480\uC5B4."
     pack: Storymomko
-    start: 0
+    start: 21592
     size: 35528
+  - voice: 'Story: mom (ko)'
+    text: "\uB124 \uC544\uBE60\uB3C4 \uAF2D \uADF8\uB807\uAC8C \uB9D0\uD588\uB294\uB370."
+    pack: Storymomko
+    start: 57120
+    size: 16464
   - voice: 'Story: mom (ko)'
     text: "\uB2E4\uB978 \uC0AC\uB78C\uC774\uB791\uC740 \uD1B5\uD654\uD558\uBA74 \uC548
       \uB41C\uB300. \uD654\uB0B4\uC9C0 \uB9C8, \uC751?"
     pack: Storymomko
-    start: 35528
+    start: 73584
     size: 28760
   - voice: 'Story: mom (ko)'
     text: "\uB3C4\uC724\uC544\u2026 \uAC80\uC0AC\uB77C\uB294 \uC0AC\uB78C\uC774 \uC804\uD654\uD588\uC5B4.
       \uB124 \uACC4\uC88C\uAC00 \uBC94\uC8C4\uC5D0 \uC4F0\uC600\uB300."
     pack: Storymomko
-    start: 64288
+    start: 102344
     size: 46432
   - voice: 'Story: mom (ko)'
     text: "\uB3C4\uC724\uC544\u2026 \uBC25\uC740 \uBA39\uC5C8\uB2C8?"
     pack: Storymomko
-    start: 110720
+    start: 148776
     size: 13464
   - voice: 'Story: mom (ko)'
     text: "\uB3C4\uC724\uC544\u2026 \uBC25\uC740 \uBA39\uC5C8\uB2C8? \uBB50\uB77C\uB3C4
       \uCC59\uACA8 \uAC00."
     pack: Storymomko
-    start: 124184
+    start: 162240
     size: 33808
   - voice: 'Story: mom (ko)'
     text: "\uC544\uC774\uACE0, \uB3C4\uC724\uC544\u2026 \uB3C8\uC740 \uB610 \uBC8C\uBA74
       \uB3FC. \uC9D1\uC5D0 \uC640."
     pack: Storymomko
-    start: 157992
+    start: 196048
     size: 29288
   - voice: 'Story: mom (ko)'
     text: "\uC5C4\uB9C8 \uC608\uAE08\uC744 \uC548\uC804\uACC4\uC88C\uB85C \uC62E\uAE30\uBA74
       \uB108\uB97C \uC548 \uC7A1\uC544\uAC04\uB300. \uC5C4\uB9C8 \uC9C0\uAE08 \uC740\uD589\uC774\uC57C."
     pack: Storymomko
-    start: 187280
+    start: 225336
     size: 38856
   - voice: 'Story: mom (ko)'
     text: "\uC5C4\uB9C8 \uC815\uB9D0 \uC870\uC2EC\uD588\uC5B4. \uD558\uB77C\uB294
       \uB300\uB85C \uC544\uBB34\uD55C\uD14C\uB3C4 \uB9D0 \uC548 \uD588\uC5B4."
     pack: Storymomko
-    start: 226136
+    start: 264192
     size: 29392
+  - voice: 'Story: mom (ko)'
+    text: "\uD559\uAD50\uC5D0\uC11C\uB294 \uB124\uAC00 \uC804\uD654\uD588\uB2E4\uB358\uB370.
+      \uB108 \uC544\uB2C8\uC9C0?"
+    pack: Storymomko
+    start: 293584
+    size: 26880
   - voice: 'Story: mom (ko)'
     text: "\uD68C\uC0AC\uC5D0\uC11C \uADF8\uB7F0 \uAC83\uB3C4 \uD574 \uC918? \uC88B\uC740
       \uD68C\uC0AC\uB124. \uC5C4\uB9C8 \uD63C\uC790 \uAC08\uAC8C. \uC2DC\uC6B0\uB294
       \uADC0\uCC2E\uAC8C \uD558\uC9C0 \uB9D0\uACE0."
     pack: Storymomko
-    start: 255528
+    start: 320464
     size: 50872
   - voice: 'Story: momdoor'
     text: ...I never told anybody about that.
@@ -1486,6 +1858,94 @@ MonoBehaviour:
     pack: Storymomdoorko
     start: 89312
     size: 29016
+  - voice: 'Story: momphone'
+    text: Doyun-ah? You never call at lunch. What is it?
+    pack: Storymomphone
+    start: 0
+    size: 24576
+  - voice: 'Story: momphone'
+    text: Hanul High. That's an easy one.
+    pack: Storymomphone
+    start: 24576
+    size: 21520
+  - voice: 'Story: momphone'
+    text: I'll write it to Siwoo too, for when he gets his phone back. Can I tell
+      Ms. Seo? She worries about us so.
+    pack: Storymomphone
+    start: 46096
+    size: 62688
+  - voice: 'Story: momphone'
+    text: On the news they said they can copy a voice now. What if he calls with
+      yours?
+    pack: Storymomphone
+    start: 108784
+    size: 41960
+  - voice: 'Story: momphone'
+    text: Only us, then. Now eat something.
+    pack: Storymomphone
+    start: 150744
+    size: 24912
+  - voice: 'Story: momphone'
+    text: She'll be glad we have a plan. Now eat something.
+    pack: Storymomphone
+    start: 175656
+    size: 40240
+  - voice: 'Story: momphone'
+    text: Tangerines. One in each pocket of his coat.
+    pack: Storymomphone
+    start: 215896
+    size: 35688
+  - voice: 'Story: momphone'
+    text: Thirty-eight million. I don't like that question.
+    pack: Storymomphone
+    start: 251584
+    size: 28296
+  - voice: 'Story: momphone (ko)'
+    text: "3,800\uB9CC \uC6D0. \uADF8 \uC9C8\uBB38\uC740 \uC2EB\uB2E4, \uC598."
+    pack: Storymomphoneko
+    start: 0
+    size: 28656
+  - voice: 'Story: momphone (ko)'
+    text: "\uADE4. \uC678\uD22C \uC8FC\uBA38\uB2C8\uB9C8\uB2E4 \uD558\uB098\uC529."
+    pack: Storymomphoneko
+    start: 28656
+    size: 19776
+  - voice: 'Story: momphone (ko)'
+    text: "\uADF8\uB798, \uC6B0\uB9AC \uC14B\uB9CC. \uC774\uC81C \uBC25 \uBA39\uC5B4."
+    pack: Storymomphoneko
+    start: 48432
+    size: 17424
+  - voice: 'Story: momphone (ko)'
+    text: "\uB274\uC2A4 \uBCF4\uB2C8\uAE4C \uC694\uC998\uC740 \uBAA9\uC18C\uB9AC\uB3C4
+      \uBCA0\uB080\uB2E4\uB354\uB77C. \uB124 \uBAA9\uC18C\uB9AC\uB85C \uC804\uD654\uD558\uBA74
+      \uC5B4\uB5A1\uD574?"
+    pack: Storymomphoneko
+    start: 65856
+    size: 43520
+  - voice: 'Story: momphone (ko)'
+    text: "\uB3C4\uC724\uC544? \uC810\uC2EC\uB54C \uC804\uD654\uB97C \uB2E4 \uD558\uACE0,
+      \uBB34\uC2A8 \uC77C\uC774\uC57C?"
+    pack: Storymomphoneko
+    start: 109376
+    size: 24016
+  - voice: 'Story: momphone (ko)'
+    text: "\uC2DC\uC6B0\uD55C\uD14C\uB3C4 \uC368 \uB193\uC744\uAC8C. \uD559\uAD50
+      \uB05D\uB098\uBA74 \uD3F0 \uBC1B\uC73C\uB2C8\uAE4C. \uC11C \uC0C1\uB2F4\uC0AC\uB2D8\uD55C\uD14C\uB3C4
+      \uB9D0\uD574\uB3C4 \uB3FC? \uC6B0\uB9AC \uAC71\uC815 \uB9CE\uC774 \uD574 \uC8FC\uC2DC\uC796\uC544."
+    pack: Storymomphoneko
+    start: 133392
+    size: 66184
+  - voice: 'Story: momphone (ko)'
+    text: "\uC6B0\uB9AC\uB3C4 \uBC29\uBC95\uC774 \uC0DD\uACBC\uB2E4\uACE0 \uD558\uBA74
+      \uC88B\uC544\uD558\uC2E4 \uAC70\uC57C. \uC774\uC81C \uBC25 \uBA39\uC5B4."
+    pack: Storymomphoneko
+    start: 199576
+    size: 29432
+  - voice: 'Story: momphone (ko)'
+    text: "\uD55C\uC6B8\uACE0. \uADF8\uAC74 \uC27D\uB124."
+    pack: Storymomphoneko
+    start: 229008
+    size: 12944
   - voice: 'Story: network message'
     text: The number you are calling is busy.
     pack: Storynetworkmessage
@@ -1547,19 +2007,25 @@ MonoBehaviour:
     start: 0
     size: 20400
   - voice: 'Story: police 112'
-    text: Police. Officers are on their way to the branch. Keep trying her phone.
+    text: Police. He left school after a phone call? Send us his picture. The railway
+      police will watch the station.
     pack: Storypolice112
     start: 20400
+    size: 64192
+  - voice: 'Story: police 112'
+    text: Police. Officers are on their way to the branch. Keep trying her phone.
+    pack: Storypolice112
+    start: 84592
     size: 43336
   - voice: 'Story: police 112'
     text: Police. We can trace her phone, but it takes about an hour. Stay reachable.
     pack: Storypolice112
-    start: 63736
+    start: 127928
     size: 51024
   - voice: 'Story: police 112'
     text: Police. We've logged your report and asked the bank to freeze that account.
     pack: Storypolice112
-    start: 114760
+    start: 178952
     size: 44624
   - voice: 'Story: police 112 (ko)'
     text: "\uACBD\uCC30\uC785\uB2C8\uB2E4. \uACBD\uCC30\uAD00\uC774 \uC9C0\uC810\uC73C\uB85C
@@ -1575,16 +2041,23 @@ MonoBehaviour:
     start: 58656
     size: 55808
   - voice: 'Story: police 112 (ko)'
+    text: "\uACBD\uCC30\uC785\uB2C8\uB2E4. \uC804\uD654\uB97C \uBC1B\uACE0 \uD559\uAD50\uC5D0\uC11C
+      \uB098\uAC14\uB2E4\uACE0\uC694? \uC0AC\uC9C4 \uBCF4\uB0B4 \uC8FC\uC138\uC694.
+      \uCCA0\uB3C4\uACBD\uCC30\uC774 \uC5ED\uC744 \uC0B4\uD3B4\uBCF4\uACA0\uC2B5\uB2C8\uB2E4."
+    pack: Storypolice112ko
+    start: 114464
+    size: 75336
+  - voice: 'Story: police 112 (ko)'
     text: "\uACBD\uCC30\uC785\uB2C8\uB2E4. \uD734\uB300\uD3F0 \uC704\uCE58 \uCD94\uC801\uC774
       \uAC00\uB2A5\uD558\uC9C0\uB9CC \uD55C \uC2DC\uAC04\uCBE4 \uAC78\uB9BD\uB2C8\uB2E4.
       \uC804\uD654 \uAF2D \uBC1B\uC73C\uC138\uC694."
     pack: Storypolice112ko
-    start: 114464
+    start: 189800
     size: 62552
   - voice: 'Story: police 112 (ko)'
     text: "\uD655\uC778\uC6D0\uC740 \uACBD\uCC30\uC11C\uC5D0 \uC624\uC154\uC11C \uBC1B\uC73C\uC138\uC694."
     pack: Storypolice112ko
-    start: 177016
+    start: 252352
     size: 23264
   - voice: 'Story: prince motel'
     text: Prince Motel. We don't talk about our guests.
@@ -1612,6 +2085,208 @@ MonoBehaviour:
     pack: Storyprosecutionserviceko
     start: 0
     size: 82784
+  - voice: 'Story: ryu'
+    text: Eight million won went through it. From six people.
+    pack: Storyryu
+    start: 0
+    size: 27928
+  - voice: 'Story: ryu'
+    text: Eleven million won went through it. From seven people.
+    pack: Storyryu
+    start: 27928
+    size: 34104
+  - voice: 'Story: ryu'
+    text: I've listened to it four times, sir. It's you.
+    pack: Storyryu
+    start: 62032
+    size: 27264
+  - voice: 'Story: ryu'
+    text: Locker 17 at Yeongdeungpo Station was rented at 07:31 this morning, in
+      the name of Han Siwoo.
+    pack: Storyryu
+    start: 89296
+    size: 60888
+  - voice: 'Story: ryu'
+    text: Mr. Han Doyun? Detective Ryu, Guro Police Station, financial crimes team.
+    pack: Storyryu
+    start: 150184
+    size: 55232
+  - voice: 'Story: ryu'
+    text: You rang us again at twenty past four, and gave us your brother's name.
+    pack: Storyryu
+    start: 205416
+    size: 36456
+  - voice: 'Story: ryu'
+    text: You rang us at twenty past four, and gave us your brother's name.
+    pack: Storyryu
+    start: 241872
+    size: 29512
+  - voice: 'Story: ryu'
+    text: You'd better. He'll need somebody.
+    pack: Storyryu
+    start: 271384
+    size: 19328
+  - voice: 'Story: ryu (ko)'
+    text: "4\uC2DC 20\uBD84\uC5D0 \uB2E4\uC2DC \uC804\uD654\uD558\uC154\uC11C, \uB3D9\uC0DD\uBD84
+      \uC774\uB984\uC744 \uB9D0\uC500\uD558\uC168\uC8E0."
+    pack: Storyryuko
+    start: 0
+    size: 46504
+  - voice: 'Story: ryu (ko)'
+    text: "4\uC2DC 20\uBD84\uC5D0 \uC804\uD654\uD558\uC154\uC11C, \uB3D9\uC0DD\uBD84
+      \uC774\uB984\uC744 \uB9D0\uC500\uD558\uC168\uC8E0."
+    pack: Storyryuko
+    start: 46504
+    size: 42384
+  - voice: 'Story: ryu (ko)'
+    text: "\uAC70\uAE30\uB85C 1,100\uB9CC \uC6D0\uC774 \uC9C0\uB098\uAC14\uC2B5\uB2C8\uB2E4.
+      \uD53C\uD574\uC790\uB294 \uC77C\uACF1 \uBA85\uC774\uACE0\uC694."
+    pack: Storyryuko
+    start: 88888
+    size: 42312
+  - voice: 'Story: ryu (ko)'
+    text: "\uAC70\uAE30\uB85C 800\uB9CC \uC6D0\uC774 \uC9C0\uB098\uAC14\uC2B5\uB2C8\uB2E4.
+      \uD53C\uD574\uC790\uB294 \uC5EC\uC12F \uBA85\uC774\uACE0\uC694."
+    pack: Storyryuko
+    start: 131200
+    size: 44136
+  - voice: 'Story: ryu (ko)'
+    text: "\uADF8\uB7EC\uC2DC\uB294 \uAC8C \uC88B\uACA0\uC2B5\uB2C8\uB2E4. \uACC1\uC5D0
+      \uB204\uAC00 \uC788\uC5B4\uC57C\uC8E0."
+    pack: Storyryuko
+    start: 175336
+    size: 32312
+  - voice: 'Story: ryu (ko)'
+    text: "\uC601\uB4F1\uD3EC\uC5ED 17\uBC88 \uBCF4\uAD00\uD568\uC740 \uC624\uB298
+      \uC544\uCE68 7\uC2DC 31\uBD84\uC5D0 \uD55C\uC2DC\uC6B0 \uC774\uB984\uC73C\uB85C
+      \uBE4C\uB9B0 \uAC81\uB2C8\uB2E4."
+    pack: Storyryuko
+    start: 207648
+    size: 65512
+  - voice: 'Story: ryu (ko)'
+    text: "\uC800\uB3C4 \uB124 \uBC88\uC774\uB098 \uB4E4\uC5B4 \uBD24\uC2B5\uB2C8\uB2E4.
+      \uBCF8\uC778 \uBAA9\uC18C\uB9AC\uC608\uC694."
+    pack: Storyryuko
+    start: 273160
+    size: 30672
+  - voice: 'Story: ryu (ko)'
+    text: "\uD55C\uB3C4\uC724 \uC528\uC8E0? \uAD6C\uB85C\uACBD\uCC30\uC11C \uC9C0\uB2A5\uBC94\uC8C4\uC218\uC0AC\uD300
+      \uB958 \uD615\uC0AC\uC785\uB2C8\uB2E4."
+    pack: Storyryuko
+    start: 303832
+    size: 52576
+  - voice: 'Story: seo'
+    text: An old lady puts her savings in a station locker. A boy in uniform takes
+      them out. Nobody looks twice.
+    pack: Storyseo
+    start: 0
+    size: 60336
+  - voice: 'Story: seo'
+    text: And please, don't tell anybody else yet. Police everywhere, and he could
+      get hurt.
+    pack: Storyseo
+    start: 60336
+    size: 51568
+  - voice: 'Story: seo'
+    text: I keep everything. You never know what will help somebody.
+    pack: Storyseo
+    start: 111904
+    size: 34080
+  - voice: 'Story: seo'
+    text: I'm two streets from your plant. Come down, I'll drive you.
+    pack: Storyseo
+    start: 145984
+    size: 26288
+  - voice: 'Story: seo'
+    text: Mr. Han? Your mother just rang me. Siwoo's missing?
+    pack: Storyseo
+    start: 172272
+    size: 37432
+  - voice: 'Story: seo'
+    text: My work phone. It never stops.
+    pack: Storyseo
+    start: 209704
+    size: 16832
+  - voice: 'Story: seo'
+    text: Oh, somebody hands them out at the centre. Take one.
+    pack: Storyseo
+    start: 226536
+    size: 31368
+  - voice: 'Story: seo'
+    text: The bus? ...All right. Ring me when you have him.
+    pack: Storyseo
+    start: 257904
+    size: 31888
+  - voice: 'Story: seo'
+    text: We'll find him. Boys that age always turn up.
+    pack: Storyseo
+    start: 289792
+    size: 29128
+  - voice: 'Story: seo'
+    text: Who are you writing to?
+    pack: Storyseo
+    start: 318920
+    size: 10208
+  - voice: 'Story: seo (ko)'
+    text: "\uADF8\uB9AC\uACE0 \uB2E4\uB978 \uC0AC\uB78C\uD55C\uD14C\uB294 \uC544\uC9C1
+      \uB9D0\uD558\uC9C0 \uB9C8\uC138\uC694. \uACBD\uCC30\uC774 \uAE54\uB9AC\uBA74
+      \uC2DC\uC6B0\uAC00 \uB2E4\uCE60 \uC218\uB3C4 \uC788\uC5B4\uC694."
+    pack: Storyseoko
+    start: 0
+    size: 50952
+  - voice: 'Story: seo (ko)'
+    text: "\uB204\uAD6C\uD55C\uD14C \uBCF4\uB0B4\uB294 \uAC70\uC608\uC694?"
+    pack: Storyseoko
+    start: 50952
+    size: 11632
+  - voice: 'Story: seo (ko)'
+    text: "\uBC84\uC2A4\uC694? \u2026\uC54C\uACA0\uC5B4\uC694. \uCC3E\uC73C\uBA74
+      \uC804\uD654 \uC8FC\uC138\uC694."
+    pack: Storyseoko
+    start: 62584
+    size: 27904
+  - voice: 'Story: seo (ko)'
+    text: "\uC544, \uC13C\uD130\uC5D0\uC11C \uB204\uAC00 \uB098\uB220 \uC8FC\uB354\uB77C\uACE0\uC694.
+      \uD558\uB098 \uAC00\uC838\uAC00\uC138\uC694."
+    pack: Storyseoko
+    start: 90488
+    size: 28264
+  - voice: 'Story: seo (ko)'
+    text: "\uC5B4\uB974\uC2E0\uC774 \uC5ED \uBCF4\uAD00\uD568\uC5D0 \uB3C8\uC744
+      \uB123\uC5B4\uC694. \uAD50\uBCF5 \uC785\uC740 \uD559\uC0DD\uC774 \uADF8\uAC78
+      \uAEBC\uB0B4 \uAC00\uACE0\uC694. \uC544\uBB34\uB3C4 \uB450 \uBC88 \uC548 \uBCF4\uC8E0."
+    pack: Storyseoko
+    start: 118752
+    size: 60304
+  - voice: 'Story: seo (ko)'
+    text: "\uC5C5\uBB34\uC6A9\uC774\uC5D0\uC694. \uC26C\uC9C8 \uC54A\uB124\uC694."
+    pack: Storyseoko
+    start: 179056
+    size: 16400
+  - voice: 'Story: seo (ko)'
+    text: "\uC800 \uC9C0\uAE08 \uACF5\uC7A5\uC5D0\uC11C \uB450 \uBE14\uB85D \uAC70\uB9AC\uC608\uC694.
+      \uB0B4\uB824\uC624\uC138\uC694, \uD0DC\uC6CC \uB4DC\uB9B4\uAC8C\uC694."
+    pack: Storyseoko
+    start: 195456
+    size: 37288
+  - voice: 'Story: seo (ko)'
+    text: "\uC804 \uB2E4 \uBAA8\uC544 \uB46C\uC694. \uBB50\uAC00 \uB3C4\uC6C0\uC774
+      \uB420\uC9C0 \uBAA8\uB974\uC796\uC544\uC694."
+    pack: Storyseoko
+    start: 232744
+    size: 27448
+  - voice: 'Story: seo (ko)'
+    text: "\uCC3E\uC744 \uC218 \uC788\uC5B4\uC694. \uADF8 \uB098\uC774 \uC560\uB4E4\uC740
+      \uAF2D \uB3CC\uC544\uC640\uC694."
+    pack: Storyseoko
+    start: 260192
+    size: 31136
+  - voice: 'Story: seo (ko)'
+    text: "\uD55C\uB3C4\uC724 \uB2D8? \uBC29\uAE08 \uC5B4\uBA38\uB2D8 \uC804\uD654
+      \uBC1B\uC558\uC5B4\uC694. \uC2DC\uC6B0\uAC00 \uC5C6\uC5B4\uC84C\uB2E4\uBA74\uC11C\uC694?"
+    pack: Storyseoko
+    start: 291328
+    size: 40800
   - voice: 'Story: siwoo'
     text: '"The weather is lovely today, so I walked to school." There. Twenty sentences.'
     pack: Storysiwoo
@@ -1634,52 +2309,135 @@ MonoBehaviour:
     start: 62760
     size: 48536
   - voice: 'Story: siwoo'
-    text: Her phone's been busy for an hour. And I've got her pills in my bag.
+    text: An old lady put this in the locker. She was crying. I took it out, hyung.
     pack: Storysiwoo
     start: 111296
+    size: 39816
+  - voice: 'Story: siwoo'
+    text: Can you see me, hyung? I'm okay.
+    pack: Storysiwoo
+    start: 151112
+    size: 16384
+  - voice: 'Story: siwoo'
+    text: Eighty thousand won.
+    pack: Storysiwoo
+    start: 167496
+    size: 10176
+  - voice: 'Story: siwoo'
+    text: Hanul High.
+    pack: Storysiwoo
+    start: 177672
+    size: 7768
+  - voice: 'Story: siwoo'
+    text: Her phone's been busy for an hour. And I've got her pills in my bag.
+    pack: Storysiwoo
+    start: 185440
     size: 32368
   - voice: 'Story: siwoo'
     text: Hyung, is Mom with you? She went to the bathroom at the hospital and never
       came back.
     pack: Storysiwoo
-    start: 143664
+    start: 217808
     size: 46904
+  - voice: 'Story: siwoo'
+    text: Hyung, please. Just pay them.
+    pack: Storysiwoo
+    start: 264712
+    size: 13600
   - voice: 'Story: siwoo'
     text: Hyung, there's this school trip...
     pack: Storysiwoo
-    start: 190568
+    start: 278312
     size: 15528
   - voice: 'Story: siwoo'
     text: Hyung. The school trip money is due Monday. Eighty thousand.
     pack: Storysiwoo
-    start: 206096
+    start: 293840
     size: 30904
+  - voice: 'Story: siwoo'
+    text: Hyung?
+    pack: Storysiwoo
+    start: 324744
+    size: 5320
+  - voice: 'Story: siwoo'
+    text: Hyung? But you're at work. You're still on the phone with me.
+    pack: Storysiwoo
+    start: 330064
+    size: 30544
   - voice: 'Story: siwoo'
     text: Hyung? Hyung, it's me. I don't know where this is. Hyung, please...
     pack: Storysiwoo
-    start: 237000
+    start: 360608
     size: 37272
   - voice: 'Story: siwoo'
     text: Hyung? Mom? The bank is right by school. I'm running there now!
     pack: Storysiwoo
-    start: 274272
+    start: 397880
     size: 37304
+  - voice: 'Story: siwoo'
+    text: I can't think, hyung. They're looking at me.
+    pack: Storysiwoo
+    start: 435184
+    size: 17224
   - voice: 'Story: siwoo'
     text: I put a family finder on her phone! Wait. It only shows the block, near
       Daerim Station. There are three motels on it.
     pack: Storysiwoo
-    start: 311576
+    start: 452408
     size: 54144
+  - voice: 'Story: siwoo'
+    text: I wasn't supposed to call this number. He said whoever picks up would have
+      my brother's voice.
+    pack: Storysiwoo
+    start: 506552
+    size: 39336
   - voice: 'Story: siwoo'
     text: I'll go with her. I can skip the last class.
     pack: Storysiwoo
-    start: 365720
+    start: 545888
     size: 23416
+  - voice: 'Story: siwoo'
+    text: My brother rang me, grandma. In his own voice. He was at work the whole
+      time.
+    pack: Storysiwoo
+    start: 569304
+    size: 39336
   - voice: 'Story: siwoo'
     text: Okay. I can skip it, you know.
     pack: Storysiwoo
-    start: 389136
+    start: 608640
     size: 17328
+  - voice: 'Story: siwoo'
+    text: Say something.
+    pack: Storysiwoo
+    start: 625968
+    size: 6520
+  - voice: 'Story: siwoo'
+    text: So. Which one are you?
+    pack: Storysiwoo
+    start: 632488
+    size: 11568
+  - voice: 'Story: siwoo'
+    text: Tangerines.
+    pack: Storysiwoo
+    start: 644056
+    size: 7368
+  - voice: 'Story: siwoo'
+    text: That survey this morning. Taemin hyung sent me the link.
+    pack: Storysiwoo
+    start: 651424
+    size: 26696
+  - voice: 'Story: siwoo'
+    text: Thirty-eight million.
+    pack: Storysiwoo
+    start: 678120
+    size: 9656
+  - voice: 'Story: siwoo'
+    text: You rang me, hyung. You said you'd hurt somebody, and I had to fetch an
+      envelope or you'd go to prison.
+    pack: Storysiwoo
+    start: 687776
+    size: 43904
   - voice: 'Story: siwoo (ko)'
     text: "\"\uC624\uB298\uC740 \uB0A0\uC528\uAC00 \uC88B\uC544\uC11C \uD559\uAD50\uAE4C\uC9C0
       \uAC78\uC5B4\uAC14\uC2B5\uB2C8\uB2E4.\" \uB05D. \uC2A4\uBB34 \uBB38\uC7A5."
@@ -1697,116 +2455,320 @@ MonoBehaviour:
     start: 60424
     size: 15448
   - voice: 'Story: siwoo (ko)'
+    text: "\uADE4."
+    pack: Storysiwooko
+    start: 75872
+    size: 4136
+  - voice: 'Story: siwoo (ko)'
+    text: "\uADF8\uB798\uC11C, \uB10C \uB204\uAD70\uB370?"
+    pack: Storysiwooko
+    start: 80008
+    size: 12640
+  - voice: 'Story: siwoo (ko)'
     text: "\uB0B4\uAC00 \uAC19\uC774 \uAC08\uAC8C. \uB9C8\uC9C0\uB9C9 \uC218\uC5C5\uC740
       \uBE60\uC838\uB3C4 \uB3FC."
     pack: Storysiwooko
-    start: 75872
+    start: 92648
     size: 27720
   - voice: 'Story: siwoo (ko)'
     text: "\uBAA9\uC18C\uB9AC \uC124\uBB38. \uBB38\uC7A5 \uC2A4\uBB34 \uAC1C \uC77D\uC73C\uBA74
       \uCEE4\uD53C \uCFE0\uD3F0 \uC900\uB300. \uC6B0\uB9AC \uBC18 \uC560\uB4E4 \uB2E4
       \uD588\uC5B4."
     pack: Storysiwooko
-    start: 103592
+    start: 120368
     size: 52080
+  - voice: 'Story: siwoo (ko)'
+    text: "\uC0BC\uCC9C\uD314\uBC31\uB9CC \uC6D0."
+    pack: Storysiwooko
+    start: 172448
+    size: 9400
+  - voice: 'Story: siwoo (ko)'
+    text: "\uC0DD\uAC01\uC774 \uC548 \uB098, \uD615. \uB098 \uCCD0\uB2E4\uBCF4\uACE0
+      \uC788\uC5B4."
+    pack: Storysiwooko
+    start: 181848
+    size: 19248
+  - voice: 'Story: siwoo (ko)'
+    text: "\uC544\uBB34 \uB9D0\uC774\uB098 \uD574 \uBD10."
+    pack: Storysiwooko
+    start: 201096
+    size: 9600
+  - voice: 'Story: siwoo (ko)'
+    text: "\uC544\uCE68\uC5D0 \uADF8 \uC124\uBB38 \uC788\uC796\uC544. \uD0DC\uBBFC\uC774
+      \uD615\uC774 \uB9C1\uD06C \uBCF4\uB0B4 \uC900 \uAC70\uC57C."
+    pack: Storysiwooko
+    start: 210696
+    size: 31048
   - voice: 'Story: siwoo (ko)'
     text: "\uC5C4\uB9C8 \uD3F0\uC5D0 \uAC00\uC871 \uCC3E\uAE30 \uAE54\uC544 \uB1A8\uC5B4!
       \uC7A0\uAE50\uB9CC. \uB300\uB9BC\uC5ED \uADFC\uCC98\uAE4C\uC9C0\uB9CC \uB098\uC640.
       \uADF8 \uBE14\uB85D\uC5D0 \uBAA8\uD154\uC774 \uC138 \uAC1C\uC57C."
     pack: Storysiwooko
-    start: 155672
+    start: 241744
     size: 75472
   - voice: 'Story: siwoo (ko)'
     text: "\uC751. \uB098 \uC548 \uAC00\uB3C4 \uB3FC, \uC9C4\uC9DC\uB85C."
     pack: Storysiwooko
-    start: 231144
+    start: 317216
     size: 19048
+  - voice: 'Story: siwoo (ko)'
+    text: "\uC774 \uBC88\uD638\uB85C \uC804\uD654\uD558\uC9C0 \uB9D0\uB77C \uADF8\uB7AC\uC5B4.
+      \uBC1B\uB294 \uC0AC\uB78C\uC774 \uC6B0\uB9AC \uD615 \uBAA9\uC18C\uB9AC\uB85C
+      \uB9D0\uD560 \uAC70\uB77C\uACE0."
+    pack: Storysiwooko
+    start: 336264
+    size: 45272
+  - voice: 'Story: siwoo (ko)'
+    text: "\uD314\uB9CC \uC6D0."
+    pack: Storysiwooko
+    start: 381536
+    size: 6624
   - voice: 'Story: siwoo (ko)'
     text: "\uD55C \uC2DC\uAC04\uC9F8 \uD1B5\uD654 \uC911\uC774\uC57C. \uC5C4\uB9C8
       \uC57D\uC740 \uB0B4 \uAC00\uBC29\uC5D0 \uC788\uB294\uB370."
     pack: Storysiwooko
-    start: 250192
+    start: 388160
     size: 29360
+  - voice: 'Story: siwoo (ko)'
+    text: "\uD55C\uC6B8\uACE0."
+    pack: Storysiwooko
+    start: 417520
+    size: 5792
+  - voice: 'Story: siwoo (ko)'
+    text: "\uD560\uBA38\uB2C8, \uC800\uB3C4 \uD615 \uBAA9\uC18C\uB9AC\uB85C \uC804\uD654
+      \uBC1B\uC558\uC5B4\uC694. \uADFC\uB370 \uD615\uC740 \uACC4\uC18D \uD68C\uC0AC\uC5D0
+      \uC788\uC5C8\uB300\uC694."
+    pack: Storysiwooko
+    start: 423312
+    size: 43968
+  - voice: 'Story: siwoo (ko)'
+    text: "\uD560\uBA38\uB2C8\uAC00 \uC6B8\uBA74\uC11C \uB123\uACE0 \uAC14\uC5B4.
+      \uADF8\uAC78 \uB0B4\uAC00 \uAEBC\uB0C8\uC5B4, \uD615."
+    pack: Storysiwooko
+    start: 467280
+    size: 36728
+  - voice: 'Story: siwoo (ko)'
+    text: "\uD615, \uB098 \uBCF4\uC5EC? \uB098 \uAD1C\uCC2E\uC544."
+    pack: Storysiwooko
+    start: 504008
+    size: 17600
   - voice: 'Story: siwoo (ko)'
     text: "\uD615, \uC218\uD559\uC5EC\uD589 \uC788\uC796\uC544\u2026"
     pack: Storysiwooko
-    start: 279552
+    start: 521608
     size: 14088
   - voice: 'Story: siwoo (ko)'
     text: "\uD615, \uC5C4\uB9C8 \uD615\uC774\uB791 \uC788\uC5B4? \uBCD1\uC6D0\uC5D0\uC11C
       \uD654\uC7A5\uC2E4 \uAC04\uB2E4\uACE0 \uD558\uACE0 \uC548 \uC654\uC5B4."
     pack: Storysiwooko
-    start: 293640
+    start: 535696
     size: 49624
+  - voice: 'Story: siwoo (ko)'
+    text: "\uD615, \uC81C\uBC1C. \uADF8\uB0E5 \uB3C8 \uBCF4\uB0B4 \uC918."
+    pack: Storysiwooko
+    start: 585320
+    size: 29304
   - voice: 'Story: siwoo (ko)'
     text: "\uD615. \uC218\uD559\uC5EC\uD589\uBE44 \uC6D4\uC694\uC77C\uAE4C\uC9C0\uB798.
       8\uB9CC \uC6D0."
     pack: Storysiwooko
-    start: 343264
+    start: 614624
     size: 32008
+  - voice: 'Story: siwoo (ko)'
+    text: "\uD615?"
+    pack: Storysiwooko
+    start: 646632
+    size: 4496
   - voice: 'Story: siwoo (ko)'
     text: "\uD615? \uC5C4\uB9C8\uAC00? \uC740\uD589 \uD559\uAD50 \uBC14\uB85C \uC55E\uC774\uC57C.
       \uC9C0\uAE08 \uB6F0\uC5B4\uAC08\uAC8C!"
     pack: Storysiwooko
-    start: 375272
+    start: 651128
     size: 39952
   - voice: 'Story: siwoo (ko)'
     text: "\uD615? \uD615, \uB098\uC57C. \uC5EC\uAE30 \uC5B4\uB518\uC9C0 \uBAA8\uB974\uACA0\uC5B4.
       \uD615, \uC81C\uBC1C\u2026"
     pack: Storysiwooko
-    start: 415224
+    start: 691080
     size: 45968
+  - voice: 'Story: siwoo (ko)'
+    text: "\uD615? \uD68C\uC0AC\uB77C\uBA70. \uC9C0\uAE08\uB3C4 \uB098\uB791 \uD1B5\uD654\uD558\uACE0
+      \uC788\uC796\uC544."
+    pack: Storysiwooko
+    start: 737048
+    size: 35000
+  - voice: 'Story: siwoo (ko)'
+    text: "\uD615\uC774 \uC804\uD654\uD588\uC5B4. \uC0AC\uB78C\uC744 \uB2E4\uCE58\uAC8C
+      \uD588\uB2E4\uACE0, \uBD09\uD22C \uD558\uB098\uB9CC \uAC16\uB2E4\uC8FC\uBA74
+      \uAC10\uC625\uC740 \uC548 \uAC04\uB2E4\uACE0."
+    pack: Storysiwooko
+    start: 772048
+    size: 51960
+  - voice: 'Story: siwoophone'
+    text: ...I asked him that. He said he couldn't remember.
+    pack: Storysiwoophone
+    start: 0
+    size: 21216
+  - voice: 'Story: siwoophone'
+    text: ...There was nobody there but us.
+    pack: Storysiwoophone
+    start: 21216
+    size: 13808
+  - voice: 'Story: siwoophone'
+    text: He said that too. In the same voice.
+    pack: Storysiwoophone
+    start: 35024
+    size: 19688
+  - voice: 'Story: siwoophone'
+    text: I'm at the lockers. Number 17. Hyung... hurry.
+    pack: Storysiwoophone
+    start: 54712
+    size: 30664
+  - voice: 'Story: siwoophone'
+    text: I've known since spring. I was waiting for you to say it.
+    pack: Storysiwoophone
+    start: 85376
+    size: 25336
+  - voice: 'Story: siwoophone'
+    text: Mom's question. He knew that one.
+    pack: Storysiwoophone
+    start: 110712
+    size: 17336
+  - voice: 'Story: siwoophone'
+    text: That's exactly what he said.
+    pack: Storysiwoophone
+    start: 128048
+    size: 12560
+  - voice: 'Story: siwoophone'
+    text: That's my voice. Where did they get yours?
+    pack: Storysiwoophone
+    start: 140608
+    size: 19904
+  - voice: 'Story: siwoophone'
+    text: You sound just like him. I'll do what I was told. Sorry, whoever you are.
+    pack: Storysiwoophone
+    start: 160512
+    size: 36632
+  - voice: 'Story: siwoophone (ko)'
+    text: "\u2026\uADF8 \uC0AC\uB78C\uD55C\uD14C\uB3C4 \uBB3C\uC5B4\uBD24\uC5B4.
+      \uAE30\uC5B5 \uC548 \uB09C\uB2E4 \uADF8\uB7EC\uB354\uB77C."
+    pack: Storysiwoophoneko
+    start: 0
+    size: 30256
+  - voice: 'Story: siwoophone (ko)'
+    text: "\u2026\uADF8\uB550 \uC6B0\uB9AC\uBC16\uC5D0 \uC5C6\uC5C8\uB294\uB370."
+    pack: Storysiwoophoneko
+    start: 30256
+    size: 14544
+  - voice: 'Story: siwoophone (ko)'
+    text: "\uADF8 \uC0AC\uB78C\uB3C4 \uADF8\uB7AC\uC5B4. \uB611\uAC19\uC740 \uBAA9\uC18C\uB9AC\uB85C."
+    pack: Storysiwoophoneko
+    start: 44800
+    size: 21848
+  - voice: 'Story: siwoophone (ko)'
+    text: "\uADF8 \uC0AC\uB78C\uB3C4 \uB611\uAC19\uC774 \uB9D0\uD588\uC5B4."
+    pack: Storysiwoophoneko
+    start: 66648
+    size: 13360
+  - voice: 'Story: siwoophone (ko)'
+    text: "\uADF8\uAC74 \uB0B4 \uBAA9\uC18C\uB9AC\uC796\uC544. \uD615 \uBAA9\uC18C\uB9AC\uB294
+      \uC5B4\uB514\uC11C \uB0AC\uB294\uB370?"
+    pack: Storysiwoophoneko
+    start: 80008
+    size: 27336
+  - voice: 'Story: siwoophone (ko)'
+    text: "\uB098 \uBCF4\uAD00\uD568 \uC55E\uC774\uC57C. 17\uBC88. \uD615\u2026 \uBE68\uB9AC
+      \uC640."
+    pack: Storysiwoophoneko
+    start: 107344
+    size: 33728
+  - voice: 'Story: siwoophone (ko)'
+    text: "\uBD04\uBD80\uD130 \uC54C\uACE0 \uC788\uC5C8\uC5B4. \uD615\uC774 \uB9D0\uD574
+      \uC8FC\uAE38 \uAE30\uB2E4\uB838\uC9C0."
+    pack: Storysiwoophoneko
+    start: 141072
+    size: 31488
+  - voice: 'Story: siwoophone (ko)'
+    text: "\uC5C4\uB9C8\uAC00 \uC815\uD55C \uC9C8\uBB38\uC774\uC9C0. \uADF8 \uC0AC\uB78C\uB3C4
+      \uC54C\uB358\uB370."
+    pack: Storysiwoophoneko
+    start: 172560
+    size: 26216
+  - voice: 'Story: siwoophone (ko)'
+    text: "\uC6B0\uB9AC \uD615\uC774\uB791 \uBAA9\uC18C\uB9AC \uC9C4\uC9DC \uB611\uAC19\uB124\uC694.
+      \uC2DC\uD0A8 \uB300\uB85C \uD560\uAC8C\uC694. \uC8C4\uC1A1\uD574\uC694, \uB204\uAD6C\uC2E0\uC9C4
+      \uBAA8\uB974\uACA0\uC9C0\uB9CC."
+    pack: Storysiwoophoneko
+    start: 198776
+    size: 60136
+  - voice: 'Story: taemin'
+    text: ...A job. People leave things in a locker, I carry them. Don't look at
+      me like that.
+    pack: Storytaemin
+    start: 0
+    size: 35880
   - voice: 'Story: taemin'
     text: ...Have you been going through my phone?
     pack: Storytaemin
-    start: 0
+    start: 35880
     size: 16408
   - voice: 'Story: taemin'
     text: ...Right. Shift lead. Sure.
     pack: Storytaemin
-    start: 16408
+    start: 52288
     size: 13400
   - voice: 'Story: taemin'
     text: A client's paying me three million today for a logo job. Can it go into
       your account? I'll take it out tomorrow, in cash. Dinner's on me.
     pack: Storytaemin
-    start: 29808
+    start: 65688
     size: 63688
   - voice: 'Story: taemin'
     text: Can I ask you something weird?
     pack: Storytaemin
-    start: 93496
+    start: 129376
     size: 11528
   - voice: 'Story: taemin'
     text: Can I ask you something weird? My bank froze my account. Some mix-up with
       my ID.
     pack: Storytaemin
-    start: 105024
+    start: 140904
     size: 41920
+  - voice: 'Story: taemin'
+    text: Everybody in my phone. Siwoo too. Why, is that bad?
+    pack: Storytaemin
+    start: 182824
+    size: 26848
   - voice: 'Story: taemin'
     text: If I told you, you'd have to do something about it. Forget I asked.
     pack: Storytaemin
-    start: 146944
+    start: 209672
     size: 33472
+  - voice: 'Story: taemin'
+    text: Nobody. You send people a link, a voice survey, and you get a coffee for
+      each one.
+    pack: Storytaemin
+    start: 243144
+    size: 35336
   - voice: 'Story: taemin'
     text: Shift lead. Congrats, man. Never thought I'd be taking orders from you.
     pack: Storytaemin
-    start: 180416
+    start: 278480
     size: 37040
   - voice: 'Story: taemin'
     text: Some online shop. They found me on a freelancer site. It's legit, I swear.
     pack: Storytaemin
-    start: 217456
+    start: 315520
     size: 33744
   - voice: 'Story: taemin'
     text: Who's that? They never told me it was a person.
     pack: Storytaemin
-    start: 251200
+    start: 349264
     size: 15104
   - voice: 'Story: taemin'
     text: You're a lifesaver. Seriously. I won't forget this.
     pack: Storytaemin
-    start: 266304
+    start: 364368
     size: 20112
   - voice: 'Story: taemin (ko)'
     text: "\u2026\uADF8\uB798. \uC870\uC7A5\uB2D8\uC774\uC2DC\uC9C0. \uC54C\uC558\uC5B4."
@@ -1819,54 +2781,170 @@ MonoBehaviour:
     start: 23936
     size: 11928
   - voice: 'Story: taemin (ko)'
+    text: "\u2026\uC54C\uBC14. \uB204\uAC00 \uBCF4\uAD00\uD568\uC5D0 \uBB58 \uB123\uC5B4
+      \uB450\uBA74 \uB098\uB974\uAE30\uB9CC \uD558\uB294 \uAC70\uC57C. \uADF8\uB807\uAC8C
+      \uBCF4\uC9C0 \uB9C8."
+    pack: Storytaeminko
+    start: 35864
+    size: 46928
+  - voice: 'Story: taemin (ko)'
     text: "\uADF8\uAC8C \uB204\uAD70\uB370? \uC0AC\uB78C \uB3C8\uC774\uB77C\uB294
       \uB9D0\uC740 \uC5C6\uC5C8\uB294\uB370."
     pack: Storytaeminko
-    start: 35864
+    start: 82792
     size: 30520
   - voice: 'Story: taemin (ko)'
     text: "\uB9D0\uD558\uBA74 \uB124\uAC00 \uBB50\uB77C\uB3C4 \uD574\uC57C \uB418\uC796\uC544.
       \uBABB \uB4E4\uC740 \uAC78\uB85C \uD574."
     pack: Storytaeminko
-    start: 66384
+    start: 113312
     size: 26000
   - voice: 'Story: taemin (ko)'
     text: "\uC0B4\uC558\uB2E4. \uC9C4\uC9DC\uB85C. \uC774 \uC740\uD61C \uC548 \uC78A\uC744\uAC8C."
     pack: Storytaeminko
-    start: 92384
+    start: 139312
     size: 21128
+  - voice: 'Story: taemin (ko)'
+    text: "\uC544\uBB34\uB3C4. \uC74C\uC131 \uC124\uBB38 \uB9C1\uD06C\uB97C \uBCF4\uB0B4\uBA74
+      \uD55C \uBA85\uC5D0 \uD55C \uC794\uC529 \uB098\uC640."
+    pack: Storytaeminko
+    start: 160440
+    size: 40048
   - voice: 'Story: taemin (ko)'
     text: "\uC5B4\uB5A4 \uC628\uB77C\uC778 \uC1FC\uD551\uBAB0. \uD504\uB9AC\uB79C\uC11C
       \uC0AC\uC774\uD2B8\uC5D0\uC11C \uB0A0 \uCC3E\uC558\uB300. \uBA40\uCA61\uD55C
       \uB370\uC57C, \uC9C4\uC9DC\uB85C."
     pack: Storytaeminko
-    start: 113512
+    start: 200488
     size: 55528
   - voice: 'Story: taemin (ko)'
     text: "\uC624\uB298 \uB85C\uACE0 \uC791\uC5C5\uBE44 300\uB9CC \uC6D0\uC774 \uB4E4\uC5B4\uC624\uAC70\uB4E0.
       \uB124 \uACC4\uC88C\uB85C \uBC1B\uC544\uB3C4 \uB420\uAE4C? \uB0B4\uC77C \uD604\uAE08\uC73C\uB85C
       \uCC3E\uC544\uAC08\uAC8C. \uBC25\uC740 \uB0B4\uAC00 \uC0B4\uAC8C."
     pack: Storytaeminko
-    start: 169040
+    start: 256016
     size: 77704
   - voice: 'Story: taemin (ko)'
     text: "\uC870\uC7A5\uC774\uB77C. \uCD95\uD558\uD55C\uB2E4. \uB0B4\uAC00 \uB108\uD55C\uD14C
       \uC9C0\uC2DC\uBC1B\uC744 \uC904\uC740 \uBAB0\uB790\uB124."
     pack: Storytaeminko
-    start: 246744
+    start: 333720
     size: 38040
   - voice: 'Story: taemin (ko)'
     text: "\uC880 \uC774\uC0C1\uD55C \uBD80\uD0C1 \uD574\uB3C4 \uB3FC?"
     pack: Storytaeminko
-    start: 284784
+    start: 371760
     size: 15680
   - voice: 'Story: taemin (ko)'
     text: "\uC880 \uC774\uC0C1\uD55C \uBD80\uD0C1 \uD574\uB3C4 \uB3FC? \uC740\uD589\uC774
       \uB0B4 \uACC4\uC88C\uB97C \uB9C9\uC558\uC5B4. \uC2E0\uBD84\uC99D \uCABD\uC5D0
       \uBB50\uAC00 \uAF2C\uC600\uB300."
     pack: Storytaeminko
-    start: 300464
+    start: 387440
     size: 63096
+  - voice: 'Story: taemin (ko)'
+    text: "\uD3F0\uC5D0 \uC788\uB294 \uC0AC\uB78C \uB2E4. \uC2DC\uC6B0\uD55C\uD14C\uB3C4.
+      \uC65C, \uADF8\uB7EC\uBA74 \uC548 \uB3FC?"
+    pack: Storytaeminko
+    start: 450536
+    size: 32136
+  - voice: 'Story: teacher'
+    text: Hanul High School, second-year office.
+    pack: Storyteacher
+    start: 0
+    size: 18184
+  - voice: 'Story: teacher'
+    text: He's at lunch. Is something the matter?
+    pack: Storyteacher
+    start: 18184
+    size: 21048
+  - voice: 'Story: teacher'
+    text: I said in person only, as you'd told me. So you asked to speak to him for
+      a minute. I put him on.
+    pack: Storyteacher
+    start: 39232
+    size: 60192
+  - voice: 'Story: teacher'
+    text: I'll tell him after the last bell.
+    pack: Storyteacher
+    start: 99424
+    size: 17408
+  - voice: 'Story: teacher'
+    text: It was your voice, Mr. Han.
+    pack: Storyteacher
+    start: 116832
+    size: 15448
+  - voice: 'Story: teacher'
+    text: Mr. Han? But you called us. At five past one.
+    pack: Storyteacher
+    start: 132280
+    size: 34208
+  - voice: 'Story: teacher'
+    text: Not even yours? ...All right. I'll write that down.
+    pack: Storyteacher
+    start: 166488
+    size: 31536
+  - voice: 'Story: teacher'
+    text: Ten minutes later he was gone. By the back gate.
+    pack: Storyteacher
+    start: 198024
+    size: 32176
+  - voice: 'Story: teacher'
+    text: You asked us to send Siwoo out to you. He took his bag and went.
+    pack: Storyteacher
+    start: 230200
+    size: 40136
+  - voice: 'Story: teacher (ko)'
+    text: "10\uBD84 \uB4A4\uC5D0 \uC5C6\uC5B4\uC84C\uC5B4\uC694. \uD6C4\uBB38\uC73C\uB85C
+      \uB098\uAC14\uB354\uB77C\uACE0\uC694."
+    pack: Storyteacherko
+    start: 0
+    size: 30048
+  - voice: 'Story: teacher (ko)'
+    text: "\uB9D0\uC500\uD558\uC2E0 \uB300\uB85C \uC9C1\uC811 \uC624\uC154\uC57C
+      \uB41C\uB2E4\uACE0 \uD588\uC8E0. \uADF8\uB7AC\uB354\uB2C8 \uC7A0\uAE50 \uD1B5\uD654\uB9CC
+      \uD558\uACA0\uB2E4\uACE0 \uD558\uC154\uC11C \uBC14\uAFD4 \uB4DC\uB838\uC5B4\uC694."
+    pack: Storyteacherko
+    start: 30048
+    size: 70704
+  - voice: 'Story: teacher (ko)'
+    text: "\uC2DC\uC6B0 \uC880 \uB0B4\uBCF4\uB0B4 \uB2EC\uB77C\uACE0 \uD558\uC168\uC796\uC544\uC694.
+      \uAC00\uBC29 \uBA54\uACE0 \uB098\uAC14\uC5B4\uC694."
+    pack: Storyteacherko
+    start: 100752
+    size: 36720
+  - voice: 'Story: teacher (ko)'
+    text: "\uC810\uC2EC \uBA39\uACE0 \uC788\uC5B4\uC694. \uBB34\uC2A8 \uC77C \uC788\uC73C\uC138\uC694?"
+    pack: Storyteacherko
+    start: 137472
+    size: 23072
+  - voice: 'Story: teacher (ko)'
+    text: "\uC885\uB840 \uB05D\uB098\uACE0 \uC804\uD560\uAC8C\uC694."
+    pack: Storyteacherko
+    start: 160544
+    size: 13864
+  - voice: 'Story: teacher (ko)'
+    text: "\uD55C\uC6B8\uACE0 2\uD559\uB144 \uAD50\uBB34\uC2E4\uC785\uB2C8\uB2E4."
+    pack: Storyteacherko
+    start: 174408
+    size: 21952
+  - voice: 'Story: teacher (ko)'
+    text: "\uD615\uB2D8 \uBAA9\uC18C\uB9AC\uB77C\uB3C4\uC694? \u2026\uB124, \uC801\uC5B4
+      \uB458\uAC8C\uC694."
+    pack: Storyteacherko
+    start: 196360
+    size: 31440
+  - voice: 'Story: teacher (ko)'
+    text: "\uD615\uB2D8 \uBAA9\uC18C\uB9AC\uC600\uC5B4\uC694."
+    pack: Storyteacherko
+    start: 227800
+    size: 11152
+  - voice: 'Story: teacher (ko)'
+    text: "\uD615\uB2D8\uC774\uC138\uC694? \uC544\uAE4C \uC804\uD654\uD558\uC168\uC796\uC544\uC694.
+      1\uC2DC 5\uBD84\uC5D0."
+    pack: Storyteacherko
+    start: 238952
+    size: 39952
   - voice: 'Story: tv'
     text: ...have doubled this year.
     pack: Storytv

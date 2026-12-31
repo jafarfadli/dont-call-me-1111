@@ -839,6 +839,6 @@ The watch goes back only as far as 12:30, and this time nobody lies to Doyun abo
 
 **Results:** `story3-<start time>.json`, `prototype: story-ch3`. `january.py` counts chapter 1 only. For tests: `StoryPast.ForceSecond`, `StoryDirector.ChapterNow = 3`, `Visit("lockers")`; the play robot has six ways through it (`story3`, `PlayRobot.Story3.cs`), the random tester `monkey:story3`.
 
-**Voices:** its 198 lines (7,578 characters of ElevenLabs credits) are listed by `voices.py --cost` and not made yet. Until then they appear without a sound, at the pace of reading.
+**Voices:** its 198 lines are voiced since 2027-01-01 (196 clips, two are said twice): 48 in the calls and 150 said in the rooms, 17 of them given to the voice in other letters than the screen shows (figures and times written out, "네" as people say it) (`ALOUD` in `voices.py`). The false brother on the phone has Doyun's own voice, and the caller who sounds like Siwoo has Siwoo's: the player cannot tell them apart by ear, only by what they know.
 
 **Not decided yet:** chapters 4 to 6 in detail. Chapter 4 begins at 16:30, with the police already holding a name.

@@ -51,6 +51,15 @@ namespace DontCallMe.Data
             return byKey.TryGetValue(Key(voice, text), out var entry) ? entry : null;
         }
 
-        public static Entry Lookup(string voice, string text) => Current != null ? Current.Find(voice, text) : null;
+        /// <summary>Told of every line somebody was to say aloud that has no sound (the play robot writes them down).</summary>
+        public static event Action<string, string> Silent;
+
+        public static Entry Lookup(string voice, string text)
+        {
+            var entry = Current != null ? Current.Find(voice, text) : null;
+            if (entry == null && !string.IsNullOrEmpty(text))
+                Silent?.Invoke(voice, text);
+            return entry;
+        }
     }
 }
