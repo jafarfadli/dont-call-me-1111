@@ -434,8 +434,8 @@ namespace DontCallMe.Story
         void EndHyungItsMe()
         {
             Log("end");
-            StoryPast.Keep(3, FlagNames(), "question_" + question);
             string voice = (string)flags["voice"];
+            StoryPast.Keep(3, FlagNames(), "question_" + question + (voice == "pay" && lost > 0 ? ",lost_" + lost : ""));
             var stats = new List<(string, string, string)>
             {
                 (L("Chaos", "혼란"), $"{chaos} / 100", Flag("toldArin")
@@ -474,7 +474,7 @@ namespace DontCallMe.Story
             minutes = Mathf.Round((Time.realtimeSinceStartup - startedAt) / 6f) / 10f;
             var card = new StoryEndCard(L("CHAPTER 3: HYUNG, IT'S ME", "3장 형, 나야"), L("It is 16:30. The police already have his name.", "16시 30분. 경찰은 이미 시우의 이름을 알고 있다."),
                                         L("Chapter 4 starts here, at the station. What was done before half past four stays done.", "4장은 여기, 영등포역에서 시작한다. 4시 반 전에 일어난 일은 그대로 남는다."),
-                                        stats, () => SaveResults(true), Again, ToMenu);
+                                        stats, () => SaveResults(true), Again, ToMenu, NextChapter, 4);
             ui.ShowCard(card.Root);
             SaveResults(false);
             Report("end", Results());

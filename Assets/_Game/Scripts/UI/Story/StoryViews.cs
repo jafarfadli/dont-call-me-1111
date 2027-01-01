@@ -187,6 +187,9 @@ namespace DontCallMe.UI
 
         public void SetVisible(bool on) => Root.EnableInClassList("story-box--on", on);
 
+        /// <summary>A paper lies at the left edge: the words keep clear of it.</summary>
+        public void SetAside(bool on) => Root.EnableInClassList("story-box--aside", on);
+
         /// <param name="kind">"think", "narration" or null for speech.</param>
         /// <param name="pace">How many letters are there after so many seconds: <see cref="ReadingPace"/>, or the voice's (VoiceShape.Follow).</param>
         public void Say(string who, string portraitId, string line, string kind, Func<float, int> pace)
@@ -485,7 +488,7 @@ namespace DontCallMe.UI
             var box = UIKit.Div("modal__box", "paper", "story-card");
             box.Add(UIKit.Text(Loc.T("STORY"), "section"));
             var list = UIKit.Div("story-chapters");
-            foreach (var (number, title) in new[] { (1, Loc.T("Payday")), (2, Loc.T("Stay on the line")), (3, Loc.T("Hyung, it's me")) })
+            foreach (var (number, title) in new[] { (1, Loc.T("Payday")), (2, Loc.T("Stay on the line")), (3, Loc.T("Hyung, it's me")), (4, Loc.T("The other side")) })
             {
                 var row = new Button(() =>
                 {
@@ -528,6 +531,8 @@ namespace DontCallMe.UI
                                : Loc.T("The same Friday, and Doyun remembers it. Better after chapter 1: what you do there comes back here."),
                 3 => played(2) ? Loc.T("Half past twelve, on the same Friday. It goes on from how your chapter 2 ended.")
                                : Loc.T("Half past twelve, on the same Friday. Better after chapter 2: what you do there comes back here."),
+                4 => played(3) ? Loc.T("Half past four, on the same Friday. It goes on from how your chapter 3 ended.")
+                               : Loc.T("Half past four, on the same Friday. Better after chapter 3: what you do there comes back here."),
                 _ => Loc.T("Doyun is 25 and the only one bringing money home. Today is payday."),
             });
             note.text = Loc.T(chapter == 1 ? "About 15 minutes, with sound." : "About 20 minutes, with sound.");

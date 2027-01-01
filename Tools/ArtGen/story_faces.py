@@ -677,7 +677,53 @@ def lee_vest(s, c):
         seams(s, [[(sd * 52, 900), (sd * 86, 908), (sd * 120, 912)]], 3.2, mix(c["vest"], INK, 0.65))
 
 
-GARMENTS = {("siwoo", "shirt"): siwoo_shirt, ("mom", "cardigan"): mom_cardigan, ("mom", "blouse"): mom_blouse, ("oh", "jacket"): oh_jacket,
+def jang_cardigan(s, c):
+    knit = mix(c["cardigan"], INK, 0.22)
+    seam = mix(c["cardigan"], INK, 0.58)
+    # Fine ribs of a knit, cables beside the buttons, two patch pockets and a ribbed hem.
+    for x in range(-220, 221, 13):
+        if abs(x) > 34:
+            s.line([(x, 1030), (x, 1200), (x, 1420)], 1.0, knit, taper=(0, 0), alpha=0.45)
+    ribs(s, -230, 230, 955, 1012, 10, mix(c["cardigan"], INK, 0.34))
+    seams(s, [[(-230, 1013), (0, 1013), (230, 1013)]], 1.8, seam, taper=(0, 0))
+    s.shape([(-17, 1275), (17, 1275), (17, 955), (-17, 955)], c["rib"], smooth=False)
+    seams(s, [[(-17, 1275), (-17, 1100), (-17, 955)], [(17, 1275), (17, 1100), (17, 955)]], 1.7, seam, taper=(0, 0))
+    for z in (1225, 1160, 1095, 1030):
+        s.dot((0, z), 8.5, mix(c["button"], INK, 0.6))
+        s.dot((0, z), 6.6, c["button"])
+        s.dot((-2, z + 2), 1.8, mix(c["button"], (255, 240, 220), 0.4))
+    for sd in (-1, 1):
+        seams(s, [[(sd * 58, 1120), (sd * 98, 1118), (sd * 140, 1122)]], 3.4, seam, taper=(0, 0))
+        seams(s, [[(sd * 60, 1120), (sd * 60, 1070), (sd * 64, 1016)], [(sd * 138, 1122), (sd * 140, 1070), (sd * 138, 1016)]], 1.8, seam)
+        seams(s, [[(sd * 146, 1300), (sd * 122, 1280), (sd * 104, 1274)], [(sd * 142, 1230), (sd * 120, 1204), (sd * 104, 1196)]], 2.0, INK, 0.5, (0.1, 0.9))
+
+
+def chaseat_shirt(s, c):
+    shade = mix(c["shirt"], (90, 90, 120), 0.38)
+    for x in (-13, 13):
+        seams(s, [[(x, 1060), (x, 860), (x, 560)]], 1.5, shade, taper=(0, 0))
+    for z in (955, 870, 785, 700, 620):
+        s.dot((0, z), 5.4, mix(c["shirt"], INK, 0.7))
+        s.dot((0, z), 4.0, (246, 246, 242))
+        # It pulls at every button.
+        for sd in (-1, 1):
+            seams(s, [[(sd * 12, z), (sd * 36, z + 5), (sd * 62, z + 3)]], 1.8, INK, 0.45, (0.05, 0.9))
+
+
+def chaseat_jacket(s, c):
+    seam = mix(c["jacket"], INK, 0.65)
+    soft = mix(c["jacket"], (190, 200, 240), 0.16)
+    for sd in (-1, 1):
+        # A breast pocket, the flaps over the hips, and creases where he has sat in it all day.
+        if sd > 0:
+            seams(s, [[(100, 905), (135, 910), (168, 918)]], 3.0, seam)
+        seams(s, [[(sd * 100, 720), (sd * 150, 724), (sd * 196, 730)]], 3.4, seam)
+        seams(s, [[(sd * 102, 706), (sd * 150, 708), (sd * 192, 716)]], 1.2, soft)
+        seams(s, [[(sd * 92, 1000), (sd * 100, 900), (sd * 96, 780), (sd * 106, 560)]], 1.2, soft, 0.7)
+        seams(s, [[(sd * 190, 870), (sd * 150, 830), (sd * 118, 822)], [(sd * 180, 800), (sd * 140, 772), (sd * 108, 770)], [(sd * 150, 640), (sd * 128, 680), (sd * 100, 694)]], 2.4, INK, 0.6, (0.1, 0.9))
+
+
+GARMENTS = {("jang", "cardigan"): jang_cardigan, ("chaseat", "shirt"): chaseat_shirt, ("chaseat", "jacket"): chaseat_jacket, ("siwoo", "shirt"): siwoo_shirt, ("mom", "cardigan"): mom_cardigan, ("mom", "blouse"): mom_blouse, ("oh", "jacket"): oh_jacket,
             ("taemin", "shirt"): taemin_shirt, ("arin", "sweater"): arin_sweater, ("hayoung", "coat"): hayoung_coat, ("hayoung", "hoodie"): hayoung_hoodie,
             ("boy", "jacket"): boy_jacket, ("momseat", "coat"): momseat_coat, ("momseat", "blouse"): mom_blouse, ("arinseat", "sweater"): arinseat_sweater,
             ("seoseat", "coat"): seoseat_coat, ("seoseat", "blouse"): mom_blouse, ("ryu", "coat"): ryu_coat, ("ryu", "sweater"): ryu_sweater, ("ryu", "card"): ryu_card,

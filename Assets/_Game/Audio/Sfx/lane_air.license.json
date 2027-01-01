@@ -1,0 +1,16 @@
+{
+ "file": "lane_air.wav",
+ "made_by": "Tools/Audio/floor_sounds.py",
+ "note": "100-150 s, 70-2400 Hz, about 24 s looped (the lane)",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "180912 Night city rumble quiet distant traffic roof urban residential TORONTO.flac",
+   "creator": "TRP",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/TRP/sounds/572530"
+  }
+ ],
+ "length_ms": 23917
+}

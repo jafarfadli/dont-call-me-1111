@@ -91,6 +91,13 @@ TARGETS = {
     "car_ride": ("car_ride", 1.0, -37.0),
     "station_hall": ("station_hall", 1.0, -36.0),
     "locker_door": ("locker_door", 1.0, -23.0),
+    # Chapter 4 (floor_sounds.py): the office lies under whole phone calls; the bell and the cuffs cut through.
+    "call_floor": ("call_floor", 1.0, -37.0),
+    "lane_air": ("lane_air", 1.0, -37.0),
+    "desk_bell": ("desk_bell", 1.0, -21.0),
+    "clapping": ("clapping", 0.7, -25.0),
+    "van_leaves": ("van_leaves", 1.0, -22.0),
+    "handcuffs": ("handcuffs", 1.0, -24.0),
 }
 
 

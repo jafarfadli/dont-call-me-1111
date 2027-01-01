@@ -17,13 +17,14 @@
 #            story2:motel  chapter 2 by one of its ways: motel, poster, five, late, boy (Doyun goes to the motel),
 #                          search, lost, held (his mother does); "story2" alone plays them all
 #            story3:trust  chapter 3 likewise: trust, app, wall, debt, police, take; "story3" alone plays them all
+#            story4:warm   chapter 4 likewise: warm, script, truth, boy, right; "story4" alone plays them all
 #            film:day, film:rain, film:video, film:training, film:story, film:title   films that scene with a moving mouse and the
 #                          game's own sound (".mp4", a ".wav", and a ".txt" of what happens when); ":music" keeps the music
 #            film:night    the Story's night only, with Arin told about the day (":sensed": she comes by herself, ":alone": nobody does)
 #            film:morning  the Story's kitchen and plant, up to the break room (film:morning2: chapter 2's kitchen)
 #            film:motel    chapter 2's room 304, from the lift to the boy at the door
 #            store         the title's room and the phone by themselves, for the store page's cover (store.py)
-#            monkey:title, monkey:2, monkey:training, monkey:story, monkey:story2, monkey:story3   clicks, drags and keys at random, for errors nobody would look for;
+#            monkey:title, monkey:2, monkey:training, monkey:story, monkey:story2 to monkey:story4   clicks, drags and keys at random, for errors nobody would look for;
 #                          monkey:2:300:7 is 300 seconds and another throw of the dice
 #   name   the run's folder under Builds/Robot, and its copy of the project (default: the language)
 #   SIZE=1440x900 in front plays in a window of that size (1920x1080 without it); FPS=60 films at 60 frames a second (30)
@@ -47,10 +48,11 @@ out=$repo/Builds/Robot/$name
 copy=$repo/Builds/Robot/.copies/$name
 unity=${UNITY:-/Applications/Unity/Hub/Editor/$(sed -n 's/^m_EditorVersion: //p' "$repo/ProjectSettings/ProjectVersion.txt")/Unity.app/Contents/MacOS/Unity}
 
-[ "$plan" = all ] && plan=home,0,1,2,3,4,training,story:scam,story:real,story2,story3,pauses,files
-# "story2" and "story3" by themselves: every way through them.
+[ "$plan" = all ] && plan=home,0,1,2,3,4,training,story:scam,story:real,story2,story3,story4,pauses,files
+# "story2", "story3" and "story4" by themselves: every way through them.
 plan=$(sed -E 's/(^|,)story2(,|$)/\1story2:motel,story2:poster,story2:five,story2:late,story2:boy,story2:search,story2:lost,story2:held\2/' <<< "$plan")
 plan=$(sed -E 's/(^|,)story3(,|$)/\1story3:trust,story3:app,story3:wall,story3:debt,story3:police,story3:take\2/' <<< "$plan")
+plan=$(sed -E 's/(^|,)story4(,|$)/\1story4:warm,story4:script,story4:truth,story4:boy,story4:right\2/' <<< "$plan")
 
 # Two copies that open at the same moment can leave one of them without its scripts: they open one after the other.
 door=$repo/Builds/Robot/.copies/.opening

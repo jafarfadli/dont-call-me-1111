@@ -866,12 +866,31 @@ def arin(p):
 
 def arin_door(p):
     """Doyun! In the doorway, out of breath: one hand on the frame, the phone in the other, no coat."""
+    c = 0.822
+
+    def on_the_frame(e, w):
+        give_hand(p, w + unit(w - e) * 0.010, (-0.10, -0.22, 0.97), (-1, 0.05, 0), "r", e, scale=0.88, slim=0.88, curl=(10, 16, 10), fan=12, triangles=900)
+    arin_on_her_feet(p, c, (vec(-0.146, 0.012, c - 0.098), vec(-0.335, -0.085, c - 0.190), (-0.55, 0.30, -1.0), (0.240, 0.232)), on_the_frame, lean=0.16, stride=0.13)
+
+
+def arin_out(p):
+    """Under the string of bulbs, after waiting for a long time in the cold: one arm across her, holding the other."""
+    c = 0.822
+
+    def holding(e, w):
+        ahead, inward = unit((0.93, 0.16, 0.10)), unit((0.10, 1, 0.05))
+        inward = unit(inward - ahead * (inward @ ahead))
+        give_hand(p, w + unit(w - e) * 0.010, ahead, inward, "r", e, scale=0.88, slim=0.88, curl=(26, 34, 22), fan=4, triangles=900)
+    arin_on_her_feet(p, c, (vec(-0.146, 0.012, c - 0.106), vec(0.085, -0.178, c - 0.330), (-0.75, 0.15, -0.9), (0.262, 0.228)), holding, lean=0.03, stride=0.035)
+
+
+def arin_on_her_feet(p, c, right, hand, lean, stride):
+    """Arin standing, the phone in her left hand. right: her right arm, as arin_upper takes it; hand(elbow, wrist) gives it its
+    hand; lean: how far she leans forward from the hips."""
     # The sweater's drawing lies where she kneels (arin): she is made there and then lifted onto her feet.
-    c, up = 0.822, 0.576
-    hold = arin_upper(p, c, {-1: (vec(-0.146, 0.012, c - 0.098), vec(-0.335, -0.085, c - 0.190), (-0.55, 0.30, -1.0), (0.240, 0.232)),
-                             1: (vec(0.146, 0.012, c - 0.106), vec(0.205, -0.150, c - 0.500), (0.55, 0.9, 0.1), (0.262, 0.228))})
-    e, w = hold[-1]
-    give_hand(p, w + unit(w - e) * 0.010, (-0.10, -0.22, 0.97), (-1, 0.05, 0), "r", e, scale=0.88, slim=0.88, curl=(10, 16, 10), fan=12, triangles=900)
+    up = 0.576
+    hold = arin_upper(p, c, {-1: right, 1: (vec(0.146, 0.012, c - 0.106), vec(0.205, -0.150, c - 0.500), (0.55, 0.9, 0.1), (0.262, 0.228))})
+    hand(*hold[-1])
     e, w = hold[1]
     ahead, inward = unit((-0.02, -0.52, -0.85)), unit((-1, 0.05, 0))
     inward = unit(inward - ahead * (inward @ ahead))
@@ -879,22 +898,21 @@ def arin_door(p):
     give_hand(p, at, ahead, inward, "l", e, scale=0.88, slim=0.88, curl=(38, 46, 30), fan=3, thumb=((0.60, 0.45, 0.66), (0.86, 0.40, 0.30), (0.94, 0.32, 0.05)), triangles=900)
     arin_phone(p, at + ahead * 0.084 + inward * 0.018, np.stack([inward, np.cross(ahead, inward), ahead], axis=1))
 
-    # She leans into the room from the hips.
-    def lean(y, z):
-        return y - 0.16 * max(z - 0.93, 0.0)
+    def leant(y, z):
+        return y - lean * max(z - 0.93, 0.0)
     for obs in p.pieces.values():
         for ob in obs:
             m = Matrix.Identity(4)
             m[2][3] = up
             ob.data.transform(m)
             _, co = corners(ob.data)
-            co[:, 1] -= 0.16 * np.maximum(co[:, 2] - 0.93, 0.0)
+            co[:, 1] -= lean * np.maximum(co[:, 2] - 0.93, 0.0)
             ob.data.vertices.foreach_set("co", co.ravel())
     for name in ("chin", "pivot"):
         x, y, z = getattr(p, name) + vec(0, 0, up)
-        setattr(p, name, vec(x, lean(y, z), z))
-    legs(p, 0.985, "jeans", waist=(0.138, 0.090, 0.096), apart=0.080, knee=0.058, hem=0.054, hip=0.077, stride=0.13)
-    shoes(p, "socks", "phone", apart=0.086, scale=0.92, stride=0.13)
+        setattr(p, name, vec(x, leant(y, z), z))
+    legs(p, 0.985, "jeans", waist=(0.138, 0.090, 0.096), apart=0.080, knee=0.058, hem=0.054, hip=0.077, stride=stride)
+    shoes(p, "socks", "phone", apart=0.086, scale=0.92, stride=stride)
 
 
 def mom_down(p):
@@ -2076,11 +2094,12 @@ def watch_parts(p, root):
 WRIST_EYE = (0.0, -0.11, 0.33)
 
 
-PEOPLE = {"siwoo": siwoo, "mom": mom, "mom_down": mom_down, "oh": oh, "taemin": taemin, "arin": arin, "arin_door": arin_door, "riders": riders,
+PEOPLE = {"siwoo": siwoo, "mom": mom, "mom_down": mom_down, "oh": oh, "taemin": taemin, "arin": arin, "arin_door": arin_door, "arin_out": arin_out, "riders": riders,
           "hayoung": hayoung, "boy": boy, "mom_seat": mom_seat, "arin_seat": arin_seat, "wrist": wrist}
-# Chapter 3's people are in files of their own: {key: file}; each file has a function by the key's name, and may have
+# The later chapters' people are in files of their own: {key: file}; each file has a function by the key's name, and may have
 # SHOTS = {key: (light, shots)} for the preview.
-APART = {"seo_seat": "figures_seo_ryu", "ryu": "figures_seo_ryu", "lee": "figures_station", "siwoo_out": "figures_station", "crowd": "figures_station"}
+APART = {"seo_seat": "figures_seo_ryu", "ryu": "figures_seo_ryu", "lee": "figures_station", "siwoo_out": "figures_station", "crowd": "figures_station",
+         "jang": "figures_floor", "cha_seat": "figures_floor", "deskers": "figures_floor"}
 
 
 # ---------------------------------------------------------------- build, look, export
@@ -2118,7 +2137,7 @@ def build(key):
 
 # Where the player looks along at each of them, and in which light.
 STAND = {"siwoo": ((1.72, 0.10), "HOME", 1.72), "mom": ((1.42, 1.70), "HOME", 2.21), "oh": ((0.35, 1.32), "PLANT", 1.37), "taemin": ((-0.72, 1.26), "PLANT", 1.45),
-         "arin": ((1.62, 0.20), "NIGHT", 1.63), "arin_door": ((1, 0), "HOME", 2.2),
+         "arin": ((1.62, 0.20), "NIGHT", 1.63), "arin_door": ((1, 0), "HOME", 2.2), "arin_out": ((1, 0), "HOME", 2.2),
          "hayoung": ((0, 1), "HOME", 1.8), "boy": ((0, 1), "PLANT", 1.8), "mom_seat": ((0, 1), "HOME", 1.7), "arin_seat": ((0, 1), "PLANT", 1.2)}
 
 

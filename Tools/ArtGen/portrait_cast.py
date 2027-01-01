@@ -31,6 +31,8 @@ BG = {
 # Figures of the Story that are already made (blender/story_figures.py), as their portraits: who is built, the turn, the
 # backdrop, and what changes on their face for a calm sitting. `head` is the size their head was built with.
 STORY = {
+    "pt_st_jang": dict(figure="jang", yaw=(10, 3), bg="teal", head=1.05, face=dict()),
+    "pt_st_cha": dict(figure="cha_seat", yaw=(-13, -2), bg="plum", head=1.12, face=dict()),
     "pt_st_mom": dict(figure="mom", yaw=(12, 3), bg="sand", head=1.0, face=dict(smile=3.0, worry=0.8)),
     "pt_st_oh": dict(figure="oh", yaw=(-10, -4), bg="blue", head=1.20, face=dict(smile=3.0)),
     "pt_st_siwoo": dict(figure="siwoo", yaw=(-13, -2), bg="olive", head=1.04, face=dict(smile=2.4)),
@@ -170,6 +172,12 @@ CAST = {
     "vc_siwoo": person("olive", "E8BE9B", "2A2422", "2E3A5C", yaw=(-6, -3), head=dict(size=1.04, jaw=1.0, chin=0.94, neck=0.047),
                        style=("siwoo", dict()), outfit=("padded", dict(rib="243050")), inner="E4DFD2", metal="B9BCC4",
                        face={**cast.CAST["siwoo"]["face"], "smile": 2.4, "eye_w": 31 * 1.07, "eye_h": 12.2 * 1.12, "iris": 6.8 * 1.10}),
+    # Mr. Baek, seventy-eight, who lives alone: thin white hair combed back, hollow cheeks, big ears with a hearing aid, a
+    # brown checked shirt done up to the top under an olive knitted vest.
+    "pt_st_baek": person("sand", "D5A583", "E4E1DA", "8A5C40", yaw=(-10, -4), head=dict(size=1.02, jaw=0.86, chin=0.98, neck=0.040, ears=1.34),
+                         style=("parted", dict(part=40, lift=0.006, high=0.112)), outfit=("checked", dict(rib="56603A")), extra=dict(aid=True), vest="737B4A", aid="B9A99C", shine=0.40,
+                         face=m(eye=(31, 102), eye_w=26.5, eye_h=10.4, iris=6.4, iris_colour="4A3A34", fold=3.4, age=1.0, smile=1.6, gaze=-1.0, worry=5.4, brow_y=121, brow_arch=3.0,
+                                brow_colour="CFCBC3", brow_w=(3.4, 4.4, 3.6, 1.4), nose_w=8.4, mouth_w=16, blush=0.16, lip="A86A62", hollow=1.0)),
     # ---- people who are only in photographs
     "ph_halmeoni": person("sand", "D9AC88", "B4B0AA", "7A5A8A", head=dict(size=0.99, jaw=1.02, chin=0.86, neck=0.046, wide=1.04, long=0.94),
                           style=("perm", dict(curl=0.019, high=0.6, drop=0.09)), outfit=("cardigan", dict(rib="66487A")),

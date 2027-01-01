@@ -1,7 +1,7 @@
 """Build the Story's places (chapter 1's four; chapter 2's motel and hospital) and export each for Unity.
 
 Run one place per process (they are independent, so they can run side by side):
-    Blender -b --factory-startup -P Tools/ArtGen/blender/story_sets.py -- home|plant|break|bus|motel|hospital|car|station [--preview OUT_DIR]
+    Blender -b --factory-startup -P Tools/ArtGen/blender/story_sets.py -- home|plant|break|bus|motel|hospital|car|station|floor|street [--preview OUT_DIR]
 
 Writes Assets/_Game/Art/Story/Models/SM_St_<Place>.fbx.
 
@@ -2014,8 +2014,9 @@ SHOTS = {
 }
 
 
-# Chapter 3's places are in files of their own: story_car.py and story_station.py, each with a `build(root)` and its SHOTS.
-APART = {"car": ("story_car", "SM_St_Car"), "station": ("story_station", "SM_St_Station")}
+# The later chapters' places are in files of their own, each with a `build(root)` and its SHOTS.
+APART = {"car": ("story_car", "SM_St_Car"), "station": ("story_station", "SM_St_Station"),
+         "floor": ("story_floor", "SM_St_Floor"), "street": ("story_street", "SM_St_Street")}
 
 
 def textured(specs):
@@ -2040,7 +2041,7 @@ def textured(specs):
                 break
 
 
-PICTURED = ("motel", "hospital", "car", "station")
+PICTURED = ("motel", "hospital", "car", "station", "floor", "street")
 
 
 def preview(which, out_dir, specs):

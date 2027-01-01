@@ -35,7 +35,7 @@ namespace DontCallMe.Story
             "clone" => L("Your own voice", "내 목소리"),
             "lee" => L("The old lady", "할머니"),
             "ryu" => L("Detective Ryu", "류 형사"),
-            _ => who,
+            _ => Name4(who),
         };
 
         static string Portrait3(string who) => who switch
@@ -46,7 +46,7 @@ namespace DontCallMe.Story
             "clone" => "pt_unknown",
             "lee" => "pt_st_lee",
             "ryu" => "pt_st_ryu",
-            _ => null,
+            _ => Portrait4(who),
         };
 
         static IEnumerable<(string number, string owner, string note, bool official, string[] reports)> Numbers3()

@@ -17,7 +17,7 @@ using UnityEngine.UIElements;
 namespace DontCallMe.UI
 {
     /// <summary>
-    /// The robot as a child at the keyboard: "monkey:title", "monkey:2" (a day), "monkey:training", "monkey:story", "monkey:story2" and "monkey:story3"
+    /// The robot as a child at the keyboard: "monkey:title", "monkey:2" (a day), "monkey:training", "monkey:story" and "monkey:story2" to "monkey:story4"
     /// (its second chapter) click, drag and press keys at random with a real mouse, wherever that leads. ":240" plays for that many seconds and ":240:7"
     /// with another throw of the dice (the same numbers do much the same things again). An error comes with the last things
     /// done before it, and a game in which nothing new shows for a minute is reported as stuck. Put a quick day after it in
@@ -130,6 +130,11 @@ namespace DontCallMe.UI
                 case "story3":
                     StoryPast.ForceSecond = ThirdWays.Values.ElementAt(dice.Next(ThirdWays.Count)).past;
                     StoryDirector.ChapterNow = 3;
+                    SceneFlow.StartStory();
+                    break;
+                case "story4":
+                    StoryPast.ForceThird = FourthWays.Values.ElementAt(dice.Next(FourthWays.Count)).past;
+                    StoryDirector.ChapterNow = 4;
                     SceneFlow.StartStory();
                     break;
                 default:

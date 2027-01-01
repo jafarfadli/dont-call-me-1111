@@ -992,3 +992,245 @@
 .story-map__where { font-size: 24px; color: var(--ink); }
 .story-map__status { font-size: 20px; color: var(--red); }
 
+
+/* ---------------------------------------------------------------- chapter 4: the ring's card, and the lease */
+
+/* The words keep clear of the card at the left edge. */
+.story-box--aside { margin-left: -470px; }
+
+.callcard {
+    background-color: #F7F3E8;
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 8px;
+    padding: 0 24px 18px 24px;
+}
+
+.callcard--side {
+    position: absolute;
+    left: 28px;
+    top: 92px;
+    width: 440px;
+    translate: -520px 0;
+    rotate: -3deg;
+    transition-property: translate, rotate;
+    transition-duration: 0.35s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.callcard--low { top: 190px; }
+.callcard--in { translate: 0 0; rotate: -0.8deg; }
+
+.callcard__head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 -24px 12px -24px;
+    padding: 10px 24px 12px 24px;
+    background-color: #2B3E66;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+.callcard__name {
+    font-size: 34px;
+    color: #FFF9EA;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}
+
+.callcard__source {
+    font-size: 16px;
+    color: #F7D98B;
+    margin-left: 14px;
+    flex-shrink: 0;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.callcard__line {
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.callcard__row { flex-direction: row; align-items: flex-start; margin-bottom: 6px; }
+
+.callcard__bullet {
+    width: 9px;
+    height: 9px;
+    margin: 9px 11px 0 2px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    background-color: #2B3E66;
+}
+
+.callcard__known { font-size: 19px; color: var(--ink); flex-shrink: 1; }
+
+.callcard__label {
+    font-size: 16px;
+    color: #2B3E66;
+    margin: 10px 0 2px 0;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.callcard__say {
+    font-size: 20px;
+    color: var(--ink);
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-Bold.asset");
+}
+
+.callcard__never {
+    margin: 16px -8px 4px -8px;
+    padding: 6px 16px 10px 16px;
+    border-width: 3px;
+    border-color: #C0392B;
+    border-radius: 6px;
+}
+
+.callcard__label.callcard__label--never { color: #B5332A; margin-top: 0; }
+
+/* In somebody's red pen, not in print. */
+.callcard__not {
+    font-size: 29px;
+    color: #B5281F;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
+}
+
+.callcard__ring {
+    position: absolute;
+    left: -16px;
+    right: -16px;
+    top: -12px;
+    bottom: -12px;
+    border-width: 5px;
+    border-color: #2F3F5C;
+    border-radius: 70px;
+    rotate: -2deg;
+    opacity: 0;
+    scale: 1.08 1.2;
+    transition-property: opacity, scale;
+    transition-duration: 0.25s;
+}
+
+.callcard__never--used .callcard__ring { opacity: 1; scale: 1 1; }
+
+.callcard__foot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+}
+
+.callcard__foot-label {
+    font-size: 17px;
+    color: var(--ink);
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.callcard__dots { flex-direction: row; }
+
+.callcard__dot {
+    width: 22px;
+    height: 22px;
+    margin-left: 7px;
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 11px;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.callcard__dot--left { background-color: #E0A93B; }
+.callcard--tired .callcard__dot--left { background-color: #D8432F; }
+
+.callcard--whole {
+    width: 800px;
+    padding: 0 46px 28px 46px;
+    rotate: 5deg;
+    translate: 0 500px;
+    transition-property: translate, rotate;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.callcard--whole.story-letter--in { translate: 0 0; rotate: -1deg; }
+.callcard--whole .callcard__head { margin: 0 -46px 22px -46px; padding: 16px 46px 18px 46px; }
+.callcard--whole .callcard__name { font-size: 52px; }
+.callcard--whole .callcard__source { font-size: 22px; }
+.callcard--whole .callcard__line { font-size: 29px; margin-bottom: 16px; }
+.callcard--whole .callcard__known { font-size: 26px; }
+.callcard--whole .callcard__bullet { margin-top: 12px; }
+.callcard--whole .callcard__label { font-size: 20px; margin-top: 14px; }
+.callcard--whole .callcard__say { font-size: 27px; }
+.callcard--whole .callcard__never { margin-top: 24px; padding: 12px 24px 16px 24px; }
+.callcard--whole .callcard__label.callcard__label--never { margin-top: 0; }
+.callcard--whole .callcard__not { font-size: 42px; }
+
+.story-lease {
+    width: 820px;
+    padding: 48px 64px 30px 64px;
+    background-color: #FBF9F2;
+    border-width: 3px;
+    border-color: var(--ink);
+    rotate: 5deg;
+    translate: 0 500px;
+    transition-property: translate, rotate;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.story-lease.story-letter--in { translate: 0 0; rotate: 0.8deg; }
+
+.story-lease__title {
+    font-size: 46px;
+    color: var(--ink);
+    margin-bottom: 22px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}
+
+.story-lease__row {
+    flex-direction: row;
+    align-items: center;
+    padding: 11px 4px 12px 4px;
+    border-top-width: 2px;
+    border-color: rgba(26, 22, 32, 0.45);
+}
+
+.story-lease__label { width: 190px; font-size: 21px; color: var(--ink-soft); }
+
+.story-lease__value {
+    font-size: 26px;
+    color: var(--ink);
+    flex-shrink: 1;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.story-lease__print { height: 7px; margin-top: 12px; background-color: rgba(26, 22, 32, 0.2); }
+.story-lease__foot { flex-direction: row; align-items: center; margin-top: 30px; }
+.story-lease__label.story-lease__signed { width: 120px; }
+
+.story-lease__signature {
+    flex-grow: 1;
+    font-size: 66px;
+    color: #2F3F5C;
+    rotate: -3deg;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
+}
+
+.story-lease__seal {
+    width: 112px;
+    height: 112px;
+    border-width: 5px;
+    border-color: #C0392B;
+    border-radius: 56px;
+    align-items: center;
+    justify-content: center;
+    rotate: 8deg;
+}
+
+.story-lease__seal-text {
+    font-size: 22px;
+    color: #B5332A;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}

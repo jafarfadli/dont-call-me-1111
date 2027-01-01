@@ -634,6 +634,23 @@ def city(w=4096, h=1024, morning=False):
     return save(out, "T_St_CityMorning" if morning else "T_St_City")
 
 
+def at_dusk(name, out, stops):
+    """A night picture ten minutes after sunset: the last light of the sky lies over it (a screen of `stops`, top to
+    bottom), and the lit windows stay as they are."""
+    a = np.asarray(Image.open(os.path.join(OUT, name + ".png")).convert("RGB"), np.float64) / 255
+    y = np.linspace(0, 1, a.shape[0])
+    g = np.stack([np.interp(y, [t for t, _ in stops], [hexc(c)[k] / 255 for _, c in stops]) for k in range(3)], 1)[:, None, :]
+    return save(Image.fromarray(np.uint8(np.clip(1 - (1 - a) * (1 - g), 0, 1) * 255 + 0.5)), out)
+
+
+def city_dusk():
+    return at_dusk("T_St_City", "T_St_CityDusk", [(0, "2E4274"), (0.3, "7A5E88"), (0.52, "B87468"), (0.68, "6E5262"), (0.85, "3E3850"), (1, "343248")])
+
+
+def road_dusk():
+    return at_dusk("T_St_Road", "T_St_RoadDusk", [(0, "2E4274"), (0.3, "7A5E88"), (0.52, "B87468"), (0.62, "4E4458"), (1, "343248")])
+
+
 def road(w=1024, h=512, morning=False):
     """The windscreen's view, shrinking to a point: an avenue at night, or in the first light of the morning."""
     def by(night, day):
@@ -1361,7 +1378,7 @@ def motel_street(w=512, h=512):
     return save(cv.result(), "T_St_MotelStreet")
 
 
-WORK = {"signs2": signs2, "citymorning": lambda: city(morning=True), "motelwall": motel_wall, "carpet": carpet, "satin": satin,
+WORK = {"signs2": signs2, "citymorning": lambda: city(morning=True), "citydusk": city_dusk, "roaddusk": road_dusk, "motelwall": motel_wall, "carpet": carpet, "satin": satin,
         "tracks_day": lambda: tracks("day"), "tracks_late": lambda: tracks("late"), "tracks_night": lambda: tracks("night"),
         "train": train, "monitor": monitor, "snow": snow, "motelstreet": motel_street,
         "signs": signs, "news": news, "city": city, "road": road, "roadmorning": lambda: road(morning=True), "alley_day": lambda: alley(False), "alley_night": lambda: alley(True), "yard": yard,

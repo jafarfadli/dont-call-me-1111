@@ -60,7 +60,7 @@ namespace DontCallMe.Story
             }, true);
             chats.Append("siwoo", new ChatMessage { when = L("Sun 16:31", "일 16:31"), text = L("Six. The letters are back to front.", "6점. 글자 다 뒤집혔어."), outgoing = true }, true);
             ui.Phone.contacts.Add(new Contact { name = L("Siwoo's school", "시우 학교"), number = StoryContent.School, portrait = "av_st_school", memo = L("Second-year office", "2학년 교무실") });
-            if (Flag("app"))
+            if (Listening)
                 InstallCare(false);
             if (Flag("loanReal"))
                 (ui.Phone.bank.notices ??= new List<string>()).Add(L("13 Nov: We received your refinancing inquiry. An adviser at the Guro branch will call you.", "11월 13일: 대환대출 문의가 접수되었습니다. 구로지점 상담사가 연락드리겠습니다."));

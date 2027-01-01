@@ -241,8 +241,8 @@ namespace DontCallMe.UI
             CallHud.Tick(inCall && !PhoneView.IsUp, openPanel != null, dt);
             Hud.Thought.Tick(dt);
             Hud.SetHintsVisible(!PhoneView.IsUp && openPanel == null && card == null && (player == null || !player.IsSeated) && !HideHints);
-            // Nor beside a card, which waits for its own buttons: Tab does nothing there.
-            Hud.SetButtonsVisible(!PhoneView.IsUp && card == null);
+            // Nor beside a card, which waits for its own buttons: Tab does nothing there. Nor without a phone in the pocket.
+            Hud.SetButtonsVisible(!PhoneView.IsUp && card == null && !PhoneView.Away);
 
             PlaceNotebook();
 

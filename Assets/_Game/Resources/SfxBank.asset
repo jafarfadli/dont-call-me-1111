@@ -274,6 +274,36 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 4c6368c9d52584eaa8daa8db437ef039, type: 3}
     gain: 1.475
     pitchJitter: 0.02
+  - name: call_floor
+    clips:
+    - {fileID: 8300000, guid: 881ed73a218564706a20372e28828e22, type: 3}
+    gain: 0.177
+    pitchJitter: 0
+  - name: lane_air
+    clips:
+    - {fileID: 8300000, guid: bb3e78ce8153d4584b46868fed64b36a, type: 3}
+    gain: 0.186
+    pitchJitter: 0
+  - name: desk_bell
+    clips:
+    - {fileID: 8300000, guid: c2eb7f2b0ee0a4d30a097286e545f0f1, type: 3}
+    gain: 0.587
+    pitchJitter: 0
+  - name: clapping
+    clips:
+    - {fileID: 8300000, guid: 5e94333d0fa794d0c9449ad14c2f6f6f, type: 3}
+    gain: 1.008
+    pitchJitter: 0.03
+  - name: van_leaves
+    clips:
+    - {fileID: 8300000, guid: eda65bc82257d487899de29128e0645f, type: 3}
+    gain: 0.601
+    pitchJitter: 0
+  - name: handcuffs
+    clips:
+    - {fileID: 8300000, guid: 82f4978118268424c8c5ac8d8dfa3b8c, type: 3}
+    gain: 2.365
+    pitchJitter: 0
   - name: clue
     clips:
     - {fileID: 8300000, guid: dc6ac0c294098472582ab18def1f7c84, type: 3}

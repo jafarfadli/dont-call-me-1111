@@ -25,6 +25,8 @@ namespace DontCallMe.UI
         public HomeScreen Home { get; }
         public bool IsUp { get; private set; }
         public bool Locked { get; set; }
+        /// <summary>It is not in his pocket (the Story: it lies in somebody's cash box): it cannot be raised.</summary>
+        public bool Away { get; set; }
 
         /// <summary>The in-call screen, kept while the player investigates in other apps.</summary>
         public PhoneScreen CallView { get; set; }
@@ -209,7 +211,7 @@ namespace DontCallMe.UI
         {
             if (IsUp == up)
                 return;
-            if (!up && Locked)
+            if (!up && Locked || up && Away)
                 return;
             IsUp = up;
             Root.EnableInClassList("phone--up", up);

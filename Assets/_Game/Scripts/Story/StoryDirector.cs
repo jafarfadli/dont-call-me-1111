@@ -15,8 +15,8 @@ namespace DontCallMe.Story
     /// <summary>
     /// The Story: Doyun's Friday, in chapters. A chapter is a script over a few verbs (go to a beat, say a line, offer a
     /// choice, take a call, run the recovery stage); the verbs are here, the scripts in StoryDirector.Chapter1.cs
-    /// ("Payday"), StoryDirector.Chapter2.cs ("Stay on the line") and StoryDirector.Chapter3.cs ("Hyung, it's me"). Chapter 1's results file goes to
-    /// Tools/Playtest/january.py.
+    /// ("Payday"), StoryDirector.Chapter2.cs ("Stay on the line"), StoryDirector.Chapter3.cs ("Hyung, it's me") and
+    /// StoryDirector.Chapter4.cs ("The other side"). Chapter 1's results file goes to Tools/Playtest/january.py.
     /// </summary>
     public partial class StoryDirector : MonoBehaviour
     {
@@ -40,7 +40,7 @@ namespace DontCallMe.Story
 
         /// <summary>The chapter the scene plays: the start card offers it, and changes it.</summary>
         public static int ChapterNow { get; set; } = 1;
-        public const int Chapters = 3;
+        public const int Chapters = 4;
 
         /// <summary>Tests: which loan call the next chapter gets. Null: the next of <see cref="LoanTurns"/>.</summary>
         public static bool? ForceLoanReal { get; set; }
@@ -162,10 +162,10 @@ namespace DontCallMe.Story
         void Prepare(int chapter)
         {
             ChapterNow = chapter;
-            bar.SetBeats(chapter switch { 2 => StoryContent.Beats2(null), 3 => StoryContent.Beats3(null), _ => StoryContent.Beats });
+            bar.SetBeats(chapter switch { 2 => StoryContent.Beats2(null), 3 => StoryContent.Beats3(null), 4 => StoryContent.Beats4(false), _ => StoryContent.Beats });
             bar.SetBeat(0);
-            VoicePacks.Want(chapter switch { 2 => StoryContent.Calls2(), 3 => StoryContent.Calls3(), _ => StoryContent.Calls() });
-            foreach (string who in chapter switch { 2 => StoryContent.RoomVoices2, 3 => StoryContent.RoomVoices3, _ => StoryContent.RoomVoices })
+            VoicePacks.Want(chapter switch { 2 => StoryContent.Calls2(), 3 => StoryContent.Calls3(), 4 => StoryContent.Calls4(), _ => StoryContent.Calls() });
+            foreach (string who in chapter switch { 2 => StoryContent.RoomVoices2, 3 => StoryContent.RoomVoices3, 4 => StoryContent.RoomVoices4, _ => StoryContent.RoomVoices })
                 VoicePacks.Also(StoryContent.V(who));
         }
 
@@ -190,6 +190,11 @@ namespace DontCallMe.Story
             if (ChapterNow == 3)
             {
                 yield return HyungItsMe();
+                yield break;
+            }
+            if (ChapterNow == 4)
+            {
+                yield return TheOtherSide();
                 yield break;
             }
             bool real = LoanIsReal();
@@ -296,11 +301,13 @@ namespace DontCallMe.Story
         {
             StoryPlace.Plant or StoryPlace.PlantLate => Sfx.PlantFloor,
             StoryPlace.Break => Sfx.PlantWall,
-            StoryPlace.Bus or StoryPlace.BusMorning => Sfx.BusRide,
+            StoryPlace.Bus or StoryPlace.BusMorning or StoryPlace.BusDusk => Sfx.BusRide,
             StoryPlace.Motel or StoryPlace.MotelDusk or StoryPlace.MotelNight => Sfx.MotelHum,
             StoryPlace.Hospital => Sfx.HospitalHum,
             StoryPlace.Car => Sfx.CarRide,
             StoryPlace.Station => Sfx.StationHall,
+            StoryPlace.Floor => Sfx.CallFloor,
+            StoryPlace.Street or StoryPlace.StreetNight => Sfx.LaneAir,
             _ => Sfx.RoomTone,
         };
 

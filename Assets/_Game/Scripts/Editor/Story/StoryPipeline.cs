@@ -42,21 +42,23 @@ namespace DontCallMe.Editor.Story
         const string VoiceBankPath = "Assets/_Game/Data/StoryVoiceBank.asset";
         public const string ScenePath = "Assets/_Game/Scenes/Story.unity";
 
-        static readonly string[] Sets = { "Home", "Plant", "Break", "Bus", "Motel", "Hospital", "Car", "Station" };
+        static readonly string[] Sets = { "Home", "Plant", "Break", "Bus", "Motel", "Hospital", "Car", "Station", "Floor", "Street" };
 
         /// <summary>The people's models: the cast, Arin as she stands in the door at night, Mom as she lies on the floor, and the passengers of the
         /// night bus; for chapter 2 the girl from room 305, the boy who collects the cards, Mom on the motel's bed, Arin on the
         /// hospital's bench, and Doyun's own arm with the watch; for chapter 3 Ms. Seo at the wheel, Siwoo in his school coat,
-        /// the old lady at the station, the people who wait there, and the man at the door.</summary>
-        static readonly string[] People = { "siwoo", "mom", "oh", "taemin", "arin", "arin_door", "mom_down", "riders", "hayoung", "boy", "mom_seat", "arin_seat", "wrist",
-            "seo_seat", "siwoo_out", "lee", "crowd", "ryu" };
-        static readonly string[] Tiling = { "T_St_City", "T_St_CityMorning", "T_St_Tiles", "T_St_Wallpaper", "T_St_Seat", "T_St_Quilt", "T_St_MotelWall", "T_St_Carpet", "T_St_Satin", "T_St_Monitor",
-            "T_St_CarCity", "T_St_Terrazzo", "T_St_StnTileLow", "T_St_StnTileUp", "T_St_StnTileOchre" };
+        /// the old lady at the station, the people who wait there, and the man at the door; for chapter 4 the office's team leader,
+        /// the man in booth five on his chair, the three who talk in the other booths, and Arin after she has waited in the lane.</summary>
+        static readonly string[] People = { "siwoo", "mom", "oh", "taemin", "arin", "arin_door", "arin_out", "mom_down", "riders", "hayoung", "boy", "mom_seat", "arin_seat", "wrist",
+            "seo_seat", "siwoo_out", "lee", "crowd", "ryu", "jang", "cha_seat", "deskers" };
+        static readonly string[] Tiling = { "T_St_City", "T_St_CityMorning", "T_St_CityDusk", "T_St_Tiles", "T_St_Wallpaper", "T_St_Seat", "T_St_Quilt", "T_St_MotelWall", "T_St_Carpet", "T_St_Satin", "T_St_Monitor",
+            "T_St_CarCity", "T_St_Terrazzo", "T_St_StnTileLow", "T_St_StnTileUp", "T_St_StnTileOchre",
+            "T_St_FlrCarpet", "T_St_StrAsphalt", "T_St_StrBrick", "T_St_StrPave", "T_St_StrTile" };
 
         /// <summary>Parts that move, change or are picked up: never joined with the others (MergeStatics).</summary>
         static readonly string[] Moving = { "Conveyor_Bottles", "PROP_", "City_", "Bus_Road", "TV_Screen", "DAY_Chair_South", "NIGHT_Chair_Fallen", "NIGHT_Phone", "Watch_", "Passenger_", "DOOR_",
             "CHAIN_", "GLOW_", "CURTAIN_", "TRAIN_", "MONITOR_", "CLOCK304_", "CLOCK305_", "CLOCKL_", "CLOCKH_", "CLOCKB_", "STOOL304", "Innkeeper",
-            "WHEEL_", "FRESH_", "NAV_", "Car_Road", "BOARD_", "CLOCKS_", "Crowd_", "Landing_View" };
+            "WHEEL_", "FRESH_", "NAV_", "Car_Road", "BOARD_", "CLOCKS_", "Crowd_", "Landing_View", "CLOCKF_", "Caller_", "NIGHT_Van" };
 
         /// <summary>Where the still face, the shut eyes and the two open mouths lie on a person's picture
         /// (Tools/ArtGen/story_cast.py, FRAMES).</summary>
@@ -91,6 +93,15 @@ namespace DontCallMe.Editor.Story
             Capture();
         }
 
+        /// <summary>The same with the views of chapter 4 only.</summary>
+        public static void RunAllAndCaptureFourth()
+        {
+            UIPipeline.ImportSprites();
+            UIPipeline.BuildSettings();
+            RunAll();
+            CaptureFourth();
+        }
+
         [MenuItem("Tools/Don't Call Me/Story/1. Configure Textures")]
         public static void ConfigureTextures()
         {
@@ -109,8 +120,8 @@ namespace DontCallMe.Editor.Story
                 importer.mipmapEnabled = true;
                 importer.filterMode = FilterMode.Trilinear;
                 importer.anisoLevel = tiles ? 8 : 4;
-                // The passengers and the people at the station wear plain colours and are seen from behind or afar.
-                importer.maxTextureSize = name == "T_St_P_riders" || name == "T_St_P_crowd" ? 512 : 2048;
+                // The passengers, the people at the station and those in the booths wear plain colours and are seen from behind or afar.
+                importer.maxTextureSize = name is "T_St_P_riders" or "T_St_P_crowd" or "T_St_P_deskers" ? 512 : 2048;
                 importer.textureCompression = TextureImporterCompression.CompressedHQ;
                 importer.SaveAndReimport();
             }
@@ -254,6 +265,8 @@ namespace DontCallMe.Editor.Story
                         AddPassengers(instance.transform);
                     if (set == "Station")
                         AddCrowd(instance.transform);
+                    if (set == "Floor")
+                        AddCallers(instance.transform);
                     foreach (var t in instance.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("PROP_")).ToList())
                         MakeProp(t.gameObject);
                     MergePipeline.Fill(instance, Moves, Hour);
@@ -374,6 +387,29 @@ namespace DontCallMe.Editor.Story
                         Point(root, "Hall_Glow" + name, new Vector3(x, y, 3.3f), white, 1.1f, 6.5f);
                     Point(root, "Hall_GlowPhones", new Vector3(1.74f, -3.1f, 2.3f), warm, 0.5f, 2.2f);
                     break;
+                case "Floor":
+                    // The tubes over the booths and the break corner, the lamp on the team leader's desk, and the ring light before the bare wall.
+                    for (int i = 0; i < 6; i++)
+                        Point(root, "DAY_FloorGlow" + i, new Vector3((i % 3 - 1) * 3.3f, i < 3 ? -1.75f : 1.75f, 2.2f), new Color(0.96f, 1f, 0.93f), 0.5f, 8f);
+                    Point(root, "DAY_JangGlow", new Vector3(3.6f, -1.84f, 1.1f), warm, 0.55f, 1.3f);
+                    Point(root, "DAY_RingGlow", new Vector3(0.6f, 2.5f, 1.5f), new Color(1f, 0.96f, 0.86f), 0.6f, 1.7f);
+                    // Cleared out: two tubes, one of them over the new one's desk, and the city in the window without its newspaper.
+                    Point(root, "NIGHT_FloorGlow", new Vector3(0.9f, -0.7f, 2.2f), new Color(0.84f, 0.95f, 1f), 1.15f, 5.2f);
+                    Point(root, "NIGHT_DeskGlow", new Vector3(-1.35f, -1.5f, 2.1f), new Color(0.84f, 0.95f, 1f), 0.8f, 3.6f);
+                    Point(root, "NIGHT_WindowGlow", new Vector3(-4.3f, -1.3f, 1.5f), new Color(0.5f, 0.62f, 1f), 0.6f, 3f);
+                    break;
+                case "Street":
+                    // Two street lamps, the restaurant's windows and bulbs, and the tube on the Hanil Building's stairs.
+                    Point(root, "Lane_LampHanil", new Vector3(-3f, 1.6f, 4.2f), new Color(1f, 0.84f, 0.56f), 1.5f, 6.5f);
+                    Point(root, "Lane_LampEast", new Vector3(3.35f, -1.6f, 4.2f), new Color(1f, 0.84f, 0.56f), 1.5f, 6.5f);
+                    Point(root, "Lane_Pasta", new Vector3(-0.1f, -1.7f, 2.5f), new Color(1f, 0.76f, 0.44f), 1.1f, 4.4f);
+                    Point(root, "Lane_Stairs", new Vector3(0f, 3.1f, 2.1f), new Color(0.8f, 0.95f, 0.88f), 0.7f, 2.6f);
+                    // Its tail lights go with the van.
+                    var van = root.GetComponentsInChildren<Transform>(true).First(t => t.name == "NIGHT_Van");
+                    Point(van, "NIGHT_VanGlow", new Vector3(1.9f, 1.35f, 0.42f), new Color(1f, 0.24f, 0.16f), 0.5f, 1.3f);
+                    // Under the awning: whoever loads the van stands in it.
+                    Point(root, "NIGHT_DoorGlow", new Vector3(0.9f, 1.9f, 2.9f), new Color(1f, 0.9f, 0.72f), 0.85f, 4f);
+                    break;
             }
         }
 
@@ -476,6 +512,25 @@ namespace DontCallMe.Editor.Story
             Object.DestroyImmediate(all);
         }
 
+        /// <summary>The three who talk in the other booths: one looks north, the two behind the partition south.</summary>
+        static void AddCallers(Transform office)
+        {
+            var all = Person("deskers", null);
+            PrefabUtility.UnpackPrefabInstance(all.transform.GetChild(0).gameObject, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            foreach (var (key, facing) in new[] { ("a", 180f), ("b", 0f), ("c", 0f) })
+            {
+                var mark = office.GetComponentsInChildren<Transform>(true).First(t => t.name == "MARK_desk_" + key);
+                var p = all.GetComponentsInChildren<Transform>(true).First(t => t.name == "Desk_" + key);
+                // Shown by day only: at twenty past nine the chairs are empty.
+                var seat = new GameObject("DAY_Caller_" + key).transform;
+                p.name = "Caller_" + key;
+                p.SetPositionAndRotation(new Vector3(mark.position.x, 0f, mark.position.z), Quaternion.Euler(0f, facing, 0f) * p.rotation);
+                p.SetParent(seat, true);
+                seat.SetParent(office, true);
+            }
+            Object.DestroyImmediate(all);
+        }
+
         static void MakeProp(GameObject go)
         {
             var filters = go.GetComponentsInChildren<MeshFilter>(true);
@@ -529,7 +584,7 @@ namespace DontCallMe.Editor.Story
             foreach (var lang in new[] { Lang.En, Lang.Ko })
             {
                 Loc.Use(lang);
-                spoken.AddRange(StoryContent.Calls().Concat(StoryContent.Calls2()).Concat(StoryContent.Calls3()).SelectMany(call => call.SpokenLines()));
+                spoken.AddRange(StoryContent.Calls().Concat(StoryContent.Calls2()).Concat(StoryContent.Calls3()).Concat(StoryContent.Calls4()).SelectMany(call => call.SpokenLines()));
             }
             Loc.Use(before);
             AudioPipeline.WriteLines(VoiceLines, spoken);
@@ -569,7 +624,7 @@ namespace DontCallMe.Editor.Story
             var stageGo = new GameObject("Stage");
             var stage = stageGo.AddComponent<StoryStage>();
             var sso = new SerializedObject(stage);
-            foreach (var (field, set) in new[] { ("home", "Home"), ("plant", "Plant"), ("breakRoom", "Break"), ("bus", "Bus"), ("motel", "Motel"), ("hospital", "Hospital"), ("car", "Car"), ("station", "Station") })
+            foreach (var (field, set) in new[] { ("home", "Home"), ("plant", "Plant"), ("breakRoom", "Break"), ("bus", "Bus"), ("motel", "Motel"), ("hospital", "Hospital"), ("car", "Car"), ("station", "Station"), ("floor", "Floor"), ("lane", "Street") })
             {
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath(set)));
                 go.name = "Set_" + set;
@@ -611,7 +666,7 @@ namespace DontCallMe.Editor.Story
 
             var cast = new GameObject("Cast");
             var actors = new List<StoryActor>();
-            foreach (string key in new[] { "siwoo", "mom", "oh", "taemin", "arin", "arin_door", "hayoung", "boy", "mom_seat", "arin_seat", "seo_seat", "siwoo_out", "lee", "ryu" })
+            foreach (string key in new[] { "siwoo", "mom", "oh", "taemin", "arin", "arin_door", "arin_out", "hayoung", "boy", "mom_seat", "arin_seat", "seo_seat", "siwoo_out", "lee", "ryu", "jang", "cha_seat" })
             {
                 var go = new GameObject("Actor_" + key);
                 go.transform.SetParent(cast.transform);
@@ -658,6 +713,8 @@ namespace DontCallMe.Editor.Story
             sso.FindProperty("wrist").objectReferenceValue = wrist;
             sso.FindProperty("cityMorning").objectReferenceValue = FindMaterial("M_St_CityMorning");
             sso.FindProperty("roadMorning").objectReferenceValue = FindMaterial("M_St_RoadMorning");
+            sso.FindProperty("cityDusk").objectReferenceValue = FindMaterial("M_St_CityDusk");
+            sso.FindProperty("roadDusk").objectReferenceValue = FindMaterial("M_St_RoadDusk");
             sso.ApplyModifiedPropertiesWithoutUndo();
 
             // Mom lies on the floor across the way to the door, her head just out of the table's shadow and her feet
@@ -812,17 +869,107 @@ namespace DontCallMe.Editor.Story
             Debug.Log($"[StoryPipeline] {shots.Length} views in {folder}");
             Capture2(stage, folder);
             Capture3(stage, folder);
+            Capture4(stage, folder);
         }
 
         [MenuItem("Tools/Don't Call Me/Story/Capture Chapter 3")]
-        public static void CaptureThird()
+        public static void CaptureThird() => CaptureOne(Capture3);
+
+        [MenuItem("Tools/Don't Call Me/Story/Capture Chapter 4")]
+        public static void CaptureFourth() => CaptureOne(Capture4);
+
+        static void CaptureOne(System.Action<StoryStage, string> views)
         {
             string folder = System.Environment.GetEnvironmentVariable("DCM_SHOTS");
             if (string.IsNullOrEmpty(folder))
                 folder = Path.Combine(ProjectRoot, "Temp/StoryShots");
             Directory.CreateDirectory(folder);
             EditorSceneManager.OpenScene(ScenePath);
-            Capture3(Object.FindAnyObjectByType<StoryStage>(), folder);
+            views(Object.FindAnyObjectByType<StoryStage>(), folder);
+        }
+
+        /// <summary>Chapter 4's views: the bus with the boy, the lane at dusk and at night, the office at work and cleared out.</summary>
+        static void Capture4(StoryStage stage, string folder)
+        {
+            int taken = 0;
+            Vector3 M(string mark) => stage.Mark(mark);
+            void Shot(string name, StoryPlace place, Vector3 eye, Vector3 target, float fov = 62f, System.Action prepare = null, string clock = "18:10")
+            {
+                GameClock.Set(GameClock.Parse(clock));
+                stage.LowerWatch();
+                stage.Go(place);
+                // Twice: whoever has appeared turns to the camera, and the camera to their face.
+                for (int i = 0; i < 2; i++)
+                {
+                    stage.View.Cut(eye, target, fov);
+                    prepare?.Invoke();
+                    stage.Tick(1.5f);
+                }
+                Shoot(stage.View.Camera, Path.Combine(folder, "ch4_" + name + ".png"));
+                taken++;
+            }
+            StoryActor In(string who, Vector3 feet, float? facing = null, Vector3? watching = null)
+            {
+                stage.Actor(who).Appear(feet, true, facing: facing, watching: watching);
+                return stage.Actor(who);
+            }
+            void See(string who, Vector3 eye, float fov = StoryCamera.PersonFov) => stage.View.Cut(eye, StoryCamera.Below(stage.Actor(who).Face, eye), fov);
+
+            Shot("station_boy", StoryPlace.Station, M("eye_siwoo"), M("siwoo_st") + Vector3.up * 1.4f, StoryCamera.PersonFov, () => { In("boy", M("siwoo_st"), watching: M("locker17")); See("boy", M("eye_siwoo")); }, "16:55");
+            Shot("station_ryu", StoryPlace.Station, M("eye_payphone"), M("payphone"), 54f, null, "16:40");
+            Shot("bus", StoryPlace.BusDusk, M("eye_bus"), M("bus"), 62f, () => In("boy", stage.InTheAisle, watching: M("bus")), "17:10");
+            Shot("bus_boy", StoryPlace.BusDusk, M("eye_bus"), M("bus"), StoryCamera.PersonFov, () => { In("boy", stage.InTheAisle); See("boy", M("eye_bus")); }, "17:12");
+
+            foreach (var (tag, place, clock) in new[] { ("", StoryPlace.Street, "17:40"), ("_night", StoryPlace.StreetNight, "21:04") })
+            {
+                Shot("lane" + tag, place, M("eye_street"), M("hanil_str"), 62f, null, clock);
+                Shot("up" + tag, place, M("eye_street"), M("upstairs_str"), 56f, null, clock);
+                Shot("pasta" + tag, place, M("eye_pasta_str"), M("pasta_str"), 54f, null, clock);
+                Shot("door" + tag, place, M("eye_door_str"), M("door_str"), 56f, null, clock);
+                Shot("east" + tag, place, M("eye_lane_str"), M("lane_str"), 56f, null, clock);
+            }
+            Shot("lane_boy", StoryPlace.Street, M("eye_street"), M("hanil_str"), 62f, () => In("boy", M("boy_str"), watching: M("upstairs_str")), "17:40");
+            Shot("lane_boy_near", StoryPlace.Street, M("eye_street"), M("hanil_str"), 34f, () => { In("boy", M("boy_str")); See("boy", M("eye_street"), 34f); }, "17:40");
+            Shot("plates", StoryPlace.Street, M("eye_plates_str"), M("plates_str"), 50f, null, "17:40");
+            Shot("van", StoryPlace.StreetNight, M("eye_van_str"), M("van_str"), 60f, () => In("jang", M("jang_str"), watching: M("van_str")), "21:04");
+            Shot("van_jang", StoryPlace.StreetNight, M("eye_van_str"), M("van_str"), StoryCamera.PersonFov, () => { In("jang", M("jang_str")); See("jang", M("eye_van_str")); }, "21:04");
+            Shot("van_plate", StoryPlace.StreetNight, stage.BeforeThePlate, stage.VanPlate, 34f, null, "21:04");
+            Shot("arin_far", StoryPlace.StreetNight, M("eye_out_str"), M("pasta_str"), 40f, () => { In("arin_out", stage.BeforeThePasta); See("arin_out", M("eye_out_str"), 40f); }, "21:08");
+            Shot("arin_near", StoryPlace.StreetNight, stage.BeforeThePasta + new Vector3(0.5f, 1.6f, 1.75f), M("pasta_str"), StoryCamera.PersonFov, () => { In("arin_out", stage.BeforeThePasta); See("arin_out", stage.BeforeThePasta + new Vector3(0.5f, 1.6f, 1.75f)); }, "21:08");
+
+            void Cha(float facing = 78f) => In("cha_seat", M("cha_fl"), facing);
+            void Jang(string mark) => In("jang", M(mark));
+            Vector3 booth = M("eye_booth6"), papers = M("booth6") + new Vector3(0.1f, 0.26f, 0.3f);
+            Shot("floor", StoryPlace.Floor, M("eye_enter_fl"), M("hall_fl"), 62f, () => Cha());
+            Shot("jang", StoryPlace.Floor, M("eye_jang_fl"), M("jang_fl") + Vector3.up * 1.4f, StoryCamera.PersonFov, () => { Cha(); Jang("jang_fl"); See("jang", M("eye_jang_fl")); });
+            Shot("phonebox", StoryPlace.Floor, M("eye_phonebox_fl"), M("phonebox_fl"), 54f);
+            Shot("phonebox_jang", StoryPlace.Floor, M("eye_phonebox_fl"), M("phonebox_fl"), StoryCamera.PersonFov, () => { In("jang", M("jangdesk_fl") + new Vector3(0f, 0f, 1.05f)); See("jang", M("eye_phonebox_fl")); });
+            Shot("booth", StoryPlace.Floor, booth, papers, 58f, () => Cha());
+            Shot("booth_cha", StoryPlace.Floor, booth, papers, StoryCamera.PersonFov, () => { In("cha_seat", M("cha_fl"), 196f, M("booth6") + new Vector3(1.25f, 0.1f, 0.4f)); See("cha_seat", booth); });
+            Shot("booth_cha_back", StoryPlace.Floor, booth, papers, StoryCamera.PersonFov, () => { Cha(); See("cha_seat", booth); });
+            Shot("booth_jang", StoryPlace.Floor, booth, papers, StoryCamera.PersonFov, () => { Cha(); Jang("jang_booth6"); See("jang", booth); });
+            Shot("booth_four", StoryPlace.Floor, stage.BesideCha + new Vector3(0.2f, 0.06f, -0.2f), M("desk_a") + Vector3.up * 1.05f, 52f, () => Cha());
+            Shot("break", StoryPlace.Floor, M("eye_corner_fl"), M("corner_fl"), 62f, () => { Cha(); In("jang", M("jangdesk_fl") + new Vector3(-1.6f, 0f, 0.9f), watching: M("phonebox_fl")); });
+            Shot("booth_lean", StoryPlace.Floor, booth, M("booth6") + new Vector3(-0.46f, 0.34f, 0.3f), 58f, () => { Cha(); In("jang", M("jang_lean_fl"), watching: M("booth6")); });
+            Shot("board", StoryPlace.Floor, M("eye_board_fl"), M("board_fl"), 54f);
+            Shot("files", StoryPlace.Floor, M("eye_files_fl"), M("files_fl"), 50f);
+            Shot("voicedesk", StoryPlace.Floor, M("eye_voicedesk_fl"), M("voicedesk_fl"), 48f);
+            Shot("video", StoryPlace.Floor, M("eye_video_fl"), M("video_fl"), 56f);
+            Shot("window", StoryPlace.Floor, M("eye_window_fl"), M("window_fl"), 54f);
+            Shot("hole", StoryPlace.Floor, M("eye_hole_fl"), M("pastaview_fl"), 46f);
+            Shot("backdoor", StoryPlace.Floor, M("eye_backdoor_fl"), M("backdoor_fl"), 54f);
+            Shot("clock", StoryPlace.Floor, M("eye_video_fl"), M("clock_fl"), 46f);
+            var beside = stage.BesideCha;
+            Shot("cha", StoryPlace.Floor, beside, papers, 52f, () => { Cha(24f); See("cha_seat", beside, 52f); }, "18:44");
+            Shot("voice_from_booth", StoryPlace.Floor, booth + Vector3.up * 0.3f, M("voicedesk_fl") + Vector3.up * 0.25f, 46f, null, "20:30");
+
+            Shot("empty", StoryPlace.FloorEmpty, M("eye_enter_fl"), M("hall_fl"), 62f, null, "21:20");
+            Shot("empty_ryu", StoryPlace.FloorEmpty, M("eye_enter_fl"), M("hall_fl"), 62f, () => In("ryu", M("ryu_fl"), watching: M("lease_fl")), "21:20");
+            Shot("empty_near", StoryPlace.FloorEmpty, stage.BeforeRyu, M("ryu_fl") + Vector3.up * 1.4f, StoryCamera.PersonFov, () => { In("ryu", M("ryu_fl")); See("ryu", stage.BeforeRyu); }, "21:20");
+            Shot("lease", StoryPlace.FloorEmpty, M("eye_lease_fl"), M("lease_fl"), 46f, null, "21:24");
+            Shot("lease_ryu", StoryPlace.FloorEmpty, M("eye_lease_fl"), M("lease_fl"), StoryCamera.PersonFov, () => { In("ryu", M("ryu_fl")); See("ryu", M("eye_lease_fl")); }, "21:24");
+            Shot("empty_board", StoryPlace.FloorEmpty, M("eye_board_fl"), M("board_fl"), 54f, null, "21:22");
+            Debug.Log($"[StoryPipeline] {taken} views of chapter 4 in {folder}");
         }
 
         /// <summary>Chapter 3's views: the lunch table, Ms. Seo's car, the station's hall, the man at the door.</summary>

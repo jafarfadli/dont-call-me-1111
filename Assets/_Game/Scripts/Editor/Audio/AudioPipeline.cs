@@ -173,6 +173,12 @@ namespace DontCallMe.Editor.Audio
             ("car_ride", Sfx.CarRide, 0.5f, 0f),
             ("station_hall", Sfx.StationHall, 0.5f, 0f),
             ("locker_door", Sfx.LockerDoor, 1f, 0.02f),
+            ("call_floor", Sfx.CallFloor, 0.5f, 0f),
+            ("lane_air", Sfx.LaneAir, 0.5f, 0f),
+            ("desk_bell", Sfx.DeskBell, 1f, 0f),
+            ("clapping", Sfx.Clapping, 1f, 0.03f),
+            ("van_leaves", Sfx.VanLeaves, 1f, 0f),
+            ("handcuffs", Sfx.Handcuffs, 1f, 0f),
             // The stingers (Tools/Audio/stingers.py) keep their pitch: they are in the music's key.
             ("clue", Sfx.Clue, 0.7f, 0f),
             ("stamp_true", Sfx.StampTrue, 1f, 0f),
@@ -213,7 +219,7 @@ namespace DontCallMe.Editor.Audio
                     role = role.Substring(0, us);
                 if (AssetImporter.GetAtPath(path) is AudioImporter importer)
                 {
-                    bool bed = role is "room_tone" or "rain_window" or "plant_floor" or "plant_wall" or "bus_ride" or "siren" or "wind" or "motel_hum" or "hospital_hum" or "kitchen" or "car_ride" or "station_hall";
+                    bool bed = role is "room_tone" or "rain_window" or "plant_floor" or "plant_wall" or "bus_ride" or "siren" or "wind" or "motel_hum" or "hospital_hum" or "kitchen" or "car_ride" or "station_hall" or "call_floor" or "lane_air";
                     var st = importer.defaultSampleSettings;
                     st.loadType = bed ? AudioClipLoadType.CompressedInMemory : AudioClipLoadType.DecompressOnLoad;
                     st.compressionFormat = bed ? AudioCompressionFormat.Vorbis : AudioCompressionFormat.ADPCM;

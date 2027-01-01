@@ -839,7 +839,34 @@ def padded(p, kind, rib="243050", free=0):
     blob(p, on_front(whole, [(0.0, -0.068)])[0] + vec(0, -0.008, -0.008), (0.0040, 0.0030, 0.0095), "metal")
 
 
-OUTFITS = dict(neckerchief=neckerchief, field=field, padded=padded, sweater=sweater, knit=knit, sweatshirt=sweatshirt, shirt=shirt, workshirt=workshirt, blazer=blazer, cardigan=cardigan, apron=apron, uniform=uniform,
+def checked(p, kind, rib="56603A"):
+    """A checked shirt buttoned to the top, a knitted vest with a deep neck over it."""
+    f, whole = body(p, kind, wide=0.004, cut_neck=0.050, shoulder=0.150)
+    made(p, f, 8000, "cloth")
+    vee = [(0.062, 0.03), (0.052, -0.060), (0.022, -0.150), (0.0, -0.185)]
+    v, worn = body(p, kind, wide=0.015, cut_neck=0.066, vee=vee, arms=False)
+    for sd in (-1, 1):
+        v.cut(egg((sd * 0.172, 0.010, C - 0.140), (0.036, 0.20, 0.090)), 0.004)
+    made(p, v, 5000, colour="vest", name="Vest")
+    for sd in (-1, 1):
+        run = on_front(worn, [(sd * (x + 0.006), z) for x, z in ((0.058, -0.048), (0.048, -0.080), (0.030, -0.130), (0.012, -0.172), (-0.002, -0.192))])
+        p.flat(band("Band", worn, run, 0.016, 0.0060, 0.000, 28), "rib")
+    r = p.neck_r + 0.002
+    sf.collar(p, whole, (0, 0.012, C - 0.032), (r, r), "cloth", spread=0.036, drop=0.040, stand=0.018, meet=0.006, lift=0.006)
+    sf.button(p, whole, 0.0, C - 0.056, "button", 0.0056, 0.0085)
+    buttons(p, whole, 0.0, (-0.100, -0.142), r=0.0050)
+
+
+def hearing_aid(p):
+    """Behind his left ear, and the thin tube that brings it round into the ear."""
+    c, k = p.chin, p.size
+    blob(p, c + vec(0.089, 0.036, 0.121) * k, (0.0070, 0.0090, 0.0165), "aid", "Hair", triangles=160)
+    run = [c + vec(x, y, z) * k for x, y, z in ((0.090, 0.031, 0.136), (0.093, 0.013, 0.139), (0.090, 0.000, 0.121), (0.083, 0.002, 0.101))]
+    pipe(p, spline(run, 16), 0.0017, "aid", "Hair")
+    blob(p, run[-1], (0.0062, 0.0060, 0.0070), "aid", "Hair", triangles=90)
+
+
+OUTFITS = dict(checked=checked, neckerchief=neckerchief, field=field, padded=padded, sweater=sweater, knit=knit, sweatshirt=sweatshirt, shirt=shirt, workshirt=workshirt, blazer=blazer, cardigan=cardigan, apron=apron, uniform=uniform,
                workjacket=workjacket, leather=leather, hoodie=hoodie, vest=vest, gown=gown, dress=dress)
 FEMALE = {"pt_jiwoo", "pt_mom", "pt_yuna", "pt_courier", "pt_billing", "pt_buyer", "pt_dental", "pt_st_seo", "pt_st_hayoung", "pt_st_innkeeper",
           "ph_halmeoni", "ph_grad", "ph_id", "ph_bride", "anchor", "pt_st_lee"}
@@ -964,6 +991,8 @@ def build(name, extra_outfit=None):
         mortarboard(p)
     if ex.get("veil"):
         veil(p)
+    if ex.get("aid"):
+        hearing_aid(p)
     # The head may be broader or longer than the next person's.
     wide, tall = p.stretch
     c = Vector(p.chin)

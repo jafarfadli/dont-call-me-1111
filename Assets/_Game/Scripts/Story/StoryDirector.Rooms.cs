@@ -25,6 +25,8 @@ namespace DontCallMe.Story
             public string key;
             /// <summary>The PROP_ or the mark it is.</summary>
             public string thing;
+            /// <summary>Where its ring sits, when that is not at the mark: somebody's face.</summary>
+            public Vector3? at;
             public string prompt;
             /// <summary>It answers a click, but nothing says so: the player has to think of it.</summary>
             public bool quiet;
@@ -71,8 +73,12 @@ namespace DontCallMe.Story
                 Offer(spots[i], !spots[i].quiet);
             Report("look:" + id);
             pressed = false;
+            // Whoever taps Space through what somebody says does not leave the room with one tap too many.
+            float asked = Time.time + 0.7f;
             while (!lookedEnough && !waitNow)
             {
+                if (pressedByKey && Time.time < asked)
+                    pressed = false;
                 int over = -1;
                 if (Free)
                 {
@@ -100,6 +106,7 @@ namespace DontCallMe.Story
                         Offer(spots[i], false);
                     view.AllRound = false;
                     Log("look", spots[go].key);
+                    Report("visit:" + spots[go].key);
                     Sfx.Play(Sfx.Hover, 0.8f);
                     yield return spots[go].act();
                     boxWanted = false;
@@ -111,6 +118,7 @@ namespace DontCallMe.Story
                         for (int i = 0; i < spots.Length; i++)
                             Offer(spots[i], !spots[i].quiet);
                         Report("look:" + id);
+                        asked = Time.time + 0.7f;
                     }
                     pressed = false;
                 }
@@ -133,7 +141,7 @@ namespace DontCallMe.Story
 
         void Offer(Spot spot, bool on) => Prop(spot)?.Offer(on);
 
-        Vector3 Where(Spot spot) => spot.thing.StartsWith("PROP_") ? stage.Find(spot.thing).GetComponent<StoryProp>().Middle : stage.Mark(spot.thing);
+        Vector3 Where(Spot spot) => spot.at ?? (spot.thing.StartsWith("PROP_") ? stage.Find(spot.thing).GetComponent<StoryProp>().Middle : stage.Mark(spot.thing));
 
         /// <summary>The spot under the pointer (-1: none), and the rings where the things are on the screen.</summary>
         int Under(Spot[] spots, StorySpots rings)

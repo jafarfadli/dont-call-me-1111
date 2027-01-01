@@ -4,8 +4,7 @@ the game's own filter (Tools/Audio/tts.py), levelled like the game's (tts.level:
 voices/ with voices/manifest.json, which Unity packs (Story → 5. Pack Voices). Lines already made are kept; files no line
 uses any more are removed.
 
-What people say in the Story's rooms is read from the StoryDirector*.cs files (their Say lines, each on one line of the
-file). Those lines get no phone line but a little of the room they are said in; who talks out of a phone on the table
+What people say in the Story's rooms is read from the StoryDirector*.cs files (their Say lines). Those lines get no phone line but a little of the room they are said in; who talks out of a phone on the table
 (OVER_PHONE) or through a shut door (BEHIND_DOOR) sounds like it. New ones are only made with --room: until then the game
 shows them as text.
 
@@ -86,19 +85,23 @@ ELEVEN = {
     "Story: seo": "DODLEQrClDo8wCz460ld", "Story: seo (ko)": "DlU3oDWG5pC5PBITbfga",                    # Lauren, Sori
     "Story: teacher": "onwK4e9ZLuTAKqWW03F9", "Story: teacher (ko)": "BbsagRO6ohd8MKPS2Ob0",            # Daniel, Jin Geon Song
     "Story: lee": "wGcFBfKz5yUQqhqr0mVy", "Story: lee (ko)": "4ZyQg1IsuTfM0CGpUQN0",                    # Maria Moody, Sense
+    # Chapter 4 (cast 2027-01-01).
+    "Story: baekphone": "4wk84dtCQOFL9jgz5JM6", "Story: baekphone (ko)": "5ON5Fnz24cnOozEQfGAm",        # Clauson, Namchun
 }
-# The same people, through a door or on a phone (the clone is Doyun's own voice, stolen).
+# The same people, through a door, on a phone, or at last in the room (the clone is Doyun's own voice, stolen).
 for alias, person in {"innphone": "inn", "hayoungdoor": "hayoung", "momdoor": "mom", "deskbank": "bank agent", "deskpolice": "police 112",
                       "desksiwoo": "siwoo", "deskarin": "arin", "momphone": "mom", "siwoophone": "siwoo", "clone": "doyun",
-                      "falseschool": "fraud desk", "ryu": "detective"}.items():
+                      "falseschool": "fraud desk", "ryu": "detective", "ryuphone": "detective", "hayoungphone": "hayoung", "arinphone": "arin",
+                      "jang": "handler", "boothcha": "cha", "deskwoman": "fraud desk"}.items():
     for lang in ("", " (ko)"):
         ELEVEN[f"Story: {alias}{lang}"] = ELEVEN[f"Story: {person}{lang}"]
 
 # How long a room rings and how much of it is heard: the kitchen, or the plant's hall.
-# In the car it is close and dry; the station's hall rings.
-ROOMS = {"oh": (0.9, 0.16), "taemin": (0.9, 0.14), "seo": (0.12, 0.06), "lee": (1.2, 0.14)}
+# In the car it is close and dry; the station's hall rings. The office on the fourth floor is low, with carpet and partitions.
+ROOMS = {"oh": (0.9, 0.16), "taemin": (0.9, 0.14), "seo": (0.12, 0.06), "lee": (1.2, 0.14), "jang": (0.35, 0.1), "boothcha": (0.35, 0.12), "deskwoman": (0.35, 0.2)}
 KITCHEN = (0.28, 0.12)
-OVER_PHONE = {"cha", "innphone", "deskbank", "deskpolice", "desksiwoo", "deskarin", "desk119", "momphone", "siwoophone", "clone", "teacher", "falseschool"}
+OVER_PHONE = {"cha", "innphone", "deskbank", "deskpolice", "desksiwoo", "deskarin", "desk119", "momphone", "siwoophone", "clone", "teacher", "falseschool",
+              "ryuphone", "hayoungphone", "arinphone", "baekphone"}
 BEHIND_DOOR = {"momdoor", "hayoungdoor"}
 
 
@@ -128,6 +131,70 @@ ALOUD = {
     "3,800만": (None, "삼천팔백만"),
     "1,100만": (None, "천백만"),
     " 800만": (None, " 팔백만"),
+    # Chapter 4's.
+    "21:21": ("twenty-one twenty-one", None),
+    "21시 21분": (None, "이십일 시 이십일 분"),
+    "20:50": ("twenty fifty", None),
+    "20시 50분": (None, "이십 시 오십 분"),
+    "16:20": ("sixteen twenty", None),
+    "16시 20분": (None, "십육 시 이십 분"),
+    "18시. 혼자": (None, "십팔 시. 혼자"),
+    "3052": ("three oh five two", "삼공오이"),
+    "bus 5698": ("bus fifty-six ninety-eight", None),
+    "5698번": (None, "오육구팔 번"),
+    "8시 40분": (None, "여덟 시 사십 분"),
+    "9시 20분": (None, "아홉 시 이십 분"),
+    "7시 10분": (None, "일곱 시 십 분"),
+    "6시 10분": (None, "여섯 시 십 분"),
+    "9시까지": (None, "아홉 시까지"),
+    "오늘 6시부터": (None, "오늘 여섯 시부터"),
+    "6시부터 한": (None, "여섯 시부터 한"),
+    "7시부터": (None, "일곱 시부터"),
+    "내일 7시에 다": (None, "내일 일곱 시에 다"),
+    "2시까지": (None, "두 시까지"),
+    "10시에": (None, "열 시에"),
+    "10분 늦": (None, "십 분 늦"),
+    "10분째": (None, "십 분째"),
+    "12분 쉬": (None, "십이 분 쉬"),
+    "15분": (None, "십오 분"),
+    "5분이면 가": (None, "오 분이면 가"),
+    "5시에 퇴근": (None, "다섯 시에 퇴근"),
+    "9시부터 우리": (None, "아홉 시부터 우리"),
+    "I rang 112 at ten past": ("I rang one one two at ten past", None),
+    "9시 10분에 112에": (None, "아홉 시 십 분에 일일이에"),
+    "You rang 112, I hear": ("You rang one one two, I hear", None),
+    "112에 거셨다면서요": (None, "일일이에 거셨다면서요"),
+    "You ring 112 and say": ("You ring one one two and say", None),
+    "112에 전화해서 제": (None, "일일이에 전화해서 제"),
+    "112입니다. 지금 계신": (None, "일일이입니다. 지금 계신"),
+    "At 21:22 she": ("At twenty-one twenty-two she", None),
+    "21시 22분에 지급": (None, "이십일 시 이십이 분에 지급"),
+    "Seoul 81": ("Seoul eighty-one", None),
+    "서울 81": (None, "서울 팔십일"),
+    "Sources 2 and 7": ("Sources two and seven", None),
+    "30분만": (None, "삼십 분만"),
+    "30분. 좋": (None, "삼십 분. 좋"),
+    "41분": (None, "사십일 분"),
+    "떠난 지 6분": (None, "떠난 지 육 분"),
+    "9년 모은": (None, "구 년 모은"),
+    "11년": (None, "십일 년"),
+    "4층": (None, "사 층"),
+    "10점 만점에": (None, "십 점 만점에"),
+    "2번 제보, 7번 제보": (None, "이 번 제보, 칠 번 제보"),
+    "1주년": (None, "일주년"),
+    "1,400만": (None, "천사백만"),
+    "800이었어": (None, "팔백이었어"),
+    "3,800이에요": (None, "삼천팔백이에요"),
+    "3,000만": (None, "삼천만"),
+    " 500만": (None, " 오백만"),
+    "30만 원": (None, "삼십만 원"),
+    "15만 원": (None, "십오만 원"),
+    "305호? 방금": (None, "삼백오 호? 방금"),
+    "Room 305? That": ("Room three oh five? That", None),
+    "Roma Motel, room 305. Please": ("Roma Motel, room three oh five. Please", None),
+    "room 304? I hadn't": ("room three oh four? I hadn't", None),
+    "304호는 어떻게 알았어": (None, "삼백사 호는 어떻게 알았어"),
+    "로마모텔 305호": (None, "로마모텔 삼백오 호"),
 }
 
 
@@ -142,7 +209,7 @@ def room_lines():
     """Every line said in the rooms, in both languages: StoryDirector's Say("mom", L("...", "...")) and the like."""
     out = []
     script = "\n".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(DIRECTOR)))
-    for who, said in re.findall(r'Say\("(\w+)", (.*?)\);', script):
+    for who, said in re.findall(r'Say\("(\w+)", (.*?)\);', script, re.S):
         if who == "think":
             continue
         for pair in re.findall(r'L\("((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\)', said):

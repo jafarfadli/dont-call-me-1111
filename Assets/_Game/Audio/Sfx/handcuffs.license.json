@@ -1,0 +1,16 @@
+{
+ "file": "handcuffs.wav",
+ "made_by": "Tools/Audio/floor_sounds.py",
+ "note": "1.36-2.75 s",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "Handcuffs.wav",
+   "creator": "hollyjurbergs",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/hollyjurbergs/sounds/562848"
+  }
+ ],
+ "length_ms": 1390
+}

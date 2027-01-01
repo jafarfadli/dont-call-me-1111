@@ -1,0 +1,16 @@
+{
+ "file": "clapping.wav",
+ "made_by": "Tools/Audio/floor_sounds.py",
+ "note": "1.45-5.7 s, in a small room",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "CRWDApls_Unenthusiastic Clapping_ShaneVincent_GSC24_XY-AKG214-96k.wav",
+   "creator": "ShangusBurger",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/ShangusBurger/sounds/763819"
+  }
+ ],
+ "length_ms": 4600
+}

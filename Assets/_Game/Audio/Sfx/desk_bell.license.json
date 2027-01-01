@@ -1,0 +1,16 @@
+{
+ "file": "desk_bell.wav",
+ "made_by": "Tools/Audio/floor_sounds.py",
+ "note": "0.16-3.4 s (the bell on the board)",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "service bell ring",
+   "creator": "AlaskaRobotics",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/AlaskaRobotics/sounds/221515"
+  }
+ ],
+ "length_ms": 3240
+}

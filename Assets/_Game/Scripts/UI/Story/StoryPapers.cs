@@ -126,6 +126,122 @@ namespace DontCallMe.UI
         }
     }
 
+    /// <summary>
+    /// Chapter 4: the ring's own card about somebody it is ringing: what it knows, from which source, what to say, and in
+    /// red what must never be said. It stands at the left edge for as long as they are on the line; under it, how long the
+    /// team leader will go on looking the other way.
+    /// </summary>
+    public class StoryCallCard
+    {
+        public VisualElement Root { get; }
+
+        readonly VisualElement never;
+        readonly VisualElement patience;
+
+        /// <param name="low">A clock is running over it.</param>
+        public StoryCallCard(DontCallMe.Story.CallCard card, bool low = false)
+        {
+            Root = Sheet(card, out never);
+            Root.AddToClassList("callcard--side");
+            Root.EnableInClassList("callcard--low", low);
+            var foot = UIKit.Div("callcard__foot");
+            foot.Add(UIKit.Text(Loc.T("Jang's patience"), "callcard__foot-label"));
+            patience = UIKit.Div("callcard__dots");
+            foot.Add(patience);
+            Root.Add(foot);
+            Root.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
+            Root.pickingMode = PickingMode.Ignore;
+            Root.schedule.Execute(() => Root.AddToClassList("callcard--in")).ExecuteLater(30);
+        }
+
+        static VisualElement Sheet(DontCallMe.Story.CallCard card, out VisualElement never)
+        {
+            var sheet = UIKit.Div("callcard");
+            var head = UIKit.Div("callcard__head");
+            head.Add(UIKit.Text(card.name, "callcard__name"));
+            head.Add(UIKit.Text(card.source, "callcard__source"));
+            sheet.Add(head);
+            sheet.Add(UIKit.Balanced(UIKit.Text(card.line, "callcard__line")));
+            foreach (string known in card.know)
+            {
+                var row = UIKit.Div("callcard__row");
+                row.Add(UIKit.Div("callcard__bullet"));
+                row.Add(UIKit.Balanced(UIKit.Text(known, "callcard__known")));
+                sheet.Add(row);
+            }
+            sheet.Add(UIKit.Text(Loc.T("Say"), "callcard__label"));
+            foreach (string say in card.say)
+                sheet.Add(UIKit.Balanced(UIKit.Text(say, "callcard__say")));
+            never = UIKit.Div("callcard__never");
+            never.Add(UIKit.Text(Loc.T("Never"), "callcard__label", "callcard__label--never"));
+            foreach (string red in card.never)
+                never.Add(UIKit.Balanced(UIKit.Text(red, "callcard__not")));
+            never.Add(UIKit.Div("callcard__ring"));
+            sheet.Add(never);
+            return sheet;
+        }
+
+        /// <summary>He has used it: his pen goes round what must never be said.</summary>
+        public void RingNever() => never.AddToClassList("callcard__never--used");
+
+        public void SetPatience(int left, int whole)
+        {
+            patience.Clear();
+            for (int i = 0; i < whole; i++)
+                patience.Add(UIKit.Div("callcard__dot", i < left ? "callcard__dot--left" : null));
+            Root.EnableInClassList("callcard--tired", left <= 1);
+        }
+
+        /// <summary>The card in his hand, to be read before the call.</summary>
+        public static VisualElement Whole(DontCallMe.Story.CallCard card)
+        {
+            var shade = UIKit.Div("story-letter-shade");
+            var sheet = Sheet(card, out _);
+            sheet.AddToClassList("callcard--whole");
+            sheet.Add(UIKit.Text(Loc.T("Space  go on"), "story-letter__hint"));
+            shade.Add(sheet);
+            shade.schedule.Execute(() => sheet.AddToClassList("story-letter--in")).ExecuteLater(30);
+            return shade;
+        }
+    }
+
+    /// <summary>Chapter 4: the contract that lies on the last desk, with a signature and a seal under it.</summary>
+    public class StoryLease
+    {
+        public VisualElement Root { get; }
+
+        public StoryLease(string title, IReadOnlyList<(string label, string value)> rows, string signature, string signed)
+        {
+            Root = UIKit.Div("story-letter-shade");
+            var page = UIKit.Div("story-lease");
+            page.Add(UIKit.Text(title, "story-lease__title"));
+            foreach (var (label, value) in rows)
+            {
+                var row = UIKit.Div("story-lease__row");
+                row.Add(UIKit.Text(label, "story-lease__label"));
+                row.Add(UIKit.Text(value, "story-lease__value"));
+                page.Add(row);
+            }
+            // The small print nobody reads.
+            for (int i = 0; i < 4; i++)
+            {
+                var print = UIKit.Div("story-lease__print");
+                print.style.width = Length.Percent(new[] { 100f, 94f, 98f, 62f }[i]);
+                page.Add(print);
+            }
+            var foot = UIKit.Div("story-lease__foot");
+            foot.Add(UIKit.Text(signed, "story-lease__label", "story-lease__signed"));
+            foot.Add(UIKit.Text(signature, "story-lease__signature"));
+            var seal = UIKit.Div("story-lease__seal");
+            seal.Add(UIKit.Text(Loc.Ko ? "한도윤\n인" : "HAN\nDOYUN", "story-lease__seal-text"));
+            foot.Add(seal);
+            page.Add(foot);
+            page.Add(UIKit.Text(Loc.T("Space  go on"), "story-letter__hint"));
+            Root.Add(page);
+            Root.schedule.Execute(() => page.AddToClassList("story-letter--in")).ExecuteLater(30);
+        }
+    }
+
     /// <summary>The door's peephole before his eye: the corridor in a small round glass, and black around it.</summary>
     public class StoryPeephole
     {

@@ -91,6 +91,13 @@ def face(key, frame):
             wash([(sd * (ex - 13), ey - 9), (sd * ex, ey - 17), (sd * (ex + 13), ey - 9), (sd * ex, ey - 11)], mix(skin, (112, 70, 112), 0.5), f["under"], 1.5)
             pts = faces.curve([(sd * (ex - 11), ey - 11.5), (sd * ex, ey - 15), (sd * (ex + 11), ey - 11)], 30)
             d.line([at(*p) for p in pts], fill=mix(skin, (80, 40, 50), 0.6), width=int(1.4 * k))
+    if f.get("hollow"):
+        # Cheeks that have sunk: a shade under each cheekbone and the crease along it.
+        d = ImageDraw.Draw(img)
+        for sd in (-1, 1):
+            wash([(sd * 52, 72), (sd * 34, 60), (sd * 24, 40), (sd * 28, 24), (sd * 40, 34), (sd * 54, 56)], mix(skin, (130, 66, 70), 0.55), 0.45 * f["hollow"], 3.0)
+            pts = faces.curve([(sd * 50, 68), (sd * 37, 55), (sd * 30, 38)], 30)
+            d.line([at(*p) for p in pts], fill=mix(skin, (96, 48, 48), 0.5), width=int(1.3 * k), joint="curve")
     if f.get("smirk") and frame in (0, 1):
         d = ImageDraw.Draw(img)
         y, w = f["mouth_y"], f["mouth_w"]
@@ -151,6 +158,17 @@ def drawing(outfit):
         if outfit in ("field", "neckerchief"):
             for sd in (-1, 1):
                 stroke([(sd * 118, -88), (sd * 140, -140), (sd * 136, -250)], 2.8, soft, taper=(0.3, 0.3))
+            return
+        if outfit == "checked":
+            # A brown shirt's checks: broad darker bands both ways, a thin pale line between them.
+            dark, pale = mix(cloth, INK, 0.40), mix(cloth, (236, 214, 176), 0.50)
+            for i in range(-9, 10):
+                s.line([(i * 34, c - 440), (i * 34, c - 220), (i * 34, c - 20)], 8.0, dark, taper=(0, 0), alpha=0.55)
+                s.line([(i * 34 + 17, c - 440), (i * 34 + 17, c - 220), (i * 34 + 17, c - 20)], 2.0, pale, taper=(0, 0), alpha=0.75)
+            for j in range(13):
+                z = c - 30 - j * 34
+                s.line([(-320, z), (0, z), (320, z)], 8.0, dark, taper=(0, 0), alpha=0.55)
+                s.line([(-320, z - 17), (0, z - 17), (320, z - 17)], 2.0, pale, taper=(0, 0), alpha=0.75)
             return
         if outfit == "sweater":
             for sd in (-1, 1):

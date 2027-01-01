@@ -88,6 +88,13 @@ namespace DontCallMe.UI
         public const string CarRide = "car_ride";
         public const string StationHall = "station_hall";
         public const string LockerDoor = "locker_door";
+        /// <summary>The Story's fourth floor: many voices on the telephone, none of them to be understood; and its lane.</summary>
+        public const string CallFloor = "call_floor";
+        public const string LaneAir = "lane_air";
+        public const string DeskBell = "desk_bell";
+        public const string Clapping = "clapping";
+        public const string VanLeaves = "van_leaves";
+        public const string Handcuffs = "handcuffs";
 
         /// <summary>How long the suspense clip (the long drumroll) builds before the reveal lands on its last sample.</summary>
         public const float SuspenseSeconds = 3.2f;

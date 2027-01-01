@@ -203,6 +203,30 @@
   {
    "name": "locker_door",
    "gain": 1.475
+  },
+  {
+   "name": "call_floor",
+   "gain": 0.177
+  },
+  {
+   "name": "lane_air",
+   "gain": 0.186
+  },
+  {
+   "name": "desk_bell",
+   "gain": 0.587
+  },
+  {
+   "name": "clapping",
+   "gain": 1.008
+  },
+  {
+   "name": "van_leaves",
+   "gain": 0.601
+  },
+  {
+   "name": "handcuffs",
+   "gain": 2.365
   }
  ]
 }

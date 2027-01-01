@@ -193,7 +193,7 @@ namespace DontCallMe.Story
                 N(Police, L("Police", "경찰"), L("Emergencies and scam reports", "긴급 신고, 사기 신고"), true),
                 N(Fss, L("Financial Supervisory Service", "금융감독원"), L("Fraud hotline", "금융사기 신고와 상담"), true),
             };
-            foreach (var (number, owner, note, official, reports) in System.Linq.Enumerable.Concat(Numbers2(), Numbers3()))
+            foreach (var (number, owner, note, official, reports) in System.Linq.Enumerable.Concat(System.Linq.Enumerable.Concat(Numbers2(), Numbers3()), Numbers4()))
                 d.numbers.Add(N(number, owner, note, official, reports));
             d.accounts = new List<DirAccount>
             {
@@ -373,7 +373,7 @@ namespace DontCallMe.Story
         }
 
         static string BankName => L("Nuri Bank", "누리은행");
-        static string PoliceName => L("Police", "경찰");
+        internal static string PoliceName => L("Police", "경찰");
         static string FssName => L("Fraud hotline", "금융감독원");
         static string Knows => L("told, and on the way now.", "사실을 알렸다. 오는 중.");
 

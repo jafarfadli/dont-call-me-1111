@@ -1,0 +1,16 @@
+{
+ "file": "call_floor.wav",
+ "made_by": "Tools/Audio/floor_sounds.py",
+ "note": "two stretches of 32 s over each other, 140-2200 Hz, about 22 s looped (the fourth floor)",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "Office ambience - call center 3",
+   "creator": "leonelmail",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/leonelmail/sounds/579568"
+  }
+ ],
+ "length_ms": 21525
+}

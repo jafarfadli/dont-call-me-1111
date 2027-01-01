@@ -139,7 +139,7 @@ namespace DontCallMe.UI
                         }
                         break;
                     case "look":
-                        story.Visit(Next(state, parts[1] == "lift" ? "304" : parts[1] == "20" ? "door" : parts[1] == "hall" ? "lockers" : "wait"));
+                        story.Visit(Next(state, parts[1] == "lift" ? "304" : parts[1] is "20" or "lane" ? "door" : parts[1] == "hall" ? "lockers" : "wait"));
                         yield return Wait(0.8f);
                         break;
                     case "recovery" when call != "recovery:dial" && call != "recovery:ended":
@@ -169,6 +169,7 @@ namespace DontCallMe.UI
                         break;
                     case "beat":
                     case "rewind":
+                    case "visit":
                         break;
                     default:
                         yield return Tap(Key.Space);

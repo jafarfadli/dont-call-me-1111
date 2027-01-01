@@ -106,6 +106,13 @@
  {"voice": "Story: fraud desk", "text": "Police. We've found him, sir. He's on his way home. Please go home and wait."},
  {"voice": "Story: siwoo", "text": "I wasn't supposed to call this number. He said whoever picks up would have my brother's voice."},
  {"voice": "Story: siwoo", "text": "So. Which one are you?"},
+ {"voice": "Story: handler", "text": "You found your brother, Mr. Han. That was quick. Well done."},
+ {"voice": "Story: handler", "text": "I bought something this afternoon. Your father's thirty-eight million. Mr. Gu was glad to be rid of it."},
+ {"voice": "Story: handler", "text": "So you owe it to me now. And there's a locker with your brother's name on it. I can make both of them go away tonight."},
+ {"voice": "Story: handler", "text": "It's one evening's work. You only have to talk on the phone. People believe you."},
+ {"voice": "Story: handler", "text": "Somebody who pays on the day."},
+ {"voice": "Story: handler", "text": "A boy in a helmet is coming to the lockers. Go with him."},
+ {"voice": "Story: handler", "text": "Then stay by your phone at half past eight. You'll be ringing your girlfriend. Well. One of you will."},
  {"voice": "Story: loan adviser (ko)", "text": "여보세요, 한도윤 고객님이시죠? 누리은행 대출상담사 박지호입니다."},
  {"voice": "Story: loan adviser (ko)", "text": "돌아가신 아버님 사채 건으로 연락드렸어요. 3,800만 원, 연 40퍼센트 이자죠."},
  {"voice": "Story: loan adviser (ko)", "text": "연 4.9퍼센트 정부 대환대출이 있는데 고객님이 대상이세요. 다만 신용 기록부터 정리하셔야 해요."},
@@ -212,5 +219,12 @@
  {"voice": "Story: police 112 (ko)", "text": "경찰입니다. 전화를 받고 학교에서 나갔다고요? 사진 보내 주세요. 철도경찰이 역을 살펴보겠습니다."},
  {"voice": "Story: fraud desk (ko)", "text": "경찰입니다. 동생분 찾았습니다. 집으로 가고 있으니 댁에서 기다리세요."},
  {"voice": "Story: siwoo (ko)", "text": "이 번호로 전화하지 말라 그랬어. 받는 사람이 우리 형 목소리로 말할 거라고."},
- {"voice": "Story: siwoo (ko)", "text": "그래서, 넌 누군데?"}
+ {"voice": "Story: siwoo (ko)", "text": "그래서, 넌 누군데?"},
+ {"voice": "Story: handler (ko)", "text": "동생을 찾으셨네요, 한도윤 씨. 빠르시던데요. 잘하셨어요."},
+ {"voice": "Story: handler (ko)", "text": "오늘 오후에 물건을 하나 샀습니다. 아버님 빚 삼천팔백만 원이요. 구 실장이 홀가분해하더군요."},
+ {"voice": "Story: handler (ko)", "text": "이제 저한테 빚지신 거예요. 보관함엔 동생 이름이 올라 있고요. 둘 다 오늘 밤에 없던 일로 해 드릴 수 있습니다."},
+ {"voice": "Story: handler (ko)", "text": "하루 저녁이면 됩니다. 전화로 말만 하시면 돼요. 사람들이 한도윤 씨 말은 믿으니까."},
+ {"voice": "Story: handler (ko)", "text": "일당은 그날 드리는 사람이요."},
+ {"voice": "Story: handler (ko)", "text": "헬멧 쓴 친구가 보관함으로 갈 겁니다. 그 친구를 따라오시면 됩니다."},
+ {"voice": "Story: handler (ko)", "text": "그럼 저녁 여덟 시 반에 기다려 보세요. 여자친구한테 전화하실 테니까요. 뭐, 둘 중 하나는요."}
 ]

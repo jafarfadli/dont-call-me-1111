@@ -189,11 +189,41 @@ CAST = {
                      shoes="2F2A2C", sole="8E867C", case="7E3E3A", metal="B9BDC0", wood="8A5A38", pack="5A4A6A", phone="2E2B33", screen="CFE6F4"),
         clothes={}, shine=0.14,
     ),
+    # Chapter 4, the fourth floor. Team Leader Jang: tidy, mild, in a knitted cardigan and felt slippers, a cup of tea.
+    "jang": dict(
+        height=1.76,
+        colours=dict(skin="E3B594", hair="2B2426", cardigan="B8A686", rib="A08D6E", shirt="ECE9E0", tie="6F8270", trousers="66666C", slippers="77706A", felt="5E5853", sole="3E3834",
+                     sock="4A4C58", lanyard="2E3440", metal="A9A598", key="B9A66A", cup="F0EDE2", tea="9A6A34", button="7A6248", frame="8E8A80"),
+        clothes=dict(cardigan=dict(colour="cardigan", px=(0, 0, 1024, 960), window=(-0.32, 0.94, 0.64, 0.60))),
+        shine=0.22,
+        face=dict(eye=(31, 102), eye_w=27.5, eye_h=10.6, tilt=0.4, iris=6.2, lid=0.34, fold=3.0, lash=2.2, brow_y=120.5, brow_w=(2.8, 3.4, 2.6, 0.9), brow_arch=3.4, brow_tilt=-2.0,
+                  worry=1.4, nose_y=73, nose_w=6.6, mouth_y=48, mouth_w=15.0, smile=2.8, age=0.35, tired=0.35, blush=0.18),
+    ),
+    # The man whose voice is "Prosecutor Cha": heavy, a suit on top, track bottoms and bath slippers below, on a swivel chair.
+    "chaseat": dict(
+        height=1.74,
+        colours=dict(skin="D7A17C", hair="241E1E", jacket="353A4C", trim="282C3B", shirt="E4E2DA", tie="74303E", track="34558A", band="2A4470", stripe="E8E6DC", sock="C9C6BC",
+                     slipper="4F8078", slipsole="3D625C", headset="26252A", pad="55535A", metal="9A9DA0", wood="C89A62", chair="4A4E58", chairdark="2C2E35", button="1E2130"),
+        clothes=dict(shirt=dict(colour="shirt", px=(0, 0, 384, 768), window=(-0.18, 0.52, 0.36, 0.64)),
+                     jacket=dict(colour="jacket", px=(384, 0, 640, 768), window=(-0.34, 0.52, 0.68, 0.64))),
+        shine=0.30,
+        face=dict(eye=(31.5, 103), eye_w=27, eye_h=9.4, tilt=1.2, iris=5.8, lid=0.18, fold=2.6, lash=2.0, brow_y=120, brow_w=(4.8, 5.6, 4.4, 1.4), brow_arch=4.0, brow_skew=1.6,
+                  nose_y=73, nose_w=9.8, mouth_y=46.5, mouth_w=20.0, smile=2.6, age=0.55, stubble=0.9, tired=1.0, blush=0.24),
+    ),
+    # Three of the callers at their desks; faces of a few strokes (figures_station.py, features).
+    "deskers": dict(
+        height=1.68, faceless=True, hairs=("hair_a", "hair_b", "hair_c", "hair_c"),
+        colours=dict(skin="E4B592", skin_b="D9A783", hair="2C2427", hair_a="3A2A24", hair_b="262326", hair_c="2E2624", mustard="C4943C", hoodie="7C7E86", violet="77618C",
+                     quilt="66527A", cream="DCD3BE", skirt="474552", jeans="43557A", slacks="4A4640", shoes="332E30", headset="26252A", pad="5C5A62", metal="9A9DA0",
+                     chair="4A4E58", chairdark="2C2E35", paper="F2EEE0", pen="2E4A7A", brick="9C5347", cord="DAD6CC"),
+        clothes={}, shine=0.16,
+    ),
 }
 
 
 # Figures that wear somebody else's picture.
-WEARS = {"mom_down": "mom", "arin_door": "arin", "mom_seat": "momseat", "arin_seat": "arinseat", "seo_seat": "seoseat", "siwoo_out": "siwooout"}
+WEARS = {"mom_down": "mom", "arin_door": "arin", "arin_out": "arin", "mom_seat": "momseat", "arin_seat": "arinseat", "seo_seat": "seoseat", "siwoo_out": "siwooout",
+         "cha_seat": "chaseat"}
 
 
 def colour_uv(key, name):
