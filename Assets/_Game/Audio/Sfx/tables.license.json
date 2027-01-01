@@ -1,0 +1,16 @@
+{
+ "file": "tables.wav",
+ "made_by": "Tools/Audio/lamp_sounds.py",
+ "note": "two stretches of 22 s over each other, 140-3000 Hz, about 15 s looped (the pasta place)",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "staff canteen background.wav",
+   "creator": "Agonda",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/Agonda/sounds/210589"
+  }
+ ],
+ "length_ms": 14187
+}

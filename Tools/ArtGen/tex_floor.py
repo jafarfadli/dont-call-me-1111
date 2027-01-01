@@ -1,5 +1,6 @@
 """Textures of chapter 4's call floor: its printed atlas in both languages, the carpet tiles, and the restaurant across
 the road as it is seen from the fourth floor, at dusk and late at night (no words in the view: its sign is in the atlas).
+For the same room a year later: an atlas of its own (T_St_FlrYear) and the view on a sunny winter morning.
 
 Usage (from the repository root):
     /Library/Frameworks/Python.framework/Versions/Current/bin/python3 Tools/ArtGen/tex_floor.py [name ...]
@@ -405,6 +406,185 @@ def signs():
     return save(signs_image(), "T_St_FlrSigns")
 
 
+# ---------------------------------------------------------------- a year later: a help office's own prints
+
+def year_card(w, h):
+    cv = Canvas(w, h, ss=2, bg=hexc("FBF4DE"))
+    cv.rect(12, 12, w - 12, h - 12, outline=hexc("4E8A80"), width=6)
+    cv.ellipse(w / 2, 82, 40, 40, fill=hexc("E9B448"), outline=INK, width=4)
+    for s in (-1, 1):
+        cv.dot(w / 2 + s * 13, 74, 5, INK)
+    cv.line([(w / 2 - 18, 92), (w / 2, 104), (w / 2 + 18, 92)], INK, 4)
+    one(cv, w, w / 2, 176, "괜찮아요.", "You're not", 56, INK, w - 48)
+    one(cv, w, w / 2, 240, "천천히", "in trouble.", T(56, 52), INK, w - 48)
+    one(cv, w, w / 2, 304, "말씀하세요.", "Take your", T(52, 56), hexc("A0462E"), w - 48)
+    one(cv, w, w / 2, 368, "듣고 있어요", "time.", T(28, 56), hexc("6A6258") if not ts.english else hexc("A0462E"), w - 48, T(bold, heavy))
+    return cv.result()
+
+
+def year_door(w, h):
+    cv = Canvas(w, h, ss=2, bg=hexc("2F6A68"))
+    cv.rect(10, 10, w - 10, h - 10, outline=CREAM, width=5)
+    one(cv, w, w / 2, 92, "도와요", "DOWAYO", 120, CREAM, w - 60)
+    cv.line([(70, 166), (w - 70, 166)], hexc("E9B448"), 7)
+    one(cv, w, w / 2, 208, "전화가 무서울 때", "When you're afraid of the phone", 38, CREAM, w - 44, bold)
+    return cv.result()
+
+
+def handset(cv, x, y, k, colour):
+    """A telephone's handset, put down."""
+    cv.line([(x - 70 * k, y + 16 * k), (x - 52 * k, y - 18 * k), (x, y - 30 * k), (x + 52 * k, y - 18 * k), (x + 70 * k, y + 16 * k)], colour, 30 * k)
+    for s in (-1, 1):
+        cv.line([(x + s * 70 * k, y + 16 * k), (x + s * 60 * k, y + 42 * k)], colour, 46 * k)
+
+
+def year_poster(w, h):
+    cv = Canvas(w, h, ss=2, bg=hexc("F6EED6"))
+    cv.rect(0, 0, w, 250, fill=hexc("B8432F"))
+    # The receiver as a telephone's "end the call" key draws it.
+    arc = [(-1.0, 0.1), (-0.82, -0.28), (-0.44, -0.46), (0.0, -0.52), (0.44, -0.46), (0.82, -0.28), (1.0, 0.1)]
+    end = [(0.86, 0.34), (0.5, 0.22), (0.48, -0.06), (0.26, -0.12), (0.0, -0.14)]
+    shape = arc + end + [(-x, y) for x, y in reversed(end[:-1])]
+    cv.poly([(w / 2 + 170 * x, 140 + 150 * y) for x, y in shape], fill=CREAM, outline=INK, width=5)
+    one(cv, w, w / 2, 352, "끊고,", "Hang up.", 150, INK, w - 60)
+    one(cv, w, w / 2, 510, "다시 걸기", "Call back.", 150, hexc("B8432F"), w - 60)
+    one(cv, w, w / 2, 620, "아는 번호로, 내가 먼저", "On a number you know, dialled by you", 40, INK, w - 60, bold)
+    for i, (number, ko, en) in enumerate((("112", "경찰", "Police"), ("1332", "금융감독원", "Fraud helpline (FSS)"))):
+        y = 690 + i * 142
+        cv.rect(50, y, w - 50, y + 124, fill=hexc("2F4668"))
+        cv.text((84, y + 62), number, heavy(cv, 90), CREAM, anchor="lm")
+        one(cv, w, w - 78, y + 62, ko, en, 38, hexc("F0D690"), 340, heavy, "rm")
+    return aged(cv.result(), 441, 0.05)
+
+
+def year_bell(w, h):
+    cv = Canvas(w, h, ss=2, bg=hexc("F4E6C0"))
+    cv.rect(6, 6, w - 6, h - 6, outline=hexc("8A5A36"), width=4)
+    t = (T("끊을 때마다 한 번", "Ring once for every"), T("(전화를 끊었으면 종을 쳐요)", "call you hung up on"))
+    cv.text((w / 2, h * T(0.4, 0.31)), t[0], ts.fit(cv, hand, T(74, 58), t[0], w - 40), INK, anchor="mm")
+    cv.text((w / 2, h * T(0.78, 0.71)), t[1], ts.fit(cv, hand, T(34, 58), t[1], w - 40), hexc("A0462E") if not ts.english else INK, anchor="mm")
+    return cv.result()
+
+
+def year_calendar(w, h):
+    cv = Canvas(w, h, ss=2, bg=hexc("FBF6E6"))
+    cv.rect(0, 0, w, 210, fill=hexc("8FB4C8"))
+    # Two hills under snow and a morning sun.
+    cv.ellipse(292, 66, 30, 30, fill=hexc("F6D27A"))
+    cv.poly([(0, 210), (0, 150), (100, 84), (210, 180), (282, 118), (w, 196), (w, 210)], fill=hexc("F4F2EC"), outline=INK, width=3)
+    one(cv, w, w / 2, 250, "2027년 12월", "December 2027", 46, INK)
+    days = T(("일", "월", "화", "수", "목", "금", "토"), ("S", "M", "T", "W", "T", "F", "S"))
+    step = (w - 30) / 7
+    for i, d in enumerate(days):
+        cv.text((15 + step * (i + 0.5), 306), d, bold(cv, 24), RED if i == 0 else INK, anchor="mm")
+    for day in range(1, 32):
+        col, row = (day + 2) % 7, (day + 2) // 7          # the first is a Wednesday
+        x, y = 15 + step * (col + 0.5), 350 + row * 40
+        cv.text((x, y), str(day), bold(cv, 24), RED if col == 0 or day == 25 else INK, anchor="mm")
+        if day == 4:
+            cv.ellipse(x, y, 22, 19, outline=hexc("2F6A68"), width=4)
+    return cv.result()
+
+
+def year_screen(w, h):
+    """A list of calls to ring back, as shapes only."""
+    cv = Canvas(w, h, ss=2, bg=hexc("EEF2EA"))
+    cv.rect(0, 0, w, 32, fill=hexc("2F6A68"))
+    rng = np.random.default_rng(442)
+    for i in range(5):
+        y = 44 + i * 30
+        cv.dot(22, y + 9, 8, hexc(("4E9A68", "4E9A68", "E0A33A", "4E9A68", "B8432F")[i]))
+        cv.rect(42, y + 2, 42 + rng.uniform(60, 100), y + 14, fill=hexc("4A4A56"))
+        cv.rect(164, y + 4, 164 + rng.uniform(70, 138), y + 13, fill=hexc("A8AEB0"))
+    return cv.result()
+
+
+def year_notepad(w, h):
+    cv = Canvas(w, h, ss=2, bg=hexc("F8EFB8"))
+    cv.rect(0, 0, w, 26, fill=hexc("8A5A36"))
+    one(cv, w, 16, 52, "오늘", "Today", 30, INK, font=hand, anchor="lm")
+    rng = np.random.default_rng(443)
+    for i in range(6):
+        y = 88 + i * 27
+        cv.line([(14, y + 9), (w - 14, y + 9)], hexc("C8BE90"), 1.5, caps=False)
+        if i < 4:
+            ink_stroke(cv, [(18 + k * 16, y + rng.uniform(-4, 4)) for k in range(int(rng.integers(5, 10)))], hexc("23407A"), 2.5, rng, 1.6)
+    return cv.result()
+
+
+def year_number(text):
+    def draw(w, h):
+        cv = Canvas(w, h, ss=2, bg=hexc("F6EFD8"))
+        cv.rect(6, 6, w - 6, h - 6, outline=NAVY, width=5)
+        cv.text((w / 2, h / 2 + 2), text, heavy(cv, 68), INK, anchor="mm")
+        return cv.result()
+    return draw
+
+
+def thanks(i):
+    """The cards and letters on the cork board: thank-you cards, letters and children's drawings."""
+    def draw(w, h):
+        paper = ("FBF6E6", "F6E0D0", "E0ECE4", "FBEFB4", "E4E4F2", "FBF6E6")[i % 6]
+        cv = Canvas(w, h, ss=2, bg=hexc(paper))
+        rng = np.random.default_rng(450 + i)
+        pen = hexc(("23407A", "22242C", "7A3A5A", "2F5A3E")[i % 4])
+        words = (("고맙습니다", "Thank you"), ("덕분에 살았어요", "You saved us"), ("끊었어요!", "I hung up!"), ("감사합니다", "Thank you so much"),
+                 ("돈 안 보냈어요", "I didn't send it"), ("또 올게요", "See you soon"))[i % 6]
+        kind = i % 4
+        if kind == 0:          # a card: words large, a heart under them
+            one(cv, w, w / 2, 60, *words, 44, pen, w - 16, hand)
+            heart = [(w / 2 + 3.4 * 16 * math.sin(t) ** 3, 150 - 3.4 * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))) for t in np.linspace(0, 2 * math.pi, 40)]
+            cv.poly(heart, fill=hexc("D8604A"), outline=INK, width=3)
+        elif kind == 1:        # a letter
+            one(cv, w, w / 2, 34, *words, 32, pen, w - 16, hand)
+            for k in range(6):
+                y = 74 + k * 24
+                ink_stroke(cv, [(18 + j * 15, y + rng.uniform(-3, 3)) for j in range(11 if k < 5 else 6)], mix(pen, hexc(paper), 0.25), 2.5, rng, 1.5)
+        elif kind == 2:        # a child's drawing: a house, a sun, two people
+            cv.ellipse(42, 42, 22, 22, fill=hexc("F0B430"))
+            for k in range(8):
+                a = k * math.pi / 4
+                cv.line([(42 + 29 * math.cos(a), 42 + 29 * math.sin(a)), (42 + 38 * math.cos(a), 42 + 38 * math.sin(a))], hexc("F0B430"), 5)
+            cv.rect(92, 96, 176, 168, fill=hexc("F2D08A"), outline=hexc("A0462E"), width=5)
+            cv.poly([(82, 98), (134, 46), (186, 98)], fill=hexc("C8503C"), outline=hexc("A0462E"), width=5)
+            cv.rect(122, 130, 146, 168, fill=hexc("3F6A9E"))
+            for x, col in ((38, "4E8A5A"), (68, "7A3A8A")):
+                cv.ellipse(x, 120, 11, 11, outline=hexc(col), width=5)
+                cv.line([(x, 131), (x, 160), (x - 10, 182)], hexc(col), 5)
+                cv.line([(x, 160), (x + 10, 182)], hexc(col), 5)
+                cv.line([(x - 15, 150), (x, 140), (x + 15, 150)], hexc(col), 5)
+            cv.line([(8, 186), (w - 8, 184)], hexc("4E8A5A"), 7)
+            one(cv, w, w / 2, 214, *words, 30, pen, w - 16, hand)
+        else:                  # a child's telephone, put down, and a big smile
+            handset(cv, w / 2, 70, 0.8, hexc("3F6874"))
+            cv.ellipse(w / 2, 150, 40, 40, fill=hexc("F8D460"), outline=INK, width=4)
+            for s in (-1, 1):
+                cv.dot(w / 2 + s * 13, 140, 5, INK)
+            cv.line([(w / 2 - 20, 160), (w / 2, 174), (w / 2 + 20, 160)], INK, 4)
+            one(cv, w, w / 2, 214, *words, 32, pen, w - 16, hand)
+        cv.rect(1, 1, w - 2, h - 2, outline=hexc("A89C88"), width=3)
+        return cv.result()
+    return draw
+
+
+def year_image(lang="ko"):
+    ts.english = lang == "en"
+    draw = {"poster": year_poster, "card": year_card, "door": year_door, "bell": year_bell, "calendar": year_calendar, "screen": year_screen,
+            "notepad": year_notepad, "y2027": year_number("2027"), "y2028": year_number("2028")}
+    draw.update({"thanks%d" % i: thanks(i) for i in range(12)})
+    img = Image.new("RGB", atlas_floor.YEAR_SIZE, (236, 226, 204))
+    for key, (x0, y0, x1, y1) in atlas_floor.YEAR.items():
+        img.paste(draw[key](x1 - x0, y1 - y0), (x0, y0))
+    ts.english = False
+    return img
+
+
+def year():
+    os.makedirs(ts.FETCHED, exist_ok=True)
+    year_image("en").save(os.path.join(ts.FETCHED, "T_St_FlrYear_en.jpg"), quality=88, subsampling=0, optimize=True)
+    return save(year_image(), "T_St_FlrYear")
+
+
 # ---------------------------------------------------------------- the carpet (tiles both ways: four tiles of half a metre)
 
 def carpet(size=512):
@@ -430,14 +610,29 @@ def carpet(size=512):
 # A plane 4.8 x 3.6 m at 320 px a metre: x = (world y + 3.7) * 320, row = (3.0 - z) * 320. Through the torn hole only
 # x 590..950, rows 655..940 are seen, so the restaurant stands there; the sign's card goes at (768, 710).
 
-def view(night):
+# The dusk's colours as the same things look on a sunny winter morning.
+MORNING = {"5A4E66": "C2B6AE", "F4CC7A": "BFD4E0", "3E3A52": "7E94AA", "A86C52": "D08A66", "6E5A56": "A08478", "F2C879": "C6DCE6",
+           "4A4660": "89A2B8", "D8C4A0": "F0E4C8", "24402E": "2E5A3E", "F6C970": "F8E6B4", "5A3A2C": "8A5A40", "E8B464": "F4DCA0",
+           "3E7E58": "4E9A68", "56986C": "72B884", "B4A89C": "D8CCBC", "C8A878": "E4CCA0", "8E8478": "B0A494", "8A4A32": "A8603E",
+           "F4EEDC": "FFFAEA", "FFE7A0": "F4F0E4", "8E867C": "B8B0A4", "E8E6EC": "FBFAF6", "55525E": "82808C", "D8D0B8": "F0EAD6",
+           "34323C": "4A4854", "D8D2C0": "E8E6DC"}
+
+
+def view(night, morning=False):
     w, h = 1536, 1152
     rng = np.random.default_rng(431)
     cv = Canvas(w, h, ss=2, bg=hexc("283048"))
 
     def c(day, dark):
-        return hexc(dark if night else day)
-    if night:
+        return hexc(dark if night else MORNING.get(day, day) if morning else day)
+    if morning:
+        gradient(cv, 0, 0, w, 420, [(0, hexc("86B4DC")), (0.65, hexc("BCD8EA")), (1, hexc("F6E4C4"))])
+        cv.ellipse(220, 150, 74, 74, fill=hexc("FBEFC4"))
+        cv.ellipse(220, 150, 48, 48, fill=hexc("FFF8DC"))
+        for x, y, r in ((560, 120, 90), (1180, 180, 120)):
+            for dx, dy, k in ((0, 0, 1.0), (r * 0.6, 12, 0.72), (-r * 0.62, 16, 0.6)):
+                cv.ellipse(x + dx, y + dy, r * 0.62 * k, r * 0.24 * k, fill=hexc("F4F4F0"))
+    elif night:
         gradient(cv, 0, 0, w, 420, [(0, hexc("0C1226")), (1, hexc("222C48"))])
     else:
         gradient(cv, 0, 0, w, 420, [(0, hexc("3A4A74")), (0.6, hexc("8A7896")), (1, hexc("E49A6C"))])
@@ -447,13 +642,17 @@ def view(night):
         bw = rng.uniform(90, 200)
         top = rng.uniform(190, 360)
         cv.rect(x, top, x + bw, 882, fill=c("5A4E66", "141A2C"), outline=INK, width=3)
+        if morning:
+            cv.rect(x - 3, top - 9, x + bw + 3, top + 7, fill=hexc("FBFAF6"), outline=INK, width=2)
         for yy in range(int(top) + 24, 460, 46):
             for xx in range(int(x) + 18, int(x + bw) - 30, 42):
                 lit = rng.random() < (0.04 if night else 0.35)
-                cv.rect(xx, yy, xx + 22, yy + 24, fill=hexc("8A7A50") if lit and night else hexc("F4CC7A") if lit else c("3E3A52", "0E1322"))
+                cv.rect(xx, yy, xx + 22, yy + 24, fill=hexc("8A7A50") if lit and night else c("F4CC7A", "0E1322") if lit else c("3E3A52", "0E1322"))
         x += bw + rng.uniform(-8, 10)
     cv.rect(420, 420, 1120, 880, fill=c("A86C52", "4A343A"), outline=INK, width=5)
     cv.rect(404, 408, 1136, 430, fill=c("6E5A56", "2C2834"), outline=INK, width=4)
+    if morning:
+        cv.rect(400, 396, 1140, 414, fill=hexc("FBFAF6"), outline=INK, width=2)
     for yy in (470, 580):
         for k in range(5):
             xx = 462 + k * 132
@@ -467,7 +666,7 @@ def view(night):
     if not night:
         for k, x in enumerate((640, 730, 830, 902)):
             cv.line([(x, 742), (x, 772)], INK, 2)
-            cv.ellipse(x, 800, 15, 9, fill=hexc("FFF0BE"))
+            cv.ellipse(x, 800, 15, 9, fill=hexc("FFF0BE" if not morning else "F4CC6A"))
         for x in (662, 760, 868):       # people's heads inside
             cv.ellipse(x, 826, 13, 15, fill=hexc("6A4038"))
             cv.ellipse(x, 854, 24, 16, fill=hexc("6A4038"))
@@ -482,9 +681,14 @@ def view(night):
     for k in range(12):
         x = 558 + k * 35 + 17.5
         cv.ellipse(x, 776, 17.5, 11, fill=stripe if k % 2 else green, outline=INK, width=3)
+    if morning:
+        # The sun lies on the awning.
+        cv.poly([(612, 737), (760, 737), (700, 772), (566, 772)], fill=hexc("A8D890"))
+        for k in range(0, 5):
+            cv.line([(626 + k * 30, 741), (580 + k * 30, 770)], hexc("C4E8A8"), 5, caps=False)
     # The pavement, seen at a slant.
     cv.rect(0, 880, w, 912, fill=c("B4A89C", "3A3C4C"))
-    cv.poly([(590, 852), (946, 852), (1040, 912), (496, 912)], fill=c("C8A878", "33354A") if not night else hexc("33354A"))
+    cv.poly([(590, 852), (946, 852), (1040, 912), (496, 912)], fill=c("C8A878", "33354A"))
     for x in range(40, w, 96):
         cv.line([(x, 880), (x - 18, 912)], c("8E8478", "2A2C3A"), 2)
     for x in (660, 850):             # two small tables set
@@ -513,6 +717,23 @@ def view(night):
     cv.rect(0, 933, w, h, fill=c("55525E", "181B28"))
     for k in range(9):
         cv.poly([(k * 190 + 20, 1030), (k * 190 + 110, 1030), (k * 190 + 100, 1046), (k * 190 + 10, 1046)], fill=c("D8D0B8", "4A4C58"))
+    if morning:
+        # People out in the sun: two with a pram, and one with a shopping bag.
+        def walker(x, coat, hair, tall=1.0):
+            cv.line([(x - 7, 880), (x - 9, 916)], INK, 7)
+            cv.line([(x + 7, 880), (x + 10, 916)], INK, 7)
+            cv.poly([(x - 14, 916 - 92 * tall), (x + 14, 916 - 92 * tall), (x + 21, 890), (x - 21, 890)], fill=hexc(coat), outline=INK, width=4)
+            cv.ellipse(x, 916 - 108 * tall, 14, 16, fill=hexc("E8B892"), outline=INK, width=3)
+            cv.ellipse(x, 916 - 118 * tall, 15, 10, fill=hexc(hair))
+        walker(404, "C05A44", "3A2A28")
+        walker(352, "3F6A8E", "2A2430", 1.06)
+        cv.line([(422, 848), (446, 866)], INK, 5)
+        cv.poly([(440, 862), (500, 862), (492, 894), (452, 894)], fill=hexc("D89A34"), outline=INK, width=4)
+        cv.poly([(470, 862), (474, 830), (496, 838), (502, 862)], fill=hexc("B87428"), outline=INK, width=4)
+        for x in (456, 488):
+            cv.ellipse(x, 906, 11, 11, fill=hexc("E8E4D8"), outline=INK, width=5)
+        walker(1150, "7A5A82", "5A4038", 0.96)
+        cv.rect(1168, 868, 1190, 894, fill=hexc("E8DCC0"), outline=INK, width=3)
     # The one street lamp: lit at night.
     if night:
         for r, col in ((150, "222A44"), (100, "2E3650")):
@@ -521,10 +742,11 @@ def view(night):
     cv.line([(1040, 924), (1040, 684), (972, 676)], c("34323C", "0A0C14"), 9)
     cv.ellipse(968, 684, 18, 10, fill=c("D8D2C0", "FFE9A0"), outline=INK, width=3)
     img = cv.result()
-    return save(img, "T_St_FlrViewNight" if night else "T_St_FlrView")
+    return save(img, "T_St_FlrViewDay" if morning else "T_St_FlrViewNight" if night else "T_St_FlrView")
 
 
-WORK = {"signs": signs, "carpet": carpet, "view": lambda: view(False), "viewnight": lambda: view(True)}
+WORK = {"signs": signs, "carpet": carpet, "view": lambda: view(False), "viewnight": lambda: view(True), "year": year,
+        "viewday": lambda: view(False, True)}
 
 
 if __name__ == "__main__":

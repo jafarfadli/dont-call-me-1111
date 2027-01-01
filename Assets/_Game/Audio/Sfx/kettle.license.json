@@ -1,0 +1,16 @@
+{
+ "file": "kettle.wav",
+ "made_by": "Tools/Audio/lamp_sounds.py",
+ "note": "the switch (0.24 s), then 28.2-32 s running into 86.8-92.4 s",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "Electric Kettle Boiling 170430_1487.wav",
+   "creator": "megashroom",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/megashroom/sounds/390537"
+  }
+ ],
+ "length_ms": 8500
+}

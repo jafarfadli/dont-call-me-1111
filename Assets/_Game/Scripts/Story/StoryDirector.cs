@@ -40,7 +40,7 @@ namespace DontCallMe.Story
 
         /// <summary>The chapter the scene plays: the start card offers it, and changes it.</summary>
         public static int ChapterNow { get; set; } = 1;
-        public const int Chapters = 4;
+        public const int Chapters = 6;
 
         /// <summary>Tests: which loan call the next chapter gets. Null: the next of <see cref="LoanTurns"/>.</summary>
         public static bool? ForceLoanReal { get; set; }
@@ -162,10 +162,12 @@ namespace DontCallMe.Story
         void Prepare(int chapter)
         {
             ChapterNow = chapter;
-            bar.SetBeats(chapter switch { 2 => StoryContent.Beats2(null), 3 => StoryContent.Beats3(null), 4 => StoryContent.Beats4(false), _ => StoryContent.Beats });
+            if (chapter != 6)
+                ForceChair = null;
+            bar.SetBeats(chapter switch { 2 => StoryContent.Beats2(null), 3 => StoryContent.Beats3(null), 4 => StoryContent.Beats4(false), 5 => StoryContent.Beats5(null), 6 => StoryContent.Beats6(false), _ => StoryContent.Beats });
             bar.SetBeat(0);
-            VoicePacks.Want(chapter switch { 2 => StoryContent.Calls2(), 3 => StoryContent.Calls3(), 4 => StoryContent.Calls4(), _ => StoryContent.Calls() });
-            foreach (string who in chapter switch { 2 => StoryContent.RoomVoices2, 3 => StoryContent.RoomVoices3, 4 => StoryContent.RoomVoices4, _ => StoryContent.RoomVoices })
+            VoicePacks.Want(chapter switch { 2 => StoryContent.Calls2(), 3 => StoryContent.Calls3(), 4 => StoryContent.Calls4(), 5 => StoryContent.Calls5(), 6 => StoryContent.Calls6(), _ => StoryContent.Calls() });
+            foreach (string who in chapter switch { 2 => StoryContent.RoomVoices2, 3 => StoryContent.RoomVoices3, 4 => StoryContent.RoomVoices4, 5 => StoryContent.RoomVoices5, 6 => StoryContent.RoomVoices6, _ => StoryContent.RoomVoices })
                 VoicePacks.Also(StoryContent.V(who));
         }
 
@@ -195,6 +197,16 @@ namespace DontCallMe.Story
             if (ChapterNow == 4)
             {
                 yield return TheOtherSide();
+                yield break;
+            }
+            if (ChapterNow == 5)
+            {
+                yield return SourceSeven();
+                yield break;
+            }
+            if (ChapterNow == 6)
+            {
+                yield return TheTeacher();
                 yield break;
             }
             bool real = LoanIsReal();
@@ -300,13 +312,15 @@ namespace DontCallMe.Story
         static string Bed(StoryPlace place) => place switch
         {
             StoryPlace.Plant or StoryPlace.PlantLate => Sfx.PlantFloor,
-            StoryPlace.Break => Sfx.PlantWall,
+            StoryPlace.Break or StoryPlace.BreakNight or StoryPlace.BreakDark => Sfx.PlantWall,
             StoryPlace.Bus or StoryPlace.BusMorning or StoryPlace.BusDusk => Sfx.BusRide,
             StoryPlace.Motel or StoryPlace.MotelDusk or StoryPlace.MotelNight => Sfx.MotelHum,
             StoryPlace.Hospital => Sfx.HospitalHum,
-            StoryPlace.Car => Sfx.CarRide,
+            StoryPlace.Car or StoryPlace.CarNight => Sfx.CarRide,
             StoryPlace.Station => Sfx.StationHall,
             StoryPlace.Floor => Sfx.CallFloor,
+            StoryPlace.Centre => Sfx.LampRoom,
+            StoryPlace.Pasta => Sfx.Tables,
             StoryPlace.Street or StoryPlace.StreetNight => Sfx.LaneAir,
             _ => Sfx.RoomTone,
         };
@@ -952,6 +966,7 @@ namespace DontCallMe.Story
         void ToMenu()
         {
             ChapterNow = 1;
+            ForceChair = null;
             LeaveTo(() => SceneFlow.Load(SceneFlow.Home));
         }
 

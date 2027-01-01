@@ -139,16 +139,17 @@ namespace DontCallMe.UI
         readonly VisualElement patience;
 
         /// <param name="low">A clock is running over it.</param>
-        public StoryCallCard(DontCallMe.Story.CallCard card, bool low = false)
+        /// <param name="foot">What the dots at its foot count; null: how long Jang puts up with him.</param>
+        public StoryCallCard(DontCallMe.Story.CallCard card, bool low = false, string foot = null)
         {
             Root = Sheet(card, out never);
             Root.AddToClassList("callcard--side");
             Root.EnableInClassList("callcard--low", low);
-            var foot = UIKit.Div("callcard__foot");
-            foot.Add(UIKit.Text(Loc.T("Jang's patience"), "callcard__foot-label"));
+            var bottom = UIKit.Div("callcard__foot");
+            bottom.Add(UIKit.Text(foot ?? Loc.T("Jang's patience"), "callcard__foot-label"));
             patience = UIKit.Div("callcard__dots");
-            foot.Add(patience);
-            Root.Add(foot);
+            bottom.Add(patience);
+            Root.Add(bottom);
             Root.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
             Root.pickingMode = PickingMode.Ignore;
             Root.schedule.Execute(() => Root.AddToClassList("callcard--in")).ExecuteLater(30);

@@ -1,5 +1,6 @@
 """Chapter 4's call floor: the fourth floor of a tired office building in west Seoul, Friday 4 December 2026. DAY_ is the
-evening while they work; NIGHT_ three hours later, cleared out in a hurry.
+evening while they work; NIGHT_ three hours later, cleared out in a hurry. LATE_ is the same room a year later, at eleven
+in the morning: a small help office, its prints on an atlas of their own (T_St_FlrYear).
 
 Built and exported through story_sets.py:
     Blender -b --factory-startup -P Tools/ArtGen/blender/story_sets.py -- floor [--preview OUT_DIR]
@@ -9,7 +10,8 @@ windows over the street, papered over. East: the entrance and the team leader's 
 
 What the game moves or switches by name: DOOR_Floor (origin on its hinge; a positive turn about +Z opens it out),
 CHAIN_Floor, VOICE_Screen, CLOCKF_Hour / Minute / Second, DAY_Board, DAY_Paper, DAY_Booth6, NIGHT_Lease, PROP_Headset,
-PROP_CallCard, PROP_Bell, PROP_VoiceStick, PROP_OwnFile, PROP_NameList, PROP_PhoneBox.
+PROP_CallCard, PROP_Bell, PROP_VoiceStick, PROP_OwnFile, PROP_NameList, PROP_PhoneBox, and a year later PROP_HelpPhone,
+LATE_PROP_Card, LATE_Bell.
 """
 import math
 import random
@@ -846,6 +848,336 @@ def cleared(root):
     b("Lease_Sleeve", (0.262, 0.355, 0.001), (0.004, 0, 0.0105), "M_St_FlrGlass", lease, bev=0)
 
 
+# ---------------------------------------------------------------- a year later
+
+# What always showed and does not belong a year on: from now on it shows by day and by night only.
+PAST = ("Island", "BackCorner", "Paper_North", "Win1_Glass", "Beam", "Flr_Scuffs", "Slogan_Frame", "Slogan_Print", "Flr_Calendar", "Corner_Notice") \
+    + tuple("Flr_%s_%s" % (side, part) for side in "NSWE" for part in ("Dado", "Wall"))
+
+
+def twin(ob, parent, tail):
+    """A linked duplicate under `parent`, with its children. Only what gets UVs of its own later takes its mesh along."""
+    c = ob.copy()
+    bpy.context.scene.collection.objects.link(c)
+    c.name, c.parent = ob.name + tail, parent
+    jobs = [j for j in dcm.UV_JOBS if j[0] == ob]
+    if jobs:
+        c.data = ob.data.copy()
+    for _, mode, kw in jobs:
+        uv_job(c, mode, **kw)
+    for child in list(ob.children):
+        twin(child, c, tail)
+    return c
+
+
+def past():
+    for name in PAST:
+        ob = bpy.data.objects[name]
+        day, night = group("DAY_Old_" + name, ob.parent), group("NIGHT_Old_" + name, ob.parent)
+        ob.parent = day
+        twin(ob, night, "_n")
+
+
+def ysign(name, parent, key, w, pos, rot=(0, 0, 0), mat="M_St_FlrYear"):
+    return card(name, parent, w, w / atlas_floor.year_aspect(key), pos, rot, mat, atlas_floor.year_region(key))
+
+
+def ylying(name, parent, key, w, pos, spin=0):
+    return flat(name, parent, w, w / atlas_floor.year_aspect(key), pos, spin, "M_St_FlrYear", atlas_floor.year_region(key))
+
+
+def mug(name, parent, pos, mat, turn=0):
+    g = group(name, parent, pos, (0, 0, turn))
+    lathe(name + "_Cup", [(0, 0), (0.033, 0), (0.038, 0.09), (0.034, 0.092), (0.031, 0.075), (0, 0.075)], (0, 0, 0), mat, g, segs=14)
+    cyl(name + "_Tea", 0.03, 0.002, (0, 0, 0.0755), "M_Tea", g)
+    cable(name + "_Ear", [(0.036, 0, 0.07), (0.062, 0, 0.062), (0.06, 0, 0.032), (0.035, 0, 0.022)], 0.006, mat, g, res=3, bevel_res=0)
+
+
+def pot_plant(name, parent, pos, k=1.0, leaves=13):
+    g = group(name, parent, pos)
+    lathe(name + "_Pot", [(0, 0), (0.07 * k, 0), (0.095 * k, 0.14 * k), (0.082 * k, 0.148 * k), (0, 0.13 * k)], (0, 0, 0), "M_Terracotta", g, segs=14)
+    join(name + "_Leaves", [sphere("%s_Leaf%d" % (name, i), 0.085 * k, (math.cos(i * 2.4) * 0.07 * k, math.sin(i * 2.4) * 0.07 * k, (0.17 + i * 0.022) * k), "M_St_YearLeaf", g,
+                                   rot=(0, -40 + (i % 3) * 25, i * 137), seg=8, rings=5, scale=(1.1, 0.55, 0.2)) for i in range(leaves)])
+
+
+def legs(name, parent, sx, sy, h, mat, t=0.04):
+    join(name, [b("%s%d%d" % (name, s, q), (t, t, h), (s * sx, q * sy, h / 2), mat, parent) for s in (-1, 1) for q in (-1, 1)])
+
+
+def help_desk(root):
+    g = group("LATE_HelpDesk", root)
+    d = group("Help_Table", g, (-1.2, -0.385, 0))
+    b("Help_Top", (1.15, 0.7, 0.035), (0, 0, 0.7025), "M_Wood_Light", d, bev=0.008)
+    legs("Help_Legs", d, 0.53, 0.3, 0.685, "M_Wood_Light", 0.045)
+    b("Help_Drawer", (0.34, 0.5, 0.11), (0.34, 0.02, 0.628), "M_Wood_Light", d)
+    b("Help_Knob", (0.07, 0.016, 0.018), (0.34, -0.238, 0.628), "M_Wood_Dark", d)
+    # The office's one telephone, cream with age.
+    phone = group("PROP_HelpPhone", g, (-0.9, -0.33, 0.72))
+    desk_phone("HelpSet", phone, (0, 0, 0), -14)
+    for ob in phone.children_recursive:
+        if ob.type == 'MESH' and ob.data.materials and ob.data.materials[0].name == "M_St_FlrPhone":
+            ob.data.materials[0] = dcm.M("M_St_YearPhone")
+    cable("Help_Lead", [(-0.9, -0.23, 0.724), (-0.86, -0.04, 0.715), (-0.86, -0.012, 0.5), (-0.8, -0.05, 0.014), (-0.3, -0.2, 0.014)], 0.005, "M_Cable", g, res=5, bevel_res=0)
+    # The card stand that stood here before, with other words.
+    stand = group("LATE_PROP_Card", g, (-1.36, -0.47, 0.72))
+    b("Card_Foot", (0.12, 0.07, 0.016), (0, 0.012, 0.009), "M_Wood_Light", stand)
+    b("Card_Back", (0.15, 0.005, 0.214), (0, 0.014, 0.122), "M_Paper_White", stand, rot=(-6, 0, 0), bev=0)
+    ysign("Card_Words", stand, "card", 0.148, (0, 0.0075, 0.122), (-6, 0, 0))
+    ylying("Help_Notepad", g, "notepad", 0.15, (-1.12, -0.6, 0.7225), 8)
+    cyl("Help_Pen", 0.006, 0.14, (-1.0, -0.6, 0.727), "M_Plastic_Blue", g, rot=(90, 0, -18), anchor="center", verts=8)
+    mug("Help_Mug", g, (-0.72, -0.57, 0.72), "M_Plastic_Teal", -30)
+    pot_plant("Help_Plant", g, (-1.63, -0.17, 0.72), 0.85)
+
+
+def north_desks(root):
+    g = group("LATE_NorthDesks", root)
+    for n, x in enumerate((0.0, 1.35)):
+        d = group("North%d" % n, g, (x, 3.16, 0))
+        b("North%d_Top" % n, (1.15, 0.64, 0.032), (0, 0, 0.704), "M_St_FlrDesk" if n else "M_Wood_Pine", d, bev=0.008)
+        legs("North%d_Legs" % n, d, 0.53, 0.27, 0.69, "M_St_FlrSteel" if n else "M_Wood_Pine")
+        # The computer: a thick second-hand monitor, keys, a mouse.
+        b("Mon%d_Foot" % n, (0.18, 0.14, 0.015), (0, 0.17, 0.729), "M_Metal_Gray", d)
+        b("Mon%d_Neck" % n, (0.05, 0.03, 0.1), (0, 0.19, 0.78), "M_Metal_Gray", d)
+        b("Mon%d_Case" % n, (0.46, 0.045, 0.3), (0, 0.17, 0.965), "M_Plastic_White" if n else "M_Metal_Black", d, bev=0.01)
+        ysign("Mon%d_Screen" % n, d, "screen", 0.42, (0, 0.1435, 0.968), mat="M_St_FlrYearScreen")
+        keys = [b("Key%d_%d_%d" % (n, i, k), (0.024, 0.022, 0.006), (-0.135 + i * 0.027, -0.1 - k * 0.026, 0.737), "M_Plastic_Gray", d, bev=0) for i in range(11) for k in range(4)]
+        join("North%d_Keys" % n, keys)
+        b("North%d_Board" % n, (0.33, 0.13, 0.016), (0, -0.139, 0.727), "M_Plastic_White", d)
+        sphere("North%d_Mouse" % n, 0.03, (0.23, -0.14, 0.734), "M_Plastic_White", d, seg=10, rings=6, scale=(0.9, 1.4, 0.6))
+        headset("Year_Headset%d" % n, d, (-0.36, -0.14, 0.72), 18 - n * 40)
+        mug("North%d_Mug" % n, d, (0.43, 0.06, 0.72), "M_Plastic_Pink" if n else "M_Fabric_Mustard", 40)
+        office_chair("Year_Chair%d" % n, g, (x, 2.5, 0), (0, 0, 180), "M_St_FlrChair" if n else "M_Fabric_Mustard")
+    ylying("North_Notes", g, "notepad", 0.14, (0.42, 2.98, 0.722), -12)
+    pot_plant("North_Plant", g, (1.82, 3.3, 0.72), 0.6, 9)
+    # The old slogan, moved over their own desks.
+    b("Year_Slogan_Frame", (0.74, 0.025, 0.565), (0.675, Y - 0.0135, 1.65), "M_Wood_Light", g, bev=0.008)
+    sign("Year_Slogan_Print", g, "slogan", 0.69, (0.675, Y - 0.029, 1.65))
+
+
+def north_ends(root):
+    g = group("LATE_NorthEnds", root)
+    # Shelves of files that say nothing but the year.
+    sh = group("YearShelf", g, (-3.65, 3.31, 0))
+    parts = [b("Year_Side%d" % s, (0.03, 0.34, 1.36), (s * 0.55, 0, 0.68), "M_Wood_Pine", sh) for s in (-1, 1)]
+    parts += [b("Year_Plank%d" % k, (1.1, 0.34, 0.028), (0, 0, 0.1 + k * 0.41), "M_Wood_Pine", sh) for k in range(4)]
+    join("Year_Frame", parts)
+    for k in range(3):
+        for i in range((9, 7, 4)[k]):
+            x = -0.46 + i * 0.105
+            b("Year_File%d_%d" % (k, i), (0.09, 0.26, 0.31), (x, 0, 0.27 + k * 0.41), ("M_Cover_Blue", "M_Fabric_Mustard", "M_Plastic_Teal")[(k + i // 3) % 3], sh, bev=0.006)
+            ysign("Year_Spine%d_%d" % (k, i), sh, "y2028" if k == 2 and i > 1 else "y2027", 0.072, (x, -0.135, 0.32 + k * 0.41))
+    pot_plant("Shelf_Plant", sh, (0.3, 0, 1.344), 0.9)
+    b("Shelf_Basket", (0.34, 0.26, 0.13), (-0.24, 0, 1.41), "M_Kraft", sh, bev=0.02)
+    pot_plant("Corner_Tree", g, (-4.62, 3.05, 0), 2.0, 18)
+    # The tea counter.
+    c = group("TeaCounter", g, (3.9, 3.2, 0))
+    b("Tea_Case", (1.3, 0.52, 0.82), (0, 0, 0.41), "M_Wood_Light", c, bev=0.01)
+    b("Tea_Top", (1.38, 0.58, 0.035), (0, -0.01, 0.8375), "M_Wood_Dark", c, bev=0.008)
+    for s in (-1, 1):
+        b("Tea_Door%d" % s, (0.61, 0.018, 0.66), (s * 0.316, -0.271, 0.41), "M_Wood_Pine", c)
+        b("Tea_Pull%d" % s, (0.025, 0.022, 0.11), (s * 0.07, -0.29, 0.55), "M_Metal_Chrome", c)
+    lathe("Kettle", [(0, 0), (0.08, 0), (0.085, 0.14), (0.06, 0.2), (0, 0.21)], (-0.45, 0, 0.856), "M_Metal_Chrome", c, segs=18)
+    b("Kettle_Ear", (0.025, 0.03, 0.15), (-0.345, 0, 0.98), "M_Plastic_Black", c, bev=0.008)
+    for i, m in enumerate(("M_Plastic_Blue", "M_Plastic_Pink", "M_Plastic_Teal", "M_Paper_White", "M_Fabric_Mustard")):
+        mug("Tea_Mug%d" % i, c, (-0.14 + i * 0.11, -0.06 if i % 2 else 0.08, 0.856), m, i * 70)
+    b("Micro_Case", (0.4, 0.34, 0.24), (0.44, 0.06, 0.975), "M_Plastic_White", c, bev=0.015)
+    b("Micro_Door", (0.26, 0.006, 0.17), (0.39, -0.115, 0.975), "M_Metal_Black", c)
+
+
+def round_table(root):
+    g = group("LATE_RoundTable", root)
+    cx, cy = 0.7, -0.05
+    cyl("Round_Rug", 1.18, 0.006, (cx, cy, 0.0), "M_St_YearRug2", g, verts=40)
+    cyl("Round_RugIn", 1.0, 0.002, (cx, cy, 0.007), "M_St_YearRug", g, verts=40)
+    t = group("Round", g, (cx, cy, 0))
+    cyl("Round_Top", 0.56, 0.035, (0, 0, 0.695), "M_Wood_Light", t, verts=36, bev=0.008)
+    lathe("Round_Foot", [(0, 0.008), (0.3, 0.008), (0.28, 0.04), (0.06, 0.09), (0.05, 0.7), (0, 0.7)], (0, 0, 0), "M_Wood_Dark", t, segs=20)
+    top = 0.73
+    lathe("Teapot", [(0, 0), (0.055, 0), (0.095, 0.05), (0.085, 0.11), (0.045, 0.13), (0, 0.132)], (0.02, 0.05, top), "M_Ceramic_Blue", t, segs=20)
+    sphere("Teapot_Knob", 0.018, (0.02, 0.05, top + 0.14), "M_Ceramic_White", t, seg=8, rings=5)
+    cable("Teapot_Spout", [(0.1, 0.05, top + 0.05), (0.15, 0.05, top + 0.08), (0.17, 0.05, top + 0.125)], 0.012, "M_Ceramic_Blue", t, res=4, bevel_res=1)
+    cable("Teapot_Ear", [(-0.06, 0.05, top + 0.1), (-0.13, 0.05, top + 0.095), (-0.12, 0.05, top + 0.04), (-0.065, 0.05, top + 0.035)], 0.01, "M_Ceramic_Blue", t, res=4, bevel_res=1)
+    for i, a in enumerate((15, 100, 170, 245, 315)):
+        mug("Round_Cup%d" % i, t, (math.cos(math.radians(a)) * 0.4, math.sin(math.radians(a)) * 0.4, top), "M_Ceramic_White", a)
+    lathe("Fruit_Bowl", [(0, 0), (0.07, 0), (0.15, 0.06), (0.138, 0.062), (0.065, 0.015), (0, 0.015)], (-0.2, -0.14, top), "M_Wood_Dark", t, segs=22)
+    for i, (x, y, z) in enumerate(((0, 0, 0.05), (0.07, 0.01, 0.055), (-0.068, 0.018, 0.055), (0.012, 0.072, 0.055), (0.006, -0.07, 0.055), (0.018, 0.006, 0.107))):
+        sphere("Year_Tangerine%d" % i, 0.036, (-0.2 + x, -0.14 + y, top + z), "M_St_Juice", t, seg=10, rings=6, scale=(1, 1, 0.86))
+    b("Tissue_Box", (0.22, 0.12, 0.085), (0.22, -0.19, top + 0.043), "M_Plastic_Blue", t, rot=(0, 0, 24), bev=0.015)
+    sphere("Tissue", 0.035, (0.22, -0.19, top + 0.1), "M_Paper_White", t, seg=8, rings=5, scale=(1.2, 0.6, 0.9))
+
+    # Five chairs, no two alike, each facing the pot.
+    def at(a, r=0.82):
+        return (cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a)), 0), (0, 0, a - 90)
+    st.dining_chair("Seat_Pine", g, *at(22))
+    pos, rot = at(94)
+    office_chair("Seat_Office", g, pos, rot, "M_Fabric_Mustard")
+    pos, rot = at(166)
+    stool = group("Seat_Stool", g, pos, rot)
+    cyl("Stool_Top", 0.18, 0.05, (0, 0, 0.42), "M_Plastic_Red", stool, verts=22, bev=0.012)
+    join("Stool_Legs", [b("Stool_Leg%d" % k, (0.035, 0.035, 0.42), (0.12 * math.cos(k * 2.1), 0.12 * math.sin(k * 2.1), 0.21), "M_Wood_Dark", stool) for k in range(3)])
+    pos, rot = at(238)
+    fold = group("Seat_Folding", g, pos, rot)
+    b("Fold_Seat", (0.38, 0.36, 0.03), (0, 0, 0.45), "M_Plastic_Teal", fold, bev=0.01)
+    b("Fold_Back", (0.37, 0.025, 0.17), (0, 0.19, 0.78), "M_Plastic_Teal", fold, bev=0.01)
+    join("Fold_Frame", [cyl("Fold_Tube%d%d" % (s, q), 0.011, 0.5, (s * 0.17, 0, 0.225), "M_Metal_Chrome", fold, rot=(q * 20, 0, 0), anchor="center", verts=8) for s in (-1, 1) for q in (-1, 1)]
+         + [cyl("Fold_Up%d" % s, 0.011, 0.42, (s * 0.17, 0.185, 0.65), "M_Metal_Chrome", fold, rot=(-3, 0, 0), anchor="center", verts=8) for s in (-1, 1)])
+    pos, rot = at(310, 0.86)
+    arm = group("Seat_Arm", g, pos, rot)
+    b("Arm_Seat", (0.46, 0.42, 0.1), (0, 0, 0.4), "M_Fabric_Navy", arm, bev=0.035)
+    b("Arm_Back", (0.44, 0.08, 0.42), (0, 0.22, 0.7), "M_Fabric_Navy", arm, rot=(-6, 0, 0), bev=0.035)
+    for s in (-1, 1):
+        b("Arm_Rest%d" % s, (0.06, 0.44, 0.04), (s * 0.26, 0.01, 0.62), "M_Wood_Dark", arm, bev=0.012)
+        join("Arm_Legs%d" % s, [b("Arm_Leg%d%d" % (s, q), (0.04, 0.04, 0.6), (s * 0.25, q * 0.18, 0.3), "M_Wood_Dark", arm) for q in (-1, 1)])
+
+
+def post(root, south):
+    """The south wall's cork board with what people have sent, and the bell with its new label."""
+    g = group("LATE_Board", south, (1.2, 0, 0))
+    b("Cork_Frame", (1.98, 0.03, 1.2), (0, -0.016, 1.5), "M_Wood_Pine", g, bev=0.008)
+    b("Cork_Field", (1.88, 0.012, 1.1), (0, -0.033, 1.5), "M_St_YearCork", g, bev=0)
+    rnd = random.Random(61)
+    pins = ("M_Pin_Red", "M_Pin_Blue", "M_Pin_Yellow", "M_Pin_Green")
+    for i in range(30):
+        col, row = i % 10, i // 10
+        x, z, turn = -0.828 + col * 0.184 + rnd.uniform(-0.008, 0.008), 1.85 - row * 0.35 + rnd.uniform(-0.03, 0.03), rnd.uniform(-6, 6)
+        w = rnd.uniform(0.148, 0.168)
+        ysign("Thanks%d" % i, g, "thanks%d" % ((i + row * 4) % 12), w, (x, -0.0425 - (i % 2) * 0.003, z), (0, turn, 0))
+        sphere("Thanks%d_Pin" % i, 0.009, (x, -0.05, z + w * 0.54), pins[(i * 3 + row) % 4], g, seg=6, rings=4)
+    b("Year_Shelf", (1.5, 0.13, 0.025), (0, -0.07, 0.865), "M_Wood_Pine", g)
+    bell = group("LATE_Bell", g, (0.55, -0.09, 0.878))
+    lathe("NewBell_Foot", [(0, 0), (0.05, 0), (0.05, 0.012), (0, 0.014)], (0, 0, 0), "M_Wood_Dark", bell, segs=18)
+    lathe("NewBell_Dome", [(0, 0.014), (0.048, 0.014), (0.043, 0.04), (0.026, 0.062), (0, 0.068)], (0, 0, 0), "M_Gold", bell, segs=20)
+    cyl("NewBell_Button", 0.008, 0.016, (0, 0, 0.066), "M_Metal_Chrome", bell, verts=10)
+    ysign("NewBell_Label", bell, "bell", 0.34, (0, -0.0485, -0.058))
+    pot_plant("Board_Plant", g, (-0.5, -0.07, 0.878), 0.6, 9)
+    b("Card_Tin", (0.13, 0.08, 0.09), (0.0, -0.07, 0.923), "M_Plastic_Red", g, bev=0.01)
+
+
+def windows(root):
+    g = group("LATE_Windows", root)
+    x = -X + 0.1
+    for n, (a, c) in enumerate(WINDOWS):
+        cy = (a + c) / 2
+        cyl("Curtain%d_Rod" % n, 0.012, 2.2, (x, cy, 2.26), "M_Wood_Dark", g, rot=(90, 0, 0), anchor="center", verts=8)
+        # Local x runs north, local -y into the room.
+        hang = group("Curtain%d" % n, g, (x, cy, 0), (0, 0, 90))
+        for s in (-1, 1):
+            st.light_curtain("Year_Drape%d_%d" % (n, s), hang, s * 1.06, s * 0.76, 2.25, 0.78, 0.0, 4, "M_St_YearCurtain")
+    # The south window's glass is clean and whole; the north one's wide leaf is tipped in for air.
+    a, c = WINDOWS[1]
+    mull = (a + c) / 2 + 0.36
+    b("Fixed_Glass", (0.004, c - mull - 0.03, 1.19), (-X - 0.095, (mull + c) / 2, 1.525), "M_St_FlrGlass", g, bev=0)
+    sash = group("Tipped_Sash", g, (-X - 0.035, (a + mull) / 2, 0.945), (0, 11, 0))
+    w, h = mull - a - 0.07, 1.15
+    join("Sash_Frame", [b("Sash_Side%d" % s, (0.035, 0.05, h), (0, s * (w / 2 - 0.025), h / 2), "M_PVC", sash) for s in (-1, 1)]
+         + [b("Sash_Rail%d" % k, (0.035, w - 0.1, 0.05), (0, 0, 0.025 + k * (h - 0.05)), "M_PVC", sash) for k in (0, 1)])
+    b("Sash_Glass", (0.004, w - 0.09, h - 0.09), (0, 0, h / 2), "M_St_FlrGlass", sash, bev=0)
+    b("Sash_Handle", (0.03, 0.025, 0.12), (0.033, w / 2 - 0.03, h / 2), "M_Metal_Chrome", sash)
+    pot_plant("Sill_Plant", g, (-X + 0.01, -0.85, 0.887), 0.55, 9)
+    mug("Sill_Mug", g, (-X + 0.01, -1.75, 0.887), "M_Plastic_Yellow", 30)
+    out = facing("LATE_View", root, (-6.5, -1.3, 0), "east")
+    view = plane("Year_ViewPlane", 4.8, 3.6, (0, 0, 1.2), "M_St_FlrViewDay", out, rot=(90, 0, 0))
+    uv_job(view, "planar_local", rect=(0, 0, 1, 1))
+    sign("Year_ViewSign", out, "pasta", 0.56, (0, -0.012, 3.0 - 710 / 320), mat="M_St_FlrViewSign")
+    # The north window was papered until now, so the street goes on: strips of the far buildings, turn about.
+    for k in range(5):
+        more = plane("Year_ViewMore%d" % k, 0.96, 3.6, (2.88 + k * 0.96, 0, 1.2), "M_St_FlrViewDay", out, rot=(90, 0, 0))
+        uv_job(more, "planar_local", rect=(1.0, 0, 0.8, 1) if k % 2 == 0 else (0.8, 0, 1.0, 1))
+
+
+def year_rest(root):
+    g = group("LATE_Office", root)
+    # Fresh paint: warm cream over sage.
+    holes = [(a, c, 0.9, 2.15) for a, c in WINDOWS]
+    for tag, z0, z1, mat in (("Dado", 0, 0.9, "M_St_YearDado"), ("Wall", 0.9, H, "M_St_FlrWallClean")):
+        st.walls("Year_N_" + tag, g, "x", Y + 0.06, -X - 0.12, X + 0.12, z0, z1, mat, (), 0.12)
+        st.walls("Year_S_" + tag, g, "x", -Y - 0.06, -X - 0.12, X + 0.12, z0, z1, mat, [(BACK[0], BACK[1], 0, 2.05)], 0.12)
+        st.walls("Year_W_" + tag, g, "y", -X - 0.06, -Y, Y, z0, z1, mat, holes, 0.12)
+        st.walls("Year_E_" + tag, g, "y", X + 0.06, -Y, Y, z0, z1, mat, [(DOOR[0], DOOR[1], 0, 2.08)], 0.12)
+    b("Year_Beam", (0.3, 2 * Y, 0.2), (1.95, 0, H - 0.1), "M_St_FlrWallClean", g, bev=0.01)
+    # The poster by the door, this December's calendar, the place to wait.
+    wall = facing("Year_East", g, (X - 0.004, 0, 0), "west")             # local x runs south
+    ysign("Poster", wall, "poster", 0.68, (0.22, -0.003, 1.48))
+    ysign("Year_Calendar", wall, "calendar", 0.34, (1.45, -0.003, 1.58))
+    bench = group("Bench", g, (4.72, -1.45, 0))
+    b("Bench_Seat", (0.42, 1.3, 0.06), (0, 0, 0.42), "M_Wood_Pine", bench, bev=0.012)
+    legs("Bench_Legs", bench, 0.16, 0.58, 0.4, "M_Wood_Pine", 0.05)
+    for i, (y, m) in enumerate(((-0.36, "M_St_YearRug2"), (0.2, "M_Plastic_Teal"))):
+        st.soft("Bench_Cushion%d" % i, (0.34, 0.42, 0.09), 0.4, (0, y, 0.5), m, bench)
+    pot_plant("Bench_Plant", g, (4.62, -2.42, 0), 1.7, 16)
+    # A low table for whoever had to bring a child.
+    kid = group("KidTable", g, (3.9, -2.95, 0), (0, 0, -8))
+    b("Kid_Top", (0.6, 0.45, 0.035), (0, 0, 0.44), "M_Plastic_Yellow", kid, bev=0.012)
+    legs("Kid_Legs", kid, 0.25, 0.17, 0.425, "M_Wood_Pine")
+    ylying("Kid_Drawing", kid, "thanks2", 0.17, (-0.08, 0, 0.459), 14)
+    for i, m in enumerate(("M_Pin_Red", "M_Pin_Blue", "M_Pin_Green", "M_Pin_Yellow")):
+        cyl("Crayon%d" % i, 0.007, 0.09, (0.08 + i * 0.035, -0.02 + (i % 2) * 0.05, 0.465), m, kid, rot=(90, 0, i * 22 - 30), anchor="center", verts=8)
+    for i, x in enumerate((-0.5, 0.5)):
+        cyl("Kid_Stool%d" % i, 0.13, 0.27, (x, 0.05, 0), "M_Plastic_Red" if i else "M_Plastic_Blue", kid, verts=18, bev=0.015)
+    # Children's wellingtons among the slippers.
+    for i, (x, y, m, turn) in enumerate(((4.2, 1.92, "M_Plastic_Yellow", 80), (4.24, 2.32, "M_Plastic_Red", 104))):
+        pair = group("Wellies%d" % i, g, (x, y, 0), (0, 0, turn))
+        for s in (-1, 1):
+            b("Welly%d_%d_Foot" % (i, s), (0.07, 0.15, 0.055), (s * 0.048, -0.02, 0.028), m, pair, bev=0.025)
+            cyl("Welly%d_%d_Leg" % (i, s), 0.035, 0.15, (s * 0.048, 0.022, 0.03), m, pair, verts=12, bev=0.006)
+    # By the sofa: a rug, a second cushion, something to read.
+    b("Sofa_Rug", (1.45, 1.8, 0.008), (-3.6, 0.65, 0.004), "M_St_YearRug", g, bev=0)
+    join("Sofa_RugBands", [b("Rug_Band%d" % s, (1.45, 0.12, 0.002), (-3.6, 0.65 + s * 0.68, 0.01), "M_St_YearRug2", g, bev=0) for s in (-1, 1)])
+    st.soft("Year_Cushion", (0.14, 0.38, 0.34), 0.5, (-4.64, 1.1, 0.66), "M_Plastic_Teal", g, rot=(0, -16, 0))
+    ylying("Low_Card", g, "thanks6", 0.15, (-3.82, 1.22, 0.377), 70)
+    mug("Low_Mug", g, (-4.02, 1.42, 0.375), "M_Plastic_Pink", 10)
+    # The same back door, shut, with nothing across it.
+    twin(bpy.data.objects["Back_Hinge"], group("LATE_BackDoor", root), "_y")
+    # The plate on the entrance door.
+    door = bpy.data.objects["DOOR_Floor"]
+    plate = facing("LATE_DoorPlate", door, (-0.033, -(DOOR[1] - DOOR[0]) / 2, 1.9), "west")
+    ysign("DoorPlate_Print", plate, "door", 0.46, (0, 0, 0))
+
+
+def tidy(top, apart=()):
+    """Joins what lies under `top` into one mesh a material, to keep the set's objects few; `apart` are groups on their own."""
+    def walk(ob):
+        for c in ob.children:
+            if c.name not in apart:
+                yield c
+                yield from walk(c)
+    same = {}
+    for ob in [o for o in walk(top) if o.type == 'MESH']:
+        jobs = [j for j in dcm.UV_JOBS if j[0] == ob]
+        if jobs and ob.modifiers:
+            continue
+        for job in jobs:                    # its UVs now: a joined mesh keeps them
+            dcm.apply_uv(ob, job[1], **job[2])
+            dcm.UV_JOBS.remove(job)
+        same.setdefault(ob.data.materials[0].name, []).append(ob)
+    for mat, obs in same.items():
+        if len(obs) > 1:
+            join("%s_%s" % (top.name, mat), obs)
+
+
+def year_later(root):
+    # Fewer objects, before the twins are made of them.
+    bpy.context.view_layer.update()
+    for name in ("BackCorner", "Paper_North"):
+        tidy(bpy.data.objects[name])
+    past()
+    year_rest(root)
+    help_desk(root)
+    north_desks(root)
+    north_ends(root)
+    round_table(root)
+    post(root, bpy.data.objects["SouthSide"])
+    windows(root)
+    # The room's new things that only stand there go under one group, so that they join across their corners.
+    room = group("LATE_Room", root)
+    for name in ("LATE_HelpDesk", "LATE_NorthDesks", "LATE_NorthEnds", "LATE_RoundTable", "LATE_Windows", "LATE_Office"):
+        bpy.data.objects[name].parent = room
+    bpy.context.view_layer.update()
+    apart = ("PROP_HelpPhone", "LATE_PROP_Card")
+    for name, keep in (("LATE_Room", apart), ("PROP_HelpPhone", ()), ("LATE_PROP_Card", ()), ("LATE_Board", ("LATE_Bell",)), ("LATE_Bell", ())):
+        tidy(bpy.data.objects[name], keep)
+
+
 MARKS = {
     "eye_enter_fl": (4.25, 1.0, 1.55), "hall_fl": (-1.5, -0.2, 1.1), "jang_fl": (2.75, 0.35, 0), "eye_jang_fl": (4.05, 0.85, 1.55), "boy_fl": (3.45, 1.75, 0),
     "eye_booth6": (-1.2, -1.3, 1.2), "booth6": (-1.2, -0.42, 0.86), "jang_booth6": (-2.3, -1.2, 0), "cha_fl": (0.05, -1.25, 0), "desk_a": (1.2, -1.2, 0),
@@ -857,6 +1189,10 @@ MARKS = {
     "lease_fl": (-1.2, -0.42, 0.74), "jangdesk_fl": (4.45, -1.5, 0),
     # From the corner by the window the whole office is before one; and where the team leader stands over booth six for the last call.
     "eye_corner_fl": (-3.85, -2.65, 1.62), "corner_fl": (-0.3, 0.77, 1.05), "jang_lean_fl": (-2.2, 0.0, 0),
+    # A year later.
+    "eye_year_fl": (4.1, 0.95, 1.58), "year_fl": (-1.0, 0.2, 1.05), "eye_desk_year_fl": (-1.2, -1.35, 1.35), "desk_year_fl": (-0.93, -0.36, 0.78),
+    "hayoung_year_fl": (1.9, 1.15, 0), "cha_year_fl": (0.0, 2.5, 0), "taemin_year_fl": (-0.05, 1.15, 0), "arin_year_fl": (-4.45, -1.55, 0),
+    "mom_year_fl": (-3.4, 0.15, 0), "eye_board_year_fl": (-1.2, -1.85, 1.5),
 }
 
 
@@ -873,6 +1209,7 @@ def build(root):
     east_wall(root)
     jang_desk(root)
     cleared(root)
+    year_later(root)
     st.turning_clock("CLOCKF", "Floor_Clock", root, (-1.9, Y - 0.001, 2.15), 0.17, second=True)
     for n, p in MARKS.items():
         st.mark(root, n, p)
@@ -892,3 +1229,10 @@ SHOTS = [("enter", "eye_enter_fl", "hall_fl", D), ("jang", "eye_jang_fl", (2.75,
          ("wide_sw", (-4.7, -3.2, 2.4), (1.0, 0.4, 0.6), D), ("wide_ne", (4.7, 3.1, 2.4), (-1.2, -0.7, 0.6), D), ("wide_se", (4.6, -3.1, 2.4), (-0.8, 0.5, 0.6), D),
          ("n_enter", "eye_enter_fl", "hall_fl", N), ("n_lease", "eye_lease_fl", "lease_fl", N), ("n_window", "eye_window_fl", "window_fl", N),
          ("n_wide", (4.6, -3.1, 2.4), (-0.6, 0.2, 0.3), N), ("n_back", "eye_backdoor_fl", "backdoor_fl", N), ("n_board", (-0.2, -1.2, 1.6), (-1.5, -3.4, 1.1), N)]
+
+# Eleven in the morning, a year on.
+Y_ = {"time": "LATE", "hands": {"CLOCKF_Hour": 330, "CLOCKF_Minute": 0, "CLOCKF_Second": 210}}
+SHOTS += [("y_year", "eye_year_fl", "year_fl", Y_), ("y_desk", "eye_desk_year_fl", "desk_year_fl", Y_), ("y_board", "eye_board_year_fl", "board_fl", Y_),
+          ("y_window", (-2.6, 0.2, 1.55), (-5.0, -0.1, 1.25), Y_), ("y_window_s", "eye_window_fl", "window_fl", Y_), ("y_north", (-1.4, 0.9, 1.65), (0.8, 3.3, 0.95), Y_),
+          ("y_wide_sw", (-4.7, -3.2, 2.4), (1.0, 0.4, 0.6), Y_), ("y_wide_ne", (4.7, 3.1, 2.4), (-1.2, -0.7, 0.6), Y_), ("y_wide_se", (4.6, -3.1, 2.4), (-0.8, 0.5, 0.6), Y_),
+          ("y_wide_nw", (-4.6, 3.1, 2.4), (1.2, -0.8, 0.5), Y_), ("y_door", (2.2, -0.4, 1.55), (5.0, 0.6, 1.2), Y_), ("y_back", "eye_backdoor_fl", "backdoor_fl", Y_)]

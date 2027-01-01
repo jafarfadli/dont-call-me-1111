@@ -724,8 +724,8 @@ def chaseat_jacket(s, c):
 
 
 GARMENTS = {("jang", "cardigan"): jang_cardigan, ("chaseat", "shirt"): chaseat_shirt, ("chaseat", "jacket"): chaseat_jacket, ("siwoo", "shirt"): siwoo_shirt, ("mom", "cardigan"): mom_cardigan, ("mom", "blouse"): mom_blouse, ("oh", "jacket"): oh_jacket,
-            ("taemin", "shirt"): taemin_shirt, ("arin", "sweater"): arin_sweater, ("hayoung", "coat"): hayoung_coat, ("hayoung", "hoodie"): hayoung_hoodie,
-            ("boy", "jacket"): boy_jacket, ("momseat", "coat"): momseat_coat, ("momseat", "blouse"): mom_blouse, ("arinseat", "sweater"): arinseat_sweater,
+            ("taemin", "shirt"): taemin_shirt, ("arin", "sweater"): arin_sweater, ("hayoung", "coat"): hayoung_coat, ("hayoung", "hoodie"): hayoung_hoodie, ("hayoungyear", "coat"): hayoung_coat, ("hayoungyear", "hoodie"): hayoung_hoodie,
+            ("boy", "jacket"): boy_jacket, ("momseat", "coat"): momseat_coat, ("momseat", "blouse"): mom_blouse, ("arinseat", "sweater"): arinseat_sweater, ("arintable", "sweater"): arinseat_sweater,
             ("seoseat", "coat"): seoseat_coat, ("seoseat", "blouse"): mom_blouse, ("ryu", "coat"): ryu_coat, ("ryu", "sweater"): ryu_sweater, ("ryu", "card"): ryu_card,
             ("siwooout", "coat"): siwooout_coat, ("lee", "blouse"): lee_blouse, ("lee", "vest"): lee_vest}
 

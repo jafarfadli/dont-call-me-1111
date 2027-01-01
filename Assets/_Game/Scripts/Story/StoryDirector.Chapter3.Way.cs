@@ -92,6 +92,7 @@ namespace DontCallMe.Story
 
             IEnumerator Vouchers()
             {
+                flags["sawCarVouchers"] = true;
                 ev.Look(stage.Mark("car_coupons"), 1.1f, 40f);
                 yield return Say(null, Flag("taeminLink") || Flag("taeminJob")
                     ? L("Coffee vouchers, a whole stack with a rubber band round it. Taemin had one at lunch.", "커피 교환권. 고무줄로 묶은 한 뭉치다. 점심때 태민이가 마시던 그 커피다.")
@@ -101,6 +102,7 @@ namespace DontCallMe.Story
 
             IEnumerator WorkPhone()
             {
+                flags["sawCarPhone"] = true;
                 stage.LightWorkPhone(true);
                 Sfx.Play(Sfx.Buzz, 0.7f);
                 ev.Look(stage.Mark("car_phone"), 1f, 40f);
@@ -111,6 +113,7 @@ namespace DontCallMe.Story
 
             IEnumerator Files()
             {
+                flags["sawCarFiles"] = true;
                 ev.Look(stage.Mark("car_files"), 1.2f, 50f);
                 yield return Say(null, L("\"Debt relief. Clients 2026.\" The thickest one has your name on it.", "\"채무상담. 내담자 2026.\" 제일 두꺼운 파일에 네 이름이 있다."));
                 yield return Say("seo", L("I keep everything. You never know what will help somebody.", "전 다 모아 둬요. 뭐가 도움이 될지 모르잖아요."), body: "seo_seat");

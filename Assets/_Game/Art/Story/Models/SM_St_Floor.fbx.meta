@@ -17,6 +17,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Ceramic_Blue
+    second: {fileID: 2100000, guid: 6be7f53c50bbd491f851c903f348c59c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Ceramic_White
+    second: {fileID: 2100000, guid: 89ebf4b4a504e4d509ea79adce222ec0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_ClockFace
     second: {fileID: 2100000, guid: 3339ad766890d475996ee70bf612e445, type: 2}
   - first:
@@ -112,8 +122,23 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_Pin_Blue
+    second: {fileID: 2100000, guid: 6efe9f7ca0556436a8138ffd415453f7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Pin_Green
+    second: {fileID: 2100000, guid: aacf9af015002416b89f1225da38dfdf, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_Pin_Red
     second: {fileID: 2100000, guid: 52a80f5cd8e524eb1ba679ad4690a173, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Pin_Yellow
+    second: {fileID: 2100000, guid: 7db5ae98cc80c4aa9855b43ba1584cee, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -154,6 +179,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: M_Plastic_White
     second: {fileID: 2100000, guid: e42dcd28fe8ba4dc7bc69ed30d52f579, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_Plastic_Yellow
+    second: {fileID: 2100000, guid: b280f83f6b1f74e05a6ba48f0fa82733, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -317,6 +347,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_St_FlrViewDay
+    second: {fileID: 2100000, guid: 3cc1b8e3d72424466ae3677ef7988afb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_St_FlrViewNight
     second: {fileID: 2100000, guid: 39310c60945514e29939b7db7d980776, type: 2}
   - first:
@@ -339,6 +374,16 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: M_St_FlrWater
     second: {fileID: 2100000, guid: 53aa0ef7df6624fb28810ccc109a8d3b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_St_FlrYear
+    second: {fileID: 2100000, guid: 4f819ba9d023e4566be6ae9aef02f98f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_St_FlrYearScreen
+    second: {fileID: 2100000, guid: d42e240db674b4d419cfc071fcf3024f, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
@@ -369,6 +414,41 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: M_St_TubeOff
     second: {fileID: 2100000, guid: 6e5a256d8ceb44598bb33380e0f0909b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_St_YearCork
+    second: {fileID: 2100000, guid: f67f365027ff246af9a94dd61c712aa3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_St_YearCurtain
+    second: {fileID: 2100000, guid: 24564db4169b64065b3f0fd298acfb2a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_St_YearDado
+    second: {fileID: 2100000, guid: b7bc28dd6ae9643e886d5ced33ff0840, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_St_YearLeaf
+    second: {fileID: 2100000, guid: 63801ba517b6d4d5c98d16206b446cb3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_St_YearPhone
+    second: {fileID: 2100000, guid: e3ba3e8d73633482388872afe150c30f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_St_YearRug
+    second: {fileID: 2100000, guid: 221eaa47d569844958f7430a5beeae83, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_St_YearRug2
+    second: {fileID: 2100000, guid: 39afe30a9aa41481290d7146cddfa09c, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

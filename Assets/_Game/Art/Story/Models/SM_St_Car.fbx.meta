@@ -57,6 +57,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: M_St_CarBlanket
+    second: {fileID: 2100000, guid: b4b2d1114ee3745f08e92fda20c0ca03, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: M_St_CarCarpet
     second: {fileID: 2100000, guid: 5c05c351987014bcd9ada6f35e0dd400, type: 2}
   - first:
@@ -99,6 +104,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: M_St_CarGlass
     second: {fileID: 2100000, guid: 0656a80d98b3f4632be280f944496075, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: M_St_CarGlowNight
+    second: {fileID: 2100000, guid: 3502562aeb008403d8582620c8642de2, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

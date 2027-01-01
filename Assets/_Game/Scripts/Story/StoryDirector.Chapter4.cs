@@ -40,6 +40,8 @@ namespace DontCallMe.Story
             sawMotel = second.Contains("motel");
             satInMotel = sawMotel && !second.Contains("turnedBack");
             phoneHeard = Listening;
+            if (phoneHeard)
+                flags["phoneHeard"] = true;
             chaos = 35 + (ransomLost > 0 ? 10 : 0) + (Listening ? 5 : 0) - (Flag("toldArin") ? 5 : 0) - (Flag("leeSaved") ? 5 : 0);
             bar.SetChaos(chaos, false);
             Log("start", $"lang {(Loc.Ko ? "ko" : "en")} past {string.Join(" ", past)}");

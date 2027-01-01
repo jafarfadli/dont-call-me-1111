@@ -742,6 +742,48 @@ def yard(w=1024, h=512):
     return save(cv.result().resize((w // 2, h // 2), Image.LANCZOS), "T_St_Yard")
 
 
+def yardnight(w=1024, h=512):
+    """The same yard at 23:00: the shutter down, one wall lamp, the orange truck dark, snow lying and falling."""
+    cv = Canvas(w, h, ss=2, bg=hexc("1C2440"))
+    gradient(cv, 0, 0, w, h * 0.6, [(0, hexc("161D36")), (1, hexc("3A3F5C"))])
+    rng = np.random.default_rng(3)
+    for x, bw, top in ((0, 190, 0.3), (180, 140, 0.22), (760, 150, 0.26), (900, 140, 0.18)):
+        building(cv, x, bw, h * top, h * 0.66, mix(hexc("232A44"), hexc("343450"), rng.random()), rng, 0.07, True, 30)
+        cv.rect(x - 2, h * top - 6, x + bw + 2, h * top + 3, fill=hexc("B4BCD0"))
+    cv.rect(330, h * 0.3, 750, h * 0.68, fill=hexc("56536A"), outline=INK, width=4)
+    cv.poly([(320, h * 0.3), (540, h * 0.18), (760, h * 0.3)], fill=hexc("AAB2C8"), outline=INK, width=4)
+    cv.rect(420, h * 0.42, 660, h * 0.68, fill=hexc("4A5064"), outline=INK, width=4)
+    for k in range(1, 12):
+        cv.line([(420, h * (0.42 + k * 0.022)), (660, h * (0.42 + k * 0.022))], hexc("333849"), 3, caps=False)
+    cv.rect(0, h * 0.66, w, h, fill=hexc("8C93AE"))                    # the snow on the ground
+    for x, y, rx in ((120, 0.9, 130), (520, 0.96, 190), (860, 0.86, 120), (700, 0.74, 90)):
+        cv.ellipse(x, h * y, rx, 14, fill=hexc("AEB5CC"))
+    cv.ellipse(708, h * 0.71, 130, 30, fill=hexc("D8C496"))            # what the lamp lights
+    for x0 in (470, 590):
+        cv.line([(x0, h * 0.7), (x0 - 70 + (x0 - 470) * 0.9, h)], hexc("6E7490"), 12)
+    # The wall lamp beside the shutter.
+    cv.poly([(708, h * 0.4), (662, h * 0.68), (754, h * 0.68)], fill=hexc("77687A"))
+    cv.line([(708, h * 0.36), (708, h * 0.39)], INK, 5)
+    cv.poly([(690, h * 0.42), (698, h * 0.385), (718, h * 0.385), (726, h * 0.42)], fill=hexc("2F4640"), outline=INK, width=3)
+    cv.ellipse(708, h * 0.43, 13, 9, fill=hexc("FFEDB8"), outline=INK, width=2)
+    # The truck, dark, snow on its roof.
+    cv.rect(70, h * 0.5, 330, h * 0.78, fill=hexc("6C6A78"), outline=INK, width=5)
+    cv.ellipse(200, h * 0.65, 42, 42, fill=hexc("7A5440"), outline=INK, width=4)
+    cv.line([(200, h * 0.65 - 42), (214, h * 0.65 - 56)], hexc("3E4A3A"), 6)
+    cv.poly([(330, h * 0.56), (392, h * 0.56), (420, h * 0.67), (420, h * 0.78), (330, h * 0.78)], fill=hexc("6E4030"), outline=INK, width=5)
+    cv.poly([(342, h * 0.58), (386, h * 0.58), (404, h * 0.66), (342, h * 0.66)], fill=hexc("1E2840"))
+    cv.rect(66, h * 0.485, 334, h * 0.51, fill=hexc("DCE0EC"), outline=INK, width=3)
+    cv.rect(330, h * 0.543, 394, h * 0.563, fill=hexc("DCE0EC"), outline=INK, width=3)
+    for x in (120, 280, 372):
+        cv.ellipse(x, h * 0.79, 27, 27, fill=INK)
+        cv.ellipse(x, h * 0.79, 11, 11, fill=hexc("6E6A70"))
+    for _ in range(380):
+        x, y = rng.uniform(0, w), rng.uniform(0, h)
+        r = float(rng.uniform(1.6, 4.2))
+        cv.dot(x, y, r, hexc("E4E8F0") if r > 2.8 else hexc("98A2BC"))
+    return save(cv.result().resize((w // 2, h // 2), Image.LANCZOS), "T_St_YardNight")
+
+
 def skies(w=256, h=256):
     """The plant's high windows: a pale morning on the left half, a low red sun on the right."""
     cv = Canvas(w, h, ss=2, bg=(255, 255, 255))
@@ -1381,7 +1423,7 @@ def motel_street(w=512, h=512):
 WORK = {"signs2": signs2, "citymorning": lambda: city(morning=True), "citydusk": city_dusk, "roaddusk": road_dusk, "motelwall": motel_wall, "carpet": carpet, "satin": satin,
         "tracks_day": lambda: tracks("day"), "tracks_late": lambda: tracks("late"), "tracks_night": lambda: tracks("night"),
         "train": train, "monitor": monitor, "snow": snow, "motelstreet": motel_street,
-        "signs": signs, "news": news, "city": city, "road": road, "roadmorning": lambda: road(morning=True), "alley_day": lambda: alley(False), "alley_night": lambda: alley(True), "yard": yard,
+        "signs": signs, "news": news, "city": city, "road": road, "roadmorning": lambda: road(morning=True), "alley_day": lambda: alley(False), "alley_night": lambda: alley(True), "yard": yard, "yardnight": yardnight,
         "skies": skies, "tiles": tiles, "wallpaper": wallpaper, "seat": seat, "quilt": quilt, "phone": phone}
 
 

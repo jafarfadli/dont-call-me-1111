@@ -17,8 +17,8 @@ using UnityEngine.UIElements;
 namespace DontCallMe.UI
 {
     /// <summary>
-    /// The robot as a child at the keyboard: "monkey:title", "monkey:2" (a day), "monkey:training", "monkey:story" and "monkey:story2" to "monkey:story4"
-    /// (its second chapter) click, drag and press keys at random with a real mouse, wherever that leads. ":240" plays for that many seconds and ":240:7"
+    /// The robot as a child at the keyboard: "monkey:title", "monkey:2" (a day), "monkey:training", "monkey:story" and "monkey:story2" to "monkey:story6"
+    /// (the later chapters) click, drag and press keys at random with a real mouse, wherever that leads. ":240" plays for that many seconds and ":240:7"
     /// with another throw of the dice (the same numbers do much the same things again). An error comes with the last things
     /// done before it, and a game in which nothing new shows for a minute is reported as stuck. Put a quick day after it in
     /// the plan to see that the game is still whole.
@@ -137,6 +137,16 @@ namespace DontCallMe.UI
                     StoryDirector.ChapterNow = 4;
                     SceneFlow.StartStory();
                     break;
+                case "story5":
+                    StoryPast.ForceFourth = FifthWays.Values.ElementAt(dice.Next(FifthWays.Count)).past;
+                    StoryDirector.ChapterNow = 5;
+                    SceneFlow.StartStory();
+                    break;
+                case "story6":
+                    StoryPast.ForceFifth = SixthWays.Values.ElementAt(dice.Next(SixthWays.Count)).past;
+                    StoryDirector.ChapterNow = 6;
+                    SceneFlow.StartStory();
+                    break;
                 default:
                     SceneFlow.PlayDay(int.Parse(where));
                     break;
@@ -247,6 +257,9 @@ namespace DontCallMe.UI
                 int roll = dice.Next(Keys.Sum(k => k.weight));
                 var key = Keys.First(k => (roll -= k.weight) < 0).key;
                 bool hold = key == Key.W || key == Key.A || key == Key.S || key == Key.D;
+                // Tab can have taken the focus to Quit, and then Enter would press it.
+                if ((key == Key.Enter || key == Key.Space) && KeepOff(Root?.panel?.focusController?.focusedElement as Button))
+                    yield break;
                 Did($"key {key}");
                 InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(key));
                 yield return null;
@@ -286,10 +299,13 @@ namespace DontCallMe.UI
                 return false;
             var all = panel.visualTree.layout;
             var hit = panel.Pick(new Vector2(at.x / width * all.width, at.y / height * all.height));
-            var button = hit as Button ?? hit?.GetFirstAncestorOfType<Button>();
-            return button != null && button.Query<TextElement>().ToList().Append(button).Select(t => Plain(t.text ?? "")).Append(button.tooltip ?? "")
-                .Any(says => HandsOff.Any(h => says.StartsWith(Loc.T(h))));
+            return KeepOff(hit as Button ?? hit?.GetFirstAncestorOfType<Button>());
         }
+
+        /// <summary>It is one of the buttons that would stop the robot itself.</summary>
+        static bool KeepOff(Button button) =>
+            button != null && button.Query<TextElement>().ToList().Append(button).Select(t => Plain(t.text ?? "")).Append(button.tooltip ?? "")
+                .Any(says => HandsOff.Any(h => says.StartsWith(Loc.T(h))));
 
         /// <summary>What the mouse can reach: every button that works, and now and then any written word, when nothing lies over it.</summary>
         List<VisualElement> Things()

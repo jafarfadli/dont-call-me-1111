@@ -23,10 +23,10 @@ namespace DontCallMe.Story
 
         /// <summary>The card of whoever is on the line, at the left edge; the words move aside for it.</summary>
         /// <param name="low">The clock over it is running.</param>
-        void PutCard(CallCard what, bool low = false)
+        void PutCard(CallCard what, bool low = false, string foot = null)
         {
             TakeCard();
-            card = new StoryCallCard(what, low);
+            card = new StoryCallCard(what, low, foot);
             card.SetPatience(patience, patienceFull);
             ui.AddOverlay(card.Root);
             box.SetAside(true);

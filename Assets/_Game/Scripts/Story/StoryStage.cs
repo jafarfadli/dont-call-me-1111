@@ -5,14 +5,14 @@ using UnityEngine;
 namespace DontCallMe.Story
 {
     /// <summary>Where a beat of the chapter happens, and when: the same kitchen and plant look different later in the day.</summary>
-    public enum StoryPlace { Home, Plant, Break, PlantLate, Bus, Night, BusMorning, Motel, MotelDusk, MotelNight, Hospital, Car, Station, BusDusk, Street, StreetNight, Floor, FloorEmpty }
+    public enum StoryPlace { Home, Plant, Break, PlantLate, Bus, Night, BusMorning, Motel, MotelDusk, MotelNight, Hospital, Car, Station, BusDusk, Street, StreetNight, Floor, FloorEmpty, BreakNight, CarNight, Centre, Pasta, FloorYear, BreakDark }
 
     /// <summary>
     /// The Story scene's stage. It holds the sets (the family's kitchen, the juice plant, its break
-    /// room, the bus; since chapter 2 the motel and the hospital, since chapter 3 a car and a station, since chapter 4 a lane and an office) on the same spot, shows one at a time with that hour's
+    /// room, the bus; since chapter 2 the motel and the hospital, since chapter 3 a car and a station, since chapter 4 a lane and an office, since chapter 5 a counselling room and a table in a restaurant) on the same spot, shows one at a time with that hour's
     /// things (objects named DAY_, LATE_ and NIGHT_) and light, and runs what moves in them: the bottles on
     /// the line, the city past the bus windows, the TV, Dad's watch. What only the motel and the hospital have is in
-    /// StoryStage.Motel.cs, the car and the station in StoryStage.Station.cs, the lane and the office in StoryStage.Floor.cs. Places are found by the MARK_ empties the models carry
+    /// StoryStage.Motel.cs, the car and the station in StoryStage.Station.cs, the lane and the office in StoryStage.Floor.cs, the last rooms in StoryStage.Night.cs. Places are found by the MARK_ empties the models carry
     /// (Tools/ArtGen/blender/story_sets.py).
     /// </summary>
     public partial class StoryStage : MonoBehaviour
@@ -178,6 +178,54 @@ namespace DontCallMe.Story
                 sky = new Color(0.37f, 0.42f, 0.5f), side = new Color(0.35f, 0.39f, 0.47f), ground = new Color(0.28f, 0.29f, 0.34f), contact = 0.36f,
                 background = new Color(0.05f, 0.07f, 0.13f),
             },
+            // One tube over the table and the yard's lamp in the window: everybody else has gone home.
+            [StoryPlace.BreakNight] = new Mood
+            {
+                sunDirection = new Vector3(0.12f, -0.95f, -0.3f), sun = new Color(0.94f, 0.97f, 1f), sunIntensity = 0.5f,
+                fillDirection = new Vector3(0.2f, -0.7f, -0.68f), fill = new Color(0.64f, 0.74f, 1f), fillIntensity = 0.2f,
+                sky = new Color(0.38f, 0.41f, 0.52f), side = new Color(0.36f, 0.38f, 0.48f), ground = new Color(0.31f, 0.29f, 0.36f), contact = 0.28f,
+                background = new Color(0.06f, 0.08f, 0.15f),
+            },
+            // The same with the tube off: the yard's lamp comes in through the snow, and that is all.
+            [StoryPlace.BreakDark] = new Mood
+            {
+                sunDirection = new Vector3(0.52f, -0.5f, -0.66f), sun = new Color(0.56f, 0.66f, 0.98f), sunIntensity = 0.5f,
+                fillDirection = new Vector3(0.2f, -0.7f, -0.68f), fill = new Color(0.9f, 0.74f, 0.5f), fillIntensity = 0.08f,
+                sky = new Color(0.2f, 0.24f, 0.4f), side = new Color(0.19f, 0.22f, 0.36f), ground = new Color(0.16f, 0.16f, 0.26f), contact = 0.28f,
+                background = new Color(0.04f, 0.05f, 0.1f),
+            },
+            // The dashboard, the street lamps that go past, and the snow.
+            [StoryPlace.CarNight] = new Mood
+            {
+                sunDirection = new Vector3(-0.5f, -0.75f, 0.35f), sun = new Color(0.72f, 0.78f, 1f), sunIntensity = 0.34f,
+                fillDirection = new Vector3(-0.7f, -0.5f, -0.3f), fill = new Color(1f, 0.8f, 0.56f), fillIntensity = 0.18f,
+                sky = new Color(0.27f, 0.31f, 0.45f), side = new Color(0.26f, 0.28f, 0.42f), ground = new Color(0.22f, 0.21f, 0.32f), contact = 0.3f,
+                background = new Color(0.05f, 0.06f, 0.12f),
+            },
+            // Lamplight, a rug and two soft chairs.
+            [StoryPlace.Centre] = new Mood
+            {
+                sunDirection = new Vector3(0.25f, -0.9f, 0.35f), sun = new Color(1f, 0.84f, 0.62f), sunIntensity = 0.55f,
+                fillDirection = new Vector3(-0.3f, -0.6f, 0.7f), fill = new Color(1f, 0.86f, 0.68f), fillIntensity = 0.2f,
+                sky = new Color(0.44f, 0.39f, 0.42f), side = new Color(0.43f, 0.37f, 0.38f), ground = new Color(0.36f, 0.29f, 0.29f), contact = 0.34f,
+                background = new Color(0.05f, 0.06f, 0.11f),
+            },
+            // Lamps over every table, a candle, and the lane in the window.
+            [StoryPlace.Pasta] = new Mood
+            {
+                sunDirection = new Vector3(-0.2f, -0.92f, 0.3f), sun = new Color(1f, 0.82f, 0.58f), sunIntensity = 0.62f,
+                fillDirection = new Vector3(0.5f, -0.5f, 0.6f), fill = new Color(1f, 0.82f, 0.6f), fillIntensity = 0.24f,
+                sky = new Color(0.46f, 0.39f, 0.4f), side = new Color(0.45f, 0.37f, 0.36f), ground = new Color(0.37f, 0.28f, 0.27f), contact = 0.34f,
+                background = new Color(0.06f, 0.07f, 0.13f),
+            },
+            // Eleven in the morning, and somebody has opened the windows.
+            [StoryPlace.FloorYear] = new Mood
+            {
+                sunDirection = new Vector3(0.62f, -0.72f, 0.3f), sun = new Color(1f, 0.93f, 0.8f), sunIntensity = 1.15f,
+                fillDirection = new Vector3(0.3f, -0.6f, 0.75f), fill = new Color(0.9f, 0.95f, 1f), fillIntensity = 0.4f,
+                sky = new Color(0.68f, 0.69f, 0.72f), side = new Color(0.66f, 0.65f, 0.65f), ground = new Color(0.58f, 0.53f, 0.49f), contact = 0.3f,
+                background = new Color(0.66f, 0.8f, 0.92f),
+            },
         };
 
         public static readonly string[] Hours = { "DAY_", "LATE_", "NIGHT_" };
@@ -281,7 +329,7 @@ namespace DontCallMe.Story
                 return;
             ready = true;
             block = new MaterialPropertyBlock();
-            foreach (var set in new[] { home, plant, breakRoom, bus, motel, hospital, car, station, floor, lane })
+            foreach (var set in new[] { home, plant, breakRoom, bus, motel, hospital, car, station, floor, lane, centre, pasta })
             {
                 if (set == null)
                     continue;
@@ -328,6 +376,7 @@ namespace DontCallMe.Story
             PrepareMotel();
             PrepareStation();
             PrepareFloor();
+            PrepareNight();
         }
 
         /// <summary>The kitchen at the end: Mom on the floor and Arin kneeling behind her, both in the picture
@@ -395,7 +444,7 @@ namespace DontCallMe.Story
             bool works = place == StoryPlace.Plant || place == StoryPlace.PlantLate;
             home.SetActive(kitchen);
             plant.SetActive(works);
-            breakRoom.SetActive(place == StoryPlace.Break);
+            breakRoom.SetActive(IsBreak(place));
             bool ride = place is StoryPlace.Bus or StoryPlace.BusMorning or StoryPlace.BusDusk;
             bus.SetActive(ride);
             foreach (var side in city)
@@ -407,17 +456,21 @@ namespace DontCallMe.Story
             if (hospital != null)
                 hospital.SetActive(place == StoryPlace.Hospital);
             if (car != null)
-                car.SetActive(place == StoryPlace.Car);
+                car.SetActive(IsCar(place));
             if (station != null)
                 station.SetActive(place == StoryPlace.Station);
             if (floor != null)
                 floor.SetActive(OnTheFloor);
             if (lane != null)
                 lane.SetActive(place is StoryPlace.Street or StoryPlace.StreetNight);
+            if (centre != null)
+                centre.SetActive(place == StoryPlace.Centre);
+            if (pasta != null)
+                pasta.SetActive(place == StoryPlace.Pasta);
             string hour = place switch
             {
-                StoryPlace.PlantLate or StoryPlace.MotelDusk => "LATE_",
-                StoryPlace.Night or StoryPlace.MotelNight or StoryPlace.Hospital or StoryPlace.StreetNight or StoryPlace.FloorEmpty => "NIGHT_",
+                StoryPlace.PlantLate or StoryPlace.MotelDusk or StoryPlace.FloorYear => "LATE_",
+                StoryPlace.Night or StoryPlace.MotelNight or StoryPlace.Hospital or StoryPlace.StreetNight or StoryPlace.FloorEmpty or StoryPlace.BreakNight or StoryPlace.BreakDark or StoryPlace.CarNight => "NIGHT_",
                 _ => "DAY_",
             };
             foreach (var (t, h) in timed)
@@ -440,6 +493,7 @@ namespace DontCallMe.Story
             ResetMotel();
             ResetStation();
             ResetFloor();
+            ResetNight();
             LineRunning = place != StoryPlace.PlantLate;
             line = lineSpeed = LineRunning ? 1f : 0f;
             BusSpeed = 1f;
@@ -463,7 +517,7 @@ namespace DontCallMe.Story
             if (view != null)
             {
                 view.Background = m.background;
-                view.Rumble = place is StoryPlace.Bus or StoryPlace.BusMorning or StoryPlace.BusDusk ? 1f : place == StoryPlace.Car ? 0.45f : 0f;
+                view.Rumble = place is StoryPlace.Bus or StoryPlace.BusMorning or StoryPlace.BusDusk ? 1f : IsCar(place) ? 0.45f : 0f;
             }
         }
 
@@ -605,6 +659,7 @@ namespace DontCallMe.Story
             TickMotel(dt);
             TickStation(dt);
             TickFloor(dt);
+            TickNightRooms(dt);
             if (momDown != null && momDown.activeSelf)
             {
                 // She breathes, faintly.

@@ -16,15 +16,17 @@ namespace DontCallMe.Rendering
     public static class RoomPrints
     {
         const string Calendar = "T_Calendar", StorySigns = "T_St_Signs", MotelSigns = "T_St_Signs2", CarSigns = "T_St_CarSigns", StationSigns = "T_St_StationSigns",
-            FloorSigns = "T_St_FlrSigns", StreetSigns = "T_St_StreetSigns";
+            FloorSigns = "T_St_FlrSigns", StreetSigns = "T_St_StreetSigns",
+            CentreSigns = "T_St_CtrSigns", CentreStreet = "T_St_CtrStreet", PastaSigns = "T_St_PasSigns", PastaLane = "T_St_PasLane", YearSigns = "T_St_FlrYear";
         /// <summary>The Story's.</summary>
-        static readonly string[] AllSigns = { StorySigns, MotelSigns, CarSigns, StationSigns, FloorSigns, StreetSigns };
+        static readonly string[] AllSigns = { StorySigns, MotelSigns, CarSigns, StationSigns, FloorSigns, StreetSigns, CentreSigns, CentreStreet, PastaSigns, PastaLane, YearSigns };
         /// <summary>The pictures with words on them, and the language the scenes hold them in.</summary>
         static readonly Dictionary<string, Lang> Pictures = new Dictionary<string, Lang>
         {
             { "T_Notes_Atlas", Lang.En }, { "T_Labels_Atlas", Lang.En }, { "T_Posters_Atlas", Lang.En }, { Calendar, Lang.En },
             { StorySigns, Lang.Ko }, { MotelSigns, Lang.Ko }, { CarSigns, Lang.Ko }, { StationSigns, Lang.Ko },
-            { FloorSigns, Lang.Ko }, { StreetSigns, Lang.Ko },
+            { FloorSigns, Lang.Ko }, { StreetSigns, Lang.Ko }, { CentreSigns, Lang.Ko }, { CentreStreet, Lang.Ko }, { PastaSigns, Lang.Ko }, { PastaLane, Lang.Ko },
+            { YearSigns, Lang.Ko },
         };
         static readonly int BaseMap = Shader.PropertyToID("_BaseMap"), EmissionMap = Shader.PropertyToID("_EmissionMap");
 

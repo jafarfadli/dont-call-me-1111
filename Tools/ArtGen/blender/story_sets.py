@@ -28,6 +28,7 @@ import bpy  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
 import atlas  # noqa: E402
+import atlas_car  # noqa: E402
 import atlas_story  # noqa: E402
 import bedroom_furniture as bf  # noqa: E402
 import bedroom_props as bp  # noqa: E402
@@ -671,6 +672,99 @@ def plant(root):
 
 # ================================================================ the break room
 
+# The hollow low locker, second from the north: its middle along y, its half width, its floor and roof, its back.
+BAY_Y, BAY_W, BAY_Z, BAY_BACK = -0.05, 0.28, (0.10, 0.94), 2.24
+
+
+def open_bay(body, ew):
+    """Cuts Taemin's bay out of the locker block, which keeps its own bevelled edges."""
+    cut = box("Lockers_Cut", (BAY_W * 2, 0.5, BAY_Z[1] - BAY_Z[0]), (-BAY_Y, BAY_BACK - 2.3 - 0.25, sum(BAY_Z) / 2), "M_St_Locker", ew, bev=0)
+    mod = body.modifiers.new("Bay", 'BOOLEAN')
+    mod.operation, mod.object, mod.solver = 'DIFFERENCE', cut, 'EXACT'
+    bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(body.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    body.modifiers.clear()
+    body.data = me
+    bpy.data.objects.remove(cut)
+
+
+def taemin_locker(root):
+    """His door (hinged on the right as one faces it, so that it swings into the room) and what is behind it."""
+    front, z = 1.854, 0.52
+    door = group("DOOR_TaeminLocker", root, (front, BAY_Y - 0.285, z))
+    box("TLDoor_Leaf", (0.014, 0.57, 0.86), (0, 0.285, 0), "M_St_Locker", door, bev=0.006)
+    # By day it looks like its neighbours, its pull on the same side; at night the pull is on the free side, with his card.
+    box("DAY_TLDoor_Pull", (0.02, 0.02, 0.09), (-0.014, 0.065, 0.1), "M_Metal_Chrome", door, bev=0.004)
+    box("NIGHT_TLDoor_Pull", (0.02, 0.02, 0.09), (-0.014, 0.505, 0.1), "M_Metal_Chrome", door, bev=0.004)
+    w, h = atlas_story.SIZE
+    x0, y0 = atlas_story.SIGNS["lockers"][:2]
+    u = (x0 + 5 * 128 + 22, x0 + 6 * 128 - 22)          # his name card, as on the upper door
+    name = group("NIGHT_TLDoor_Name", door, (-0.0105, 0.285, 0.3), (0, 0, -90))
+    card("TLDoor_Card", name, 0.17, 0.073, (0, 0, 0), (0, 0, 0), "M_St_Signs", (u[0] / w, 1 - (y0 + 144) / h, u[1] / w, 1 - (y0 + 108) / h))
+    # Inside: a dark back, a shelf, and the things.
+    g = group("Taemin_Bay", root)
+    box("TLBay_Back", (0.006, BAY_W * 2 - 0.006, BAY_Z[1] - BAY_Z[0] - 0.006), (BAY_BACK - 0.007, BAY_Y, sum(BAY_Z) / 2), "M_St_StnLockerDark", g, bev=0)
+    box("TLBay_Shelf", (0.3, BAY_W * 2 - 0.004, 0.018), (2.08, BAY_Y, 0.555), "M_St_Locker", g, bev=0.003)
+    # The sports bag on the floor of the bay.
+    bag = group("TL_Bag", g, (2.05, BAY_Y + 0.01, BAY_Z[0] + 0.004), (0, 0, 4))
+    cushion("TLBag_Body", (0.27, 0.45, 0.24), 0.22, (0, 0, 0.125), "M_Fabric_Navy", bag, cuts=4, levels=2)
+    box("TLBag_Zip", (0.012, 0.36, 0.006), (-0.03, 0, 0.262), "M_Metal_Chrome", bag, bev=0.002)
+    box("TLBag_Band", (0.006, 0.4, 0.035), (-0.151, 0, 0.13), "M_Plastic_Red", bag, bev=0.002)
+    for s in (-1, 1):
+        cable("TLBag_Strap%d" % s, [(s * 0.075, -0.12, 0.23), (s * 0.12, -0.06, 0.31), (s * 0.12, 0.06, 0.31), (s * 0.075, 0.12, 0.23)], 0.012, "M_Plastic_Black", bag, res=4, bevel_res=1)
+    top = 0.565
+    # The brown padded envelope, its mouth to the front, notes coming out of it.
+    cash = group("PROP_Cash", root, (2.04, BAY_Y + 0.13, top), (0, 0, 8))
+    cushion("Cash_Envelope", (0.22, 0.14, 0.04), 0.3, (0.015, 0, 0.022), "M_Kraft", cash, cuts=3, levels=1)
+    for i in range(5):
+        x, y, a = -0.108 - (i % 2) * 0.016, -0.024 + i * 0.012, (i - 2) * 9
+        box("Cash_Note%d" % i, (0.12, 0.072, 0.0025), (x, y, 0.014 + i * 0.005), "M_Cover_Yellow", cash, rot=(0, 0, a), bev=0)
+        box("Cash_Band%d" % i, (0.012, 0.072, 0.001), (x - 0.04, y, 0.0165 + i * 0.005), "M_Fabric_Mustard", cash, rot=(0, 0, a), bev=0)
+        box("Cash_Mark%d" % i, (0.024, 0.032, 0.001), (x - 0.016, y, 0.0165 + i * 0.005), "M_Paper_Envelope", cash, rot=(0, 0, a), bev=0)
+    # Coffee vouchers, a thick stack with a rubber band round it.
+    v = group("PROP_Vouchers", root, (1.99, BAY_Y - 0.04, top), (0, 0, -12))
+    for i in range(7):
+        box("Voucher_Leaf%d" % i, (0.068, 0.152, 0.005), ((i % 3) * 0.002 - 0.002, (i % 2) * 0.003, 0.003 + i * 0.006), "M_Paper_Envelope", v, rot=(0, 0, (i % 3 - 1) * 2), bev=0)
+    flat("Voucher_Top", v, 0.148, 0.148 / atlas_car.aspect("coupon"), (0, 0, 0.0455), -90, "M_St_CarSigns", atlas_car.region("coupon"), thickness=0.002)
+    box("Voucher_Band", (0.075, 0.007, 0.0015), (0, -0.052, 0.0478), "M_Plastic_Yellow", v, bev=0)
+    for s in (-1, 1):
+        box("Voucher_BandSide%d" % s, (0.002, 0.007, 0.048), (s * 0.037, -0.052, 0.024), "M_Plastic_Yellow", v, bev=0)
+    # The cheap notebook, its blue cover worn at the corners.
+    nb = group("PROP_Notebook", root, (2.02, BAY_Y - 0.17, top), (0, 0, 9))
+    box("Notebook_Pages", (0.135, 0.175, 0.012), (0, 0, 0.0075), "M_Paper_White", nb, bev=0.001)
+    box("Notebook_Back", (0.142, 0.18, 0.002), (0, 0, 0.001), "M_Cover_Blue", nb, bev=0)
+    box("Notebook_Cover", (0.142, 0.18, 0.003), (0, 0, 0.0155), "M_Cover_Blue", nb, bev=0.001)
+    box("Notebook_Label", (0.045, 0.08, 0.001), (0.01, 0.005, 0.0176), "M_Paper_Envelope", nb, bev=0)
+    for i, (x, y, a) in enumerate(((-0.064, -0.083, 40), (-0.064, 0.083, -40), (0.064, -0.083, -40))):
+        box("Notebook_Wear%d" % i, (0.022, 0.009, 0.001), (x, y, 0.0177), "M_Paper_Envelope", nb, rot=(0, 0, a), bev=0)
+    box("Notebook_Spine", (0.142, 0.014, 0.018), (0, -0.089, 0.0092), "M_Fabric_Navy", nb, bev=0.002)
+
+
+def night_table(tb, counter):
+    """What lies on the table at 23:00 instead of lunch, and the first-aid box got out on the counter."""
+    g = group("NIGHT_Break_Table", tb)
+    mug(g, "BR_MugA", (-0.56, -0.13, 0.724), "M_Ceramic_Blue", 30)
+    mug(g, "BR_MugB", (-0.1, 0.24, 0.724), "M_Ceramic_White", -120)
+    pack = group("BR_Crackers", g, (-0.25, -0.1, 0.724), (0, 0, 18))
+    box("BRPack_Body", (0.15, 0.085, 0.034), (0.03, 0, 0.018), "M_Plastic_Red", pack, bev=0.01)
+    box("BRPack_Band", (0.05, 0.087, 0.036), (0.045, 0, 0.018), "M_Cover_Yellow", pack, bev=0.008)
+    for s in (-1, 1):
+        box("BRPack_Torn%d" % s, (0.035, 0.006, 0.03), (-0.058, s * 0.042, 0.017), "M_Metal_Chrome", pack, rot=(0, 0, -s * 18), bev=0)
+    for i, (x, y, z, a) in enumerate(((-0.06, 0.0, 0.006, 0), (-0.082, 0.004, 0.011, 8), (-0.14, -0.04, 0.005, 35), (-0.11, 0.055, 0.005, -20))):
+        box("BRPack_Cracker%d" % i, (0.046, 0.046, 0.006), (x, y, z), "M_St_Carton", pack, rot=(0, 0, a), bev=0.002)
+    for name, mat, at, a, ln in (("BR_Pen", "M_Plastic_Blue", (0.02, -0.02), 62, 0.14), ("BR_Marker", "M_Plastic_Red", (0.1, -0.13), 104, 0.125)):
+        r = 0.0045 if name == "BR_Pen" else 0.009
+        pen = group(name, g, (at[0], at[1], 0.724 + r), (0, 0, a))
+        cylinder(name + "_Body", r, ln * 0.68, (-ln / 2, 0, 0), "M_Plastic_White" if name == "BR_Pen" else mat, pen, rot=(0, 90, 0), verts=10)
+        cylinder(name + "_Cap", r * 1.12, ln * 0.32, (ln * 0.18, 0, 0), mat, pen, rot=(0, 90, 0), verts=10)
+    aid = group("NIGHT_FirstAid", counter, (0.755, -0.06, 0.835), (0, 0, -6))
+    box("Aid_Box", (0.18, 0.28, 0.17), (0, 0, 0.085), "M_Plastic_White", aid, bev=0.02)
+    box("Aid_Seam", (0.183, 0.283, 0.006), (0, 0, 0.125), "M_Plastic_Gray", aid, bev=0.001)
+    for s in ((0.035, 0.002, 0.1), (0.1, 0.002, 0.035)):
+        box("Aid_Cross%d" % int(s[0] * 1000), s, (0, -0.1415, 0.068), "M_Plastic_Red", aid, bev=0)
+    cable("Aid_Handle", [(-0.05, 0, 0.17), (-0.04, 0, 0.2), (0.04, 0, 0.2), (0.05, 0, 0.17)], 0.008, "M_Plastic_Gray", aid, res=4, bevel_res=1)
+
+
 def break_room(root):
     X, Y0, Y1, H = 2.3, -1.7, 1.9, 2.6
     T = 0.12
@@ -690,8 +784,8 @@ def break_room(root):
     join("BWin_Frame", fr)
     box("BWin_Glass", (w - 0.08, 0.004, h - 0.08), (cx, 0.07, cz), "M_Glass", nw, bev=0)
     box("BWin_Sill", (w + 0.1, 0.12, 0.025), (cx, -0.05, win[2] - 0.012), "M_Stone_Sill", nw, bev=0.005)
-    view = plane("Break_Yard", 5.6, 2.8, (cx, 1.5, 1.62), "M_St_Yard", nw, rot=(90, 0, 0))
-    uv_job(view, "planar_local", rect=(0, 0, 1, 1))
+    for pre, mat in (("DAY_", "M_St_Yard"), ("NIGHT_", "M_St_YardNight")):
+        backdrop(pre + "Break_Yard", nw, 5.6, 2.8, (cx, 1.5, 1.62), mat)
     turning_clock("CLOCKB", "Break_Clock", nw, (cx, -0.005, 2.28), 0.16)
     pothos(nw, "Break_Plant", (win[1] - 0.2, -0.06, win[2]), r=0.055, h=0.09, trail=0.25, leaves=9, seed=7)
     # The counter: microwave, kettle, cup noodles, the menu above.
@@ -742,16 +836,20 @@ def break_room(root):
     for s, m in ((-1, "M_Plastic_Blue"), (1, "M_Plastic_Red")):
         box("WC_Tap%d" % s, (0.03, 0.04, 0.03), (s * 0.05, -0.18, 0.8), m, wc, bev=0.006)
     lathe("WC_Bottle", [(0, 0), (0.05, 0), (0.13, 0.08), (0.135, 0.36), (0.1, 0.4), (0, 0.41)], (0, 0, 0.98), "M_St_Water", wc, segs=26, angle=35)
-    # Lockers on the east wall: a tier with name cards, a plain tier under it.
+    # Lockers on the east wall: a tier with name cards, a plain tier under it. One of the low ones is hollow: Taemin's.
     ew = wall_face("Lockers", root, (X, 0, 0), "east")
-    box("Lockers_Body", (2.4, 0.44, 1.86), (0.35, -0.22, 0.97), "M_St_Locker", ew, bev=0.01)
+    body = box("Lockers_Body", (2.4, 0.44, 1.86), (0.35, -0.22, 0.97), "M_St_Locker", ew, bev=0.01)
+    open_bay(body, ew)
     box("Lockers_Plinth", (2.4, 0.42, 0.05), (0.35, -0.21, 0.025), "M_Plastic_Black", ew, bev=0)
     lk = plane("Lockers_Doors", 2.38, 0.87, (0.35, -0.4425, 1.43), "M_St_Signs", ew, rot=(90, 0, 0))
     uv_job(lk, "planar_local", rect=S("lockers"))
     for i in range(4):
+        if i == 1:
+            continue            # Taemin's: a door of its own (taemin_locker)
         box("Lockers_Low%d" % i, (0.57, 0.014, 0.86), (0.35 - 0.9 + i * 0.6, -0.446, 0.52), "M_St_Locker", ew, bev=0.006)
         box("Lockers_LowPull%d" % i, (0.02, 0.02, 0.09), (0.35 - 0.68 + i * 0.6, -0.46, 0.62), "M_Metal_Chrome", ew, bev=0.004)
     box("Lockers_Box", (0.4, 0.3, 0.22), (0.9, -0.24, 2.01), "M_Kraft", ew, rot=(0, 0, 8), bev=0.006)
+    taemin_locker(root)
     # The door to the line, west.
     we = wall_face("BreakDoor", root, (-X, -0.775, 0), "west")
     join("BDoor_Frame", [box("BDoor_L", (0.05, 0.14, 2.04), (-0.425, 0.06, 1.02), "M_St_Beam", we), box("BDoor_R", (0.05, 0.14, 2.04), (0.425, 0.06, 1.02), "M_St_Beam", we), box("BDoor_T", (0.9, 0.14, 0.066), (0, 0.06, 2.012), "M_St_Beam", we)])
@@ -767,9 +865,10 @@ def break_room(root):
     for a in (-1, 1):
         for b in (-1, 1):
             cylinder("BT_Leg%d%d" % (a, b), 0.016, 0.7, (a * 0.66, b * 0.3, 0), "M_Metal_Chrome", tb, verts=12)
-    bp.cup_ramyun(tb, (0.02, -0.12, 0.724))
-    bp.banana_milk(tb, (0.24, -0.06, 0.724))
-    foil = group("Kimbap", tb, (-0.24, -0.08, 0.724), (0, 0, 24))
+    lunch = group("DAY_Break_Lunch", tb)
+    bp.cup_ramyun(lunch, (0.02, -0.12, 0.724))
+    bp.banana_milk(lunch, (0.24, -0.06, 0.724))
+    foil = group("Kimbap", lunch, (-0.24, -0.08, 0.724), (0, 0, 24))
     box("Kimbap_Foil", (0.22, 0.09, 0.006), (0, 0, 0.003), "M_Metal_Chrome", foil, bev=0.001)
     for i in range(6):
         cylinder("Kimbap_Rim%d" % i, 0.021, 0.018, (-0.085 + i * 0.033, 0, 0.026), "M_Plastic_Black", foil, rot=(0, 82, 0), verts=14, anchor="center")
@@ -783,6 +882,7 @@ def break_room(root):
     red = group("PROP_RedLetter", tb, (0.15, 0.2, 0.724), (0, 0, 10))
     box("RedLetter_Body", (0.24, 0.135, 0.004), (0, 0, 0.002), "M_Cover_Red", red, bev=0.001)
     flat("RedLetter_Print", red, 0.234, 0.13, (0, 0, 0.0043), 0, "M_St_Signs", S("envelope"))
+    night_table(tb, ct)
 
     def folding(name, pos, rot):
         g = group(name, root, pos, (0, 0, rot))
@@ -802,7 +902,11 @@ def break_room(root):
     tube_light("Break_TubeB", root, (0.1, -0.6, H - 0.06), length=1.2)
     for n, p in {"eye_break": (0.12, -0.55, 1.2), "break": (0.2, 1.7, 1.22), "clock": (cx, 1.9, 2.2),
                  "wallphone": (-0.325, 1.86, 1.38), "eye_wallphone": (-0.3, 1.3, 1.5), "eye_counter": (-0.15, -0.25, 1.5),
-                 "taemin_break": (-0.76, 1.12, 0.0), "counter": (-0.76, 1.12, 1.55)}.items():
+                 "taemin_break": (-0.76, 1.12, 0.0), "counter": (-0.76, 1.12, 1.55),
+                 # Chapter 5, at night.
+                 "eye_night_br": (0.12, -0.55, 1.24), "oh_br": (0.12, 1.57, 0.0), "taemin_br": (-0.95, 0.42, 0.0), "taemin_door_br": (-1.55, -0.72, 0.0),
+                 "seo_br": (-1.5, -0.75, 0.0), "door_br": (-2.3, -0.775, 1.3), "eye_door_br": (0.5, -0.6, 1.5), "eye_locker_br": (0.95, 0.35, 1.25),
+                 "locker_br": (2.05, -0.05, 0.52), "window_br": (cx, Y1, cz), "table_br": (0.1, 0.25, 0.73)}.items():
         mark(root, n, p)
 
 
@@ -1984,7 +2088,12 @@ SETS = {"home": (home, "SM_St_Home"), "plant": (plant, "SM_St_Plant"), "break": 
 SHOTS = {
     "home": [("morning", "eye_morning", "table"), ("door", "eye_morning", "door"), ("tv", "eye_morning", "tv"), ("night", "eye_night", "night_door"), ("fall", "eye_fall", "mom_down"), ("watch", "eye_watch", None)],
     "plant": [("line", "eye_plant", "line"), ("vending", "eye_vending", "vending"), ("late", "eye_late", "late")],
-    "break": [("table", "eye_break", "break"), ("wallphone", "eye_wallphone", "wallphone"), ("counter", "eye_counter", "counter")],
+    "break": [("table", "eye_break", "break"), ("wallphone", "eye_wallphone", "wallphone"), ("counter", "eye_counter", "counter"),
+              ("night", "eye_night_br", "window_br", {"time": "NIGHT"}), ("night_table", "eye_night_br", "table_br", {"time": "NIGHT"}),
+              ("night_door", "eye_door_br", "door_br", {"time": "NIGHT"}), ("locker_shut", "eye_locker_br", "locker_br", {"time": "NIGHT"}),
+              ("locker_open", "eye_locker_br", "locker_br", {"time": "NIGHT", "rot": {"DOOR_TaeminLocker": 105}}),
+              ("locker_close", (1.35, 0.1, 1.0), "locker_br", {"time": "NIGHT", "rot": {"DOOR_TaeminLocker": 105}}),
+              ("night_wide", (1.4, -1.55, 2.1), (-0.5, 0.8, 0.8), {"time": "NIGHT"}), ("day_lockers", "eye_locker_br", "locker_br")],
     "bus": [("seat", "eye_bus", "bus"), ("window", "eye_bus", "bus_window")],
     # A fourth entry: the time of day, parts hidden, groups turned about +Z (degrees) or moved along x. An eye or a
     # target may also be a point.
@@ -2015,8 +2124,9 @@ SHOTS = {
 
 
 # The later chapters' places are in files of their own, each with a `build(root)` and its SHOTS.
-APART = {"car": ("story_car", "SM_St_Car"), "station": ("story_station", "SM_St_Station"),
-         "floor": ("story_floor", "SM_St_Floor"), "street": ("story_street", "SM_St_Street")}
+APART = {"pasta": ("story_pasta", "SM_St_Pasta"),
+         "car": ("story_car", "SM_St_Car"), "station": ("story_station", "SM_St_Station"),
+         "floor": ("story_floor", "SM_St_Floor"), "street": ("story_street", "SM_St_Street"), "centre": ("story_centre", "SM_St_Centre")}
 
 
 def textured(specs):
@@ -2041,7 +2151,7 @@ def textured(specs):
                 break
 
 
-PICTURED = ("motel", "hospital", "car", "station", "floor", "street")
+PICTURED = ("pasta", "motel", "hospital", "car", "station", "floor", "street", "centre")
 
 
 def preview(which, out_dir, specs):
@@ -2081,6 +2191,12 @@ def preview(which, out_dir, specs):
         for n, a in opt.get("hands", {}).items():
             bpy.data.objects[n].rotation_euler.y = math.radians(a)
         bpy.context.view_layer.update()
+        swapped = []        # materials the game changes at this hour: {"swap": {from: to}}
+        for ob in bpy.data.objects:
+            for i, m in enumerate(ob.data.materials if ob.type == 'MESH' else []):
+                if m is not None and m.name in opt.get("swap", {}):
+                    swapped.append((ob, i, m))
+                    ob.data.materials[i] = bpy.data.materials[opt["swap"][m.name]]
 
         def point(p):
             if isinstance(p, tuple):
@@ -2097,6 +2213,8 @@ def preview(which, out_dir, specs):
         scn.camera = cam
         scn.render.filepath = os.path.join(out_dir, "%s_%s.png" % (which, name))
         bpy.ops.render.render(write_still=True)
+        for ob, i, m in swapped:
+            ob.data.materials[i] = m
         for n in opt.get("rot", {}):
             bpy.data.objects[n].rotation_euler.z = 0
         for n, x in opt.get("move", {}).items():

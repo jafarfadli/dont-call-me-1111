@@ -786,7 +786,7 @@ namespace DontCallMe.Story
         void EndTheOtherSide()
         {
             Log("end");
-            StoryPast.Keep(4, FlagNames(), "question_" + question);
+            StoryPast.Keep(4, FlagNames(), "question_" + question + (ransomLost > 0 ? ",lost_" + ransomLost : ""));
             var took = new List<string>();
             if (Flag("voiceStick"))
                 took.Add(L("the voices", "목소리"));
@@ -822,7 +822,7 @@ namespace DontCallMe.Story
             minutes = Mathf.Round((Time.realtimeSinceStartup - startedAt) / 6f) / 10f;
             var end = new StoryEndCard(L("CHAPTER 4: THE OTHER SIDE", "4장 전화 건너편"), L("It is 21:20. The van is still in the lane.", "21시 20분. 트럭은 아직 골목에 있다."),
                                        L("Chapter 5 starts here, in the lane. What was said on the telephone stays said.", "5장은 여기, 골목에서 시작한다. 전화로 한 말은 그대로 남는다."),
-                                       stats, () => SaveResults(true), Again, ToMenu);
+                                       stats, () => SaveResults(true), Again, ToMenu, NextChapter, 5);
             ui.ShowCard(end.Root);
             SaveResults(false);
             Report("end", Results());

@@ -12,15 +12,17 @@ namespace DontCallMe.Story
     {
         static string Key(int chapter) => "DCM.Story" + chapter;
 
-        /// <summary>Tests: chapter 1, 2 or 3, as if it had ended like this, whatever was played.</summary>
+        /// <summary>Tests: one of the chapters, as if it had ended like this, whatever was played.</summary>
         public static string Force { get; set; }
         public static string ForceSecond { get; set; }
         public static string ForceThird { get; set; }
+        public static string ForceFourth { get; set; }
+        public static string ForceFifth { get; set; }
 
         /// <summary>What was true at the end of a chapter; null when it was never finished on this computer.</summary>
         public static HashSet<string> Of(int chapter)
         {
-            string kept = (chapter switch { 1 => Force, 2 => ForceSecond, 3 => ForceThird, _ => null }) ?? PlayerPrefs.GetString(Key(chapter), "");
+            string kept = (chapter switch { 1 => Force, 2 => ForceSecond, 3 => ForceThird, 4 => ForceFourth, 5 => ForceFifth, _ => null }) ?? PlayerPrefs.GetString(Key(chapter), "");
             return kept.Length == 0 ? null : new HashSet<string>(kept.Split(','));
         }
 
@@ -34,6 +36,18 @@ namespace DontCallMe.Story
         public static readonly HashSet<string> UsualThird = new HashSet<string>
         {
             "toldMom", "trip", "askedBank", "trusted", "leeSaved", "toldArin", "knowsLockers", "reportedLocker", "car", "question_dad",
+        };
+
+        /// <summary>Chapter 4 likewise: he got the girl out of her room and the old man his money, warned Arin, and came away with his own folder.</summary>
+        public static readonly HashSet<string> UsualFourth = new HashSet<string>(UsualThird)
+        {
+            "ryuCalled", "arinHome", "boyWarned", "toldArin4", "hayoungSaved", "baekSaved", "arinUnderstood", "ownFile", "sawPasta",
+        };
+
+        /// <summary>Chapter 5 likewise: he went to the detective first, told Manager Oh everything, and gave his mother a rule.</summary>
+        public static readonly HashSet<string> UsualFifth = new HashSet<string>(UsualFourth)
+        {
+            "cameForward", "plate5", "vanTold", "vanStopped", "ohKnows", "arinWithMom", "motherCall", "momReady", "hayoungWitness", "taeminTold", "sawCash", "sawNotebook", "his_plant", "hers_home",
         };
 
         /// <summary>A sum kept under a name ("lost_2410000"); 0 when there is none.</summary>

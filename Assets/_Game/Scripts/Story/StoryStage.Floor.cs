@@ -37,7 +37,7 @@ namespace DontCallMe.Story
         /// <summary>Before whoever stands between the empty booths.</summary>
         public Vector3 BeforeRyu => new Vector3(2.05f, 1.55f, -0.75f);
 
-        bool OnTheFloor => Place is StoryPlace.Floor or StoryPlace.FloorEmpty;
+        bool OnTheFloor => Place is StoryPlace.Floor or StoryPlace.FloorEmpty or StoryPlace.FloorYear;
 
         void PrepareFloor()
         {
@@ -60,6 +60,13 @@ namespace DontCallMe.Story
 
         /// <summary>The van pulls away towards the far end of the lane. Nobody may look when it gets there: that end is painted.</summary>
         public void DriveVan() => vanTime = 0f;
+
+        /// <summary>It has been gone for an hour.</summary>
+        public void HideVan()
+        {
+            vanTime = -1f;
+            van?.gameObject.SetActive(false);
+        }
 
         void TickFloor(float dt)
         {

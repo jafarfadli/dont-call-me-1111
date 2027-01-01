@@ -160,7 +160,7 @@ namespace DontCallMe.Story
         {
             if (guest != null)
                 guest.intensity = Mathf.MoveTowards(guest.intensity, guestOn ? GuestFull : 0f, dt * 1.4f);
-            if (Place == StoryPlace.Car)
+            if (IsCar(Place))
                 TickCar(dt);
             if (!AtStation)
                 return;

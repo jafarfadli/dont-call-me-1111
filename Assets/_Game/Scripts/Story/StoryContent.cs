@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using DontCallMe.Data;
 using UnityEngine;
 
@@ -193,7 +194,7 @@ namespace DontCallMe.Story
                 N(Police, L("Police", "경찰"), L("Emergencies and scam reports", "긴급 신고, 사기 신고"), true),
                 N(Fss, L("Financial Supervisory Service", "금융감독원"), L("Fraud hotline", "금융사기 신고와 상담"), true),
             };
-            foreach (var (number, owner, note, official, reports) in System.Linq.Enumerable.Concat(System.Linq.Enumerable.Concat(Numbers2(), Numbers3()), Numbers4()))
+            foreach (var (number, owner, note, official, reports) in Numbers2().Concat(Numbers3()).Concat(Numbers4()))
                 d.numbers.Add(N(number, owner, note, official, reports));
             d.accounts = new List<DirAccount>
             {

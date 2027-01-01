@@ -45,3 +45,31 @@ def region(key):
 def aspect(key):
     x0, y0, x1, y1 = SIGNS[key]
     return (x1 - x0) / (y1 - y0)
+
+
+# The same room a year later has an atlas of its own (T_St_FlrYear), so that the one above stays as it is.
+YEAR_SIZE = (2048, 1536)
+
+YEAR = {
+    "poster": (0, 0, 700, 1000),             # hang up, call back
+    "card": (704, 0, 1024, 452),             # the card by the help desk's telephone
+    "door": (1028, 0, 1540, 256),            # the office's plate
+    "bell": (1028, 260, 1668, 420),          # the bell's new label
+    "calendar": (1672, 0, 2048, 540),        # December 2027
+    "screen": (704, 456, 1024, 656),         # what the two computers show
+    "notepad": (1028, 460, 1228, 720),
+    "y2027": (1232, 460, 1520, 556),         # a box file's label: only the year
+    "y2028": (1232, 560, 1520, 656),
+}
+YEAR.update({"thanks%d" % i: ((i % 10) * 204, 1010 + (i // 10) * 250, (i % 10) * 204 + 200, 1250 + (i // 10) * 250) for i in range(12)})
+
+
+def year_region(key):
+    w, h = YEAR_SIZE
+    x0, y0, x1, y1 = YEAR[key]
+    return (x0 / w, 1.0 - y1 / h, x1 / w, 1.0 - y0 / h)
+
+
+def year_aspect(key):
+    x0, y0, x1, y1 = YEAR[key]
+    return (x1 - x0) / (y1 - y0)

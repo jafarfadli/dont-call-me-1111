@@ -1,0 +1,16 @@
+{
+ "file": "lamp_room.wav",
+ "made_by": "Tools/Audio/lamp_sounds.py",
+ "note": "80-5000 Hz, about 20 s looped (the counselling room)",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "small clock in room",
+   "creator": "Yuval",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/Yuval/sounds/211192"
+  }
+ ],
+ "length_ms": 20016
+}

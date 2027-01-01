@@ -1,0 +1,8 @@
+{
+ "file": "tag_chirp.wav",
+ "made_by": "Tools/Audio/lamp_sounds.py",
+ "note": "made in code: two runs of four tones at 2.78 kHz (the tracker on the key ring)",
+ "license": "own work",
+ "sources": [],
+ "length_ms": 1500
+}

@@ -21,7 +21,7 @@ namespace DontCallMe.UI
             public string past;
             public bool loanReal;
             /// <summary>
-            /// "choice=0,1 look:16=window,wait search=siwoo,roma courier=0,1": the answers to a named choice, a call, a room
+            /// "choice=0,1 look:16=window,wait search=siwoo,roma courier=0,1": the answers to a named choice, a call ("hang": the red button), a room
             /// to look about or the search, in the order they are wanted. Without one: the first answer, "wait" in a room
             /// (its door when there is nothing to wait for).
             /// </summary>
@@ -66,10 +66,12 @@ namespace DontCallMe.UI
         }
 
         /// <summary>Plays the chapter that is up to its end, answering as the plan says.</summary>
-        IEnumerator ByPlan(string words)
+        /// <param name="start">False when the chapter is running already.</param>
+        IEnumerator ByPlan(string words, bool start = true)
         {
             var plan = words.Split(' ').Select(p => p.Split('=')).ToDictionary(p => p[0], p => new Queue<string>(p[1].Split(',')));
-            SceneFlow.StartStory();
+            if (start)
+                SceneFlow.StartStory();
             yield return null;
             yield return Until(() => StoryDirector.Current != null && StoryDirector.Current.State.Length > 0, 20f, "the Story");
             var story = StoryDirector.Current;
@@ -138,6 +140,14 @@ namespace DontCallMe.UI
                             yield return Tap(Key.Space);
                         }
                         break;
+                    case "call" when call == "call:lines" && plan.TryGetValue(id, out var calls) && calls.Count > 0 && calls.Peek() == "hang":
+                        // He has heard enough: the red button in the middle of a line.
+                        calls.Dequeue();
+                        yield return Tap(Key.Space);
+                        yield return Wait(1.2f);
+                        Press(First("call-btn--red"));
+                        yield return Wait(0.8f);
+                        break;
                     case "look":
                         story.Visit(Next(state, parts[1] == "lift" ? "304" : parts[1] is "20" or "lane" ? "door" : parts[1] == "hall" ? "lockers" : "wait"));
                         yield return Wait(0.8f);
@@ -166,6 +176,9 @@ namespace DontCallMe.UI
                         story.Visit(go);
                         yield return Wait(0.6f);
                         yield return Shot("search_" + go.Replace(':', '_'), 0.6f);
+                        break;
+                    case "board":
+                        yield return TheBoard(story, Next("board", "ahead") == "ahead");
                         break;
                     case "beat":
                     case "rewind":

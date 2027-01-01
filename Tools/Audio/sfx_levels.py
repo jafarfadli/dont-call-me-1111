@@ -98,6 +98,12 @@ TARGETS = {
     "clapping": ("clapping", 0.7, -25.0),
     "van_leaves": ("van_leaves", 1.0, -22.0),
     "handcuffs": ("handcuffs", 1.0, -24.0),
+    # Chapters 5 and 6 (lamp_sounds.py): the chirp comes out of a drawer or a pocket; the clock is all there is in her room.
+    "tag_chirp": ("tag_chirp", 1.0, -25.0),
+    "kettle": ("kettle", 1.0, -29.0),
+    "car_arrives": ("car_arrives", 1.0, -25.0),
+    "lamp_room": ("lamp_room", 1.0, -39.0),
+    "tables": ("tables", 1.0, -37.0),
 }
 
 

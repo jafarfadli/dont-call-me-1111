@@ -46,7 +46,7 @@ namespace DontCallMe.Story
             "hayoungphone" => L("Room 305", "305호"),
             "baekphone" => L("Mr. Baek", "백상호 씨"),
             "arinphone" => L("Arin", "아린"),
-            _ => who,
+            _ => Name5(who),
         };
 
         static string Portrait4(string who) => who switch
@@ -57,7 +57,7 @@ namespace DontCallMe.Story
             "hayoungphone" => "pt_st_hayoung",
             "baekphone" => "pt_st_baek",
             "arinphone" => "pt_st_arin",
-            _ => null,
+            _ => Portrait5(who),
         };
 
         static IEnumerable<(string number, string owner, string note, bool official, string[] reports)> Numbers4()

@@ -92,7 +92,8 @@ ELEVEN = {
 for alias, person in {"innphone": "inn", "hayoungdoor": "hayoung", "momdoor": "mom", "deskbank": "bank agent", "deskpolice": "police 112",
                       "desksiwoo": "siwoo", "deskarin": "arin", "momphone": "mom", "siwoophone": "siwoo", "clone": "doyun",
                       "falseschool": "fraud desk", "ryu": "detective", "ryuphone": "detective", "hayoungphone": "hayoung", "arinphone": "arin",
-                      "jang": "handler", "boothcha": "cha", "deskwoman": "fraud desk"}.items():
+                      "jang": "handler", "boothcha": "cha", "deskwoman": "fraud desk",
+                      "jangphone": "handler", "ohphone": "oh", "taeminphone": "taemin", "seophone": "seo"}.items():
     for lang in ("", " (ko)"):
         ELEVEN[f"Story: {alias}{lang}"] = ELEVEN[f"Story: {person}{lang}"]
 
@@ -101,7 +102,7 @@ for alias, person in {"innphone": "inn", "hayoungdoor": "hayoung", "momdoor": "m
 ROOMS = {"oh": (0.9, 0.16), "taemin": (0.9, 0.14), "seo": (0.12, 0.06), "lee": (1.2, 0.14), "jang": (0.35, 0.1), "boothcha": (0.35, 0.12), "deskwoman": (0.35, 0.2)}
 KITCHEN = (0.28, 0.12)
 OVER_PHONE = {"cha", "innphone", "deskbank", "deskpolice", "desksiwoo", "deskarin", "desk119", "momphone", "siwoophone", "clone", "teacher", "falseschool",
-              "ryuphone", "hayoungphone", "arinphone", "baekphone"}
+              "ryuphone", "hayoungphone", "arinphone", "baekphone", "ohphone", "seophone"}
 BEHIND_DOOR = {"momdoor", "hayoungdoor"}
 
 
@@ -195,6 +196,43 @@ ALOUD = {
     "room 304? I hadn't": ("room three oh four? I hadn't", None),
     "304호는 어떻게 알았어": (None, "삼백사 호는 어떻게 알았어"),
     "로마모텔 305호": (None, "로마모텔 삼백오 호"),
+    # Chapters 5 and 6.
+    "집에 5만": (None, "집에 오만"),
+    "내가 7번이야. 9월": (None, "내가 칠 번이야. 구월"),
+    "말해도 2번이": (None, "말해도 이 번이"),
+    "2번은 우리": (None, "이 번은 우리"),
+    "2번이 누군데": (None, "이 번이 누군데"),
+    "7번이요?": (None, "칠 번이요?"),
+    "11월 3일": (None, "십일월 삼 일"),
+    "10월에 학교": (None, "시월에 학교"),
+    "11시 47분": (None, "열한 시 사십칠 분"),
+    "없어. 2년 동안": (None, "없어. 이 년 동안"),
+    "2년이다. 그런데": (None, "이 년이다. 그런데"),
+    "듣는 데 2년": (None, "듣는 데 이 년"),
+    "2년을 그냥": (None, "이 년을 그냥"),
+    "9시 반": (None, "아홉 시 반"),
+    "4분 전에": (None, "사 분 전에"),
+    "오늘 아침 7시 50분": (None, "오늘 아침 일곱 시 오십 분"),
+    "7시에 제가 말한": (None, "일곱 시에 제가 말한"),
+    "7시 5분": (None, "일곱 시 오 분"),
+    "30년": (None, "삼십 년"),
+    "그 30분은": (None, "그 삼십 분은"),
+    "Please ring 112. Tell": ("Please ring one one two. Tell", None),
+    "112에 전화하세요. 전부": (None, "일일이에 전화하세요. 전부"),
+    "20분이나": (None, "이십 분이나"),
+    "400만 원에 사": (None, "사백만 원에 사"),
+    "30분 동안 잘": (None, "삼십 분 동안 잘"),
+    "rang 112 and left": ("rang one one two and left", None),
+    "112에 전화하고 수화기": (None, "일일이에 전화하고 수화기"),
+    "11시 반부터": (None, "열한 시 반부터"),
+    "11개월": (None, "십일 개월"),
+    "30분 뒤": (None, "삼십 분 뒤"),
+    "두 번째네. 2년": (None, "두 번째네. 이 년"),
+    "6분 전에": (None, "육 분 전에"),
+    "8시 반": (None, "여덟 시 반"),
+    "11월에 세": (None, "십일월에 세"),
+    "1층으로": (None, "일 층으로"),
+    "And Roma Motel, room 305": ("And Roma Motel, room three oh five", None),
 }
 
 
@@ -271,6 +309,7 @@ def main():
     lines = json.load(open(os.path.join(HERE, "lines.json"), encoding="utf-8")) + room_lines()
     os.makedirs(OUT, exist_ok=True)
     manifest, made, kept, waiting, letters = {}, 0, 0, 0, 0
+    missing = set()
     with tempfile.TemporaryDirectory() as tmp:
         for item in lines:
             voice, text = item["voice"], item["text"]
@@ -286,8 +325,11 @@ def main():
             if os.path.exists(mp3):
                 kept += 1
             elif "--cost" in sys.argv or (who and "--room" not in sys.argv):
-                waiting += 1
-                letters += len(said)
+                # The same words by the same voice are made once.
+                if h not in missing:
+                    missing.add(h)
+                    waiting += 1
+                    letters += len(said)
                 continue
             else:
                 aiff, wav = os.path.join(tmp, "l.aiff"), os.path.join(tmp, "l.wav")

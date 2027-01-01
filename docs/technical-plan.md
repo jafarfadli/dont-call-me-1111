@@ -781,7 +781,7 @@ The mode the team compares in January with the Story (design and test plan: the 
 
 ## 17. The Story: "Payday"
 
-The title's **Story: Payday** row (`SceneFlow.StartStory`) opens the scene `Story.unity`. It is chapter 1 of a story game for Steam (chapter 2: 17.1, chapter 3: 17.2, chapter 4: 17.3), about 15 minutes in English and Korean, with the game's call-and-check gameplay on a phone (Chats, Contacts, Nuri Bank, CheckFirst): two calls (the second against a clock and decided by a favor earlier in the day), a recovery stage, a chaos meter that measures how alone the hero is, and a rewind at the end. It happens in four sets in 3D, in the game's toon and ink look, seen through Doyun's eyes.
+The title's **Story: Payday** row (`SceneFlow.StartStory`) opens the scene `Story.unity`. It is chapter 1 of a story game for Steam (chapter 2: 17.1, chapter 3: 17.2, chapter 4: 17.3, chapter 5: 17.4, chapter 6, the last: 17.5), about 15 minutes in English and Korean, with the game's call-and-check gameplay on a phone (Chats, Contacts, Nuri Bank, CheckFirst): two calls (the second against a clock and decided by a favor earlier in the day), a recovery stage, a chaos meter that measures how alone the hero is, and a rewind at the end. It happens in four sets in 3D, in the game's toon and ink look, seen through Doyun's eyes.
 
 **The stage.** One scene holds the sets on the same spot and shows one at a time: the family's kitchen (06:40, and 23:40 at night seen from the bedroom's sliding door), the juice plant (09:10, and 16:50 with a low sun), its break room (12:30) and the bus (19:00, the city passing outside). `StoryStage` switches them with that hour's light, sky and objects, and runs what moves (the bottles on the line, the city, the TV, Dad's watch, the bus's sway). `StoryCamera` cuts, turns, moves and shakes; the player can drag to look around within a limit, and the view turns back to whoever speaks. A person is framed with the face in the upper third (`StoryCamera.See`: it looks a little below the face, by a fifth of the distance), so that the hands and what they hold stay above the box with the words. The people are 3D figures in the same ink look (`StoryActor`): they breathe, shift their weight and blink, their mouths move while their line plays, and their heads follow the player's eyes and glance aside now and then. Nobody is simply there from one moment to the next: they walk in from a door or from their work, with their steps heard (`StoryDirector.Enter`, `StoryActor.Footfall`), or have been in the picture from the start and turn round, and they leave when the view has turned away; one who does not know of the player looks at something else (`StoryActor.Appear`'s `watching`: Mom and the table at night). They are made by code (`Tools/ArtGen/README.md`, People), and `DCM_Toon` has values for them: `_PartIds` draws an ink line round every numbered piece of one mesh, `_ShadowLift` reads the shadow a little in front of the face, `_LightLimit` keeps a lamp from burning the skin out, `_ShadeFloor` lets half of the light through where a face lies in shadow (a hard shadow across a face reads as a stain), and a little light of their own keeps faces readable at night. The portraits on the phone and in the speech box are drawn from 3D figures of the same kind (`Tools/ArtGen/portrait_art.py`). Things to pick up are outlined until they are clicked (`StoryProp`).
 
@@ -860,10 +860,52 @@ The ring wants Doyun himself, for one evening, on the telephone. In chapter 3 hi
 
 **The sets** are two more: the call floor (`blender/story_floor.py`), at work and cleared out (`StoryPlace.Floor`, `FloorEmpty`), and the lane before it (`blender/story_street.py`), at dusk and at night with the van (`Street`, `StreetNight`). The bus has an hour of its own between its afternoon and its night (`BusDusk`). `StoryStage.Floor.cs` moves the people in the booths and the van. New figures: Jang, booth five on a chair that turns, three callers seen from behind (`figures_floor.py`), and Arin waiting in the lane (`arin_out`).
 
-**Shared code it changed:** the speech box steps aside for a card (`StoryBox.SetAside`), the phone can be away (`PhoneController.Away`: no Tab, no button, no hint), the start card has four tabs, and `Say` takes the body a voice belongs to when the two have different names.
+**Shared code it changed:** the speech box steps aside for a card (`StoryBox.SetAside`), the phone can be away (`PhoneController.Away`: no Tab, no button, no hint), the start card has a tab for every chapter, and `Say` takes the body a voice belongs to when the two have different names.
 
 **Results:** `story4-<start time>.json`, `prototype: story-ch4`. For tests: `StoryPast.ForceThird`, `StoryDirector.ChapterNow = 4`; the play robot has five ways through it (`story4`, `PlayRobot.Story4.cs`: `warm`, `script`, `truth`, `boy`, `right`), the random tester `monkey:story4`.
 
 **Voices:** cast, not recorded yet (`voices.py --cost` counts what is missing). Until then its lines are text, and the robot reports them as `NO VOICE`.
 
-**Not decided yet:** chapters 5 and 6 in detail. Chapter 5 begins at 21:20, in the lane.
+### 17.4 Chapter 5: "Source 7" (built 2027-01-01)
+
+Somebody who knows Doyun has been telling the ring about him. Until now he was the one who was worked on; here he sets a trap himself. About 20 minutes, English and Korean. The case is how such a ring comes by what it knows: people are paid a little for a name and a worry. What it teaches: write down who knew what, and when; tell each suspect something different and see which of them comes back; go to the police before they come to you. (This file is public and the January tests ask testers whom they suspect, so neither this section nor the next says who it was. The scripts do.)
+
+**What it takes from chapter 4.** `StoryPast.Of(4)`, or `UsualFourth`. What happened after 21:20 has not happened; what he carried out under his coat, whom he warned, what Arin understood and the money that was lost are kept. Chaos begins at 40, a little more or less for those things.
+
+**Beats** (`StoryDirector.Chapter5.cs`, `.Chapter5.Trap.cs`; the calls and the list of suspects in `StoryContent.Chapter5.cs`):
+
+- **21:20, the lane, one minute** with the van still there: his keys with Arin's tracker among the boxes, the number plate, or a question to Jang. Then whether somebody should sit with Mom at thirteen minutes to midnight, and whether he rings Detective Ryu before the detective finds the lease.
+- **21:40, the plant at night.** Manager Oh is at the stocktake. How much he is told decides how he helps. Then the board (`StoryBoard`): the back of the red letter as a table of who knew what. A cell takes a tick or a cross, one cross strikes a person out, and two names stay.
+- **Half an hour** (`Errands`, 30 minutes): Hayoung, Mom (and what they agree on for a voice on the telephone), Arin, Mr. Baek, and what he brought from the fourth floor. They do not all fit.
+- **22:20, two gates.** He tells each of the two a different place where the proof lies: his locker at the plant, the rice box at home, or a letterbox in the lane. The same place for both proves nothing.
+- **22:31, Jang rings** and names a place. What is asked and how long he is kept talking counts (`heard`).
+- **22:40, the catch,** in the dark, at whichever place was chosen. Light at once, or listen first; then three denials, and each has one answer that nobody can talk his way round. Whether he tells everything or half of it counts from here on.
+- **23:00, a locker; 23:14, headlights; 23:41, a call.** Whom Doyun believes, and who drives whom to the police. At 23:47 he knows what the hour means. The watch goes back to 23:10, where chapter 6 starts.
+
+**The sets** are old ones at other hours, above all the break room at night with its lamp on and in the dark (`BreakNight`, `BreakDark`). The new figures are people met before, in other poses.
+
+**Results:** `story5-<start time>.json`, `prototype: story-ch5`. For tests: `StoryPast.ForceFourth`, `StoryDirector.ChapterNow = 5`; the play robot has five ways (`story5`, `PlayRobot.Story5.cs`: `quiet`, `same`, `home`, `empty`, `lane`), the random tester `monkey:story5`.
+
+### 17.5 Chapter 6: "The Teacher" (built 2027-01-01)
+
+The last one: 23:10 to 23:48, about 20 minutes, English and Korean, and no rewind. The night goes on past 23:47. The case is what a signature and a recorded voice are worth to such a ring, and how politely both can be asked for. What it teaches: read what lies under the sheet you sign; an agreement with your family to hang up and ring back; never go anywhere like that without one person who knows where; and that "help me" is the one thing no card of theirs has an answer to.
+
+**What it takes from chapter 5.** `StoryPast.Of(5)`, or `UsualFifth`. Chaos begins at 45, less for everybody who knows.
+
+**Beats** (`StoryDirector.Chapter6.cs`, `.Chapter6.Chair.cs`; its texts in `StoryContent.Chapter6.cs`):
+
+- **23:10, four minutes** for things that take one or two (`Errands`): a witness out by the back door, a rule for Mom, a line to the detective that stays open, the proof into Oh's lunch box, a message to Arin.
+- **23:17, the way.** What he says decides how much he is trusted, on a card like the ones of chapter 4, which he writes himself this time. Four things to look at (`LookAround`), and each is a question he can ask later.
+- **23:32, a room with lamps on.** Eight minutes to look round: papers, a shelf, a desk, a clock, a door one could overlook. What he has seen becomes an answer later.
+- **23:40, the low chair.** Three rounds. Accusing closes the conversation, asking to be taught opens it; what is admitted is counted (`admitted`). Then sign or refuse, and at 23:47 his own voice rings his mother. What happens then comes from what was agreed, who sits with her, and whether he asks for help.
+- **The ends.** Whether somebody comes (`SomebodyComes`) and whether there is enough to hold anybody (`Proof`) are two questions, so there are three ends: an arrest, somebody who walks, and a signature. After the first two come Saturday evening at the restaurant he owed Arin, with the watch off his arm, and the fourth floor a year later, where the telephones now ring for people who need somebody to pick up. The end card of the other two has a button to go back to 23:40 (`FromTheChair`), with the patience and the chaos he had there.
+
+**The sets** are two more, with atlases of their own: the room with the lamps (`blender/story_centre.py`, `StoryPlace.Centre`) and the restaurant (`blender/story_pasta.py`, `Pasta`), and the call floor once more, a year on (`FloorYear`). `StoryStage.Night.cs` has their hours and lamps. In the year's last scene the path along the top makes room (`StoryBar.MakeRoomForTheYear`).
+
+**Shared code the two chapters changed:** the start card holds six chapters, an end card can have a second way on, figures keep a fixed `facing` when given one, a call can be hung up by the robot (`<call id>=hang`), and a chapter that is restarted or left forgets what an end card had set up (`ForceChair`).
+
+**The law in them** was looked up on 2027-01-01 and is said as carefully as a leaflet would: on loans made since 22 July 2025 an unregistered lender cannot claim interest, and a loan with threats or at more than 60% a year is void; new loans and accounts in one's name can be blocked at a bank; about everything else the game says to ring 1332, which is free.
+
+**Results:** `story6-<start time>.json`, `prototype: story-ch6`. For tests: `StoryPast.ForceFifth`, `StoryDirector.ChapterNow = 6`; the play robot has eleven ways (`story6`, `PlayRobot.Story6.cs`: `table`, `signed`, `fine`, `taemin`, `line`, `nobody`, `stop`, `asks`, `late`, `given`, `free`; those that do not end well take the button back to 23:40), the random tester `monkey:story6`.
+
+**Voices of both:** cast, not recorded yet. Nobody new speaks: everyone has the voice of the chapters before. `voices.py --room --cost` counts what is missing.

@@ -98,6 +98,17 @@ CAST = {
         face=dict(eye=(30, 100.5), eye_w=29.5, eye_h=10.8, tilt=1.4, iris=6.5, lid=0.14, fold=2.6, lash=2.6, brow_y=118, brow_in=11.0, brow_w=(2.4, 3.0, 2.3, 0.8), brow_arch=1.4,
                   worry=7.0, frown=0.8, nose_y=72.5, nose_w=5.4, mouth_y=47.5, mouth_w=11.5, smile=-2.0, lip="BA766E", blush=0.14, tired=1.0),
     ),
+    # The same student a year on, at her desk in a sage coat: she has slept, and she smiles.
+    "hayoungyear": dict(
+        height=1.62,
+        colours=dict(skin="EBC6AB", hair="2C2529", coat="7E9A86", lining="5B7263", hoodie="E6DCC8", rib="CFC3AC", cord="8C7A66", jeans="39415A",
+                     shoes="D9D3C6", sole="A89F92", button="4C5E52", frame="4A3F45", phone="2E2B33", glow="CFE6F4", tie="C98A54"),
+        clothes=dict(coat=dict(colour="coat", px=(0, 0, 768, 1024), window=(-0.27, 0.57, 0.54, 0.84)),
+                     hoodie=dict(colour="hoodie", px=(768, 0, 256, 480), window=(-0.11, 1.05, 0.22, 0.36))),
+        shine=0.16,
+        face=dict(eye=(30, 100.5), eye_w=29.5, eye_h=11.0, tilt=1.4, iris=6.5, lid=0.10, fold=2.6, lash=2.6, brow_y=118, brow_in=11.0, brow_w=(2.4, 3.0, 2.3, 0.8), brow_arch=2.2,
+                  nose_y=72.5, nose_w=5.4, mouth_y=47.5, mouth_w=12.5, smile=2.6, lip="C2766C", blush=0.26),
+    ),
     # A delivery rider, nineteen at most.
     "boy": dict(
         height=1.74,
@@ -129,6 +140,15 @@ CAST = {
         shine=0.16,
         face=dict(eye=(30, 101), eye_w=31, eye_h=12.6, tilt=1.4, iris=7.0, lash=3.0, lid=0.08, fold=2.8, brow_y=119, brow_in=12.0, brow_w=(2.8, 3.4, 2.6, 0.9), brow_arch=3.0,
                   worry=3.2, nose_y=72.5, nose_w=5.6, mouth_y=47.5, mouth_w=13.5, smile=1.2, lip="C9736B", blush=0.30),
+    ),
+    # Arin across a table, on a good evening: in her sweater, smiling with her eyes.
+    "arintable": dict(
+        height=1.64, like="arin",
+        colours=dict(skin="E9C1A0", hair="43302A", sweater="C99E6E", rib="B4895C", jeans="4E607E", boots="6A4634", sole="33241E", cup="F0E8D6", coffee="7A4A2A", nail="D98C84"),
+        clothes=dict(sweater=dict(colour="sweater", px=(0, 0, 1024, 1024), window=(-0.32, 0.22, 0.64, 0.64))),
+        shine=0.16,
+        face=dict(eye=(30, 101), eye_w=31, eye_h=11.4, tilt=1.8, iris=7.0, lash=3.0, lid=0.06, fold=2.8, brow_y=121, brow_in=12.5, brow_w=(2.4, 3.1, 2.5, 0.9), brow_arch=4.2,
+                  nose_y=72.5, nose_w=5.6, mouth_y=47.5, mouth_w=16.5, smile=4.4, lip="C9736B", blush=0.42),
     ),
     # Chapter 3. Ms. Seo at the wheel, the same face and bob as her portrait: a navy wool jacket over a cream blouse.
     "seoseat": dict(
@@ -218,12 +238,39 @@ CAST = {
                      chair="4A4E58", chairdark="2C2E35", paper="F2EEE0", pen="2E4A7A", brick="9C5347", cord="DAD6CC"),
         clothes={}, shine=0.16,
     ),
+    # Taemin again, in the winter, the night it comes out (figures_taemin.py): the same face without its grin, worried and tired.
+    "taeminout": dict(
+        height=1.77, like="taemin",
+        colours=dict(skin="E0B18C", hair="6E452E", jacket="2B3752", trim="1F283D", hoodie="93959B", rib="7A7C83", cord="E2DED4", zip="A9ACAE", trousers="4E515C",
+                     shoes="5B4030", sole="2A2420", phone="24232A", screen="15171F"),
+        clothes={}, shine=0.20,
+        face=dict(eye=(31, 103), eye_w=29.5, eye_h=10.4, tilt=2.4, iris=6.2, lid=0.10, fold=2.6, brow_y=120, brow_in=11.5, brow_w=(3.0, 4.0, 2.9, 0.9), brow_arch=2.6, worry=4.6,
+                  frown=0.2, nose_y=73, mouth_y=48, mouth_w=16.0, smile=0.2, blush=0.16, tired=0.65),
+    ),
+    "taeminseat": dict(
+        height=1.77, like="taemin",
+        colours=dict(skin="E0B18C", hair="6E452E", jacket="2B3752", trim="1F283D", hoodie="93959B", rib="7A7C83", cord="E2DED4", zip="A9ACAE", trousers="4E515C",
+                     shoes="5B4030", sole="2A2420"),
+        clothes={}, shine=0.20,
+        face=dict(eye=(31, 103), eye_w=29.5, eye_h=10.4, tilt=2.4, iris=6.2, lid=0.10, fold=2.6, brow_y=120, brow_in=11.5, brow_w=(3.0, 4.0, 2.9, 0.9), brow_arch=2.6, worry=4.6,
+                  frown=0.2, nose_y=73, mouth_y=48, mouth_w=16.0, smile=0.2, blush=0.16, tired=0.65),
+    ),
 }
 
 
+# Ms. Seo out of her car: the same face (the very dict), skin, hair and strands as at the wheel; her clothes are flat colours.
+_SEO = CAST["seoseat"]
+for _key, _colours in (
+        ("seostand", dict(coat="33415F", trim="293450", blouse="E7D9C6", pearl="F2ECE0", slacks="353340", shoes="5A3A2A", sole="2A1D1A", scarf="9C4A42", knit="7E3934", bag="7A5034",
+                          bagtrim="5C3A28", clasp="C9A75C", key="B9BDC0", fob="26252A", watch="6B4332", dial="EDE6D4", metal="C9A75C", button="1F2638")),
+        ("seochair", dict(cardigan="3F5A47", rib="314738", blouse="E7D9C6", pearl="F2ECE0", slacks="353340", shoes="5A3A2A", sole="2A1D1A", watch="6B4332", dial="EDE6D4",
+                          metal="C9A75C", button="C9B79A", book="6A3F38", paper="F2ECDD", scrawl="4A4652", pen="2E3A5C"))):
+    CAST[_key] = dict(height=1.64, like="seoseat", colours=dict(skin=_SEO["colours"]["skin"], hair=_SEO["colours"]["hair"], **_colours), clothes={}, shine=_SEO["shine"], face=_SEO["face"])
+
+
 # Figures that wear somebody else's picture.
-WEARS = {"mom_down": "mom", "arin_door": "arin", "arin_out": "arin", "mom_seat": "momseat", "arin_seat": "arinseat", "seo_seat": "seoseat", "siwoo_out": "siwooout",
-         "cha_seat": "chaseat"}
+WEARS = {"hayoung_year": "hayoungyear", "mom_down": "mom", "arin_door": "arin", "arin_out": "arin", "mom_seat": "momseat", "arin_seat": "arinseat", "arin_table": "arintable", "seo_seat": "seoseat", "seo_stand": "seostand", "seo_chair": "seochair", "siwoo_out": "siwooout",
+         "cha_seat": "chaseat", "taemin_out": "taeminout", "taemin_seat": "taeminseat"}
 
 
 def colour_uv(key, name):

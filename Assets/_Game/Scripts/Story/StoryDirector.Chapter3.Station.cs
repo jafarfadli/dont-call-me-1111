@@ -300,6 +300,8 @@ namespace DontCallMe.Story
             var ev = stage.View;
             yield return Beat(5, StoryPlace.Night, "eye_room", "table", () =>
             {
+                // It is on his wrist.
+                stage.Find("PROP_Watch").gameObject.SetActive(false);
                 music.Stop(2.5f);
                 stage.Actor("mom").Appear(stage.Mark("mom"), true);
                 stage.Actor("siwoo").Appear(stage.Mark("siwoo"), true);

@@ -60,6 +60,7 @@ namespace DontCallMe.UI
             path.Clear();
             nodes.Clear();
             path.EnableInClassList("story-path--long", beats.Count > 6);
+            path.RemoveFromClassList("story-path--aside");
             foreach (var (time, label) in beats)
             {
                 var node = UIKit.Div("story-path__node");
@@ -72,6 +73,13 @@ namespace DontCallMe.UI
             }
             path.Query().ForEach(e => e.pickingMode = PickingMode.Ignore);
             SetBeat(at);
+        }
+
+        /// <summary>A date with its year takes more room: the path moves aside and keeps only the hours.</summary>
+        public void MakeRoomForTheYear()
+        {
+            path.AddToClassList("story-path--long");
+            path.AddToClassList("story-path--aside");
         }
 
         int at;
@@ -488,7 +496,7 @@ namespace DontCallMe.UI
             var box = UIKit.Div("modal__box", "paper", "story-card");
             box.Add(UIKit.Text(Loc.T("STORY"), "section"));
             var list = UIKit.Div("story-chapters");
-            foreach (var (number, title) in new[] { (1, Loc.T("Payday")), (2, Loc.T("Stay on the line")), (3, Loc.T("Hyung, it's me")), (4, Loc.T("The other side")) })
+            foreach (var (number, title) in new[] { (1, Loc.T("Payday")), (2, Loc.T("Stay on the line")), (3, Loc.T("Hyung, it's me")), (4, Loc.T("The other side")), (5, Loc.T("Source 7")), (6, Loc.T("The Teacher")) })
             {
                 var row = new Button(() =>
                 {
@@ -533,6 +541,10 @@ namespace DontCallMe.UI
                                : Loc.T("Half past twelve, on the same Friday. Better after chapter 2: what you do there comes back here."),
                 4 => played(3) ? Loc.T("Half past four, on the same Friday. It goes on from how your chapter 3 ended.")
                                : Loc.T("Half past four, on the same Friday. Better after chapter 3: what you do there comes back here."),
+                5 => played(4) ? Loc.T("Twenty past nine in the evening, on the same Friday. It goes on from how your chapter 4 ended.")
+                               : Loc.T("Twenty past nine in the evening, on the same Friday. Better after chapter 4: what you do there comes back here."),
+                6 => played(5) ? Loc.T("Ten past eleven at night, on the same Friday. The last chapter. It goes on from how your chapter 5 ended.")
+                               : Loc.T("Ten past eleven at night, on the same Friday. The last chapter, and better after the others: what you do there comes back here."),
                 _ => Loc.T("Doyun is 25 and the only one bringing money home. Today is payday."),
             });
             note.text = Loc.T(chapter == 1 ? "About 15 minutes, with sound." : "About 20 minutes, with sound.");
@@ -547,7 +559,8 @@ namespace DontCallMe.UI
         /// <param name="stats">How the day went: each with what it was, how it ended and why.</param>
         /// <param name="next">Goes on to the next chapter; null when there is none yet.</param>
         /// <param name="number">The next chapter's.</param>
-        public StoryEndCard(string chapter, string title, string words, IReadOnlyList<(string label, string value, string why)> stats, Func<bool> save, Action again, Action menu, Action next = null, int number = 2)
+        /// <param name="back">Goes back to one place in this chapter, and what its button says; null when there is none.</param>
+        public StoryEndCard(string chapter, string title, string words, IReadOnlyList<(string label, string value, string why)> stats, Func<bool> save, Action again, Action menu, Action next = null, int number = 2, (string text, Action act)? back = null)
         {
             Root = UIKit.Div("modal");
             var box = UIKit.Div("modal__box", "paper", "story-card", "story-end");
@@ -567,7 +580,9 @@ namespace DontCallMe.UI
             var buttons = UIKit.Div("modal__buttons");
             buttons.Add(UIKit.Btn(Loc.T("Main menu"), menu));
             buttons.Add(UIKit.SaveBtn(Loc.T("Save results"), save, "btn--blue"));
-            buttons.Add(UIKit.Btn(Loc.T("Play again"), again, next == null ? "btn--green" : null));
+            buttons.Add(UIKit.Btn(Loc.T("Play again"), again, next == null && back == null ? "btn--green" : null));
+            if (back is var (text, act))
+                buttons.Add(UIKit.Btn(text, act, "btn--green"));
             if (next != null)
                 buttons.Add(UIKit.Btn(Loc.F("Chapter {0}", number), next, "btn--green"));
             box.Add(buttons);

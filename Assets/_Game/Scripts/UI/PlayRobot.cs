@@ -192,6 +192,12 @@ namespace DontCallMe.UI
                     case "story4":
                         yield return Story4(a[1]);
                         break;
+                    case "story5":
+                        yield return Story5(a[1]);
+                        break;
+                    case "story6":
+                        yield return Story6(a[1]);
+                        break;
                     case "film":
                         yield return Film(a[1] == "night" ? "night_" + (a.Contains("alone") ? "alone" : a.Contains("sensed") ? "sensed" : "told") : a[1], a.Contains("music"));
                         break;

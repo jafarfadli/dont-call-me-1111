@@ -1,0 +1,16 @@
+{
+ "file": "car_arrives.wav",
+ "made_by": "Tools/Audio/lamp_sounds.py",
+ "note": "35.2-41.6 s and a door at 54.9 s, below 2.6 kHz (heard through a window)",
+ "license": "cc0",
+ "sources": [
+  {
+   "title": "AMBTown_Van arrives on street parks doors loads drives off_thaighaudio_2025",
+   "creator": "thaighaudio",
+   "license": "cc0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+   "foreign_landing_url": "https://freesound.org/people/thaighaudio/sounds/835091"
+  }
+ ],
+ "length_ms": 9400
+}

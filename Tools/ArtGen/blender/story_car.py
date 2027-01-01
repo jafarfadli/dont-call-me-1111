@@ -4,6 +4,8 @@ by story_sets.py:
 
 +X is the front of the car, the driver sits on the left (+Y). What the game moves by name: WHEEL_Car (turns about its
 own +Z, which runs back up the steering column), FRESH_Leaf (swings from the thread's top), SecondPhone_Screen.
+NIGHT_ is the same car late on a snowy night: the instruments and the map lit, a blanket on the back seat, which is then
+free of her papers (DAY_File_Folders, DAY_Leaflets). The views outside get their night pictures from the game.
 """
 import math
 
@@ -196,13 +198,14 @@ def files(root):
     st.ring("File_Pull", g, (0.102, 0, 0.055), 0.022, 0.005, "M_Metal_Chrome", turn="x")
     sheet("File_Debt", g, "debt", 0.20, (0.103, 0, 0.262), (0, 0, 90))
     sheet("File_Clients", g, "clients", 0.20, (0.103, 0, 0.155), (0, 0, 90))
-    f = group("File_Folders", g, (0.02, -0.27, 0), (0, 0, 12))
+    f = group("DAY_File_Folders", g, (0.02, -0.27, 0), (0, 0, 12))
     for i, mat in enumerate(("M_Kraft", "M_St_CarKnit2", "M_Kraft")):
         box("Folder%d" % i, (0.31, 0.23, 0.016), (0.004 * i, -0.006 * i, 0.012 + i * 0.019), mat, f, rot=(0, 0, i * 4 - 4), bev=0.004)
     lying("Folder_Tab", f, "tab", 0.15, (0.03, 0, 0.06), 90)
     # A fan of her centre's leaflets beside them.
+    fan = group("DAY_Leaflets", root)
     for i, (dy, spin) in enumerate(((0.0, 118), (-0.045, 98), (-0.085, 76))):
-        lying("Leaflet%d" % i, root, "leaflet", 0.11, (-0.655 - 0.012 * i, 0.085 + dy * 0.8, 0.481 + 0.002 * i), spin, "M_St_CarSignsPaper")
+        lying("Leaflet%d" % i, fan, "leaflet", 0.11, (-0.655 - 0.012 * i, 0.085 + dy * 0.8, 0.481 + 0.002 * i), spin, "M_St_CarSignsPaper")
 
 
 # ---------------------------------------------------------------- the dashboard and the console
@@ -382,6 +385,23 @@ def overhead(root):
         cable("Leaf_Vein%d" % s, [(-0.0035, 0, -0.074), (-0.0035, s * 0.022, -0.104)], 0.0007, "M_St_CarWood", f, res=1, bevel_res=0)
 
 
+def late(root):
+    """What the night adds: lit faces 3 mm before the dark ones, and a folded blanket."""
+    def glowing(name, parent, w, h, pos, v0, v1):
+        card(name, parent, w, h, pos, (0, 0, -90), "M_St_CarGlowNight", (0.0, v0, 1.0, v1))
+    # In the dashboard's own groups: the cluster's and the turned centre screen's.
+    cl = group("NIGHT_Cluster", bpy.data.objects["Cluster"])
+    glowing("Cluster_Glow", cl, 0.31, 0.31 / 3.2, (-0.007, 0, 0.001), 1 - 480 / 512, 1 - 320 / 512)
+    sc = group("NIGHT_Nav", bpy.data.objects["Centre_Screen"])
+    glowing("Nav_Glow", sc, 0.196, 0.196 / 1.6, (-0.0075, 0, 0.067), 1 - 320 / 512, 1.0)
+    # The blanket, folded in three, on the back seat beside whoever sits in the middle.
+    g = group("NIGHT_Blanket", root, (-0.70, -0.47, 0.42), (0, 0, 4))
+    for i in range(3):
+        st.soft("Blanket_Fold%d" % i, (0.30 - i * 0.012, 0.36 - i * 0.015, 0.042), 0.25, (0.004 * i, 0, 0.022 + i * 0.038), "M_St_CarBlanket", g)
+    for i, y in enumerate((-0.085, -0.05)):
+        box("Blanket_Stripe%d" % i, (0.25, 0.018, 0.004), (0.008, y, 0.1215), "M_St_CarLining", g, bev=0.001)
+
+
 def outside(root):
     g = group("Car_Outside", root)
     road = plane("Car_Road", 14.0, 7.0, (5.0, 0, 0.9), "M_St_CarRoad", g, rot=(90, 0, -90))
@@ -408,10 +428,12 @@ def build(root):
     coupons(root)
     lanyard(root)
     overhead(root)
+    late(root)
     outside(root)
     for n, p in {"eye_car": (0.02, -0.38, 1.10), "car": (0.76, 0.29, 0.93), "seo_car": (0.0, 0.38, 0.0), "car_road": (3.0, -0.3, 1.0),
                  "car_seo": (0.02, 0.38, 1.12), "car_coupons": (0.52, -0.655, 0.352), "car_phone": (0.243, -0.012, 0.52),
-                 "car_files": (-0.69, 0.24, 0.63), "car_window": (0.55, -1.4, 0.98), "eye_car_back": (0.0, -0.20, 1.16)}.items():
+                 "car_files": (-0.69, 0.24, 0.63), "car_window": (0.55, -1.4, 0.98), "eye_car_back": (0.0, -0.20, 1.16),
+                 "back_car": (-0.80, -0.09, 0.0), "eye_back_car": (0.02, -0.19, 1.14)}.items():
         st.mark(root, n, p)
 
 
@@ -420,3 +442,9 @@ SHOTS = [("ahead", "eye_car", "car_road"), ("driver", "eye_car", "car"), ("seo",
          ("phone", "eye_car", "car_phone"), ("phone_close", (0.14, -0.14, 0.78), "car_phone"),
          ("files", "eye_car_back", "car_files"), ("card", (0.1, -0.2, 0.82), (-0.04, 0.0, 0.56)), ("window", "eye_car", "car_window"),
          ("wide", (-0.42, -0.1, 1.18), (0.7, 0.05, 0.78))]
+
+# The night's pictures outside, as the game puts them there.
+N = {"time": "NIGHT", "swap": {"M_St_CarRoad": "M_St_CarRoadNight", "M_St_CarCity": "M_St_CarCityNight"}}
+SHOTS += [("n_ahead", "eye_car", "car_road", N), ("n_driver", "eye_car", "car", N), ("n_seo", "eye_car", "car_seo", N), ("n_window", "eye_car", "car_window", N),
+          ("n_back", "eye_back_car", (-0.8, -0.09, 0.88), N), ("n_blanket", (-0.33, -0.12, 1.15), (-0.75, -0.4, 0.45), N), ("n_back_wide", (0.2, -0.3, 1.2), (-0.85, -0.2, 0.6), N),
+          ("n_dash", (-0.1, 0.05, 1.12), (0.7, 0.18, 0.82), N), ("n_mirror", (-0.72, -0.02, 1.15), (0.7, 0.1, 0.85), N)]

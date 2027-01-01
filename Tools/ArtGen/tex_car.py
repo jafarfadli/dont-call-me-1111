@@ -4,7 +4,8 @@ Usage (from the repository root):
     /Library/Frameworks/Python.framework/Versions/Current/bin/python3 Tools/ArtGen/tex_car.py
 
 Writes into Assets/_Game/Art/Story/Textures, and the atlas in English into Assets/StreamingAssets/Room. All names and
-numbers are fictional.
+numbers are fictional. The same two views are painted again for a snowy night (T_St_CarRoadNight, T_St_CarCityNight, the
+game swaps them), and what glows in the car then (T_St_CarGlowNight).
 """
 import math
 import os
@@ -25,6 +26,21 @@ CREAM = hexc("F1E6CC")
 RED, NAVY, TEAL, AMBER = hexc("B8432F"), hexc("2F4668"), hexc("4E7E7A"), hexc("E0A33A")
 
 english = False
+night = False
+NIGHT_BLUE = hexc("18233E")
+
+
+class Lit(tuple):
+    """A colour that gives light of its own: the night does not dim it."""
+
+
+def dim(c):
+    """A day colour under a winter night sky."""
+    return c if isinstance(c, Lit) or not night else mix(shade(c, 0.42), NIGHT_BLUE, 0.42)
+
+
+def lit(h):
+    return Lit(hexc(h))
 
 
 def T(ko, en):
@@ -58,6 +74,54 @@ def gradient(cv, x0, y0, x1, y1, stops, bands=28):
             if ta <= t <= tb:
                 c = mix(a, b, (t - ta) / max(tb - ta, 1e-6))
         cv.rect(x0, y0 + (y1 - y0) * i / bands, x1, y0 + (y1 - y0) * (i + 1) / bands + 1, fill=c)
+
+
+# ---------------------------------------------------------------- the light of the night
+
+def screen(a, xs, ys, mask, colour, k):
+    """Screens `colour` onto the pixels (xs, ys) of `a` where `mask`, `k` strong."""
+    part = a[ys, xs]
+    lifted = 255 - (255 - part) * (1 - np.array(colour, np.float64) / 255 * k)
+    a[ys, xs] = np.where(mask[..., None], lifted, part)
+
+
+def halo(a, cx, cy, r, colour, k=0.5):
+    """A lamp's halo in three flat bands; wraps sideways, so a tiled picture stays tiled."""
+    h, w = a.shape[:2]
+    for reach, part in ((1.0, 0.22), (0.62, 0.3), (0.34, 0.5)):
+        rr = r * reach
+        ys, xs = np.mgrid[int(max(0, cy - rr)):int(min(h, cy + rr + 1)), int(cx - rr):int(cx + rr + 1)]
+        if ys.size:
+            screen(a, xs % w, ys, (xs - cx) ** 2 + (ys - cy) ** 2 <= rr * rr, colour, part * k)
+
+
+def streak(a, cx, y0, length, width, colour, rng, k=0.55):
+    """A light lying on the wet road: short broken bars that thin out toward the viewer."""
+    h, w = a.shape[:2]
+    y = float(y0)
+    while y < min(h, y0 + length):
+        t = (y - y0) / length
+        half = max(1.0, width * (1 - 0.6 * t) * rng.uniform(0.45, 1.0) / 2)
+        tall = rng.uniform(3, 9)
+        x = cx + rng.uniform(-0.18, 0.18) * width
+        ys, xs = np.mgrid[int(y):int(min(h, y + tall)), int(x - half):int(x + half + 1)]
+        if ys.size:
+            screen(a, xs % w, ys, np.ones(xs.shape, bool), colour, k * (1 - 0.7 * t))
+        y += tall + rng.uniform(1, 6)
+
+
+def snowfall(a, n, sizes, rng, lamps=()):
+    """Flakes, brighter where a lamp catches them."""
+    h, w = a.shape[:2]
+    pts = [(rng.uniform(0, w), rng.uniform(0, h), rng.uniform(*sizes), 0.4) for _ in range(n)]
+    for lx, ly, r in lamps:
+        for _ in range(26):
+            ang, d = rng.uniform(0, 2 * math.pi), r * math.sqrt(rng.random())
+            pts.append((lx + d * math.cos(ang), ly + d * math.sin(ang), rng.uniform(*sizes), 0.8))
+    for x, y, r, k in pts:
+        ys, xs = np.mgrid[int(max(0, y - r)):int(min(h, y + r + 2)), int(x - r):int(x + r + 2)]
+        if ys.size:
+            screen(a, xs % w, ys, (xs - x) ** 2 + (ys - y) ** 2 <= r * r, (226, 234, 248), k)
 
 
 # ---------------------------------------------------------------- the printed atlas
@@ -265,7 +329,11 @@ def pt(x, y, z):
 
 
 def far(c, x):
-    """A colour paling into the winter air."""
+    """A colour paling into the winter air; at night, sinking into the falling snow."""
+    if night:
+        if isinstance(c, Lit):
+            return mix(c, hexc("3A4668"), min(0.5, max(0.0, (x - 30) / 260)))
+        return mix(dim(c), hexc("2B3656"), min(0.8, max(0.0, (x - 14) / 110)))
     return mix(c, HAZE, min(0.75, max(0.0, (x - 14) / 130)))
 
 
@@ -311,15 +379,25 @@ def block(cv, x0, x1, y, height, wall, rng, sign):
     while z < height - 1.2:
         xx = x0 + 0.6
         while xx < x1 - 1.6:
-            side(cv, y, xx, xx + 1.5, z, z + 1.3, hexc("7C93A6") if rng.random() < 0.75 else hexc("EBD9A4"), x0 < 45)
+            glass = hexc("7C93A6") if rng.random() < 0.75 else hexc("EBD9A4")
+            if night:
+                glass = lit("E8C880") if glass == hexc("EBD9A4") and int(xx * 7 + z * 3) % 2 else hexc("5A6E8A")
+            side(cv, y, xx, xx + 1.5, z, z + 1.3, glass, x0 < 45)
             xx += 2.3
         z += 2.6
+    # At night nearly every shutter is down and every sign dark.
+    open_ = night and int(x0) % 5 == 0
     side(cv, y, x0 + 0.3, x1 - 0.3, GROUND + 0.05, 2.0, hexc("5E5A60"))
     xx = x0 + 0.8
     while xx < x1 - 1.5:
-        side(cv, y, xx, xx + 1.1, GROUND + 0.15, 1.75, hexc("E8CF94"), x0 < 45)
+        pane = hexc("E8CF94") if not night else lit("E8C478") if open_ else hexc("8A929C")
+        side(cv, y, xx, xx + 1.1, GROUND + 0.15, 1.75, pane, x0 < 45)
         xx += 1.6
-    side(cv, y, x0 + 0.3, x1 - 0.3, 2.15, 2.95, sign)
+    side(cv, y, x0 + 0.3, x1 - 0.3, 2.15, 2.95, Lit(sign) if open_ else sign)
+    if night:
+        side(cv, y, x0, x1, height - 0.05, height + 0.16, lit("8E9CC0"), False)
+        if open_:
+            lamps.append(("shop", x0 + (x1 - x0) / 2, y, 1.1, (232, 196, 120)))
 
 
 def bus(cv, x, y, body, stripe, number, oncoming):
@@ -332,15 +410,18 @@ def bus(cv, x, y, body, stripe, number, oncoming):
         side(cv, inner, x + k * 1.7, x + k * 1.7 + 0.12, 1.45, 2.45, body, False)
     side(cv, inner, x, end, 0.75, 1.05, stripe, False)
     face(cv, x, y - w / 2, y + w / 2, 0.15, 3.0, body)
-    face(cv, x, y - w / 2 + 0.2, y + w / 2 - 0.2, 1.35, 2.4, hexc("34465C"))
+    face(cv, x, y - w / 2 + 0.2, y + w / 2 - 0.2, 1.35, 2.4, lit("8A8670") if night else hexc("34465C"))
     face(cv, x, y - w / 2, y + w / 2, 0.75, 1.0, stripe)
     face(cv, x, y - 0.7, y + 0.7, 2.52, 2.9, hexc("1C1C22"))
     cx, cy = pt(x, y, 2.71)
     cv.text((cx, cy), number, heavy(cv, max(9, int(0.34 * scale(x)))), hexc("F6C85A"), anchor="mm")
+    if night:
+        for s in (-1, 1):
+            lamps.append(("head" if oncoming else "tail", x, y + s * 0.95, 0.5, (255, 236, 180) if oncoming else (240, 66, 50)))
     for s in (-1, 1):
         cx, cy = pt(x, y + s * 0.95, 0.5)
         r = 0.14 * scale(x)
-        cv.ellipse(cx, cy, r, r * 0.8, fill=hexc("FFF0C0") if oncoming else hexc("E0483A"), outline=INK, width=1)
+        cv.ellipse(cx, cy, r, r * 0.8, fill=hexc("FFF0C0") if oncoming else hexc("FF5A44" if night else "E0483A"), outline=INK, width=1)
         face(cv, x, y + s * 0.75, y + s * 1.2, GROUND, 0.18, hexc("22222A"))
 
 
@@ -349,28 +430,43 @@ def car(cv, x, y, body):
     cv.poly([pt(x, y - 0.8, 0.65), pt(x, y + 0.8, 0.65), pt(x, y + 0.62, 1.12), pt(x, y - 0.62, 1.12)], fill=far(body, x), outline=INK, width=max(1, 30 / x))
     cv.poly([pt(x, y - 0.68, 0.7), pt(x, y + 0.68, 0.7), pt(x, y + 0.55, 1.04), pt(x, y - 0.55, 1.04)], fill=far(hexc("34465C"), x))
     for s in (-1, 1):
-        face(cv, x, y + s * 0.52, y + s * 0.82, 0.36, 0.52, hexc("D8443A"))
+        face(cv, x, y + s * 0.52, y + s * 0.82, 0.36, 0.52, lit("FF5440") if night else hexc("D8443A"))
+        if night:
+            lamps.append(("tail", x, y + s * 0.67, 0.44, (240, 66, 50)))
         face(cv, x, y + s * 0.55, y + s * 0.85, GROUND, -0.05, hexc("22222A"))
     face(cv, x, y - 0.26, y + 0.26, 0.14, 0.32, hexc("EDEBE2"))
 
 
-def road(w=ROAD_W, h=ROAD_H):
-    """A Seoul arterial on a grey-bright, dry afternoon in early December, seen from the car's own lane."""
+lamps = []          # what shines at night, as (kind, x, y, z, colour)
+
+
+def road(w=ROAD_W, h=ROAD_H, late=False):
+    """A Seoul arterial on a grey-bright, dry afternoon in early December, seen from the car's own lane. `late`: the same
+    at a quarter past eleven on a snowy night."""
+    global night
+    night = late
+    lamps.clear()
     rng = np.random.default_rng(31)
     cv = Canvas(w, h, ss=2, bg=hexc("C4CED6"))
     hy = pt(1000, 0, GROUND)[1]
-    gradient(cv, 0, 0, w, hy + 4, [(0, hexc("A9BCCE")), (0.6, hexc("D2D8DA")), (1, hexc("EAE4D6"))])
-    for k in range(9):
+    gradient(cv, 0, 0, w, hy + 4, [(0, hexc("121A30")), (0.6, hexc("222E4E")), (1, hexc("3C4668"))] if night
+             else [(0, hexc("A9BCCE")), (0.6, hexc("D2D8DA")), (1, hexc("EAE4D6"))])
+    for k in range(0 if night else 9):
         cv.ellipse(float(rng.uniform(0, w)), float(rng.uniform(20, hy * 0.6)), float(rng.uniform(90, 220)), float(rng.uniform(10, 24)), fill=hexc("D9DEDF"))
     # Far towers and a hill where the road runs out.
-    cv.ellipse(w * 0.62, hy + 40, 330, 90, fill=hexc("AAB6B8"))
+    cv.ellipse(w * 0.62, hy + 40, 330, 90, fill=hexc("1E2844" if night else "AAB6B8"))
     x = -20
     while x < w:
         bw = float(rng.uniform(26, 64))
         top = hy - float(rng.uniform(14, 80))
-        cv.rect(x, top, x + bw, hy + 2, fill=mix(hexc("A2AEB8"), hexc("BEBCB8"), float(rng.random())))
+        tone = float(rng.random())
+        cv.rect(x, top, x + bw, hy + 2, fill=mix(hexc("252E4C"), hexc("303858"), tone) if night else mix(hexc("A2AEB8"), hexc("BEBCB8"), tone))
+        if night:
+            for k in range(int(bw * (hy - top) / 520)):
+                wx, wy = x + 4 + (k * 23 + int(tone * 90)) % max(1, int(bw - 10)), top + 5 + (k * 17) % max(1, int(hy - top - 8))
+                cv.rect(wx, wy, wx + 3, wy + 3, fill=hexc("D8B878" if k % 3 else "8AA4C8"))
         x += bw + float(rng.uniform(0, 14))
-    cv.rect(0, hy, w, h, fill=hexc("B6B2AA"))
+    cv.rect(0, hy, w, h, fill=dim(hexc("B6B2AA")))
     # The ground: our lane, one to the right, the two of the median bus lanes, the other side, pavements.
     floor(cv, -8.0, 14.4, 1.3, 600, hexc("77767E"))
     floor(cv, -11.5, -8.0, 1.3, 600, hexc("B4ACA0"))
@@ -407,11 +503,12 @@ def road(w=ROAD_W, h=ROAD_H):
         for y in (-7.6, 4.9):
             cv.line([pt(x, y, GROUND), pt(x, y, 6.2)], far(hexc("6E7880"), x), 0.22 * scale(x))
         cv.line([pt(x, -7.6, 5.9), pt(x, 4.9, 5.9)], far(hexc("6E7880"), x), 0.14 * scale(x))
-        face(cv, x, -5.6, 1.8, 4.2, 6.4, hexc("2E6A54"))
+        face(cv, x, -5.6, 1.8, 4.2, 6.4, lit("2A5E50") if night else hexc("2E6A54"))
         cx, cy = pt(x, -1.9, 5.65)
-        cv.text((cx, cy), "영등포역", heavy(cv, int(0.95 * scale(x))), hexc("FFFDF2"), anchor="mm")
+        white = hexc("D4DCD8" if night else "FFFDF2")
+        cv.text((cx, cy), "영등포역", heavy(cv, int(0.95 * scale(x))), white, anchor="mm")
         cx, cy = pt(x, -1.9, 4.7)
-        cv.text((cx, cy), "Yeongdeungpo Stn. 1.2km", bold(cv, int(0.48 * scale(x))), hexc("FFFDF2"), anchor="mm")
+        cv.text((cx, cy), "Yeongdeungpo Stn. 1.2km", bold(cv, int(0.48 * scale(x))), white, anchor="mm")
 
     def lights():
         x = 24.0
@@ -420,6 +517,15 @@ def road(w=ROAD_W, h=ROAD_H):
         for y, c in ((-3.45, "5A3030"), (-3.9, "5A4A2A"), (-4.35, "5CE08A")):
             cx, cy = pt(x, y, 4.8)
             cv.ellipse(cx, cy, 0.17 * scale(x), 0.17 * scale(x), fill=hexc(c))
+        if night:
+            lamps.append(("signal", x, -4.35, 4.8, (92, 224, 138)))
+
+    def street_lamp(x, y):
+        s = 1 if y < 0 else -1
+        cv.line([pt(x, y, GROUND), pt(x, y, 5.7), pt(x, y + s * 1.3, 5.95)], far(hexc("4A5060"), x), max(1.0, 0.13 * scale(x)))
+        cx, cy = pt(x, y + s * 1.35, 5.9)
+        cv.ellipse(cx, cy, max(1.5, 0.28 * scale(x)), max(1.0, 0.13 * scale(x)), fill=far(lit("FFE6A8"), x))
+        lamps.append(("street", x, y + s * 1.35, 5.9, (255, 206, 130)))
     things.append((34.0, sign_board))
     things.append((24.0, lights))
     things.append((17.0, lambda: car(cv, 17.0, 0.0, hexc("DAD6CA"))))
@@ -428,9 +534,36 @@ def road(w=ROAD_W, h=ROAD_H):
     things.append((21.0, lambda: bus(cv, 21.0, -6.2, hexc("5E8A52"), hexc("E8E2CC"), "7612", False)))
     things.append((27.0, lambda: bus(cv, 27.0, 6.4, hexc("3F6A9E"), hexc("E8E2CC"), "260", True)))
     things.append((55.0, lambda: bus(cv, 55.0, 3.2, hexc("B8483A"), hexc("E8E2CC"), "9707", False)))
+    if night:
+        for i in range(8):
+            for y, dx in ((-8.4, 0.0), (14.7, 4.5)):
+                x = 13.0 + i * 11.0 + dx
+                things.append((x - 0.02, lambda a=x, b=y: street_lamp(a, b)))
     for _, draw in sorted(things, key=lambda t: -t[0]):
         draw()
-    return save(cv.result(), "T_St_CarRoad")
+    if not night:
+        return save(cv.result(), "T_St_CarRoad")
+    night = False
+    a = np.asarray(cv.result(), np.float64).copy()
+    more = np.random.default_rng(311)
+    caught = []
+    for kind, x, y, z, colour in sorted(lamps, key=lambda t: -t[1]):
+        px, py = pt(x, y, z)
+        k = (PX - EYE[0]) / (x - EYE[0]) / PW * ROAD_W
+        gx, gy = pt(x, y, GROUND)
+        if kind == "street":
+            halo(a, px, py, max(9, 1.25 * k), colour, 0.75)
+            streak(a, gx, gy, max(14, 2.6 * k), max(4, 0.5 * k), colour, more, 0.42)
+            if x < 45:
+                caught.append((px, py + 0.5 * k, 1.2 * k))
+        elif kind == "shop":
+            halo(a, px, py, max(8, 1.6 * k), colour, 0.35)
+            streak(a, gx, gy, max(10, 1.6 * k), max(5, 1.2 * k), colour, more, 0.3)
+        else:
+            halo(a, px, py, max(6, (0.62 if kind != "head" else 0.9) * k), colour, 0.7)
+            streak(a, gx, gy + 2, max(14, 2.2 * k), max(3, 0.28 * k), colour, more, 0.62)
+    snowfall(a, 850, (0.7, 2.2), more, caught)
+    return save(Image.fromarray(np.uint8(np.clip(a, 0, 255) + 0.5)), "T_St_CarRoadNight")
 
 
 # ---------------------------------------------------------------- the street past the side windows
@@ -439,11 +572,16 @@ SHOPS = [("국밥", "B8432F", "F2D9A0"), ("약국", "4E7E5A", "DCE8D8"), ("분�
          ("미용실", "6E4A6E", "E4D4DC"), ("안경", "2F4668", "D8DCE0"), ("빵집", "8A5A36", "F0DCB0"), ("문구", "4E7E7A", "E0E4CC"), ("치킨", "B86A26", "F2D08A")]
 
 
-def city(w=4096, h=1024):
-    """Shops by day, going past: a dry pavement, bare trees. Tiles sideways."""
+def city(w=4096, h=1024, late=False):
+    """Shops by day, going past: a dry pavement, bare trees. Tiles sideways. `late`: the same street on a snowy night, the
+    shutters down but for one shop in five."""
+    global night
+    night = late
+    more = np.random.default_rng(171)
+    shine, caught = [], []          # halos as (x, y, r, colour, strength), and where the snow is caught
     rng = np.random.default_rng(17)
     cv = Canvas(w, h, ss=1, bg=hexc("C4CED6"))
-    gradient(cv, 0, 0, w, h * 0.5, [(0, hexc("A6BACC")), (1, hexc("E6E2D6"))])
+    gradient(cv, 0, 0, w, h * 0.5, [(0, hexc("141C34")), (1, hexc("3A4466"))] if night else [(0, hexc("A6BACC")), (1, hexc("E6E2D6"))])
     walls = ["B09488", "C8B89C", "98A4AA", "C4A47E", "A8785E", "93A092", "D2C6AC"]
     x, i, joints = 0, 0, []
     while x < w - 10:
@@ -453,23 +591,40 @@ def city(w=4096, h=1024):
         name, col, inside = SHOPS[i % len(SHOPS)]
         wall = hexc(walls[(i * 3) % 7])
         top = h * float(rng.uniform(0.03, 0.2))
-        cv.rect(x, top, x + bw, h * 0.74, fill=wall, outline=INK, width=6)
-        cv.rect(x - 2, top - 12, x + bw + 2, top + 8, fill=shade(wall, 0.72), outline=INK, width=4)
+        open_ = night and name in ("약국", "국밥") and i < len(SHOPS)
+        cv.rect(x, top, x + bw, h * 0.74, fill=dim(wall), outline=INK, width=6)
+        cv.rect(x - 2, top - 12, x + bw + 2, top + 8, fill=dim(shade(wall, 0.72)), outline=INK, width=4)
+        if night:
+            cv.rect(x - 2, top - 22, x + bw + 2, top - 10, fill=hexc("B4C0DC"), outline=INK, width=3)
         for k in range(3):
             wx = x + bw * (0.1 + 0.3 * k)
-            cv.rect(wx, h * 0.17, wx + bw * 0.2, h * 0.29, fill=hexc("7E98AC") if rng.random() < 0.75 else hexc("EAD6A0"), outline=INK, width=5)
-            cv.line([(wx + bw * 0.1, h * 0.17), (wx + bw * 0.1, h * 0.29)], hexc("E8E2D2"), 6, caps=False)
-            cv.rect(wx - 6, h * 0.29, wx + bw * 0.2 + 6, h * 0.302, fill=hexc("E8E2D2"))
-        cv.rect(x + 16, h * 0.325, x + bw - 16, h * 0.435, fill=hexc(col), outline=INK, width=6)
-        cv.text((x + bw / 2, h * 0.38), name, heavy(cv, 84), hexc("FFF8E4"), anchor="mm")
-        cv.rect(x + 22, h * 0.46, x + bw - 22, h * 0.72, fill=hexc(inside), outline=INK, width=6)
+            glass = hexc("7E98AC") if rng.random() < 0.75 else hexc("EAD6A0")
+            if night:
+                glass = hexc("EBC67C") if glass == hexc("EAD6A0") and (i + k) % 2 == 0 else hexc("26324E")
+            cv.rect(wx, h * 0.17, wx + bw * 0.2, h * 0.29, fill=glass, outline=INK, width=5)
+            cv.line([(wx + bw * 0.1, h * 0.17), (wx + bw * 0.1, h * 0.29)], dim(hexc("E8E2D2")), 6, caps=False)
+            cv.rect(wx - 6, h * 0.29, wx + bw * 0.2 + 6, h * 0.302, fill=dim(hexc("E8E2D2")))
+        cv.rect(x + 16, h * 0.325, x + bw - 16, h * 0.435, fill=hexc(col) if open_ else dim(hexc(col)), outline=INK, width=6)
+        cv.text((x + bw / 2, h * 0.38), name, heavy(cv, 84), hexc("FFF8E4") if open_ or not night else hexc("6E7894"), anchor="mm")
+        shut = night and not open_
+        cv.rect(x + 22, h * 0.46, x + bw - 22, h * 0.72, fill=hexc("434C66") if shut else hexc(inside), outline=INK, width=6)
         for k in (1, 2):
             kx = x + 22 + (bw - 44) * k / 3
-            cv.line([(kx, h * 0.46), (kx, h * 0.72)], hexc("6E5444"), 10, caps=False)
+            if not shut:
+                cv.line([(kx, h * 0.46), (kx, h * 0.72)], hexc("6E5444"), 10, caps=False)
         for k in range(9):
             gx = x + 50 + float(rng.uniform(0, bw - 120))
             gy = h * float(rng.uniform(0.58, 0.68))
-            cv.rect(gx, gy, gx + float(rng.uniform(16, 40)), h * 0.7, fill=mix(hexc(col), hexc(inside), float(rng.uniform(0.2, 0.7))))
+            box_w, tone = float(rng.uniform(16, 40)), float(rng.uniform(0.2, 0.7))
+            if not shut:
+                cv.rect(gx, gy, gx + box_w, h * 0.7, fill=mix(hexc(col), hexc(inside), tone))
+        if shut:
+            # The rolled shutter's ribs.
+            for k in range(1, 11):
+                cv.line([(x + 28, h * (0.46 + k * 0.0237)), (x + bw - 28, h * (0.46 + k * 0.0237))], hexc("2C344C"), 5, caps=False)
+        if open_:
+            shine.append((x + bw / 2, h * 0.38, bw * 0.55, hexc(inside), 0.35))
+            shine.append((x + bw / 2, h * 0.6, bw * 0.62, hexc(inside), 0.35))
         # A striped awning on every other front.
         if i % 2 == 0:
             n = int((bw - 24) // 44)
@@ -477,26 +632,31 @@ def city(w=4096, h=1024):
             for k in range(n):
                 ax = x + 12 + k * step
                 stripe = hexc(col) if k % 2 else hexc("EDE4D0")
-                cv.poly([(ax, h * 0.445), (ax + step, h * 0.445), (ax + step, h * 0.497), (ax + step / 2, h * 0.515), (ax, h * 0.497)], fill=stripe, outline=INK, width=2)
+                cv.poly([(ax, h * 0.445), (ax + step, h * 0.445), (ax + step, h * 0.497), (ax + step / 2, h * 0.515), (ax, h * 0.497)], fill=stripe if open_ else dim(stripe), outline=INK, width=2)
+            if night:
+                cv.rect(x + 12, h * 0.437, x + bw - 12, h * 0.449, fill=hexc("B4C0DC"), outline=INK, width=2)
         joints.append(x)
         x += bw
         i += 1
-    cv.rect(0, h * 0.72, w, h * 0.81, fill=hexc("B8B0A4"))
+    cv.rect(0, h * 0.72, w, h * 0.81, fill=hexc("6C7796" if night else "B8B0A4"))
     cv.line([(0, h * 0.72), (w, h * 0.72)], INK, 5, caps=False)
     for k in range(32):
-        cv.line([(k * w / 32, h * 0.725), (k * w / 32 - 50, h * 0.808)], hexc("A49C90"), 4, caps=False)
-    cv.rect(0, h * 0.81, w, h * 0.835, fill=hexc("D8D4CA"), outline=INK, width=4)
-    cv.rect(0, h * 0.835, w, h, fill=hexc("76757E"))
-    cv.rect(0, h * 0.91, w, h * 0.918, fill=hexc("E6E2D6"))
+        cv.line([(k * w / 32, h * 0.725), (k * w / 32 - 50, h * 0.808)], hexc("5E6888" if night else "A49C90"), 4, caps=False)
+    cv.rect(0, h * 0.81, w, h * 0.835, fill=hexc("A8B4D0" if night else "D8D4CA"), outline=INK, width=4)
+    cv.rect(0, h * 0.835, w, h, fill=hexc("222A42" if night else "76757E"))
+    cv.rect(0, h * 0.91, w, h * 0.918, fill=dim(hexc("E6E2D6")))
     for k in range(9):
         px = float(rng.uniform(60, w - 60))
         coat = hexc(("3C4A6A", "8A5A4C", "4E6E5E", "B08A3E", "2E2E38")[k % 5])
+        if night and k % 3:
+            continue                    # few are still out
+        coat = dim(coat)
         cv.rect(px - 14, h * 0.69, px - 3, h * 0.765, fill=hexc("2A2832"))
         cv.rect(px + 3, h * 0.69, px + 14, h * 0.765, fill=hexc("2A2832"))
         cv.poly([(px - 20, h * 0.6), (px + 20, h * 0.6), (px + 27, h * 0.71), (px - 27, h * 0.71)], fill=coat, outline=INK, width=4)
-        cv.ellipse(px, h * 0.575, 19, 23, fill=hexc("E2B490"), outline=INK, width=3)
+        cv.ellipse(px, h * 0.575, 19, 23, fill=mix(hexc("E2B490"), NIGHT_BLUE, 0.35 if night else 0.0), outline=INK, width=3)
         cv.ellipse(px, h * 0.56, 21, 18, fill=hexc("2E2428") if k % 3 else coat)
-    bark = hexc("5A4A40")
+    bark = dim(hexc("5A4A40"))
     # The trees stand between two shops, clear of their names.
     for tx in joints[1::2] + [joints[0] + 4]:
         cv.line([(tx, h * 0.79), (tx, h * 0.14)], bark, 20)
@@ -506,8 +666,65 @@ def city(w=4096, h=1024):
             reach = (120 - j * 8) * float(rng.uniform(0.7, 1.15))
             cv.line([(tx, y), (tx + s * reach * 0.55, y - 34), (tx + s * reach, y - 92)], bark, 8)
             cv.line([(tx + s * reach * 0.55, y - 34), (tx + s * reach * 0.5, y - 84)], bark, 4)
-        cv.ellipse(tx, h * 0.792, 70, 11, fill=hexc("8A8074"), outline=INK, width=4)
-    return save(cv.result().resize((w // 2, h // 2), Image.LANCZOS), "T_St_CarCity")
+        cv.ellipse(tx, h * 0.792, 70, 11, fill=hexc("B4C0DC" if night else "8A8074"), outline=INK, width=4)
+    if not night:
+        return save(cv.result().resize((w // 2, h // 2), Image.LANCZOS), "T_St_CarCity")
+    night = False
+    # Street lamps at the kerb, every quarter of the picture.
+    for k in range(4):
+        lx = w * (k + 0.5) / 4 + 60
+        cv.line([(lx, h * 0.815), (lx, h * 0.1), (lx + 54, h * 0.085)], hexc("10141F"), 13)
+        cv.ellipse(lx + 62, h * 0.095, 34, 13, fill=hexc("FFE6A8"))
+        shine.append((lx + 62, h * 0.105, 190, (255, 206, 130), 0.72))
+        caught.append((lx + 62, h * 0.22, 150))
+    a = np.asarray(cv.result(), np.float64).copy()
+    for sx, sy, r, colour, k in shine:
+        halo(a, sx, sy, r, colour, k)
+    for sx, sy, r, colour, k in shine:
+        if k > 0.5 or sy > h * 0.3:                     # the lamps and the open shops lie on the wet road
+            streak(a, sx, h * 0.838, h * 0.16, 46 if k > 0.5 else r * 0.7, colour, more, 0.42)
+    for k in range(3):                                  # tail lights left standing at the kerb's side
+        streak(a, float(more.uniform(0, w)), h * 0.84, h * 0.13, 34, (232, 70, 52), more, 0.5)
+    snowfall(a, 2600, (1.4, 4.2), more, caught)
+    out = Image.fromarray(np.uint8(np.clip(a, 0, 255) + 0.5))
+    return save(out.resize((w // 2, h // 2), Image.LANCZOS), "T_St_CarCityNight")
+
+
+def glow():
+    """What gives light in the car at night, on one sheet: the map with nowhere named on it (the top 512 x 320) and the
+    instruments (below it, 512 x 160). No words, so one picture serves both languages."""
+    w, h = 512, 320
+    cv = Canvas(w, h, ss=2, bg=hexc("1E2A46"))
+    for x0, y0, x1, y1 in ((20, 70, 110, 160), (300, 90, 420, 150), (380, 200, 500, 300), (30, 220, 130, 300)):
+        cv.rect(x0, y0, x1, y1, fill=hexc("26345A"))
+    cv.ellipse(450, 104, 50, 30, fill=hexc("24463E"))
+    cv.line([(0, 268), (160, 238), (330, 258), (512, 222)], hexc("2C5476"), 26, caps=False)
+    for pts in ([(0, 190), (512, 190)], [(150, 0), (150, 320)], [(340, 0), (360, 320)], [(0, 78), (512, 58)]):
+        cv.line(pts, hexc("52648C"), 14, caps=False)
+    route = [(230, 320), (230, 192), (350, 190), (344, 66), (470, 61), (512, 60)]
+    cv.line(route, hexc("3C78C8"), 18)
+    cv.line(route, hexc("8CC8FF"), 9)
+    cv.poly([(230, 262), (212, 298), (230, 289), (248, 298)], fill=CREAM, outline=INK, width=3)
+    cv.rect(0, 0, w, 40, fill=hexc("121A2E"))
+    cv.text((18, 20), "23:15", heavy(cv, 28), CREAM, anchor="lm")
+    cv.text((w - 18, 20), "-7°C", bold(cv, 28), hexc("9CC4E0"), anchor="rm")
+    sheet_ = Image.new("RGB", (512, 512), (20, 22, 30))
+    sheet_.paste(cv.result(), (0, 0))
+    cv = Canvas(512, 160, ss=2, bg=hexc("10141E"))
+    for x, n, ang in ((130, "40", -150), (382, "2", -170)):
+        cv.ellipse(x, 82, 68, 68, fill=hexc("18233A"), outline=hexc("F0B45A"), width=5)
+        for k in range(11):
+            t = math.radians(-210 + k * 24)
+            cv.line([(x + 56 * math.cos(t), 82 + 52 * math.sin(t)), (x + 68 * math.cos(t), 82 + 62 * math.sin(t))], hexc("FFF0CC"), 3)
+        t = math.radians(ang)
+        cv.line([(x, 82), (x + 52 * math.cos(t), 82 + 52 * math.sin(t))], hexc("FF6A50"), 6)
+        cv.ellipse(x, 82, 10, 10, fill=hexc("F0B45A"))
+        cv.text((x, 120), n, bold(cv, 24), hexc("FFF0CC"), anchor="mm")
+    cv.rect(232, 56, 280, 100, fill=hexc("1E4A3C"))
+    cv.text((256, 78), "D", heavy(cv, 32), hexc("B8FFD0"), anchor="mm")
+    cv.text((256, 130), "-7°C", bold(cv, 22), hexc("B4DCF8"), anchor="mm")
+    sheet_.paste(cv.result(), (0, 320))
+    return save(sheet_, "T_St_CarGlowNight")
 
 
 def signs():
@@ -517,4 +734,4 @@ def signs():
 
 
 if __name__ == "__main__":
-    print("wrote", signs(), road(), city())
+    print("wrote", signs(), road(), city(), road(late=True), city(late=True), glow())

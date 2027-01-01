@@ -26,6 +26,10 @@
 /* The full screen button of a web page stands before it (FullScreen.Follow). */
 .dcm-root--framed .story-path { left: 396px; }
 
+/* The date has its year with it (StoryBar.MakeRoomForTheYear). */
+.story-path--aside { left: 388px; }
+.dcm-root--framed .story-path--aside { left: 454px; }
+
 .story-path__node {
     flex-direction: row;
     align-items: center;
@@ -589,17 +593,17 @@
 
 .modal__box.story-card { width: 960px; }
 
-/* the chapters to choose from */
+/* the chapters to choose from, in two rows of three */
 
-.story-chapters { flex-direction: row; margin: 10px -6px 12px -6px; }
+.story-chapters { flex-direction: row; flex-wrap: wrap; margin: 4px -6px 6px -6px; }
 
 .story-chapter {
     flex-grow: 1;
-    flex-basis: 0;
+    flex-basis: 30%;
     flex-direction: column;
     align-items: flex-start;
-    margin: 0 6px;
-    padding: 14px 20px 18px 20px;
+    margin: 6px;
+    padding: 10px 18px 13px 18px;
     border-width: 3px;
     border-color: rgba(59, 47, 47, 0.35);
     border-radius: 12px;
@@ -1233,4 +1237,122 @@
     color: #B5332A;
     -unity-text-align: middle-center;
     -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/DoHyeon-Regular.asset");
+}
+
+/* ---------------------------------------------------------------- chapter 5: who could have known, on all of the red letter's back */
+
+.story-letter.story-board { width: 1340px; padding: 50px 56px 26px 56px; }
+.story-letter.story-board.story-letter--in { rotate: -0.6deg; }
+.story-board .story-list__heading { margin-bottom: 4px; }
+.story-board .story-letter__hint { margin-top: 10px; }
+
+.story-board__row {
+    flex-direction: row;
+    align-items: center;
+    height: 62px;
+    border-top-width: 2px;
+    border-color: rgba(43, 36, 48, 0.16);
+}
+
+.story-board__row--head { height: 112px; align-items: flex-end; border-top-width: 0; }
+.story-board__row--at { background-color: rgba(247, 217, 139, 0.55); }
+.story-board__row--out { opacity: 0.55; }
+.story-board__name { width: 330px; height: 100%; justify-content: center; }
+
+.story-board__who {
+    margin-left: 14px;
+    font-size: 35px;
+    color: #2F3F5C;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
+}
+
+/* The line through a name, drawn from left to right. */
+.story-board__line {
+    position: absolute;
+    left: 4px;
+    top: 30px;
+    width: 0;
+    height: 5px;
+    border-radius: 3px;
+    background-color: #C0392B;
+    rotate: -1.4deg;
+    transition-property: width;
+    transition-duration: 0.35s;
+}
+
+.story-board__row--out .story-board__line { width: 270px; }
+
+.story-board__ring {
+    position: absolute;
+    left: -8px;
+    top: 2px;
+    width: 300px;
+    height: 56px;
+    border-width: 5px;
+    border-color: #C0392B;
+    border-radius: 28px;
+    rotate: -1.2deg;
+    opacity: 0;
+    scale: 1.25 1.25;
+    transition-property: opacity, scale;
+    transition-duration: 0.3s;
+    transition-delay: 0.3s;
+}
+
+.story-board__row--left .story-board__ring { opacity: 1; scale: 1 1; }
+
+.story-board__fact { width: 224px; align-items: center; padding-bottom: 8px; }
+
+.story-board__number {
+    width: 30px;
+    height: 30px;
+    font-size: 19px;
+    color: #FBF4E4;
+    background-color: #2F3F5C;
+    border-radius: 15px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/NanumGothic-ExtraBold.asset");
+}
+
+.story-board__what {
+    font-size: 30px;
+    color: #2B2430;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
+}
+
+.story-board__when {
+    margin-top: -4px;
+    font-size: 24px;
+    color: #6B5B4C;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
+}
+
+.story-board__cell {
+    width: 216px;
+    height: 50px;
+    margin: 0 4px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    border-width: 2px;
+    border-color: rgba(43, 36, 48, 0.22);
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+.story-board__cell:hover { background-color: rgba(255, 255, 255, 0.9); border-color: #2B2430; }
+.story-board__cell--asked { border-color: rgba(0, 0, 0, 0); background-color: rgba(0, 0, 0, 0); }
+.story-board__mark { width: 60px; height: 40px; }
+
+.story-board__remark {
+    min-height: 76px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top-width: 2px;
+    border-color: rgba(43, 36, 48, 0.16);
+    font-size: 32px;
+    color: #2B2430;
+    -unity-font-definition: url("project://database/Assets/_Game/UI/Fonts/Generated/Gaegu-Bold.asset");
 }

@@ -1296,7 +1296,12 @@ def everything(p):
     return [ob for obs in p.pieces.values() for ob in obs]
 
 
-def hayoung(p):
+def hayoung_year(p):
+    """A year later, at work: another coat, one hand at her side, and the phone is only a phone."""
+    hayoung(p, well=True)
+
+
+def hayoung(p, well=False):
     """Three days in a motel room. Standing in its doorway, her coat held shut, her phone at her chest."""
     c = 1.385
     face = head(p, (0, -0.014, c), jaw=0.90, chin=0.85, neck=0.041, size=1.0, ears=0.9)
@@ -1371,6 +1376,8 @@ def hayoung(p):
     hold = {}
     pose = {-1: (vec(-0.142, 0.016, c - 0.086), vec(-0.082, -0.138, c - 0.150), (-0.80, 0.20, -0.85)),
             1: (vec(0.142, 0.016, c - 0.090), vec(0.124, -0.158, c - 0.285), (0.75, 0.35, -0.75))}
+    if well:
+        pose[-1] = (vec(-0.142, 0.014, c - 0.096), vec(-0.196, -0.040, c - 0.562), (-0.45, 0.85, 0.0))
     for sd, (shoulder, wrist, pole) in pose.items():
         elbow = bend(shoulder, wrist, 0.262, 0.222, pole)
         hold[sd] = (elbow, wrist)
@@ -1393,17 +1400,21 @@ def hayoung(p):
         cuff(p, wrist - way * 0.002, way, 0.0360, "lining", long=0.050)
         cuff(p, wrist + way * 0.014, way, 0.0290, "rib", long=0.050)
 
-    # The right hand has the two edges of the collar bunched in it: a fist under her chin.
     e, w = hold[-1]
-    way = unit((0.93, -0.06, 0.36))
-    at = vec(-0.052, -0.138, c - 0.128)
-    give_hand(p, at, way, (0.05, 1.0, -0.05), "r", w - (at - w) * 0.3, scale=0.88, slim=0.92, curl=(78, 100, 70), curls={"index": (66, 92, 64), "little": (84, 104, 74)}, fan=1,
-              thumb=((0.70, 0.62, 0.35), (0.86, 0.50, 0.02), (0.80, 0.40, -0.40)), triangles=1700, voxel=0.0013)
-    grip = vec(0.004, -0.118, c - 0.122)
-    for run in ([(0.052, -0.11, c - 0.082), (0.028, -0.12, c - 0.108), (0.006, -0.12, c - 0.124)], [(0.064, -0.11, c - 0.142), (0.034, -0.12, c - 0.134), (0.010, -0.12, c - 0.130)],
-                [(0.040, -0.12, c - 0.196), (0.020, -0.12, c - 0.162), (0.002, -0.12, c - 0.136)], [(-0.012, -0.12, c - 0.210), (-0.008, -0.12, c - 0.176), (-0.006, -0.12, c - 0.142)]):
-        ob = band("Crease", shell, run, lambda t: 0.0045 * t ** 0.7, 0.0008, 0.0006, 14)
-        p.flat(ob, "lining", part=71)
+    if well:
+        # Her right arm hangs, and the hand with it.
+        give_hand(p, w + unit(w - e) * 0.016, (0.02, -0.16, -0.98), (0.93, -0.36, 0.05), "r", e, scale=0.88, slim=0.92, curl=(22, 32, 20), fan=3)
+    else:
+        # The right hand has the two edges of the collar bunched in it: a fist under her chin.
+        way = unit((0.93, -0.06, 0.36))
+        at = vec(-0.052, -0.138, c - 0.128)
+        give_hand(p, at, way, (0.05, 1.0, -0.05), "r", w - (at - w) * 0.3, scale=0.88, slim=0.92, curl=(78, 100, 70), curls={"index": (66, 92, 64), "little": (84, 104, 74)}, fan=1,
+                  thumb=((0.70, 0.62, 0.35), (0.86, 0.50, 0.02), (0.80, 0.40, -0.40)), triangles=1700, voxel=0.0013)
+        grip = vec(0.004, -0.118, c - 0.122)
+        for run in ([(0.052, -0.11, c - 0.082), (0.028, -0.12, c - 0.108), (0.006, -0.12, c - 0.124)], [(0.064, -0.11, c - 0.142), (0.034, -0.12, c - 0.134), (0.010, -0.12, c - 0.130)],
+                    [(0.040, -0.12, c - 0.196), (0.020, -0.12, c - 0.162), (0.002, -0.12, c - 0.136)], [(-0.012, -0.12, c - 0.210), (-0.008, -0.12, c - 0.176), (-0.006, -0.12, c - 0.142)]):
+            ob = band("Crease", shell, run, lambda t: 0.0045 * t ** 0.7, 0.0008, 0.0006, 14)
+            p.flat(ob, "lining", part=71)
     for sd in (-1, 1):
         ob = band("Edge", shell, [(sd * 0.050, -0.09, c - 0.048), (sd * 0.028, -0.11, c - 0.086), (sd * 0.008, -0.12, c - 0.118)], 0.014, 0.004, 0.001, 14)
         p.flat(ob, "coat")
@@ -1701,13 +1712,8 @@ def mom_seat(p):
         wire(p, "Handle", spline(loop, 24), 0.0052, "bagtrim", group="Body", part=65, sides=7)
 
 
-def arin_seat(p):
-    """On the bench outside the ward with a cup going cold, turned a little to whoever sits beside her."""
-    seat = 0.44
-    c, up = 0.822, 1.045 - 0.822
-    cup = vec(0.006, -0.268, c - 0.318)
-    hold = arin_upper(p, c, {-1: (vec(-0.146, 0.012, c - 0.098), cup + vec(-0.088, 0.066, 0.000), (-0.75, 0.55, -0.55), (0.250, 0.232)),
-                             1: (vec(0.146, 0.012, c - 0.100), cup + vec(0.088, 0.066, -0.012), (0.75, 0.55, -0.55), (0.250, 0.232))}, sleeves=False)
+def seat_coat(p, c, hold):
+    """What she wears on the bench over the sweater."""
     # The long padded coat, open over the sweater, sewn across in puffs.
     f = Field((-0.40, -0.36, c - 0.58), (0.40, 0.28, c + 0.04), 0.0048)
     shell = Field((-0.34, -0.28, c - 0.58), (0.34, 0.28, c + 0.04), 0.0048)
@@ -1746,6 +1752,22 @@ def arin_seat(p):
     for x0, x1, low, lift in ((-0.030, -0.050, c - 0.300, 0.010), (-0.052, -0.084, c - 0.235, 0.005)):
         ob = band("ScarfEnd", shell, [(x0, -0.13, c - 0.085), ((x0 + x1) / 2 - 0.006, -0.16, (c - 0.085 + low) / 2), (x1, -0.16, low)], lambda t: 0.034 + 0.016 * t, 0.007, lift, 20)
         p.flat(ob, "scarf")
+
+
+def arin_table(p):
+    """Across a table from him, her hands round a cup, in her sweater: she looks straight at him, and she is happy."""
+    arin_seat(p, table=True)
+
+
+def arin_seat(p, table=False):
+    """On the bench outside the ward with a cup going cold, turned a little to whoever sits beside her."""
+    seat = 0.44
+    c, up = 0.822, 1.045 - 0.822
+    cup = vec(0.006, -0.268, c - 0.318)
+    hold = arin_upper(p, c, {-1: (vec(-0.146, 0.012, c - 0.098), cup + vec(-0.088, 0.066, 0.000), (-0.75, 0.55, -0.55), (0.250, 0.232)),
+                             1: (vec(0.146, 0.012, c - 0.100), cup + vec(0.088, 0.066, -0.012), (0.75, 0.55, -0.55), (0.250, 0.232))}, sleeves=table)
+    if not table:
+        seat_coat(p, c, hold)
     # The cup from the machine.
     r = 0.031
     low, high = cup[2] - 0.052, cup[2] + 0.044
@@ -1759,13 +1781,14 @@ def arin_seat(p):
     shade_from(ob, q)
     p.flat(ob, "cup", part=60)
     piece(p, "Coffee", cup - 0.06, cup + 0.06, [loft([(high - 0.016, r - 0.004, r - 0.004, r - 0.004), (high - 0.011, r - 0.004, r - 0.004, r - 0.004)]).moved((cup[0], cup[1], 0))], "coffee", 120, 0.0012, part=61)
-    q = Field(cup - 0.08, cup + 0.08, 0.0018)
-    q.add(cone((cup[0], cup[1], low - 0.1), (cup[0], cup[1], high + 0.1), r * 0.78 - 0.019, r + 0.021))
-    q.keep(half((0, 0, cup[2] + 0.016), (0, 0, 1)), 0.001)
-    q.keep(half((0, 0, cup[2] - 0.024), (0, 0, -1)), 0.001)
-    ob = q.object("CupBand", 400)
-    shade_from(ob, q)
-    p.flat(ob, "band", part=62)
+    if not table:
+        q = Field(cup - 0.08, cup + 0.08, 0.0018)
+        q.add(cone((cup[0], cup[1], low - 0.1), (cup[0], cup[1], high + 0.1), r * 0.78 - 0.019, r + 0.021))
+        q.keep(half((0, 0, cup[2] + 0.016), (0, 0, 1)), 0.001)
+        q.keep(half((0, 0, cup[2] - 0.024), (0, 0, -1)), 0.001)
+        ob = q.object("CupBand", 400)
+        shade_from(ob, q)
+        p.flat(ob, "band", part=62)
     for sd, (elbow, wrist) in hold.items():
         # The fingers come round the front of the cup, the thumb stays on her side.
         x = unit((-sd * 0.62, -0.78, 0.0))
@@ -1785,7 +1808,8 @@ def arin_seat(p):
     for name in ("chin", "pivot"):
         setattr(p, name, getattr(p, name) + vec(0, 0, up))
     # Head to the one beside her, more than the shoulders.
-    rigid(p, ("Face", "Hair"), turn("z", 24), p.pivot)
+    if not table:
+        rigid(p, ("Face", "Hair"), turn("z", 24), p.pivot)
 
     j = Field((-0.28, -0.54, 0.24), (0.28, 0.20, seat + 0.24), 0.0055)
     j.add(loft([(seat - 0.004, 0.155, 0.100, 0.112, 0, 0.012), (seat + 0.070, 0.154, 0.100, 0.110, 0, 0.012), (seat + 0.150, 0.122, 0.085, 0.095, 0, 0.012)], square=2.3, round_ends=0.02))
@@ -1797,7 +1821,7 @@ def arin_seat(p):
     shade_from(ob, j)
     p.flat(ob, "jeans")
     # The coat's two halves lie on the bench beside her thighs, and its back hangs behind them.
-    for sd in (-1, 1):
+    for sd in (-1, 1) if not table else ():
         h = Field((sd * 0.16 - 0.10, -0.30, seat - 0.02), (sd * 0.16 + 0.10, 0.18, seat + 0.17), 0.0045)
         h.add(tube([(sd * 0.135, 0.050, seat + 0.110), (sd * 0.160, -0.060, seat + 0.050), (sd * 0.172, -0.190, seat + 0.022)], [0.056, 0.038, 0.020], 0.02), 0.02)
         h.add(egg((sd * 0.165, -0.020, seat + 0.022), (0.052, 0.150, 0.022)), 0.04)
@@ -1805,6 +1829,7 @@ def arin_seat(p):
         ob = h.object("CoatFlap", 500)
         shade_from(ob, h)
         p.flat(ob, "coat", part=70)
+    for sd in (-1, 1):
         f = Field((-0.075, -0.19, 0.0), (0.075, 0.09, 0.31), 0.004)
         f.add(loft([(0.020, 0.040, 0.135, 0.050, 0, 0.0), (0.050, 0.042, 0.128, 0.050, 0, 0.0), (0.078, 0.038, 0.066, 0.048, 0, 0.008), (0.130, 0.045, 0.044, 0.048, 0, 0.014), (0.275, 0.051, 0.052, 0.054, 0, 0.012)], square=2.3, round_ends=0.012))
         f.press([(-0.04, -0.05, 0.105), (0.0, -0.062, 0.092), (0.04, -0.05, 0.105)], 0.008, 0.006)
@@ -1820,7 +1845,7 @@ def arin_seat(p):
         ob.data.transform(m)
         p.flat(ob, "sole")
     # All of her turned on the bench towards her left, where the one beside her sits.
-    swing = turn("z", 25)
+    swing = turn("z", 0 if table else 25)
     rigid(p, ("Body", "Face", "Hair"), swing, (0, 0, 0))
     for name in ("chin", "pivot"):
         setattr(p, name, swing @ getattr(p, name))
@@ -2095,18 +2120,18 @@ WRIST_EYE = (0.0, -0.11, 0.33)
 
 
 PEOPLE = {"siwoo": siwoo, "mom": mom, "mom_down": mom_down, "oh": oh, "taemin": taemin, "arin": arin, "arin_door": arin_door, "arin_out": arin_out, "riders": riders,
-          "hayoung": hayoung, "boy": boy, "mom_seat": mom_seat, "arin_seat": arin_seat, "wrist": wrist}
+          "hayoung": hayoung, "hayoung_year": hayoung_year, "boy": boy, "mom_seat": mom_seat, "arin_seat": arin_seat, "arin_table": arin_table, "wrist": wrist}
 # The later chapters' people are in files of their own: {key: file}; each file has a function by the key's name, and may have
 # SHOTS = {key: (light, shots)} for the preview.
-APART = {"seo_seat": "figures_seo_ryu", "ryu": "figures_seo_ryu", "lee": "figures_station", "siwoo_out": "figures_station", "crowd": "figures_station",
-         "jang": "figures_floor", "cha_seat": "figures_floor", "deskers": "figures_floor"}
+APART = {"seo_seat": "figures_seo_ryu", "seo_stand": "figures_seo", "seo_chair": "figures_seo", "ryu": "figures_seo_ryu", "lee": "figures_station", "siwoo_out": "figures_station", "crowd": "figures_station",
+         "jang": "figures_floor", "cha_seat": "figures_floor", "deskers": "figures_floor", "taemin_out": "figures_taemin", "taemin_seat": "figures_taemin"}
 
 
 # ---------------------------------------------------------------- build, look, export
 
 # Chapter 2's figures carry more things than the first chapter's people: their cloth and props are cut coarser, never
 # their hands, so that each stays under 25,000 triangles.
-LEAN = {"hayoung": 0.66, "boy": 0.78, "mom_seat": 0.64, "arin_seat": 0.60}
+LEAN = {"hayoung": 0.66, "hayoung_year": 0.80, "boy": 0.78, "mom_seat": 0.64, "arin_seat": 0.60, "arin_table": 0.72}
 
 
 def build(key):
@@ -2138,7 +2163,7 @@ def build(key):
 # Where the player looks along at each of them, and in which light.
 STAND = {"siwoo": ((1.72, 0.10), "HOME", 1.72), "mom": ((1.42, 1.70), "HOME", 2.21), "oh": ((0.35, 1.32), "PLANT", 1.37), "taemin": ((-0.72, 1.26), "PLANT", 1.45),
          "arin": ((1.62, 0.20), "NIGHT", 1.63), "arin_door": ((1, 0), "HOME", 2.2), "arin_out": ((1, 0), "HOME", 2.2),
-         "hayoung": ((0, 1), "HOME", 1.8), "boy": ((0, 1), "PLANT", 1.8), "mom_seat": ((0, 1), "HOME", 1.7), "arin_seat": ((0, 1), "PLANT", 1.2)}
+         "hayoung": ((0, 1), "HOME", 1.8), "hayoung_year": ((0, 1), "HOME", 1.8), "boy": ((0, 1), "PLANT", 1.8), "mom_seat": ((0, 1), "HOME", 1.7), "arin_seat": ((0, 1), "PLANT", 1.2), "arin_table": ((0, 1), "HOME", 1.5)}
 
 
 def preview(key, p, folder, back=False):

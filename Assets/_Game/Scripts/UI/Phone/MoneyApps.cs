@@ -23,11 +23,13 @@ namespace DontCallMe.UI
         public override PhoneScreen CreateHome() => new HomeScreenView(this);
 
         /// <param name="at">When it came in; null: now.</param>
-        public void Deposit(long amount, string from, string memo, string at = null)
+        public void Deposit(long amount, string from, string memo, string at = null, bool quiet = false)
         {
             if (Main != null)
                 Main.balance += amount;
             Data.bank.transactions.Insert(0, new BankTransaction { when = Loc.Today + " " + (at ?? GameClock.Now), counterparty = from, memo = memo, amount = amount });
+            if (quiet)
+                return;
             Sfx.Play(Sfx.Pop);
             Phone.UI.Toast("app_bank", Loc.T("Nuri Bank"), $"{Loc.F("Deposit {0}", FactText.Won(amount))} ({from})");
         }

@@ -95,6 +95,12 @@ namespace DontCallMe.UI
         public const string Clapping = "clapping";
         public const string VanLeaves = "van_leaves";
         public const string Handcuffs = "handcuffs";
+        // Chapters 5 and 6: a tracker on a key ring, a kettle, a car in the yard, and two rooms with lamps in them.
+        public const string TagChirp = "tag_chirp";
+        public const string Kettle = "kettle";
+        public const string CarArrives = "car_arrives";
+        public const string LampRoom = "lamp_room";
+        public const string Tables = "tables";
 
         /// <summary>How long the suspense clip (the long drumroll) builds before the reveal lands on its last sample.</summary>
         public const float SuspenseSeconds = 3.2f;

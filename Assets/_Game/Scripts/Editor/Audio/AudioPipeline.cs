@@ -179,6 +179,11 @@ namespace DontCallMe.Editor.Audio
             ("clapping", Sfx.Clapping, 1f, 0.03f),
             ("van_leaves", Sfx.VanLeaves, 1f, 0f),
             ("handcuffs", Sfx.Handcuffs, 1f, 0f),
+            ("tag_chirp", Sfx.TagChirp, 1f, 0f),
+            ("kettle", Sfx.Kettle, 1f, 0f),
+            ("car_arrives", Sfx.CarArrives, 1f, 0f),
+            ("lamp_room", Sfx.LampRoom, 0.5f, 0f),
+            ("tables", Sfx.Tables, 0.5f, 0f),
             // The stingers (Tools/Audio/stingers.py) keep their pitch: they are in the music's key.
             ("clue", Sfx.Clue, 0.7f, 0f),
             ("stamp_true", Sfx.StampTrue, 1f, 0f),

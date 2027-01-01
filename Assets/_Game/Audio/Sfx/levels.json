@@ -227,6 +227,26 @@
   {
    "name": "handcuffs",
    "gain": 2.365
+  },
+  {
+   "name": "tag_chirp",
+   "gain": 0.248
+  },
+  {
+   "name": "kettle",
+   "gain": 1.068
+  },
+  {
+   "name": "car_arrives",
+   "gain": 1.227
+  },
+  {
+   "name": "lamp_room",
+   "gain": 0.445
+  },
+  {
+   "name": "tables",
+   "gain": 0.177
   }
  ]
 }
