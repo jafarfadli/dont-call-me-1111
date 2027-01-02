@@ -1,7 +1,7 @@
 """The trailer: the play robot's films, cut to the beat of the game's music, with its own sound and cards in its lettering.
 
-    SIZE=2560x1440 Tools/Robot/robot.sh en film:day,film:rain,film:video,film:training,film:story,film:motel,film:title trailer-en
-    SIZE=2560x1440 Tools/Robot/robot.sh ko film:day,film:rain,film:video,film:training,film:story,film:motel,film:title trailer-ko
+    SIZE=2560x1440 Tools/Robot/robot.sh en film:day,film:rain,film:video,film:training,film:story,film:motel,film:voice,film:floor,film:title trailer-en
+    SIZE=2560x1440 Tools/Robot/robot.sh ko film:day,film:rain,film:video,film:training,film:story,film:motel,film:voice,film:floor,film:title trailer-ko
     /Library/Frameworks/Python.framework/Versions/Current/bin/python3 Tools/Robot/trailer.py en
     /Library/Frameworks/Python.framework/Versions/Current/bin/python3 Tools/Robot/trailer.py ko
 
@@ -117,12 +117,11 @@ def cut(lang):
         # The phone rings, and somebody wants money.
         Shot("day", "ring-0.3", "answered-0.1", view=((0.62, 0.5, 1.0), (0.74, 0.5, 1.3))),
         Shot("day", "line:0-0.1", "said:0+0.25", view=((0.5, 0.46, 1.0), (0.60, 0.36, 1.42))),
-        Shot("day", "line:4-0.1", t("line:4+3.5", "said:4+0.15"), view=((0.42, 0.42, 1.2), (0.40, 0.44, 1.3))),
+        Shot("day", "line:4-0.1", t("line:4+3.5", "line:4+2.95"), view=((0.42, 0.42, 1.2), (0.40, 0.44, 1.3))),
         Card([t("IS IT REALLY", "정말"), t("THE BANK?", "은행일까?")]),
         # Look for yourself while they hold the line.
         Shot("day", "newspaper+1.2", beats=4, view=((0.55, 0.45, 1.1), (0.68, 0.42, 1.45))),
         Shot("day", "number+0.5", beats=5, view=((0.47, 0.55, 1.15), (0.45, 0.62, 1.55))),
-        Shot("day", "account+0.6", beats=5, view=((0.47, 0.5, 1.2), (0.44, 0.55, 1.65))),
         Shot("day", "stamps+0.4", beats=6, view=((0.30, 0.42, 1.5), (0.24, 0.52, 1.75))),
         Shot("day", "verdict-0.7", beats=5, view=((0.5, 0.66, 1.15), (0.58, 0.72, 1.45))),
         # The truth comes with the paper: no music until the stamp is down.
@@ -134,27 +133,32 @@ def cut(lang):
         # A face can lie too.
         Shot("video", "line:0-0.1", "said:0+0.05", view=((0.5, 0.48, 1.0), (0.61, 0.40, 1.45))),
         Card([t("IS THAT", "정말"), t("REALLY HER?", "유나일까?")], 3),
-        Shot("video", "wave+0.6", beats=8, view=((0.60, 0.52, 1.25), (0.815, 0.45, 2.15))),
-        # The player looks closely, and says what is there.
-        Shot("video", "sight+0.35", beats=5, view=((0.80, 0.55, 1.75), (0.815, 0.60, 2.0))),
+        Shot("video", "wave+0.6", beats=7, view=((0.60, 0.52, 1.25), (0.815, 0.45, 2.15))),
         Card([t("EIGHT CALLS", "전화 여덟 통"), t("BACK TO BACK", "쉬지 않고")], 3),
         Shot("training", "line:1-0.1", beats=6, view=((0.5, 0.45, 1.0), (0.34, 0.36, 1.4))),
-        # The Story: his brother needs money, the money is gone, Arin comes, Mom sits up late, it snows, somebody has been
-        # watching, and the day starts again.
+        # The Story: his brother needs money, Arin comes, somebody has been watching, and the day starts again.
         Card([t("ONE PAYDAY", "끝나지 않는"), t("OVER AND OVER", "월급날")], 3),
         # Siwoo asks aloud, about 3.5 seconds; the choices come 0.8 after his last word.
         Shot("story", "choose:2:2-4.4", beats=7, view=(FULL, (0.5, 0.58, 1.2))),
-        Shot("story", "beat:4+1.9", beats=4, view=(FULL, (0.5, 0.58, 1.2))),
         Shot("story", "recovery:dial:arin>line-0.15", "recovery:dial:arin>said+0.2", view=((0.5, 0.5, 1.0), (0.45, 0.40, 1.25))),
-        Shot("story", "beat:5+1.9", beats=4, view=(FULL, (0.56, 0.46, 1.18))),
-        Shot("story", "message:unknown-2.6", beats=4, view=((0.5, 0.5, 1.06), (0.51, 0.52, 1.28))),
-        Shot("story", "message:unknown+1.05", beats=6, view=((0.5, 0.52, 1.05), (0.47, 0.60, 1.35))),
-        Shot("story", "rewind+1.1", beats=9, view=(FULL, (0.5, 0.5, 1.12))),
+        Shot("story", "message:unknown+1.05", beats=5, view=((0.5, 0.52, 1.05), (0.47, 0.60, 1.35))),
+        Shot("story", "rewind+1.1", beats=6, view=(FULL, (0.5, 0.5, 1.12))),
         # Chapter 2: the same day, and this time they want him alone in a room.
         Card([t("STAY ON", "전화를"), t("THE LINE", "끊지 마세요")], 3),
-        Shot("motel", "beat:4+1.9", beats=4, view=(FULL, (0.47, 0.48, 1.2))),
-        Shot("motel", "look:17+0.2", beats=4, view=(FULL, (0.5, 0.45, 1.15))),
-        Shot("motel", "choose:boy-2.2", beats=8, view=((0.5, 0.45, 1.0), (0.5, 0.4, 1.3))),
+        Shot("motel", "look:17+0.2", beats=4, view=(FULL, (0.5, 0.57, 1.14))),
+        Shot("motel", "choose:boy-2.2", beats=7, view=((0.5, 0.5, 1.0), (0.5, 0.58, 1.18))),
+        # Chapter 3: his brother's voice, then his brother's face.
+        Card([t("IS THAT", "정말"), t("HIS BROTHER?", "동생일까?")], 3),
+        Shot("voice", "line:0-0.1", "said:0+0.1", view=((0.55, 0.46, 1.0), (0.66, 0.38, 1.4))),
+        Shot("voice", "call:lines:face+0.35", beats=5, view=((0.72, 0.5, 1.3), (0.80, 0.42, 1.9))),
+        # Chapter 4: the other end of the line. A kind man, a card for every call, and a girl who believes him.
+        Card([t("NOW YOU ARE", "이번에는"), t("THE CALLER", "당신이 건다")], 3),
+        Shot("floor", "beat:2+1.9", beats=4, view=(FULL, (0.5, 0.52, 1.15))),
+        Shot("floor", t("choose:3:6:jang4-8.35", "choose:3:6:jang4-9.2"), beats=6, view=((0.5, 0.5, 1.0), (0.5, 0.58, 1.18))),
+        Shot("floor", t("choose:4:7:hayoung4-14.2", "choose:4:7:hayoung4-13.9"), beats=t(5, 6), view=((0.5, 0.56, 1.08), (0.5, 0.60, 1.25))),
+        Shot("floor", t("choose:4:7:hayoung4-10.6", "choose:4:7:hayoung4-10.1"), beats=3, view=((0.5, 0.48, 1.3), (0.5, 0.58, 1.9))),
+        Shot("floor", "choose:4:7:hayoung4-2.4", beats=8, view=((0.5, 0.5, 1.0), (0.56, 0.72, 1.25))),
+        Card([t("SIX CHAPTERS,", "여섯 장,"), t("THREE ENDINGS", "세 가지 결말")], 4),
         End(7.0),
     ]
 
@@ -365,9 +369,16 @@ def music(laid, start, voices):
     out = np.zeros_like(voices)
     begin, last = round(start * SR), round(laid[-1][1] / FPS * SR)
     tense = decode(os.path.join(MUSIC, "investigate.mp3"))
-    # Its fifth bar: the piece has got going by then.
-    a = round((FIRST_BEAT + 16 * BEAT) * SR)
-    piece = tense[a:a + last + round(0.3 * SR) - begin].copy()
+    # Its fifth bar: the piece has got going by then. After 32 bars it goes on from there again.
+    a, turn = round((FIRST_BEAT + 16 * BEAT) * SR), round(32 * 4 * BEAT * SR)
+    need, blend = last + round(0.3 * SR) - begin, round(0.03 * SR)
+    piece = np.zeros((need, 2))
+    for q in range(0, need, turn):
+        part = tense[a - (blend if q else 0):a + turn].copy()
+        if q:
+            part[:blend] *= np.linspace(0, 1, blend)[:, None]
+            piece[q - blend:q] *= np.linspace(1, 0, blend)[:, None]
+        add(piece, q - (blend if q else 0), part)
     for shot, first, _ in laid:
         if isinstance(shot, Shot) and shot.hush:
             q = round(first / FPS * SR) - begin
