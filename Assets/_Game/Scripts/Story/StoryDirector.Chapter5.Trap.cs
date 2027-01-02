@@ -496,7 +496,7 @@ namespace DontCallMe.Story
                     Leave("oh");
                     yield return Dark("23:35", "", () => ev.Cut(stage.Mark("eye_night_br"), stage.Mark("window_br"), 50f));
                     Sfx.Play(Sfx.Buzz, 0.8f);
-                    yield return Say("ohphone", L("Doyun-ah. At the lights by the bridge he got out. A lady's car had pulled up beside us, and he just got in. As if he'd been called.", "도윤아. 다리 앞 신호에서 태민이가 내렸어. 옆에 여자 차가 하나 서니까 그냥 타더라고. 누가 부르기라도 한 것처럼."));
+                    yield return Say("ohphone", L("Doyun-ah. At the lights by the bridge he got out. A lady's car had pulled up beside us, and he just got in. As if he'd been called.", "도윤아. 다리 앞 신호등에서 태민이가 내렸어. 옆에 여자 차가 하나 서니까 그냥 타더라고. 누가 부르기라도 한 것처럼."));
                     yield return Say("ohphone", L("A nice car. One of those pine trees on the mirror.", "좋은 차던데. 거울에 소나무 방향제 달린 거."));
                     Sfx.Play(Sfx.Heart);
                     break;

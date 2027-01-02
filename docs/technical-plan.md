@@ -864,7 +864,7 @@ The ring wants Doyun himself, for one evening, on the telephone. In chapter 3 hi
 
 **Results:** `story4-<start time>.json`, `prototype: story-ch4`. For tests: `StoryPast.ForceThird`, `StoryDirector.ChapterNow = 4`; the play robot has five ways through it (`story4`, `PlayRobot.Story4.cs`: `warm`, `script`, `truth`, `boy`, `right`), the random tester `monkey:story4`.
 
-**Voices:** cast, not recorded yet (`voices.py --cost` counts what is missing). Until then its lines are text, and the robot reports them as `NO VOICE`.
+**Voices:** recorded 2027-01-02 with those of chapters 5 and 6, 812 clips in the two languages. The voice on the telephone that says it is Doyun is Doyun's own once more (`clone`), and everybody who is heard over a telephone has a pack of their own (`arinphone`, `ryuphone`, `baekphone`…), with the phone line in it.
 
 ### 17.4 Chapter 5: "Source 7" (built 2027-01-01)
 

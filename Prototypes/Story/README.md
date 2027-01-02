@@ -41,7 +41,7 @@ The words come out of the game, not out of `story.js`: after changing what is sa
 (`StoryDirector.Say`, the chapters' scripts), the script reads out of the `StoryDirector*.cs` files itself. Then, from the repository
 root in a shell with `ELEVENLABS_API_KEY`:
 
-    python3 Prototypes/Story/tools/voices.py --cost     how many characters are still to be made; renders nothing
+    python3 Prototypes/Story/tools/voices.py --cost     how many characters and credits are still to be made; renders nothing
     python3 Prototypes/Story/tools/voices.py            the calls' lines
     python3 Prototypes/Story/tools/voices.py --room     the rooms' lines as well
 

@@ -19,13 +19,15 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 INK = (23, 20, 28)
 
-# The store page's pictures, by the robot's names.
+# The store page's pictures, by the robot's names ("#2": the second picture of that name). None of the Story's says who did it.
 SCREENS = [("01-title", "home_title"), ("02-call", "1_scam_red_asked"), ("03-investigate", "1_scam_red_marked_Newspaper"),
            ("04-rain", "2_scam_gold_window"), ("05-next-morning", "1_scam_red_morning"), ("06-video-call", "4_scam_gold_asked"),
            ("07-training", "training_call3_ask"), ("08-training-card", "training_call3_debrief"),
            ("09-story-choice", "story_scam_choose_3_3"), ("10-story-call", "story_real_call_ask_fakecop"),
            ("11-story-bus", "story_scam_recovery_money"), ("12-story-motel", "story2_motel_choose_2_*_boy"),
-           ("13-story-door", "story2_search_choose_6_*_304say")]
+           ("13-story-door", "story2_search_choose_6_*_304say"),
+           ("14-story-face", "story3_trust_call_asks_face#2"), ("15-story-station", "story3_trust_look_hall"),
+           ("16-story-card", "story4_truth_choose_4_*_baek4"), ("17-story-lane", "story5_quiet_choose_3_1_lane5")]
 # The README's, with their width.
 README = [("room", "2_scam_gold_window", 1600), ("notebook", "1_scam_red_marked_Newspaper", 1200),
           ("morning", "1_scam_red_morning", 1200), ("story", "story_scam_choose_2_2", 1200)]
@@ -88,11 +90,12 @@ def embed(room, phone):
 
 
 def shot(runs, name):
+    name, _, nth = name.partition("#")
     found = [f for run in runs for f in sorted(glob.glob(os.path.join(run, f"[0-9]*_{name}.jpg")))]
-    if not found:
+    if len(found) < int(nth or 1):
         print("  MISSING", name)
         return None
-    return Image.open(found[0]).convert("RGB")
+    return Image.open(found[int(nth or 1) - 1]).convert("RGB")
 
 
 def main():

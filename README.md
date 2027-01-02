@@ -12,7 +12,7 @@ Every afternoon Jiwoo's phone rings. The bank, the gas company, the landlord, a 
 
 - **The week.** Five days, nine cases, sixteen scenarios. Most cases can be a scam or the real thing, told in the very same words, so checking is the only way to know. Help drops one step a day, until you write the claims down yourself.
 - **Training.** Eight calls back to back in about ten minutes: flag the red flags while the caller talks, then answer, hang up, or call back on a number you trust. A card after each call shows what gave it away.
-- **Story: Payday.** Six chapters, fifteen to twenty minutes each, about a young factory worker, a family's savings, and the calls that go for both. Each takes over how the one before ended. (The build on itch.io has the first two for now.)
+- **Story: Payday.** Six chapters, fifteen to twenty minutes each, about a young factory worker, a family's savings, and the calls that go for both. Each takes over how the one before ended.
 
 | The case notebook | The next morning | Payday |
 | --- | --- | --- |

@@ -10,7 +10,7 @@ shows them as text.
 
 Run: python3 Prototypes/Story/tools/voices.py
      python3 Prototypes/Story/tools/voices.py --room    (the lines said in the rooms as well)
-     python3 Prototypes/Story/tools/voices.py --cost    (counts the characters still to be made; renders nothing)
+     python3 Prototypes/Story/tools/voices.py --cost    (counts what is still to be made, in characters and credits; renders nothing)
      python3 Prototypes/Story/tools/voices.py --level   (re-level the MP3s already made; renders nothing)
 """
 import glob
@@ -18,9 +18,11 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
@@ -104,6 +106,8 @@ KITCHEN = (0.28, 0.12)
 OVER_PHONE = {"cha", "innphone", "deskbank", "deskpolice", "desksiwoo", "deskarin", "desk119", "momphone", "siwoophone", "clone", "teacher", "falseschool",
               "ryuphone", "hayoungphone", "arinphone", "baekphone", "ohphone", "seophone"}
 BEHIND_DOOR = {"momdoor", "hayoungdoor"}
+# What ElevenLabs takes for a character of Multilingual v2 on the user's plan (measured 2027-01-02).
+CREDITS = 0.4
 
 
 # What the voices stumble over, and what they are given instead (English, Korean).
@@ -233,6 +237,26 @@ ALOUD = {
     "11월에 세": (None, "십일월에 세"),
     "1층으로": (None, "일 층으로"),
     "And Roma Motel, room 305": ("And Roma Motel, room three oh five", None),
+    # "네" (your) once more, as people say it.
+    "원래 네 번호로": (None, "원래 니 번호로"),
+    "네 오백만 원도": (None, "니 오백만 원도"),
+    "네 이름은 안 썼어": (None, "니 이름은 안 썼어"),
+    "네 자리 좀 봐": (None, "니 자리 좀 봐"),
+    "네가 네 얘기 한": (None, "니가 니 얘기 한"),
+    # Written so that it comes out clearly: each of these was slurred in every take.
+    "I hurt a man": ("I hurt... a man", None),
+    "I only ever listened to": ("I only ever listened, to", None),
+    "줘 보세요. …여덟 시": (None, "줘, 보세요. …여덟 시"),
+    "아무도 모르오. 아,": (None, "아무도, 모르오. 아,"),
+    "돈도 안 받소": (None, "돈도 안 바쏘"),
+    "두 시까지 하긴": (None, "두 시까지, 하긴"),
+    "진짜 너면": (None, "진짜, 너면"),
+    "김 형사. 차 한 대 보내": (None, "김형사! 차, 한 대, 보내"),
+    "서혜진 씨? 구로경찰서": (None, "서혜진 씨? 구로 경찰서"),
+    "사십일 분이": (None, "사십일분이"),
+    "늘요. 외투": (None, "늘료. 외투"),
+    "다리 앞 신호등": (None, "다리앞 신호등"),
+    "뒀소. …영수증은": (None, "뒀소. 영수증은"),
 }
 
 
@@ -303,51 +327,68 @@ def relevel_all():
     print(f"voices: {changed} MP3s levelled to {tts.TARGET_LUFS} LUFS")
 
 
+def make(voice, text, said, who, mp3):
+    """One line, from its words to its MP3. It gets its name only when it is whole, so a run that was stopped can go on."""
+    with tempfile.TemporaryDirectory() as tmp:
+        aiff, wav, done = (os.path.join(tmp, "l." + kind) for kind in ("aiff", "wav", "mp3"))
+        if voice in ELEVEN:
+            spoken = tts.trim(tts.eleven(voice, said))
+        else:
+            tts.say(SAY[voice], text, aiff)
+            tts.to_wav(aiff, wav)
+            spoken = tts.read(wav)
+        seed = int(os.path.basename(mp3)[:8], 16)
+        shaped = in_room(spoken, who, seed) if who else tts.phone_line(spoken, seed)
+        tts.write(wav, tts.level(tts.trim(shaped)))
+        to_mp3(wav, done)
+        shutil.move(done, mp3)
+
+
 def main():
     if "--level" in sys.argv:
         return relevel_all()
     lines = json.load(open(os.path.join(HERE, "lines.json"), encoding="utf-8")) + room_lines()
     os.makedirs(OUT, exist_ok=True)
-    manifest, made, kept, waiting, letters = {}, 0, 0, 0, 0
-    missing = set()
-    with tempfile.TemporaryDirectory() as tmp:
-        for item in lines:
-            voice, text = item["voice"], item["text"]
-            who = item.get("room")
-            said = aloud(text, voice) if who else text
-            key = f"{voice}|{said}"
-            if voice in ELEVEN:
-                key += f"|{ELEVEN[voice]}|{tts.ELEVEN_MODEL}|{tts.ELEVEN_TAKE}"
-            if who:
-                key += "|room"
-            h = hashlib.sha1(key.encode()).hexdigest()[:12]
-            mp3 = os.path.join(OUT, h + ".mp3")
-            if os.path.exists(mp3):
-                kept += 1
-            elif "--cost" in sys.argv or (who and "--room" not in sys.argv):
-                # The same words by the same voice are made once.
-                if h not in missing:
-                    missing.add(h)
-                    waiting += 1
-                    letters += len(said)
-                continue
-            else:
-                aiff, wav = os.path.join(tmp, "l.aiff"), os.path.join(tmp, "l.wav")
-                if voice in ELEVEN:
-                    tts.ELEVEN[voice] = ELEVEN[voice]
-                    spoken = tts.trim(tts.eleven(voice, said))
-                else:
-                    tts.say(SAY[voice], text, aiff)
-                    tts.to_wav(aiff, wav)
-                    spoken = tts.read(wav)
-                seed = int(h[:8], 16)
-                shaped = in_room(spoken, who, seed) if who else tts.phone_line(spoken, seed)
-                tts.write(wav, tts.level(tts.trim(shaped)))
-                to_mp3(wav, mp3)
+    manifest, kept, letters = {}, 0, 0
+    missing, orders = set(), {}
+    tts.ELEVEN.update(ELEVEN)
+    for item in lines:
+        voice, text = item["voice"], item["text"]
+        who = item.get("room")
+        said = aloud(text, voice) if who else text
+        key = f"{voice}|{said}"
+        if voice in ELEVEN:
+            key += f"|{ELEVEN[voice]}|{tts.ELEVEN_MODEL}|{tts.ELEVEN_TAKE}"
+        if who:
+            key += "|room"
+        h = hashlib.sha1(key.encode()).hexdigest()[:12]
+        mp3 = os.path.join(OUT, h + ".mp3")
+        if os.path.exists(mp3):
+            kept += 1
+        elif "--cost" in sys.argv or (who and "--room" not in sys.argv):
+            # The same words by the same voice are made once.
+            if h not in missing:
+                missing.add(h)
+                letters += len(said)
+            continue
+        else:
+            orders[h] = (voice, text, said, who, mp3)
+        manifest[f"{voice}|{text}"] = f"voices/{h}.mp3"
+    waiting, made = len(missing), 0
+    # Three at a time: the Starter plan may refuse more. The first that fails stops the rest: what is made stays made.
+    with ThreadPoolExecutor(3) as pool:
+        jobs = [pool.submit(make, *order) for order in orders.values()]
+        try:
+            for job in jobs:
+                job.result()
                 made += 1
-            manifest[f"{voice}|{text}"] = f"voices/{h}.mp3"
+                if made % 50 == 0:
+                    print(f"voices: {made} of {len(jobs)}", flush=True)
+        except BaseException:
+            pool.shutdown(cancel_futures=True)
+            raise
     if waiting:
-        print(f"voices: {waiting} lines not made yet, {letters} characters" + ("" if "--cost" in sys.argv else " (said in the rooms: --room makes them)"))
+        print(f"voices: {waiting} lines not made yet, {letters} characters, about {letters * CREDITS:.0f} credits" + ("" if "--cost" in sys.argv else " (said in the rooms: --room makes them)"))
     if "--cost" in sys.argv:
         return
     used = {os.path.basename(f) for f in manifest.values()}
