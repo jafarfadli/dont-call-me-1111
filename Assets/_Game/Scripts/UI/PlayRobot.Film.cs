@@ -20,9 +20,9 @@ using MouseButton = UnityEngine.InputSystem.LowLevel.MouseButton;
 namespace DontCallMe.UI
 {
     /// <summary>
-    /// The robot in front of a camera: "film:day", "film:rain", "film:video", "film:training", "film:story", "film:night" and "film:title" play a
-    /// scene the way a person does, with a mouse that moves, hovers, presses and drags, and film it with its sound
-    /// (<see cref="RobotFilm"/>). Beside each film lies a list of what happens when, for whoever cuts it.
+    /// The robot in front of a camera: "film:day", "film:rain", "film:video", "film:training", "film:story", "film:night", "film:motel",
+    /// "film:voice", "film:locker", "film:floor" and "film:title" play a scene the way a person does, with a mouse that moves, hovers,
+    /// presses and drags, and film it with its sound (<see cref="RobotFilm"/>). Beside each film lies a list of what happens when, for whoever cuts it.
     /// "film:day:music" keeps the game's music, as loud as a new player has it; without it only voices and sounds are heard.
     /// </summary>
     public partial class PlayRobot
@@ -52,6 +52,10 @@ namespace DontCallMe.UI
                 case "night_sensed":
                 case "night_alone": return FilmStory(scene);
                 case "motel": return FilmMotel();
+                // Chapter 3: a voice on the telephone, then its face. Locker 17. Chapter 4: the lane, the call floor and the first card.
+                case "voice": return FilmChapter(scene, 3, ThirdWays["trust"], "beat:1", "beat:2");
+                case "locker": return FilmChapter(scene, 3, ThirdWays["trust"], "beat:4", "beat:5");
+                case "floor": return FilmChapter(scene, 4, FourthWays["warm"], "beat:2", ":baek4");
                 default: return FilmTitle();
             }
         }
@@ -482,6 +486,94 @@ namespace DontCallMe.UI
             Note("end");
             yield return Wait(1f);
             Cut("motel");
+        }
+
+        /// <summary>
+        /// A piece of a later chapter at the pace of someone who reads, from one state to another (or to a choice, ":name"), played
+        /// by one of the robot's ways. What comes before it goes quickly and is not filmed.
+        /// </summary>
+        IEnumerator FilmChapter(string scene, int chapter, (string past, string plan) way, string from, string to)
+        {
+            if (chapter == 3)
+                StoryPast.ForceSecond = way.past;
+            else
+                StoryPast.ForceThird = way.past;
+            StoryDirector.ChapterNow = chapter;
+            var plan = way.plan.Split(' ').Select(p => p.Split('=')).ToDictionary(p => p[0], p => new Queue<string>(p[1].Split(',')));
+            string Next(string key, string without) => plan.TryGetValue(key, out var q) && q.Count > 0 ? q.Dequeue() : without;
+            SceneFlow.StartStory();
+            yield return null;
+            yield return Until(() => StoryDirector.Current != null && StoryDirector.Current.State.Length > 0, 20f, "the Story");
+            var story = StoryDirector.Current;
+            bool films = false;
+            string last = "", answered = "", answer = "0";
+            float since = Now, end = Now + 1500f;
+            while (Now < end && story != null && story.State != "end")
+            {
+                string state = story.State;
+                if (films && (state == to || state.EndsWith(to)))
+                    break;
+                if (!films && state == from)
+                {
+                    films = true;
+                    Roll(scene);
+                    end = Now + 480f;
+                }
+                if (state != last)
+                {
+                    last = state;
+                    since = Now;
+                    if (films)
+                        Note(state);
+                }
+                var parts = state.Split(':');
+                string kind = parts[0], id = parts.Length > 2 ? parts[2] : "";
+                float settle = !films ? 0.4f : kind == "say" ? 2f : kind == "choose" ? 2.4f : 1.4f;
+                // Whoever speaks is heard to the end, in the room and on the telephone.
+                if (films && (kind == "say" || state.StartsWith("call:lines")) && VoicePlayer.IsSpeaking)
+                    since = Now - settle + 0.6f;
+                if (Now - since >= settle)
+                {
+                    since = Now;
+                    if (kind == "title")
+                    {
+                        yield return Tap(Key.Enter);
+                    }
+                    else if (kind == "choose")
+                    {
+                        // A press that came too early is given again, not the plan's next one.
+                        if (answered != state)
+                        {
+                            answered = state;
+                            answer = Next(parts.Length > 3 ? parts[3] : "", "0");
+                        }
+                        yield return Tap(Key.Digit1 + int.Parse(answer));
+                    }
+                    else if (state.StartsWith("call:ask") && Ui.Transcript.HasQuestions)
+                    {
+                        yield return Tap(Key.Digit1 + int.Parse(Next(id, "0")));
+                        yield return Wait(0.8f);
+                    }
+                    else if (kind == "look")
+                    {
+                        story.Visit(Next(state, parts[1] == "lane" ? "door" : parts[1] == "hall" ? "lockers" : "wait"));
+                        yield return Wait(0.8f);
+                    }
+                    else if (kind != "beat" && kind != "rewind" && kind != "visit" && !(films && state.StartsWith("call:lines")))
+                    {
+                        yield return Tap(Key.Space);
+                    }
+                }
+                yield return null;
+            }
+            if (!films)
+            {
+                Report($"TIMEOUT {part} the film's first moment (at {last})");
+                yield break;
+            }
+            Note("end");
+            yield return Wait(1f);
+            Cut(scene);
         }
 
         /// <summary>

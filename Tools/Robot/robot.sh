@@ -25,6 +25,8 @@
 #            film:night    the Story's night only, with Arin told about the day (":sensed": she comes by herself, ":alone": nobody does)
 #            film:morning  the Story's kitchen and plant, up to the break room (film:morning2: chapter 2's kitchen)
 #            film:motel    chapter 2's room 304, from the lift to the boy at the door
+#            film:voice    chapter 3's call in Siwoo's voice and the face that comes with it (film:locker: the station and locker 17)
+#            film:floor    chapter 4's lane, the call floor and the first card
 #            store         the title's room and the phone by themselves, for the store page's cover (store.py)
 #            monkey:title, monkey:2, monkey:training, monkey:story, monkey:story2 to monkey:story6   clicks, drags and keys at random, for errors nobody would look for;
 #                          monkey:2:300:7 is 300 seconds and another throw of the dice
